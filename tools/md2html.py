@@ -75,6 +75,8 @@ def wiki_link(m: re.Match) -> str:
 def inline(s: str) -> str:
     s = html.escape(s, quote=False)
     s = re.sub(r"\[\[([^\]]+)\]\]", wiki_link, s)
+    s = re.sub(r"\[([^\[\]]+)\]\((https?://[^)\s]+)\)",
+               r'<a class="ext" href="\2" target="_blank" rel="noopener">\1</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
@@ -96,6 +98,46 @@ def table(rows: list[str]) -> str:
 
 
 MARK = re.compile(r"^([-*]|\d+\.)\s+")
+# 獨立成行的連結：[說明](網址) 或 ![說明](網址)
+LONE_LINK = re.compile(r"^!?\[([^\[\]]*)\]\((https?://[^)\s]+)\)$")
+
+
+def is_image(url: str) -> bool:
+    return ("images.openai.com" in url
+            or re.search(r"\.(jpe?g|png|gif|webp|svg)(\?|$)", url, re.I) is not None)
+
+
+def clean_url(url: str) -> str:
+    return re.sub(r"[?&]utm_source=chatgpt\.com$", "", url)
+
+
+def gallery(lines: list[str], i: int) -> tuple[str, int]:
+    """把連續的獨立圖片行做成圖片列（圖片直接外連原網址，不下載）。
+    緊接在圖片後的獨立非圖片連結當作該圖的出處；ChatGPT 匯出時圖片列後的張數（單獨一行數字）略過。"""
+    figs: list[list[str]] = []  # [說明, 圖片網址, 出處網址]
+    n = len(lines)
+    while i < n:
+        st = lines[i].strip()
+        m = LONE_LINK.match(st)
+        if not st or re.fullmatch(r"\d+", st):
+            i += 1
+        elif m and is_image(m.group(2)):
+            figs.append([m.group(1), m.group(2), ""])
+            i += 1
+        elif m and figs and not figs[-1][2]:
+            figs[-1][2] = clean_url(m.group(2))
+            i += 1
+        else:
+            break
+    out = ['<div class="gallery">']
+    for cap, src, link in figs:
+        c = html.escape(cap)
+        if link:
+            c = f'<a class="ext" href="{html.escape(link)}" target="_blank" rel="noopener">{c}</a>'
+        out.append(f'<figure><img src="{html.escape(src)}" alt="{html.escape(cap)}" loading="lazy" '
+                   f'referrerpolicy="no-referrer"><figcaption>{c}</figcaption></figure>')
+    out.append("</div>")
+    return "".join(out), i
 
 
 def indent(line: str) -> int:
@@ -178,6 +220,7 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
         if m:
             flush_para()
             level, text = len(m.group(1)), m.group(2)
+            text = re.sub(r"^\*\*(.+)\*\*$", r"\1", text)  # 整行加粗的標題，粗體多餘
             if level == 1:
                 title = text
             elif level == 2:
@@ -212,6 +255,12 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
             flush_para()
             lst, i = parse_list(lines, i)
             out.append(lst)
+            continue
+        m = LONE_LINK.match(st)
+        if m and is_image(m.group(2)):
+            flush_para()
+            g, i = gallery(lines, i)
+            out.append(g)
             continue
         para.append(st)
         i += 1
@@ -280,6 +329,12 @@ CSS = """
   pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
     border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
     line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  a.ext{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  a.ext:hover{border-bottom-style:solid}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:6px 0 22px}
+  figure{margin:0;background:var(--paper);border:1px solid var(--rule)}
+  figure img{display:block;width:100%;height:190px;object-fit:cover;background:#E3E1D6}
+  figcaption{font-size:12px;line-height:1.55;color:var(--muted);padding:7px 10px}
   footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
   footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
   @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
@@ -317,6 +372,8 @@ def build(src: str, dst: str, eyebrow: str = "") -> None:
     dates = " · ".join(
         f"{k}：{html.escape(meta[k])}" for k in ("建立日期", "最後更新") if isinstance(meta.get(k), str)
     )
+    footer = (f"<footer>\n  <div>資料來源：</div>\n  <ul>{sources}</ul>\n  <div>{dates}</div>\n</footer>"
+              if sources or dates else "")
     page = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -343,11 +400,7 @@ def build(src: str, dst: str, eyebrow: str = "") -> None:
 
 {content}
 
-<footer>
-  <div>資料來源：</div>
-  <ul>{sources}</ul>
-  <div>{dates}</div>
-</footer>
+{footer}
 
 </div>
 </body>
