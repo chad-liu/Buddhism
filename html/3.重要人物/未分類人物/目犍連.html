@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>目犍連</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Mahāmaudgalyāyana</p>
+  <h1>目犍連</h1>
+  <p class="lede">「比丘們，這兩盞燈滅了。舍利弗和目犍連，這兩盞燈都熄了。」——佛陀</p>
+  <div class="tags"><span>目犍連</span><span>摩訶目犍連</span><span>神通第一</span><span>十大弟子</span><span>六神通</span><span>業力果報</span><span>普賢原型</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、出家與證果：行動者的路徑</a></li><li><a href="#s3">二、六種神通與佛陀的節制態度</a></li><li><a href="#s4">三、亂石擊殺與業力不能逃脫的教義示範</a></li><li><a href="#s5">四、後續影響：智慧與神通兩條路線的長期張力</a></li><li><a href="#s6">五、原型意義：普賢菩薩的人間淵源</a></li><li><a href="#s7">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>梵語</td><td>Mahāmaudgalyāyana，漢譯常作「摩訶目犍連」「大目犍連」，「大」為尊稱</td></tr><tr><td>稱號</td><td>神通第一</td></tr><tr><td>出身</td><td>王舍城附近村落，與舍利弗自幼為髮小</td></tr><tr><td>出家因緣</td><td>聞舍利弗轉述緣起偈，深受觸動，隨之出家</td></tr><tr><td>證果過程</td><td>出家後第七日，經持續禪修證得阿羅漢果</td></tr><tr><td>圓寂方式</td><td>為外道僱傭刺客亂石擊殺，先佛入滅</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>一、出家與證果：行動者的路徑</h2>
+<p>目犍連與舍利弗同村，二人早年同投懷疑論哲學家刪闍耶門下修學，其後相約「先得道者告知對方」。舍利弗於王舍城街頭聞馬勝比丘所誦緣起偈而證初果後，轉告目犍連，目犍連「深受觸動」，隨即與舍利弗一同前往佛陀座下出家，帶去了刪闍耶座下二百餘名弟子中的大多數。與舍利弗當下聞法即悟不同，目犍連的證果經過出家後<strong>持續七日的禪修</strong>方才完成——這一差異，也預示了兩人日後性格與角色的分野：舍利弗是「思考者」，目犍連是「行動者」。</p>
+</section>
+<section id="s3"><h2>二、六種神通與佛陀的節制態度</h2>
+<p>佛教傳統記載六種神通（abhijñā）：神足通（飛行變化）、天耳通、他心通、宿命通、天眼通、漏盡通。其中前五種是禪定的副產品，唯有第六種漏盡通——徹底斷盡煩惱——才是佛陀修行體系真正的核心驗證。目犍連被稱為神通第一，佛陀一方面承認其神通能力真實不虛，並在許多場合允許他以神通助人；另一方面卻嚴格限制神通的展示，曾以「婆羅門女人在路上展示裝飾」為喻，說明在外道或一般信眾面前炫耀神通並不合宜。</p>
+<p>印順一貫的立場（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AC%E7%94%9F%E8%AD%AC%E5%96%BB%E5%9B%A0%E7%B7%A3%E4%B9%8B%E6%B5%81%E5%82%B3.html" target="_top">本生譬喻因緣之流傳</a>）與此相通：<strong>神通不是解脫</strong>，有神通者未必有智慧，神通一旦與世俗名利掛鉤，便從修行的副產品淪為修行墮落的起點。這正是佛陀將舍利弗（智慧第一）排在目犍連（神通第一）之前的深意所在——如實了知一切法無常、苦、無我，永遠比任何神通技能更根本。</p>
+<p>目犍連在僧團中承擔的是具體的事務性角色：以他心通察知比丘修行狀態、處理僧團內部糾紛、協助勸回受提婆達多蠱惑而出走的五百比丘（見<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%8F%90%E5%A9%86%E9%81%94%E5%A4%9A.html" target="_top">提婆達多</a>相關考證）。</p>
+</section>
+<section id="s4"><h2>三、亂石擊殺與業力不能逃脫的教義示範</h2>
+<p>目犍連晚年為外道僱傭的刺客以亂石擊殺，骨骸盡碎。一位神通第一、據稱可以飛行縮身的阿羅漢，何以無法自保？佛教傳統對此提出了一項深具教義意義的解釋：目犍連在久遠過去世曾因忤逆虐待父母，因果業報終須自受——<strong>神通可以飛越山峰，但不能飛越因果</strong>。傳說他曾多次以神通避開刺客追殺，但終究「徹底放棄了逃脫」，讓業報現前。</p>
+<p>這一情節被視為佛教業力觀最直白的教義示範：修行的目標不是在輪迴遊戲裡取得「超級外掛」，而是從根本上不再造作新的苦因；真正的解脫不是用神通繞過已有的業，而是不再累積新業。</p>
+<p>佛陀聞訊，以「兩盞燈熄滅」為喻，並自陳「站在空的場中，繼續說法」——這是他面對兩位上首弟子相繼先他而去時，罕見流露沉重語氣的一幕。</p>
+</section>
+<section id="s5"><h2>四、後續影響：智慧與神通兩條路線的長期張力</h2>
+<p>印順指出，舍利弗、目犍連圓寂之後，二人各自代表的路線並未消失。智慧路線發展為以系統整理教法為核心任務的阿毘達磨傳統，上座部保留了最接近原始形態的「如實了知」禪觀路線；神通路線則隨佛教的傳播，在不同文化土壤中越來越難被管理——「講空性很難，但一個能在空中飛的修行者，影響力立竿見影」，這一智慧與神通之間的張力，反覆以不同形式貫穿佛教傳播史。</p>
+</section>
+<section id="s6"><h2>五、原型意義：普賢菩薩的人間淵源</h2>
+<p>印順在《初期大乘佛教之起源與開展》第八章考證，大乘普賢菩薩的形象由目犍連與帝釋天疊合而成：目犍連聽聞龍象哮吼出定的傳說、化現六牙白象飛行的神通事蹟，直接對應普賢菩薩所乘的六牙白象；目犍連「令立於最上真際、長養諸梵行猶如養母」的教化角色，也對應普賢圓滿菩薩行願的定位——〈入法界品〉善財童子從文殊發心、末後參普賢而圓滿，正是舍利弗「生」與目犍連「長養」這一聲聞道次第的菩薩道翻版（詳見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%AE%97%E6%95%99%E6%84%8F%E8%AD%98%E4%B9%8B%E6%96%B0%E9%81%A9%E6%87%89.html" target="_top">宗教意識之新適應</a>）。</p>
+</section>
+<section id="s7"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E4%BD%9B%E9%99%80.html" target="_top">佛陀</a> — 十大弟子總覽、生平脈絡</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E8%88%8D%E5%88%A9%E5%BC%97.html" target="_top">舍利弗</a> — 髮小同修，「雙賢弟子」的另一位，智慧第一</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AC%E7%94%9F%E8%AD%AC%E5%96%BB%E5%9B%A0%E7%B7%A3%E4%B9%8B%E6%B5%81%E5%82%B3.html" target="_top">本生譬喻因緣之流傳</a> — 「智慧第一vs神通第一」兩條修行路徑的完整考證</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%82%8A%E5%9C%B0%E4%BD%9B%E6%95%99%E4%B9%8B%E7%99%BC%E5%B1%95.html" target="_top">邊地佛教之發展</a> — 舍利弗、目犍連作為「雙賢弟子」的地理脈絡</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%AE%97%E6%95%99%E6%84%8F%E8%AD%98%E4%B9%8B%E6%96%B0%E9%81%A9%E6%87%89.html" target="_top">宗教意識之新適應</a> — 普賢菩薩由目犍連、帝釋疊合而成的原型考證</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%8F%90%E5%A9%86%E9%81%94%E5%A4%9A.html" target="_top">提婆達多</a> — 目犍連奉佛陀之命勸回受其蠱惑出走的五百比丘</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>王利杰_06 智慧第一vs_神通第一</li></ul>
+  <div>建立日期：2026-07-29 · 最後更新：2026-07-29</div>
+</footer>
+
+</div>
+</body>
+</html>

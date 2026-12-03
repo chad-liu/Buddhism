@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中論</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">中觀論頌</p>
+  <h1>中論</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>中論</span><span>龍樹</span><span>空性</span><span>中觀</span><span>八不中道</span><span>自性</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">寫作背景</a></li><li><a href="#s3">核心內容</a></li><li><a href="#s4">空性與因果</a></li><li><a href="#s5">後世影響</a></li><li><a href="#s6">各品要義</a></li><li><a href="#s7">二諦框架</a></li><li><a href="#s8">惡取空的警告</a></li><li><a href="#s9">戲論：痛苦的放大器</a></li><li><a href="#s10">中觀的療癒意涵</a></li><li><a href="#s11">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>作者</td><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%BE%8D%E6%A8%B9.html" target="_top">龍樹</a>（約二至三世紀）</td></tr><tr><td>梵文名</td><td>Mūlamadhyamakakārikā（根本中觀頌）</td></tr><tr><td>漢譯</td><td>鳩摩羅什譯（含青目注），姚秦弘始年間</td></tr><tr><td>地位</td><td>中觀學派根本典籍，大乘哲學基礎</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>寫作背景</h2>
+<p>《中論》出現在大乘佛教的哲學危機時刻：</p>
+<p>《般若》思想廣泛流傳後，出現兩種偏差：</p>
+<ol><li><strong>斷滅論</strong>：一切皆空，因果業報也不成立</li><li><strong>體驗主義</strong>：把空性當成一種感受境界</li></ol>
+<p>龍樹寫《中論》，目的是用嚴密的邏輯重新奠定空性的哲學基礎，<strong>糾正這兩種偏差</strong>。</p>
+</section>
+<section id="s3"><h2>核心內容</h2>
+<h3>開篇：八不中道</h3>
+<p>論首設「記子」（禮敬偈）二十四字：</p>
+<blockquote>不生亦不滅，不常亦不斷，<br>不一亦不異，不來亦不出。<br>能說是因緣，善滅諸戲論，<br>我稽首禮佛，諸說中第一。</blockquote>
+<p>這不是詩意表達，而是一個精確的哲學程序：龍樹在全書中逐一證明這八個否定成立。</p>
+<h3>核心概念：自性（svabhāva）</h3>
+<p>「自性」是事物獨立自存的本性。龍樹的中心論證：<strong>世間任何事物都不具備自性</strong>，一切都依因緣而存在。</p>
+<p>這就是「空性」的定義——不是「什麼都沒有」，而是「沒有任何東西是自性存在的」。</p>
+<h3>論證方法</h3>
+<p><strong>歸謬法</strong>（Prasaṅga）：不直接立自宗，而是假設對手立場成立，推導其邏輯矛盾。龍樹把你能想到的所有哲學立場（存在、不存在、既存在又不存在、既非存在也非不存在）逐一破除。</p>
+<h3>破生偈：第一品的四句邏輯封殺</h3>
+<p>《中論》第一品〈觀因緣品〉開篇即以四句話，把「生」的一切可能來源逐一堵死：</p>
+<blockquote>諸法不自生，亦不從他生，<br>不共不無因，是故知無生。</blockquote>
+<p>四條路逐一排除：<strong>自生</strong>不成立——若一顆種子能自己生出自己，它就不需要土、水、陽光與時間，當下就該已經生出；<strong>他生</strong>不成立——若一物與因緣全無關係，那任何東西都能生出任何東西，石頭也能長出樹；<strong>共生</strong>（自他二者合生）不成立——自生他生兩者皆已不成立，兩個不成立的相加仍不成立；<strong>無因生</strong>不成立——若無因能生，善惡因果便隨時可以脫鉤，世界秩序將徹底崩潰。四條路全部堵死，故說「無生」。</p>
+<p><strong>「無生」不是說什麼都沒有發生</strong>——花照樣開，人照樣來去——「無生」的精確意思是：沒有一個具有自性、獨立自成的東西被生出來；生的只是因緣，散的也只是因緣。這一偈是全論邏輯的起點，直接為下文的「三是偈」鋪路：正因為「生」本身無自性可得，緣起法才顯出它「即空、即假名、即中道」的性質。</p>
+<h3>三是偈（最著名的總結）</h3>
+<blockquote>眾因緣生法，我說即是空，<br>亦為是假名，亦是中道義。</blockquote>
+<ul><li><strong>空</strong>：緣起故無自性</li><li><strong>假名</strong>：雖無自性，但現象流中有名言施設</li><li><strong>中道</strong>：不落「有」（自性實有）也不落「無」（斷滅虛無）</li></ul>
+</section>
+<section id="s4"><h2>空性與因果</h2>
+<p>常見誤解：空性意味著因果業報也不成立。</p>
+<p>龍樹的回答：<strong>正因為空性，因果才成立</strong>——如果法有自性（固定不變），就不可能有任何變化，因果律就完全無法運作。空性是因果運作的前提條件，而非否定因果。</p>
+</section>
+<section id="s5"><h2>後世影響</h2>
+<h3>中觀後學的分裂</h3>
+<ul><li><strong>應成派</strong>：<span class="wl">佛護</span>、<span class="wl">月稱</span>——只用歸謬法，不立正面命題</li><li><strong>自續派</strong>：<span class="wl">清辨</span>——須用因明立比量</li></ul>
+<h3>漢傳</h3>
+<ul><li><strong>三論宗</strong>：依《中論》《十二門論》《百論》，<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%B3%A9%E6%91%A9%E7%BE%85%E4%BB%80.html" target="_top">鳩摩羅什</a>傳入，<span class="wl">吉藏</span>集大成</li><li>天台、禪、華嚴都受到中觀思想影響</li></ul>
+<h4>吉藏四重二諦</h4>
+<p><span class="wl">吉藏</span>（549–623）將中論的二諦思想發展為四個遞進層次（「四重二諦」）：</p>
+<div class="tbl"><table><thead><tr><th>重</th><th>世俗諦（俗）</th><th>勝義諦（真）</th></tr></thead><tbody><tr><td>第一重</td><td>有（執著萬法實有）</td><td>空（一切皆無自性）</td></tr><tr><td>第二重</td><td>有/空（第一重的俗諦和真諦本身）</td><td>非有非空（超越有空二見）</td></tr><tr><td>第三重</td><td>二（非有非空）與不二（有空不二）皆是俗</td><td>非二非不二（超越二與不二）</td></tr><tr><td>第四重</td><td>以上三重所說的一切都是俗諦</td><td>絕言（不可言說，言說即差失）</td></tr></tbody></table></div>
+<p>四重二諦是「破執升進」的辯證梯，每一重都把上一重的立場相對化，最終指向言語道斷的究竟。</p>
+<h3>藏傳</h3>
+<ul><li>月稱的《明句論》是唯一完整梵文注</li><li>格魯派以應成中觀為正統</li></ul>
+</section>
+<section id="s6"><h2>各品要義</h2>
+<p>《中論》共二十七品，以下是幾個關鍵品的核心論證：</p>
+<h3>觀因緣品（第一品）——四句破生</h3>
+<p>龍樹在全書第一品就破除了「生」的四種可能：</p>
+<div class="tbl"><table><thead><tr><th>生的方式</th><th>論破</th></tr></thead><tbody><tr><td><strong>自生</strong>（自己生自己）</td><td>自相矛盾：已有就不需生，未有無法生</td></tr><tr><td><strong>他生</strong>（從他者生）</td><td>「他」又從何而來？無窮後退</td></tr><tr><td><strong>共生</strong>（自他共同）</td><td>二者各有問題，合起來問題加倍</td></tr><tr><td><strong>無因生</strong>（自然存在）</td><td>則萬物應隨時隨地隨機出現</td></tr></tbody></table></div>
+<p>四種情況全部不成立，所以「生」沒有自性——依因緣而有，但非「真實地自性生」。</p>
+<h3>觀去來品（第二品）——運動的悖論</h3>
+<blockquote>「已去無有去，未去亦無去，離已去未去，去時亦無去。」</blockquote>
+<div class="tbl"><table><thead><tr><th>狀態</th><th>分析</th></tr></thead><tbody><tr><td>已去的人</td><td>動作已完成，不能說「正在去」</td></tr><tr><td>未去的人</td><td>尚未移動，不能說「正在去」</td></tr><tr><td>「正在去」</td><td>找不到固定的主體承載這個動作</td></tr></tbody></table></div>
+<p>類比芝諾的飛矢悖論：運動只是名言施設，找不到一個真實的「去」的自性。</p>
+<h3>觀燃可燃品（第七品）——主客關係</h3>
+<p>以「火（燃）」與「木（可燃）」分析認識者與對象的關係：</p>
+<ul><li>火與木是一嗎？→ 火就是木，自身燒自身，荒謬</li><li>火與木是異嗎？→ 火獨立於木之外，但火不需要木就可以燃？矛盾</li></ul>
+<p>結論：火依木而燃，木因火而燃——相互依存，無固定自性。一切主客關係（認識者/對象、施者/受者）皆如此。</p>
+<h3>觀因果品（第二十品）——因果的四種可能</h3>
+<p>除了「觀四諦品」對「空如何不否定因果」的正面回應，龍樹在第二十品先以歸謬法逐一擊破對因果關係的四種常見理解，假設 A 為因、B 為果：</p>
+<div class="tbl"><table><thead><tr><th>因果關係的假設</th><th>龍樹的破斥</th></tr></thead><tbody><tr><td><strong>因中有果</strong>（果本已藏於因中，只是顯現出來）</td><td>若果已在因中，等於吃一粒芝麻，肚裡已有整棵芝麻樹，荒謬；若說是以「潛能」形式存在，則「潛能」本身有沒有自性，又落入「生」的悖論</td></tr><tr><td><strong>因中無果</strong>（果從無中冒出）</td><td>若果可以從「無」中產生，任何東西都可以從任何東西中產生（雞蛋可孵出石頭），且「無」本身不能成為任何東西的因</td></tr><tr><td><strong>因中亦有亦無果</strong></td><td>自相矛盾——一物不能同時「有果」又「沒有果」</td></tr><tr><td><strong>因中非有非無果</strong></td><td>等於什麼都沒說，是用玄乎語言迴避問題</td></tr></tbody></table></div>
+<p>四種可能全部走不通，龍樹的結論：因果不是「一個獨立實體產生另一個獨立實體」的線性傳導，而是不固定、互相依存、互相定義的——「因」之所以是因，是因為有果；「果」之所以是果，是因為有因，如同左與右，沒有右就無所謂左。這正是「觀四諦品」「以有空義故，一切法得成」的邏輯前奏：正因為因果沒有自性、不是僵死鐵律，它才能真正運作——若因果有固定自性，果報便是注定的，修行、懺悔、努力都將毫無意義。</p>
+<h3>觀四諦品（第二十四品）——最重要的回應</h3>
+<p>這是中論應對批評（「既然空，因果怎麼成立？」）的核心段落：</p>
+<blockquote><strong>「以有空義故，一切法得成；若無空義者，一切則不成。」</strong></blockquote>
+<p>空性不是否定因果，恰恰相反——<strong>正因為諸法無固定自性（空），才能有因果、有生滅、有修行成就</strong>。如果法有固定自性，就永遠只能是那個固定的狀態，任何變化（包括修行進步、因果輪迴）都無法發生。</p>
+<h3>觀涅槃品（第二十五品）——世間即涅槃</h3>
+<blockquote><strong>「涅槃與世間，無有少分別；世間與涅槃，亦無少分別。」</strong></blockquote>
+<p>這一偈打破「逃離世間才能得涅槃」的思維：苦不在世間本身，而在對世間的「自性見」（執著世間有固定的苦性）。當自性見消除，世間即涅槃。這是「煩惱即菩提」的哲學根據。</p>
+</section>
+<section id="s7"><h2>二諦框架</h2>
+<p>中論的核心思維框架：</p>
+<div class="tbl"><table><thead><tr><th>諦</th><th>梵文</th><th>內容</th><th>功能</th></tr></thead><tbody><tr><td><strong>世俗諦</strong></td><td>saṃvṛti-satya</td><td>世俗層面的慣用真理</td><td>因果、善惡、輪迴、語言概念在此成立</td></tr><tr><td><strong>勝義諦</strong></td><td>paramārtha-satya</td><td>究竟義</td><td>一切法無自性、空</td></tr></tbody></table></div>
+<blockquote>「諸佛依二諦，為眾生說法，一以世俗諦，二第一義諦。」</blockquote>
+<p>二諦不是矛盾：世俗諦依賴勝義諦（因為空性，因果才能成立）；勝義諦依賴世俗諦（只能通過語言和世俗諦來說明勝義）。「不離世俗諦，不得第一義；不得第一義，則不得涅槃。」</p>
+</section>
+<section id="s8"><h2>惡取空的警告</h2>
+<p>龍樹對空性的最嚴厲警告：</p>
+<blockquote><strong>「大聖說空法，為離諸見故；若復見有空，諸佛所不化。」</strong></blockquote>
+<p>「空」是治「執著（見）」的藥，如果服了空藥後反而執著「空」本身，就是<strong>惡取空</strong>——比執著「有」更危險，因為「空」本身看起來像是更高的見地，更難被教化。</p>
+<p>惡取空的症狀：「一切皆空，所以因果也不重要、慈悲也不必要、什麼都無所謂」——這是對空性的誤解，把解藥變成了另一種病。</p>
+</section>
+<section id="s9"><h2>戲論：痛苦的放大器</h2>
+<p>《中論》末幾品點出痛苦最深的根源不是自性見本身，而是「戲論」（梵：<em>prapañca</em>，「概念的增生」）——大腦不停在原始經驗之上疊加標籤、判斷、故事、聯想，並用這些增生物把自己纏死。</p>
+<p>一個無意識的眼神，本是最單純的視覺經驗，戲論介入後被加工成「他在針對我」「他在嘲笑我」的完整劇情，情緒隨之翻湧，而源頭不過是一個眼神。戲論不是痛苦本身，是痛苦的放大器：沒有戲論，疼痛只是疼痛；有了戲論，疼痛被拉長為「為什麼是我」「以後怎麼辦」，把當下的小傷口變成跨越時間的潰瘍。</p>
+<p>龍樹在《中論》結尾偈頌中明言「悉斷一切見」——不是換一個正確觀點取代錯誤觀點，而是看透「觀點」這個遊戲本身，讓戲論寂滅。經文以此定義涅槃：<strong>涅槃不是死後去的地方，而是戲論的徹底熄滅</strong>——聽到一句批評，只是一句批評，不將它增生為「全世界都不愛我」；能夠活在赤裸裸的當下，而非活在大腦編造的連續劇裡。</p>
+<p>戲論的集體爆發，在網路時代有最極端的例證：一句無心的評論被算法推給陌生人、被截圖配上曲解標題二次傳播，每一個轉發者都在原始信息上疊加自己的憤怒與道德優越感，最終眾人攻擊的並非發言者本人，而是集體戲論共同建構出的一個幻影。夫妻間的爭執也常循同一機制：一方因疲憊沉默，另一方戲論啟動（「他是不是不愛我了」），對方戲論隨即反擊（「你又上綱上線」），最初微小的因，經雙方各自的戲論增生，被放大成一場婚姻危機——若有一方能在戲論啟動的瞬間覺察「他只是累了」，衝突便消散於未然。</p>
+</section>
+<section id="s10"><h2>中觀的療癒意涵</h2>
+<h3>自性見是痛苦的根源</h3>
+<p>執著「自性」（固定不變的本質）是所有執著的根源：</p>
+<ul><li>執著「這段感情」的固定性 → 關係改變時痛苦加倍（「我失去了什麼」）</li><li>執著「我的工作/身份」的固定性 → 一旦改變，如世界崩塌</li><li>執著「這個人必須是這樣的」→ 對方一改變就是「背叛」</li></ul>
+<p>自性見讓我們把本來無常流動的東西當成固定實體。龍樹的三段論：</p>
+<blockquote><strong>緣起 → 無自性 → 空</strong><br>一切現象依條件而存在 → 凡依條件的，就沒有獨立自存的自性 → 一切皆空（無自性）</blockquote>
+<h3>桌子的思維實驗</h3>
+<p>宗薩欽哲仁波切的當代演示：把一張桌子拆開——桌腳不是桌子，桌面不是桌子，把所有零件拆開，找不到「桌子」本身。但組合起來，我們說「有一張桌子」——這就是假名安立。</p>
+<p>空性不破功能（桌子確實可以放東西），只破「自性幻覺」（「桌子」這個概念背後有個固定不變的桌子之性）。</p>
+<h3>二諦雙軌人生</h3>
+<p>空性的實際生活應用不是虛無主義：</p>
+<ul><li><strong>世俗諦軌道</strong>：認真工作、盡責任、對待他人有情有義</li><li><strong>勝義諦軌道</strong>：知道這一切都無固定自性，不執著結果，不被失敗徹底擊倒</li></ul>
+<p>不是「知道空了就什麼都不做」，而是「認真做，但不執著做的結果」。「空性是讓人更輕盈、更慈悲的，不是讓人更冷漠、更麻木的。」</p>
+<h3>中觀與現代思想的對應</h3>
+<div class="tbl"><table><thead><tr><th>中觀論題</th><th>現代思想</th></tr></thead><tbody><tr><td>語言遮蔽實相（名言施設的問題）</td><td>維特根斯坦：語言遊戲與不可說</td></tr><tr><td>觀察者影響被觀察對象（認識者與對象的相互依存）</td><td>量子力學：測量問題</td></tr><tr><td>無中心、無固定自性</td><td>丹尼特：多重草稿模型</td></tr></tbody></table></div>
+<p>注意：這些是<strong>結構上的共鳴</strong>，不是說佛陀「預言了」物理學。中觀的目的是解脫，不是科學理論。</p>
+</section>
+<section id="s11"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%BE%8D%E6%A8%B9.html" target="_top">龍樹</a> — 作者</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a> — 概念詳解</li><li><span class="wl">中觀學派</span> — 宗派傳承</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E8%88%AC%E8%8B%A5.html" target="_top">般若</a> — 空性的更早表達</li><li><span class="wl">月稱</span> — 應成派完成者的《明句論》</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%BE%8D%E6%A8%B9%E4%B8%AD%E8%A7%80%E8%88%87%E6%80%A7%E7%A9%BA%E5%94%AF%E5%90%8D%E8%AB%96.html" target="_top">龍樹中觀與性空唯名論</a> — 印順考證：《中論》最著名一偈「眾因緣生法」的三假辨析（「亦為是假名」特指受假）、《中論》八家注釋（含四家瑜伽行派注釋）、蜫勒門阿毘曇門空門三門判教</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>王利杰_龍樹中論-破解2000年的空性迷思-認知覺醒的底層邏輯</li><li>@大乘佛教總覽</li><li>無所求_中論完整解說</li><li>明覺齋主_龍樹菩薩中論精要</li><li>中論_龍樹菩薩用八不中道拆掉你所有認知</li><li>無所求_中觀說一切皆空唯識偏說不空這場千年交鋒到底誰對</li></ul>
+  <div>建立日期：2026-06-17 · 最後更新：2026-09-29</div>
+</footer>
+
+</div>
+</body>
+</html>

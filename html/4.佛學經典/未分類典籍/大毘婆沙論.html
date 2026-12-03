@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大毘婆沙論</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Abhidharma Mahāvibhāṣā Śāstra</p>
+  <h1>大毘婆沙論</h1>
+  <p class="lede">印順推定《大毘婆沙論》集成離西元150年不遠，是迦溼彌羅論師以「章義」為基礎、經三百年論究後，「抑止眾說」「標之銓評」而成的定論性著作，並非古人所傳「四大評家」各自平等表述的產物</p>
+  <div class="tags"><span>大毘婆沙論</span><span>說一切有部</span><span>發智論</span><span>迦膩色迦王</span><span>三世實有</span><span>法救</span><span>妙音</span><span>世友</span><span>覺天</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一句話定位</a></li><li><a href="#s2">一、傳統敘事與印順的史料批判</a></li><li><a href="#s3">二、印順採信的線索：道安〈鞞婆沙序〉三羅漢說</a></li><li><a href="#s4">三、內容體系</a></li><li><a href="#s5">四、歷史地位</a></li><li><a href="#s6">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>一句話定位</h2>
+<p>《大毘婆沙論》（漢譯200卷）是說一切有部對《<strong>發智論</strong>》（迦旃延尼子造）的集體注釋巨著，是說一切有部阿毘達磨學集大成之作——傳統上歸功於貴霜王朝<strong>迦膩色迦一世</strong>召開的「結集」而成書，但印順透過文本內部證據，對這則廣為流傳的敘事提出了嚴謹的史料批判。</p>
+</section>
+<section id="s2"><h2>一、傳統敘事與印順的史料批判</h2>
+<p>玄奘所傳的傳統敘事是：迦膩色迦王與<strong>脇尊者</strong>招集五百賢聖，共同編纂《大毘婆沙論》。印順透過文獻學方法指出，這則敘事禁不起檢驗：</p>
+<ul><li><strong>駁「迦膩色迦王結集」說</strong>：迦王（約在位西元128—150年）信奉有部確為史實，但<strong>《大毘婆沙論》本身的行文明確提到「昔健馱羅國迦膩色迦王」</strong>——「昔」字本身就證明這是造論者對迦王時代的追述，可見造論年代必在迦王之後，而非迦王同時代人的親筆記錄</li><li><strong>駁「五百阿羅漢與五百菩薩、馬鳴潤文」說</strong>（真諦《婆藪槃豆法師傳》所傳）：印順指出，若由《發智論》作者<strong>迦旃延尼子</strong>本人主持編纂注釋自己著作的大會，「是決不可能的」——這則傳說本身在邏輯上就站不住腳</li></ul>
+<p>（這則史料批判與<span class="wl">貴霜帝國</span>條目所整理的「迦膩色迦王結集」傳說張力，是同一套方法論的呼應收錄）</p>
+</section>
+<section id="s3"><h2>二、印順採信的線索：道安〈鞞婆沙序〉三羅漢說</h2>
+<p>印順轉而採信晉代<strong>道安</strong>〈鞞婆沙序〉所說的「<strong>三羅漢</strong>」（尸陀槃尼、達悉、鞞羅尼）解釋《發智論》之說——「尸陀最折中焉」對應僧伽跋澄所譯《阿毘曇鞞婆沙》，達悉可能即是《大毘婆沙論》的實際編集者。</p>
+<p>印順的正面推定：《大毘婆沙論》集成的年代<strong>離西元150年不遠</strong>，其性質是迦溼彌羅論師以既有的「章義」為基礎，經過長達三百年的論究積累後，「<strong>抑止眾說</strong>」「<strong>標之銓評</strong>」而成的一部<strong>定論性著作</strong>——並非古人所傳「四大評家各自平等表述」那樣的集體會議記錄，而更像是一套經過長期學術傳承後、由編集者裁定正統立場的權威文獻。</p>
+</section>
+<section id="s4"><h2>三、內容體系</h2>
+<h3>三世實有四家說</h3>
+<p>《大毘婆沙論》記載四大論師對「三世實有」提出的四種不同解說方式：</p>
+<div class="tbl"><table><thead><tr><th>論師</th><th>學說</th><th>內容</th></tr></thead><tbody><tr><td><strong>法救</strong></td><td>類異說</td><td>未來類／現在類／過去類三世不同類性</td></tr><tr><td><strong>妙音</strong></td><td>相異說</td><td>一一法有三世相</td></tr><tr><td><strong>世友</strong></td><td>位異說</td><td>依作用起未起、滅未滅分三世，法體無差別</td></tr><tr><td><strong>覺天</strong></td><td>待異說</td><td>依相待——「待前名過去，待後名未來，俱待名現在」</td></tr></tbody></table></div>
+<p><strong>《大毘婆沙論》評定世友「位異」說「最為合理」</strong>，這也是後世說一切有部的正宗立場。</p>
+<h3>十二緣起四種與二諦四家說</h3>
+<p>《大毘婆沙論》另記載有部對十二緣起的四種解釋（剎那緣起、連縛緣起、分位緣起、遠續緣起，其中連縛緣起受讚為「了義」「勝義」說），以及二諦四家說（最終以「四諦事為世俗、十六行相為勝義」為毘婆沙師自宗的「事理二諦」本義）——完整考證見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%A4%A7%E4%B9%98%E6%99%82%E4%BB%A3%E4%B9%8B%E8%81%B2%E8%81%9E%E5%AD%B8%E6%B4%BE.html" target="_top">大乘時代之聲聞學派</a>。</p>
+</section>
+<section id="s5"><h2>四、歷史地位</h2>
+<p>《大毘婆沙論》是說一切有部阿毘達磨學的集大成之作，也是<strong>西方系精簡化論書系譜</strong>（甘露味論→心論→心論經→雜心論→<a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E4%BF%B1%E8%88%8D%E8%AB%96.html" target="_top">俱舍論</a>）的思想源頭——世親《俱舍論》正是站在對《大毘婆沙論》既繼承又批判的立場上寫成。玄奘西行求法的核心動機之一，正是為了取得並精確理解這部卷帙浩繁的說一切有部根本論典。</p>
+</section>
+<section id="s6"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E4%B8%96%E8%A6%AA.html" target="_top">世親</a> — 《俱舍論》作者，對《大毘婆沙論》既繼承又批判的關鍵人物</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E4%BF%B1%E8%88%8D%E8%AB%96.html" target="_top">俱舍論</a> — 站在《大毘婆沙論》基礎上、卻「隨順經部」的折中之作</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%98%BF%E6%AF%98%E9%81%94%E7%A3%A8.html" target="_top">阿毘達磨</a> — 論藏典籍總覽，五大論題精確定義</li><li><span class="wl">說一切有部</span> — 《大毘婆沙論》所屬部派的教義整體框架</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%A4%A7%E4%B9%98%E6%99%82%E4%BB%A3%E4%B9%8B%E8%81%B2%E8%81%9E%E5%AD%B8%E6%B4%BE.html" target="_top">大乘時代之聲聞學派</a> — 印順考證：《大毘婆沙論》集成史完整批判論證、三世實有四家說精確區分</li><li><span class="wl">貴霜帝國</span> — 迦膩色迦一世政治背景，與「迦膩色迦王結集」傳說史料批判的呼應收錄</li><li><span class="wl">犍陀羅國</span> — 「昔健馱羅國迦膩色迦王」一語所指涉的地理位置</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>大乘時代之聲聞學派</li><li>阿毘達磨</li><li>貴霜帝國</li><li>說一切有部</li></ul>
+  <div>建立日期：2026-07-30 · 最後更新：2026-07-30</div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大唐西域記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Great Tang Records on the Western Regions · 玄奘</p>
+  <h1>大唐西域記</h1>
+  <p class="lede">《大唐西域記》（<em>Da Tang Xiyu Ji</em>）是唐代高僧<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%8E%84%E5%A5%98.html" target="_top">玄奘</a>口述、弟子<strong>辯機</strong>筆錄的西域地理著作，成書於貞觀二十年（646年），共十二卷，記述玄奘西行途中所經一百三十八個國家的地理、風土、政治、宗教與歷史。它既是一部政治報告，也是七世紀中亞與南亞最重要的第一手文獻。</p>
+  <div class="tags"><span>大唐西域記</span><span>玄奘</span><span>辯機</span><span>西域</span><span>那爛陀寺</span><span>犍陀羅</span><span>考古學</span><span>地理志</span><span>唐太宗</span><span>瑜伽師地論</span><span>釋迦牟尼名稱起源</span><span>犍陀羅藝術</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一、成書背景</a></li><li><a href="#s2">二、體例與格式</a></li><li><a href="#s3">三、學術價值：現代考古的奠基文獻</a></li><li><a href="#s4">四、那爛陀寺的記載</a></li><li><a href="#s5">五、玄奘在印度的聲望：大乘天</a></li><li><a href="#s6">六、犍陀羅的記載</a></li><li><a href="#s7">七、玄奘西行的核心目的：解決空有之爭</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>一、成書背景</h2>
+<h3>太宗的政治任務</h3>
+<p>玄奘於貞觀十九年（645年）回到長安，帶回梵文佛典六百五十七部。唐太宗對佛典本身並不特別感興趣，更在意的是西域的地理與國情——這關係到他作為「天可汗」的戰略佈局。他要求玄奘整理一份報告：</p>
+<blockquote>「你這一路上經歷了什麼地方？去了哪些國家？有什麼樣的風土人情？他們的政治制度什麼樣？」</blockquote>
+<p><strong>《大唐西域記》就等於是玄奘交給皇帝的地理與政情考察報告。</strong></p>
+<h3>辯機的悲劇</h3>
+<p>記錄工作由玄奘的得意弟子<strong>辯機</strong>執筆。辯機英俊聰明，是一位天才僧侶。然而傳說他與唐太宗第十九女<strong>高陽公主</strong>私通，觸怒皇帝，最終被腰斬，英年早逝。</p>
+</section>
+<section id="s2"><h2>二、體例與格式</h2>
+<p>《大唐西域記》的寫法高度系統化，每個國家按固定格式報告：</p>
+<div class="tbl"><table><thead><tr><th>欄目</th><th>內容</th></tr></thead><tbody><tr><td>國土大小</td><td>東西南北方位與里程</td></tr><tr><td>都城位置</td><td>城市名稱與周長</td></tr><tr><td>氣候物產</td><td>農業、商業情況</td></tr><tr><td>風土人情</td><td>服飾、習俗、語言</td></tr><tr><td>國王背景</td><td>政治制度、宗教信仰演變</td></tr><tr><td>佛法現況</td><td>僧院、塔寺數量、僧眾人數</td></tr></tbody></table></div>
+<p>文字簡要而確實，格局完整——梁文道比喻：「就像一個地理筆記。」</p>
+</section>
+<section id="s3"><h2>三、學術價值：現代考古的奠基文獻</h2>
+<p>《大唐西域記》最重大的學術貢獻，是在一千多年後成為<strong>十九世紀現代印度考古學的基礎文獻</strong>。</p>
+<p>印度缺乏系統史書，古代紀年往往混入神話傳說。英國統治印度期間，學者試圖重建印度古史，最能依靠的就是這本書：</p>
+<div class="tbl"><table><thead><tr><th>學者</th><th>國籍</th><th>主要成就</th></tr></thead><tbody><tr><td><strong>亞歷山大·康寧漢</strong>（Alexander Cunningham）</td><td>英國</td><td>依《大唐西域記》逐一挖掘佛陀出生、弘法、涅槃地點；找出那爛陀寺、阿育王諸多遺址。被稱為「<strong>印度現代考古學奠基人</strong>」</td></tr><tr><td><strong>傅歇爾</strong>（Foucher）</td><td>法國</td><td>在今巴基斯坦與阿富汗挖掘，發現偉大的<strong><span class="wl">犍陀羅</span>文明</strong>與犍陀羅藝術</td></tr><tr><td><strong>斯坦因</strong>（Aurel Stein）</td><td>英匈</td><td>沿絲路西行東來，在敦煌瓜州一帶考古，依此書確定遺址位置</td></tr></tbody></table></div>
+<blockquote><strong>印度許多古史的紀年，就是靠《大唐西域記》才得以確定。</strong><br>如果問今天的印度人「最熟悉的中國人是誰」，答案幾乎必定是玄奘（Xuanzang）。</blockquote>
+</section>
+<section id="s4"><h2>四、那爛陀寺的記載</h2>
+<p>那爛陀寺（Nālandā）是玄奘留學五年的地方，也是七世紀整個亞洲規模最大的高等學府：</p>
+<div class="tbl"><table><thead><tr><th>規模</th><th>內容</th></tr></thead><tbody><tr><td>藏書</td><td>九百萬卷</td></tr><tr><td>學生</td><td>常態數千人，高峰上萬</td></tr><tr><td>課程</td><td>大小乘佛學 + 邏輯、語言學、天文學、醫藥學</td></tr><tr><td>學生來源</td><td>印度本土 + 中國、日本、新羅、阿富汗、巴基斯坦、印尼、斯里蘭卡、<strong>土耳其</strong></td></tr></tbody></table></div>
+<p>玄奘師事住持<strong>戒賢法師</strong>——戒賢時已一百零六歲，是護法的弟子，最精通《瑜伽師地論》。玄奘聽講一年六個月才「摸懂一半」，又連聽三遍方才全部搞通。</p>
+</section>
+<section id="s5"><h2>五、玄奘在印度的聲望：大乘天</h2>
+<p>玄奘在那爛陀寺能精通超過一百部梵文典籍——全寺有此資格者不過十人。他的辯才使他在多場學術論辯中勝過印度著名學者。</p>
+<p>印度人為玄奘封了兩個尊號：</p>
+<ul><li><strong>大乘天</strong>（<em>Mahāyānadeva</em>）</li><li><strong>解脫天</strong>（<em>Mokṣadeva</em>）</li></ul>
+<p>幾十年後，義淨法師取海路西行到那爛陀寺，在寺附近的壁畫上仍然看得到玄奘的畫像——說明玄奘在世時就已被印度佛教界尊敬到供奉畫像。</p>
+</section>
+<section id="s6"><h2>六、犍陀羅的記載</h2>
+<p>《大唐西域記》記錄了玄奘眼中的犍陀羅（今巴基斯坦白沙瓦一帶）：</p>
+<blockquote>「犍陀羅國東西千餘里，南北八百餘里，東臨信度河，國大都城號布色羯邏伐底，周四十餘里……僧伽羅十餘所，摧殘廢荒，蕭條諸窣堵波……」</blockquote>
+<p>曾經佛法興旺的犍陀羅，七世紀時已徹底衰敗。許多居民改信婆羅門教、印度教，甚至景教（聶斯托利派基督教）。</p>
+<h3>犍陀羅的歷史重要性</h3>
+<p>犍陀羅文明具有多重世界史意義——它是希臘、西亞、印度與佛教文明的交匯點：</p>
+<p><strong>1. 希臘統治的遺留</strong><br>亞歷山大大帝東征到達印度北部（遭遇象軍而止），在犍陀羅一帶留下大量希臘移民。他們建立獨立政權，希臘文化在此深深扎根。</p>
+<p><strong>2. 犍陀羅語：耶穌的語言也在這裡留下痕跡</strong><br>犍陀羅語混合了希臘影響與<strong>阿拉姆字母</strong>（Aramaic）——阿拉姆語也是耶穌基督在以色列所使用的語言。一個在以色列流行的字母系統，居然也出現在今天的巴基斯坦，正是文明交匯的見證。</p>
+<p><strong>3. 「釋迦牟尼」名稱的起源</strong></p>
+<div class="tbl"><table><thead><tr><th>稱號</th><th>出現於</th><th>說明</th></tr></thead><tbody><tr><td>喬達摩（Gotama）</td><td>最早巴利文典</td><td>佛陀本名</td></tr><tr><td>佛陀（Buddha）</td><td>早期文獻</td><td>尊稱，「覺悟者」</td></tr><tr><td><strong>釋迦牟尼</strong></td><td><strong>犍陀羅語（最早）</strong></td><td>「牟尼」= 聖人；「釋迦」可能指<strong>塞族</strong>（Saka，斯基泰人），而非「釋迦族」</td></tr></tbody></table></div>
+<p>最早的巴利文典、阿育王柱上都沒有「釋迦牟尼」四字。此稱號首見於犍陀羅語，學者推測「釋迦」指的是曾統治犍陀羅的塞族游牧民族（斯基泰人 Scythians），而非釋迦族。</p>
+<p><strong>4. 第一尊佛像的誕生：犍陀羅藝術</strong></p>
+<ul><li>早期佛教<strong>反對偶像崇拜</strong>，以菩提樹或佛足印象徵佛陀</li><li>大乘佛教興起後始為佛陀塑像，<strong>第一尊佛像就誕生在犍陀羅</strong></li><li>信奉佛教的希臘後裔按希臘羅馬雕塑傳統（阿波羅型俊美臉孔）融合印度元素，創造出<strong>犍陀羅藝術</strong></li><li>犍陀羅佛像影響後來整個中亞、東亞的佛像風格</li></ul>
+</section>
+<section id="s7"><h2>七、玄奘西行的核心目的：解決空有之爭</h2>
+<p>《大唐西域記》是政治報告，但玄奘西行的最深動機是解決中國佛教界的哲學困境——<strong>空有二宗之爭</strong>（唯識與中觀的爭論）：</p>
+<div class="tbl"><table><thead><tr><th>流派</th><th>又稱</th><th>創始</th><th>核心問題</th></tr></thead><tbody><tr><td><strong>中觀</strong>（空宗）</td><td>般若系</td><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%BE%8D%E6%A8%B9.html" target="_top">龍樹</a></td><td>萬法緣起，皆無自性→一切皆「空」；但若一切皆空，輪迴的主體是誰？</td></tr><tr><td><strong>唯識</strong>（有宗）</td><td>唯識系</td><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%84%A1%E8%91%97.html" target="_top">無著</a></td><td>為解釋「輪迴如何可能」，建立阿賴耶識（種子識）等「有」的架構</td></tr></tbody></table></div>
+<p>兩派先後傳入中國，舊有翻譯零碎、相互矛盾，造成混淆。玄奘的雙重目的：</p>
+<ol><li>找回印度原典（核心是《<strong>瑜伽師地論</strong>》——據說能貫穿所有爭論）</li><li>理解各派爭論的歷史脈絡，嘗試統一佛教哲學基礎</li></ol>
+<h3>《瑜伽師地論》的名義解析</h3>
+<div class="tbl"><table><thead><tr><th>詞彙</th><th>梵文</th><th>含義</th></tr></thead><tbody><tr><td>瑜伽</td><td><em>yoga</em></td><td>修行；修行者與境界「相應」（不只是現代的瑜伽體操）</td></tr><tr><td>瑜伽師</td><td><em>yogācāra</em></td><td>能學懂並教導此法的老師（= 阿闍梨 <em>ācārya</em>）</td></tr><tr><td>地</td><td><em>bhūmi</em></td><td>境界、層次</td></tr></tbody></table></div>
+<p>《瑜伽師地論》描述修行者從最基礎到涅槃的每一個層次——佛教精神轉化的<strong>完整修行地圖</strong>，試圖貫穿所有印度佛教理論。</p>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%8E%84%E5%A5%98.html" target="_top">玄奘</a> — 作者；偷渡出境、大乘天稱號、翻譯事業、法相宗</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a> — 玄奘傳回的核心思想；法相宗在中國三代而絕</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a> — 空有之爭的「空宗」一方（龍樹）</li><li><span class="wl">說一切有部</span> — 阿毘達磨體系；玄奘在印度重新翻譯論典</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%98%BF%E6%AF%98%E9%81%94%E7%A3%A8.html" target="_top">阿毘達磨</a> — 玄奘翻譯的發智論、大毘婆沙論等</li><li><span class="wl">那爛陀寺</span> — 獨立術語條目：本書記載的創建傳說、康寧漢據此挖掘出遺址的近代考古學意義</li><li><span class="wl">戒日王朝</span> — 獨立史地條目：玄奘所親歷的政治背景，曲女城辯論大會、缽羅耶伽無遮大施的完整脈絡</li><li><span class="wl">莫高窟</span>、<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%95%A6%E7%85%8C%E8%97%8F%E7%B6%93%E6%B4%9E.html" target="_top">敦煌藏經洞</a> — 玄奘取經東返情景見於敦煌第103窟壁畫；敦煌文書與唐代西行求法史的交會</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>梁文道_大唐西域記</li></ul>
+  <div>建立日期：2026-06-23 · 最後更新：2026-06-23</div>
+</footer>
+
+</div>
+</body>
+</html>

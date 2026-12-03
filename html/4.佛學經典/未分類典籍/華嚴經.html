@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華嚴經</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Avataṃsaka Sūtra</p>
+  <h1>華嚴經</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>華嚴經</span><span>法界緣起</span><span>因陀羅網</span><span>事事無礙</span><span>四法界</span><span>普賢行</span><span>大乘</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">說法背景</a></li><li><a href="#s3">判教位置的思想史脈絡：從「破立見統」到「沒有彼岸」</a></li><li><a href="#s4">核心思想：法界緣起</a></li><li><a href="#s5">十玄門：理解法界實相的十種角度</a></li><li><a href="#s6">善財童子五十三參：入法界品</a></li><li><a href="#s7">普賢十大願王</a></li><li><a href="#s8">修行觀：普賢行</a></li><li><a href="#s9">與現代科學的對應</a></li><li><a href="#s10">在佛學脈絡中的位置</a></li><li><a href="#s11">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>梵文名</td><td>Avataṃsakasūtra（大方廣佛華嚴經）</td></tr><tr><td>漢譯版本</td><td>東晉·佛陀跋陀羅（60卷）；唐·實叉難陀（80卷）</td></tr><tr><td>地位</td><td>被稱為「佛學哲學的珠穆朗瑪峰」</td></tr><tr><td>判教地位</td><td>天台五時判教之「華嚴時」；醍醐灌頂最初之說法</td></tr><tr><td>相關宗派</td><td><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E8%8F%AF%E5%9A%B4%E5%AE%97.html" target="_top">華嚴宗</a>（法藏大師集大成）</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>說法背景</h2>
+<p>佛陀在菩提樹下覺悟後，<strong>前 21 天</strong>（三個七天）並未立即對大眾說法，而是進入極深禪定，直接宣說自己覺悟的最完整宇宙真相。</p>
+<ul><li>聽眾不是普通人，而是已有極高修為的<strong>大菩薩</strong></li><li>普通人聽《華嚴經》如同天書，這是為何佛陀此後 40 餘年仍需講授阿含、方等、般若——都是在為《華嚴》打基礎</li><li>相當於「最終版本」在第一天就說出，剩下的歲月都是從簡到繁的補充鋪墊</li></ul>
+</section>
+<section id="s3"><h2>判教位置的思想史脈絡：從「破立見統」到「沒有彼岸」</h2>
+<p>大乘佛教在印度的展開，可以看成四步接力：<strong>般若經破</strong>（一切概念、一切分別全部打碎，核心是空）→<strong>龍樹證</strong>（中觀把空推到邏輯極限，連空本身也不可執著）→<strong>唯識立</strong>（無著、世親在空的廢墟上重新建設，八識結構說明萬法如何變現）→<strong>法華統</strong>（會三歸一，宣布三乘其實是一乘）。四步走完，大乘的哲學骨架已經完整，但有一個問題始終懸著：這四部經論全都在「講道理」——般若講空的道理、龍樹證空的邏輯、唯識講心識運作的道理、法華講眾生成佛的道理——當所有道理都講完之後，「這個世界到底長什麼樣」仍然沒有被直接展示。前面的經典都在畫地圖，《華嚴經》做的是另一件事：<strong>把窗簾拉開，直接呈現佛眼中的世界</strong>。</p>
+<p>這個位置差異還有更深一層：般若、中觀、唯識、法華都承認一個共同前提——你現在還在「此岸」，需要修行、需要理解，才能到達「彼岸」。《華嚴經》把這個前提取消了，它說<strong>沒有彼岸</strong>：你此刻站著的地方就是法界，你呼吸的這口氣、你面前這個人、你正在經歷的這件事，每一個都已經是整體，不需要到達任何地方，因為從來沒有離開過。天台判教把《華嚴》放在五時之首（佛陀開悟後最先說的內容），從這個角度看不是因為它最難懂，而是因為它描述的不是修行路上的某個階段，而是修行完成之後（或者說一直都在）看到的景象。</p>
+<blockquote>格局變大，不等於離佛陀更近，有時候恰恰相反——《華嚴經》把一粒灰塵裡放進大千世界，這種宏大視野若真能體證，是終極自由；但若只在概念上接受，就成了另一種更精緻的執著：嘴上說一切圓融無礙，心裡可能依然分得清錢多錢少。佛陀在鹿野苑對五個人說的那幾句最簡單的話——苦是什麼？苦從哪來？苦能不能滅？怎麼滅？——始終是校準點：能不能在四聖諦裡安住，決定了讀《華嚴經》時是在看見，還是在做夢。</blockquote>
+</section>
+<section id="s4"><h2>核心思想：法界緣起</h2>
+<h3>法藏的鏡屋演示</h3>
+<p>法界緣起最直觀的說明，來自華嚴宗實際創立者法藏對武則天的一次示範：法藏找了一間房間，四面牆壁、天花板、地板全裝上鏡子，房間正中放一尊佛像，旁邊點一支蠟燭。武則天走進去，四面八方全是佛像，鏡子映著鏡子，像中有像，層層疊套沒有盡頭——每一面鏡子裡，不只有一尊佛像，而是有所有其他鏡子映出的所有佛像，每一個局部都包含了全體。這不是一個光學遊戲的比喻，法藏要讓武則天看到的是：你以為自己在看佛像，其實佛像就是你；你以為自己在看宇宙，其實你就是宇宙在你這個位置上的完整運行。</p>
+<h3>什麼是法界緣起？</h3>
+<p>「法界緣起」（dharmadhātu-pratītyasamutpāda）是將「緣起」推至極致的宇宙觀：</p>
+<blockquote>宇宙中<strong>沒有任何一個孤立的點</strong>。每一個存在都與所有其他存在互為條件、互相映照。</blockquote>
+<p>這比一般緣起更進一步：不只說萬物相依而起，而是說每一事物都<strong>完整包含</strong>所有其他事物的訊息。</p>
+<h3>因陀羅網：重重無盡的比喻</h3>
+<p>《華嚴經》用「<strong>因陀羅網</strong>」（Indra's Net）闡明法界緣起：</p>
+<blockquote>想像有一張無限大的網，涵蓋整個宇宙。每一個交叉點上都掛著一顆磨得極光的寶珠。每一顆珠子都映照著網上所有其他珠子的樣子。而那些映像本身也各自帶著整張網的縮影。</blockquote>
+<p>這形成<strong>重重無盡</strong>的結構：</p>
+<ul><li>你中有我，我中有你</li><li>任何一個局部都包含整體的全部訊息</li></ul>
+<p>現代對應：<strong>全息理論</strong>——全息圖的每一個碎片都包含整幅畫像的完整訊息。</p>
+<h3>因陀羅網與法界緣起的分野：資訊等價與規則等價</h3>
+<p>因陀羅網和法界緣起常被當成同一件事的兩種說法，但仔細分辨，兩者描述的是不同層次的關係。因陀羅網講的是一種「投影」關係——就像全息照片，撕碎成任何一片，都能重建出完整圖像的<strong>訊息</strong>，訊息是完整的，但終究是影子；珠子與珠子之間，是<strong>你和宇宙共享同一份資料</strong>。法界緣起說的更多：不是每個局部在「映照」整體，而是每個局部在「運行」整體——<strong>你和宇宙共享的是同一套源代碼</strong>，而不只是同一份資料。</p>
+<p>一個具體的比喻：人體有幾十萬億個細胞，幾乎每一個細胞的細胞核裡，都裝著完整的基因組——不是基因組的縮影或投影，是完完整整的一套，決定眼睛顏色的那條代碼，也老老實實地在腳趾甲的細胞裡。皮膚細胞和神經細胞外觀天差地別，但運行的是同一套基因代碼，之所以長得不同，是因為各自讀取了代碼的不同部分。同一套規則，在不同條件下表達成不同形態——這正是法界緣起的意思：不是花與星系之間有一條看不見的線把它們連起來，而是花與星系本來就是同一段代碼在不同尺度上的運行結果。一個是<strong>資訊的等價</strong>，一個是<strong>規則的等價</strong>，這是根本區別。</p>
+<h3>四法界</h3>
+<div class="tbl"><table><thead><tr><th>法界</th><th>內涵</th><th>修行層次</th></tr></thead><tbody><tr><td><strong>事法界</strong></td><td>紛繁複雜的物質現象世界</td><td>日常認知</td></tr><tr><td><strong>理法界</strong></td><td>現象背後的規律、空性</td><td>般若中觀的成就</td></tr><tr><td><strong>理事無礙法界</strong></td><td>物質與規律是一回事（色不異空）</td><td>大多數修行者的頂點</td></tr><tr><td><strong>事事無礙法界</strong></td><td>物質與物質之間也直接相通</td><td>《華嚴》境界</td></tr></tbody></table></div>
+<p>「事事無礙法界」是《華嚴》獨有的最高境界。</p>
+<blockquote>「一微塵中入三昧，成就一切微塵定。」——一顆微塵中，完整保存整個大千世界的運作。</blockquote>
+<p>四層法界像四副不同的眼鏡，戴上不同的那一副，看到的世界完全不同：停在「事法界」是正常的起點，不是缺陷；進到「理法界」，代價往往是暫時看不見「事」了，就像學了物理之後看彩虹，第一反應是光的折射而不是美；到「理事無礙法界」，兩者不再互斥——看著彩虹，既看到美，也看到折射；看著一個人，既看到他的喜怒哀樂，也看到這些情緒背後緣起生滅的過程。最容易被誤解的是「事事無礙法界」：它說的不是萬物之間有某種神秘感應，而是更樸素的一件事——萬物之所以看起來不同，只是因為觀察的尺度不同，換一個尺度看，同一套法界結構原封不動地出現在每一個現象裡。「事事無礙」不是說障礙消失了，是說障礙從來就不存在。</p>
+</section>
+<section id="s5"><h2>十玄門：理解法界實相的十種角度</h2>
+<p>《華嚴經》另立一組「十玄門」，描述事事無礙法界的具體運作方式，其中三門最具顛覆性：</p>
+<div class="tbl"><table><thead><tr><th>玄門</th><th>內涵</th><th>現代對應</th></tr></thead><tbody><tr><td><strong>同時具足相應門</strong></td><td>因與果不是時間軸上先後排列，而是同時具足；就像浪花所需的一切條件（水溫、風向、地形、引力）在其生起的瞬間已全部同時到位，浪花從未被「產生」，只是從大海裡顯現出來</td><td>命運不是一條單向因果鏈，而是一張網——此刻的狀態同時包含了所有的過去與未來</td></tr><tr><td><strong>廣狹自在無礙門</strong></td><td>極大與極小之間沒有矛盾，可以把整個銀河系裝進一粒芝麻，芝麻不會變大，銀河系也不會變小</td><td>超大質量黑洞可被壓縮至一個體積無限小、密度無限大的奇點——極廣與極狹在奇點上無分別</td></tr><tr><td><strong>一多相容不同門</strong></td><td>一與多、個體與整體可以互相包含：一個人走出去看似是一個個體，但他身上帶著整個家族、民族、人類演化的全部信息；反過來，全人類的信息也濃縮在他一人身上</td><td>你既是獨立個體，也是全體的「全息縮影」——可以像個體一樣生活選擇，卻永遠不需要感到孤獨</td></tr></tbody></table></div>
+</section>
+<section id="s6"><h2>善財童子五十三參：入法界品</h2>
+<p>理論講完之後，《華嚴經》給出了一套可操作的行動路線圖——「善財童子五十三參」，出自全經篇幅最長的一品〈入法界品〉。</p>
+<p>善財童子自幼心懷疑問：宇宙的真相是什麼？活著的意義是什麼？他求教於文殊菩薩，文殊菩薩沒有給出標準答案，而是說：「你要去參訪善知識，答案不在我這裡，散落在全宇宙的每個角落，你要親自走一走、看一看、問一問，每個人都會給你一把鑰匙，但門要你自己開。」</p>
+<p>善財因此踏上參訪五十三位善知識的旅程，這份「老師名單」極具顛覆性：既有菩薩、比丘，也有商人、水手、法官、數學家、慈善家、妓女、屠夫、外道修行者，甚至一位暴君。佛陀藉此宣告一個教育理念：<strong>真理不在特定的服裝、身份、職業裡，而遍佈於法界每一個角落</strong>——重點不在教導者做什麼，而在求道者能否從所有生命接觸中提煉出最純粹的智慧。</p>
+<p>善財每參訪完一位善知識，畢恭畢敬頂禮致謝後即刻轉身前往下一位，不論對方交付的東西多麼珍貴、所在之地多麼美好都不逗留。文殊菩薩最初交給他的心法是：求道者最大的敵人不是無知，而是「以為已經知道了」——以為看到了最美的風景而停下，那風景就成了墳墓；以為達到了最高境界而坐下享受，那境界就成了牢籠。</p>
+<p>旅程的終點是第五十三位善知識——<strong>普賢菩薩</strong>。若說文殊菩薩代表智慧與理論，普賢菩薩則代表行動、實踐與願力，是把知識轉化為行動的「轉換器」。普賢菩薩讓善財進入「普賢三昧」，親見普賢菩薩身上每一個毛孔都湧出無量光明，每道光明中含無量世界，每個世界中有無量眾生各自走向覺悟——菩薩由此不再是被膜拜的偶像，而是一個以整個法界為工作台、以無量眾生為畢生項目的「宇宙級實幹家」。</p>
+</section>
+<section id="s7"><h2>普賢十大願王</h2>
+<p>善財在普賢三昧中當即發下十大誓願，其中「眾生無盡，我願無盡」流傳最廣。這十願是《華嚴經》從雲端落地的最後一級台階：</p>
+<div class="tbl"><table><thead><tr><th>大願</th><th>現代詮釋</th></tr></thead><tbody><tr><td><strong>禮敬諸佛</strong></td><td>一切眾生皆是「未來佛」——看見每個人（包括讓自己憎惡的人）內心那顆尚未覺醒的佛性，是最高級的認知訓練，而非單純拜佛像</td></tr><tr><td><strong>稱讚如來</strong></td><td>在宇宙中只關注、只放大真實美好光明的頻率，越稱讚光明，自己的世界就越光明</td></tr><tr><td><strong>廣修供養</strong></td><td>一個微笑、一份認真完成的工作、蹲下聽孩子把話說完，都是供養——讓自己的存在成為他人的禮物</td></tr><tr><td><strong>隨喜功德</strong></td><td>看見他人成就時發自內心替其高興，其功德與親自成就等同——因為法界一體，沒有「你的成功」與「我的成功」的割裂；嫉妒是把自己與法界割裂，隨喜則是瞬間接通法界，讓兩人的光芒融為一體</td></tr></tbody></table></div>
+<p>普賢菩薩最後帶領善財與在場菩薩進行總結性冥想「普賢行願」：將整個宇宙（過去現在未來、一切空間時間生命）濃縮為一點，置於心中，發願「我在每個當下都為整個宇宙的福祉而行動；我的每一次呼吸都是法界的供養」——這是全經的最終落點：不是讓人成為避世的逃離者，而是成為法界的超級連結者與永不停歇的行動者。</p>
+</section>
+<section id="s8"><h2>修行觀：普賢行</h2>
+<p>《華嚴經》的修行稱「<strong>普賢行</strong>」（Samantabhadra-caryā）：</p>
+<ul><li>不是去「哪裡」取得什麼</li><li>而是<strong>就在此時此刻</strong>，以整體的、互惠的、無礙的眼光看待世界</li><li>理解到自己和他人、環境都是因陀羅網上互相映照的珠子後，慈悲心成為<strong>邏輯必然</strong>，而非道德要求</li></ul>
+<blockquote>傷害他人就是傷害映射在對方珠子裡的自己；幫助別人就是美化自己珠子裡的影像。</blockquote>
+<h3>冥想中的自相似驗證：改變一個參數</h3>
+<p>法界緣起「規則自我複製」的特性，不必訴諸信仰，在冥想觀察裡就能驗證：不管念頭的內容是什麼——晚飯吃什麼、或一個哲學問題——它生滅的<strong>節奏</strong>都一樣：起來、停一會、滅掉、再起來。情緒也是同一套節拍：來、停一陣、走。再放大看，一段關係的開始、升溫、冷卻、結束，跟一個念頭的升起、流變、消亡，結構上驚人地一致——內容千變萬化，運行的規則不變。佛學把這個反覆運行的模式叫「輪迴」，把產生模式的那顆東西叫「種子」，把一遍遍種下去的過程叫「熏習」；不需要相信前世今生，只要誠實觀察自己的行為模式就能發現：十年前在一段關係裡犯的錯，和今天在另一段關係裡犯的錯，放大了看結構相同，不是因為不長記性，而是同一套規則在生成反應，種子沒變，果自然不變。</p>
+<p>這正是法界緣起落到修行上最重要的推論：如果每一個局部都在運行同一套規則，就不需要改變一切，只需要改變規則裡的一個參數——對一個念頭的態度鬆動了，對所有念頭的態度就會跟著鬆動，因為它們跑的是同一條規則。「一即一切」落到修行上，意思就是：<strong>改變一，就改變一切</strong>。</p>
+</section>
+<section id="s9"><h2>與現代科學的對應</h2>
+<div class="tbl"><table><thead><tr><th>華嚴概念</th><th>現代對應</th></tr></thead><tbody><tr><td>因陀羅網</td><td>全息理論（全息圖每碎片含完整訊息，屬「資訊等價」）</td></tr><tr><td>法界緣起</td><td>基因組類比（每個細胞核都裝著完整基因組，只是各自讀取不同部分，屬「規則等價」）；分散式神經科學（大腦沒有中央處理器，各腦區共享同一套底層資訊處理規則、自發整合出統一體驗）</td></tr><tr><td>事事無礙</td><td>量子糾纏（跨越時空的瞬間感應）</td></tr><tr><td>一即一切</td><td>分形幾何（樹枝分叉、河流水系、葉脈紋路共享同一條生成規則，每局部呈現整體結構）</td></tr><tr><td>法界緣起</td><td>大語言模型的向量空間（每token映射整個分布）</td></tr></tbody></table></div>
+<p>大語言模型的<strong>注意力機制</strong>（Attention Mechanism）讓模型在處理當下訊息時，同時關注所有上下文相關點——可視為一種低配版的「華嚴境界」。</p>
+</section>
+<section id="s10"><h2>在佛學脈絡中的位置</h2>
+<ul><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E9%87%91%E5%89%9B%E7%B6%93.html" target="_top">金剛經</a>講「不執著」；<a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E5%BF%83%E7%B6%93%E8%88%87%E5%A4%A7%E8%88%AC%E8%8B%A5%E7%B6%93.html" target="_top">心經與大般若經</a>講「空」；<a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E8%A7%A3%E6%B7%B1%E5%AF%86%E7%B6%93.html" target="_top">解深密經</a>講「意識架構」——這些在《華嚴經》面前都是「通往皇宮的小路」，《華嚴》直接展示整座皇宮全景</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E6%B3%95%E8%8F%AF%E7%B6%93.html" target="_top">法華經</a>從「元敘事」角度說明為何需要各種方便；《華嚴》從宇宙觀角度直接呈現終極實相</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a>、<span class="wl">中觀學派</span>、<a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a>在<a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E8%8F%AF%E5%9A%B4%E5%AE%97.html" target="_top">華嚴宗</a>的詮釋架構中被整合為一</li><li>一個尚未定論的猜想：若阿賴耶識是那套在個人身上運行的規則（種子的關係網絡即法界緣起的結構），如來藏或許就是那套規則尚未被種子扭曲之前「本來的樣子」，修行也許就是讓規則回到原初狀態——王利杰明言這只是「補一個角度」，「還在想，不敢說想清楚了」，故僅作為開放性問題記錄於此，留待<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a>、<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a>日後深化</li></ul>
+</section>
+<section id="s11"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%8F%AF%E5%9A%B4%E6%B3%95%E9%96%80.html" target="_top">華嚴法門</a> — 印順的文獻學考證：《華嚴經》三階段集成史、毘盧遮那佛觀的部派淵源、十住與十地兩套行位系統的演化、善財南參的地理原型、普賢行願的源流</li><li><span class="wl">大乘佛教</span> — 宗派脈絡</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E6%B3%95%E8%8F%AF%E7%B6%93.html" target="_top">法華經</a> — 同層次的「元敘事」經典</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a> — 法界緣起與如來藏的交涉</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a> — 理法界的相關概念</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 唯識與華嚴的關係</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>華嚴經 佛學哲學的珠穆朗瑪峰 給聰明人的認知震撼</li><li>17_第十三章　華嚴法門</li><li>華嚴經_佛陀成道後因陀羅網揭開宇宙終極真相_你從未孤獨過</li><li>王利杰_《華嚴經》：佛陀開悟後說的第一句話？</li><li>王利杰_《華嚴經》說，一粒灰塵裡裝著整個宇宙。</li></ul>
+  <div>建立日期：2026-06-18 · 最後更新：2026-09-24</div>
+</footer>
+
+</div>
+</body>
+</html>

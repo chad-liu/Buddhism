@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奧義書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Upaniṣad</p>
+  <h1>奧義書</h1>
+  <p class="lede">「我者梵也。」（<em>ayam ātmā brahma</em>）——奧義書梵我論最精煉的表達<br>釋尊的回應：以「無我」取代「真我」，生死根源在煩惱，而非某個超越的形而上真我</p>
+  <div class="tags"><span>奧義書</span><span>Upanisad</span><span>梵我合一</span><span>業感輪迴</span><span>婆羅門教</span><span>阿特曼</span><span>佛教興起背景</span><span>如來藏我</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一句話定位</a></li><li><a href="#s2">基本資料</a></li><li><a href="#s3">一、字源與地位：從祭祀到哲學的轉折</a></li><li><a href="#s4">二、核心教義：梵我合一與業感輪迴</a></li><li><a href="#s5">三、與佛教的關係：批判繼承而非全盤否定</a></li><li><a href="#s6">四、後續思想史迴響：奧義書「我」與如來藏「我」</a></li><li><a href="#s7">五、歷史定位</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>一句話定位</h2>
+<p>《奧義書》不是佛教經典，而是佛教誕生的<strong>思想背景與批判對象</strong>——它是婆羅門教從「祭祀萬能」轉向「哲學思辨」的關鍵轉折文獻，其「梵我合一」「業感輪迴」兩大建樹，既是釋尊必須正面回應的思想環境，也是佛教「無我」教義最直接的對話對象。收錄於 03_典籍，是站內少數非佛教典籍的收錄案例，因其對理解佛教起源不可或缺。</p>
+</section>
+<section id="s2"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td><strong>梵文原名</strong></td><td>उपनिषद् Upaniṣad，字面義「坐近」（upa-ni-ṣad，指弟子坐近師長密傳所受的教法）</td></tr><tr><td><strong>成立年代</strong></td><td>主要古奧義書約公元前 800—前 550 年（婆羅門教「奧義書時期」），部分文獻延續成立至更晚近時期</td></tr><tr><td><strong>文獻性質</strong></td><td>附屬於《森林書》之後的哲學思辨部分，是四吠陀經典體系的最後一層（合稱「吠檀多」Vedānta，即「吠陀的終結／極致」）</td></tr><tr><td><strong>數量</strong></td><td>傳世奧義書逾兩百種，學界公認最重要、成立最早的「古奧義書」約十餘部，如《大森林奧義書》《歌者奧義書》等</td></tr><tr><td><strong>核心教義</strong></td><td>梵我合一（Brahman-Ātman）、業感輪迴說</td></tr><tr><td><strong>與佛教的關係</strong></td><td>佛教誕生的直接思想背景；印順考證釋尊對其教義採取「部分繼承、根本轉向」的態度——見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E4%BD%9B%E6%B3%95%E7%9A%84%E8%88%88%E8%B5%B7%E8%88%87%E4%B8%AD%E9%81%93%E6%AD%A3%E6%B3%95.html" target="_top">佛法的興起與中道正法</a></td></tr><tr><td><strong>歷史地位</strong></td><td>印度哲學史上「從祭祀到哲學」的關鍵轉折點，也是後世吠檀多哲學（含商羯羅不二論）的根本依據</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>一、字源與地位：從祭祀到哲學的轉折</h2>
+<p>《奧義書》在婆羅門教經典體系中，是<strong>發展階段最晚、性質轉變最大</strong>的一層文獻。四吠陀之後，經典體系依序發展出三類附屬文獻：《梵書》（Brāhmaṇas，對繁瑣祭祀儀式的解釋與規範）、《森林書》（Āraṇyakas，記載在森林中秘密傳授的儀式與哲學思考）、以及《奧義書》（Upaniṣads）——三者性質一脈相承，卻呈現出清晰的<strong>「重心遷移」軌跡：從祭祀操作規範，逐漸轉向純粹的哲學思辨</strong>（詳見<span class="wl">婆羅門教</span>「經典體系：從《吠陀》到《奧義書》」一節）。</p>
+<p><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E4%BD%9B%E6%B3%95%E7%9A%84%E8%88%88%E8%B5%B7%E8%88%87%E4%B8%AD%E9%81%93%E6%AD%A3%E6%B3%95.html" target="_top">佛法的興起與中道正法</a>對這個轉折給出更精確的社會史定位：奧義書興起於<strong>恒河中流、毘提訶（Videha）王朝時期</strong>，此時苦行者與隱遁者漸多，思想主導權出現重要轉移——<strong>由王家（剎帝利）而非婆羅門主導思想</strong>，「婆羅門至上」在這個階段退居受教地位。這個「剎帝利主導哲學創新」的現象，也呼應了佛陀（釋迦族剎帝利種姓）與同時代沙門思潮諸領袖多出身剎帝利或吠舍的歷史事實。</p>
+</section>
+<section id="s4"><h2>二、核心教義：梵我合一與業感輪迴</h2>
+<p>印順將《奧義書》最重要的思想貢獻，精確歸納為兩大建樹：</p>
+<h3>一、梵我論</h3>
+<p>真常本淨的「<strong>梵</strong>」（Brahman，宇宙終極本原）與有情生命本質的「<strong>我</strong>」（Ātman）<strong>同一</strong>——「<strong>我者梵也</strong>」（ayam ātmā brahma），自我被定義為「不可認識的認識者」（即認識活動本身的主體，永遠無法被自己當作對象來認識）。這是印度哲學史上最早、最系統的一種「本體論式自我」構想。</p>
+<h3>二、業感輪迴說</h3>
+<p>「人依欲而成，因欲而有意向，因意向而有業，依業而有果」——欲望驅動意向，意向積累成業，業力決定果報，形成一個跨越今生來世的因果鏈條。這是印度宗教思想史上業感輪迴觀念第一次獲得系統性的哲學表述。</p>
+</section>
+<section id="s5"><h2>三、與佛教的關係：批判繼承而非全盤否定</h2>
+<p>釋尊面對《奧義書》思想環境時，<strong>並非全盤否定</strong>，而是採取了精確的「<strong>部分繼承、根本轉向</strong>」策略（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E4%BD%9B%E6%B3%95%E7%9A%84%E8%88%88%E8%B5%B7%E8%88%87%E4%B8%AD%E9%81%93%E6%AD%A3%E6%B3%95.html" target="_top">佛法的興起與中道正法</a>）：</p>
+<ul><li><strong>業感輪迴說</strong>：大致被釋尊接受為事實性描述，佛教因果業報教義與此一脈相承</li><li><strong>梵我論</strong>：釋尊<strong>以「無我」取代「真我」</strong>——生死流轉的根源在於煩惱本身，而非某個超越的、永恆不變的形而上真我；徹底而言即「無常故苦，苦故無我」（詳見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%84%A1%E6%88%91.html" target="_top">無我</a>）</li><li><strong>苦行與瑜伽修行技術</strong>：釋尊親身修學《奧義書》一脈的苦行與禪定方法，其後選擇捨棄——「攝取他的精義，用作修證的方便，而不落入苦行與修定主義」，這正是「<strong>中道</strong>」立場最具體的實踐體現</li></ul>
+<p>印順總評：釋尊「<strong>破除神權與階級制，祭祀與咒法，把人類的合理生活，確立於社會關係，彼此應盡的義務上</strong>」——這正是印順「人間佛教」一詞在《印度佛教思想史》中最早的溯源性用法，直接繫於釋尊對婆羅門教／奧義書神權、階級的批判性回應。</p>
+<p><strong>給讀者的提示</strong>：理解「佛教如何回應奧義書」，是理解整個原始佛教教義結構最關鍵的一把鑰匙——<strong>四聖諦的「苦」與奧義書的「業感」共享同一個問題意識（為什麼會受苦、如何解脫），但「無我」與「梵我」給出的卻是方向截然相反的答案。</strong></p>
+</section>
+<section id="s6"><h2>四、後續思想史迴響：奧義書「我」與如來藏「我」</h2>
+<p>奧義書梵我論在佛教思想史上並未就此消失，而是在大乘後期以另一種面貌重新浮現——這是站內最值得留意的一條跨條目線索：</p>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%BE%8C%E6%9C%9F%E5%A4%A7%E4%B9%98%E7%B6%93%E8%88%87%E5%A6%82%E4%BE%86%E8%97%8F%E6%88%91%E6%80%9D%E6%83%B3.html" target="_top">後期大乘經與如來藏我思想</a>指出，後期大乘經興起「如來藏、<strong>我</strong>」思想，其「我」的用語與奧義書「真我」表面上高度相似，甚至一度引發「如來藏是否即婆羅門教梵我論借屍還魂」的學術爭議</li><li>但佛教文獻本身明確劃清界線：如來藏的「我」被定義為「常樂我淨」四德之一，指<strong>如來果位所證的清淨功德</strong>，而非奧義書意義下「先驗、永恆、可被證悟為與宇宙本體同一」的形上實體</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E6%B6%85%E6%A7%83.html" target="_top">涅槃</a>條目也記載了西方學界（如柯林斯）的假說：佛教徒選用「涅槃」一詞，可能正是<strong>有意識地與吠陀「梵我」意象進行對話與重新詮釋</strong>——這暗示佛教核心術語的鑄造過程，本身就帶有與奧義書傳統既競爭又對話的性質</li></ul>
+<p><strong>這條「奧義書我 → 佛教無我 → 如來藏我」的完整思想史弧線，是印度宗教哲學史上最引人深思的辯證循環之一</strong>：從肯定「真我」出發，中間經過徹底的「無我」革命，最終在大乘後期又以「常樂我淨」的形式，重新談論起某種類似「我」的東西——但這個「我」的哲學定義，與奧義書起點已經完全不同。</p>
+</section>
+<section id="s7"><h2>五、歷史定位</h2>
+<p>《奧義書》是理解整部印度宗教哲學史（含佛教起源）不可迴避的基礎文獻：</p>
+<ul><li>它標誌婆羅門教從「儀式宗教」走向「哲學宗教」的關鍵轉折，此後整個印度思想史（含六師外道、佛教、耆那教）都在與奧義書問題意識的對話中展開</li><li>它是後世<strong>吠檀多哲學</strong>（含中世紀商羯羅「不二論」Advaita Vedānta）的根本依據，梵我合一的命題延續兩千餘年，至今仍是印度教哲學的核心教義</li><li>對佛教研究而言，《奧義書》提供了理解「無我」教義<strong>針對性</strong>的關鍵座標——脫離奧義書梵我論的脈絡，「無我」很容易被誤解為單純的邏輯遊戲，而非釋尊對一個具體、龐大、深具影響力的既有形上學體系的正面回應</li></ul>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><span class="wl">婆羅門教</span> — 奧義書所屬的完整經典體系與歷史分期</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E4%BD%9B%E6%B3%95%E7%9A%84%E8%88%88%E8%B5%B7%E8%88%87%E4%B8%AD%E9%81%93%E6%AD%A3%E6%B3%95.html" target="_top">佛法的興起與中道正法</a> — 印順考證：奧義書興起的社會史定位（毘提訶王朝、剎帝利主導）、釋尊對其教義的部分繼承與根本轉向</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%B2%99%E9%96%80%E6%80%9D%E6%BD%AE%E8%88%87%E5%85%AD%E5%B8%AB%E5%A4%96%E9%81%93.html" target="_top">沙門思潮與六師外道</a> — 六師外道與奧義書梵我論、業感說的思想承接關係</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%84%A1%E6%88%91.html" target="_top">無我</a> — 釋尊以「無我」取代奧義書「真我」的關鍵轉折，及此轉折的完整思想史脈絡</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E6%B6%85%E6%A7%83.html" target="_top">涅槃</a> — 「涅槃」一詞可能有意識地與吠陀「梵我」意象進行對話重新詮釋的學術假說</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%BE%8C%E6%9C%9F%E5%A4%A7%E4%B9%98%E7%B6%93%E8%88%87%E5%A6%82%E4%BE%86%E8%97%8F%E6%88%91%E6%80%9D%E6%83%B3.html" target="_top">後期大乘經與如來藏我思想</a> — 「如來藏我」與奧義書「真我」表面相似卻本質不同的比較議題</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a> — 常樂我淨四德的完整教義脈絡</li><li><span class="wl">吠陀時代</span> — 獨立史地條目：奧義書興起前的吠陀經典體系與政治社會背景</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>婆羅門教</li><li>佛法的興起與中道正法</li><li>沙門思潮與六師外道</li><li>無我</li><li>涅槃</li><li>後期大乘經與如來藏我思想</li></ul>
+  <div>建立日期：2026-07-30 · 最後更新：2026-07-30</div>
+</footer>
+
+</div>
+</body>
+</html>

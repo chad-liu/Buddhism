@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>淨土三經</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Pure Land Sūtras · 無量壽・觀無量壽・阿彌陀</p>
+  <h1>淨土三經</h1>
+  <p class="lede">「若我成佛，十方眾生，稱我名號，下至十聲，若不生者，不取正覺。」<br>——《無量壽經》第十八願（法藏菩薩本願）</p>
+  <div class="tags"><span>淨土三經</span><span>無量壽經</span><span>觀無量壽經</span><span>阿彌陀經</span><span>法藏本願</span><span>九品往生</span><span>淨土宗</span><span>曇鸞</span><span>道綽</span><span>善導</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一句話定位</a></li><li><a href="#s2">一、《無量壽經》（大經）</a></li><li><a href="#s3">二、《觀無量壽經》（觀經）</a></li><li><a href="#s4">三、《阿彌陀經》（小經）</a></li><li><a href="#s5">四、三經與淨土宗判教史的關係</a></li><li><a href="#s6">五、印度大乘視野下的三經定位</a></li><li><a href="#s7">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>一句話定位</h2>
+<p>「淨土三經」——《無量壽經》（大經）、《觀無量壽經》（觀經）、《阿彌陀經》（小經）——是漢傳<a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E6%B7%A8%E5%9C%9F%E5%AE%97.html" target="_top">淨土宗</a>的根本聖典，加上世親《往生論》合稱「三經一論」。這三部經典在印度大乘佛教中原本各自獨立存在，卻從未在印度形成獨立宗派，直到傳入中國，經曇鸞、道綽、善導三代祖師的判教與詮釋，才被整合為一套完整的宗派體系。</p>
+</section>
+<section id="s2"><h2>一、《無量壽經》（大經）</h2>
+<p>記述法藏比丘（後成阿彌陀佛）在世自在王佛前立下四十八大願、建立西方極樂世界的完整故事。其中<strong>第十八願</strong>是全經核心：「設我得佛，十方眾生，至心信樂，欲生我國，乃至十念，若不生者，不取正覺」——十念即可往生，這是整個淨土宗神學的根本承諾。</p>
+<p><strong>版本學考證</strong>：印順指出，古譯本中第十七、十八願（「洞視徹聽飛行十倍勝於諸佛」「智慧說經行道十倍於諸佛」）的內容過於突出、不合「佛佛平等」的一般原則，因此其他古譯本大多將這兩願刪略——這是版本演化過程留下的痕跡之一。經中另有「<strong>疑城邊地</strong>」之說：「中悔」不信而心念不絕者，仍可憑阿彌陀佛威神力往生，但生於佛國邊地疑城，須五百年後方能見佛聞法——印順考證此說源自說一切有部的傳說，展現了阿彌陀佛對信心不堅者仍願他力接引的特質。漢譯傳統歸為曹魏康僧鎧。</p>
+</section>
+<section id="s3"><h2>二、《觀無量壽經》（觀經）</h2>
+<p>以<strong>韋提希夫人</strong>問法為緣起，記述十六種觀想阿彌陀佛與極樂世界的方法（十六觀），並依修行深淺提出「<strong>九品往生</strong>」的分類——上中下三品，每品再分上中下三等，共九品。</p>
+<p>經中提到兩類修行：<strong>定善</strong>（禪觀修行，十六觀）與<strong>散善</strong>（日常善行、稱名念佛）。傳統上禪觀被視為高階修行，散善只是次等方便。<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%96%84%E5%B0%8E.html" target="_top">善導</a>提出顛覆性的詮釋：阿彌陀佛的本願，正是針對「散善凡夫」而設——不是有禪定功夫的修行者，而是無法做禪觀的普通人；散善中的「稱名念佛」（口稱名號），才是阿彌陀佛本願的<strong>正定業</strong>，而非次等法門。<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%81%93%E7%B6%BD.html" target="_top">道綽</a>一生講《觀無量壽經》據稱兩百遍，以小豆計數念佛，每日念佛七萬聲——這種量化、習慣性的念佛修行，使淨土法門真正融入日常生活的節奏。漢譯傳統歸為劉宋畺良耶舍。</p>
+</section>
+<section id="s4"><h2>三、《阿彌陀經》（小經）</h2>
+<p>三經中篇幅最短、卻最廣為流傳的一部，描述極樂世界依正莊嚴，強調「執持名號」的功德，並有六方諸佛出廣長舌相讚嘆證誠。<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%96%84%E5%B0%8E.html" target="_top">善導</a>曾親手抄寫此經十萬卷，廣為流通。鳩摩羅什漢譯本是流通最廣的版本。明末<strong>藕益智旭</strong>（1599—1655）的《阿彌陀經要解》被後世奉為淨土宗最重要的論著之一，以天台思想重新詮釋，提出「一心不亂」的核心詮釋，是三經在明清時期義理深化的代表作。</p>
+</section>
+<section id="s5"><h2>四、三經與淨土宗判教史的關係</h2>
+<p>三經在印度大乘佛教中原本各自獨立傳世，<strong>從未形成獨立宗派</strong>——淨土信仰在印度只是散見於大乘修行中的一個元素，而非主體。三經被系統整合為一套完整的宗派體系，是中國佛教史上的獨特發展：</p>
+<ul><li><strong><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%9B%87%E9%B8%9E.html" target="_top">曇鸞</a></strong>（476—542）：中國淨土宗實際奠基者，著《往生論注》，提出難行道／易行道、自力／他力的「二力二道說」</li><li><strong><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%81%93%E7%B6%BD.html" target="_top">道綽</a></strong>（562—645）：住曇鸞晚年所居玄中寺，提出「聖道門 vs 淨土門」的判教框架，將末法思想與淨土法門結合</li><li><strong><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%96%84%E5%B0%8E.html" target="_top">善導</a></strong>（613—681）：漢傳淨土宗理論的高峰，被尊為「彌陀化身」，確立「稱名念佛為正定業」「凡夫往生」等核心理論，是三經詮釋體系的集大成者</li></ul>
+</section>
+<section id="s6"><h2>五、印度大乘視野下的三經定位</h2>
+<p>印順考證指出，阿彌陀極樂淨土（法藏本願、三輩往生、疑城邊地、光明信仰）與<strong>阿閦妙喜淨土</strong>（自力智證、頭陀行阿蘭若、無王治無律制）在印度大乘經典中是系統性對比的兩大淨土信仰，阿彌陀淨土法門可能與波斯宗教文化接觸有關。此外，<strong>般舟三昧</strong>（現在佛悉立在前三昧，修成能見十方一切現在佛，非專屬念阿彌陀佛）與《阿彌陀經》「一心念佛七日七夜」的念佛法，印順指出本質上是<strong>兩個不同源頭的法門</strong>，在流傳過程中才逐漸結合起來——這條「念佛法門從般舟三昧到觀無量壽經到密乘月輪觀」的完整思想史脈絡，詳見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%B7%A8%E5%9C%9F%E8%88%87%E5%BF%B5%E4%BD%9B%E6%B3%95%E9%96%80.html" target="_top">淨土與念佛法門</a>。</p>
+</section>
+<section id="s7"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E6%B7%A8%E5%9C%9F%E5%AE%97.html" target="_top">淨土宗</a> — 漢傳淨土宗完整宗派史：曇鸞道綽善導判教理論、二力二道說、九品往生</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%B7%A8%E5%9C%9F%E8%88%87%E5%BF%B5%E4%BD%9B%E6%B3%95%E9%96%80.html" target="_top">淨土與念佛法門</a> — 印順考證：東西二大淨土文獻源流、念佛四大目的、般舟三昧與阿彌陀經念佛法的源流辨析</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%BD%8C%E9%99%80%E4%BF%A1%E4%BB%B0%E8%88%87%E5%BD%8C%E5%8B%92%E4%BF%A1%E4%BB%B0.html" target="_top">彌陀信仰與彌勒信仰</a> — 彌陀淨土與彌勒淨土兩種信仰系統性對比</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%9B%87%E9%B8%9E.html" target="_top">曇鸞</a>、<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%81%93%E7%B6%BD.html" target="_top">道綽</a>、<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%96%84%E5%B0%8E.html" target="_top">善導</a> — 淨土三經在中國判教詮釋體系形成過程中的三代祖師</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>淨土宗</li><li>淨土與念佛法門</li><li>彌陀信仰與彌勒信仰</li><li>曇鸞</li><li>道綽</li><li>善導</li></ul>
+  <div>建立日期：2026-07-30 · 最後更新：2026-07-30</div>
+</footer>
+
+</div>
+</body>
+</html>

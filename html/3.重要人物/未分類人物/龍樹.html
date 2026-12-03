@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>龍樹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Nāgārjuna</p>
+  <h1>龍樹</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>龍樹</span><span>Nāgārjuna</span><span>中觀</span><span>大乘</span><span>空性</span><span>八宗共祖</span><span>龍猛</span><span>案達羅王朝</span><span>藏傳中觀</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">名稱辨析：龍樹、龍勝、龍猛</a></li><li><a href="#s3">歷史地位</a></li><li><a href="#s4">生平傳說</a></li><li><a href="#s5">晚年與圓寂</a></li><li><a href="#s6">主要著作</a></li><li><a href="#s7">《中論》的核心貢獻</a></li><li><a href="#s8">思想戰爭：地基上的一道裂縫</a></li><li><a href="#s9">現代考證：「龍樹」是否為多人？</a></li><li><a href="#s10">對漢傳佛教的影響</a></li><li><a href="#s11">對藏傳佛教的影響</a></li><li><a href="#s12">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>梵文名</td><td>Nāgārjuna（龍猛）</td></tr><tr><td>年代</td><td>約西元 150 — 250 年</td></tr><tr><td>出身</td><td>南印度，婆羅門種姓</td></tr><tr><td>地位</td><td>「八宗共祖」，大乘第一位體系性論師</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>名稱辨析：龍樹、龍勝、龍猛</h2>
+<p>漢傳佛經中，龍樹的譯名先後有三種，皆指同一梵語 Nāgārjuna：</p>
+<ul><li><strong>龍樹</strong>（鳩摩羅什譯）：Nāgārjuna 由 Nāgā（那伽，意為龍）與 Arjuna（阿周陀那，一種樹名）組成——傳說他因在龍宮成道而冠以「龍」字，又因誕生於阿周陀那樹下而以樹名為名，故鳩摩羅什譯為「龍樹」，是漢傳最通行的譯名</li><li><strong>龍猛</strong>（玄奘譯）：《大唐西域記》卷八稱「那伽閼剌樹那菩薩（唐言龍猛，舊譯曰龍樹，非也）」——玄奘認為 Arjuna 應取「威猛」之義（或指《薄伽梵歌》中的勇士阿周那），密宗傳統主要沿用「龍猛」之名</li><li><strong>龍勝</strong>：出自北魏般若流支譯《順中論》，嘉祥吉藏認為是龍樹的另一譯名，取「以龍成其勝道」之意</li><li><strong>藏文譯名</strong>：ཀླུ་སྒྲུབ（klu sgrub，「龍成」），布頓大師解為「於龍中得成就」</li></ul>
+<p>三個漢譯名並存，反映的正是譯師對同一梵語詞根不同側重的理解，並非三個不同人物——但這也為後世「龍樹是否為多人合稱」的學術懷疑埋下了討論空間（詳見下文「現代考證」一節）。</p>
+</section>
+<section id="s3"><h2>歷史地位</h2>
+<p>龍樹是整個大乘佛學的思想基礎奠基者。「八宗共祖」意味著中觀、唯識、天台、華嚴、禪、淨土、律、密，都直接或間接地依賴龍樹奠定的空性哲學。</p>
+<p>他出現在<span class="wl">大乘佛教</span>的關鍵時刻：《般若》思想廣泛流傳，但引發了哲學混亂（斷滅論、虛無主義）。龍樹的工作是為空義奠定嚴密的邏輯基礎，解決這場危機。</p>
+</section>
+<section id="s4"><h2>生平傳說</h2>
+<p>龍樹的生平記載主要依據鳩摩羅什譯《龍樹菩薩傳》、玄奘《大唐西域記》，以及藏傳《布頓佛教史》，歷史考據不易，但故事本身已成為理解其思想轉折的重要象徵。</p>
+<p><strong>出家因緣</strong>：龍樹出身南印度婆羅門種姓，少年即精通吠陀典籍與各種學問法術。傳說他與三位好友習得隱身術，潛入王宮戲弄宮女，事發後國王命武士在王宮內揮刀亂斬，三位好友皆遭殺害，唯獨龍樹機智地緊貼國王身側站立（「王頭側七尺，刀所不至」）而倖免於難。這場劫難讓他當下領悟「欲為苦本」，遂發願出家，於佛塔中（相傳在說一切有部）剃度受戒。</p>
+<p><strong>求法與弘法</strong>：出家後龍樹先讀誦聲聞三藏，之後在北方雪山（喜馬拉雅山區）佛寺中讀到大乘經典，深受震撼，遂周遊諸國遍求大乘經典，並屢屢摧伏外道論師。他一度想仿照聲聞僧團另立大乘僧團、自行改換服色授戒，但未能成功——這也印證了大乘初期「重法而輕律」、尚未獨立成僧團建制的歷史階段。相傳他其後進入龍宮，於大龍菩薩座下讀畢七寶函中無量大乘經典，漢傳相傳所取為《華嚴經》，藏傳則傳為《般若十萬頌》（即《大般若經》）；印順法師考證此「龍宮取經」傳說的地理原型，應在烏茶國（今印度奧里薩邦）一帶。</p>
+<p><strong>與案達羅王室的情誼</strong>：龍樹晚年曾服務於南印度<span class="wl">案達羅王朝</span>王室，撰有《寶行王正論》（真諦譯）與《親友書》（僧伽跋摩譯作《勸發諸王要偈》，義淨譯作《龍樹菩薩勸誡王頌》），以書信形式勸誡當時的國王行正道治國——藏譯本稱該王為「樂行國王」，義淨譯本稱「乘土國王」「娑多婆漢那王」（Satavahana，案達羅王室別名），《大唐西域記》則稱「引正王」。這位國王的確切身份現代學者仍有爭議：印度史學家 R. C. 馬宗達認為應是案達羅王朝中興之主 Gautamiputra Satkarni（公元1、2世紀）或其後繼者；學者 Joseph Walser 則認為經文中的稱謂實指王朝首都 Dhanya(ka)taka（今阿馬拉瓦蒂附近）而非人名。無論確切身份為何，這批書信本身即是龍樹與案達羅王室深厚交情的直接文獻證據。</p>
+</section>
+<section id="s5"><h2>晚年與圓寂</h2>
+<p>龍樹晚年居於南憍薩羅國西南的跋邏末羅耆釐山中，案達羅王室特為他在此建立伽藍。傳說他極為高壽，年逾百歲。</p>
+<p>關於他的圓寂，佛教文獻留有兩種說法：一說是遭一位對他心懷忿恨嫉妒的小乘法師迫害——龍樹將示現圓寂前曾問這位法師：「你樂意我長期停留世間嗎？」對方答道：「我實在不願意。」龍樹遂退入內室，一日未出，弟子破門查看，發現他已然坐化；另一說則認為他捲入了王室繼承的政治紛爭，被王子賜死。</p>
+<p>龍樹圓寂後由弟子<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%8F%90%E5%A9%86.html" target="_top">提婆</a>（聖天）繼承法脈，南印度信眾為他建廟供奉，與馬鳴、提婆、童受合稱「四日照世」。歷代大德對其果位評價甚高：慧遠認為他是十地菩薩，道安認為他是十地菩薩兼阿羅漢，嘉祥吉藏更認為他是如來示現；日本學者梅原猛則從學術角度指出，龍樹實為大乘佛教的真正建立者。</p>
+</section>
+<section id="s6"><h2>主要著作</h2>
+<div class="tbl"><table><thead><tr><th>著作</th><th>重要性</th></tr></thead><tbody><tr><td><strong>《中論》</strong>（《中觀論頌》）</td><td>最重要，八不中道，用歸謬法逐一破除自性見</td></tr><tr><td>《十二門論》</td><td>輔翼《中論》</td></tr><tr><td>《迴諍論》</td><td>回應「你的命題本身是否也空？」</td></tr><tr><td>《六十如理論》《七十空性論》</td><td>深化空義</td></tr><tr><td>《<strong>大智度論</strong>》</td><td>《大品般若》釋論，大乘義學百科，百卷（漢傳獨存）</td></tr><tr><td>《十住毘婆沙論》</td><td>含〈易行品〉，淨土易行道所宗</td></tr></tbody></table></div>
+</section>
+<section id="s7"><h2>《中論》的核心貢獻</h2>
+<ol><li><strong>破「自性」概念</strong>：證明任何試圖給事物安立「自性」的思想，都會陷入邏輯矛盾</li><li><strong>八不中道</strong>：不生不滅、不常不斷、不一不異、不來不出（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a>）</li><li><strong>三是偈</strong>：「眾因緣生法，我說即是空，亦為是假名，亦是中道義」——空、假、中三者統一</li></ol>
+<h3>「不是詩，是邏輯命題」</h3>
+<p>《中論》開篇的二十四字常被誤解為詩意表達。實際上，龍樹在整部論中對每一個否定進行嚴密的邏輯論證——工具是<strong>歸謬法</strong>（Prasaṅga）：假設對手的立場成立，推導出其必然的邏輯矛盾。</p>
+</section>
+<section id="s8"><h2>思想戰爭：地基上的一道裂縫</h2>
+<p>龍樹活躍的公元二至三世紀，是印度思想市場競爭空前激烈的時代——婆羅門教奧義書傳統以日益精密的邏輯論證「梵我合一」，正理派建立起專為辯論打造的邏輯體系，佛教內部的<span class="wl">說一切有部</span>則將佛法拆解為七十五種最基本的存在單元（「法」），構成一張分析一切經驗成分的「元素週期表」，使佛教在與外道的邏輯交鋒中獲得極強防禦力。</p>
+<p><strong>龍樹看見的裂縫</strong>：這套精密體系有一個致命隱患——有部主張七十五法各有「自性」（獨立、不依賴他物而成立的本質）。但佛陀在菩提樹下證悟的核心是緣起：萬物皆因緣和合而生，無一物可獨立存在，這是佛法的地基。有部一方面用緣起框架解釋一切現象，另一方面卻給構成這個框架的分析工具本身賦予了自性——好比一人宣稱世上沒有永恆不變之物，轉頭卻拿出一塊刻著這句話的石碑，說這塊石碑永恆不變。龍樹的工作不是像建築師一樣往上加蓋新樓層，而是蹲下來檢查地基：他指出有部這棟精密大樓的地基材料，與其聲稱要防範的東西，其實是同一種東西。</p>
+<p><strong>歸謬法的具體運作——以「生滅」為例</strong>：龍樹在《中論》中逐一檢驗有部的核心概念。以「法從因緣生、又於因緣中滅」為例：若一物有自性，它便不可能生起，因為它已然存在，何需再生？若它無自性，也不可能生起——一個本不存在的東西，拿什麼來生？若說它從因緣生，但因緣若也有自性，因緣本身就不需要其他因緣才能產生，這便不是緣起了；若因緣無自性，那就是一個無自性之物產生了另一個無自性之物，這個「產生」本身，又有沒有自性？順著這條線追問下去，每一步都走不通——運動、時間、因果、感知，龍樹用同樣的分析方式逐一檢驗，結論始終如一：只要給任何概念賦予自性，它就無法參與緣起；不參與緣起，就不是佛陀所說的任何東西。</p>
+<p><strong>內外兩線作戰</strong>：龍樹不僅對佛教內部動手，其《迴諍論》回應對其方法論本身的質疑者，另著《廣破論》將矛頭指向佛教之外、印度當時最擅長邏輯的正理派——用對方自己的認識論規則，證明其論證基礎同樣站不住腳。他辯論時不訴諸權威與經典，只依循一條規則：你自己說的話，自己站不站得住。但龍樹所破斥的並非佛陀教法本身，而是後人在分析佛法過程中不知不覺附加上去的自性——他所做的是清理附加物，讓佛陀原始的緣起重新顯露。</p>
+<p><strong>空不是虛無，是沒有自性</strong>：龍樹的立場不是虛無主義——他不是說什麼都不存在，而是說「獨立自性」這個東西從未存在過。事物依然運作，因果依然成立，修行依然有效，只是它們運作的方式不是因為背後有永恆不變的零件在支撐，而是因為它們本就是一張互相依存的網，沒有任何節點能脫離這張網獨立存在——這就是空，空是緣起的另一個名字。這一論證方式常被拿來與二十世紀哲學相提並論：維特根斯坦「我的語言的界限，就是我的世界的界限」、德里達論意義總在言語中滑動，皆可視為與龍樹「任何用語言構建的立場都無法自足描述實相」這一論點的跨時代呼應——龍樹的論證早了這些命題約一千七百年。</p>
+<p><strong>留下的問題</strong>：龍樹的方法引出了一個他本人也必須面對的詰問——若龍樹不提任何正面主張、只拆解對手的房子而不建自己的房子，他本人站在哪裡？他用來拆房子的那把「邏輯之刀」（歸謬法本身），有沒有自性？若有，他自己也違背了緣起；若無，又憑什麼用一把沒有自性的刀去拆別人的房子？這一詰問是中觀哲學史上最精彩、也最具生產性的難題之一，直接催生了後續中觀學派內部（見下節「中觀後學在印度本土的分裂」）與唯識學派（見<a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a>）的分流發展。</p>
+<h3>龍樹的回答：藥的比喻</h3>
+<p>龍樹在《迴諍論》中的回答可濃縮成一句話：「我的刀，也是空的。」對手追問，一把空的刀，怎麼能切東西？龍樹說，恰恰因為它是空的，它才能切。</p>
+<p>這個回答可以用一劑藥來理解：醫生開的藥，作用是清除體內多餘的物質，藥物發揮作用後自己也被代謝掉，不會留在體內變成一個永久的器官，也不需要被賦予任何永恆的本質，照樣能治病——如果一顆藥吃下去不能被代謝、一直留在體內，那就不叫藥了，那叫結石。龍樹的整套論證正是一劑藥：目的是清除思維裡多餘的假設（自性），藥吃下去、清除了假設之後，藥自己也代謝掉了。所以當對手說「你的理論本身也是空的」，龍樹不但不否認，反而說：沒錯，空也是空的，這正好證明了我的論點——這堵死了「拿『你也是空的』來反駁一個本來就承認自己空的人」這條路。</p>
+<p><strong>回擊「毀法」的指控</strong>：《中論》第二十四品記載了對龍樹最致命的攻擊——你說一切皆空，因果沒了、修行沒了、三寶也沒了，你不是在弘法，是在毀法。在當時印度思想界，「毀法者」的指控一旦成立，再精密的邏輯也沒人願意搭理。龍樹的回擊只有一句話：你搞反了。正因為事物沒有固定不變的本質，它們才能生成、變化、互相作用——一杯水如果有永恆不變的「水的自性」，它就永遠只能是水，不可能結冰，也不可能化為蒸氣；恰恰因為沒有一個叫「水」的固定本質，它才可以隨因緣變化。空不是否定一切，空是讓一切得以運轉的前提條件；執著於自性的人才是真正的虛無主義者，因為一個什麼都不能變的世界，表面上什麼都有，實際上什麼都不可能發生。</p>
+<p>從系列校準的角度看，龍樹的工作是<strong>守衛緣起，不是改寫緣起</strong>：後人在分析佛法時不知不覺給分析工具本身賦予了獨立性，龍樹清理的是這層附加物，他的刀沒有指向佛法本身，而是指向後人加在佛法上的鏽。</p>
+<h3>兩個隱患：藥方治了舊病，也埋下了新的</h3>
+<p>中觀修復了地基，卻在真實世界落地時，暴露出兩個龍樹本人未必預見到的困難：</p>
+<ol><li><strong>診斷精準，但缺處方</strong>：龍樹的歸謬法能瓦解任何立場，但當修行者問「我知道一切皆空了，然後呢」，他能給的方向只有「繼續看空」——「知道一切皆空」與「活出一切皆空」之間隔著巨大的鴻溝：觀呼吸時發現念頭是空的，走進菜市場被多收五塊錢照樣會生氣。貪嗔癡如何產生、經由什麼路徑運作、從哪個環節可以一步步拆除，這些操作層面的問題，龍樹認為只要真正理解了空，修行自然水到渠成，但對多數人而言，真正理解空本身就是最難的一步。</li><li><strong>空的濫用</strong>：龍樹反覆強調空不是虛無，但他身後，「一切皆空，何必認真修行、何必在意因果」的「惡取空」誤解便有機可乘；也有人反向把「空」本身當成新的自性緊抓不放。這場張力甚至延伸進中觀學派內部的分裂——<span class="wl">月稱</span>主張的應成派堅持不立任何正面前提、純用歸謬法，<span class="wl">清辨</span>的自續派則認為論證空性時仍需先立一個權宜的前提，否則對方根本不知道在論證什麼（詳見下文「中觀後學的分裂」）。</li></ol>
+<p>這兩個隱患，尤其是「差異從哪裡來」的追問——若一切法皆無自性，為何每個人的貪嗔癡表現形式、每個人的性格與業力軌跡千差萬別？經驗以什麼存在？記憶存在何處？——中觀哲學未能給出令人滿意的答案。一兩百年後，<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%84%A1%E8%91%97.html" target="_top">無著</a>與<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E4%B8%96%E8%A6%AA.html" target="_top">世親</a>兩兄弟正是從這道裂縫出發，不再拆房子，轉而重新設計了一套解釋「空的世界裡差異如何長出來」的建築材料，這套材料後來稱為「唯識」。</p>
+</section>
+<section id="s9"><h2>現代考證：「龍樹」是否為多人？</h2>
+<p>由於龍樹著作橫跨哲學論證（《中論》）、百科式義學（《大智度論》）、修行次第（《十住毘婆沙論》）、治國書信（《寶行王正論》）乃至傳說中的煉金占星之術，內容跨度極大，現代學者對「龍樹」是否為單一歷史人物提出了不同程度的懷疑：</p>
+<ul><li><strong>日本學者中村元</strong>依著作內容、思想旨趣、事蹟與生存年代的差異，分析出傳說中至少含有六個不同的「龍樹」，分別對應《中論》作者、《大智度論》作者、《十住毘婆沙論》作者、《寶行王正論》作者、佛教密宗學者，以及一位精通煉金術與占星學的化學家/煉金師</li><li><strong>河口慧海與寺本婉雅</strong>（日本學者）比對大乘佛教與密宗兩種傳統的記載差異，主張至少存在「古龍樹」（大乘論師，即《中論》作者）與「新龍樹」（密教祖師）兩個同名人物</li><li><strong>密宗學者龍樹</strong>：藏傳《布頓佛教史》記載另有一位出生南印度毗達婆國、於<span class="wl">那爛陀寺</span>出家、師從密教大手印祖師薩拉哈學習密集金剛密續的人物，原名羅睺羅跋陀羅，後世也稱之為龍樹——印順法師則指出，龍樹曾於那爛陀寺學法的記載，很可能是後世的訛傳</li><li><strong>龍樹與「龍叫」的辨異</strong>：《楞伽經》偈頌品提到一位「證得歡喜地，往生安樂國」的人物，梵文本作 Nāgāhvaya（意譯「龍呼」「龍叫」「龍名」），與龍樹本名 Nāgārjuna 字形不同；多羅那他《印度佛教史》記載這位「南方阿闍黎龍叫」與提婆同時、倡導唯識中觀見，時代晚於龍樹本人，可能是龍樹的弟子之一——此一人物的真實身份，站內<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%BE%8D%E6%A8%B9%E4%B8%AD%E8%A7%80%E8%88%87%E6%80%A7%E7%A9%BA%E5%94%AF%E5%90%8D%E8%AB%96.html" target="_top">龍樹中觀與性空唯名論</a>已有印順考證的完整梳理（依多氏記載，其真實名字為「如來賢」，弘揚近於如來藏說的唯識中道，明確「絕對不是龍樹」），可交叉參照</li></ul>
+<p>這些現代考證並不否定龍樹在佛教史上的核心地位，而是提醒讀者：流傳千餘年、橫跨南亞多個世紀的「龍樹」名號之下，很可能疊合了不只一位歷史人物的事蹟與著作，這是理解龍樹傳說時應有的文獻學謹慎。</p>
+</section>
+<section id="s10"><h2>對漢傳佛教的影響</h2>
+<p>中國佛教史上最早系統引介龍樹思想的是<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%B3%A9%E6%91%A9%E7%BE%85%E4%BB%80.html" target="_top">鳩摩羅什</a>——他譯出《中論》（附青目釋）、《十二門論》，以及龍樹弟子<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%8F%90%E5%A9%86.html" target="_top">提婆</a>所作的《百論》，並在長安譯經講經，吸收僧肇、僧叡等關中學者，形成「<strong>關河之學</strong>」。僧肇以駢文寫成《肇論》，批評「六家七宗」之偏失，闡釋龍樹中觀之學，是漢傳中觀學早期最重要的義理總結。鳩摩羅什另譯出龍樹解釋《般若經》的《大智度論》與解釋《十地經》的《十住毘婆沙論》。</p>
+<p>「關河之學」其後深刻影響了三論宗吉藏（《中觀論疏》屢引關河舊說），也不同程度影響了天台宗（智顗著作援引《大智度論》《中論》）、華嚴宗（法藏作《十二門論》註疏）與法相宗（玄奘承繼唯識學，重新闡釋中觀空義，著有《會宗論》）。鳩摩羅什之後，陸續傳譯來華的龍樹作品尚有《六十頌如理論》（施護譯）、《七十空性論》（法尊譯）、《因緣心論頌》、《菩提資糧論頌》（達磨笈多譯）、《迴諍論》（毘目智仙共般若流支譯）、《勸誡王頌》（義淨譯）、《寶行王正論》（真諦譯）等。</p>
+</section>
+<section id="s11"><h2>對藏傳佛教的影響</h2>
+<p>藏傳佛教四大教派皆推崇龍樹與中觀，但各自的傳承路線與側重不同：</p>
+<ul><li><strong>寧瑪派</strong>：最早由<strong>寂護</strong>（赤松德贊曾宣布以其見解作為藏傳佛教規範）將中觀思想引入西藏，其學說被稱為「隨瑜伽行中觀派」，相當程度融合了唯識思想；後因朗達瑪滅佛而影響力受挫，但寧瑪派仍保留其部分見解，並將如來藏思想稱為「大中觀」，即「大圓滿見」</li><li><strong>格魯派</strong>：後弘期時，月稱的再傳弟子<strong>阿底峽</strong>大師入藏傳授寂天教義，作《菩提道燈論》，建立噶當派，將中觀應成派正式傳入西藏——這一系後為宗喀巴所尊奉，成為藏傳佛教的正宗</li><li><strong>噶舉派</strong>：傳承那洛巴法脈，主張大手印、大中觀、大圓滿三種教授本質無別，皆為直觀心性的不同法門；直貢噶舉派更有教主吉天頌恭乃維摩詰居士轉世為龍樹菩薩、再轉世而來的傳說</li><li><strong>薩迦派</strong>：以清辨的中觀思想作為解釋密乘教義的依據</li></ul>
+<h3>中觀後學在印度本土的分裂</h3>
+<p>世親之後，中觀學派在印度本土分成兩派：</p>
+<ul><li><strong>應成派</strong>：<span class="wl">佛護</span>、<span class="wl">月稱</span>——只用歸謬法，不自立正面命題</li><li><strong>自續派</strong>：<span class="wl">清辨</span>——須用因明立自比量正面成立空義</li></ul>
+<p>月稱的應成派在印度影響有限，正是經由上述<span class="wl">阿底峽</span>的傳入路線，才在西藏（尤其格魯派）取得中觀正統的地位。</p>
+</section>
+<section id="s12"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E4%B8%AD%E8%AB%96.html" target="_top">中論</a> — 最重要著作</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a> — 思想核心</li><li><span class="wl">中觀學派</span> — 宗派傳承</li><li><span class="wl">大乘佛教</span> — 整體框架</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%8F%90%E5%A9%86.html" target="_top">提婆</a> — 龍樹弟子，《百論》《四百論》作者</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%9B%A0%E6%98%8E%E5%AD%B8.html" target="_top">因明學</a> — 《迴諍論》《廣破經》對正理學派的批判性評破，因明學被佛教吸收前的思想前奏</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E5%A4%A7%E4%B9%98%E8%B5%B7%E4%BF%A1%E8%AB%96.html" target="_top">大乘起信論</a> — 題馬鳴造，成書年代略晚於龍樹，兩者常被大乘佛教總覽並列傳承但學派性質不同</li><li><span class="wl">月稱</span> — 應成派完成者</li><li><span class="wl">清辨</span> — 自續派創立者</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%BE%8D%E6%A8%B9%E4%B8%AD%E8%A7%80%E8%88%87%E6%80%A7%E7%A9%BA%E5%94%AF%E5%90%8D%E8%AB%96.html" target="_top">龍樹中觀與性空唯名論</a> — 印順考證：龍樹年代考證方法（依鳩摩羅什401年至長安推定生於西元150—250年）、《龍樹菩薩傳》具體事跡引文、龍樹入龍宮取經地理考證（烏荼／奧里薩）、著作完整清單與《大智度論》真偽辨護</li><li><span class="wl">案達羅王朝</span> — 龍樹菩薩摯友所在的南印度政權，大乘佛教興起的地緣政治背景</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%B3%A9%E6%91%A9%E7%BE%85%E4%BB%80.html" target="_top">鳩摩羅什</a> — 「關河之學」開創者，最早系統漢譯龍樹著作</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%8E%84%E5%A5%98.html" target="_top">玄奘</a> — 承繼唯識學重新闡釋中觀空義，著有《會宗論》</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>王利杰_龍樹中論-破解2000年的空性迷思-認知覺醒的底層邏輯</li><li>@大乘佛教總覽</li><li>龍樹 - 維基百科，自由的百科全書</li><li>王利杰_龍樹，把空推到極限的人</li><li>王利杰_龍樹的藥方治了舊病，又埋下了新的。</li></ul>
+  <div>建立日期：2026-06-17 · 最後更新：2026-09-08</div>
+</footer>
+
+</div>
+</body>
+</html>

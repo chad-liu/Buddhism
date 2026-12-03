@@ -347,4 +347,5 @@ def build(src: str, dst: str, eyebrow: str = "") -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows 主控台預設 cp950，印不出「睺」等字
     build(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "")

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>佛陀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">釋迦牟尼</p>
+  <h1>佛陀</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>佛陀</span><span>釋迦牟尼</span><span>悉達多</span><span>歷史人物</span><span>創教者</span><span>軸心時代</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">歷史背景：軸心時代</a></li><li><a href="#s3">印度背景</a></li><li><a href="#s4">出家與開悟</a></li><li><a href="#s5">弘法特色</a></li><li><a href="#s6">與婆羅門教的關係</a></li><li><a href="#s7">滅度與舍利</a></li><li><a href="#s8">政治史脈絡：一位在動盪世局中的精神領袖</a></li><li><a href="#s9">主要弟子（十大弟子）</a></li><li><a href="#s10">佛陀觀的演變</a></li><li><a href="#s11">相關條目</a></li><li><a href="#s12">一、「佛陀」的語義與稱號</a></li><li><a href="#s13">二、生平的深層意義</a></li><li><a href="#s14">三、核心教義的深入剖析</a></li><li><a href="#s15">四、涅槃——佛陀的終極目標</a></li><li><a href="#s16">五、佛陀在歷史與哲學中的地位</a></li></ol></nav>
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>本名</td><td>悉達多·喬達摩（Siddhārtha Gautama）</td></tr><tr><td>出生</td><td>約西元前 565 年（學界有前 563、前 483 年等說）</td></tr><tr><td>滅度</td><td>約西元前 480 年</td></tr><tr><td>出身</td><td>北印度迦毘羅衛國，剎帝利（第二級種姓）</td></tr><tr><td>父親</td><td>淨飯王（Śuddhodana）</td></tr><tr><td>宗教地位</td><td>佛教創始人，歷史上的覺悟者</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>歷史背景：軸心時代</h2>
+<p>佛陀出生於「軸心時代」（約西元前 600 — 前 400 年），人類文明的思想大爆炸：</p>
+<div class="tbl"><table><thead><tr><th>人物</th><th>生年（約）</th><th></th></tr></thead><tbody><tr><td>老子</td><td>前 571 年</td><td></td></tr><tr><td>畢達哥拉斯</td><td>前 570 年</td><td></td></tr><tr><td><strong>釋迦牟尼</strong></td><td><strong>前 565 年</strong></td><td></td></tr><tr><td>孔子</td><td>前 551 年</td><td></td></tr><tr><td>蘇格拉底</td><td>前 470 年</td><td></td></tr><tr><td>柏拉圖</td><td>前 429 年</td><td></td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>印度背景</h2>
+<p>佛陀時代的印度：</p>
+<ul><li><strong><span class="wl">婆羅門教</span></strong>已統治印度思想數千年，嚴格的<strong>種姓制度</strong>是其政治工具</li><li><strong>沙門思潮</strong>（含佛教、耆那教等）興起，挑戰婆羅門的思想霸權</li><li>六師外道各立門戶，思想界多元競爭</li></ul>
+</section>
+<section id="s4"><h2>出家與開悟</h2>
+<p>傳說：生母摩耶夫人夢白象入胎，佛陀誕生後七步生蓮，言「天上地下唯我獨尊」。這是佛教的<strong>表法敘述</strong>，而非歷史紀錄（例如「從肋間出生」象徵聖潔，「蓮花」象徵出淤泥而不染）。</p>
+<p>佛陀是剎帝利王子，青年時見老、病、死苦，出家苦修，最終在菩提樹下覺悟，稱為「成佛」。</p>
+</section>
+<section id="s5"><h2>弘法特色</h2>
+<ul><li><strong>應機說法</strong>：根據聽眾的慧根和背景調整教法，因此留下了多元、看似矛盾的教義</li><li><strong>傳法語言</strong>：讓弟子用<strong>巴利文</strong>（梵語+當地土語）傳法，以便底層百姓理解</li><li><strong>反對種姓制度</strong>：佛教「眾生平等」是對婆羅門教的根本挑戰</li><li>弘法45年，活動範圍主要在恆河流域</li></ul>
+</section>
+<section id="s6"><h2>與婆羅門教的關係</h2>
+<ul><li>批判：強烈反對馬祭、人祭和種姓制度</li><li>繼承：認同「輪迴」「因果業報」的基本框架；接受「梵行」等概念，但賦予不同詮釋</li><li>超越：用「無我」取代「梵我合一」</li></ul>
+</section>
+<section id="s7"><h2>滅度與舍利</h2>
+<p>西元前 480 年，佛陀在末羅族首都<strong>拘尸那揭羅</strong>（Kushinagar）滅度（涅槃）。</p>
+<p>滅度後，各國為爭奪舍利（梵：śarīra，「身體」之意）幾乎爆發戰爭，最終由婆羅門香姓調解，平均分配給八國，各建塔供奉。舍利分配的完整考證（八國名單比對、瓶塔炭塔、阿育王重新分送、塔物與僧伽制度性結合等），詳見 <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E4%BD%9B%E9%99%80%E9%81%BA%E9%AB%94%E9%81%BA%E7%89%A9%E9%81%BA%E8%B7%A1%E5%B4%87%E6%95%AC.html" target="_top">佛陀遺體遺物遺跡崇敬</a>。</p>
+</section>
+<section id="s8"><h2>政治史脈絡：一位在動盪世局中的精神領袖</h2>
+<p>依伯金博士（Alexander Berzin）根據巴利文經典與上座部律藏鑲拼出的最早期佛傳，佛陀的一生遠比後世佛傳呈現的更加「人性化」——他與僧團始終處於政治陰謀、戰爭與內部挑戰的顛沛之中。</p>
+<h3>家族與早期因緣</h3>
+<p>悉達多所屬的釋迦國，本是古典共和體制，但在他出生時已成為強大的<strong>憍薩羅國</strong>的附庸；憍薩羅國以恆河北岸至喜馬拉雅山麓為境，首都捨衛城。佛陀一生活動的地理範圍，涵蓋釋迦（東北為末羅，東為跋耆共和國、首都毘舍離）、以及跋耆和憍薩羅以南、恆河對岸的強大<strong>摩揭陀國</strong>（首都王舍城）。悉達多所在的迦毘羅衛，正位於連接憍薩羅與犍陀羅、南通摩揭陀的「北大道」商業要衝上——這條大道上希臘、波斯與印度本土的思想文化交融匯聚，悉達多青年時期很可能已接觸多元文化。</p>
+<p>悉達多娶表妹<strong>巴達伽加那</strong>（梵文文獻稱耶輸陀羅）為妻，她也是提婆達多的妹妹——<strong>提婆達多</strong>後來成為悉達多的堂弟兼勁敵。二人育有一子<strong>羅睺羅</strong>。悉達多二十九歲離家，前往摩揭陀國尋求真理，先後跟隨兩位婆羅門老師<strong>阿羅邏迦藍</strong>與<strong>鬱陀迦</strong>修習觀定，未得滿足後轉入極端苦行，最終在優婁頻羅（今菩提伽耶）林中放棄苦行，三十九歲、抵達摩揭陀六年後於菩提樹下覺悟。</p>
+<h3>王室護持的建立</h3>
+<p>佛陀成道後於鹿野苑向<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E4%BA%94%E6%AF%94%E4%B8%98.html" target="_top">五比丘</a>初轉法輪（詳見<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E4%BA%94%E6%AF%94%E4%B8%98.html" target="_top">五比丘</a>），僧團迅速壯大。摩揭陀國王<strong>頻毗娑羅王</strong>（影堅王）對佛陀印象深刻，供養「竹林精舍」；<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E8%88%8D%E5%88%A9%E5%BC%97.html" target="_top">舍利弗</a>、<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%9B%AE%E7%8A%8D%E9%80%A3.html" target="_top">目犍連</a>隨後加入，成為佛陀最親近的弟子。舍利弗請佛陀為僧團制訂誓約，頻毗娑羅王建議參照包括耆那教在內的其他托缽僧社團慣例，並倡議每月四次布薩誦戒——佛陀採納了這些建議。憍薩羅國首都舍衛城的富商<strong>給孤獨長者</strong>其後也成為佛陀僧伽的主要施主，獻出「祇樹給孤獨園」；佛陀在此度過十九個夏安居，據載開演八百四十四部經典。</p>
+<p>佛陀返鄉探親時，父親淨飯王成為信徒，兒子羅睺羅出家為沙彌；堂兄弟<strong>阿難</strong>、<strong>阿那律</strong>、<strong>提婆達多</strong>與異母兄弟<strong>難陀</strong>也相繼加入僧團。姨母兼繼母<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%91%A9%E8%A8%B6%E6%B3%A2%E9%97%8D%E6%B3%A2%E6%8F%90.html" target="_top">摩訶波闍波提</a>幾度懇求剃度，終於促成比丘尼僧團的建立，詳見<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%91%A9%E8%A8%B6%E6%B3%A2%E9%97%8D%E6%B3%A2%E6%8F%90.html" target="_top">摩訶波闍波提</a>。</p>
+<h3>王室內部的政治糾葛</h3>
+<p>佛陀與憍薩羅國<strong>波斯匿王</strong>維持著微妙的施主關係——國王學養豐厚，卻也耽於享樂、行事乖戾（曾處死自己的軍隊統帥）。因王后無法生育，波斯匿王先後續娶佛陀信徒<strong>末利迦</strong>（低種姓出身，遭朝中婆羅門非議）與釋迦統治者摩訶那摩之女<strong>毗娑婆</strong>（實為一名女奴所生的私生女，血統遭隱瞞）。當毗娑婆之子<strong>毗達怛帕</strong>的私生子身分被揭穿，波斯匿王一度貶其母子為奴，佛陀出面求情才恢復其王族身分——但此事之後，佛陀在憍薩羅國的地位已大不如前。</p>
+<h3>提婆達多的分裂與晚年的連續打擊</h3>
+<p>佛陀七十二歲時，其第一位贊助人頻毗娑羅王被太子<strong>阿闍世</strong>篡位並囚禁餓死；阿闍世的老師、佛陀的堂弟<strong>提婆達多</strong>趁機企圖奪取僧團領導權——他要求佛陀加訂更嚴苛的戒律（居林、樹下宿、不入信眾家、著糞掃衣、絕對素食），遭佛陀以「將使僧團脫離現實社會」為由拒絕。提婆達多憤而另立僧團，多次圖謀暗殺佛陀，皆未得逞；最終在舍利弗、目犍連的勸導下，離去的僧眾多半重返佛陀座下，提婆達多至死未及當面向佛陀懺悔。阿闍世則在御醫耆婆勸說下，向佛陀公開懺悔弒父之罪。</p>
+<p>此後憍薩羅發生政變：大將卡拉耶納擁立毗達怛帕為新王，波斯匿王遭廢黜、逃亡摩揭陀求助外甥阿闍世未果，隔日暴斃。新王毗達怛帕隨即出兵釋迦，儘管佛陀三度勸阻，仍未能制止憍薩羅軍隊屠滅迦毘羅衛全城居民。幾乎同時，佛陀最親近的兩位弟子舍利弗（病逝）與目犍連（獨自靜修時遭強盜毆打致死）相繼辭世。晚年的佛陀還曾因跋耆共和國一名還俗弟子散布流言而在當地失去支持，被迫渡恆河返回摩揭陀。</p>
+<h3>最後的旅程與入滅</h3>
+<p>佛陀最後一次於靈鷲山向眾僧說法，教導僧團仿照跋耆長老會的民主體制運作——集會、和諧、分享、禮敬長者。其後於毘舍離獨自度過雨季，八十歲時身患重病，向阿難宣告自己的言教將是僧眾此後唯一的依止，不必仰賴某一僧伽或領袖。動身返鄉途中，佛陀一行經末羅城市帕瓦，鐵匠<strong>純陀</strong>供養了可能有毒的豬肉，佛陀命弟子勿食、自己卻食用並命人掩埋剩餘部分——有一說法認為此毒肉本意是針對記憶超群的阿難（若阿難遇害，佛陀教義將難以完整存續），而帕瓦正是率兵屠殺釋迦人的卡拉耶納的家鄉。佛陀其後在劇烈腹瀉中被抬往拘尸那城，於兩樹之間辭世，時為西元前485年（伯金博士採用的年代；另有前480年等說法）。</p>
+<p>火化之際，以<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%A4%A7%E8%BF%A6%E8%91%89.html" target="_top">大迦葉</a>為首的一批僧人自帕瓦趕來，堅持推遲火化直至完成最後禮敬。佛陀生前曾以自己的舊袍換取大迦葉的新袍，此事後來被視為傳遞宗教權威的象徵——儘管佛陀本意是讓僧團維持平等的民主體制，不設單一領袖，但滅度後阿難與大迦葉之間仍出現權力張力，最終由大迦葉主持了佛教的<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%9B%9B%E6%AC%A1%E4%BD%9B%E6%95%99%E7%B5%90%E9%9B%86.html" target="_top">第一次結集</a>，詳見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%9B%9B%E6%AC%A1%E4%BD%9B%E6%95%99%E7%B5%90%E9%9B%86.html" target="_top">四次佛教結集</a>。</p>
+</section>
+<section id="s9"><h2>主要弟子（十大弟子）</h2>
+<div class="tbl"><table><thead><tr><th>弟子</th><th>稱號</th></tr></thead><tbody><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%A4%A7%E8%BF%A6%E8%91%89.html" target="_top">大迦葉</a></td><td>頭陀第一，第一結集召集人，摩訶迦葉</td></tr><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%98%BF%E9%9B%A3.html" target="_top">阿難</a></td><td>多聞第一，誦出經藏，佛陀的堂弟、侍者</td></tr><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%84%AA%E6%B3%A2%E9%9B%A2.html" target="_top">優波離</a></td><td>持律第一，誦出律藏</td></tr><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E8%88%8D%E5%88%A9%E5%BC%97.html" target="_top">舍利弗</a></td><td>智慧第一，<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%98%BF%E6%AF%98%E9%81%94%E7%A3%A8.html" target="_top">阿毘達磨</a>之祖</td></tr><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%9B%AE%E7%8A%8D%E9%80%A3.html" target="_top">目犍連</a></td><td>神通第一</td></tr><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%A0%88%E8%8F%A9%E6%8F%90.html" target="_top">須菩提</a></td><td>解空第一</td></tr><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%AF%8C%E6%A8%93%E9%82%A3.html" target="_top">富樓那</a></td><td>說法第一</td></tr><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%91%A9%E8%A8%B6%E8%BF%A6%E6%97%83%E5%BB%B6.html" target="_top">摩訶迦旃延</a></td><td>論義第一</td></tr><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%98%BF%E9%82%A3%E5%BE%8B.html" target="_top">阿那律</a></td><td>天眼第一</td></tr><tr><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%BE%85%E7%9D%BA%E7%BE%85.html" target="_top">羅睺羅</a></td><td>密行（於微細戒能護持）第一，佛陀的獨子</td></tr></tbody></table></div>
+</section>
+<section id="s10"><h2>佛陀觀的演變</h2>
+<ul><li><strong>原始佛教</strong>：佛陀是人類歷史上的覺悟者，是導師，非神</li><li><strong>大眾部</strong>：佛身無漏、壽量無邊，走向神格化</li><li><strong>大乘佛教</strong>：三身說（法身、報身、化身），佛陀的超越性進一步擴大</li></ul>
+</section>
+<section id="s11"><h2>相關條目</h2>
+<ul><li><span class="wl">原始佛教</span> — 佛陀在世及佛滅後百年的時期</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E9%98%BF%E5%90%AB%E7%B6%93.html" target="_top">阿含經</a> — 最接近佛陀原始教法的經典群</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a> — 佛陀第一次說法的核心內容</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%8D%81%E4%BA%8C%E5%9B%A0%E7%B7%A3.html" target="_top">十二因緣</a> — 佛陀開悟時所見的緣起法則</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%A4%A7%E8%BF%A6%E8%91%89.html" target="_top">大迦葉</a> — 繼承僧團的弟子，主持王舍城第一次結集</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%98%BF%E9%9B%A3.html" target="_top">阿難</a> — 誦出經藏的弟子，「如是我聞」的來源</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E8%88%8D%E5%88%A9%E5%BC%97.html" target="_top">舍利弗</a>、<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%9B%AE%E7%8A%8D%E9%80%A3.html" target="_top">目犍連</a> — 上首「雙賢弟子」，先佛入滅；大乘文殊、普賢菩薩的人間原型</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%84%AA%E6%B3%A2%E9%9B%A2.html" target="_top">優波離</a>、<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%A0%88%E8%8F%A9%E6%8F%90.html" target="_top">須菩提</a>、<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%AF%8C%E6%A8%93%E9%82%A3.html" target="_top">富樓那</a>、<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%91%A9%E8%A8%B6%E8%BF%A6%E6%97%83%E5%BB%B6.html" target="_top">摩訶迦旃延</a>、<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E9%98%BF%E9%82%A3%E5%BE%8B.html" target="_top">阿那律</a>、<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%BE%85%E7%9D%BA%E7%BE%85.html" target="_top">羅睺羅</a> — 十大弟子其餘六位</li><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%8F%90%E5%A9%86%E9%81%94%E5%A4%9A.html" target="_top">提婆達多</a> — 佛陀堂弟兼勁敵，僧團史上唯一一次佛世分裂的主導者</li></ul>
+</section>
+<section id="s12"><h2>一、「佛陀」的語義與稱號</h2>
+<p>「佛陀」源自梵語 Buddha，字根為 budh，意為「覺醒、了知」。佛陀並非神明，而是一位徹底覺悟宇宙真理的人。他擁有多種尊稱：</p>
+<ul><li>如來（Tathāgata）：「如此而來，如此而去」，象徵超越生死的存在狀態</li><li>世尊（Bhagavat）：受世人尊敬者</li><li>應供（Arahant）：值得供養者</li><li>正遍知：完全、正確地了知一切法</li><li>善逝：以善妙方式趨向涅槃者</li><li>釋迦牟尼：釋迦族的聖者（Śākyamuni）</li></ul>
+</section>
+<section id="s13"><h2>二、生平的深層意義</h2>
+<h4>誕生與預言</h4>
+<p>悉達多生於藍毗尼園，其母摩耶夫人夢見白象入胎，被視為聖者降世的徵兆。占卜師預言他將成為「轉輪聖王」或「佛陀」——統治世界，或覺悟世界。其父淨飯王選擇前者，為他構築了遠離苦難的宮廷生活。</p>
+<h4>四門出遊——覺醒的契機</h4>
+<p>這是佛陀生命的轉捩點：</p>
+<ul><li>東門見老人，知衰老不可避</li><li>南門見病人，知疾病人皆有</li><li>西門見死者，知死亡無人免</li><li>北門見出家修行者，知有人正在尋求解脫</li></ul>
+<p>這四個景象打破了他對世俗幸福的幻想，促使他踏上出離之路。</p>
+<h4>苦行的失敗與中道的發現</h4>
+<p>出家後，悉達多追隨當時最嚴苛的苦行，幾乎將自己餓死。他發現極端苦行並不能帶來解脫，正如極端享樂也不能——於是發現了中道（Majjhimā Paṭipadā）：不偏向縱欲，也不偏向苦行，走一條清醒、平衡的修行之路。</p>
+<h4>菩提樹下的覺悟</h4>
+<p>在菩提伽耶，悉達多於菩提樹下靜坐，發下誓願：「若不成正覺，絕不起身。」傳說魔王<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E6%B3%A2%E6%97%AC.html" target="_top">波旬</a>（Māra）率眾來擾，象徵內心貪、瞋、癡的最後考驗。他以大地為證，安然降魔，於黎明前徹悟——這一刻，他成為「佛陀」。</p>
+<p>覺悟的內容據說包含：</p>
+<ol><li>宿命智：洞見無數過去世</li><li>天眼智：見眾生生死輪迴之因果</li><li>漏盡智：徹底斷除一切煩惱，永脫輪迴</li></ol>
+<h4>鹿野苑初轉法輪</h4>
+<p>成道後，佛陀步行兩百多公里至鹿野苑，向昔日同修<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E4%BA%94%E6%AF%94%E4%B8%98.html" target="_top">五比丘</a>說法——這是佛陀成道後首次說法，也是佛、法、僧三寶第一次完整具足的時刻。詳見<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E4%BA%94%E6%AF%94%E4%B8%98.html" target="_top">五比丘</a>。</p>
+</section>
+<section id="s14"><h2>三、核心教義的深入剖析</h2>
+<p>四聖諦（Catvāri Āryasatyāni）</p>
+<p>這是佛陀初轉法輪時所說，是整個佛法的骨架：</p>
+<div class="tbl"><table><thead><tr><th>聖諦</th><th>梵語</th><th>深義</th></tr></thead><tbody><tr><td>苦諦</td><td>Duḥkha</td><td>生命本質是不圓滿的，不只是痛苦，更是一種根本的不安穩</td></tr><tr><td>集諦</td><td>Samudaya</td><td>苦的根源是渴愛（taṇhā）與無明（avidyā）</td></tr><tr><td>滅諦</td><td>Nirodha</td><td>苦可以被徹底熄滅，即涅槃境界</td></tr><tr><td>道諦</td><td>Mārga</td><td>通往解脫的道路，即八正道</td></tr></tbody></table></div>
+<p>緣起法（Pratītyasamutpāda）——佛法最深邃的核心</p>
+<p>「此有故彼有，此生故彼生；此無故彼無，此滅故彼滅。」</p>
+<p>萬事萬物皆相互依存，沒有任何事物擁有獨立、永恆的自性。緣起法否定了兩種極端：</p>
+<ul><li>常見：認為事物永恆不變</li><li>斷見：認為死後一切皆無</li></ul>
+<p>十二因緣是緣起法的具體展開，描述眾生從無明到生死輪迴的完整鏈條： 無明 → 行 → 識 → 名色 → 六入 → 觸 → 受 → 愛 → 取 → 有 → 生 → 老死</p>
+<p>三法印</p>
+<div class="tbl"><table><thead><tr><th>法印</th><th>含義</th></tr></thead><tbody><tr><td>諸行無常</td><td>一切現象皆在剎那變化，無一恆久</td></tr><tr><td>諸法無我</td><td>沒有一個固定不變的「自我」存在</td></tr><tr><td>涅槃寂靜</td><td>超越生滅的究竟安樂境界</td></tr></tbody></table></div>
+<p>無我（Anātman）——最革命性的洞見</p>
+<p>佛陀否定了當時婆羅門教所主張的永恆靈魂（Ātman）。他認為所謂「我」，不過是五蘊的暫時聚合：</p>
+<ul><li>色：物質身體</li><li>受：感受（苦、樂、捨）</li><li>想：知覺與概念</li><li>行：意志與心理活動</li><li>識：意識</li></ul>
+<p>沒有一個統一、永恆的「我」在主導這一切。執著於「我」，正是一切煩惱的根源。</p>
+</section>
+<section id="s15"><h2>四、涅槃——佛陀的終極目標</h2>
+<p>涅槃（Nirvāṇa）字面意為「熄滅」，熄滅的是貪、瞋、癡三火。涅槃並非虛無，而是一種超越語言描述的解脫狀態。佛教區分兩種涅槃：</p>
+<ul><li>有餘涅槃：煩惱已斷，但肉身仍在（佛陀成道後的狀態）</li><li>無餘涅槃：肉身也滅，徹底解脫（佛陀入滅時的狀態）</li></ul>
+<p>佛陀曾說：涅槃是真實的、不生的、不滅的，是苦的終結——但他拒絕回答「涅槃後是否存在」，因為這超出了語言與概念所能把握的範疇。</p>
+</section>
+<section id="s16"><h2>五、佛陀在歷史與哲學中的地位</h2>
+<p>佛陀不宣稱自己是神，不依賴神的啟示，而是以自身的修行實踐驗證真理，並說：「你們不應因為我說，就相信；應當自己去驗證。」（卡拉瑪經）</p>
+<p>這種理性、經驗主義的態度，使佛陀的教法在現代也引起廣泛共鳴，被許多哲學家、心理學家、科學家視為極具深度的智慧傳統。</p>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>01 史前文明與佛教的誕生</li><li>02 從原始佛教至印度佛教結束</li><li>王利杰認知系列-佛陀</li><li>02_佛陀及其時代的政治事件</li></ul>
+  <div>建立日期：2026-06-17 · 最後更新：2026-06-17</div>
+</footer>
+
+</div>
+</body>
+</html>

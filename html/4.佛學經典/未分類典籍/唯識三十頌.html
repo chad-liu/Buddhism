@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯識三十頌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Triṃśikā</p>
+  <h1>唯識三十頌</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>唯識三十頌</span><span>世親</span><span>三能變</span><span>八識</span><span>阿賴耶識</span><span>唯識學</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">為什麼稱「憲法」？</a></li><li><a href="#s3">世親為何不寫注解？</a></li><li><a href="#s4">第一頌：唯識學總綱</a></li><li><a href="#s5">三能變</a></li><li><a href="#s6">轉識成智</a></li><li><a href="#s7">阿賴耶識的起點：無始時來</a></li><li><a href="#s8">《成唯識論》的形成</a></li><li><a href="#s9">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>作者</td><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E4%B8%96%E8%A6%AA.html" target="_top">世親</a>（Vasubandhu，約四至五世紀）</td></tr><tr><td>漢譯</td><td><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%8E%84%E5%A5%98.html" target="_top">玄奘</a>譯，649年</td></tr><tr><td>字數</td><td>約 600 字（三十首偈頌）</td></tr><tr><td>地位</td><td>唯識學的「憲法」——所有唯識論師的注疏基礎</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>為什麼稱「憲法」？</h2>
+<p>三十頌做了一件不可思議的事：<strong>把整個唯識學的核心架構，從最底層的阿賴耶識到最頂端的轉識成智，全部壓縮進600字</strong>。</p>
+<p>後來所有唯識學論師，不管護法、安慧，還是玄奘的《成唯識論》，全都在注疏這三十頌——就像一個國家不管出台多少部法律，最終都要回到憲法校準。</p>
+</section>
+<section id="s3"><h2>世親為何不寫注解？</h2>
+<p>世親寫完三十頌，刻意<strong>不加任何注解</strong>便圓寂。這是深思熟慮的設計：</p>
+<blockquote>一個頂級程序員只寫了原始代碼，不寫注釋文檔。真正能讀懂的人不需要注釋；需要注釋的人，看了注釋反而可能被帶偏。</blockquote>
+<p><strong>結果</strong>：印度佛學界最頂尖的十位學者（<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E5%8D%81%E5%A4%A7%E8%AB%96%E5%B8%AB.html" target="_top">十大論師</a>）各自注疏，產生了不同甚至對立的詮釋：</p>
+<ul><li>護法主張「四分說」（識體有四層結構）</li><li>安慧主張「一分說」（只有自證分）</li><li>種子先天還是後天熏習，各家爭論</li></ul>
+</section>
+<section id="s4"><h2>第一頌：唯識學總綱</h2>
+<blockquote>由假說我法，有種種相轉，彼依識所變，此能變唯三。</blockquote>
+<p>這二十字是整部唯識學的總綱，三層意思：</p>
+<ol><li><strong>「我」和「法」都是假名安立</strong>——貼標籤，背後無固定實體</li><li><strong>「彼依識所變」</strong>——你體驗到的種種現象全是識的變現，不是客觀世界被你感知</li><li><strong>「此能變唯三」</strong>——能變現一切的識只有三種（三能變）</li></ol>
+<h3>關於「外面的世界存不存在」</h3>
+<p>世親用「<strong>假說</strong>」而非「不存在」——他沒有否認現象的存在，否認的是現象有<strong>自性</strong>（獨立自存的實體）。你碰桌角會疼，桌子作為緣起現象是存在的；但「桌子是一個自性實有的固定實體」這個想法，是錯的。</p>
+</section>
+<section id="s5"><h2>三能變</h2>
+<div class="tbl"><table><thead><tr><th>能變</th><th>識</th><th>名稱</th><th>核心功能</th></tr></thead><tbody><tr><td>初能變</td><td>第八識（阿賴耶識）</td><td>異熟能變</td><td>種子儲存與現行，一切的基礎；<strong>內變</strong>：化為八識種子及人體器官；<strong>外變</strong>：化為器世間（物質世界）</td></tr><tr><td>二能變</td><td>第七識（末那識）</td><td>思量能變</td><td>把阿賴耶識思量為「我」的體相；阿賴耶識本身是無意識的，正是末那識的思量才製造出「我」的錯覺</td></tr><tr><td>三能變</td><td>前六識</td><td>了境能變</td><td>了知外境，差別認知；所了知的「境」即是識的變現</td></tr></tbody></table></div>
+<p><strong>核心命題</strong>：《成唯識論》由「唯識無境」更明確表述為「<strong>無境有識</strong>」——識在物之前；阿賴耶識的「外變」意味著<strong>精神可以直接變出物質世界</strong>，這是法相宗徹底唯心論立場的哲學根基。</p>
+</section>
+<section id="s6"><h2>轉識成智</h2>
+<p>三十頌最後描述修行的終極目標——<strong>轉識成智</strong>：</p>
+<div class="tbl"><table><thead><tr><th>轉化</th><th>識</th><th>智</th></tr></thead><tbody><tr><td>前五識</td><td>眼耳鼻舌身識</td><td>成所作智</td></tr><tr><td>第六識</td><td>意識</td><td>妙觀察智</td></tr><tr><td>第七識</td><td>末那識</td><td>平等性智</td></tr><tr><td>第八識</td><td>阿賴耶識</td><td>大圓鏡智</td></tr></tbody></table></div>
+</section>
+<section id="s7"><h2>阿賴耶識的起點：無始時來</h2>
+<p>三十頌對阿賴耶識有一句著名描述：「恆轉如瀑流」——但這引出一個終極追問：這條從未間斷的瀑流，最初的水從何而來？阿賴耶識這個儲存一切種子的「硬碟」，本身又是誰給的？</p>
+<p>世親的立場可歸結為四個字：<strong>「無始時來」</strong>——沒有開始。阿賴耶識如一條沒有源頭的河，站在任何一點往前追溯，都是無窮無盡。佛教不回答「第一個開始」，不是因為答不出來，而是因為「必須有一個開始」這個提問本身，就是把「遍計所執」的思維方式（凡事必須有一個固定起點）套在了「無始」的實相上——問法錯了，答案自然套不進去。</p>
+<p>這一立場的現實意義：修行者不必去追問「我到底造了什麼孽才變成今天這樣」，因為過去無始、未來無終，沒有人需要為無始的過去負全責；唯一能負責、也唯一有意義負責的，只有當下這一刻是否選擇「轉」——是順著末那識的慣性與阿賴耶識的舊種子滑下去，還是提起覺知，這就是修行者全部的自由所在。</p>
+</section>
+<section id="s8"><h2>《成唯識論》的形成</h2>
+<p><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%8E%84%E5%A5%98.html" target="_top">玄奘</a>應<a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E7%AA%BA%E5%9F%BA.html" target="_top">窺基</a>之請，將十大論師的注疏「以護法學說為正義<strong>糅譯</strong>為一書」，即《成唯識論》十卷——這是漢傳唯識學的根本宗典。</p>
+<p>近代學者發現安慧的梵文注本後，引發「玄奘所傳護法學是否忠於世親原意」的大論諍（呂澂與太虛系統的爭論即與此相關）。</p>
+</section>
+<section id="s9"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F3.%E9%87%8D%E8%A6%81%E4%BA%BA%E7%89%A9%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E4%BA%BA%E7%89%A9%2F%E4%B8%96%E8%A6%AA.html" target="_top">世親</a> — 作者</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 概念詳解</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a> — 宗派整體</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E6%88%90%E5%94%AF%E8%AD%98%E8%AB%96.html" target="_top">成唯識論</a> — 漢傳基本宗典</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E5%A4%A7%E4%B9%98%E7%99%BE%E6%B3%95%E6%98%8E%E9%96%80%E8%AB%96.html" target="_top">大乘百法明門論</a> — 世親另一重要著作</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E5%85%B8%E7%B1%8D%2F%E5%85%AB%E8%AD%98%E8%A6%8F%E7%9F%A9%E9%A0%8C.html" target="_top">八識規矩頌</a> — 玄奘對八識的詩體說明</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>唯識三十頌</li><li>@唯識學派總覽</li><li>唯識三十論頌_你看到的從來不是世界</li></ul>
+  <div>建立日期：2026-06-17 · 最後更新：2026-08-24</div>
+</footer>
+
+</div>
+</body>
+</html>
