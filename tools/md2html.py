@@ -102,6 +102,11 @@ MARK = re.compile(r"^([-*]|\d+\.)\s+")
 LONE_LINK = re.compile(r"^!?\[([^\[\]]*)\]\((https?://[^)\s]+)\)$")
 
 
+# 獨立成行的本機圖片：![說明](檔名.png)，圖檔放在 md 旁邊
+LOCAL_IMG = re.compile(r"^!\[([^\[\]]*)\]\(([^)\s:]+\.(?:png|jpe?g|webp))\)$", re.I)
+local_images: list[str] = []  # convert() 遇到的本機圖檔，build() 再壓縮成 jpg 放到 HTML 旁
+
+
 def is_image(url: str) -> bool:
     if "/wiki/File" in url:  # Wikimedia 的「File:xxx.jpg」是介紹頁，不是圖檔本身
         return False
@@ -294,6 +299,16 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
             g, i = gallery(lines, i)
             out.append(g)
             continue
+        m = LOCAL_IMG.match(st)
+        if m:
+            flush_para()
+            local_images.append(m.group(2))
+            jpg = os.path.splitext(m.group(2))[0] + ".jpg"
+            cap = html.escape(m.group(1))
+            out.append(f'<figure class="wide"><img src="{html.escape(jpg)}" alt="{cap}">'
+                       f'<figcaption>{cap}</figcaption></figure>')
+            i += 1
+            continue
         para.append(st)
         i += 1
     flush_para()
@@ -366,6 +381,8 @@ CSS = """
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:6px 0 22px}
   figure{margin:0;background:var(--paper);border:1px solid var(--rule)}
   figure img{display:block;width:100%;height:190px;object-fit:cover;background:#E3E1D6}
+  figure.wide{margin:6px 0 22px}
+  figure.wide img{height:auto;object-fit:contain}
   figcaption{font-size:12px;line-height:1.55;color:var(--muted);padding:7px 10px}
   footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
   footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
@@ -440,6 +457,13 @@ def build(src: str, dst: str, eyebrow: str = "") -> None:
 """
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "w", encoding="utf-8", newline="\n").write(page)
+    for name in local_images:  # 本機圖檔壓成寬 1600 以內的 jpg，網站載入才不會太重
+        from PIL import Image
+        img = Image.open(os.path.join(os.path.dirname(src), name)).convert("RGB")
+        img.thumbnail((1600, 1600))
+        out = os.path.join(os.path.dirname(dst), os.path.splitext(name)[0] + ".jpg")
+        img.save(out, "JPEG", quality=85, optimize=True)
+        print(f"{out}  ({os.path.getsize(out) // 1024} KB)")
     print(f"{dst}  ({len(page.encode('utf-8')) // 1024} KB, {len(toc)} 節)")
 
 
