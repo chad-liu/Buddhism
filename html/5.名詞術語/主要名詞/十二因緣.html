@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十二因緣</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Dvādaśa-nidāna · 苦的生起與流轉</p>
+  <h1>十二因緣</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>十二因緣</span><span>緣起</span><span>無明</span><span>渴愛</span><span>苦集</span><span>正念</span><span>四聖諦</span><span>原始佛教</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">概說</a></li><li><a href="#s2">十二個環節</a></li><li><a href="#s3">三段分析</a></li><li><a href="#s4">出口在哪裡：受與愛之間的縫隙</a></li><li><a href="#s5">修行的對應：正念與正定</a></li><li><a href="#s6">兩個重要比喻（箭喻 &amp; 蛇喻）</a></li><li><a href="#s7">與唯識學的關係</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>概說</h2>
+<p>十二因緣（梵：dvādaśa-nidāna，巴利：paṭicca-samuppāda），又稱「十二緣起」，是<span class="wl">原始佛教</span>中描述<strong>苦的生起與流轉機制</strong>的核心理論。</p>
+<p>與<span class="wl">空性與中觀</span>的「緣起」是同一字，但十二因緣是緣起的<strong>具體應用</strong>：它回答的不是「萬物如何存在」，而是「人類苦難如何在每個人的內心一刻一刻地運作」。</p>
+<blockquote>四聖諦是診斷書；十二因緣是診斷書的附件——<strong>病理報告</strong>。</blockquote>
+<p>這不是線性因果鏈，而是一個<strong>自我強化的反饋閉環</strong>。</p>
+</section>
+<section id="s2"><h2>十二個環節</h2>
+<p>最後一個「老死」接回第一個「無明」，形成循環。</p>
+<pre class="flow">無明 → 行 → 識 → 名色 → 六入處 → 觸 → 受 → 愛 → 取 → 有 → 生 → 老死
+  ↑_______________________________________________________________|</pre>
+</section>
+<section id="s3"><h2>三段分析</h2>
+<h3>第一段：底層驅動程序（無明、行、識）</h3>
+<p>這三個環節在你「還沒睜眼之前」就已完成初始化。</p>
+<div class="tbl"><table><thead><tr><th>環節</th><th>梵文</th><th>說明</th></tr></thead><tbody><tr><td><strong>無明</strong></td><td>avidyā</td><td>「看不清」——把無常的當永恆，把無自性的當有固定本質，把製造痛苦的機制當追求快樂的工具。這是出場設置，不是個人智力缺陷</td></tr><tr><td><strong>行</strong></td><td>saṃskāra</td><td>無明驅動的一切心理衝動與行為反應（造作）；留下印記 = 種子種入阿賴耶識</td></tr><tr><td><strong>識</strong></td><td>vijñāna</td><td>帶著無明底色、造作印記而上線的認知系統</td></tr></tbody></table></div>
+<h3>第二段：感官數據的自動處理（名色、六入處、觸、受）</h3>
+<div class="tbl"><table><thead><tr><th>環節</th><th>說明</th></tr></thead><tbody><tr><td><strong>名色</strong></td><td>身心結構（硬體 + 作業系統）</td></tr><tr><td><strong>六入處</strong></td><td>眼、耳、鼻、舌、身、意——六個感知傳感器</td></tr><tr><td><strong>觸</strong></td><td>傳感器遇到數據（看到、聽到、感受到）</td></tr><tr><td><strong>受</strong></td><td>原始感受，僅三種：舒服／不舒服／無感。反應比思維更快，幾乎不受意志控制</td></tr></tbody></table></div>
+<p><strong>燃燒經（Fire Sermon）的意象：</strong></p>
+<blockquote>「你的眼睛在燃燒，看到的東西在燃燒……被貪欲之火、瞋恨之火、無明之火燒著。」</blockquote>
+<p>感官不是在平靜地接收信息——它們在燃燒。這種看見本身就具有滅火的力量。</p>
+<h3>第三段：苦的發動機房（愛、取、有、生、老死）</h3>
+<div class="tbl"><table><thead><tr><th>環節</th><th>說明</th></tr></thead><tbody><tr><td><strong>愛</strong></td><td>渴愛（tṛṣṇā）——舒服的感受升起，自動想要更多；不舒服的，自動想趕走。<strong>這個「自動」是關鍵</strong></td></tr><tr><td><strong>取</strong></td><td>執取——「我必須得到」。開始圍繞它構建敘事（「失去這個我就完了」）</td></tr><tr><td><strong>有</strong></td><td>存在的慣性——行為模式被鎖定，身份認同被加固。業力在此成型</td></tr><tr><td><strong>生</strong></td><td>帶著固化模式繼續存在</td></tr><tr><td><strong>老死</strong></td><td>衰亡——體驗到的恐懼和迷茫，成為下一輪「無明」的燃料</td></tr></tbody></table></div>
+</section>
+<section id="s4"><h2>出口在哪裡：受與愛之間的縫隙</h2>
+<blockquote><strong>出口就在「受」和「愛」之間。</strong></blockquote>
+<pre class="flow">受 [← 你能介入的縫隙 →] 愛（自動跳轉）</pre>
+<ul><li><strong>沒有介入</strong>：感受升起 → 渴愛自動觸發 → 執取 → 固化 → 一輪十二因緣跑完</li><li><strong>有介入</strong>：感受升起 → <strong>看見它</strong>（不被推著走，不伸手抓它，不逃避它）→ 鏈條在此斷裂 → 後續取、有、生、老死失去原料</li></ul>
+<p>這與維克多·法蘭克的名言指向同一空間：</p>
+<blockquote>「在刺激和反應之間有一個空間。在那個空間裡存在著我們選擇回應的力量。」</blockquote>
+</section>
+<section id="s5"><h2>修行的對應：正念與正定</h2>
+<p><span class="wl">原始佛教</span>的<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a>、十二因緣、<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%85%AB%E6%AD%A3%E9%81%93.html" target="_top">八正道</a>三套框架一體：</p>
+<div class="tbl"><table><thead><tr><th>框架</th><th>功能</th></tr></thead><tbody><tr><td>四聖諦</td><td>告訴你病了，苦可以終結</td></tr><tr><td>十二因緣</td><td>告訴你在哪裡終結（受與愛之間）</td></tr><tr><td>八正道·正念</td><td>把那個縫隙從不到一秒拉寬到數秒甚至更長</td></tr><tr><td>八正道·正定</td><td>讓注意力穩定錨在那個縫隙裡，不被感受浪頭衝走</td></tr></tbody></table></div>
+</section>
+<section id="s6"><h2>兩個重要比喻（箭喻 &amp; 蛇喻）</h2>
+<h3>箭喻（《箭喻經》）</h3>
+<p>鬘童子問佛陀形而上學問題（宇宙永恆否？靈魂與身體同否？），佛陀回答：</p>
+<blockquote>你就像一個中了毒箭的人，非要在拔箭前弄清楚箭是誰射的、弓是什麼材料。你還沒搞清楚就已經死了。</blockquote>
+<p>十二因緣不是哲學思辨工具，而是<strong>操作圖紙</strong>。去找那個斷點，先拔箭。</p>
+<h3>蛇喻（《蛇喻經》）</h3>
+<ul><li>抓蛇尾 = 只是把十二因緣當智力遊戲、分析別人，卻不在自己身上用</li><li>抓蛇頸（用分叉棍固定後）= 在自己的生活中，感受升起時真正插入那個斷點</li></ul>
+</section>
+<section id="s7"><h2>與唯識學的關係</h2>
+<p><span class="wl">唯識論概論</span>中的「種子」概念是十二因緣中「行」環節的深化：</p>
+<ul><li>十二因緣的「行」→ 在深層意識留下印記</li><li>唯識的「種子」→ 描述這些印記如何儲存在阿賴耶識、如何被因緣激活（現行）</li><li>十二因緣的「識」（此語境中）≠ 唯識的八識框架，更接近意識最初的投射</li></ul>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><span class="wl">原始佛教</span> — 四聖諦（上集）、八正道</li><li><span class="wl">佛陀</span> — 說法者</li><li><span class="wl">無我</span> — 十二因緣如何解釋無我而有輪迴</li><li><span class="wl">業力與輪迴</span> — 「有」在十二因緣中的位置</li><li><span class="wl">唯識論概論</span> — 唯識學對十二因緣的深化</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>王利杰_阿含經下集 十二因緣拆解苦的底層代碼</li></ul>
+  <div>建立日期：2026-06-18 · 最後更新：2026-06-18</div>
+</footer>
+
+</div>
+</body>
+</html>

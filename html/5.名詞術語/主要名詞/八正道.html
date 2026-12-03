@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八正道</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Āryāṣṭāṅgamārga · 通往涅槃的八支聖道</p>
+  <h1>八正道</h1>
+  <p class="lede">「諸比丘！此是中道，如來之所現等覺，與眼生、與智生、資於寂靜、智、正覺、涅槃：即八正道——正見、正思惟、正語、正業、正命、正精進、正念、正定。」<br>——《轉法輪經》（SN 56.11）</p>
+  <div class="tags"><span>八正道</span><span>道諦</span><span>四聖諦</span><span>三學</span><span>戒定慧</span><span>正念</span><span>正定</span><span>四念住</span><span>四禪</span><span>三十七道品</span><span>原始佛教</span><span>四正勤</span><span>正見</span><span>正命</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">定義與地位</a></li><li><a href="#s3">三學：八正道的骨架</a></li><li><a href="#s4">八支詳解</a></li><li><a href="#s5">三十七道品：八正道的位置</a></li><li><a href="#s6">修行的相互增上</a></li><li><a href="#s7">各乘對八正道的詮釋</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>梵文</td><td>āryāṣṭāṅgamārga（八聖道支）</td></tr><tr><td>巴利文</td><td>ariyo aṭṭhaṅgiko maggo</td></tr><tr><td>中文全稱</td><td>八聖道支，又稱八支聖道、八正道</td></tr><tr><td>出處</td><td>佛陀在鹿野苑向五比丘說的第一次法（初轉法輪）</td></tr><tr><td>地位</td><td><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a>之道諦；超越苦樂兩端的「中道」</td></tr><tr><td>修行匯聚</td><td>為<span class="wl">三十七道品</span>七組修行法門的總攝</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>定義與地位</h2>
+<p>八正道是<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a>中「道諦」的具體內容——滅苦的路徑。「正」（sammā / samyak）不是道德評判意義的「正確」，而是<strong>導向解脫的</strong>、<strong>完整的</strong>、<strong>切中核心的</strong>。</p>
+<p>佛陀稱之為「中道」，超越兩種極端：</p>
+<ul><li><strong>苦行主義</strong>：過度禁欲（佛陀出家後六年苦行所否定的）</li><li><strong>享樂主義</strong>：沉溺感官（出家前王子生活所否定的）</li></ul>
+<p>八正道既是「<strong>同時修</strong>」（三學同步增上），也是「<strong>有次第</strong>」（戒→定→慧的深化方向）。</p>
+</section>
+<section id="s3"><h2>三學：八正道的骨架</h2>
+<p>八正道的八支按<strong>戒定慧三學</strong>分組，這是理解整體結構最重要的框架：</p>
+<div class="tbl"><table><thead><tr><th>三學</th><th>八正道各支</th><th>核心作用</th></tr></thead><tbody><tr><td><strong>戒</strong>（śīla）</td><td>正語、正業、正命</td><td>規範身口，使外部行為清淨</td></tr><tr><td><strong>定</strong>（samādhi）</td><td>正精進、正念、正定</td><td>訓練內心，使觀察力穩定深入</td></tr><tr><td><strong>慧</strong>（prajñā）</td><td>正見、正思惟</td><td>建立正確認識，是起點也是終點</td></tr></tbody></table></div>
+<p><strong>三學的修行次第</strong>：戒 → 定 → 慧</p>
+<blockquote>「由戒生定，由定發慧，由慧解脫。」（《雜阿含》）</blockquote>
+<ul><li><strong>持戒</strong>：減少粗重煩惱的障礙，讓身心不在惡業中打轉</li><li><strong>修定</strong>：讓心穩定、集中，能如實觀察而不被妄念帶走</li><li><strong>生慧</strong>：在穩定的心上，洞見無常、苦、無我的實相，根斷煩惱</li></ul>
+</section>
+<section id="s4"><h2>八支詳解</h2>
+<h3>一、正見（sammā diṭṭhi / 正確的見解）</h3>
+<p><strong>正見是八正道的起點，也是終點。</strong> 沒有正見就不知道修什麼；完成修行後，正見才真正圓滿。</p>
+<p>正見分兩個層次：</p>
+<p><strong>1. 世間正見（業果正見）</strong></p>
+<ul><li>相信業報因果（善因善果、惡因惡果）</li><li>相信輪迴（此生行為影響未來）</li><li>相信佈施、孝養父母等道德行為有意義</li></ul>
+<p>這是「入門正見」，有此見解才不會造重大惡業，是修行的地基。</p>
+<p><strong>2. 出世間正見（了解解脫道的正見）</strong></p>
+<ul><li>了解<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a>（苦/集/滅/道）</li><li>了解<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%8D%81%E4%BA%8C%E5%9B%A0%E7%B7%A3.html" target="_top">十二因緣</a>（無明如何緣起苦）</li><li>了解三法印（諸行無常、諸法無我、涅槃寂靜）</li><li>了解<span class="wl">無我</span>（無獨立自存的「我」）</li></ul>
+<p>出世間正見是通向涅槃的「慧眼」。南傳說，初果（須陀洹）的標誌就是正見的初步成就——親見緣起，不再有疑。</p>
+<h3>二、正思惟（sammā sankappa / 正確的意向）</h3>
+<p>思惟（sankappa）是心的<strong>方向設定</strong>——我們在心裡反覆念想的，就是思惟的方向。正思惟有三種：</p>
+<div class="tbl"><table><thead><tr><th>正思惟</th><th>巴利文</th><th>相反（邪思惟）</th></tr></thead><tbody><tr><td><strong>出離思惟</strong></td><td>nekkhamma-sankappa</td><td>欲求思惟（執著感官享樂）</td></tr><tr><td><strong>無恚思惟</strong></td><td>abyāpāda-sankappa</td><td>瞋恚思惟（憤怒、憎恨）</td></tr><tr><td><strong>不害思惟</strong></td><td>avihiṃsā-sankappa</td><td>害思惟（殘忍、殘害）</td></tr></tbody></table></div>
+<p>正思惟是慈悲與智慧在心念層面的落實：</p>
+<ul><li><strong>出離</strong>：不執著感官享樂，心向解脫</li><li><strong>無恚</strong>：對一切眾生生起善意、慈心</li><li><strong>不害</strong>：不生傷害他人的念頭，是悲心的基礎</li></ul>
+<blockquote>正見告訴你「是什麼」，正思惟決定你「朝哪個方向走」。</blockquote>
+<h3>三、正語（sammā vācā / 正確的語言行為）</h3>
+<p>語言是人際業力最密集的管道。正語是對<strong>口業</strong>的完整規範，包含四項：</p>
+<div class="tbl"><table><thead><tr><th>正語</th><th>遠離</th><th>內容</th></tr></thead><tbody><tr><td><strong>真實語</strong></td><td>妄語（不說謊）</td><td>說真實的話</td></tr><tr><td><strong>和合語</strong></td><td>兩舌（不搬弄是非）</td><td>不在兩方之間製造不和</td></tr><tr><td><strong>柔軟語</strong></td><td>惡口（不惡言傷人）</td><td>以溫和、適當的語氣說話</td></tr><tr><td><strong>誠實語</strong></td><td>綺語（不空洞廢話）</td><td>說有意義、有益的話，不說無益的閒話</td></tr></tbody></table></div>
+<p>正語的精神：說話前問三個問題——<strong>是真的嗎？是善意的嗎？是有益的嗎？</strong> 三問皆是，才說。</p>
+<h3>四、正業（sammā kammanta / 正確的行為）</h3>
+<p>正業是對<strong>身業</strong>的規範，即三種不做：</p>
+<div class="tbl"><table><thead><tr><th>正業</th><th>遠離</th><th>說明</th></tr></thead><tbody><tr><td><strong>不殺生</strong></td><td>殺害眾生</td><td>對一切有情生命的尊重</td></tr><tr><td><strong>不偷盜</strong></td><td>取非所應取</td><td>不拿不屬於自己的東西</td></tr><tr><td><strong>不邪淫</strong></td><td>不當的性行為</td><td>在家戒：對彼此忠誠；出家戒：梵行清淨</td></tr></tbody></table></div>
+<p>「在家眾五戒」中的前三戒對應正業，第四戒（不妄語）對應正語，第五戒（不飲酒）是持戒的輔助。</p>
+<h3>五、正命（sammā ājīva / 正確的謀生方式）</h3>
+<p>正命是把戒律延伸到<strong>職業選擇</strong>——用什麼方式維持生計。</p>
+<p><strong>邪命（應避免的謀生方式）</strong>：</p>
+<div class="tbl"><table><thead><tr><th>類型</th><th>說明</th></tr></thead><tbody><tr><td>買賣刀劍、武器</td><td>使他人傷害彼此</td></tr><tr><td>買賣眾生（奴隸/人口）</td><td>剝奪他人自由</td></tr><tr><td>買賣肉食（屠宰業）</td><td>直接結殺業</td></tr><tr><td>買賣酒精</td><td>使他人失去清明</td></tr><tr><td>買賣毒物</td><td>危害他人身心</td></tr></tbody></table></div>
+<p>廣義的正命：<strong>不以欺詐、欺騙、偽造手段謀生</strong>；不以害人之業賺錢；謀生方式與修道方向相容。</p>
+<h3>六、正精進（sammā vāyāma / 正確的努力）</h3>
+<p>正精進是八正道中貫穿所有其他七支的力量——沒有精進，其他七支都無法落實。</p>
+<p>正精進有「<strong>四正勤</strong>」（Catvāri pradhānāni）：</p>
+<div class="tbl"><table><thead><tr><th>四正勤</th><th>對象</th><th>行動</th></tr></thead><tbody><tr><td><strong>斷斷</strong></td><td>已生的惡（不善法）</td><td>努力令斷除</td></tr><tr><td><strong>律儀斷</strong></td><td>未生的惡（不善法）</td><td>努力令不生起</td></tr><tr><td><strong>隨護斷</strong></td><td>已生的善（善法）</td><td>努力令增長、不失</td></tr><tr><td><strong>修斷</strong></td><td>未生的善（善法）</td><td>努力令生起</td></tr></tbody></table></div>
+<blockquote>「未生惡令不生，已生惡令斷；未生善令生，已生善令增長。」——《雜阿含》</blockquote>
+<p>正精進不是「用力」，而是<strong>持續、平衡、不懈的調整</strong>。過於緊繃（如太用力的琴弦）或過於鬆散（如太鬆的琴弦），都不是正精進；「中道的努力」才能持久。</p>
+<h3>七、正念（sammā sati / 正確的覺察）</h3>
+<p>「念」（sati）的字根義是<strong>記憶</strong>，在修行中引申為「把心帶回當下，清楚知道此刻正在發生什麼」。這不是被動的「記住」，而是主動的、持續的<strong>當下覺察</strong>。</p>
+<p>正念的核心修行法是<strong>四念住</strong>（Catvāri smṛtyupasthānāni）：</p>
+<div class="tbl"><table><thead><tr><th>念住</th><th>巴利文</th><th>修法</th><th>目的</th></tr></thead><tbody><tr><td><strong>身念住</strong></td><td>kāyānupassanā</td><td>持續觀察身體：呼吸、姿勢、動作、身體感覺、身體的不淨</td><td>破「常」執（無常）</td></tr><tr><td><strong>受念住</strong></td><td>vedanānupassanā</td><td>觀察三受（樂受/苦受/不苦不樂受）的生滅</td><td>破「樂」執（苦）</td></tr><tr><td><strong>心念住</strong></td><td>cittānupassanā</td><td>觀察心念的起伏：有貪的心/無貪的心/有瞋的心……</td><td>破「我」執（無我）</td></tr><tr><td><strong>法念住</strong></td><td>dhammānupassanā</td><td>觀察諸法的現起與消滅（五蓋/五蘊/六根/七覺支/四聖諦）</td><td>如實見法</td></tr></tbody></table></div>
+<p><strong>四念住修行方法（以身念住為例）</strong>：</p>
+<p>以呼吸為對象，持續清楚知道「吸氣/呼氣的長短、深淺、全身感受」，當心跑掉時，溫和地回來——不評判，不懊悔，只是重新回來。這一「跑掉/回來」的循環就是正念訓練的核心機制。</p>
+<blockquote><strong>正念的現代延伸</strong>：20 世紀末，Jon Kabat-Zinn 將正念從宗教脈絡抽離，發展為 MBSR（正念減壓療法）和 MBCT（正念認知療法）。這是正念技術的世俗應用，有大量科學實證支持；但已去掉了「觀無常/苦/無我」的解脫方向，與原始佛教的正念目的不同。</blockquote>
+<h3>八、正定（sammā samādhi / 正確的禪定）</h3>
+<p>「定」（samādhi）= 心一境性（ekaggata），即心完全統一、安住在一個對象上而不散亂。</p>
+<p>正定的標準修法是<strong>四禪</strong>（Catvāri dhyānāni）：</p>
+<div class="tbl"><table><thead><tr><th>禪那</th><th>特徵</th><th>說明</th></tr></thead><tbody><tr><td><strong>初禪</strong></td><td>有尋（vitakka）有伺（vicāra），喜（pīti）、樂（sukha）、一境性</td><td>離五蓋（貪欲/瞋恚/睡眠/掉悔/疑），初入禪悅</td></tr><tr><td><strong>二禪</strong></td><td>無尋無伺，喜、樂、一境性</td><td>尋伺平息，喜樂更深，信根增強</td></tr><tr><td><strong>三禪</strong></td><td>捨（upekkhā）、念（sati）、慧（sampajañña），有樂</td><td>喜退，唯有淡然安樂</td></tr><tr><td><strong>四禪</strong></td><td>捨、念清淨，不苦不樂</td><td>完全平等捨，是最穩定的觀察基地</td></tr></tbody></table></div>
+<p><strong>禪定與智慧的關係</strong>：</p>
+<ul><li><strong>止禪</strong>（samatha）：以禪定讓心穩定，以四禪為代表</li><li><strong>觀禪</strong>（vipassanā）：以穩定的心如實觀察無常/苦/無我</li></ul>
+<p>南傳上座部強調：定（止）是觀的基礎，但定本身不能斷煩惱；只有在定的基礎上生起<strong>毘婆舍那智（觀智）</strong>，才能真正解脫。</p>
+</section>
+<section id="s5"><h2>三十七道品：八正道的位置</h2>
+<p>八正道是<strong>三十七道品</strong>（Saptatriṃśad bodhipakṣya dharmāḥ）七組修行法門的總攝。三十七道品是：</p>
+<div class="tbl"><table><thead><tr><th>組別</th><th>各支</th><th>與八正道的關係</th></tr></thead><tbody><tr><td><strong>四念住</strong>（4）</td><td>身/受/心/法念住</td><td>正念的完整展開</td></tr><tr><td><strong>四正勤</strong>（4）</td><td>斷斷/律儀斷/隨護斷/修斷</td><td>正精進的展開</td></tr><tr><td><strong>四如意足</strong>（4）</td><td>欲/精進/心/觀如意足</td><td>定力的基礎（禪定開展的四種動力）</td></tr><tr><td><strong>五根</strong>（5）</td><td>信/精進/念/定/慧</td><td>修行的五種根本能力</td></tr><tr><td><strong>五力</strong>（5）</td><td>同五根，但更強化</td><td>五根穩固後成為不可動搖的力量</td></tr><tr><td><strong>七覺支</strong>（7）</td><td>念/擇法/精進/喜/輕安/定/捨</td><td>從正念到正定的七步覺悟因素</td></tr><tr><td><strong>八正道</strong>（8）</td><td>全部八支</td><td>三十七道品的<strong>總匯</strong></td></tr></tbody></table></div>
+<p>七組共 37 個修行法門，並非各自獨立，而是<strong>同一條解脫道的不同視角切入</strong>——把修行的各個面向拆解、組合、強化，最後回到八正道這個完整框架。</p>
+</section>
+<section id="s6"><h2>修行的相互增上</h2>
+<p>八正道八支不是線性的「第一步→第八步」，而是<strong>互相依存、互相增上</strong>的：</p>
+<pre class="flow">正見（了解因果/四諦）
+  ↓ 引發
+正思惟（出離/慈/悲的意向）
+  ↓ 指導
+正語、正業、正命（身口的清淨）
+  ↓ 打下基礎，讓
+正精進（持續調整努力方向）
+正念（當下清楚覺察）
+正定（心的穩定深入）
+  ↓ 生起更深的
+正見（實證無常苦無我的智慧）</pre>
+<p>特別重要的是：<strong>正見出現在開頭（入門正見）也出現在最後（智慧正見）</strong>——這是一個螺旋上升的過程，不是單向直線。</p>
+</section>
+<section id="s7"><h2>各乘對八正道的詮釋</h2>
+<div class="tbl"><table><thead><tr><th>乘別</th><th>詮釋重點</th></tr></thead><tbody><tr><td><strong>南傳上座部</strong></td><td>最接近原典；詳細分析四禪、四念住、七覺支與八正道的次第關係；以阿羅漢道為目標</td></tr><tr><td><strong>大乘</strong></td><td>八正道是通向解脫的基礎，菩薩道在此上加入六波羅蜜（布施/持戒/忍辱/精進/禪定/智慧），以成佛利眾為目標</td></tr><tr><td><strong>藏傳佛教</strong></td><td>格魯派次第道（菩提道次第廣論）將八正道置於「共下士道/共中士道」中；密乘在此基礎上加入無上瑜伽密續</td></tr><tr><td><strong>禪宗</strong></td><td>不以八正道為主要教學形式；但「正念/正定」（禪坐）是核心修行，「正見」（見性）是終極目標</td></tr></tbody></table></div>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a> — 八正道即道諦；四聖諦的完整框架（苦/集/滅/道）</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%8D%81%E4%BA%8C%E5%9B%A0%E7%B7%A3.html" target="_top">十二因緣</a> — 與八正道互補：十二因緣說明苦的機制，八正道說明出路</li><li><span class="wl">無我</span> — 正見的深層：了解無我是正見成就的標誌</li><li><span class="wl">原始佛教</span> — 八正道的歷史脈絡；初轉法輪、鹿野苑、五比丘</li><li><span class="wl">攝大乘論</span> — 大乘脈絡中戒定慧三學的深化（三聚淨戒、大乘三摩地、無分別智）</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E7%A6%AA%E5%AE%97.html" target="_top">禪宗</a> — 禪宗修行與八正道的關係：以正念正定為核心，不強調戒律次第</li><li><span class="wl">令人神往的靜坐開悟</span> — 現代科學對正念（sati）的研究；演化心理學視角下的八正道</li><li><span class="wl">佛法的興起與中道正法</span> — 印順考證：「慧為先導」方法論的原始佛教根源，慧解脫與俱解脫二類阿羅漢的區分（慧解脫不待禪定亦得究竟解脫）</li><li><span class="wl">戒定慧的神經科學與AI對齊類比</span> — 以神經可塑性、預測編碼精度權重、默認模式網絡、元認知重新詮釋戒定慧三學機制，並與訓練大語言模型三步驟並列對照</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>四聖諦 - 維基百科，自由的百科全書</li><li>喇嘛網_四聖諦</li></ul>
+  <div>建立日期：2026-06-28 · 最後更新：2026-06-28</div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -40,7 +40,7 @@ def parse_front(text: str) -> tuple[dict, str]:
         if m:
             key, val = m.group(1).strip(), m.group(2).strip()
             if val.startswith("[") and val.endswith("]"):
-                meta[key] = [v.strip() for v in val[1:-1].split(",") if v.strip()]
+                meta[key] = [v.strip().strip('"') for v in val[1:-1].split(",") if v.strip()]
             elif val:
                 meta[key] = val
             else:
@@ -53,7 +53,7 @@ def parse_front(text: str) -> tuple[dict, str]:
 
 
 def wiki_link(m: re.Match) -> str:
-    target, _, alias = m.group(1).partition("|")
+    target, _, alias = m.group(1).replace("\\|", "|").partition("|")
     label = alias or target  # 已在 inline() 中跳脫過
     path = PAGES.get(target.strip())
     if path:
@@ -72,7 +72,9 @@ def inline(s: str) -> str:
 
 
 def table(rows: list[str]) -> str:
-    cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
+    # 以「|」切欄，但 [[目標|別名]] 裡的「|」不算欄位分隔
+    split = lambda r: [c.strip() for c in re.split(r"(?<!\\)\|(?![^\[]*\]\])", r.strip().strip("|"))]
+    cells = [split(r) for r in rows]
     head, body = cells[0], cells[2:]
     out = ['<div class="tbl"><table><thead><tr>']
     out += [f"<th>{inline(c)}</th>" for c in head]
