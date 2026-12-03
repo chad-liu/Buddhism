@@ -11,6 +11,7 @@ import re
 import sys
 import urllib.parse
 
+GENERATOR = '<meta name="generator" content="md2html">'
 SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo 根目錄
 HTML_DIR = os.path.join(SITE_ROOT, "html")
 
@@ -18,11 +19,19 @@ HTML_DIR = os.path.join(SITE_ROOT, "html")
 def site_pages() -> dict[str, str]:
     """檔名（不含 .html）→ 站內路徑，用來把 [[連結]] 接到網站上已有的頁面。"""
     pages: dict[str, str] = {}
+    gen: set[str] = set()
     for root, _, files in os.walk(HTML_DIR):
         for f in files:
             if f.endswith(".html"):
-                rel = os.path.relpath(os.path.join(root, f), SITE_ROOT).replace("\\", "/")
-                pages.setdefault(f[:-5], rel)
+                full = os.path.join(root, f)
+                rel = os.path.relpath(full, SITE_ROOT).replace("\\", "/")
+                # 同名時優先連到本程式產生的頁面（與 wiki 條目內容一致），其次才是手工頁面
+                with open(full, encoding="utf-8", errors="ignore") as fh:
+                    generated = GENERATOR in fh.read(2000)
+                if f[:-5] not in pages or (generated and f[:-5] not in gen):
+                    pages[f[:-5]] = rel
+                if generated:
+                    gen.add(f[:-5])
     return pages
 
 
@@ -130,7 +139,9 @@ def parse_list(lines: list[str], i: int) -> tuple[str, int]:
 
 def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
     """回傳（h1 標題、內文 HTML、h2 目錄清單）。"""
-    lines = body.strip("\n").splitlines()
+    # 略過剪貼來源的私人對話連結（如「來自 <https://claude.ai/chat/...>」），公開網頁不需要
+    lines = [l for l in body.strip("\n").splitlines()
+             if not re.match(r"^\s*來自\s*<\[?https://claude\.ai/chat/", l)]
     out: list[str] = []
     toc: list[tuple[str, str]] = []
     title = ""
@@ -311,6 +322,7 @@ def build(src: str, dst: str, eyebrow: str = "") -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{GENERATOR}
 <title>{html.escape(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
