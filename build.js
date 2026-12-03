@@ -2,10 +2,19 @@
 // 新增／移除 HTML 後執行：node build.js（Cloudflare 從 GitHub 自動部署時也會執行）
 const fs = require('fs');
 const path = require('path');
+const { execSync } = require('child_process');
 
 const ROOT = __dirname;
 const CONTENT = 'html';
 const INDEX = path.join(ROOT, 'index.html');
+
+// 被 .gitignore 排除的檔案（例如有版權的整本書）不列入目錄，書名才不會出現在公開的 index.html
+let ignored = new Set();
+try {
+  const out = execSync('git ls-files --others --ignored --exclude-standard -z ' + CONTENT,
+    { cwd: ROOT, encoding: 'utf8' });
+  ignored = new Set(out.split('\0').filter(Boolean));
+} catch (e) { /* 沒有 git 時（如部署環境）照常掃描；被忽略的檔案本來就不在那裡 */ }
 
 // 資料夾名稱前面的「1.」「2-1.」只用來排序，顯示時拿掉
 const label = (name) => name.replace(/^[\d-]+[-.]\s*/, '');
@@ -21,7 +30,8 @@ function subDirs(dir) {
 // 遞迴讀取一個資料夾：先列 HTML 檔，再列子資料夾（分組，可多層）；沒有檔案的資料夾略過
 function readDir(dir, relDir) {
   const files = fs.readdirSync(dir, { withFileTypes: true })
-    .filter((d) => d.isFile() && d.name.toLowerCase().endsWith('.html'))
+    .filter((d) => d.isFile() && d.name.toLowerCase().endsWith('.html')
+      && !ignored.has(relDir + '/' + d.name))
     .map((d) => d.name)
     .sort(byNumber)
     .map((name) => ({
