@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>所知障</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">佛學術語 · 所知障</p>
+  <h1>所知障</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>所知障</span><span>煩惱障</span><span>二障</span><span>能取所取</span><span>阿羅漢</span><span>俱舍論</span><span>轉識成智</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、《俱舍論》敬禮頌：兩層遮蔽</a></li><li><a href="#s3">二、周利槃陀伽：破的是煩惱障，不是所知障</a></li><li><a href="#s4">三、舍利弗與維摩詰：所知障的具體樣貌</a></li><li><a href="#s5">四、阿羅漢宿命通的上限：八萬大劫</a></li><li><a href="#s6">五、與現代神經科學的對照：默認模式網絡</a></li><li><a href="#s7">六、你我每天都在撞的同一塊玻璃</a></li><li><a href="#s8">七、如何破：轉識成智</a></li><li><a href="#s9">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>梵文</td><td>jñeyāvaraṇa（所應知之障）</td></tr><tr><td>性質</td><td>二障之一，與煩惱障並列；北傳大乘立此範疇，南傳上座部不用此概念</td></tr><tr><td>核心結構</td><td>能取所取（主客二元）的認知結構本身，而非情緒性的貪嗔煩惱</td></tr><tr><td>誰斷了它</td><td>唯佛斷盡；阿羅漢僅斷煩惱障，所知障仍在</td></tr><tr><td>原典依據</td><td>世親《俱舍論》敬禮頌「諸一切種諸冥滅」</td></tr></tbody></table></div>
+<blockquote><strong>一句話定位</strong>：所知障不是「知識太多擋住了路」，而是意識運作方式本身自帶的「有一個能看的我，面對一個被看的世界」這層結構——它沒有情緒的顏色，甚至沒有任何錯，卻是阿羅漢頭頂上一層透明的玻璃天花板，比煩惱更難被看見，因為煩惱有雜訊，所知障太過安靜、太過「正常」。</blockquote>
+</section>
+<section id="s2"><h2>一、《俱舍論》敬禮頌：兩層遮蔽</h2>
+<p>世親菩薩在《俱舍論》開頭的敬禮頌第一句「諸一切種諸冥滅」，短短七字劃出了佛與阿羅漢的分界。「冥」即無明、遮蔽：「諸冥滅」是阿羅漢的境界——貪、嗔、癡、慢、疑五種煩惱燒出的迷霧被一絲不剩地熄滅，這是煩惱障的斷除；「一切種諸冥滅」則是佛的境界——不只滅了煩惱這一層冥，連一切種類的所有微細遮蔽也一併消滅，多出來的這一層，就是所知障。</p>
+<p>阿羅漢斷的是煩惱障，佛斷的是煩惱障加所知障。阿羅漢已經無我，但那個「無我」，是把貪嗔癡圍繞的情緒化的「我」拔除了；認知結構層面的能所二元分裂，仍原封不動地壓在頭頂——如同從地獄爬到人間最高層，人間最高層與天空之間，還隔著一層玻璃天花板。</p>
+<blockquote><strong>南北傳分歧</strong>：所知障這一範疇，是北傳大乘立起來的，南傳上座部不使用它——在南傳觀點裡，阿羅漢的解脫本身已經圓滿，佛與阿羅漢的差別只在於佛獨有的一切智與累劫修來的波羅蜜，而非「還剩一層沒斷」。兩套說法各自成一套完整邏輯，本條目梳理的是大乘這一套的內部脈絡。</blockquote>
+</section>
+<section id="s3"><h2>二、周利槃陀伽：破的是煩惱障，不是所知障</h2>
+<p>佛陀弟子周利槃陀伽尊者資質極鈍，一首偈子背了四個月仍記後忘前，其兄摩訶槃特（已證阿羅漢）不堪其擾將他逐出僧團。佛陀讓他不再背誦，只需一邊掃地一邊默念「拂塵除垢」四字——他掃著掃著，某日忽然掃帚落地，證得阿羅漢果。</p>
+<p>這個故事最容易被誤讀為「他笨所以沒有所知障」，但這是錯的：周利槃陀伽證的是阿羅漢果，斷的是煩惱障，這與他笨拙與否沒有直接關係（若「笨」等於「無所知障」，那麼隨便找一個不識字的人就該成佛，顯然不是這樣）。他的關鍵不在於笨，而在於<strong>沒有躲</strong>——一個聰明人接到同樣的指令，腦中會立刻冒出「這掃地能開悟嗎」「深層意思是什麼」等一千個評論，每一個評論都是一個躲藏點，都在為那個發表評論的「我」加固一層防護；周利槃陀伽笨到無法製造這些評論，只能老實掃地、老實念，煩惱障因此被磨穿。但他證阿羅漢的瞬間，「能掃的我」與「被掃的塵」這個二元結構是否也一併消解？世親的答案是：只滅了一層，還有一層，在。</p>
+</section>
+<section id="s4"><h2>三、舍利弗與維摩詰：所知障的具體樣貌</h2>
+<p>「智慧第一」的舍利弗，是所知障最精確的示範現場。《維摩詰經》記載，眾弟子畏於維摩詰居士辯才，無人敢去探病，舍利弗最終隨隊前往。方丈室已坐滿菩薩，舍利弗一進門，心裡閃過一念：這屋子沒有座位，這麼多菩薩要坐哪裡？——他一句話都沒說，只是心裡一閃。維摩詰卻當場把這個念頭拎出來，問：「你是為法而來，還是為座位而來？」全場寂靜。</p>
+<p>舍利弗不是凡夫，是斷盡煩惱的阿羅漢，不會貪一個座位、不會因無座位而起情緒波動，他的煩惱障已經斷盡。但腦中依然會自動冒出「這屋子有座位嗎」的念頭——這個念頭本身沒有情緒的顏色，是一個乾淨純粹的認知動作，問題在於這個認知動作裡藏著一個隱形結構：有一個「我」在打量環境，有一個能觀察的主體面對一個被觀察的世界。這個「劈成兩半」的動作本身，就是遮蔽，就是所知障——它刺破的不是舍利弗的貪欲（他沒有），而是那個「在判斷屋子有沒有座位的我」，屬於認知結構層面的微細執取。</p>
+<p>所知障之所以難以被察覺，正在於它太自然、太乾淨、太不像個障礙。煩惱好認——嫉妒、憤怒、貪婪，一起心動念自己就知道；所知障來的時候，只覺得「我在正常地觀察這個世界」，如同魚不會覺得水是個障礙，因為天天泡在裡面。</p>
+</section>
+<section id="s5"><h2>四、阿羅漢宿命通的上限：八萬大劫</h2>
+<p>《大智度論》記載，大阿羅漢與辟支佛能了知八萬大劫的信息，再往前便看不見了；後世論師對阿羅漢智慧在時間、空間、精細度與廣度上的邊界各有不同數字，但都共享一件事：這個數字一定有限。</p>
+<p>為什麼必須有限？只要還存在「能看的我」與「被看的世界」這個結構，能看的範圍就一定有邊界——半徑再大，仍是個有限的圓；八萬大劫，正是能取所取這個結構所能撐開的最大半徑。佛的一切種智，不是把這個圓擴大成銀河系大小（那樣的話佛與阿羅漢只是數量上的差別，而非質的不同），而是連「圓」這個東西都不再需要——沒有能知者站在中心，也就沒有了被知世界的邊。從有限到無限的差距，不是把數字加得更大，而是<strong>取消了那個負責加數字的位置</strong>。</p>
+</section>
+<section id="s6"><h2>五、與現代神經科學的對照：默認模式網絡</h2>
+<p>現代神經科學的「默認模式網絡」（DMN）是大腦在無所事事時反而最活躍的一組腦區，與自我感的構建、那個持續在腦中講故事的「旁白者」高度相關。長期禪修者禪修時，DMN幾個主要節點的活動會明顯降低，這正是打坐深處「我」暫時變模糊的神經基礎。</p>
+<p>但關鍵的細節在於：DMN的活動可以被壓低、被繞過，其本身作為預測編碼機制的功能性產物，構造出「能感知的我」這個虛擬座標的<strong>能力</strong>並未消失，只是這個座標暫時不發生作用。所知障恰好就藏在這個座標的「能力本身」裡——不是想不想用它的問題，而是大腦天然就能造出這樣一個座標；這個座標只要存在，能取所取的結構就在，煩惱是這個座標穿在身上的衣服，所知障，是這個座標本身。</p>
+<p>這給了一個重新審視「無我體驗」的角度：心流、深度冥想、致幻物質誘發的自我消融，這些體驗多半只是把那個能感知的「我」暫時調暗，而非照見這個「我」原本就是虛構的——一旦回到日常狀態，那個我便原封不動地復位。<strong>體驗過「我消失」，和「看穿我從來不是實有的」，是兩件不一樣的事</strong>：前者是停電，後者是發現這間屋子從來就沒人住。這正是不少人反覆經歷「開悟體驗」卻依然困在原有生活迴路裡的原因。</p>
+</section>
+<section id="s7"><h2>六、你我每天都在撞的同一塊玻璃</h2>
+<p>所知障不是阿羅漢才有的高級問題，而是每個人日常都在反覆撞上的同一塊玻璃，最常見的三個現場：</p>
+<ol><li><strong>用概念給人貼標籤</strong>：學了 MBTI 就把內向的朋友歸類成「I 人」，學了原生家庭理論就推斷同事的情緒問題「童年一定不幸福」——以為在用知識理解人，實際是用標籤把活人封印進概念盒子；每一次貼標籤的瞬間，會貼標籤的「我」就被加固一層，這個加固比標籤本身對錯與否重要得多。</li><li><strong>為觀點辯護而非更新認知</strong>：讀到某個觀點被擊中後，遇到反例的第一反應不是修正認知，而是為觀點辯護——心裡冒出「他懂個屁」的那一秒，反對的不是對方的觀點，而是反對「我的認知地圖出現裂縫」的可能性。</li><li><strong>以「覺者」位置看待仍在迷的人</strong>（最隱蔽也最危險）：冥想出過幾次清明就覺得身邊人還沒醒，讀完一本經就覺得不讀經的人在睡夢裡——這一刻，所知障已悄悄為人戴上一頂看不見的王冠，「能度人的我」與「被度的眾生」這個二元結構，比迷的時候更牢固。這正是佛門一直警惕「聖者的傲慢」的原因：它穿著覺醒的外衣，比赤裸的煩惱更難被破。</li></ol>
+<p>舍利弗在維摩詰那裡撞到的，正是這一層。普通人撞這一層時甚至不自知，因為煩惱的噪音蓋住了玻璃的存在；阿羅漢沒有了煩惱的噪音，反而第一次清晰地聽見了玻璃的回響——所知障因此是修行路上一個奇怪的禮物：必須先處理掉煩惱這一層，才能看見還有「所知」這一層在等著。</p>
+</section>
+<section id="s8"><h2>七、如何破：轉識成智</h2>
+<p>所知障能否破除？佛門給出的答案是：能，但破的方式不是更努力地看清它——因為只要還在「看」，就還有「看的人」。破的方式是看清這個「看的人」本身，從來就不是一個獨立存在的東西，它是一個名詞化的動詞，是被習慣固化的一個過程。當這個「看見」真正發生時，不是有一個更高級的「我」看見了「原來那個我是假的」，而是這個看見本身，打散了「看見者」的存在感。</p>
+<p><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">轉識成智</a>正是對此的精準描述：「識」是有能取所取的認知；「智」是能取所取消融之後剩下的那個東西——不是用一種認知替換另一種認知，而是認知的整個運作方式發生了相變，如同水變成蒸汽，不是水多了什麼，而是水分子的排列方式進入了另一種狀態。</p>
+<p>對尚未接近阿羅漢境界的人而言，真正有用的不是想像那層玻璃有多高級，而是看清自己每天撞的玻璃，就是同一面玻璃的淺層版本——不需要等到證果才處理它：在貼標籤的那一秒、辯護的那一秒、傲慢的那一秒，都可以停下來看一眼，那個正在貼、正在辯、正在傲的「我」，是不是被太當真了。不需要消滅它，不需要繞過它，只需要看見它從來不是一個穩定的實體，每一次這樣的看見，玻璃就裂一道縫。</p>
+</section>
+<section id="s9"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 「二障」章節（煩惱障/所知障基礎定義）與「深化辨析」章節（所知障=能取所取的認知結構，非「知識太多」的誤解修正）</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%B8%89%E8%87%AA%E6%80%A7.html" target="_top">三自性</a> — 遍計所執性與所知障皆源於「劈成兩半」的認知結構</li><li><span class="wl">成唯識論</span> — 末那識恆審思量與「能知坐標」的關係，轉識成智四智對應表</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E7%BE%85%E6%BC%A2.html" target="_top">羅漢</a> — 阿羅漢果位的完整定義，四向四果，聲聞乘與菩薩乘之辨</li><li><span class="wl">維摩詰經</span> — 舍利弗座位公案的完整經文脈絡</li><li><span class="wl">俱舍論</span> — 「諸一切種諸冥滅」敬禮頌出處，世親小乘時期集大成之作</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>王利杰_阿羅漢的天花板，所知障到底障的是什麼</li></ul>
+  <div>建立日期：2026-09-18 · 最後更新：2026-09-18</div>
+</footer>
+
+</div>
+</body>
+</html>

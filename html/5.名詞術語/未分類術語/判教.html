@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>判教</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">pānjiao</p>
+  <h1>判教</h1>
+  <p class="lede">「我於一時在波羅痆斯，仙人墮處施鹿林中，唯為發趣聲聞乘者，以四聖諦為所緣境，轉正法輪……此是第一時法輪。」<br>——《解深密經》（佛陀自述三轉法輪）</p>
+  <div class="tags"><span>判教</span><span>五時八教</span><span>五教十宗</span><span>三轉法輪</span><span>難行道</span><span>易行道</span><span>聖道門</span><span>淨土門</span><span>教外別傳</span><span>天台宗</span><span>華嚴宗</span><span>法相宗</span><span>淨土宗</span><span>禪宗</span><span>了義</span><span>不了義</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">定義</a></li><li><a href="#s2">為什麼判教在中國興起</a></li><li><a href="#s3">主要判教系統</a></li><li><a href="#s4">判教的邏輯策略</a></li><li><a href="#s5">批評：判教的自我服務性</a></li><li><a href="#s6">判教與藏傳佛教的比較</a></li><li><a href="#s7">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>定義</h2>
+<p><strong>判教</strong>（判定教法），是中國佛教特有的詮釋策略：將佛陀一生的教法（或整個佛教文獻庫）按高低次第分類，裁定哪些是「究竟說」（了義），哪些是「方便說」（不了義）。</p>
+<p>「判」= 裁判、裁定；「教」= 佛陀的教法</p>
+<p>判教的動作結構：</p>
+<ol><li><strong>承認</strong>所有教法都是佛說（不否定任何文本的真實性）</li><li><strong>解釋</strong>教法之間的矛盾（視為深淺/時機/對象不同）</li><li><strong>排列</strong>出高低次第（本宗典籍通常排在最高）</li></ol>
+</section>
+<section id="s2"><h2>為什麼判教在中國興起</h2>
+<p>印度佛教是逐代演變，新說取代舊說；傳到中國時卻是壓縮成一批同時抵達的文獻。要讓它們同時成立，就只能主張它們是佛對不同根器、在不同階段所說——判教因此不是中國人的偏好，而是這個處境逼出來的必然工作。</p>
+<p>判教是<strong>中國特有</strong>的佛教現象，印度和西藏都沒有出現同等規模的系統化排名行為。原因在於中國佛教的特殊處境：</p>
+<h3>問題一：文本的矛盾爆炸</h3>
+<p>西元 2—8 世紀，大批佛教文本被翻譯成漢文——小乘經律論、大乘般若、唯識、如來藏……這些文本之間存在大量<strong>明顯矛盾</strong>：</p>
+<ul><li>《阿含經》：修四聖諦，證涅槃，不強調成佛</li><li>《般若經》：一切皆空，涅槃也空，不可執取</li><li>《唯識論》：萬法唯識，識有實體，不全是空</li><li>《如來藏經》：眾生有清淨佛性，本來不空</li></ul>
+<p>這些文本真的都是佛說的嗎？如果是，它們為什麼互相矛盾？</p>
+<h3>問題二：中國人的系統化傾向</h3>
+<p>印度人對矛盾的處理傾向：承認不同學派各執一義，並立共存。<br>中國人對矛盾的處理傾向：找出一個統一的解釋框架，把所有部分都安置到一個有機整體中。</p>
+<p>判教正是這種思維方式的產物——<strong>「全都是對的，只是有高低深淺之別」</strong>。</p>
+<h3>問題三：宗派競爭</h3>
+<p>各宗派以自己的核心典籍為最高教法，建立判教體系是獲得理論正當性的最有效方式。判教因此也有明顯的<strong>門派利益</strong>成分。</p>
+</section>
+<section id="s3"><h2>主要判教系統</h2>
+<h3>一、三轉法輪（解深密經 / 法相宗）</h3>
+<p>最早的系統性判教，出自《<span class="wl">解深密經</span>》，由佛陀自述其一生說法的三個時期：</p>
+<div class="tbl"><table><thead><tr><th>轉法輪</th><th>說法對象</th><th>核心教義</th><th>了義性</th></tr></thead><tbody><tr><td><strong>第一轉</strong></td><td>聲聞乘（小乘）</td><td>四聖諦、人無我（有教）</td><td>密意說，非了義</td></tr><tr><td><strong>第二轉</strong></td><td>發大乘心者</td><td>一切法空（般若空）</td><td>密意說，非了義</td></tr><tr><td><strong>第三轉</strong></td><td>普為一切</td><td>唯識、三性（有空中道）</td><td><strong>了義說</strong></td></tr></tbody></table></div>
+<p>「密意說」是指佛陀為了針對特定根器，「隱含意圖」地說法，不是直接說出究竟義。三轉中，唯識（第三轉）才是佛陀直接說出了義的教法。</p>
+<blockquote>注意：「三轉法輪」在漢傳另有完全不同的用法——佛陀在鹿野苑對五比丘的「示相/勸修/作證」三個面向（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a>）。這是同一詞的<strong>兩種截然不同的意思</strong>，須嚴格區分。</blockquote>
+<p><strong>法相宗的位置</strong>：<span class="wl">玄奘</span>依《解深密經》立宗，把唯識（第三轉）定為佛法的頂點。</p>
+<h3>二、天台五時八教</h3>
+<p>天台宗（智顗，538—597）建立了漢傳佛教中最完整的判教體系，分「五時」與「八教」兩個維度：</p>
+<h4>五時（佛說法的時間順序）</h4>
+<div class="tbl"><table><thead><tr><th>時</th><th>典籍代表</th><th>說明</th></tr></thead><tbody><tr><td><strong>華嚴時</strong></td><td>《華嚴經》</td><td>佛陀成道後直說圓滿，上根者聽懂，餘眾如聾如盲</td></tr><tr><td><strong>阿含時</strong></td><td>《阿含經》</td><td>轉而說小乘，讓根器較淺者先有基礎</td></tr><tr><td><strong>方等時</strong></td><td>《維摩詰》等</td><td>批評小乘，引導走向大乘</td></tr><tr><td><strong>般若時</strong></td><td>《般若經》</td><td>掃除執著，說一切皆空</td></tr><tr><td><strong>法華涅槃時</strong></td><td>《法華》《涅槃》</td><td>最後開顯真實：一佛乘，眾生皆成佛</td></tr></tbody></table></div>
+<h4>八教（說法的方式與內容）</h4>
+<p>分為兩組：</p>
+<p><strong>化儀四教</strong>（說法的形式）：</p>
+<div class="tbl"><table><thead><tr><th>教</th><th>說明</th></tr></thead><tbody><tr><td>頓教</td><td>直接說圓滿（如《華嚴》）</td></tr><tr><td>漸教</td><td>由淺入深逐步（如五時漸進）</td></tr><tr><td>秘密教</td><td>同一法會，各人所聞不同</td></tr><tr><td>不定教</td><td>說法因機緣而有不定</td></tr></tbody></table></div>
+<p><strong>化法四教</strong>（說法的內容層次）：</p>
+<div class="tbl"><table><thead><tr><th>教</th><th>對象</th><th>說明</th></tr></thead><tbody><tr><td>藏教</td><td>小乘</td><td>三藏教；人無我；有為生滅法</td></tr><tr><td>通教</td><td>大乘起點</td><td>般若空；通於大小乘</td></tr><tr><td>別教</td><td>大乘菩薩（別於其他）</td><td>菩薩道；歷位修行</td></tr><tr><td><strong>圓教</strong></td><td>最上根</td><td>一念三千；諸法圓融；<strong>《法華經》代表</strong></td></tr></tbody></table></div>
+<p>天台的結論：<strong>《法華經》是圓教，是佛陀一生說法的最終開顯</strong>，其他教法都是方便過渡。</p>
+<h3>三、華嚴五教十宗</h3>
+<p>華嚴宗（法藏，643—712）建立另一套判教，以《<span class="wl">華嚴經</span>》為頂點：</p>
+<h4>五教（教義深度）</h4>
+<div class="tbl"><table><thead><tr><th>教</th><th>代表</th><th>說明</th></tr></thead><tbody><tr><td><strong>小乘教</strong></td><td>俱舍論、說一切有部</td><td>人無我，四聖諦</td></tr><tr><td><strong>大乘始教</strong></td><td>般若（空始教）+ 唯識（相始教）</td><td>法無我初步</td></tr><tr><td><strong>大乘終教</strong></td><td>如來藏思想</td><td>真如佛性，法無我深化</td></tr><tr><td><strong>頓教</strong></td><td>禪宗（不立言說）</td><td>不依語言，直截了當</td></tr><tr><td><strong>圓教</strong></td><td><strong>《華嚴經》</strong></td><td>法界緣起，十玄無礙，事事無礙</td></tr></tbody></table></div>
+<h4>十宗（哲學立場）</h4>
+<p>從「我法俱有」（最低）到「圓明具德」（最高）排列十種哲學立場，對應五教架構。</p>
+<p>華嚴的結論：<strong>《華嚴經》的「法界緣起，事事無礙」是最圓滿的見地</strong>。</p>
+<h3>四、淨土宗的判教</h3>
+<p>淨土宗的判教帶有強烈的末法時代緊迫感，不在乎「哪部經最了義」，而在乎「末法時代哪條路走得通」：</p>
+<h4>曇鸞：難行道 vs 易行道</h4>
+<div class="tbl"><table><thead><tr><th>道</th><th>說明</th></tr></thead><tbody><tr><td><strong>難行道</strong></td><td>靠自力修行（禪定、戒律、智慧）——五濁惡世中極難不退</td></tr><tr><td><strong>易行道</strong></td><td>靠他力（阿彌陀佛本願力）——往生即得不退轉</td></tr></tbody></table></div>
+<p>理論根據來自龍樹《十住毘婆沙論・易行品》，<span class="wl">曇鸞</span>在《往生論注》中加以發展。</p>
+<h4>道綽：聖道門 vs 淨土門</h4>
+<div class="tbl"><table><thead><tr><th>門</th><th>說明</th><th>末法判斷</th></tr></thead><tbody><tr><td><strong>聖道門</strong></td><td>一切自力修行（包括禪宗、密宗等）</td><td>末法時代已無法成就</td></tr><tr><td><strong>淨土門</strong></td><td>念佛往生彌陀淨土</td><td>末法時代唯一可行</td></tr></tbody></table></div>
+<p><span class="wl">道綽</span>在<span class="wl">曇鸞</span>的基礎上更進一步，直接宣告：末法時代，聖道門<strong>全部失效</strong>，唯淨土門可行——這是判教中最具排他性的版本。</p>
+<h3>五、禪宗：判教的反面</h3>
+<p>禪宗對一切判教體系持根本性的懷疑：</p>
+<blockquote>「教外別傳，不立文字，直指人心，見性成佛。」</blockquote>
+<p>禪宗不否認其他教法，但認為：<strong>所有文字教法都只是「指月的手指」，不是月亮本身</strong>。判教所做的「比較哪根手指最直」，根本上就錯了——應該直接看月亮（見性）。</p>
+<p>這是一種反判教的判教——反諷的是，「教外別傳」本身也是一種判教：把「直指心性的禪法」置於所有文字教法之上。</p>
+</section>
+<section id="s4"><h2>判教的邏輯策略</h2>
+<p>所有判教系統都使用幾種共同的解釋策略：</p>
+<h3>一、對機說法</h3>
+<blockquote>佛陀不是說「一個教法」，而是針對不同根器、不同時機說不同的教法。</blockquote>
+<p>這讓矛盾合理化：《阿含》說有，般若說空——因為對象不同。</p>
+<h3>二、了義 vs 不了義</h3>
+<blockquote>部分教法是「密意說」（有隱含意圖的方便說），部分是「了義」（直接說出究竟義）。</blockquote>
+<p>《解深密經》明確使用此框架：第一、二轉是不了義，第三轉是了義。</p>
+<h3>三、漸頓架構</h3>
+<blockquote>從低到高是「漸教」，最高者直接到頂是「頓教」或「圓教」。</blockquote>
+<p>天台以「五時」呈現漸進，最後的《法華》是頓然開顯；禪宗全程主張頓悟。</p>
+</section>
+<section id="s5"><h2>批評：判教的自我服務性</h2>
+<p>判教作為詮釋策略，有一個內建的問題：</p>
+<blockquote><strong>每個宗派都把自己的典籍排在最高。</strong></blockquote>
+<div class="tbl"><table><thead><tr><th>宗派</th><th>判教結論</th></tr></thead><tbody><tr><td>天台宗</td><td>《法華經》最高（圓教）</td></tr><tr><td>華嚴宗</td><td>《華嚴經》最高（圓教）</td></tr><tr><td>法相宗</td><td>《解深密經》/唯識最高（第三轉了義）</td></tr><tr><td>淨土宗</td><td>淨土門超越一切（末法唯一可行）</td></tr><tr><td>禪宗</td><td>直指心性超越一切文字教法</td></tr></tbody></table></div>
+<p>這並不使判教無效——各系統有其內在邏輯，且為佛教文本的矛盾提供了有創造性的解釋方案。但理解判教時，需要意識到它同時是<strong>詮釋學成就</strong>，也是<strong>門派競爭的產物</strong>。</p>
+</section>
+<section id="s6"><h2>判教與藏傳佛教的比較</h2>
+<p>藏傳佛教有「四宗判教」，但性質不同：</p>
+<div class="tbl"><table><thead><tr><th></th><th>漢傳判教</th><th>藏傳四宗</th></tr></thead><tbody><tr><td><strong>對象</strong></td><td>各宗典籍的高低排名</td><td>哲學立場（見地）的粗細分類</td></tr><tr><td><strong>目的</strong></td><td>解釋文本矛盾；確立本宗地位</td><td>佛教哲學的學術分類</td></tr><tr><td><strong>代表</strong></td><td>五時八教（天台）；五教十宗（華嚴）</td><td>毘婆沙宗→經量部→唯識→中觀應成</td></tr><tr><td><strong>結論</strong></td><td>本宗最高</td><td>中觀應成最高（藏傳主流）</td></tr></tbody></table></div>
+</section>
+<section id="s7"><h2>相關條目</h2>
+<ul><li><span class="wl">解深密經</span> — 三轉法輪判教的出處；唯識宗判教的文本依據</li><li><span class="wl">法華經</span> — 天台判教的圓教代表；「一佛乘」為究竟</li><li><span class="wl">華嚴經</span> — 華嚴宗判教的圓教代表；「法界緣起，事事無礙」</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a> — 三轉法輪的另一用法（示相/勸修/作證，與判教脈絡完全不同）</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E6%B7%A8%E5%9C%9F%E5%AE%97.html" target="_top">淨土宗</a> — 末法導向的判教（難行道/易行道；聖道門/淨土門）</li><li><span class="wl">曇鸞</span> — 難行道/易行道判教的創立者</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E7%A6%AA%E5%AE%97.html" target="_top">禪宗</a> — 「教外別傳」——反文字判教的判教</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%BD%9B%E6%95%99%E4%B8%AD%E5%9C%8B%E5%8C%96.html" target="_top">佛教中國化</a> — 判教是佛教在中國發展的獨特產物；宗派分化的關鍵動力</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%BD%9B%E6%95%99%E5%8F%B2%E6%A6%82%E8%AB%96.html" target="_top">佛教史概論</a> — 判教所在的宗派競爭歷史背景</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>李天豪_一聽就懂的佛教史</li><li>王利杰_《解深密經》實戰指南  彌勒觀音文殊的終極三問  意識編程的止觀算法</li></ul>
+  <div>建立日期：2026-06-28 · 最後更新：2026-06-28</div>
+</footer>
+
+</div>
+</body>
+</html>

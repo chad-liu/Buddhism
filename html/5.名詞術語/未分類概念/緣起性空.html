@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>緣起性空</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Pratītyasamutpāda · 緣起故性空</p>
+  <h1>緣起性空</h1>
+  <p class="lede">「緣起性空」是整個大乘佛法的哲學基石。<br>——明覺齋主《龍樹菩薩中論精要》</p>
+  <div class="tags"><span>緣起性空</span><span>緣起</span><span>性空</span><span>自性</span><span>性空唯名</span><span>中觀</span><span>三是偈</span><span>通教</span><span>六祖惠能</span><span>本來無一物</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、四個字裡的因果邏輯</a></li><li><a href="#s3">二、作為中觀學派的標語：性空唯名系</a></li><li><a href="#s4">三、天台判教中的位置：通教</a></li><li><a href="#s5">四、禪宗的運用：六祖「本來無一物」</a></li><li><a href="#s6">五、現代的重新詮釋：向量空間類比</a></li><li><a href="#s7">六、與相關表述的辨析</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>結構</td><td><strong>緣起</strong>（因）→ <strong>性空</strong>（果）的四字因果公式，非兩個並列詞</td></tr><tr><td>白話</td><td>一切現象都是由條件和合而生（緣起），所以沒有固定不變的自性（性空）</td></tr><tr><td>對應命題</td><td>印順所判「<strong>性空唯名</strong>」系（中觀）的核心標語</td></tr><tr><td>與「空」的關係</td><td>「<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA.html" target="_top">空</a>」是結論的名詞化；「緣起性空」保留了推導出這個結論的<strong>論證動作</strong>本身</td></tr><tr><td>語出</td><td>龍樹《中論》三是偈「眾因緣生法，我說即是空」的濃縮改寫；非印度原典的固定成語，是漢傳義學提煉出的四字定型語</td></tr></tbody></table></div>
+<p>本文處理「緣起性空」作為一個<strong>固定四字搭配</strong>，在漢傳佛教不同宗派、不同時代裡如何被反覆使用與重新詮釋；關於「空」概念本身的完整歷史演進見 <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA.html" target="_top">空</a>，關於中觀學派嚴格的哲學論證（自性、歸謬法、八不中道）見 <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a>。</p>
+</section>
+<section id="s2"><h2>一、四個字裡的因果邏輯</h2>
+<p>「緣起性空」不是「緣起」與「性空」兩個平行概念的並列，而是一個<strong>壓縮的推論式</strong>：</p>
+<pre class="flow">緣起（一切法依因緣條件而生起）
+   ↓ 因此
+性空（一切法沒有獨立自存的固定本性）</pre>
+<p>龍樹《中論》的三是偈是這個公式最早的完整表述：</p>
+<blockquote>「眾因緣生法，我說即是空，亦為是假名，亦是中道義。」</blockquote>
+<p>「眾因緣生法」＝緣起；「我說即是空」＝性空。「緣起性空」四字，正是把三是偈的前兩句壓縮成一個可以隨處嵌入論述的成語。這個推論可以雙向成立，構成一個不是悖論的循環（詳見 <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA.html" target="_top">空</a>「空與緣起：不可分割的兩面」一節）：</p>
+<ul><li>因為緣起（依賴條件存在）→ 所以無自性（性空）</li><li>因為無自性（性空）→ 所以能夠緣起（因果得以成立）</li></ul>
+</section>
+<section id="s3"><h2>二、作為中觀學派的標語：性空唯名系</h2>
+<p>印順法師判攝印度大乘為三系，中觀一系即以此四字命名：</p>
+<div class="tbl"><table><thead><tr><th>三系</th><th>核心命題</th><th>代表論師</th></tr></thead><tbody><tr><td><strong>性空唯名</strong>（中觀）</td><td>一切法緣起性空，唯是假名</td><td>龍樹、提婆、佛護、清辨、月稱</td></tr><tr><td>虛妄唯識（瑜伽行）</td><td>萬法唯識，虛妄分別為染淨樞紐</td><td>彌勒、無著、世親</td></tr><tr><td>真常唯心（如來藏）</td><td>眾生本具如來藏自性清淨心</td><td>堅慧</td></tr></tbody></table></div>
+<p>「緣起性空，唯是假名」——這裡「唯是假名」補上了公式的第三步：性空不等於現象消失，現象仍以「假名」（世俗名言施設）的方式存在。三步連讀，正是三是偈「即是空，亦為是假名，亦是中道義」的完整義理鏈。詳細的高僧傳承與後世應成／自續兩派分化，見 <span class="wl">中觀學派</span>、<span class="wl">大乘佛教</span>。</p>
+</section>
+<section id="s4"><h2>三、天台判教中的位置：通教</h2>
+<p>天台宗「化法四教」（藏通別圓）把「緣起性空」安放為<strong>通教</strong>的定義特徵：</p>
+<div class="tbl"><table><thead><tr><th>教</th><th>特點</th></tr></thead><tbody><tr><td>藏教</td><td>原始小乘；出離世間求涅槃；世間和涅槃截然對立</td></tr><tr><td><strong>通教</strong></td><td><strong>大小乘共通；緣起性空，不必出世</strong></td></tr><tr><td>別教</td><td>大乘菩薩道；佛性說；漸次去除煩惱求中道</td></tr><tr><td>圓教</td><td>究竟實相；中道即世間即涅槃；頓悟</td></tr></tbody></table></div>
+<p>天台認為「緣起性空」這個命題本身，是聲聞、緣覺、菩薩三乘<strong>共通</strong>可以理解、共同承認的道理（故稱「通教」），但尚未到達天台自居的「圓教」——即空即假即中、三諦圓融的層次。也就是說，在天台的判教架構裡，「緣起性空」被定位為一個<strong>正確但尚非究竟</strong>的中繼站。詳見 <a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E5%A4%A9%E5%8F%B0%E5%AE%97.html" target="_top">天台宗</a>。</p>
+</section>
+<section id="s5"><h2>四、禪宗的運用：六祖「本來無一物」</h2>
+<p>禪宗雖不長於義理鋪陳，但陳榮波指出，六祖惠能得法偈正是「緣起性空」思想的直接體現：</p>
+<blockquote>神秀偈：「身是菩提樹，心如明鏡台；時時勤拂拭，勿使惹塵埃。」<br>惠能偈：「菩提本無樹，明鏡亦非台；本來無一物，何處惹塵埃。」</blockquote>
+<p>神秀偈預設了「身」「心」是實有之物，需要不斷擦拭以保持清淨——仍落在「有一物」的自性見裡。惠能偈直接否定「樹」「台」等對象的固定實體性，「本來無一物」正是「性空」的禪宗式表達：既然一切法緣起，本無自性可立，又何來塵埃可以沾染？五祖弘忍因此判定惠能比神秀更透徹地見到了「緣起性空」之理，遂傳衣缽於惠能。</p>
+<p>禪宗對「緣起性空」的運用有其獨特之處：不透過邏輯論證（如中觀的歸謬法），而是透過偈語、公案直接<strong>示現</strong>空無自性的境界，屬於「無」字在禪宗的五大妙義之一。</p>
+</section>
+<section id="s6"><h2>五、現代的重新詮釋：向量空間類比</h2>
+<p>「緣起性空」作為一個仍活在當代漢語佛教論述中的成語，也持續被用來詮釋新事物。王利杰在對照《心經》與大型語言模型（LLM）時，將 AI 在高維向量空間中的存在方式類比為「緣起性空」的具體案例：</p>
+<blockquote>「我的整個存在就是一個巨大的緣起性空的實例。」——王利杰引 AI 的回答</blockquote>
+<p>其論證邏輯：AI 對「蘋果」一詞的表徵不是一個固定不變的物件，而是一個由它與其他無數詞向量之間的<strong>關係</strong>所構成的位置——離開了與其他向量的關係網絡，這個詞本身沒有任何獨立意義。改變關係，意義就改變。這被引為「一切法無自性，皆依關係（緣）而生」的現代例證。</p>
+<p>這類比屬於借用四字成語做<strong>跨領域類比說明</strong>，並非嚴格的義理對應（AI 向量空間的「關係性」與佛教「緣起」所涉及的因果、業力、時間性等內涵並不完全相同），但反映出「緣起性空」作為濃縮教理的傳播力——四個字已經成為漢語文化圈中可以脫離原典脈絡、直接借用的思想工具。</p>
+</section>
+<section id="s7"><h2>六、與相關表述的辨析</h2>
+<div class="tbl"><table><thead><tr><th>表述</th><th>差異</th></tr></thead><tbody><tr><td><strong>緣起性空</strong></td><td>強調因果推導的動作："因為緣起，所以性空"</td></tr><tr><td><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA.html" target="_top">空</a></td><td>名詞化的結論本身，涵蓋空在佛教史上的完整演進（人無我→法無我→二空→客塵空等）</td></tr><tr><td>色即是空，空即是色</td><td>《心經》針對「色」（現象）此一具體對象的表述，是緣起性空原理在五蘊上的應用</td></tr><tr><td>諸行無常</td><td>側重時間軸上的變異（三法印之一）；緣起性空側重邏輯上的依待關係，二者互為表裡但角度不同</td></tr><tr><td>惡取空</td><td>對「性空」的誤解——見 <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA.html" target="_top">空</a>「惡取空：最嚴重的誤解」一節</td></tr></tbody></table></div>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA.html" target="_top">空</a> — 「性空」的完整歷史演進：從人無我到客塵空</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a> — 龍樹如何以歸謬法、八不中道嚴格論證「性空」</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%8D%81%E4%BA%8C%E5%9B%A0%E7%B7%A3.html" target="_top">十二因緣</a> — 「緣起」在苦的生起機制上的具體展開</li><li><span class="wl">中觀學派</span> — 「性空唯名」系的高僧傳承與後世分化</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E5%A4%A9%E5%8F%B0%E5%AE%97.html" target="_top">天台宗</a> — 「緣起性空」在化法四教中被判為通教</li><li><span class="wl">大乘佛教</span> — 中觀、唯識、如來藏三系的整體格局</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>@大乘佛教總覽</li><li>明覺齋主_龍樹菩薩中論精要</li><li>無所求_中論完整解說</li><li>陳榮波教授_中國禪宗的特質</li><li>王利杰_AI與心經的奇幻對話  當矽基智能遇上般若智慧</li><li>中國哲學導論_天台宗</li></ul>
+  <div>建立日期：2026-07-28 · 最後更新：2026-07-28</div>
+</footer>
+
+</div>
+</body>
+</html>

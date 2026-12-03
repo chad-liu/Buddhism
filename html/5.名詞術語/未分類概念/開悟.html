@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開悟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">賈題韜「論開悟」三路進入</p>
+  <h1>開悟</h1>
+  <p class="lede">此事當人須直取，吃瓜莫受賣瓜謾！——賈題韜</p>
+  <div class="tags"><span>開悟</span><span>證悟</span><span>解悟</span><span>見道</span><span>無分別智</span><span>後得智</span><span>唯識</span><span>中觀</span><span>禪宗</span><span>涅槃妙心</span><span>滅靜妙離</span><span>超邏輯</span><span>棒喝</span><span>公案</span><span>賈題韜</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、唯識的開悟：見道</a></li><li><a href="#s3">二、中觀的開悟：破到底</a></li><li><a href="#s4">三、禪宗的開悟：證悟與解悟</a></li><li><a href="#s5">四、整體脈絡：三路進入，一個歸宿</a></li><li><a href="#s6">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>主題</td><td>以「開悟」為統攝，貫穿唯識、中觀、禪宗三大系統的課程體系</td></tr><tr><td>講者</td><td><span class="wl">賈題韜</span>（1943年與袁煥仙成立維摩精舍的禪宗居士，1995年病逝成都）</td></tr><tr><td>結構</td><td>唯識（三講）→ 中觀（三講）→ 禪宗（四講）；先學唯識、次中觀、後禪宗</td></tr><tr><td>核心論旨</td><td>開悟是佛教最重要的問題——其他宗教可依靠外力，佛教是自己解放自己；戒與定都只是手段，<strong>目的只有一個：開悟</strong></td></tr></tbody></table></div>
+<p>講者的態度：開悟這件事「我相信真正有，並且大家都有份」。可信有兩種——現見現驗，與道理上可推斷其必然（如沒見過自己的五臟、沒見過遠祖，不能說沒有）。</p>
+</section>
+<section id="s2"><h2>一、唯識的開悟：見道</h2>
+<h3>見相二分與「不離識」</h3>
+<p>唯識主張<strong>絕沒有離開人們認識而獨立存在的客觀實在</strong>，但並非不承認客觀存在，而是說客觀存在之事事物物既依賴認識、也有其規律性。以現代心理學對照：外界資訊傳入中樞神經後經過「加工」變成符號，所見所聞皆是加工後的東西，<strong>適應不等於一致</strong>——見分（能認識）與相分（所認識）如手心手背，不可截然分開。</p>
+<p>「五位百法」（心法、心所法、色法、心不相應行法、無為法）都「<strong>不離</strong>」識，並非都「<strong>就是</strong>」識。末那識恆常執持第八識見分為「我」；眾生迷妄把相分看成獨立客觀實體，生人我執（離相分另有「我」）與法我執（離能認識另有客觀），由此生煩惱障（障涅槃）與所知障（障菩提）。小乘四諦、十二因緣傾向斷煩惱障，未能斷所知障；講者以「夜行被石頭絆倒」比喻——心裡本無煩惱卻摔跤，是由於<strong>無知</strong>，並指羅漢仍有退失，可從十八不共法看出羅漢的無知。</p>
+<h3>四加行位：暖、頂、忍、世第一</h3>
+<div class="tbl"><table><thead><tr><th>位</th><th>定</th><th>修習內容</th></tr></thead><tbody><tr><td>暖</td><td>明得定</td><td>四尋伺觀——觀所緣之「名、義、自性、差別」皆不離識，<strong>所緣空</strong></td></tr><tr><td>頂</td><td>明增定</td><td>同上，智慧增長</td></tr><tr><td>忍</td><td>印順定</td><td>認知所緣無非名義自性差別，皆是自己識之作用；<strong>能緣空</strong></td></tr><tr><td>世第一</td><td>無間定</td><td>四如實智，<strong>能所雙空</strong>，世間定中最高，隨後見道</td></tr></tbody></table></div>
+<p>「名」「義」皆因緣聚合而無固定本質：同一個杯子，泡茶時稱茶杯，用以打鬥時便成武器，儘管杯子本身仍是杯子。</p>
+<h3>見道即開悟：真見道與相見道</h3>
+<p>在依他起上起遍計所執，便有人法二執；能於依他起上斷除遍計所執，便證人法二空，悟入圓成實性——「見了此圓成實性，也就是見了道，也就是<strong>開悟</strong>」。見道分兩類：</p>
+<ul><li><strong>真見道＝根本智（無分別智）</strong>：親證圓成實性，言語道斷，此時有見分而無相分（有相分即有分別）。</li><li><strong>相見道＝後得智</strong>：從根本智而起的有分別智，為度眾生方便而起，不同於未證根本智前的計度分別。大乘「四諦十五心觀」屬相見道，非根本智。</li></ul>
+<p>講者特別強調：<strong>見了道以後同樣要起分別作用</strong>——否則人人都可藉口「證得無分別智、言語道斷」而無從辨別真偽。那些以「教外別傳，不立文字」掩蓋缺點的「老參」，是口頭禪。<strong>悟後的分別，是以悟而修的</strong>；檢驗是否開悟，要看後得智與所悟有沒有矛盾衝突——「法界中僅有的一千個煩惱，九百九十九個已融化為美妙和諧，只剩一個還興風作浪，你還根本沒有開悟」。</p>
+<h3>修道位與轉識成智</h3>
+<p>見道後為初地菩薩，十地配十波羅蜜：歡喜地布施、無垢地戒、發光地忍辱、焰慧地精進、難勝地禪定、現前地般若，後四地由智慧分出——遠行地方便、不動地願、善慧地力、法雲地智。成佛須經<strong>三大阿僧祇劫</strong>（資糧至見道為一，歡喜地至七地為二，八地至成佛為三）。</p>
+<p>轉識成智自歡喜地起轉：第六識轉妙觀察智、第七識轉平等性智，但此時只轉分別我法二執。我執分<strong>分別我執</strong>（學習經驗中起的）與<strong>俱生我執</strong>（與生俱來）：見道可斷分別我執，俱生我執要一點一點修，直到十地出位得<strong>金剛喻定</strong>，阿賴耶識才最後斷。四智屬有為法，成<strong>菩提果</strong>；佛另有<strong>涅槃果</strong>（無為法，煩惱永滅）。</p>
+<h3>涅槃四種與唯識自身的缺點</h3>
+<p>涅槃四種：自性涅槃（人人本具的空性，不用修）、有餘涅槃（已見道，身體仍有漏）、無餘涅槃（阿羅漢果位）、無住涅槃（大乘所趣向，在生死中證涅槃而不住生死不樂涅槃）。講者並直言唯識自身的缺點：成佛可能說有些籠統，無漏種子並非人人皆有（因而有人成佛、有人成羅漢、甚至有人不能成佛）；見道後還有沒有相分？以及唯識家認為頓悟根本不可能（須三大阿僧祇劫）。</p>
+</section>
+<section id="s3"><h2>二、中觀的開悟：破到底</h2>
+<h3>為何要「破」：理性的限度</h3>
+<p>講者以十四無記為起點：佛何以不答「世間有邊無邊」「如來滅後有無」？他引<strong>康德</strong>（《純粹理性批判》：哪些問題理性可解決、哪些不可）與<strong>二律背反</strong>（時間有限無限、因果與自由，兩個相反判斷皆可證為真），以及埃利亞學派<strong>芝諾</strong>（「一」與「多」、運動的無限分割悖論）作為旁證——但不接受「理性解不了」的結論，因為若如此「一切智沒有了，佛不是虛而不實嗎」。佛不是答不了，而是：一、對你說了你也不懂；二、你所用的思維方法不對頭。龍樹所用的不是形式邏輯，而是<strong>辯證邏輯</strong>（高一級的方法）。</p>
+<h3>概念只是符號</h3>
+<p>認識過程由感覺（個別接觸）、知覺（整體形象）到思維（概念、判斷、推理）。概念的成立須經<strong>捨相</strong>與<strong>抽象</strong>，因此「<strong>概念是我們思想的符號，並非事物的自體</strong>」，如同電話號碼並非通話的對象本身。問題出在：天長日久忘記它是符號，擴大到宇宙本體、極限問題時就自相矛盾——時間有無起頭、空間有無邊際、因因無盡的最初因，皆如此；有神論提出上帝作「最初因」，也經不起「上帝又是誰造的」的考驗。講者以《韓非子》「矛與盾」說明理性自相矛盾，並以孫悟空比喻思想的「野心」，以畫家寫生（各角度皆對、整體皆錯）比喻以偏概全。</p>
+<h3>八不緣起（逐項解說）</h3>
+<p>「中」＝緣起中道觀。《中論》歸敬頌八不（生滅、常斷、一異、來去）是人們思維所憑藉的四對基本範疇，一一否定：</p>
+<ul><li><strong>生滅</strong>：破生偈「諸法不自生，亦不從他生，不共不無因，是故知無生」（詳見<span class="wl">中論</span>）。自生則桌子生桌子沒完沒了；他生則自己不能生又豈能被他生；共生是零加零還是零；無因更不成立。</li><li><strong>常斷</strong>：因若常（不變）如何產生果；因若斷，果從何來。</li><li><strong>一異</strong>：西瓜子與西瓜是一則二者無關，是異則豆子怎麼不能生西瓜。</li><li><strong>來去</strong>：中間又有中間，無窮無盡；人每剎那在變，前後非同一，如電影連成一串看似有「我」來去。</li></ul>
+<p>這些概念「都是戲論」：概念要求事物不變、要固定，本質上自發違反三法印。「<strong>中觀的破，就是禪宗的棒喝</strong>」——中觀是禪宗的教，禪宗是中觀認識的深化。</p>
+</section>
+<section id="s4"><h2>三、禪宗的開悟：證悟與解悟</h2>
+<h3>滅諦最重要</h3>
+<p>四諦中何者最重要？講者答<strong>滅諦</strong>：好比乘車去北京，前提是北京確實存在；若涅槃落於空，苦只管苦，人生成悲劇。涅槃具「<strong>滅、靜、妙、離</strong>」四相——滅（煩惱滅，斷二障）、靜、妙（即「我法妙難思」之妙，離名字相、言說相、心緣相）、離（一切苦果完全沒有）。因此「<strong>必須承認確有涅槃境界，修道才有目的</strong>」。三法印（諸行無常、諸法無我、涅槃寂靜）是判別佛法的標準，不符三法印者縱然是釋迦所說也是外道（「依法不依人」）。</p>
+<h3>佛教沒有「發展」，只有「發揮」</h3>
+<p>釋迦既已覺悟最後的真理，便不可能再有超過的「發展」——否則等於說教主尚在前進中。後世大小乘、中觀、唯識、天台、華嚴都是把原始佛教教義加以發揮：小乘只把緣起限於觀察人生，大乘擴大「此有彼有」成中觀（一切無自性），擴大無明愛取的業感緣起成唯識。法無定法、隨機而用，但根本道理不可變。</p>
+<h3>證悟與解悟</h3>
+<p>悟有兩種：<strong>證悟</strong>（直契真如，離言說相）與<strong>解悟</strong>（從語言文字中了解道理，必有能所對立，只是俗諦）。解悟決不同於證悟；要認識生命本體必須把主客對立徹底消滅，概念活動消滅，真如體露。「<strong>空即是真如，真如即生命</strong>」——開悟便是點燃生命的火炬，慈悲便是生命的光芒，捨己為人便是涅槃。講者並引《心經》說明「空得越徹底，越無恐怖」：以無所得故，心無掛礙，無掛礙故無恐怖，遠離顛倒夢想，究竟涅槃。</p>
+<h3>拈花公案：義理優先於考據</h3>
+<p>講者坦承拈花公案歷史上少有確證，藏經不見記載；王安石曾稱宮中見過《大梵天王問佛決疑經》載有此事，講者在《續藏》查得該經兩種本子，內容差距甚大（一在第一品開頭，一在第二品「拈花品」，且雜有河圖洛書五行之說），兩種都可能是偽作，作者朝代皆無考。然而他主張研究佛教應<strong>把義理放在首位</strong>——「有法印、有菩提心就夠了」，不必在生卒年月、是否佛說上辨個水落石出；公案「自有其真價值，請於破顏一笑處會取」，並說若是旁人編的，「那個人就是釋迦牟尼佛」。（歷史考證詳見<a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E7%A6%AA%E5%AE%97.html" target="_top">禪宗</a>「拈花微笑：起源考證與默會知識」。）</p>
+<h3>煩惱即菩提</h3>
+<p>「涅槃妙心」並非修來的，而是<strong>本來如是</strong>——若本來不具功德，無量功德如何修得完？無量煩惱又如何斷得完？學佛要成佛是不是貪？決心斬斷習氣是不是嗔？「何必斷呢？」一念轉得過，一切煩惱即是菩提（出發點乾淨與否才是關鍵，如該生氣時生氣對人對國有益）。</p>
+<h3>六祖「何期自性」：高層邏輯</h3>
+<p>講者主張慧能所說的自性不是中觀所破的「自性」，也不是「無自性」，而是<strong>超層次的高等邏輯</strong>範疇：「本自清淨」不與垢相對而統括了垢；「本不生滅」超越把生滅與不生滅對立的庸俗觀點（呼應《中論》破生偈）；「本自具足」中欠缺即具足、佛與眾生平等；「本不動搖」包括動與靜（水在圓器皿方器皿中形狀不同而濕性不變）；「能生萬法」萬法即自性。清淨與染污不二、生滅與不生滅不二、生死與涅槃不二、煩惱與菩提不二、自性與非自性不二。（五句原文詳見<span class="wl">惠能</span>。）</p>
+<h3>公案為何難懂：超邏輯的邏輯</h3>
+<p>禪宗的邏輯是「<strong>超邏輯的邏輯</strong>」，高層邏輯完全包含低層邏輯——高層是體、低層是用。「教外別傳」不表示可以不學教：連低層邏輯的教都不懂，談何高層的禪？眾生的實執在語言裡「翻跟頭」：說人無我便實執有個「人無我」，說法無我又實執「法無我」，說亦有亦空又實執「非有非空」，思想仍在原地踏步——所以祖師改用棒喝機鋒。</p>
+<p>講者引述的公案：</p>
+<ul><li><strong>百丈與馬祖（野鴨子）</strong>：馬祖擰百丈鼻子「你不道飛過去也？」，百丈痛得哭、旋即呵呵大笑——「剛才痛，現在不痛了」。後有「再參馬祖」：捲講席、「即此用？離此用？」、舉拂子又放回、馬祖一喝三日耳聾；黃檗聞後吐舌，稱「若承嗣馬祖，以後喪我兒孫」，百丈讚「見過於師，方堪傳授」。</li><li><strong>夾山與船子</strong>：夾山講「法身無相、法眼無瑕」被道吾笑，被指去問撐船的船子；船子問答後把他打落河，「有佛處莫立腳，無佛處急走過」，夾山走了二十步回頭，船子問「還有別的嗎」，隨即栽入河中而死。</li><li><strong>漸源與道吾</strong>：指棺問「生耶？死耶？」道吾答「生也不道，死也不道」；後在石霜處持鋤覓先師靈骨，石霜說「洪波浩渺，波浪滔天」，漸源說「正好著力」——「無邏輯中有邏輯」。</li><li><strong>南泉斬貓</strong>：兩堂爭貓，南泉「道得即領去，道不得即斬卻」，講者以為此豈能依庸俗見解與教條名相說明白。</li><li><strong>黃龍與呂洞賓</strong>：「雲盡水枯時何如？」「黃龍出現！」——一切放下，明心見性。</li><li><strong>龐居士辭藥山</strong>：「好雪片片，不落別處！」留給學人一參。</li></ul>
+<h3>禪宗傳承</h3>
+<p>迦葉為第一祖，傳至二十八祖達摩（梁普通七年，526年抵金陵，北行少林，「二入四行」），付慧可《楞伽經》印心，經僧璨、道信、弘忍至慧能。講者並提及慧能不識字樵夫、弘忍「米熟也未」「猶欠篩在」三杵敲臼、聽《金剛經》「應無所住而生其心」大悟的經過，與神秀偈、慧能偈的對比（詳見<span class="wl">惠能</span>、<span class="wl">六祖壇經</span>）。</p>
+</section>
+<section id="s5"><h2>四、整體脈絡：三路進入，一個歸宿</h2>
+<div class="tbl"><table><thead><tr><th>系統</th><th>入手處</th><th>破／立</th><th>對開悟的貢獻</th></tr></thead><tbody><tr><td>唯識</td><td>見分相分、五位百法、四加行位</td><td>立（分析式）</td><td>提供見道前的次第與見道後的後得智，防止口頭禪</td></tr><tr><td>中觀</td><td>概念是符號、八不緣起</td><td>破（辯證式）</td><td>破盡概念的頑固性，顯示理性的窮途</td></tr><tr><td>禪宗</td><td>涅槃妙心、棒喝公案</td><td>直指（超邏輯）</td><td>證悟而非解悟，點燃生命的火炬</td></tr></tbody></table></div>
+<p>講者的次序主張：先學唯識，次中觀，後禪宗——教是禪的基礎，「中觀是禪宗的教」。</p>
+</section>
+<section id="s6"><h2>相關條目</h2>
+<ul><li><span class="wl">賈題韜</span> — 講者生平</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 見道、無分別智、五位百法的完整框架</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a>、<span class="wl">中論</span> — 八不中道、破生偈</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E7%A6%AA%E5%AE%97.html" target="_top">禪宗</a>、<span class="wl">惠能</span>、<span class="wl">六祖壇經</span>、<span class="wl">馬祖道一</span>、<span class="wl">百丈懷海</span> — 公案與傳承</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E6%B6%85%E6%A7%83.html" target="_top">涅槃</a> — 滅靜妙離與四種涅槃</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>論開悟_唯識學的開悟_賈題韜</li><li>論開悟_中觀學的開悟_賈題韜</li><li>論開悟_禪宗的開悟_賈題韜</li></ul>
+  <div>建立日期：2026-10-15 · 最後更新：2026-10-15</div>
+</footer>
+
+</div>
+</body>
+</html>

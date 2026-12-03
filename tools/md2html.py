@@ -1,6 +1,7 @@
 """把佛學 wiki 的 Markdown 條目轉成與 html/ 既有頁面同風格的單檔 HTML。
 
-用法：python tools/md2html.py <輸入.md> <輸出.html> <眉標文字>
+用法：python tools/md2html.py <輸入.md> <輸出.html> [眉標文字]
+（省略眉標時，自動取標題括號內的原文，沒有括號則用「佛學<分類> · <標題>」）
 例：python tools/md2html.py "D:/佛學研究/wiki/01_概念/五蘊.md" "html/5.名詞術語/主要名詞/五蘊.html" "Pañca-skandha · 構成生命的五類積聚"
 轉完記得執行 node build.js 更新左欄目錄（或直接 push，讓 Cloudflare 建置時執行）。
 """
@@ -85,6 +86,48 @@ def table(rows: list[str]) -> str:
     return "".join(out)
 
 
+MARK = re.compile(r"^([-*]|\d+\.)\s+")
+
+
+def indent(line: str) -> int:
+    return len(line.expandtabs(4)) - len(line.expandtabs(4).lstrip())
+
+
+def parse_list(lines: list[str], i: int) -> tuple[str, int]:
+    """從第 i 行開始解析一個清單（可多層縮排、項目之間可空行、項目下可接續段落）。"""
+    n, base = len(lines), indent(lines[i])
+    ordered = MARK.match(lines[i].strip()).group(1) not in ("-", "*")
+    items: list[list[str]] = []
+    while i < n:
+        line, st = lines[i], lines[i].strip()
+        if not st:
+            j = i + 1
+            while j < n and not lines[j].strip():
+                j += 1
+            if j >= n or indent(lines[j]) < base:
+                break
+            if indent(lines[j]) == base and not MARK.match(lines[j].strip()):
+                break
+            i += 1
+            continue
+        ind, m = indent(line), MARK.match(st)
+        if ind < base:
+            break
+        if ind == base:
+            if not m or (m.group(1) not in ("-", "*")) != ordered:
+                break
+            items.append([inline(st[m.end():])])
+            i += 1
+        elif m:
+            sub, i = parse_list(lines, i)
+            items[-1].append(sub)
+        else:
+            items[-1].append('<p class="lp">' + inline(st) + "</p>")
+            i += 1
+    tag = "ol" if ordered else "ul"
+    return f"<{tag}>" + "".join("<li>" + "".join(x) + "</li>" for x in items) + f"</{tag}>", i
+
+
 def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
     """回傳（h1 標題、內文 HTML、h2 目錄清單）。"""
     lines = body.strip("\n").splitlines()
@@ -120,7 +163,7 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
             flush_para()
             i += 1
             continue
-        m = re.match(r"^(#{1,3})\s+(.*)$", st)
+        m = re.match(r"^(#{1,4})\s+(.*)$", st)
         if m:
             flush_para()
             level, text = len(m.group(1)), m.group(2)
@@ -135,7 +178,7 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
                 out.append(f'<section id="{sid}"><h2>{inline(text)}</h2>')
                 sec_open = True
             else:
-                out.append(f"<h3>{inline(text)}</h3>")
+                out.append(f"<h{level}>{inline(text)}</h{level}>")
             i += 1
             continue
         if st.startswith("|"):
@@ -154,16 +197,10 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
                 i += 1
             out.append("<blockquote>" + "<br>".join(inline(x) for x in q if x) + "</blockquote>")
             continue
-        if re.match(r"^[-*]\s+", st) or re.match(r"^\d+\.\s+", st):
+        if MARK.match(st):
             flush_para()
-            ordered = bool(re.match(r"^\d+\.\s+", st))
-            tag = "ol" if ordered else "ul"
-            items = []
-            pat = r"^\d+\.\s+" if ordered else r"^[-*]\s+"
-            while i < n and re.match(pat, lines[i].strip()):
-                items.append(re.sub(pat, "", lines[i].strip()))
-                i += 1
-            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>")
+            lst, i = parse_list(lines, i)
+            out.append(lst)
             continue
         para.append(st)
         i += 1
@@ -205,6 +242,10 @@ CSS = """
     margin:28px 0 10px;color:var(--cinnabar)}
   p{margin:0 0 12px;font-size:15px}
   ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
   li{margin:3px 0}
   strong{color:var(--ink-black);font-weight:600;
     background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
@@ -234,11 +275,14 @@ CSS = """
 """
 
 
-def build(src: str, dst: str, eyebrow: str) -> None:
+def build(src: str, dst: str, eyebrow: str = "") -> None:
     text = open(src, encoding="utf-8").read()
     meta, body = parse_front(text)
     title, content, toc = convert(body)
+    paren = re.search(r"（(.*?)）$", title)
     title = re.sub(r"（.*?）$", "", title).strip() or meta.get("標題", "")
+    if not eyebrow:  # 沒給眉標：用標題括號內的原文，否則用分類
+        eyebrow = paren.group(1) if paren else f"佛學{meta.get('分類', '概念')} · {title}"
 
     # 導言：取第一個 h2 之前的第一個引言或段落，移到頁首
     lede = ""
@@ -250,10 +294,14 @@ def build(src: str, dst: str, eyebrow: str) -> None:
         pre = pre[:m.start()] + pre[m.end():]
     content = pre + rest
 
-    tags = "".join(f"<span>{html.escape(t)}</span>" for t in meta.get("標籤", []))
+    def as_list(v: object) -> list[str]:  # 單一字串（如 來源: "[[x]]"）也當成一項
+        items = v if isinstance(v, list) else [v] if v else []
+        return [str(x).strip().strip('"').strip() for x in items if str(x).strip().strip('"')]
+
+    tags = "".join(f"<span>{html.escape(t)}</span>" for t in as_list(meta.get("標籤")))
     toc_html = "".join(f'<li><a href="#{sid}">{html.escape(t)}</a></li>' for sid, t in toc)
     sources = "".join(
-        "<li>" + html.escape(s.strip("[]").strip()) + "</li>" for s in meta.get("來源", [])
+        "<li>" + html.escape(s.strip("[]").strip()) + "</li>" for s in as_list(meta.get("來源"))
     )
     dates = " · ".join(
         f"{k}：{html.escape(meta[k])}" for k in ("建立日期", "最後更新") if isinstance(meta.get(k), str)
@@ -299,4 +347,4 @@ def build(src: str, dst: str, eyebrow: str) -> None:
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], sys.argv[2], sys.argv[3])
+    build(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "")

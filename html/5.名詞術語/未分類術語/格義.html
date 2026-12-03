@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>格義</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">佛學術語 · 格義</p>
+  <h1>格義</h1>
+  <p class="lede">格義雖流通，卻使佛義遭到扭曲——涅槃不是「無為」，真如不是「本無」，用老莊框架套入佛學，本義難以完整傳達。——道安</p>
+  <div class="tags"><span>格義</span><span>六家七宗</span><span>佛教中國化</span><span>玄學</span><span>道安</span><span>鳩摩羅什</span><span>本無宗</span><span>般若學</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、定義：概念嫁接的權宜之計</a></li><li><a href="#s3">二、具體例證：詞彙比附的對照</a></li><li><a href="#s4">三、六家七宗：格義基礎上的儒家化深化</a></li><li><a href="#s5">四、道安的興起與自我否定</a></li><li><a href="#s6">五、格義問題的本質：表面相似性掩蓋根本預設差異</a></li><li><a href="#s7">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td><strong>字面意義</strong></td><td>「格量比配」外來義理，即以中國固有概念比附翻譯佛學術語</td></tr><tr><td><strong>興起年代</strong></td><td>約東漢末至魏晉時期，佛教初傳中國的「預備階段」（約65—317 CE）</td></tr><tr><td><strong>主要工具</strong></td><td>老莊道家詞彙、魏晉玄學概念</td></tr><tr><td><strong>代表人物</strong></td><td><span class="wl">道安</span>（早年施行者、晚年自我否定者）</td></tr><tr><td><strong>終結者</strong></td><td><span class="wl">鳩摩羅什</span>（以精確翻譯終結格義時代）</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>一、定義：概念嫁接的權宜之計</h2>
+<p>佛教初傳中國時，經典中大量抽象的印度哲學概念，對漢地知識分子而言極其陌生。為了讓外來思想不那麼陌生、便於士大夫階層迅速理解，早期譯經者與義學僧人採取了一套權宜策略：<strong>借用中國固有的道家、儒家詞彙，比附翻譯佛學術語</strong>——這便是「格義」。</p>
+<p>格義的目的不在於質疑或修正佛教義理，而是<strong>降低理解門檻</strong>，讓佛學概念披上讀者熟悉的外衣。這一策略在佛教中國化的「預備階段」與「本土化階段」大量使用，讓般若學說得以在士族知識分子圈迅速流通。</p>
+</section>
+<section id="s3"><h2>二、具體例證：詞彙比附的對照</h2>
+<div class="tbl"><table><thead><tr><th>佛學術語</th><th>格義對應</th><th>來源框架</th><th>問題</th></tr></thead><tbody><tr><td>空（Śūnyatā）</td><td>老子的「無」</td><td>道家</td><td>道家「無」是宇宙本體，佛學「空」是無自性——兩者根本預設不同</td></tr><tr><td>無我（anattā）</td><td>莊子的「坐忘」</td><td>道家</td><td>「坐忘」指消解自我意識以合道，無我指否定永恆靈魂，二者理路不同</td></tr><tr><td>涅槃</td><td>無為（老子「為學日益，為道日損，損之又損，以至於無為」）</td><td>道家</td><td>涅槃是煩惱止息的解脫境界，「無為」是不造作的處世姿態</td></tr><tr><td>真如</td><td>本無（王弼「有之所始，以無為本」）</td><td>魏晉玄學</td><td>王弼的「無」是萬物存在的先驗條件，與緣起性空的「真如」預設不同</td></tr><tr><td>般若</td><td>道</td><td>道家</td><td>「道」為形上本體，般若是照見空性的智慧，性質不同</td></tr></tbody></table></div>
+<p>王弼以「無」詮釋老子「道」，建立了漢代以來最嚴密的形上學體系；這套「無」的語彙後來被格義佛教借用來對接般若的「空」——兩者表面相似（都否定固定實體），卻有根本差異：「空」是緣起的空，並非形上意義的「無」。</p>
+</section>
+<section id="s4"><h2>三、六家七宗：格義基礎上的儒家化深化</h2>
+<p>東晉般若學（當時的顯學）的發展可分兩個階段：</p>
+<ol><li><strong>格義</strong>：用老莊詞彙翻譯解釋佛理</li><li><strong>六家</strong>：在格義基礎上，進一步用儒家思想解釋，各家撰文發表主張，形成「<strong>六家七宗</strong>」</li></ol>
+<p>六家七宗的部分代表派別：</p>
+<ul><li><strong>本無宗</strong>（影響最大）：「本無者，情無於萬化之前，空無於萬形之始」</li><li><strong>即色宗</strong>：「即色是空，非色滅空，此明夫聖人之意也」</li><li><strong>心無宗</strong>：「務在去累，不存於心」</li><li>幻化宗、識含宗、緣會宗等</li></ul>
+<p>這些派別是中國知識分子消化般若空觀的<strong>過渡形態</strong>，本質上仍是格義路線的延伸——用中國固有的哲學語彙框架佛教義理，而非直接掌握印度原典的論證方式。</p>
+</section>
+<section id="s5"><h2>四、道安的興起與自我否定</h2>
+<p><span class="wl">道安</span>早年教學的主要方法正是格義，但他晚年明確意識到這套方法的根本缺陷：格義雖然流通方便，卻使佛義遭到扭曲——涅槃不是「無為」，真如不是「本無」，用老莊框架硬套佛學，本義難以完整傳達。</p>
+<p>道安因此嘗試以「毗曇」（阿毘達磨式的定義解釋）取代格義比附，但「壞習慣一旦養成就改不了」——「空」「有」「唯識」等詞彙早已讓普通信眾望字生義，這一積習造成的理解混亂延續已久，根源即在於格義時代的普及。</p>
+<p>道安晚年建議迎請精通梵文的高僧重新翻譯大乘典籍，這一建議與日後<span class="wl">鳩摩羅什</span>入長安的歷史進程相呼應——<strong>鳩摩羅什的精確翻譯，最終終結了格義時代</strong>。</p>
+</section>
+<section id="s6"><h2>五、格義問題的本質：表面相似性掩蓋根本預設差異</h2>
+<p>格義方法真正的限制在於三點：</p>
+<ol><li>過分強調<strong>表面相似性</strong>，忽略更根本的哲學預設差異</li><li>目的是讓外來思想顯得不那麼陌生，而非嚴謹地質疑或修正它</li><li>因此，佛教中國化「預備階段」與「本土化階段」的漢地「佛學」，實質上都還混雜著濃厚的道家色彩，尚未真正紮根</li></ol>
+<p>這正是格義在佛教中國化進程中的雙重性：它是佛教得以在中國迅速立足的必要跳板，卻也在義理精確性上付出了長期代價，直到鳩摩羅什一代精確翻譯家出現，才逐步被更嚴謹的義學研究取代。</p>
+</section>
+<section id="s7"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%BD%9B%E6%95%99%E4%B8%AD%E5%9C%8B%E5%8C%96.html" target="_top">佛教中國化</a> — 格義在佛教中國化四階段架構中的位置、六家七宗的完整脈絡</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%B8%AD%E5%9C%8B%E4%BD%9B%E5%AD%B8%E7%9A%84%E5%93%B2%E5%AD%B8%E7%89%B9%E8%89%B2.html" target="_top">中國佛學的哲學特色</a> — 格義作為「概念嫁接」方法論問題的哲學分析</li><li><span class="wl">道安</span> — 格義方法的早年施行者與晚年自我否定者</li><li><span class="wl">鳩摩羅什</span> — 以精確翻譯終結格義時代的譯經家</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>李天豪_佛教中國化_摧毀了什麼</li><li>江邊學社_佛教是如何被漢化的</li><li>中國哲學導論_中國佛學概論</li></ul>
+  <div>建立日期：2026-07-27 · 最後更新：2026-07-27</div>
+</footer>
+
+</div>
+</body>
+</html>

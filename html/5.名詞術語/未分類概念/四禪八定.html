@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四禪八定</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">九次第定</p>
+  <h1>四禪八定</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>四禪八定</span><span>九次第定</span><span>四空定</span><span>滅盡定</span><span>心一境性</span><span>止觀</span><span>佛陀</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、什麼是禪定：心一境性</a></li><li><a href="#s3">二、四禪：色界的四個層次</a></li><li><a href="#s4">三、四空定（四無色定）：脫離物質載體的四個層次</a></li><li><a href="#s5">四、佛陀下山：山頂不是解脫</a></li><li><a href="#s6">五、滅盡定：九次第定的第九層</a></li><li><a href="#s7">六、核心洞見：山頂上沒有解脫</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>性質</td><td>佛陀證悟前即已通達、後又主動放下的一套九層禪定意識地圖</td></tr><tr><td>構成</td><td>四禪（色界）＋ 四空定／四無色定（無色界）＋ 滅盡定（佛陀獨創，超越九次第定的第九層）</td></tr><tr><td>核心特徵</td><td>「心一境性」——意識收攏為一點，不再同時處理多重信號</td></tr><tr><td>佛陀本人的立場</td><td>通達第八層（非想非非想處定）後認定「此非解脫」，主動放棄以此為終點，另闢止觀之路</td></tr></tbody></table></div>
+<blockquote><strong>一句話定位</strong>：四禪八定是佛陀在菩提樹下悟道前，向兩位老師學得的意識深層地圖——每一層都對應具體、可複現、有明確判準的意識狀態；佛陀最終悟到的，不是爬到第九層，而是看穿了「爬」這件事本身的結構。</blockquote>
+</section>
+<section id="s2"><h2>一、什麼是禪定：心一境性</h2>
+<p>禪定不是打坐的姿勢，而是一種意識狀態，核心特徵是「心一境性」——意識不再同時運行幾十條背景線程（手機有沒有新消息、待會吃什麼、對方表情是否奇怪），而是收攏成一點，穩定地落在單一對象上。人類大腦並非為此進化而來，而是為監控環境危險而生，因此一靜下來便本能地把注意力撒出去——打坐時念頭反而變多，不是念頭真的變多了，而是第一次看清了平時就一直在運作的念頭。</p>
+</section>
+<section id="s3"><h2>二、四禪：色界的四個層次</h2>
+<p>四禪的每一層都對應主動放下上一層執著後顯現的更深狀態，設計精妙之處在於：每往上一層都要放下一點以為是收穫的東西。</p>
+<div class="tbl"><table><thead><tr><th>禪次</th><th>經典描述</th><th>核心特徵</th><th>現代對照（預測編碼框架）</th></tr></thead><tbody><tr><td><strong>初禪</strong></td><td>離生喜樂，有尋有伺</td><td>脫離五欲（財色名食睡／眼耳鼻舌身外境攀緣）的散亂；「喜樂」是從身體深處湧出的特殊喜悅（如冷水澡的通體暢快）；「尋」（粗思維，探照燈式掃描）「伺」（細觀察，顯微鏡式貼看）仍在，但已高度聚焦</td><td>默認模式網絡活動大幅降低，高層先驗信念的精度權重被壓低一檔，底層軀體感覺得以清晰浮現</td></tr><tr><td><strong>二禪</strong></td><td>定生喜樂，無尋無伺</td><td>尋、伺徹底停止，喜樂比初禪更強烈穩定，如「山頂湧泉，自內湧出」</td><td>最後一層概念性思維關閉，意識進入純粹體驗模式——沒有「我在體驗」，只有體驗本身</td></tr><tr><td><strong>三禪</strong></td><td>離喜妙樂</td><td>主動放下二禪強烈的「喜」（喜本身也是一種擾動、新的粘著點），剩下更微細、更深入骨髓的「樂」，古稱「世間第一樂」</td><td>進一步降低精度權重</td></tr><tr><td><strong>四禪</strong></td><td>捨念清淨</td><td>連遍滿身心的樂也放下，進入「如明鏡，如淨水無波」的極致平靜；呼吸停止（出入息斷），脈搏極緩，身體近似休眠但意識清明</td><td>默認模式網絡活動降至更低水平</td></tr></tbody></table></div>
+<p>色界，指仍與物質身體有關聯的意識狀態——到四禪為止，身體雖進入極致寂靜，但仍是意識的基底。</p>
+</section>
+<section id="s4"><h2>三、四空定（四無色定）：脫離物質載體的四個層次</h2>
+<p>從四禪繼續深入，意識開始脫離物質身體的束縛，合稱「四無色定」或「四空定」：</p>
+<div class="tbl"><table><thead><tr><th>層次</th><th>名稱</th><th>核心特徵</th></tr></thead><tbody><tr><td>第一層</td><td><strong>空無邊處定</strong></td><td>觀想虛空無邊，放下對身體的執著；體驗從「身體在空間中打坐」轉為「我就是那無邊無際的空」，如水滴回歸海洋，沒有內外邊界</td></tr><tr><td>第二層</td><td><strong>識無邊處定</strong></td><td>進一步發現「空間」本身也是一種限制，放下對空間的執取，轉而觀察能覺知這一切的「識」本身——一切皆是意識，意識本身無邊無際</td></tr><tr><td>第三層</td><td><strong>無所有處定</strong></td><td>放下「識無邊」，觀察到連「識」本身也可以不有，進入近乎什麼都沒有的狀態</td></tr><tr><td>第四層</td><td><strong>非想非非想處定</strong></td><td>意識既不能說有想，也不能說沒想，如一根幾乎不震動卻不能說完全靜止的弦</td></tr></tbody></table></div>
+<p>「識無邊處定」的體驗與<span class="wl">華嚴經</span>因陀羅網、<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">萬法唯識</a>所描述的內容具高度對應——區別在於：哲學用推理讓人理解這個結論，禪定則讓修行者在自己的意識裡直接體驗它。</p>
+</section>
+<section id="s5"><h2>四、佛陀下山：山頂不是解脫</h2>
+<p>佛陀出家後隨兩位老師修學：<strong>阿羅邏迦羅摩</strong>教他到達無所有處定，<strong>鬱陀羅摩子</strong>教他到達非想非非想處定——古印度修行傳統主流認為，這已是意識能抵達的極限，即是解脫（梵我合一）。</p>
+<p>但佛陀從非想非非想處定出來後陷入更深困惑：這些深度禪定狀態，無論多麼精微美妙，都是「<strong>有為法</strong>」——是「進入」的，凡進入必有出定的一刻；一旦出定，貪嗔癡與我執依然完好無損，只是被暫時掛起、不是被解除。這是修行史上的革命性洞見：在佛陀之前，幾乎所有印度修行傳統都把「禪定層次越高」等同於「越接近解脫」；佛陀是第一個站在山頂上說「這不是山頂，是假山頂」的人——真正的解脫不在於能爬多高，而在於看清楚那個一直在爬的人。</p>
+<p>於是佛陀放下四禪八定作為終點的路徑，走到菩提樹下，改用「止觀」：止用來進入禪定，觀用來在禪定狀態下觀察意識運作本身——不是爬得更高，而是在爬的過程中看清爬的人是誰。這正是他證得阿羅漢果、阿耨多羅三藐三菩提的真正路徑。</p>
+<p><strong>佛陀丟掉的不是禪定本身，而是「把禪定當終點」這件事</strong>。禪定仍是佛教修行最重要的基礎設施之一——它是「觀」得以進行的平台，如同顯微鏡本身不是生物學，但沒有顯微鏡就無法觀察細菌。用預測編碼的框架說：深度禪定把大腦高層先驗信念的精度權重一檔一檔往下調，到非想非非想處定時，默認模式網絡活動可能降到畢生未曾體驗的程度，自我敘事機器幾乎完全停擺——但停擺不等於代碼被刪除，一出定，插上電源便重新啟動。解決方案不是把機器關得更深，而是讓機器以低功耗但清醒的狀態運行，趁機一行一行看清代碼在寫什麼，並在運行中改寫它。</p>
+<h3>宇航員與佛陀：同一種神經狀態，不同的結局</h3>
+<p>「總觀效應」（overview effect）指宇航員自太空俯瞰地球時，默認模式網絡去激活、自我感消融、產生萬物一體的體驗——這與深度冥想、迷幻劑誘發的自我消融在神經機制上有共通之處。差別在於：宇航員見到了那個狀態，卻沒有看清普通狀態恢復後那台製造分離感的機器是如何重新啟動的；佛陀不僅見到那個狀態，還把整個「下山」的過程——機器關機、重啟、重啟的每個環節——都看得清清楚楚，因而知道真正的解脫不是永遠停在關機狀態，而是在機器運行時看清並改寫那些製造分離感的代碼。這正是為何在佛陀的教法裡，禪定只是基礎設施，智慧才是成佛之因。</p>
+</section>
+<section id="s6"><h2>五、滅盡定：九次第定的第九層</h2>
+<p>滅盡定（又名「滅受想定」）是佛陀自己開創的、其他印度修行傳統所沒有的狀態，跨越了四禪八定的質的門檻，不屬於四禪八定的延續。</p>
+<ul><li><strong>定義</strong>：連「受」（一切苦受、樂受、不苦不樂受）與「想」（一切識別、分別、命名的認知活動）都同時被暫停</li><li><strong>入定資格</strong>：唯有證得阿那含果以上的聖者方能進入——它不是靠禪定技術到達的狀態，而是已斷除某些根本煩惱之後、由智慧所產生的結果，技術層面爬到非想非非想處定的普通修行者無法進入</li><li><strong>體驗內容</strong>：嚴格而言是一個沒有體驗者、也沒有被體驗者的狀態——連「體驗」這個動作本身都不成立，無法說「我進入了滅盡定」，因為滅盡定裡沒有「我」；古人對它的描述最終只剩一句否定：「那裡，沒有境界可言」</li></ul>
+<h3>一個大膽的猜想：意識可以被中斷</h3>
+<p>滅盡定可能是意識系統的一次真正關機（而非低功耗掛起）——自我敘事機器被徹底下線，連維持基礎覺知的運作都暫停，最多不超過七天後，系統重新啟動、意識重新在身體裡生成。若此猜想成立，意味著意識並非連續流，而是可以被中斷的；中斷期間沒有任何東西保留個體的連續性，出定後是一個新的意識事件，只是業力種子的連續性讓新事件看起來像是同一個「你」的延續。</p>
+<p>依此類比，每晚深睡無夢的中斷，在某種意義上與滅盡定同構，只是滅盡定把這個每晚都在發生的中斷，從幾小時壓縮到幾秒之間完成，並讓修行者帶著覺知穿越那段中斷——這正是它區別於單純睡眠的關鍵：不是停留在無意識狀態裡，而是完整、有覺知地穿過意識的中斷與重啟。</p>
+</section>
+<section id="s7"><h2>六、核心洞見：山頂上沒有解脫</h2>
+<p>九次第定最重要的洞見不在於結構本身，而在於佛陀下山的那一刻：真正的功課不是爬得多高，而是停下來看看那個一直想爬的人是誰。這個問題不需要進入四禪八定才能問——任何想弄明白、想進步、想抵達某個更高狀態的衝動升起時，那個「爬山的人」就在運轉，看見它，就是第一步。九次第定訓練出的那個「看」的能力，最終目的不是為了爬多高，而是讓「看」變得足夠穩定、清晰、深入，能在任何狀態——深度禪定裡或日常生活中——都持續保持。</p>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><span class="wl">佛陀</span> — 阿羅邏迦羅摩、鬱陀羅摩子二師的修學經歷，菩提樹下悟道的完整脈絡</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%85%AB%E6%AD%A3%E9%81%93.html" target="_top">八正道</a> — 正定（禪定）在八正道中的位置；止觀作為佛陀最終選擇的修行路徑</li><li><span class="wl">原始佛教</span> — 四禪八定在早期佛教修行體系中的定位</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 識無邊處定的體驗與「萬法唯識」的哲學對應</li><li><span class="wl">華嚴經</span> — 識無邊處定與因陀羅網「一即一切」的體驗性對應</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%8D%81%E4%BA%8C%E5%9B%A0%E7%B7%A3.html" target="_top">十二因緣</a> — 「受」在滅盡定中被暫停，與十二因緣「受→愛」機制的對照</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>王利杰_四禪八定。佛陀在菩提樹下丟掉的那把梯子</li></ul>
+  <div>建立日期：2026-09-17 · 最後更新：2026-09-17</div>
+</footer>
+
+</div>
+</body>
+</html>

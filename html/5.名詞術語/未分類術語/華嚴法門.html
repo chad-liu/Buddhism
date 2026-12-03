@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華嚴法門</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">佛學術語 · 華嚴法門</p>
+  <h1>華嚴法門</h1>
+  <p class="lede">標舉佛與佛土，開示菩薩行的，成為「華嚴法門」的特色……要在「般若法門」、「淨土法門」、「文殊法門」的興盛中，才能完成而出現於佛教界。<br>——印順，《初期大乘佛教之起源與開展》第十三章</p>
+  <div class="tags"><span>華嚴經</span><span>兜沙經</span><span>毘盧遮那</span><span>華藏世界</span><span>十住</span><span>十地</span><span>善財南參</span><span>普賢行願</span><span>塔寺考證</span><span>悔過法門</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、《華嚴經》的部類與三階段集成</a></li><li><a href="#s3">二、毘盧遮那佛與華藏莊嚴世界海</a></li><li><a href="#s4">三、菩薩本業：在家出家的悲願行與塔寺考證</a></li><li><a href="#s5">四、菩薩行位：十住與十地兩套系統的演化</a></li><li><a href="#s6">五、善財南參：地理原型與結構考證</a></li><li><a href="#s7">六、普賢行願：源自懺悔法門的匯流</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>章節出處</td><td>印順《<span class="wl">初期大乘佛教之起源與開展</span>》第十三章〈華嚴法門〉——全書篇幅第二大的一章（799行）</td></tr><tr><td>核心問題</td><td>《華嚴經》如何從西元150年左右的零星單品，逐步累積成西元三世紀中葉的大部經典？「十住」與「十地」兩套菩薩行位系統的關係為何？善財南參的地理原型在哪裡？</td></tr><tr><td>與 <span class="wl">華嚴經</span> 的分工</td><td>該條目是《華嚴經》「法界緣起、因陀羅網、四法界」等<strong>哲學義理</strong>的介紹；本文是印順對經典<strong>集成史、版本考證、地理與行位發展</strong>的文獻學研究，二者互為表裡</td></tr></tbody></table></div>
+<p>本文延續印順一貫的方法——透過現存漢譯異本的逐一比對，重建《華嚴經》從零散單品到大部經典的完整成長史，並提出多項具體的文獻學與歷史地理考證。</p>
+</section>
+<section id="s2"><h2>一、《華嚴經》的部類與三階段集成</h2>
+<h3>漢譯版本</h3>
+<p>全譯本有二：東晉佛陀跋陀羅「晉譯本」六十卷（三萬六千頌，西元418—420年譯出，梵本由支法領從于闐取回）；唐實叉難陀「唐譯本」八十卷（四萬五千頌，西元695—699年譯出）。此外還有十餘部單品異譯，其中最早的《兜沙經》（支婁迦讖譯，約西元150年前）是全經最古的部分，內容相當於後來的〈如來名號品〉與〈光明覺品〉序起。</p>
+<h3>三階段集成年表</h3>
+<div class="tbl"><table><thead><tr><th>階段</th><th>年代</th><th>內容</th></tr></thead><tbody><tr><td>初編</td><td>不遲於西元150年</td><td>《兜沙經》《菩薩本業經》所代表的部分：佛與佛剎、菩薩行（十住等）、佛功德——三大類，尚無〈入法界品〉</td></tr><tr><td>二期</td><td>西元150—200年</td><td>〈入法界品〉（龍樹《大智度論》稱《不可思議解脫經》）與〈華藏世界品〉同時集成，龍樹已引用</td></tr><tr><td>大部集成</td><td>約西元三世紀中</td><td>現存規模的《華嚴經》，將初編部分、〈入法界品〉、新增的〈如來出現品〉等綜合編定</td></tr></tbody></table></div>
+<p><strong>十萬頌傳說的辨正</strong>：印順指出，《華嚴經》號稱十萬頌是受印度史詩《摩訶婆羅多》（同樣號稱十萬頌）文化風氣的影響而形成的誇大傳說；實際傳世梵本（晉譯三萬六千頌、唐譯四萬五千頌、大慈恩寺藏本四萬一千餘頌）都在四萬頌左右，龍樹論典也從未提及「大部《華嚴經》」，可見大部集成必在龍樹之後。</p>
+<p><strong>編集地點的推定</strong>：印順透過〈諸菩薩住處品〉列舉的菩薩住處國家（多為印度北部及境外，如犍陀羅、迦濕彌羅、疏勒），加上《華嚴經》梵本傳入中國多經于闐，推定《華嚴經》編集於<strong>印度北方</strong>（可能與斫句迦、于闐一帶有關），但經文本身沒有明確的實證。</p>
+<h3>初編的三大類結構</h3>
+<p>《兜沙經》〈如來名號品〉列舉菩薩們想知道的三類法門：<strong>佛與佛剎</strong>（佛剎莊嚴、清淨等）、<strong>菩薩行</strong>（十住、十行、十迴向、十地、十藏、十願、十定、十通、十頂——原為十類，後省去「十黠/十明」成九類）、<strong>佛的果德</strong>（如來境界、神力、無畏等）。現存《華嚴》可概分為四部分：前六品明佛剎與佛；〈如來名號品〉至〈十忍品〉明菩薩行；〈壽量品〉至〈離世間品〉明如來果德；〈入法界品〉則是善財一生取辦的修學典範，用意與《般若經》常啼菩薩求法故事相同（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E6%B3%95%E9%96%80.html" target="_top">般若波羅蜜法門</a>）。</p>
+</section>
+<section id="s3"><h2>二、毘盧遮那佛與華藏莊嚴世界海</h2>
+<h3>佛陀觀的完成</h3>
+<p>印順將「華嚴法門」的毘盧遮那佛觀，定位為<strong>大眾部系理想化佛陀觀的最終完成</strong>：從《異部宗輪論》所載大眾部「如來色身實無邊際，如來威力亦無邊際」的主張，經東山住部〈隨順頌〉「佛及佛法性，誰亦不能知」，到《首楞嚴三昧經》釋迦「盡有神力於無量無邊百千萬億那由他土」的過渡表述，最終在「華嚴法門」中完滿呈現為毘盧遮那佛遍一切處、無所不能的圓滿佛身觀（見<span class="wl">部派佛教</span>）。</p>
+<p><strong>釋迦與毘盧遮那是同一佛的異名</strong>，而非通常理解的「化身／法身」二分——〈如來名號品〉明說「或名一切義成，或名釋迦牟尼……或名毘盧遮那」，印順主張「舍那釋迦，釋迦舍那」是更貼切的理解方式。第八章對「華嚴三聖」成立過程的完整還原——文殊、普賢分別融合舍利弗／大目犍連二大弟子與梵王／帝釋二大天神的形象疊合而成，毘盧遮那即二大脇侍之間的釋迦佛——詳見 <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%AE%97%E6%95%99%E6%84%8F%E8%AD%98%E4%B9%8B%E6%96%B0%E9%81%A9%E6%87%89.html" target="_top">宗教意識之新適應</a>。</p>
+<h3>華藏莊嚴世界海的結構與印度教源頭</h3>
+<p>華藏世界由一百十一個「世界種」組成，每個世界種又有多層世界圍繞，總數不可思量。印順指出這一「蓮花中出生世界」的意象，直接脫胎於印度教創造神話——那羅延天臍中出千葉蓮花，花中坐大梵天王，梵天王即由此蓮花而創造世界。佛教借用這一意象，形成蓮華化生（阿彌陀淨土的往生方式）與華藏世界的共同源頭。</p>
+<p>印順並以善財南參「一百一十善知識」「一百一十由旬」的數目，與華藏世界「一百十一世界種」的數目相合，作為〈入法界品〉與〈華藏世界品〉「同時代集成」的具體證據。</p>
+<h3>一即一切：相即相入的五事</h3>
+<p>「華嚴法門」以劫、剎、法、眾生、佛——<strong>五事</strong>論一多相入（「以一劫入一切劫，以一切劫入一劫」），比<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%96%87%E6%AE%8A%E5%B8%AB%E5%88%A9%E6%B3%95%E9%96%80.html" target="_top">文殊師利法門</a>的「四種一」（佛、剎、法、眾生）多了「劫」（時節）一項。印順指出：般若、文殊法門重於菩薩行向上的悟入平等；華嚴法門重於佛德，所以特別著力表現這種平等不二中「相即相入」的圓融relat結構。</p>
+</section>
+<section id="s4"><h2>三、菩薩本業：在家出家的悲願行與塔寺考證</h2>
+<h3>〈淨行品〉的悲願行</h3>
+<p>與《般若經》「智證行」（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E6%B3%95%E9%96%80.html" target="_top">般若波羅蜜法門</a>）相對，〈淨行品〉（支謙《菩薩本業經．願行品》為最早譯本）代表菩薩的「悲願行」——在日常生活的每一細節（在家孝親、出家乞食、洗浴誦經等）都「當願眾生」如何如何，共134—141偈，涵蓋在家生活（10偈）、出家歷程（16偈）、出家生活（109偈）三部分。</p>
+<p>印順特別考證了「受成就戒」一詞：這不是「歸依三寶」而是早期「saṃpadā」戒（先於後起的「upasaṃpadā」近圓具足戒），出家菩薩在寺院中受戒、過寺院比丘的一般生活，只是念念發願利益眾生——這代表菩薩行在傳統僧團內部發展的早期形態，並非獨立於僧制之外。</p>
+<h3>《郁伽長者經》的三類菩薩行比較研究</h3>
+<p>印順以與〈淨行品〉性質相近的《郁伽長者經》（三譯本，最早為安玄《法鏡經》，西元181年）作對比：經中分<strong>在家菩薩行</strong>、<strong>出家菩薩行</strong>、<strong>在家菩薩而受出家戒行</strong>——三類，並明言在家而修出家法的功德比純出家菩薩更大。這反映了初期大乘中在家與出家菩薩地位的複雜張力：僧團仍以傳統比丘為主體，菩薩比丘也在僧團中受戒共住，但同時「不入僧數」的自覺意識已經萌芽（詳見下節）。</p>
+<h3>塔寺考證：反駁「寺即塔」說</h3>
+<p>印順以近40段篇幅，正面反駁平川彰《初期大乘佛教之研究》主張漢譯「寺」對應梵語stūpa（塔）、故初期大乘活動場所僅是塔而非僧坊的論點。論證要點：</p>
+<ol><li><strong>中文「寺」字源考證</strong>：「寺」本義是古代政教領袖的近侍（寺人），漢代以後演變為「府廷所在」的通稱（三公稱府，六卿稱寺），佛教的「寺」是仿照中國官署建築形式命名的機構通稱，並非stūpa的直譯</li><li><strong>史料實證</strong>：道安、支道林、竺法護等人所住持、譯經的「寺」，明確記載有僧眾數百上千人共住，絕非單純的舍利塔</li><li><strong>梵漢對照的分辨</strong>：多部古譯經文明確區分「寺」與「塔」（如「起塔作寺」「飯食沙門」），《法鏡經》異譯本更直接將原文的「塔」譯為「佛寺精舍」，說明譯者清楚意識到這是有精舍、住有比丘的建築群</li><li><strong>律藏證據</strong>：大眾部《摩訶僧祇律》、法藏部《四分律》、根本說一切有部律，都明確記載佛塔是建於僧伽藍（寺院）<strong>之內</strong>的，塔與僧房並存，並非互斥概念</li></ol>
+<p>印順的結論：<strong>塔（供奉舍利，四眾禮拜對象）與寺（僧眾共住、含精舍講堂的建築群）自古並存，「塔」常被作為寺院全體的代稱（因初期大乘比丘以佛為依而自稱住處為塔），但這不代表初期大乘僧團缺乏僧伽組織</strong>——這一考證從根本上動搖了「大乘教團起源於非僧非俗塔寺集團」說的文獻基礎（見<span class="wl">大乘佛教</span>「起源假說」一節）。</p>
+</section>
+<section id="s5"><h2>四、菩薩行位：十住與十地兩套系統的演化</h2>
+<p>印順比較四套菩薩行位系統，理清彼此的先後與轉化關係：</p>
+<div class="tbl"><table><thead><tr><th>系統</th><th>出處</th><th>特色</th></tr></thead><tbody><tr><td>般若十地</td><td>「中品般若」〈序品〉</td><td>無正式名稱，僅說「一地修幾法」，內容與十住高度重合</td></tr><tr><td>華嚴十住</td><td>〈十住品〉（支謙、竺法護古譯最早）</td><td>以印度輪王太子繼位的比擬命名（生貴、童真、法王子、灌頂等），與般若十地名目相合</td></tr><tr><td>大事十地</td><td>說出世部《大事》佛傳</td><td>大眾部系傳說，部分名稱與十住相通（如「難勝」）；完整十地列表與輪王比擬考證見 <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AC%E7%94%9F%E8%AD%AC%E5%96%BB%E5%9B%A0%E7%B7%A3%E4%B9%8B%E6%B5%81%E5%82%B3.html" target="_top">本生譬喻因緣之流傳</a></td></tr><tr><td>華嚴十地</td><td>〈十地品〉</td><td>學術化命名（歡喜地……法雲地），成立較十住為遲</td></tr></tbody></table></div>
+<p><strong>關鍵論斷：十住早於十地，十地是十住系統的後續發展</strong>。證據包括：（1）龍樹《十住毘婆沙論》解說〈十地品〉時，所見的無生法忍仍在「七地」，與現行本「八地」不合，可見〈十地品〉在龍樹之後仍有變動；（2）〈十地品〉四、五地特別強調出家修道，恰與「般若十地」四、五地同樣強調阿蘭若、頭陀行相合，顯示〈十地品〉承襲了般若、十住系統的內容；（3）〈入法界品〉〈離世間品〉〈如來出現品〉等仍以十住為主要行位框架，僅有少數晚出段落引用「歡喜地」等十地名稱。</p>
+<p><strong>十地品的重要思想史意義——一心緣起</strong>：〈十地品〉第六現前地說「三界所有，唯是一心」，並將十二因緣的十二支全部收攝於「一心」中生起——印順指出，這與說一切有部論師設摩達多的「剎那緣起」說（一剎那心中具足十二支）高度近似，是後代唯識學「三界唯心」的重要教證來源之一。</p>
+<p><strong>十波羅蜜多尚未定型</strong>：印順指出《華嚴經》現存各處所說的「十波羅蜜多」內容並不一致（四種不同組合列表），且龍樹《十住毘婆沙論》《大智度論》都沒有提到十波羅蜜多——可見「十波羅蜜多」定型配十地、每地一度偏勝的架構，是龍樹之後（約西元四世紀）的修訂成果，並非〈十地品〉原有結構。</p>
+<p><strong>中國三部疑經與「十信」位的來源</strong>：《梵網經》（四十位）、《仁王護國般若經》（四十一位）、《菩薩瓔珞本業經》（四十二位）三部經典的真實性素有爭議，但正是它們在印度「十住、十行、十迴向、十地」之前加立「十信」，成為中國佛教「五十一位」或「五十二位」菩薩行位體系的來源——印順明確指出這一「十地前加十信」的架構並非印度原有，而是中國佛教在地發展的產物。</p>
+</section>
+<section id="s6"><h2>五、善財南參：地理原型與結構考證</h2>
+<h3>善財本生與福城地理定位</h3>
+<p>印順指出，善財童子在部派佛教中已有「本生」原型——《根本說一切有部毘奈耶藥事》記載善財王子為尋訪緊那羅女悅意，歷經艱險、不惜一切代價追尋的故事，被解說為「精進波羅蜜」的示現，與〈入法界品〉善財參訪善知識「精勤不懈」的精神結構完全一致（世俗的染欲追尋 → 大乘的正法欲追尋）。</p>
+<p>透過比對律藏中「跋提城」（Bhaddiya／Bhadraṃkara）的地理線索與現代奧里薩（Orissa）地名 <strong>Bhadraka</strong> 的語音、方位相合，印順推定：善財出發的「福城」即今奧里薩 Bhadraka 一帶；並進一步論證傳說中「龍樹入龍宮得《華嚴經》」的故事，其地理原型正是奧里薩補澀波祇釐（Puṣpagiri，「華山」）的古塔（與婆羅門教水神婆樓那的信仰有關）——龍樹得經傳說是這處古塔被重建、發現大乘經典這一史實的神話化表述。這使〈入法界品〉的集出地點得到具體的歷史地理錨定，是本章最富考古推理色彩的論證。奧里薩（烏荼）與案達羅一帶正是第七章考證的大眾部南下路線終點（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%82%8A%E5%9C%B0%E4%BD%9B%E6%95%99%E4%B9%8B%E7%99%BC%E5%B1%95.html" target="_top">邊地佛教之發展</a>），善財南參的地理設定與這條路線完全吻合。</p>
+<h3>三十三位善知識與後期增補的辨別</h3>
+<p>印順指出，〈入法界品〉原始本應僅有33位善知識（26位「人」＋大天＋觀自在／正趣二菩薩＋彌勒＋文殊＋普賢），依人間→菩薩→天神→人間→菩薩的順序展開。其中「天神」部分（10位主夜神加瞿波、摩耶、天主光等3位女性天神，及天主光以下9位「人」）<strong>是「晉譯本」所沒有的</strong>，且與《華嚴經》前六品〈世主妙嚴品〉的天神列眾高度重合——印順判定這是《華嚴經》前六品集成時，為適應印度神教信仰而後補入〈入法界品〉的段落，是「大部集成晚於初編」的又一項具體證據。</p>
+<p>善財所參訪的35位「人」善知識，涵蓋出家（比丘/比丘尼/仙人/外道苦行者）、在家（國王/婆羅門/長者/居士）、青少年、乃至淫女（婆須密，以貪欲為方便）、殘暴之王（無厭足，以瞋殺為方便）、苦行外道（勝熱婆羅門，以愚癡邪見為方便）——展現「一切法皆是入法界方便」的極端包容性教學設計。</p>
+<h3>普賢地：即佛而非佛的弔詭終點</h3>
+<p>善財最終參訪普賢菩薩，「入普賢道場」，經文明說達到「與普賢等，與諸佛等」的境地——但印順指出，經文緊接著鄭重解釋為何普賢仍不稱佛：普賢雖已「與佛無二」，卻仍「為佛攝受，修諸智慧」「觀察諸法實際而不證入」，選擇不捨菩薩道、盡未來際度化眾生。這與〈十地品〉第十法雲地「墮在佛數」卻仍是菩薩的弔詭表述完全一致——<strong>佛的果分不可說，唯有以菩薩因分（普賢地）多少表示佛的果德</strong>，是「華嚴法門」對「因圓果滿卻永不停止利他」這一大乘終極理想最精緻的文學表達。</p>
+</section>
+<section id="s7"><h2>六、普賢行願：源自懺悔法門的匯流</h2>
+<h3>十大行願的源流：從三品懺悔到十大願</h3>
+<p>現在膾炙人口的〈普賢行願品〉（唐般若譯「四十卷本」末卷）的「十大行願」，印順考證其源頭正是第九章討論過的《舍利弗悔過經》「懺悔、隨喜、勸請」三品法門（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%A4%A7%E4%B9%98%E7%B6%93%E4%B9%8B%E5%BA%8F%E6%9B%B2.html" target="_top">大乘經之序曲</a>）：</p>
+<pre class="flow">懺悔隨喜勸請三品（《舍利弗悔過經》）
+   ↓ 加入「禮佛、供養」
+文殊悔過經／三曼陀跋陀羅菩薩經（西元3世紀初已與「兜沙經」系統合流）
+   ↓ 擴充為八支偈頌
+文殊師利發願經（44偈，東晉佛陀跋陀羅譯，420年）
+   ↓ 擴為十支，加入持誦功德
+普賢菩薩行願讚／普賢行願品（唐代，8世紀末）</pre>
+<p>印順指出，末卷〈普賢行願品〉的十大願中，「常隨佛學」與「恆順眾生」兩支是後加的（是為了湊足《華嚴經》慣用的「十」數體裁），從《文殊師利發願經》的八支偈頌可以清楚看出這一增補痕跡。這一卷的集成，是西元七、八世紀的事，晚於「唐譯本」八十卷正文（695—699年譯出時尚未包含此卷）。</p>
+<h3>與淨土法門的合流</h3>
+<p>《文殊師利發願經》明確以「願命終時面見阿彌陀，往生安樂國」作結，顯示「華嚴法門」透過「懺悔法門」的中介，與阿彌陀淨土信仰（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%B7%A8%E5%9C%9F%E8%88%87%E5%BF%B5%E4%BD%9B%E6%B3%95%E9%96%80.html" target="_top">淨土與念佛法門</a>）合流——這一合流不遲於西元三世紀初（《三曼陀跋陀羅菩薩經》已如此）。</p>
+<h3>文殊到普賢：秘密大乘的伏筆</h3>
+<p>印順以饒富深意的觀察作結：初期大乘經以文殊菩薩為主體（《兜沙經》《菩薩本業經》等），但〈入法界品〉的終點卻是普賢菩薩，而普賢菩薩的原型可追溯至<strong>釋提桓因</strong>（帝釋天，三十三天主，統率龍天八部的多神教式大王）的菩薩化。〈入法界品〉中「執金剛神」與十地菩薩並列，正是普賢的異名——<strong>未來「秘密大乘佛教」以執金剛神為普賢菩薩、發展出神佛一體的密教體系，正是繼承了「華嚴法門」這條從文殊（智證）轉向普賢（統攝天龍鬼神）的潛流</strong>。這與第十一章「是心作佛」修行論、第十二章「法界即是我界」術語擴張，共同構成印順對如來藏思想及秘密大乘印度醞釀線索的第三重具體論證（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a>）。</p>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><span class="wl">華嚴經</span> — 《華嚴經》的哲學義理（法界緣起、因陀羅網、四法界），與本文的文獻學考證互為表裡</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E8%8F%AF%E5%9A%B4%E5%AE%97.html" target="_top">華嚴宗</a> — 漢傳華嚴宗對本經的判教與詮釋體系</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E6%B3%95%E9%96%80.html" target="_top">般若波羅蜜法門</a> — 「般若十地」與「華嚴十住」名目高度相合的具體對照</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%96%87%E6%AE%8A%E5%B8%AB%E5%88%A9%E6%B3%95%E9%96%80.html" target="_top">文殊師利法門</a> — 文殊菩薩在《華嚴經》初編中的主體地位，及其後被普賢取代的思想史軌跡</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%B7%A8%E5%9C%9F%E8%88%87%E5%BF%B5%E4%BD%9B%E6%B3%95%E9%96%80.html" target="_top">淨土與念佛法門</a> — 「懺悔法門」如何同時匯入華嚴〈普賢行願品〉與阿彌陀淨土信仰</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%A4%A7%E4%B9%98%E7%B6%93%E4%B9%8B%E5%BA%8F%E6%9B%B2.html" target="_top">大乘經之序曲</a> — 《舍利弗悔過經》三品法門是〈普賢行願品〉十大願的直接源頭</li><li><span class="wl">大乘佛教</span> — 塔寺考證對「大乘教團起源於非僧非俗集團」說的反駁</li><li><span class="wl">部派佛教</span> — 大眾部理想化佛陀觀在毘盧遮那佛觀中的完成</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a> — 執金剛神／普賢菩薩與秘密大乘的伏筆</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%88%9D%E6%9C%9F%E5%A4%A7%E4%B9%98%E7%B6%93%E4%B9%8B%E6%B5%81%E5%B8%83%E8%88%87%E6%96%B9%E4%BE%BF%E9%81%93.html" target="_top">初期大乘經之流布與方便道</a> — 印順考證（《印度佛教思想史》第三章）：《華嚴經．十地品》「有佛無佛常住不異」的涅槃觀與二乘相同階段，及卷77「一劫入一切劫」相即相入的具體引文</li><li><span class="wl">初期大乘佛教之起源與開展</span> — 本文所屬章節的總覽條目</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>17_第十三章　華嚴法門</li></ul>
+  <div>建立日期：2026-07-29 · 最後更新：2026-07-29</div>
+</footer>
+
+</div>
+</body>
+</html>

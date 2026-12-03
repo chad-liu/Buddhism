@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>因明學</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Hetuvidyā</p>
+  <h1>因明學</h1>
+  <p class="lede">「量」與「因明」本是世間學問，在瑜伽行派中發展，「幾乎成為學佛者必修的科目」。<br>——印順對因明學在唯識學派中地位的總評</p>
+  <div class="tags"><span>因明</span><span>陳那</span><span>法稱</span><span>三支比量</span><span>現量比量</span><span>正理經</span><span>五明</span><span>集量論</span><span>釋量論</span><span>自續派應成派</span><span>唯識三分四分說</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一句話定位</a></li><li><a href="#s2">一、五明之一：因明學的定位</a></li><li><a href="#s3">二、古因明：源自婆羅門教正理學派</a></li><li><a href="#s4">三、陳那的新因明革命：五支簡化為三支</a></li><li><a href="#s5">四、法稱的深化與修正</a></li><li><a href="#s6">五、因明與唯識學：三分四分說之爭</a></li><li><a href="#s7">六、因明與中觀學：自續派與應成派的方法論分歧</a></li><li><a href="#s8">七、發展的根本動力：印順總評</a></li><li><a href="#s9">八、漢傳的斷絕與藏傳的延續</a></li><li><a href="#s10">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>一句話定位</h2>
+<p>因明學是佛教的<strong>邏輯學／知識論</strong>（Hetuvidyā，「因」即推理的根據，「明」即學問），源自婆羅門教正理學派、經龍樹批判後被佛教「以其人之道還治其人之身」式地吸收改造，由陳那完成「新因明」革命（五支簡化為三支），法稱進一步深化，是唯識學派「必修科目」，也是中觀學派「自續／應成」路線分歧的方法論戰場——這門學問在漢傳佛教因禪宗興起而中斷近千年，卻在藏傳佛教完整保留至今。</p>
+</section>
+<section id="s2"><h2>一、五明之一：因明學的定位</h2>
+<p>因明（Hetuvidyā）是印度傳統「五明」（聲明、因明、醫方明、工巧明、內明）之一，性質相當於「邏輯學＋知識論」的結合體——既研究論證的有效結構（如何正確推理），也研究知識的來源與可靠性（現量、比量分別對應感官經驗與邏輯推理）。<span class="wl">瑜伽師地論</span>「聞所成地」明確將因明列為五明修學內容之一，顯示因明從瑜伽行派創立之初，就被視為菩薩必修的知識訓練科目之一。</p>
+</section>
+<section id="s3"><h2>二、古因明：源自婆羅門教正理學派</h2>
+<p>因明學並非佛教原創，其源頭是婆羅門教<strong>尼夜耶派</strong>（Nyāya）的《正理經》，該經以「十六諦」（量、所量、疑、用、宗等十六個範疇）建構論證與辯論的規則體系。</p>
+<p>龍樹的《迴諍論》《廣破經》曾對《正理經》的邏輯體系進行過徹底的批判性評破，但佛教學者最終發現：<strong>要在公開辯論場合有效捍衛佛法，仍然「不得不採取、修改正理派的論法，作為維護佛法的方便」</strong>。《方便心論》以一則精妙的比喻說明這種矛盾處境：「為修治菴摩羅果，而外廣植荊棘之林，為防果故」——為了保護珍貴的果實（佛法真理），不得不在外圍種植荊棘（借用對手的邏輯武器）作為防護。</p>
+<p>早期佛教因明仍沿用傳統的「<strong>五支</strong>」辯論法（《瑜伽師地論》所載），尚未經歷陳那的簡化革命。</p>
+</section>
+<section id="s4"><h2>三、陳那的新因明革命：五支簡化為三支</h2>
+<p>陳那（南印度人，本從犢子部出家，因不滿犢子部「補特伽羅有我」的立場而轉投世親門下）是因明學史上的關鍵轉折人物。他早年在歐提毘舍巖洞專修，後至那爛陀寺廣破外道，著有《因明正理門論》，晚年更將畢生因明論義匯集為集大成之作《集量論》**。</p>
+<p>陳那的核心革命，是將傳統「五支」論證法簡化為更精煉的「<strong>三支</strong>」：</p>
+<blockquote><strong>宗</strong>（命題）：山上有火。<br><strong>因</strong>（理由）：因為有煙。<br><strong>喻</strong>（例證）：有煙之處必有火，如廚房。</blockquote>
+<p>陳那同時確立「<strong>現量、比量</strong>」二量的知識論框架——<strong>不立聖教量</strong>（不以「經典這樣說」作為獨立的知識來源），主張「<strong>以理為宗，而不是信仰為先</strong>」，這是佛教因明學與純粹宗教教條主義的根本區隔，也是它能夠作為一門獨立「學問」而非單純「教義複誦」的關鍵。</p>
+</section>
+<section id="s5"><h2>四、法稱的深化與修正</h2>
+<p>陳那門下護法一系主持那爛陀寺；另一系經自在軍傳予<strong>法稱</strong>——法稱「一用聽受，發覺陳那所說的，還有可以改進的地方」，著「七部量論」，「成為量論的權威」。法稱對陳那體系的具體修正包括：<strong>論證次第調整得更接近西方三段論法</strong>，並且<strong>否定陳那的「相違決定」說</strong>（陳那承認雙方可能各自成立、互相矛盾卻都「合法」的論證，法稱則主張「正理定於一」——真理只有一個，邏輯上不容許兩個互相矛盾的論證同時有效）。</p>
+<p>法稱的《釋量論》此後在藏傳佛教——尤其<strong>格魯派</strong>——被列為必修科目，完整保存並持續深化這套知識論體系。</p>
+</section>
+<section id="s6"><h2>五、因明與唯識學：三分四分說之爭</h2>
+<p>陳那的因明知識論框架，直接催生了唯識學派內部「心境有無」的一場重要理論分化——《成唯識論述記》記載四種見解：</p>
+<div class="tbl"><table><thead><tr><th>學說</th><th>主張者</th><th>內容</th></tr></thead><tbody><tr><td>一分說</td><td>安慧</td><td>唯有分別（見分），無所分別（相分）</td></tr><tr><td>二分說</td><td>難陀、火辨</td><td>「識似見相二分」，是「有相唯識」的雛形</td></tr><tr><td><strong>三分說</strong></td><td><strong>陳那</strong></td><td>相分／見分／自證分，依《集量論》「所量／量／量果」的知識論結構而立，解決「後念如何憶知前念了境」的問題</td></tr><tr><td>四分說</td><td>護法</td><td>在三分之上加「證自證分」，解決「誰證知自證分」的問題，援用說一切有部「生生相生」「得得相得」的展轉論法解免無窮推證的困境</td></tr></tbody></table></div>
+<p>印順指出，三分、四分說「堅守『心不自知』的原則」，其實「融攝了大眾部所說：心能知他，也能自知的意義」——這場看似純技術性的知識論辯論，實際上是不同部派「心能否自知」立場在唯識學內部的延續與精緻化（詳見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E7%91%9C%E4%BC%BD%E4%B8%AD%E8%A7%80%E4%B9%8B%E5%B0%8D%E6%8A%97%E8%88%87%E5%90%88%E6%B5%81.html" target="_top">瑜伽中觀之對抗與合流</a>）。</p>
+</section>
+<section id="s7"><h2>六、因明與中觀學：自續派與應成派的方法論分歧</h2>
+<p>因明不只是唯識學的專利，它同時也是中觀學派內部<strong>最核心的路線分歧點</strong>：</p>
+<ul><li><strong>自續派</strong>（清辨）：主張中觀學者也<strong>應該使用因明</strong>，透過「自比量」正面論證成立空義——不能只破不立，必須提出自己的正面邏輯論證</li><li><strong>應成派</strong>（佛護、月稱）：<strong>只用歸謬法</strong>（指出對方立場推導出的荒謬結論），<strong>不自立正面命題</strong>——月稱進一步揭發自續派立場的根本矛盾：一旦承認可以用因明「自立比量」，就已經預設了某種「自性存在」的最小單位，這與中觀「一切法自性空」的立場自相矛盾</li></ul>
+<p><strong>給讀者的提示</strong>：這場「空有之諍」的方法論核心，某種程度上就是<strong>「該不該使用因明」的分歧</strong>——月稱的應成派後來經阿底峽傳入西藏，成為藏傳佛教（尤其格魯派）的中觀正統，但饒富意味的是，同一個格魯派卻又將法稱的因明量論列為必修科目，顯示藏傳佛教在「中觀立場拒斥因明自立量」與「知識論訓練仍高度重視因明」之間，維持著一種精密的分工格局。</p>
+</section>
+<section id="s8"><h2>七、發展的根本動力：印順總評</h2>
+<p>印順指出，「量」與「因明」本是印度世間共通的學問，佛教因明學在瑜伽行派中充分發展，「<strong>幾乎成為學佛者必修的科目</strong>」——這一發展現象背後的根本動力，印順判斷正是為了成立「<strong>唯識</strong>」：透過嚴謹的認識論分析（現行識如何變現一切境界），而非僅僅依賴粗略的「種子識變現」教條式描述，來精確說明「一切唯識」的義理如何在認識活動的每一個當下成立。換言之，<strong>因明學的高度發展，是唯識學派試圖把自己的核心教義建立在嚴格知識論基礎上的具體努力</strong>。</p>
+</section>
+<section id="s9"><h2>八、漢傳的斷絕與藏傳的延續</h2>
+<p>玄奘與窺基西行取經歸來後，大力弘揚陳那系因明三支比量，唐代一度湧現大批專研因明的學者，這股風氣延續約 100—150 年。</p>
+<p><strong>然而，禪宗的興盛徹底中斷了這一傳統</strong>——禪宗美學氣質偏好「模棱兩可、自行體悟」的頓悟式表達，與因明學嚴謹的邏輯推證精神格格不入。此後漢傳佛教中因明與量論研究<strong>中斷長達約一千年</strong>，直到近代（清末楊仁山、支那內學院一系）才有學者重新整理研究，今日在漢地仍屬冷僻專門的學問。</p>
+<p>相對地，<strong>藏傳佛教完整保留了因明傳統</strong>——法稱《釋量論》至今仍是格魯派僧侶教育的必修科目之一。<strong>這是漢傳與藏傳佛教在知識傳統上最大的分歧之一</strong>：同樣源自印度那爛陀寺的知識體系，卻在兩個文化圈中走向了「幾近失傳」與「持續活體傳承」兩種截然不同的命運。</p>
+</section>
+<section id="s10"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a> — 因明三支的具體例證、漢傳因明中斷千年的完整脈絡</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E7%91%9C%E4%BC%BD%E4%B8%AD%E8%A7%80%E4%B9%8B%E5%B0%8D%E6%8A%97%E8%88%87%E5%90%88%E6%B5%81.html" target="_top">瑜伽中觀之對抗與合流</a> — 印順考證：陳那護法法稱因明量論系譜、因明發展完整脈絡（正理經→方便心論→瑜伽師地論五支→陳那三支→法稱七部量論）、一分二分三分四分說</li><li><span class="wl">中觀學派</span> — 自續派（清辨）與應成派（佛護、月稱）對是否使用因明的方法論分歧</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E7%91%9C%E4%BC%BD%E8%A1%8C%E6%B4%BE%E4%B9%8B%E8%88%88%E8%B5%B7%E8%88%87%E8%99%9B%E5%A6%84%E5%94%AF%E8%AD%98%E8%AB%96.html" target="_top">瑜伽行派之興起與虛妄唯識論</a> — 唯識學派整體思想框架，因明學發展的所屬脈絡</li><li><span class="wl">瑜伽師地論</span> — 「聞所成地」將因明列為五明修學內容之一</li><li><span class="wl">龍樹</span> — 《迴諍論》《廣破經》對正理學派的批判性評破，因明學被佛教吸收前的思想前奏</li><li><span class="wl">世親</span> — 陳那所師事的唯識學宗師，因明新學說在唯識體系內發展的直接背景</li><li><span class="wl">陳那</span> — 新因明創立者完整人物條目：生平、三支比量、三分說、對如來藏「實有菩薩」的獨特解讀</li><li><span class="wl">那爛陀寺</span> — 陳那系因明唯識傳承的學術重鎮，五科佛學中「因明」科的所屬機構</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>唯識學派</li><li>瑜伽中觀之對抗與合流</li><li>中觀學派</li><li>瑜伽師地論</li></ul>
+  <div>建立日期：2026-07-30 · 最後更新：2026-07-30</div>
+</footer>
+
+</div>
+</body>
+</html>

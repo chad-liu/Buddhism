@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六度</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">六波羅蜜</p>
+  <h1>六度</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>六度</span><span>六波羅蜜</span><span>布施</span><span>持戒</span><span>忍辱</span><span>精進</span><span>禪定</span><span>般若</span><span>菩薩乘</span><span>菩薩道</span><span>波羅蜜</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">概說</a></li><li><a href="#s2">一、布施度慳貪</a></li><li><a href="#s3">二、持戒度毀犯</a></li><li><a href="#s4">三、忍辱度瞋恚</a></li><li><a href="#s5">四、精進度懈怠</a></li><li><a href="#s6">五、禪定度散亂</a></li><li><a href="#s7">六、般若度愚癡</a></li><li><a href="#s8">六度的相互關係</a></li><li><a href="#s9">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>概說</h2>
+<p>「六度」，梵語 <strong>ṣaṭ-pāramitā</strong>（六波羅蜜），「波羅蜜」意為「到彼岸」——從生死此岸度到涅槃彼岸。</p>
+<p>六度是<span class="wl">菩薩道</span>的核心修行架構，屬於<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%BA%94%E4%B9%98%E6%B3%95%E8%88%87%E4%B8%80%E4%B9%98%E6%B3%95.html" target="_top">五乘法</a>中<strong>菩薩乘</strong>的修行方法。</p>
+<p>佛觀察眾生煩惱無量，但有六種煩惱最障礙成佛，因此如名醫對症下藥，定出六種法門對治：</p>
+<div class="tbl"><table><thead><tr><th>度</th><th>梵語</th><th>對治煩惱</th><th>根本邏輯</th></tr></thead><tbody><tr><td><strong>布施</strong></td><td>dāna</td><td>慳貪</td><td>捨離貪著</td></tr><tr><td><strong>持戒</strong></td><td>śīla</td><td>毀犯</td><td>防護四根本惡業</td></tr><tr><td><strong>忍辱</strong></td><td>kṣānti</td><td>瞋恚</td><td>逆境中不起報復心</td></tr><tr><td><strong>精進</strong></td><td>vīrya</td><td>懈怠</td><td>無常觀驅動勇猛</td></tr><tr><td><strong>禪定</strong></td><td>dhyāna</td><td>散亂</td><td>止息昏沈與妄想</td></tr><tr><td><strong>般若</strong></td><td>prajñā</td><td>愚癡</td><td>明因果、知實相</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>一、布施度慳貪</h2>
+<p><strong>慳貪</strong>：慳（自己財物不肯捨）+ 貪（貪圖他人財物），是生死根本煩惱「貪」的雙重形態。</p>
+<p>佛列五欲（<strong>財、色、名、食、睡</strong>）為地獄五條根，貪著任何一項造業，皆能墮落。財列第一，因財為「資生之具」，離財難活，故貪財比貪色更普遍。</p>
+<p><strong>布施</strong>：布（普遍）+ 施（施捨）——把自己財物普遍平等地施捨給一切眾生。</p>
+<p>三種布施層次：</p>
+<ul><li><strong>財施</strong>：以錢財物品施給眾生</li><li><strong>法施</strong>：以佛法開示利益眾生</li><li><strong>無畏施</strong>：給予眾生安全、消除恐懼</li></ul>
+<p><strong>最高義理——三輪體空</strong>：究竟布施時，觀施者（我）、受者（他）、所施財物皆無自性可得，三者皆空——才是真正的布施波羅蜜。</p>
+<blockquote>討飯的老太太把多餘的饅頭給另一個討飯者——這就是在行布施法門。</blockquote>
+</section>
+<section id="s3"><h2>二、持戒度毀犯</h2>
+<p><strong>毀犯</strong>：眾生多生多劫帶來的習氣，不知不覺犯殺盜淫妄，是性罪（本性惡法）。</p>
+<p><strong>四根本戒</strong>（性罪）：</p>
+<div class="tbl"><table><thead><tr><th>戒</th><th>業報</th><th>特點</th></tr></thead><tbody><tr><td>不殺生</td><td>殺人犯根本戒不通懺悔；殺畜生可懺悔</td><td>一切乘戒律根本</td></tr><tr><td>不偷盜</td><td>犯根本戒</td><td>貪煩惱的身業表現</td></tr><tr><td>不邪淫</td><td>在家只戒邪淫，出家全斷淫欲</td><td>淫欲是生死根本</td></tr><tr><td>不妄語</td><td><strong>大妄語</strong>（以凡濫聖）不通懺悔；小妄語通懺悔</td><td>大妄語需「存心騙人」+「對方相信」才犯</td></tr></tbody></table></div>
+<p><strong>不飲酒</strong>：遮罪（非性罪），佛特別遮止，因飲酒昏神亂性，保護前四根本戒不犯。</p>
+</section>
+<section id="s4"><h2>三、忍辱度瞋恚</h2>
+<p><strong>瞋恚的特點</strong>：三根本煩惱（貪瞋癡）中，<strong>瞋恨勢力最大</strong>——「瞋恚火能燒功德林」，多劫累積的功德可被一念瞋恨摧毀。（貪起來較慢尚可控制；瞋起如猛火，無暇控制）</p>
+<p><strong>忍辱</strong>：辱（侮辱逆境）+ 忍（修忍耐的功夫）。</p>
+<p>兩種修忍方法：</p>
+<p><strong>（一）空性忍</strong>（最高理論）：<br>觀我相空→人相空→眾生相空。既然「我」本空，誰在受辱？侮辱我者也空，辱境當下亦空——根本無辱可受。</p>
+<p><strong>（二）提高身份法</strong>（方便）：<br>「我是發菩提心、行菩薩道的人，不能跟眾生一樣的見識。」侮辱我者如無知小孩，菩薩不與小孩計較——降低逆境對心的衝擊力。</p>
+</section>
+<section id="s5"><h2>四、精進度懈怠</h2>
+<p><strong>懈怠</strong>（放逸）：對身心相執著，身稍累便不願用功，心稍不適便退心。</p>
+<p><strong>普賢菩薩警眾偈</strong>（修精進的根本觀法）：</p>
+<blockquote>「是日已過，命亦隨減，如少水魚，斯有何樂？<br>大眾！當勤精進，如救頭然，但念無常，慎勿放逸！」</blockquote>
+<ul><li>是日已過，命亦隨減（<strong>無常觀</strong>：生命每天減少）</li><li>如少水魚，斯有何樂（<strong>苦諦觀</strong>：無常生命如池水漸乾的魚）</li><li>如救頭然（<strong>勇猛喻</strong>：頭髮著火要立刻撲滅，不可拖延）</li><li>但念無常，慎勿放逸（<strong>結論</strong>：念念無常，不可懈怠）</li></ul>
+<p>修行如弘法：「你若天天精進學，學十六年《阿彌陀經》都不會講，那是根本沒有精進。」</p>
+</section>
+<section id="s6"><h2>五、禪定度散亂</h2>
+<p><strong>散亂</strong>（包含昏沈）：修行最大障礙——妄想、昏沈雙重困難。</p>
+<ul><li><strong>散亂</strong>（妄想）：多生習慣，越用功妄想越明顯（如黑暗屋子開燈，才看見滿地垃圾）</li><li><strong>昏沈</strong>（昏睡）：對治散亂後，昏沈接踵而至</li></ul>
+<p><strong>禪定</strong>（梵語禪那 dhyāna，靜慮）：行住坐臥皆可修，初修以坐為易。</p>
+<p><strong>六妙門</strong>（天台智者大師著）的第一門——數息觀：</p>
+<ul><li>只數出息，不數入息</li><li>從一默數到十（不數十一、十二），不數雙數</li><li>功效：散亂心被計數對治，同時防昏沈</li></ul>
+<p><strong>禪定 vs 禪宗</strong>：</p>
+<ul><li>六度的禪定 = 止息散亂的<strong>定</strong>學工夫</li><li>禪宗的參禪 = <strong>參究疑情</strong>（有問題追究，忽然貫通即大徹大悟），是截然不同的路徑</li><li>達摩→慧可斷臂求法公案：「覓心了不可得！」→ 與汝安心竟（明心見性），非禪定的成就</li></ul>
+<p><strong>念佛與禪定</strong>：先把散亂、昏沈對治，念佛「一句入心」，方能念到西方。</p>
+</section>
+<section id="s7"><h2>六、般若度愚癡</h2>
+<p><strong>般若（prajñā）不翻為「智慧」的原因</strong>：世間稱智慧指聰明學問（「世智辯聰」）；佛法般若是<strong>證悟實相的出世智慧</strong>——兩者截然不同。世智辯聰甚至是學佛「八難」之一，成修行障礙。</p>
+<h3>愚癡的兩種表現</h3>
+<p><strong>一、不明因果</strong></p>
+<p>因果是整部佛法的核心——「世尊說法四十九年，不出因果二字」。</p>
+<p><strong>三種因果果報</strong>：</p>
+<div class="tbl"><table><thead><tr><th>類型</th><th>說明</th></tr></thead><tbody><tr><td><strong>現生報</strong></td><td>今生造業，今生受報（較少見）</td></tr><tr><td><strong>來生報</strong></td><td>今生造業，來生受報（較多）</td></tr><tr><td><strong>多生報</strong></td><td>今生造業，多生多劫後才受報</td></tr></tbody></table></div>
+<p>「強者先牽」原理：人多生多劫造業複雜（善因惡因交錯），哪個業力成熟了先招感果報——故善人受苦、惡人享福，是因果還未成熟，非因果不靈。</p>
+<p><strong>三世因果偈</strong>：</p>
+<blockquote>「欲知前世因，今生受者是；欲知來世果，今生作者是。」</blockquote>
+<p><strong>造業必報偈</strong>：</p>
+<blockquote>「假使百千劫，所作業不亡；因緣會遇時，果報還自受。」</blockquote>
+<p>公案——安世高法師：欠兩條命債，有神通能自主先來廣東還命債再赴中國弘法，但仍被人打死（被動被殺死、扁擔打死），因果絲毫不差。</p>
+<p><strong>二、不知佛理</strong></p>
+<p>三種不知佛理的人：</p>
+<div class="tbl"><table><thead><tr><th>類型</th><th>原因</th><th>問題</th></tr></thead><tbody><tr><td><strong>未曾聞故不知</strong></td><td>從未接觸佛法</td><td>無從瞭解</td></tr><tr><td><strong>淺解故不知</strong></td><td>聽過但誤解空有</td><td>以為「空」= 沒有、「有」= 世俗的有</td></tr><tr><td><strong>狂解故不知</strong></td><td>有聰明但偏入「豁達空」</td><td>撥無因果，以為一切皆空不需修行</td></tr></tbody></table></div>
+<p><strong>狂解的危害</strong>（豁達空）：</p>
+<blockquote>「豁達空，撥因果，莽莽蕩蕩招殃禍。」——永嘉禪師《證道歌》</blockquote>
+<p>以為「煩惱即菩提、生死即涅槃、上無佛道可成、下無眾生可度」，就不需持戒修行——這是未證先說，依然被煩惱驅動造業，因果不會因為「說空」就不報。</p>
+<blockquote>「寧教執有如須爾，不教著空如芥子。」——祖師語</blockquote>
+<h3>佛理的核心——實相無相無不相</h3>
+<p><strong>實相</strong>（諸法真實之相）的兩重意義：</p>
+<div class="tbl"><table><thead><tr><th>面向</th><th>說明</th></tr></thead><tbody><tr><td><strong>實相無相</strong></td><td>真實相非事相，不可執取（《金剛經》：凡所有相，皆是虛妄）</td></tr><tr><td><strong>實相無不相</strong></td><td>隨因緣能生一切諸法，遍在一切法——法身無相而遍一切處</td></tr></tbody></table></div>
+<p>空（無相）= 真空；有（無不相）= 妙有——非凡夫的空有，而是真空妙有不二。</p>
+<p>→ 般若智慧：明白真空不礙妙有（因果）、妙有不礙真空（解脫），方是真正破愚癡。</p>
+</section>
+<section id="s8"><h2>六度的相互關係</h2>
+<p>六度不是六個獨立法門，而是一個有機整體：</p>
+<pre class="flow">布施（捨去慳貪執著）
+    → 持戒（清淨身口意業為基礎）
+        → 忍辱（逆境中不退心）
+            → 精進（無常觀驅動用功）
+                → 禪定（心靜才能修慧）
+                    → 般若（開發本具智慧）</pre>
+<p>「五度為盲，般若為導」：前五度沒有般若智慧引導，只是福德積累，不能到彼岸；般若是六度的核心，也是指引前五度方向的眼目。</p>
+</section>
+<section id="s9"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%BA%94%E4%B9%98%E6%B3%95%E8%88%87%E4%B8%80%E4%B9%98%E6%B3%95.html" target="_top">五乘法與一乘法</a> — 六度在整體佛法架構（菩薩乘）中的位置</li><li><span class="wl">大乘佛教</span> — 菩薩道整體脈絡；六度是大乘核心實踐</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a> — 般若空性的哲學基礎（「實相無相」的理論根據）</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a> — 聲聞乘的修行路徑（與六度並列但有深淺）</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E6%A5%AD%E5%8A%9B%E8%88%87%E8%BC%AA%E8%BF%B4.html" target="_top">業力與輪迴</a> — 布施持戒中的因果論基礎</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E5%A4%A9%E5%8F%B0%E5%AE%97.html" target="_top">天台宗</a> — 圓教中六度如何在一心三觀的架構中圓融</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>道源長老_全部佛法的綱要</li></ul>
+  <div>建立日期：2026-06-28 · 最後更新：2026-06-28</div>
+</footer>
+
+</div>
+</body>
+</html>

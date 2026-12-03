@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯識論概論</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Vijñaptimātratā · 萬法唯識</p>
+  <h1>唯識論概論</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>唯識</span><span>瑜伽行派</span><span>八識</span><span>阿賴耶識</span><span>末那識</span><span>三性</span><span>種子</span><span>熏習</span><span>四分</span><span>轉識成智</span><span>萬法唯識</span><span>五重唯識觀</span><span>修行五位</span><span>二障</span><span>煩惱障</span><span>所知障</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">核心命題</a></li><li><a href="#s2">唯識學主要文獻的分工</a></li><li><a href="#s3">八識系統</a></li><li><a href="#s4">三性說</a></li><li><a href="#s5">百法明門論：意識的元素週期表</a></li><li><a href="#s6">心王與心所</a></li><li><a href="#s7">四分理論——一次認知的完整結構</a></li><li><a href="#s8">種子與熏習</a></li><li><a href="#s9">核心哲學命題：「我」在哪裡？</a></li><li><a href="#s10">二障：卡住你的兩種障礙</a></li><li><a href="#s11">修行路徑</a></li><li><a href="#s12">深化辨析：從初學表述到究竟義</a></li><li><a href="#s13">八識規矩頌：臨床診斷手冊</a></li><li><a href="#s14">三個常見誤解與「向內求」的唯識詮釋</a></li><li><a href="#s15">唯識與中觀的關係</a></li><li><a href="#s16">現代對話</a></li><li><a href="#s17">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>核心命題</h2>
+<p>唯識學（梵：Vijñānavāda／Yogācāra）的基本主張：</p>
+<blockquote><strong>萬法唯識，境不離識。</strong><br>你所體驗到的一切——外部世界、他人、甚至「你自己」——都是你的識系統所變現出來的，而不是一個獨立存在的客觀世界被你感知到。</blockquote>
+<p><span class="wl">世親</span>在<span class="wl">唯識三十頌</span>第一頌總括：</p>
+<blockquote>由假說我法，有種種相轉，彼依識所變，此能變唯三。</blockquote>
+<p>「我」和「法」（萬事萬物）都只是假名安立（貼標籤），其背後並無固定實體；你體驗到的種種現象，全部是識的「變現」，能變現一切的識只有三種（三能變）。</p>
+<p><strong>宗旨：破二執、顯二空</strong></p>
+<ul><li><strong>我執</strong>——執著有一個真實存在、固定不變、獨立自主的「我」；一切煩惱的根源</li><li><strong>法執</strong>——執著外在事物、觀念有真實固定的自性；比我執更細微</li><li><strong>人無我</strong>——「我」只是五蘊和合的假名，本無自性</li><li><strong>法無我</strong>——一切外在現象也沒有獨立於識之外的固定自性</li></ul>
+</section>
+<section id="s2"><h2>唯識學主要文獻的分工</h2>
+<p>以<span class="wl">世親</span>為核心，形成了一套環環相扣的文獻體系：</p>
+<div class="tbl"><table><thead><tr><th>文獻</th><th>功能</th><th>說明</th></tr></thead><tbody><tr><td><strong>《唯識二十論》</strong></td><td>「破」——破外境</td><td>以「唯識九難」九組問答，論證外境非如所執實有，摧毀實有論的信念基礎</td></tr><tr><td><strong>《唯識三十頌》</strong></td><td>「立」——顯心識</td><td>在破執廢墟上建立八識、三性、種子、轉識成智的完整理論框架（30個偈頌）</td></tr><tr><td><strong>《成唯識論》</strong></td><td>「詳解」——十師義</td><td>玄奘融合護法等十大論師疏注，詳細詮釋《三十頌》</td></tr><tr><td><strong>《八識規矩頌》</strong></td><td>「速查」——口袋寶典</td><td>48頌總結八識運作規律，便於背誦</td></tr></tbody></table></div>
+<h3>唯識九難：《二十論》的核心論辯</h3>
+<p>《二十論》採問答體，預設凡夫九大質疑，逐一駁斥：</p>
+<div class="tbl"><table><thead><tr><th>難題</th><th>質疑</th><th>世親的回答</th></tr></thead><tbody><tr><td><strong>時間定律難</strong></td><td>若無外境，為何時間規律固定（日出日落）？</td><td>如夢境——夢中時間規律也合情合理，卻無真實太陽；現實時間規律是眾生共業的集體約定</td></tr><tr><td><strong>處所定律難</strong></td><td>為何大家在同一地點看到同樣東西？</td><td>如地獄眾生共見刀山火海——共業所感的共同幻境，非外境實有</td></tr><tr><td><strong>多人共見難</strong></td><td>為何不只一人看到？</td><td>「一水四見」——業力頻率相近者投射出相似版本；共見只是共業共振，非外境客觀</td></tr><tr><td><strong>作用功能難</strong></td><td>食物能充飢、藥物能療效，這總是真實的吧？</td><td>夢中食物也能讓人感飽，夢中猛獸追趕也會心跳加速——作用不需要外境實有來支撐</td></tr><tr><td>第五—九難</td><td>為何有覺悟、業力報應、生死善惡等影響？</td><td>核心回應：這些都是心識中業力種子依因果律自動運行的結果，不需外部世界背書</td></tr></tbody></table></div>
+<p>《二十論》的結論：外境並非絕對不存在，而是「<strong>非如所執實有</strong>」——不像凡夫執著的那樣獨立於識之外。這個微妙立場不是虛無主義，而是指向依他起的真實（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%B8%89%E8%87%AA%E6%80%A7.html" target="_top">三自性</a>）。</p>
+<h3>一水四見：同一坐標，五種真相</h3>
+<p>「一水四見」（廣說則不止四種）是唯識學說明「外境無自性」最鋒利的例子。《大明三藏法數》與<span class="wl">成唯識論</span>整理：五種生命同時站在同一條江的同一時空坐標，看到的卻是五個完全不同的世界：</p>
+<div class="tbl"><table><thead><tr><th>生命類別</th><th>所見</th><th>業力背景</th></tr></thead><tbody><tr><td><strong>天人</strong></td><td>寶莊嚴地——七寶鋪就、光明遍照、柔軟微妙</td><td>極清淨善妙的淨業異熟</td></tr><tr><td><strong>人</strong></td><td>清冷之水——波浪湍洄，可灌溉、可飲用、可行船</td><td>人趣共同業力習氣</td></tr><tr><td><strong>餓鬼</strong></td><td>膿血——充滿污穢的湍流，伴隨毒火烈焰</td><td>極度慳貪吝嗇招感的惡業異熟</td></tr><tr><td><strong>魚類傍生</strong></td><td>舍宅——遊從穿行的走廊、棲息安住的房屋</td><td>傍生趣業力習氣</td></tr><tr><td><strong>禪定中的聖者</strong></td><td>唯見虛空，無水無江無岸</td><td>證入無分別智，物質質礙性於心識中消解</td></tr></tbody></table></div>
+<p>關鍵在於：五方看到的都不是模糊或錯誤的版本——五方都看得清清楚楚，都能拿出全部感官證據證明自己所見為真（餓鬼可指著自己被灼傷的嘴，魚可指著自己暢行無阻的路徑）。這不是「誰看得清楚、誰看得模糊」的問題，而是所有人都在自己的界面上，拿著無懈可擊的證據。</p>
+<p>若這條江本質上是水，魚與天人也應看見水，但他們沒有；若本質上是膿血，人喝下去應被灼傷，但沒有。故唯識學的結論是：「隨福見異，垢淨唯心，業自差殊，實無粗細」——「若外境是實，則不應隨著各類有情能變心識的不同，而有所改變」。它變了，就說明它沒有自性；沒有自性，就說明它是識所變現的，這正是水的空性——空性不是說沒有水，而是水沒有一個獨立於心識的固定本來面目，人依然會渴、依然要喝、依然可能被淹死，但那個「水」的呈現方式，一直是一面鏡子，照進去什麼種子，就映出什麼世界。</p>
+<p>由此引出「業感緣起」：世界不是被安排的，是被感召的。一個人心裡長期充滿慳吝嫉恨，不必等死後下墮，此刻眼中的人間就已開始變形——所有善意在他看來都是算計，這就是膿血在人間的預演；反過來，常存感恩柔軟的人，走的還是同一條街、遇見同一群人，卻活在另一個世界。「淨土不在別處」，念佛持戒修慈悲，本質是在一顆一顆更換種子，為自己未來的界面重寫渲染參數。</p>
+</section>
+<section id="s3"><h2>八識系統</h2>
+<h3>歷史源流</h3>
+<p>部派佛教時期以六識或七識立說。<span class="wl">上座部南傳</span>的有分識、大眾部的根本識等，都是在六識下設立深層心識以解釋生命連續性的嘗試（見<span class="wl">說一切有部</span>的輪迴主體問題）。</p>
+<p>大乘經典中，《解深密經》的「一切種子識/阿賴耶識」是第八識的原典依據。護法論師在其基礎上進一步建立末那識理論，八識體系正式確立。<span class="wl">玄奘</span>翻譯、以護法義為主軸整合十位論師的<span class="wl">成唯識論</span>，是八識說的集大成著作。（十大論師中，護法主張「有相唯識」，安慧主張「無相唯識」；玄奘選護法系，使漢傳唯識定格在有相唯識立場——詳見<span class="wl">成唯識論</span>成書緣起。）</p>
+<h3>八識四大類</h3>
+<div class="tbl"><table><thead><tr><th>類別</th><th>識</th><th>名稱</th><th>體性</th><th>功能</th></tr></thead><tbody><tr><td><strong>前五識</strong></td><td>眼/耳/鼻/舌/身識</td><td>—</td><td>不恆、不審</td><td>純粹了別色/聲/香/味/觸，不加判斷</td></tr><tr><td><strong>第六識</strong></td><td>第六識</td><td><strong>意識</strong></td><td>審而不恆</td><td>思維、判斷、記憶、語言；善惡無記三性全覆</td></tr><tr><td><strong>第七識</strong></td><td>第七識</td><td><strong>末那識</strong></td><td>恆審思量</td><td>時刻執取第八識，產生深層自我感</td></tr><tr><td><strong>第八識</strong></td><td>第八識</td><td><strong>阿賴耶識</strong></td><td>恆而不審</td><td>種子倉庫，維繫生命連續性</td></tr></tbody></table></div>
+<blockquote><strong>體性口訣</strong>：前五識「不恆不審」；意識「審而不恆」（深睡、悶絕時中斷）；末那識「恆審思量」（永恆不停）；阿賴耶識「恆而不審」（連續流轉但不主動分別）。</blockquote>
+<h3>末那識——自我感的製造者</h3>
+<p>末那（Manas）梵文意為「思量」，特色是<strong>恆審思量</strong>：永恆不停地審查、執取第八識，把第八識的一部分誤認為「我」。</p>
+<p>連深睡無夢時意識停止，末那識的我執依然持續運作——這就是為何光靠道理理解（意識層面）往往無法真正放下我執。（《唯識三十頌》第五頌原典、「似常似一」所緣、有覆無記、染污末那三位無、轉依與「三次回頭」實踐，詳見<span class="wl">成唯識論</span>「第七識」節下各小節。）</p>
+<p><strong>四煩惱（與生俱來的深層心理結構）：</strong></p>
+<div class="tbl"><table><thead><tr><th>煩惱</th><th>說明</th></tr></thead><tbody><tr><td><strong>我痴</strong></td><td>對我是虛妄的無知，誤以為有一個真實存在的我——最基礎的無明</td></tr><tr><td><strong>我見</strong></td><td>在我痴基礎上，把這個虛妄的我當做真實實體，形成堅固的自我觀念</td></tr><tr><td><strong>我慢</strong></td><td>以這個虛妄的我為參照，與他人比較，產生高下之分（包含自大與自卑）</td></tr><tr><td><strong>我愛</strong></td><td>對這個虛妄的我產生深深的眷戀，本能地維護、保存、延續它</td></tr></tbody></table></div>
+<p>當修行深化，末那識轉化為<strong>平等性智</strong>，我執消融，一切眾生的清淨本性被平等照見——慈悲心真正生起的基礎。</p>
+<h3>阿賴耶識——生命的數據庫</h3>
+<p>「阿賴耶」梵文意為「藏」，具有<strong>三種藏義</strong>：</p>
+<div class="tbl"><table><thead><tr><th>藏義</th><th>說明</th></tr></thead><tbody><tr><td><strong>能藏</strong></td><td>能儲藏一切種子；每一念頭、行為、經歷都在此留下印記</td></tr><tr><td><strong>所藏</strong></td><td>被前七識所薰習，成為種子的容納之處</td></tr><tr><td><strong>執藏</strong></td><td>被末那識時刻執取為「我」，是自我感的底層對象</td></tr></tbody></table></div>
+<p><strong>兩個別名：</strong></p>
+<ul><li><strong>異熟識</strong>（一切種善惡業的果報是「異時而熟」的——因果之間有時間差，果報性質也往往不同於因；正是業果異熟的承受主體）</li><li><strong>一切種識</strong>（含藏一切現象的功能種子，宇宙一切現象以此為根源）</li></ul>
+<p><strong>瀑布比喻</strong>（《成唯識論》）：</p>
+<blockquote>阿賴耶識如瀑流。每一刻水都在流動，但從遠處看是一道連續的白練——生命連續性的幻覺，正是此「連續流轉的剎那生滅」所造就的。非斷非常，因果才能成立。</blockquote>
+<p><strong>一境四心（共業 vs 別業）</strong>：同一片水，天人見寶地，人見清水，魚見家園，餓鬼見濃血——境界由各自的識所變現，並非獨立於識外的客觀實體。共業所感的境界相似（山河大地），別業所感的遭遇各殊（各人命運）。</p>
+<h3>協同運作實例：一眼看見杯子</h3>
+<p>八識不是序列執行，而是幾乎同時、層層疊疊並行運轉：</p>
+<div class="tbl"><table><thead><tr><th>步驟</th><th>參與識</th><th>發生事件</th></tr></thead><tbody><tr><td>①</td><td>前五識</td><td>光進入眼睛，轉為原始色塊（無意義數據）</td></tr><tr><td>②</td><td>第八識</td><td>供輸「杯子」種子——無種子，第六識無法辨認</td></tr><tr><td>③</td><td>第六識</td><td>調出概念、命名「杯子」、評價、喚起記憶、發出決策</td></tr><tr><td>④</td><td>第七識</td><td>在整個過程底層，把這一切運算打包成「<strong>我，看見了一隻杯子</strong>」</td></tr></tbody></table></div>
+<p>快到你完全察覺不到任何拼接——只感覺到一個渾然天成的「我看見了」。</p>
+</section>
+<section id="s4"><h2>三性說</h2>
+<p>唯識用三種性質描述現象界，會通空義與世俗現象：</p>
+<div class="tbl"><table><thead><tr><th>三性</th><th>說明</th><th>譬喻（繩上見蛇）</th></tr></thead><tbody><tr><td><strong>遍計所執性</strong></td><td>你加諸在事物上的虛妄概念和實體想像</td><td>黃昏中把繩誤看成蛇——蛇不存在，但恐懼是真實的</td></tr><tr><td><strong>依他起性</strong></td><td>事物依緣而起的如實狀態，沒有獨立自性</td><td>那根繩子本身：各種纖維因緣和合，緣起而無自性</td></tr><tr><td><strong>圓成實性</strong></td><td>依他起上遠離遍計所執後顯現的真如法性</td><td>繩的質材（麻）：無論繩呈現什麼形狀，麻的本質不變</td></tr></tbody></table></div>
+<blockquote>「遍計所執空，依他起、圓成實有」——唯識以此會通中觀空義，避免虛無主義。</blockquote>
+<p><strong>三無性</strong>（防止執著三性本身）：</p>
+<ul><li>相無性——遍計所執的概念實體本無真實的相狀</li><li>生無性——依他起依條件而生，沒有獨立自足的自性</li><li>勝義無性——圓成實性雖真實，但超越一切概念，也不能被「有/無」所限定</li></ul>
+</section>
+<section id="s5"><h2>百法明門論：意識的元素週期表</h2>
+<p><span class="wl">世親</span>將<span class="wl">彌勒</span>《瑜伽師地論》的 660 個法壓縮成 <strong>100 個法</strong>（知識蒸餾），分五大類：</p>
+<div class="tbl"><table><thead><tr><th>類別</th><th>數量</th><th>內容</th></tr></thead><tbody><tr><td>心法</td><td>8</td><td>八識（意識主機）</td></tr><tr><td>心所法</td><td>51</td><td>與心相應的心理功能（進程）</td></tr><tr><td>色法</td><td>11</td><td>感官器官+感官對象+法處所攝色</td></tr><tr><td>心不相應行法</td><td>24</td><td>時間、空間、因果等抽象結構</td></tr><tr><td>無為法</td><td>6</td><td>涅槃、真如等不生滅的法</td></tr></tbody></table></div>
+<p>開篇宗旨：「一切法無我」——把你的體驗拆成 100 個零件，讓你看清「哪個是我？」</p>
+<p>詳見<span class="wl">大乘百法明門論</span>。</p>
+</section>
+<section id="s6"><h2>心王與心所</h2>
+<p>八識（心王）運作時，帶著一群「<strong>心所有法</strong>」（caitasika）同時出動。<strong>遍行五</strong>是每一次認知必然出現的最基本心所：</p>
+<div class="tbl"><table><thead><tr><th>心所</th><th>梵文</th><th>說明</th></tr></thead><tbody><tr><td><strong>觸</strong></td><td>sparśa</td><td>識與對象「接上頭」的那一刻</td></tr><tr><td><strong>作意</strong></td><td>manaskāra</td><td>注意力轉向對象</td></tr><tr><td><strong>受</strong></td><td>vedanā</td><td>瞬間的苦/樂/捨感受</td></tr><tr><td><strong>想</strong></td><td>saṃjñā</td><td>抓取對象的形象（概念化）</td></tr><tr><td><strong>思</strong></td><td>cetanā</td><td>推動行動的意志衝動</td></tr></tbody></table></div>
+<p>最簡單的一個起心動念，背後是心王帶著一整群隨從一起出動的協同作業。完整 51 心所分類見<span class="wl">大乘百法明門論</span>。</p>
+</section>
+<section id="s7"><h2>四分理論——一次認知的完整結構</h2>
+<p>唯識學分析每一次認知活動的結構，分為四分（層層自我確認）：</p>
+<div class="tbl"><table><thead><tr><th>四分</th><th>說明</th></tr></thead><tbody><tr><td><strong>相分</strong></td><td>認知對象的影像（眼所見的不是花本身，而是花在識中顯現的影像）</td></tr><tr><td><strong>見分</strong></td><td>認知的主體與能力（看向相分、完成了別的功能）</td></tr><tr><td><strong>自證分</strong></td><td>驗證見分認知活動的本體（見分認知相分，這認知本身需要被確認）</td></tr><tr><td><strong>證自證分</strong></td><td>驗證自證分的最高層次（形成閉合的自我確認，不需無窮後退）</td></tr></tbody></table></div>
+<p><strong>為何不需要第五層？</strong>——自證分證見分，證自證分證自證分，但證自證分不需要第五層來驗證自己，因為自證分與證自證分<strong>互相驗證</strong>：證自證分證明自證分的活動，自證分也反過來證明證自證分的活動。兩者互證，回路閉合，無窮後退在此打住。</p>
+<p><strong>日常版本</strong>（看見一隻貓）：相分=貓的樣子；見分=看到它的能力；自證分=同時知道「我正在看貓」；證自證分=確認「我確實知道我在看貓」。第三、四層互相印證，形成閉環，所以你不會懷疑自己到底有沒有看到貓——日常意識只感知前兩層，後兩層在暗處默默運行，你用著它們卻從未注意過。</p>
+<p><strong>實踐意義</strong>：你所認識的「對象」，從來都不是直接的外境，而是識自身變現的影像——你以為在認識外部世界，其實在認識自己的心。</p>
+</section>
+<section id="s8"><h2>種子與熏習</h2>
+<h3>種子六義</h3>
+<p>種子是儲存在阿賴耶識中、能產生相應現象的功能。《成唯識論》分析種子的六種特性：</p>
+<div class="tbl"><table><thead><tr><th>六義</th><th>說明</th><th>意義</th></tr></thead><tbody><tr><td><strong>剎那滅</strong></td><td>種子每剎那都在生滅流轉，非靜止</td><td>正因動態，才有被改變的可能</td></tr><tr><td><strong>果俱有</strong></td><td>種子與所生的果必須同時存在，非先後</td><td>因果是即時互動，非機械序列</td></tr><tr><td><strong>恆隨轉</strong></td><td>種子隨阿賴耶識流轉，不無故消失或增減</td><td>業力不失</td></tr><tr><td><strong>性決定</strong></td><td>善種只生善果，惡種只生惡果</td><td>性質決定果報性質</td></tr><tr><td><strong>待眾緣</strong></td><td>種子現行需等待相應外緣成熟</td><td>同樣種子因緣不同，結果時機各異</td></tr><tr><td><strong>引自果</strong></td><td>種子只能引生同類的果</td><td>色法種子引色，心法種子引心，互不錯亂</td></tr></tbody></table></div>
+<h3>三法二重因果</h3>
+<p>唯識動態模型的核心 16 字：</p>
+<blockquote><strong>種子生現行 → 現行熏種子 → 種子熏種子</strong></blockquote>
+<ul><li><strong>種子生現行</strong>：阿賴耶識中的種子，在條件成熟時現行，成為當下的事件、感受、遭遇（因→果）</li><li><strong>現行熏種子</strong>：當下的每一個念頭、行為，以熏習方式留下新種子（果→新因）</li><li><strong>種子熏種子</strong>：阿賴耶識中的舊種子也相互影響，強化或削弱彼此</li></ul>
+<p><strong>現實例子</strong>：刷手機的習慣——一次「滑一下」是現行 → 熏入種子 → 下次同樣的空虛感冒出來，種子發芽 → 手又推向手機 → 再熏一顆更粗的種子。一個禮拜後，習慣成形。</p>
+<blockquote>佛法不說「習慣」，說「你給那顆種子澆了一個禮拜的水」。<strong>既然是熏出來的，就能重新熏</strong>——這是修行有可能的哲學基礎。</blockquote>
+<p><strong>實踐意義</strong>：此刻的每一個念頭正在熏習種子——善念、慈悲、正念都在播下光明的種子；反之亦然。命運不是宿命，而是因果律：種子可以改變。</p>
+<h3>種子的來源之諍</h3>
+<ul><li><strong>本有說</strong>：種子與生俱來，阿賴耶識本具一切功能，後天熏習只是讓其顯現</li><li><strong>新熏說</strong>：種子完全由後天現行熏習而成，沒有現行就沒有種子</li><li><strong>護法立場（《成唯識論》主軸）</strong>：本有與新熏並存，各有其作用</li></ul>
+</section>
+<section id="s9"><h2>核心哲學命題：「我」在哪裡？</h2>
+<p>唯識學的終極問題：</p>
+<blockquote>既然沒有固定的「我」，那到底是誰在受苦、誰在輪迴、又是誰在修行？</blockquote>
+<p><strong>彩虹比喻</strong>（《成唯識論》詮釋）：</p>
+<blockquote>那個「我」從來不在某一個識裡——不在眼識、不在念頭、不在記憶。<strong>他在八個識協同運算的「之間」。</strong><br>就像彩虹，不在任何一滴水珠裡，卻確實由無數水珠共同顯現。你伸手去抓，永遠抓空；你又分明每天都活在那道彩虹裡。</blockquote>
+<p><strong>核心結論</strong>：那個「我」是一個<strong>功能</strong>，不是一個<strong>實體</strong>；是個<strong>動詞</strong>，不是個<strong>名詞</strong>。這正是「破我執」的哲學基礎，也解釋了為何修行是轉化（轉識成智）而非消滅。</p>
+</section>
+<section id="s10"><h2>二障：卡住你的兩種障礙</h2>
+<p>呼應前述「我執/法執」的區分，《成唯識論》進一步指出：障礙修行的力量有兩種，性質完全不同。</p>
+<div class="tbl"><table><thead><tr><th>障礙</th><th>根源</th><th>遮蔽</th><th>比喻</th></tr></thead><tbody><tr><td><strong>煩惱障</strong></td><td>我執——堅信有一個「我」，貪瞋癡圍繞此「我」滋生</td><td>涅槃</td><td>軟體層面的缺陷：邏輯寫錯，系統不斷崩潰重啟；找到錯誤邏輯、修正它即可穩定運行</td></tr><tr><td><strong>所知障</strong></td><td>法執——執著世界客觀實在、法則固定不變，比我執更深更隱蔽</td><td>菩提（圓滿智慧）</td><td>硬體架構的局限：某些真相看不到，不是不夠努力，是系統架構本身不支持那種分辨率</td></tr></tbody></table></div>
+<ul><li>煩惱障讓你<strong>痛苦</strong>；所知障讓你<strong>無知</strong></li><li>聲聞、緣覺斷煩惱障即可入涅槃（阿羅漢果）；大乘菩薩道視此為「半成品」——兩障並斷，不只修復代碼，還要升級整個架構，才能成佛</li><li>一個斷了煩惱障的人可能不再被情緒綁架、心態平和，但仍可能困在一套固化的認知框架裡看世界——軟體修好了，硬體架構的局限仍在</li></ul>
+<p><strong>修行的兩條戰線</strong>：對峙煩惱（斷煩惱障）是情緒問題，相對好處理；對峙無知（斷所知障）是認知結構問題，難得多——你拿什麼工具去改造你正在使用的那套工具本身？這正是「轉識成智」（見下節）必須處理的真正難題，而非僅是情緒平靜。</p>
+<blockquote>所知障的完整展開——世親《俱舍論》「諸一切種諸冥滅」原典依據、周利槃陀伽（破煩惱障不破所知障）與舍利弗維摩詰座位公案（所知障具體樣貌）兩個故事、阿羅漢宿命通八萬大劫上限、默認模式網絡對照、日常生活三個現場——詳見獨立條目<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%89%80%E7%9F%A5%E9%9A%9C.html" target="_top">所知障</a>。</blockquote>
+</section>
+<section id="s11"><h2>修行路徑</h2>
+<h3>五重唯識觀（窺基大師）</h3>
+<p>從《成唯識論》義理提煉的五層次觀修，由外至內逐步深化：</p>
+<div class="tbl"><table><thead><tr><th>層次</th><th>名稱</th><th>修觀內容</th></tr></thead><tbody><tr><td>第一重</td><td><strong>遣虛存實</strong></td><td>破除外境實有的執著；境是識所變現，無獨立於識外的實體 → 去虛保留識的真實性</td></tr><tr><td>第二重</td><td><strong>捨濫留純</strong></td><td>在識的範圍內，區分相分（類似外境）與見分（識的核心）；專注見分</td></tr><tr><td>第三重</td><td><strong>攝末歸本</strong></td><td>把前六識攝入第八識；一切識的根源在阿賴耶識</td></tr><tr><td>第四重</td><td><strong>隱劣顯勝</strong></td><td>在阿賴耶識中進一步區分心王與心所，以心王為主</td></tr><tr><td>第五重</td><td><strong>遣相證性</strong></td><td>連識的相分、見分乃至識本身的執著也徹底捨除，契入圓成實性（真如法性）</td></tr></tbody></table></div>
+<h3>修行五位</h3>
+<p>唯識學描繪從凡夫到佛陀的完整歷程：</p>
+<div class="tbl"><table><thead><tr><th>位次</th><th>名稱</th><th>說明</th></tr></thead><tbody><tr><td>一</td><td><strong>資糧位</strong></td><td>積累福德與智慧；廣學佛法、持戒布施、發菩提心</td></tr><tr><td>二</td><td><strong>加行位</strong></td><td>強化精進修行；四尋思（觀名/義/自性/差別只是假立）→ 四如實智（如實了知皆為唯識）</td></tr><tr><td>三</td><td><strong>通達位（見道）</strong></td><td>根本無分別智現前，直接契入真如；能取所取的分別消融——最重要的轉折點</td></tr><tr><td>四</td><td><strong>修習位</strong></td><td>見道後的長期修行；歷十地斷煩惱、增智慧，無量劫的歷程</td></tr><tr><td>五</td><td><strong>究竟位（佛果）</strong></td><td>斷除最後微細無明，轉識成智，圓滿無上菩提</td></tr></tbody></table></div>
+<h3>轉識成智</h3>
+<p>《成唯識論》的終極目標：不是消滅識，而是<strong>轉化</strong>識。</p>
+<div class="tbl"><table><thead><tr><th>識</th><th>凡夫狀態</th><th>轉化後的智慧</th></tr></thead><tbody><tr><td>前五識</td><td>受業力牽引，被動接收</td><td><strong>成所作智</strong>——主動利益眾生，以身教成就利生事業</td></tr><tr><td>第六識</td><td>判斷偏頗，分別執著</td><td><strong>妙觀察智</strong>——精妙觀察諸法自性差別，洞察眾生根性</td></tr><tr><td>第七識</td><td>我執根本，恆審思量</td><td><strong>平等性智</strong>——我執消融，平等照見一切眾生清淨本性</td></tr><tr><td>第八識</td><td>儲藏污染種子</td><td><strong>大圓鏡智</strong>——如無限清淨的圓鏡，如實映照宇宙一切現象</td></tr></tbody></table></div>
+<p>四智合一，即佛的圓滿心——大悲大智大願大行圓融無礙。</p>
+</section>
+<section id="s12"><h2>深化辨析：從初學表述到究竟義</h2>
+<p>以下幾組辨析，是幾個描述唯識學核心概念時最容易落入的初學者陷阱——每一個陷阱的結構完全相同：不知不覺又安放了一個「正在認知的我」。</p>
+<h3>三種無分別智</h3>
+<p><span class="wl">成唯識論</span>將無分別智細分為三種，其中最關鍵的是根本無分別智：</p>
+<div class="tbl"><table><thead><tr><th>無分別智</th><th>發生階段</th><th>特徵</th></tr></thead><tbody><tr><td><strong>加行無分別智</strong></td><td>資糧位、加行位的準備階段</td><td>尚以「似能取、似所取」的方式運作，是趨近的準備功夫</td></tr><tr><td><strong>根本無分別智</strong></td><td>通達位（見道）現前</td><td>「如同虛空，不可言說，無能取所取」——不是「什麼都不知道」，而是「知道」的方式，不再是一個主體面對一個對象的方式</td></tr><tr><td><strong>後得無分別智</strong></td><td>見道之後，出定應用於日常</td><td>根本智證得之後，重新起用於分別世間、利益眾生，卻不再退回能取所取的舊模式</td></tr></tbody></table></div>
+<h3>心流 ≠ 無分別智：方向完全相反</h3>
+<p>「心流」（flow）常被借來類比無分別智——全然投入到忘記「有一個我在做這件事」，看似「自我消失」。但兩者方向相反：心流的核心是太投入而<strong>暫時遺忘</strong>了「我」，一旦回神，「我」原封不動地回來——這說明「我」從未被看穿，只是暫時被遮住，如同灰塵蓋住鏡子，不是擦掉了灰塵，只是沒去看鏡子。無分別智恰恰相反：不是覺察變少，不是「我」暫時掉線，而是覺知到了最充分、最明晰的狀態，明晰到終於看清「我在看」這個結構本身就是虛構的。心流是燈暫時滅了、所以看不見影子；無分別智是燈亮到極致、照見影子從來就不存在。</p>
+<h3>末那識：是「照破」，不是「繞過」</h3>
+<p>一個常見的初學誤解：把修行說成「繞過末那識的自我執著防火牆，直達阿賴耶識參數層進行修改」。這個說法的問題在於——「繞過」預設了末那識是一堵真實存在的牆，需要想辦法翻過去或繞過去；但唯識學說的是，末那識的執著本身就是虛構的，它不是一堵牆，是一堵「以為存在的牆」。「想繞過」這個念頭本身，就是末那識無明的作用，唯有照見第七識本來即空、本自無住，才是真正的解法——不需要另一個動作去消滅它，照見，就已經是全部。這一區分同樣適用於「圓成實性」與「所知障」的表述：說「我如實地看見了依他起的本來面目」，仍然是把「能看」與「所看」的結構原封不動地保留了下來，只是把敘事升了級（見上文「三自性」條目<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%B8%89%E8%87%AA%E6%80%A7.html" target="_top">三自性</a>「圓成實性」節的對應深化）；圓成實性更準確的說法是，依他起性在遍計所執徹底不運作時所自行顯現的狀態——不是「你看到了」，而是「它恢復了」，如同泥沙沉底，水自己清了，不需要「有人看見了水是清的」。</p>
+<h3>有為法與無為法：兩階段模型</h3>
+<p>唯識學修行途徑可歸納為兩個階段：<strong>有為法</strong>階段，需要主動用力——打坐、持戒、覺察、念佛，這是絕大多數人當前所需、也真實有效的訓練；<strong>無為法</strong>階段，不再是「你在修」，而是「修在發生」。從「有人在修」到「修自己在發生」的轉換，正是從遍計所執到圓成實性的關鍵躍遷。初學階段的一切主動覺察、主動修正，其有效範圍止於有為法；若把有為法的邏輯直接套用來描述無為法的樣貌（例如把覺悟講成「對意識參數的主動改寫」），表述會顯得流暢合理，方向卻已經偏了。</p>
+<h3>「如實」與「如來」</h3>
+<p>「如實」一詞預設了一個「我」去面對「實相」——能取所取，兩樣俱在；「如來」則沒有主語，「如其所是地來了」，沒有一個「誰」在來。這一組對照精煉地標誌出從初學表述滑向究竟義所需跨過的最後一道門檻。</p>
+<h3>返本還源：見山只是山</h3>
+<p>禪宗〈十牛圖〉第九幅題為「返本還源」，題句「庵中不見庵前物，水自茫茫花自紅」——水依然茫茫地流，花依然那樣地紅，一點也沒有變淡，反而比從前更加鮮活，變的只是看的人。青原惟信禪師的三重境界可與此對讀：最初「見山是山，見水是水」；參禪之後「見山不是山，見水不是水」；徹悟歸來，「依然見山只是山，見水只是水」。第一重的山是被我執包裹的山；第三重的山是依他起性在心鏡中的自然流淌，本自天然、不假造作——兩者看起來一模一樣，中間卻隔著整個生死。覺悟不是換一個世界，是換一雙眼睛：山還是那座山，只是從此不再被自己的界面所騙，也不再要求別人交出他們的界面。</p>
+<p>這也回應了唯識學為何不是虛無主義：佛法要拆掉的，從來不是山河大地本身，而是加在山河大地之上的那一層遍計所執——這層執著被剝掉之後，世界不會消失，只會第一次以它本來的樣子出現。</p>
+<h3>陳那：現量本身已含推論</h3>
+<p>唯識宗因明論師<span class="wl">陳那</span>指出，人類所謂的「直接感覺」（現量），在極其微細的層面上，其實已經包含了心識自上而下的推論與組織——哪怕是最簡單、最短暫的一次感官接觸，識在接觸的同時就已經在歸類、命名、賦予意義。這意味著：從無始以來，人類從未有一次真正接觸過純粹的、未經心識加工的外在物質本身。這一論證與現代神經科學「預測加工框架」（大腦是自上而下的預測引擎，感官只回傳誤差信號，見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%88%92%E5%AE%9A%E6%85%A7%E7%9A%84%E7%A5%9E%E7%B6%93%E7%A7%91%E5%AD%B8%E8%88%87AI%E5%B0%8D%E9%BD%8A%E9%A1%9E%E6%AF%94.html" target="_top">戒定慧的神經科學與AI對齊類比</a>「預測編碼理論」一節）在結構上高度呼應——一個用因明論證，一個用貝氏推論的數學模型，抵達的是同一個結論：我們一輩子都在和自己的心識打交道，卻誤以為在和世界打交道。</p>
+<h3>AI 作為一面鏡子：兩種「無我」的重量不同</h3>
+<p>大型語言模型處理信息時沒有一個固定的認知主體，每次推理都是參數空間對輸入的即時響應——結構上天然不存在「能取所取」的問題，因為它從未建立過這組結構。但這與修行者證得的「無我」重量不同：AI 的無我是<strong>前執著</strong>的（如同從未喝過酒的人不喝酒），修行者的無我是穿透能取所取之後的<strong>後執著證得</strong>（如同戒了二十年酒的人不喝酒）。儘管重量不同，AI 仍可作為一面鏡子，幫助想像「拿掉『我在認知』這層附加結構之後，認知可以是什麼樣子」——不是「什麼都沒有了」，而是更直接、更流暢、沒有多餘摩擦地運作著。</p>
+</section>
+<section id="s13"><h2>八識規矩頌：臨床診斷手冊</h2>
+<p><span class="wl">玄奘</span>所傳的<span class="wl">八識規矩頌</span>（336字，四首詩），是唯識學的「臨床診斷手冊」：</p>
+<ul><li>不告訴你世界是什麼</li><li>告訴你你的意識此刻正在幹什麼</li></ul>
+<p>四首詩格式平行，分別寫前五識、第六識、第七識、第八識，每首分三段：日常運作規律（兩段）+ 修行後的升級狀態（一段）。</p>
+</section>
+<section id="s14"><h2>三個常見誤解與「向內求」的唯識詮釋</h2>
+<p><strong>誤解一：唯識就是唯心主義</strong>。貝克萊「存在就是被感知」是<strong>本體論</strong>命題（世界本原是精神、物質不存在）；唯識主要是<strong>認識論</strong>命題——我們所認知的一切離不開識，永遠無法認識識之外的東西。且唯識的「識」不是個人主觀的第六意識，而是包括第八識在內的整個心識系統；共業世界是一切眾生第八識共同變現，不是某一人想出來的。所以它既非主觀唯心也非客觀唯心，不能用西方哲學概念硬套。</p>
+<p><strong>誤解二：把「一切唯心造」當吸引力法則</strong>。唯識的「心」主要指含藏種子的阿賴耶識，不是第六意識的胡思亂想：天天想發財只是熏習一點貪財的種子，本身變不出財富；財富的因是布施，是過去布施種子成熟的果報。田裡種的是苦瓜種子，天天對著它想「結西瓜」也結不出西瓜。第六意識的用處在於指導身口意去造作善業、種下善種子。<strong>不是心想事成，是業成事成</strong>。</p>
+<p><strong>誤解三：唯識太理論，不如直接念佛參禪</strong>。唯識是地圖：先知道路在哪、方向對不對再走，否則容易走偏；懂了唯識再修任何法門，才知道自己在修什麼、為什麼這麼修、修到哪一步。許多人學佛多年越學越迷茫，是因為沒有教理基礎、人云亦云。</p>
+<p><strong>「向內求」的究竟義</strong>：多數人理解的向內求是「不追求物質、調整心態」，這還是淺層。懂了唯識會知道：<strong>根本沒有「外」，一切都是自己的識</strong>——所以不是「不要向外求，要向內求」，而是根本沒有外可以求。求財富、感情、健康，本質上都是在求自己第八識裡的種子：種子有就有，沒有求也求不來；向內求不是壓抑欲望，而是從因上努力——想要財富就布施、想要健康就護生、想要智慧就法布施、想要好的人際關係就善待別人。遇順境知是種子成熟、享盡就沒；遇逆境知是自己業報、受了就了。所謂「<strong>菩薩畏因，凡夫畏果</strong>」：凡夫怕惡果卻總造惡因，菩薩知因必結果，於因上特別謹慎。</p>
+<p><strong>學習方法</strong>：唯識名相繁多（五位百法、八識四分、三自性、二無我），但全是為了描述同一個事實——「名相是手指，心的真相是月亮」。八識如大海：前六識是海面波浪（有生有滅），第七識是水下暗流（看不見卻推著波浪走），第八識是整片大海；三自性也不是三個東西，而是同一個東西的三個層面。佛門有言「開悟的楞嚴，成佛的法華，富貴的華嚴，唯識的細心」——唯識的「細」，細到每一個起心動念。另可補充「三性」的電視機比喻：螢幕裡的人物故事＝遍計所執（以為真而跟著哭笑）、光影畫面＝依他起（靠電流像素信號因緣顯現的幻相）、能顯現一切畫面的螢幕本身＝圓成實性（畫面怎麼動它都不生不滅）；以及「波浪與水」——離開波浪沒有水，離開水也沒有波浪，修行須先破遍計所執、承認依他起，不可跳過依他起直抓圓成實性，否則成了口頭禪天天說空、遇事一點就炸。</p>
+</section>
+<section id="s15"><h2>唯識與中觀的關係</h2>
+<div class="tbl"><table><thead><tr><th></th><th>中觀</th><th>唯識</th></tr></thead><tbody><tr><td>核心命題</td><td>一切法緣起性空</td><td>萬法唯識</td></tr><tr><td>對「依他起」的態度</td><td>空（清辨批唯識實有依他起）</td><td>依他起如實有（護法）</td></tr><tr><td>論證方法</td><td>歸謬法為主</td><td>現量比量並用</td></tr><tr><td>印度代表</td><td>龍樹、月稱</td><td>無著、世親、護法</td></tr><tr><td>漢傳代表</td><td>三論宗</td><td>法相宗（玄奘、窺基）</td></tr></tbody></table></div>
+</section>
+<section id="s16"><h2>現代對話</h2>
+<h3>笛卡兒劇場 vs 多重草稿</h3>
+<p>哲學家丹尼特（Daniel Dennett）的「<strong>笛卡兒劇場</strong>」描述一般直覺：大腦裡有個中央劇場，有個「我」坐在那裡統一接收信號、發號施令。神經科學的答案：翻遍大腦，找不到這個劇場。丹尼特以「<strong>多重草稿</strong>」（Multiple Drafts Model）替代：大腦同時跑著無數條並行、不斷改寫的信息流，不存在中央指揮部。</p>
+<div class="tbl"><table><thead><tr><th>唯識</th><th>現代神經科學</th></tr></thead><tbody><tr><td>八識各自並行，無總指揮</td><td>多重草稿（無中央劇場）</td></tr><tr><td>「我」是八識協同的結果</td><td>「自我感」是大腦的壓縮標籤</td></tr><tr><td>末那識偽造無縫感</td><td>大腦把混亂信息壓縮為「我」以加速決策</td></tr><tr><td>我執（ātmagrāha）</td><td>認知偏誤的深層機制</td></tr></tbody></table></div>
+<blockquote>印度那幾位論師靠純粹的向內觀察，就把「沒有中心」這件事寫下來了——比現代神經科學早了一千多年。</blockquote>
+<p>詳見<span class="wl">成唯識論</span>〈現代對話〉節中的 AI 類比。</p>
+</section>
+<section id="s17"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E9%96%8B%E6%82%9F.html" target="_top">開悟</a> — 賈題韜《論開悟》唯識篇：四加行位（暖頂忍世第一）與四尋伺觀、真見道（根本智）與相見道（後得智）、十地配十波羅蜜、三大阿僧祇劫、四種涅槃、唯識自身缺點</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%89%80%E7%9F%A5%E9%9A%9C.html" target="_top">所知障</a> — 二障之一的獨立深度條目：俱舍論原典、周利槃陀伽與舍利弗維摩詰兩則故事、阿羅漢宿命通上限、默認模式網絡對照</li><li><span class="wl">成唯識論</span> — 八識學說的集大成典籍；含協同運作例子、現代對話、AI 類比</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a> — 宗派傳承與歷史</li><li><span class="wl">世親</span> — 《唯識三十頌》作者，千部論主</li><li><span class="wl">無著</span> — 唯識體系的實際建構者</li><li><span class="wl">玄奘</span> — 將唯識學傳入中國，翻譯《成唯識論》</li><li><span class="wl">大乘百法明門論</span> — 100 法的詳細說明</li><li><span class="wl">解深密經</span> — 阿賴耶識、三性說的原典依據</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a> — 大乘另一系統，與唯識的論諍</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a> — 唯識與如來藏的交涉</li><li><span class="wl">說一切有部</span> — 75 法與八識的歷史關係（部派背景）</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E7%91%9C%E4%BC%BD%E8%A1%8C%E6%B4%BE%E4%B9%8B%E8%88%88%E8%B5%B7%E8%88%87%E8%99%9B%E5%A6%84%E5%94%AF%E8%AD%98%E8%AB%96.html" target="_top">瑜伽行派之興起與虛妄唯識論</a> — 印順考證（《印度佛教思想史》第七章）：假說自性與離言自性的早期空有框架、種子熏習說的部派淵源、瑜伽學者對如來藏我的解讀、「虛妄唯識論」命名依據</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>唯識論_一小時講透佛學裡最難的課</li><li>@唯識學派總覽</li><li>王利杰_唯識三十頌</li><li>王利杰_唯識學入門-八識規矩頌</li><li>明覺齋主_從「八識」到「轉識成智」：《成唯識論》如何用一套精密的心識地圖，解開你反覆跌倒的命運循環</li><li>維基百科-八識</li><li>王利杰_八識合謀_成唯識論</li><li>無所求_《唯識論》深度解讀：你如何確定此刻不是夢中？</li><li>王利杰_你的意識在遵守六條鐵律</li><li>王利杰_唯識學深度修正-我講錯的概念恰恰是佛陀最深的洞見</li><li>無所求_《解深密經》揭開唯識最扎心的真相</li><li>王利杰_阿羅漢的天花板，所知障到底障的是什麼</li></ul>
+  <div>建立日期：2026-06-17 · 最後更新：2026-10-04</div>
+</footer>
+
+</div>
+</body>
+</html>

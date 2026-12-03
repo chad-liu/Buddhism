@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三轉法輪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">佛學術語 · 三轉法輪</p>
+  <h1>三轉法輪</h1>
+  <p class="lede">「轉法輪」是宣說佛法的譬喻——如車輪前行，碾摧無明與不善。但「三轉法輪」這個詞本身，在佛教史上至少有五種完全不同的所指，彼此不可混為一談。</p>
+  <div class="tags"><span>三轉法輪</span><span>轉法輪</span><span>三轉十二行相</span><span>解深密經</span><span>了義</span><span>不了義</span><span>判教</span><span>唯識</span><span>中觀</span><span>如來藏</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、「法輪」與「轉」的字義</a></li><li><a href="#s3">二、五種「三轉法輪」：務必分清楚指的是哪一種</a></li><li><a href="#s4">三、藏傳佛教內部的了義之爭</a></li><li><a href="#s5">四、關鍵辨正：不要混淆義項一與義項二</a></li><li><a href="#s6">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td><strong>字面意義</strong></td><td>「法輪」是佛法的象徵；「轉法輪」譬喻宣說佛法，如車輪前行碾摧無明、不善</td></tr><tr><td><strong>核心提醒</strong></td><td>「三轉法輪」在佛教文獻中至少有 5 種不同用法，所指的「三」並非同一件事，讀者極易混淆</td></tr><tr><td><strong>本條目定位</strong></td><td>統整各種「三轉法輪」說法的辨析總覽，並指引至本站已分別採用不同義項的既有文章</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>一、「法輪」與「轉」的字義</h2>
+<p>《瑜伽師地論》解釋：佛陀將自己所證悟的法，先安置於阿若憍陳如身中，阿若憍陳如又輾轉安置於他人身中，如此輾轉相傳、隨轉不絕，故稱為「輪」；以八正道所成就者，稱為「法輪」。</p>
+<p>《大毘婆沙論》則從三個角度解釋「輪」的意涵：<strong>動轉不住</strong>（不斷運行）、<strong>捨此趣彼</strong>（由此及彼地傳遞）、<strong>能伏怨敵</strong>（降伏無明煩惱這個「怨敵」）。</p>
+</section>
+<section id="s3"><h2>二、五種「三轉法輪」：務必分清楚指的是哪一種</h2>
+<h3>義項一：鹿野苑三轉十二行相（對五比丘說四諦）</h3>
+<p>出自《轉法輪經》：釋迦牟尼在鹿野苑為<span class="wl">五比丘</span>說<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a>，就苦、集、滅、道四諦，依序以<strong>示轉</strong>（示相轉，說明四諦各自的相貌）、<strong>教轉</strong>（勸修轉，勸導修持）、<strong>證轉</strong>（作證轉，以自身為證）三次宣說，合稱「三轉十二行相」。</p>
+<p>龍樹《十住毘婆沙論》甚至提到另一種解法：「有人言：聲聞乘、辟支佛乘、大乘，是名法輪解說，是三乘義，名為轉法輪」——將「三轉」直接對應聲聞、緣覺、大乘三乘。</p>
+<p><strong>本站既有處理</strong>：<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a>「三轉法輪：四諦的三階段教學」一節、<span class="wl">五比丘</span>「三轉法輪：示相轉、勸修轉、作證轉」一節，皆採此義項，並已明確標註與義項二的區別。</p>
+<p><strong>三轉法輪</strong>（佛鹿野苑度五比丘）：</p>
+<div class="tbl"><table><thead><tr><th>轉</th><th>形式</th><th>效果</th></tr></thead><tbody><tr><td>示相轉</td><td>說苦/集/滅/道之相貌</td><td>憍陳如一人開悟</td></tr><tr><td>勸行轉</td><td>汝應知/斷/證/修</td><td>又二人開悟</td></tr><tr><td>佛證轉</td><td>我已知/斷/證/修（自身作證）</td><td>最後二人開悟</td></tr></tbody></table></div>
+<p>三轉後，世界才有佛（佛寶）、法（四諦法）、僧（五比丘）三寶具足。</p>
+<h3>義項二：《解深密經》的三時判教（佛陀一生教法三階段）</h3>
+<p>《解深密經》將釋迦牟尼一生的說法，依內容深淺分為三個階段：</p>
+<div class="tbl"><table><thead><tr><th>階段</th><th>又稱</th><th>核心內容</th><th>代表典籍</th><th>經文定性</th></tr></thead><tbody><tr><td><strong>初轉法輪</strong></td><td>阿含期</td><td>為聲聞乘說四諦相，二乘解脫道</td><td>四阿含經</td><td>未了義，「有上、有容」</td></tr><tr><td><strong>二轉法輪</strong></td><td>般若期</td><td>為修大乘者說一切法無自性、無生無滅、本來寂靜</td><td>《心經》《金剛經》《大品/小品般若經》</td><td>未了義，仍「有所容受」</td></tr><tr><td><strong>三轉法輪</strong></td><td>唯識期</td><td>普為一切乘說一切法無自性性，顯了相轉法輪</td><td>《解深密經》《楞伽經》《楞嚴經》《勝鬘經》等方廣唯識諸經</td><td><strong>真了義</strong>，「無上無容」</td></tr></tbody></table></div>
+<p>真諦、玄奘依《解深密經》與《金光明經》，將此三階段稱為「轉法輪（有教）→照法輪（空教）→持法輪（中道教）」，並以第三時的唯識中道教為最了義。</p>
+<p><strong>本站既有處理</strong>：<span class="wl">解深密經</span>「三轉法輪的脈絡」一節即採此義項，以「佛法1.0（診斷問題）→2.0（破執著）→3.0（揭秘機制）」的通俗比喻呈現三階段遞進關係。</p>
+<h3>補充：藏傳格魯派的敘事版本——地點與處境決定教法內容</h3>
+<p>伯金博士（Alexander Berzin）依藏傳格魯派（以宗喀巴為代表）的講法傳統，將義項二的三轉法輪與佛陀一生具體的<strong>地點與處境</strong>緊密扣連，強調佛陀「因時因地制宜」的善巧：</p>
+<div class="tbl"><table><thead><tr><th>轉法輪</th><th>地點</th><th>佛陀當時的處境</th><th>核心內容</th></tr></thead><tbody><tr><td>初轉</td><td>鹿野苑</td><td>剛成道，向<span class="wl">五比丘</span>說法</td><td>四聖諦——苦、集、滅、道</td></tr><tr><td>二轉</td><td>王舍城靈鷲山</td><td>人生特別困難的時期：故鄉釋迦遭戰亂、阿闍世篡位囚父、<span class="wl">提婆達多</span>謀害並分裂僧團、於跋耆國遭誹謗</td><td>《般若經》，空性——一切現象並非獨立自存</td></tr><tr><td>三轉</td><td>跋耆共和國都城毘舍離</td><td>最終同意開啟比丘尼僧團之地（詳見<span class="wl">摩訶波闍波提</span>）；跋耆是平等主義色彩較濃、婆羅門保守傳統較弱的共和國</td><td>有兩種解讀方式，見下</td></tr></tbody></table></div>
+<p>伯金特別指出：第二轉宣說「空性」的時機並非偶然——佛陀自身與周遭正發生著戰爭、篡位、謀殺、誹謗等驚人恐怖之事，對空性的理解（一切現象並非如堅固的怪物般存在，而是依於眾多因緣）恰恰能幫助僧團解構這些困境。</p>
+<p><strong>第三轉內容的兩種解讀</strong>：</p>
+<ol><li><strong>唯識學派角度</strong>：我們所感知的內容與感知它的心理因子，並非來自不同源頭，而均來自同一來源——意識基礎上的業力種子或趨勢。因此，不同人觀察同一事物（例如新建的比丘尼僧團成員）會得出不同結論，這些結論反映的是觀察者自身的主觀業力傾向，而非客觀事實——例如若有人認為女性作為比丘尼不恰當，這並非事實，僅是其主觀業力所致的看法。</li><li><strong>佛性角度</strong>：佛陀在此教授「佛性」——人人本具、皆能藉此覺悟成佛的先天因素，男女平等具足。教授佛性有助於僧團中的男性接受新建立的比丘尼體制，也鼓勵比丘尼們為覺悟精進——在跋耆這樣重視平等的環境中宣講此一主題，也更容易被大眾接受。</li></ol>
+<p>這一版本雖仍屬義項二（《解深密經》三時判教）的框架之下，卻提供了與純粹經典依據（見上）不同的敘事重點：教法內容被解讀為佛陀回應具體歷史處境的善巧方便，而非純粹按抽象義理深淺排列的階梯。</p>
+<h3>義項三：智光論師的三教判（與義項二次第相反！）</h3>
+<p>法藏《華嚴經探玄記》引智光論師《般若燈論釋》所述《蘇若那摩訶衍經》的判法，同樣分三時，但順序與了義判準與義項二<strong>恰好相反</strong>：</p>
+<ol><li>初於鹿園，為小根說小乘法，明心境俱有</li><li>第二時為中根說<strong>法相大乘</strong>（唯識），明境空心有</li><li>第三時為上根說<strong>無相大乘</strong>（中觀），辯心境俱空平等一味，<strong>方為真了義</strong></li></ol>
+<p>換言之，義項二（《解深密經》系統）以唯識為第三轉、最了義；義項三（智光論師系統）卻以中觀為第三轉、最了義——兩者對「唯識與中觀誰更究竟」給出了完全相反的判定，是唯識、中觀兩大學派互爭「最了義」地位的判教之爭的具體體現。詳見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%88%A4%E6%95%99.html" target="_top">判教</a>、<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a>、<a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a>。</p>
+<h3>義項四：《究竟一乘寶性論》的三階段（聲聞→空宗→如來藏）</h3>
+<p>引《陀羅尼自在王經》：釋迦牟尼先為驚怖世間之樂的眾生說「無常、苦、無我、不淨」等聲聞法；次說「空、無相、無願」（三三昧）等大乘空相應教；再說「不退轉輪語」，令眾生依自性清淨<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏</a>入佛境界。此判法將如來藏系置於最終、最深階段。</p>
+<h3>義項五：吉藏的根本、枝末、攝末歸本三法輪</h3>
+<p>吉藏《法華遊意》引《法華經》，立三法輪：</p>
+<ol><li><strong>根本法輪</strong>：佛初成道時，為菩薩說《華嚴經》一因一果法門</li><li><strong>枝末法輪</strong>：因福薄鈍根者不堪聞華嚴一乘教，四十餘年間為其分別說聲聞、緣覺、菩薩三乘</li><li><strong>攝末歸本法輪</strong>：待三乘根機成熟，再說《法華經》《大般涅槃經》，使其攝歸一佛乘</li></ol>
+<p>此判法視各經典在教化功能上彼此互補，而非互相否定，與義項二、三那種「後者否定前者為不了義」的判法在精神上不同。</p>
+<h3>附：四轉法輪（晚近說法）</h3>
+<p>部分現代法師提出「四轉法輪」的概念，將金剛乘（密教）從第三轉中獨立提出為第四轉；有法師不主張經文依據，也有法師認為有經文可考，尚無定論。</p>
+</section>
+<section id="s4"><h2>三、藏傳佛教內部的了義之爭</h2>
+<p>藏傳佛教普遍接受《解深密經》系統的「三轉法輪」架構（義項二），但對於二轉、三轉何者才是最了義，各派判準不同：</p>
+<ul><li>持<strong>中觀應成見</strong>的<strong>格魯派</strong>：以二轉法輪（般若空性）為最了義</li><li>持<strong>他空見</strong>的<strong>覺囊派</strong>：將第三轉攝為如來藏，判為最了義</li></ul>
+<p>這與前述義項二、義項三的次第分歧遙相呼應——「唯識」「中觀」「如來藏」三系，在不同判教系統中輪流被推舉為「最究竟的第三轉／最了義」，恰恰說明「了義」判定本身帶有濃厚的宗派立場色彩。</p>
+</section>
+<section id="s5"><h2>四、關鍵辨正：不要混淆義項一與義項二</h2>
+<p>本站在既有文章中已多次提醒：<span class="wl">五比丘</span>鹿野苑「三轉十二行相」（義項一，示相轉/勸修轉/作證轉）與《解深密經》所指佛陀一生教法三時期（義項二，阿含期/般若期/唯識期）是<strong>完全不同的概念</strong>——前者是同一次說法（對五比丘說四諦）內部的三次重複宣說，後者是橫跨佛陀一生數十年、涉及不同經典系統的教法分期。兩者共用「三轉法輪」一詞，純屬歷史上的術語巧合，並無教義上的直接對應關係。</p>
+</section>
+<section id="s6"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a> — 義項一「三轉十二行相」的完整教義內容</li><li><span class="wl">五比丘</span> — 鹿野苑初轉法輪的歷史場景、義項一與義項二的辨正</li><li><span class="wl">解深密經</span> — 義項二「阿含期/般若期/唯識期」三時判教的核心經典依據</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a> — 義項二之第二轉、義項三之第三轉的空性教法</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a> — 義項二之第三轉、義項三之第二轉的唯識教法</li><li><span class="wl">勝鬘經</span> — 大乘判教體系中如來藏系經典的定位，獨立典籍條目</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a> — 義項四如來藏系在判教中的最終階段定位</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%88%A4%E6%95%99.html" target="_top">判教</a> — 各宗判教體系的方法論總覽，理解「了義之爭」的哲學背景</li><li><span class="wl">藏傳佛教與密教</span> — 格魯派、覺囊派對三轉法輪了義判準的分歧</li><li><span class="wl">摩訶波闍波提</span> — 格魯派敘事版本中，第三轉與比丘尼僧團建立地點的呼應</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>三轉法輪 - 維基百科，自由的百科全書</li><li>王利杰_《解深密經》硬核解析：佛陀藏了一輩子的意識密碼與 AI 驗證</li><li>道源長老_全部佛法的綱要</li><li>04_三轉法輪</li></ul>
+  <div>建立日期：2026-07-27 · 最後更新：2026-07-27</div>
+</footer>
+
+</div>
+</body>
+</html>

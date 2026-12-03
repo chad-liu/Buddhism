@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>薰習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">熏習</p>
+  <h1>薰習</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>薰習</span><span>熏習</span><span>種子</span><span>阿賴耶識</span><span>vāsanā</span><span>業力</span><span>現行</span><span>因果</span><span>唯識</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">字義與語源</a></li><li><a href="#s2">在唯識學中的地位</a></li><li><a href="#s3">能薰、所薰的條件</a></li><li><a href="#s4">三種薰習的分類</a></li><li><a href="#s5">熏習因果論的哲學特色（劉紀璐）</a></li><li><a href="#s6">薰習與修行</a></li><li><a href="#s7">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>字義與語源</h2>
+<p><strong>梵語：vāsanā</strong>（動詞語根 <em>vas-</em>，意為「停留、附著、散發氣息」）</p>
+<p>漢譯「薰習」：「薰」取香氣滲入之義，「習」指習氣、反覆作用。</p>
+<p>經典譬喻（《成唯識論》）：</p>
+<blockquote>「如花室中，人停既久，身染其香，雖出其室，香氣猶在。」</blockquote>
+<p>另一常見譬喻：行在霧中，衣衫漸濕——不知不覺，卻真實滲透。</p>
+<p>薰習是佛學對<strong>因果運作機制</strong>的核心概念，描述任何行為、念頭、經驗如何以「滲透」的方式留下影響，而非機械式的直接撞擊與結果。</p>
+</section>
+<section id="s2"><h2>在唯識學中的地位</h2>
+<p>唯識學以薰習解釋業力因果的完整迴路：</p>
+<pre class="flow">種子生現行 → 現行熏種子 → 種子熏種子（自我強化）</pre>
+<ul><li><strong>種子</strong>（bīja）：儲藏在<span class="wl">阿賴耶識</span>中的潛在功能，等待因緣成熟而現行</li><li><strong>現行</strong>：種子發芽後成為當下的念頭、感受、行為（果）</li><li><strong>薰習</strong>：現行之後，在阿賴耶識中留下新的種子印記（果→新因）</li></ul>
+<p>→ 詳見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a>「種子與熏習」一節</p>
+<p><strong>薰習是修行可能的哲學基礎</strong>：既然習氣是薰出來的，就能用新的薰習覆蓋舊習——正念、善行、禪定都在播種新種子。</p>
+</section>
+<section id="s3"><h2>能薰、所薰的條件</h2>
+<p>《成唯識論》定義有效薰習所需的四個條件：</p>
+<h3>能薰四義（能薰習者需具備）</h3>
+<div class="tbl"><table><thead><tr><th>條件</th><th>說明</th></tr></thead><tbody><tr><td><strong>有生滅</strong></td><td>能薰者必須是剎那生滅的有為法（恆常不變的法無法薰）</td></tr><tr><td><strong>有勝用</strong></td><td>能薰者必須具有強烈的力量（強烈的善惡行為比微弱的更能薰）</td></tr><tr><td><strong>有增減</strong></td><td>能薰者須能強化或弱化（讓種子增長或衰減的功能）</td></tr><tr><td><strong>與所薰同時同處</strong></td><td>能薰與所薰必須在同一剎那、同一意識流中俱起</td></tr></tbody></table></div>
+<h3>所薰四義（所薰者需具備）</h3>
+<div class="tbl"><table><thead><tr><th>條件</th><th>說明</th></tr></thead><tbody><tr><td><strong>堅住性</strong></td><td>所薰者必須相對穩定、能持守種子（故阿賴耶識為唯一所薰）</td></tr><tr><td><strong>無記性</strong></td><td>所薰者本身非善非惡（才能接受善惡種子各異的薰習）</td></tr><tr><td><strong>可薰性</strong></td><td>有接受薰習的開放性（淨識/出世間智不受煩惱薰，因其已超越）</td></tr><tr><td><strong>與能薰同時同處</strong></td><td>同上，必須俱起方能薰入</td></tr></tbody></table></div>
+<p><strong>重要推論</strong>：</p>
+<ul><li>前七識（眼識→末那識）是<strong>能薰者</strong>，在每一念頭行為後薰入阿賴耶識</li><li>阿賴耶識是唯一<strong>所薰者</strong>，故稱「所薰依」；同時也是所有種子的儲藏庫</li></ul>
+</section>
+<section id="s4"><h2>三種薰習的分類</h2>
+<p>《攝大乘論》（無著菩薩）依薰習的<strong>內容</strong>分為三類：</p>
+<div class="tbl"><table><thead><tr><th>類型</th><th>梵語</th><th>薰習內容</th><th>特點</th></tr></thead><tbody><tr><td><strong>名言薰習</strong></td><td>nāma-vāsanā</td><td>語言、概念、認知框架的熏染</td><td>語言一旦學會，觀看世界的方式就被語言切割；用「蘋果」這個詞，世界就按蘋果的方式呈現——這是名言薰入的結果</td></tr><tr><td><strong>我執薰習</strong></td><td>ātmadṛṣṭi-vāsanā</td><td>末那識「我見」的持續薰染</td><td>恆審思量「我」的末那識，每一剎那都在薰習自我中心的習氣；一切煩惱的深層根源</td></tr><tr><td><strong>有支薰習</strong></td><td>bhava-vāsanā</td><td>善惡業力的薰染（業薰）</td><td>十二因緣中「有」的形成——貪愛取捨的行為薰入業種，決定未來生命形態</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>熏習因果論的哲學特色（劉紀璐）</h2>
+<p>《<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%B8%AD%E5%9C%8B%E4%BD%9B%E5%AD%B8%E7%9A%84%E5%93%B2%E5%AD%B8%E7%89%B9%E8%89%B2.html" target="_top">中國佛學的哲學特色</a>》指出，薰習因果論區別於西方機械物理因果論的六大特徵：</p>
+<div class="tbl"><table><thead><tr><th>特徵</th><th>說明</th></tr></thead><tbody><tr><td><strong>不可量化</strong></td><td>不能以量或質精確預測，薰習深淺因人因緣各異</td></tr><tr><td><strong>可間接傳遞</strong></td><td>影響可通過多個中間環節間接傳導（非直接接觸）</td></tr><tr><td><strong>跨時間</strong></td><td>薰習影響可能需一生甚至多世才顯現，非即時</td></tr><tr><td><strong>跨主體</strong></td><td>一人的行為可薰習另一人（師徒相傳、環境影響）</td></tr><tr><td><strong>無時間先後</strong></td><td>因與果在某些情況下同時存在（種子與現行俱有）</td></tr><tr><td><strong>雙向互為</strong></td><td>因與果可互為因果（現行薰種子，種子生現行；循環不斷）</td></tr></tbody></table></div>
+</section>
+<section id="s6"><h2>薰習與修行</h2>
+<h3>為何修行有效？</h3>
+<p>「<strong>既然是薰出來的，就能重新薰。</strong>」——唯識學修行論的核心根據。</p>
+<p>三種重新薰習的方向：</p>
+<div class="tbl"><table><thead><tr><th>修行方法</th><th>覆蓋的舊薰習</th><th>新薰入的種子</th></tr></thead><tbody><tr><td><strong>持戒</strong></td><td>惡業薰習（身口意三業的惡習氣）</td><td>清淨業的種子</td></tr><tr><td><strong>正念/禪定</strong></td><td>名言薰習（散亂、執取的習慣框架）</td><td>如實觀察的智慧種子</td></tr><tr><td><strong>善友/佛菩薩的薰染</strong></td><td>無始以來的無明薰習</td><td>光明清淨種子（「善知識薰」）</td></tr></tbody></table></div>
+<h3>淨法薰習</h3>
+<p>除三種染污薰習之外，《攝大乘論》還提出<strong>淨法薰習</strong>：</p>
+<blockquote>真如（如來藏）以清淨光明薰染眾生的染污識，使眾生漸次發起出離心、菩提心——這是從上而下的「本覺薰無明」，對應天台宗「性具說」和如來藏系的「本覺」。</blockquote>
+<p>→ 這一觀點在<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a>中有進一步發展：眾生本具佛性，修行即是讓佛性的光明薰染去覆蓋無始無明的薰習。</p>
+</section>
+<section id="s7"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 種子與薰習在八識體系中的完整功能（種子六義、現行迴路）</li><li><span class="wl">阿賴耶識</span> → <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 唯一的所薰者，種子的儲藏處</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E6%A5%AD%E5%8A%9B%E8%88%87%E8%BC%AA%E8%BF%B4.html" target="_top">業力與輪迴</a> — 薰習是業力運作的機制（有支薰習）</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%B8%AD%E5%9C%8B%E4%BD%9B%E5%AD%B8%E7%9A%84%E5%93%B2%E5%AD%B8%E7%89%B9%E8%89%B2.html" target="_top">中國佛學的哲學特色</a> — 熏習因果論六特徵及其哲學意涵</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%A6%82%E4%BE%86%E8%97%8F%E6%80%9D%E6%83%B3.html" target="_top">如來藏思想</a> — 淨法薰習、本覺薰無明（如來藏系對薰習的進一步詮釋）</li><li><span class="wl">攝大乘論</span> — 三種薰習分類的典籍依據</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%85%AD%E5%BA%A6.html" target="_top">六度</a> — <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E8%88%AC%E8%8B%A5.html" target="_top">般若</a>的修行即以智慧薰習覆蓋愚癡的種子</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>中國哲學導論_中國佛學概論</li><li>無所求_讀懂唯識論_三自性</li></ul>
+  <div>建立日期：2026-06-28 · 最後更新：2026-06-28</div>
+</footer>
+
+</div>
+</body>
+</html>

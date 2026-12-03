@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無我</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Anātman · 諸法無我</p>
+  <h1>無我</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>無我</span><span>anattā</span><span>anātman</span><span>五蘊</span><span>補特伽羅</span><span>自性</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">簡介</a></li><li><a href="#s2">對婆羅門教的批判</a></li><li><a href="#s3">五蘊分析</a></li><li><a href="#s4">無我的認識論意義</a></li><li><a href="#s5">無我但有輪迴——矛盾如何化解？</a></li><li><a href="#s6">現代靈性框架中的「選擇者」幻象</a></li><li><a href="#s7">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>簡介</h2>
+<p>「無我」（巴：anattā；梵：anātman）是佛教有別於<span class="wl">婆羅門教</span>最根本的哲學立場：<strong>在五蘊聚合的現象流中，找不到一個永恆不變、自主獨立的「我」</strong>。</p>
+<p>這是佛教三法印之一（諸行無常、諸法無我、涅槃寂靜）。</p>
+</section>
+<section id="s2"><h2>對婆羅門教的批判</h2>
+<p>婆羅門教的核心是「梵我合一」——「梵」（Brahman，宇宙本體）與「我」（ātman，個人靈魂）最終是同一的，輪迴的主體是這個永恆的靈魂。</p>
+<p>佛陀不接受這個設定。他問：「你說的這個永恆的『我』，你在哪裡找到它的？」</p>
+</section>
+<section id="s3"><h2>五蘊分析</h2>
+<p>佛陀用五蘊（五種因緣聚合的成分）拆解「我」：</p>
+<div class="tbl"><table><thead><tr><th>蘊</th><th>巴利文</th><th>內容</th></tr></thead><tbody><tr><td>色蘊</td><td>rūpa</td><td>物質身體</td></tr><tr><td>受蘊</td><td>vedanā</td><td>感受（苦、樂、不苦不樂）</td></tr><tr><td>想蘊</td><td>saññā</td><td>感知、概念</td></tr><tr><td>行蘊</td><td>saṅkhāra</td><td>意志、造作</td></tr><tr><td>識蘊</td><td>viññāṇa</td><td>意識、認知</td></tr></tbody></table></div>
+<p>五蘊皆是無常的，每一刻都在變化。「我」只是對這個變化過程貼的一個標籤，並無一個固定實體在背後。</p>
+</section>
+<section id="s4"><h2>無我的認識論意義</h2>
+<p><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識學</a>對無我做了更精密的詮釋：</p>
+<blockquote>「由假說我法，有種種相轉」——「我」與「法」都只是<strong>假名安立</strong>（貼標籤），背後並無固定不變的自性（<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性</a>）。</blockquote>
+</section>
+<section id="s5"><h2>無我但有輪迴——矛盾如何化解？</h2>
+<p>這是佛教歷史上最重要的哲學問題之一：</p>
+<ul><li><span class="wl">犢子部</span>：立「補特伽羅」（非即蘊非離蘊的人我）</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a>：以阿賴耶識的種子連續性代替靈魂</li><li>上座部：以「心流」（citta-santāna）解釋，如同燭火傳燃</li></ul>
+</section>
+<section id="s6"><h2>現代靈性框架中的「選擇者」幻象</h2>
+<p>《思移力》（Reality Transurfing，俄羅斯人澤蘭德著，在全球靈性圈影響廣泛）與佛學的對比，是理解「無我」實踐意涵的極好入口。</p>
+<h3>《思移力》的四根支柱</h3>
+<div class="tbl"><table><thead><tr><th>概念</th><th>澤蘭德的說法</th><th>佛學的批判</th></tr></thead><tbody><tr><td><strong>變體空間</strong></td><td>所有現實版本同時存在，你只需選一個走進去</td><td>唯識：<strong>種子決定你能「看見」哪個版本</strong>——購物車有自動導航，導航程序就是你過去選擇的總和。「你不能選擇你沒有種子的東西。」</td></tr><tr><td><strong>鐘擺</strong></td><td>社會能量結構；不管你支持還是反對，你給它的情緒就是它的食物</td><td>共業：對應精準。但差異在於：澤蘭德教你「不要重視鐘擺」是為了達成目標的<strong>策略</strong>；佛學的「不取於相」不是策略，是看清相的本質之後<strong>自然發生的鬆手</strong></td></tr><tr><td><strong>降低重要性</strong></td><td>你越在乎一件事，阻力越大；告訴自己「這不重要」來放下執著</td><td>末那識：阻力的真相是<strong>你自己的意識結構製造的</strong>，不是神秘的宇宙平衡力量。用「不在乎」包裹「非常在乎」騙不了末那識——「你在用不執著來執著」</td></tr><tr><td><strong>外在意圖</strong></td><td>不是「我去做」，而是讓自己和目標現實對齊，讓世界自動來配合你</td><td>三輪體空：澤蘭德的外在意圖，操作主體依然是「我」——只是從舞台前排退到導演位置，但「我」<strong>從未退場</strong>。佛學說：不是「我退到後台」，是「我」本身被看穿了——它從來就不是一個實體，而是末那識編造的功能性幻象</td></tr></tbody></table></div>
+<h3>最深的裂縫：選擇者的本質</h3>
+<p>《思移力》的整個框架建立在一個根本前提上：「我可以通過某種方式，選擇更好的現實。」</p>
+<p>佛學的回應：「選擇」這個動作本身，預設了一個<strong>選擇者</strong>。而那個選擇者，正是讓你反覆在不同現實版本之間跳來跳去、卻始終跳不出同一個模式的根本原因——因為你帶著同一套種子庫在選擇，換了貨架，推車裡裝的還是同樣的東西。</p>
+<blockquote>「澤蘭德給了你一張無限大的超市地圖，教你怎麼找到最好的貨架。佛學告訴你一件更狠的事：你不是顧客，你是超市本身。當你不再忙著挑選，你會發現，你需要的一切本來就在你的本性之中，不是選對了才擁有，是你從來就沒有失去過。」——王利杰</blockquote>
+<h3>「不在乎」vs「看穿」的根本差異</h3>
+<ul><li><strong>策略性放下</strong>（《思移力》式）：我放下這個是為了得到那個；內心有一個積分板，用不執著來執著</li><li><strong>自然鬆手</strong>（佛學）：看清楚了相的本質之後，放下自動發生——就像你不會在走路時想「我正在用左腳右腳交替前進」，它不是一個動作，而是一種存在狀態</li></ul>
+<p>這個差異聽起來微妙，但後果天差地別。前者的人永遠在問「我已經放下三天了，為什麼結果還沒來？」；後者連「我在放下」這個念頭都不會升起。</p>
+</section>
+<section id="s7"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E4%BA%94%E8%98%8A.html" target="_top">五蘊</a> — 組成「我」的五種成分</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E6%A5%AD%E5%8A%9B%E8%88%87%E8%BC%AA%E8%BF%B4.html" target="_top">業力與輪迴</a> — 無我如何相容於因果</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E7%A9%BA%E6%80%A7%E8%88%87%E4%B8%AD%E8%A7%80.html" target="_top">空性與中觀</a> — 無我在中觀哲學中的深化（人無我→法無我）</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 唯識對「我」的精密分析（阿賴耶識種子決定「我能選擇什麼」）</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a> — 無我在修行脈絡中的位置</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E4%B8%89%E8%87%AA%E6%80%A7.html" target="_top">三自性</a> — 末那識如何建構「選擇者」的幻象</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E4%BD%9B%E6%B3%95%E7%9A%84%E8%88%88%E8%B5%B7%E8%88%87%E4%B8%AD%E9%81%93%E6%AD%A3%E6%B3%95.html" target="_top">佛法的興起與中道正法</a> — 印順考證：釋尊以「無我」取代奧義書「真我」的關鍵轉折，及此轉折的印度思想史脈絡</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>01 史前文明與佛教的誕生</li><li>王利杰_唯識三十頌</li><li>既然無我是誰在輪迴</li><li>王利杰_《思移力》說選擇現實_佛學說沒有選擇者</li></ul>
+  <div>建立日期：2026-06-17 · 最後更新：2026-07-17</div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿毘達磨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Abhidharma</p>
+  <h1>阿毘達磨</h1>
+  <p class="lede"><strong>阿毘(ㄆㄧˊ)達磨</strong>（梵語：<em>Abhidharma</em>；巴利語：<em>Abhidhamma</em>），舊譯<strong>阿毘曇</strong>，簡稱<strong>毘曇</strong>，意譯「無比法」、「對法」、「大法」。它是佛教三藏（經/律/論）中<strong>論藏</strong>（Abhidharma Piṭaka）的核心內容，針對經藏（Sūtra）的觀點進行系統整理與深入哲學分析。</p>
+  <div class="tags"><span>阿毘達磨</span><span>Abhidharma</span><span>論藏</span><span>三藏</span><span>說一切有部</span><span>上座部</span><span>六足發智</span><span>俱舍論</span><span>大毘婆沙論</span><span>毘曇宗</span><span>十七剎那</span><span>十無記</span><span>筏喻</span><span>所知障</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一、名稱與定義</a></li><li><a href="#s2">二、起源與歷史</a></li><li><a href="#s3">三、各部派的阿毘達磨文獻</a></li><li><a href="#s4">四、漢傳阿毘達磨翻譯史</a></li><li><a href="#s5">五、阿毘達磨的學術意義</a></li><li><a href="#s6">六、印順的方法論考證：五大論題與文獻源流</a></li><li><a href="#s7">七、現代通俗詮釋：地基還是迷宮？</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+
+<p><span class="wl">部派佛教</span>學派不再只是打坐修行，而是把佛陀留下來的經文，像拆解課本一樣，編寫成一套套極其嚴密的哲學教科書，特點是「極度的學術化」。</p>
+<p>從原本佛陀在世時「簡單、務實的心理診療室」<strong>，變成了一所</strong>「門檻極高、充滿繁複術語的經院大學」。雖然理論變得無比精細，但也因為太像學術研究，逐漸脫離了基層群眾。這也為後來強調「普渡眾生、白話好懂」的大乘佛教崛起，埋下了伏筆。</p>
+<section id="s1"><h2>一、名稱與定義</h2>
+<div class="tbl"><table><thead><tr><th>譯名</th><th>含義</th></tr></thead><tbody><tr><td><strong>無比法</strong></td><td>佛法相對世間法而言，超越無比</td></tr><tr><td><strong>對法</strong></td><td>對應、分析法義的方法論</td></tr><tr><td><strong>大法</strong></td><td>廣大精深的教義體系</td></tr></tbody></table></div>
+<p>阿毘達磨的核心精神是「<strong>分別諸法自相共相</strong>」——以精細的哲學分析，將佛法的基本概念（五蘊、十二處、十八界、心所等）系統化、分類化，建立起一套完整的心物分析體系。</p>
+</section>
+<section id="s2"><h2>二、起源與歷史</h2>
+<h3>傳統說法</h3>
+<p><span class="wl">上座部南傳</span>傳統認為阿毘達磨是<strong>佛陀所說</strong>：</p>
+<ul><li>釋迦牟尼成佛後第四個七日，在「寶之家」思考阿毘達磨內容</li><li>佛陀將論藏傳予<strong>舍利弗</strong>，命舍利弗再傳其他弟子</li><li>第一次結集（大迦葉主持）時即含論藏在內</li></ul>
+<h3>學術觀點</h3>
+<p>現代學界多認為系統性的阿毘達磨著作<strong>出現於第三次結集之後</strong>（阿育王時期，前 3 世紀），由菩薩阿羅漢對佛陀教說進行系統闡述而成，屬於弟子造作的論書，不同於佛陀直說的經藏。</p>
+</section>
+<section id="s3"><h2>三、各部派的阿毘達磨文獻</h2>
+<h3>上座部（南傳）七論</h3>
+<p>南傳上座部阿毘達磨論藏收於《巴利文大藏經》，共七部，第三次結集由目犍連子帝須主持定型：</p>
+<div class="tbl"><table><thead><tr><th>論名</th><th>巴利文</th><th>主題</th></tr></thead><tbody><tr><td><strong>法集論</strong></td><td><em>Dhamma-saṅganī</em></td><td>諸法的分類總集</td></tr><tr><td><strong>分別論</strong></td><td><em>Vibhaṅga</em></td><td>各主題逐一分析</td></tr><tr><td><strong>界論</strong></td><td><em>Dhātu-kathā</em></td><td>界（dhātu）的分析</td></tr><tr><td><strong>人施設論</strong></td><td><em>Puggala-paññatti</em></td><td>人的分類與修行層次</td></tr><tr><td><strong>論事</strong></td><td><em>Kathā-vatthu</em></td><td>目犍連子帝須對各部派見解的辯正</td></tr><tr><td><strong>雙論</strong></td><td><em>Yamaka</em></td><td>對句式問答分析</td></tr><tr><td><strong>發趣論</strong></td><td><em>Paṭṭhāna</em></td><td>二十四緣的詳細分析（最複雜）</td></tr></tbody></table></div>
+<h3>說一切有部：六足發智</h3>
+<p><span class="wl">說一切有部</span>的阿毘達磨體系以「<strong>六足發智</strong>」著稱：</p>
+<div class="tbl"><table><thead><tr><th>文獻</th><th>說明</th></tr></thead><tbody><tr><td><strong>六分阿毘達磨</strong>（六足論）</td><td>品類論、法蘊論、施設論、集異門論、界身論、識身論</td></tr><tr><td><strong>發智論</strong>（迦旃延尼子）</td><td>六足論的彙整核心，有部阿毘達磨的「身義」</td></tr><tr><td><span class="wl">大毘婆沙論</span>（200 卷）</td><td>發智論注釋書，有部教義集大成；<span class="wl">玄奘</span>重譯</td></tr><tr><td><span class="wl">俱舍論</span>（世親）</td><td>以有部訓練為基礎，多採經量部立場批評有部，阿毘達磨研究的集大成</td></tr><tr><td><strong>順正理論</strong>（眾賢）</td><td>有部立場回應俱舍論的反批</td></tr></tbody></table></div>
+<h3>大乘阿毘達磨</h3>
+<div class="tbl"><table><thead><tr><th>文獻</th><th>說明</th></tr></thead><tbody><tr><td><strong>阿毘達磨大乘經</strong></td><td><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a>的重要依據</td></tr><tr><td><strong>大乘阿毘達磨集論</strong>（無著）</td><td>以大乘唯識觀點重組阿毘達磨範疇</td></tr></tbody></table></div>
+</section>
+<section id="s4"><h2>四、漢傳阿毘達磨翻譯史</h2>
+<div class="tbl"><table><thead><tr><th>時代</th><th>譯者</th><th>主要譯作</th></tr></thead><tbody><tr><td>東漢</td><td>安世高</td><td>《阿毘曇五法行經》（最早傳入）</td></tr><tr><td>苻秦</td><td>僧伽提婆 + 竺佛念</td><td>《阿毘曇八犍度論》</td></tr><tr><td>苻秦</td><td>僧伽跋澄</td><td>《鞞婆沙論》（14 卷）</td></tr><tr><td>姚秦</td><td>曇摩耶舍等</td><td>《舍利弗阿毘曇論》</td></tr><tr><td>東晉</td><td>僧伽提婆 + 慧遠</td><td>《阿毘曇心論》</td></tr><tr><td>北涼</td><td>浮陀跋摩 + 道泰</td><td>《阿毘曇毘婆沙論》（存 60 卷）</td></tr><tr><td>唐</td><td><span class="wl">玄奘</span></td><td>《發智論》《大毘婆沙論》（200 卷）《品類論》《法蘊論》《集異門論》《識身論》等</td></tr></tbody></table></div>
+<blockquote>南北朝時，僧侶學習說一切有部論典極為興盛，稱為<strong>毘曇宗</strong>。<span class="wl">玄奘</span>的重譯使說一切有部完整的阿毘達磨體系保存於漢傳三藏。</blockquote>
+</section>
+<section id="s5"><h2>五、阿毘達磨的學術意義</h2>
+<p>阿毘達磨是<span class="wl">部派佛教</span>的核心學術活動，各部派圍繞它的詮釋展開大量哲學爭辯（尤其是<span class="wl">說一切有部</span>的「三世實有、法體恆存」），推動了：</p>
+<ol><li><strong>心法精細分析</strong>：心王與心所的詳細分類，後成為<a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a>的直接基礎</li><li><strong>法數教義</strong>：有部 75 法、南傳 82 法等精確法數</li><li><strong>論典文學</strong>：注疏與論辯形式成為佛教學術標準模式</li></ol>
+<p><strong>《俱舍論》的特殊地位</strong>：世親以有部訓練為基礎，卻多處採納經量部立場批評有部，成為阿毘達磨研究超越部派局限的集大成之作，漢藏兩傳均高度重視。</p>
+</section>
+<section id="s6"><h2>六、印順的方法論考證：五大論題與文獻源流</h2>
+<p>印順在《印度佛教思想史》第二章，對阿毘達磨的方法論起點與若干文獻公案有精確考證：</p>
+<h3>阿毘達磨的五大根本論題</h3>
+<p>阿毘達磨（相對於逐句解說的「摩怛理迦」本母）的論究方式，可歸納為五大論題：<strong>自相</strong>（svalakṣaṇa，確立各法不同於他法的自體特性）、<strong>共相</strong>（sāmānya-lakṣaṇa，通於一切法或一分法的通遍性）、<strong>攝</strong>（saṃgraha，將名異義同者統攝為一法）、<strong>相應</strong>（samprayukta，心與心所同時緣境俱起者）、<strong>因緣</strong>（nidāna，一切有為法生起所依，如赤銅鍱部《發趣論》立24緣、《舍利弗阿毘曇論》立十因十緣、說一切有部《發智論》立六因四緣）。這五大論題，正是《舍利弗阿毘曇論》〈攝相應分〉〈緒分〉（攝、相應、因緣）與〈問分〉〈非問分〉（自相、共相）的實質內容。</p>
+<h3>《發智論》的具體造論年代與作者</h3>
+<p>印順考證：《發智論》（六足發智之「身」）由<strong>迦旃延尼子</strong>（東方人）於<strong>至那僕底</strong>造論，約在<strong>西元前150年前後</strong>；世友《品類足論》、富樓那《界身足論》、提婆設摩《識身足論》等六「足」論皆受《發智論》影響，造論時代較晚——這確立了「一身六足」的先後次序，而非傳統認知中六足論先於發智論的印象。</p>
+<h3>《舍利弗阿毘曇論》的部派歸屬考證</h3>
+<p>印順考證此論實際傳承脈絡：《大智度論》載「舍利弗解佛語故，作阿毘曇，後犢子道人等讀誦」；全論〈問分〉〈非問分〉〈攝相應分〉〈緒分〉四分結構，與法藏部《四分律》所說論藏相合，雪山部《毘尼母經》五分說（問分別、無問分別、相攝、相應、處所生）亦可印證。印順的結論：此論是<strong>犢子部系、印度大陸分別說系（法藏部等）所誦習</strong>的論書，現存漢譯本屬分別說系誦本——並非單純「舍利弗所造」的字面意義，而是經部派長期傳誦、定型的成果。</p>
+<h3>呂澂「九分毘曇」考證：一則文獻學糾謬</h3>
+<p>近代學者呂澂〈毘曇的文獻源流〉曾引真諦《部執論記》所傳「佛說九分毘曇」，推為一切阿毘曇之根源，受到近代名學者賞識。印順指出此說有誤：「九分毘曇」中的「<strong>同隨得</strong>」是<strong>正量部特有術語</strong>，而真諦正是優禪尼（正量部化區）人——可見真諦所傳「九分毘曇」實為<strong>正量部所傳</strong>，而非佛說的阿毘曇根源；正量部是犢子部再分出的部派，離佛法根源已遠。印順溯源指出：《摩訶僧祇律》明說「九部修多羅，是名阿毘曇」，可見「阿毘曇有九分」古已有之，正確理解應為「<strong>九分教</strong>」（九部經），是正量部後起依自宗術語重新解說，才形成這一以訛傳訛的「九分阿毘曇論」傳說。</p>
+<p>（詳見 <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%81%96%E5%85%B8%E7%B5%90%E9%9B%86%E8%88%87%E9%83%A8%E6%B4%BE%E5%88%86%E5%8C%96.html" target="_top">聖典結集與部派分化</a>）</p>
+</section>
+<section id="s7"><h2>七、現代通俗詮釋：地基還是迷宮？</h2>
+<p>三藏之中，經、律出現得早，論（阿毘達磨）出現得最晚——佛陀在世時只有經與律，論藏是後起的。這一事實，加上阿毘達磨體系本身「拆解到極致」的精密程度，構成了理解阿毘達磨性質的一組核心張力。</p>
+<h3>從記憶清單到法的元素週期表</h3>
+<p>阿毘達磨的起點，是佛陀慣用的教學清單——五蘊、十二處、十八界、三十七道品，一組一組的數字，在沒有文字的口傳年代，本是最好的記憶工具。後世論師做的事，是把散落在幾千部經裡的每一個概念抽出來分類、定義、編號、排序，把世界拆成最小單位（「法」），最終在說一切有部系統中數出 75 種基本元素——本質上是一張「法的元素週期表」。這種精密可以到什麼程度：僅僅「看一眼紅色」這麼簡單的動作，在阿毘達磨體系裡也要分析為心識歷經整整十七個剎那（從心被對象驚動、接收、分辨、判斷、生起好惡，到落入記憶）的流水線過程，快到根本無法察覺。</p>
+<h3>論師造論的三大動力</h3>
+<p>阿毘達磨的出現有三個現實的歷史動力：（一）<strong>傳承標準化的需要</strong>——口傳數百年後，各地僧團對同一概念的理解開始出現偏差，需要一套標準定義防止佛法散架；（二）<strong>辯論的需要</strong>——印度是思想角鬥場，佛教徒需與婆羅門、耆那教辯論，部派間也彼此論戰，每個詞都必須定義得滴水不漏，阿毘達磨即僧團的「辯論裝備庫」；（三）<strong>禪修手冊的需要</strong>——內觀修行正是把當下經驗一剎那一剎那拆開來看，阿毘達磨的法數體系恰是內觀者手中的地圖。</p>
+<h3>佛陀的警惕：十無記、毒箭與筏喻</h3>
+<p>然而，佛陀本人對「把一切都定義清楚、分類窮盡」這種傾向，其實相當警惕。<strong>十無記</strong>——世界是否永恆、靈魂與身體是否同一等十個問題，佛陀選擇沉默不答，並以<strong>毒箭喻</strong>說明：中毒箭之人若不趕緊拔箭，反而追問箭是誰射的、箭桿是什麼木頭做的，會死在追問裡。佛陀又以<strong>筏喻</strong>（詳見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%89%E7%9A%88%E4%BE%9D.html" target="_top">三皈依</a>）說明法如渡河木筏，過河後應當放下，不應扛著筏子繼續趕路。阿毘達磨走的方向恰恰相反——把一切窮盡到底，將這隻竹筏打造得越來越精密、越來越華麗。這正是阿毘達磨史上一項從未真正終結的爭論：把活的教法變成精密的死系統，究竟是深化，還是偏離？</p>
+<h3>升天傳說作為權威印章</h3>
+<p>傳統說阿毘達磨是佛陀升至忉利天，講給諸天與其亡母聽的三個月開示，再由舍利弗輾轉傳至人間——這一敘事的社會學功能，是為一套<strong>佛陀生前從未在人間如此系統講授過的學問</strong>蓋上「佛說」的權威印章：既解釋了為何早期經典對話錄中找不到這套嚴密體系，又為其接上一條「不容質疑」的傳承。連最保守的上座部自身也承認，七論之一的《論事》是阿育王時代目犍連子帝須的個人造作（詳見上文第三節），等於間接承認論藏可由後人續寫——現代學術界的基本共識，正是阿毘達磨為佛滅後數百年間歷代論師逐步撰成。</p>
+<h3>兩種聲音：地基，或過度的工程？</h3>
+<p>支持者認為：沒有阿毘達磨這塊地基，龍樹中觀、無著世親唯識學都無從蓋起，且對真正禪修者而言，這張法數地圖是禪修的指南而非累贅；南傳佛教國家的僧人至今仍以七論為禪修根本功課。反對者則認為：這是把一條渡河的筏子造成了一座宮殿，讓人不願下船——這正是佛學中「<strong>所知障</strong>」概念所指：知道得越多，反而被所知本身擋住，看不見真相。這場爭論的兩面同時存在，構成部派佛教內部（進而延伸至大乘對阿毘達磨式繁瑣論義的批判，見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%BE%8D%E6%A8%B9%E4%B8%AD%E8%A7%80%E8%88%87%E6%80%A7%E7%A9%BA%E5%94%AF%E5%90%8D%E8%AB%96.html" target="_top">龍樹中觀與性空唯名論</a>）一條貫穿的內在張力，也預示了說一切有部「三世實有，法體恆存」的立場，日後將受到經量部等內部聲音的直接挑戰。</p>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><span class="wl">說一切有部</span> — 阿毘達磨研究最盛的部派；75 法宇宙清單</li><li><span class="wl">上座部南傳</span> — 南傳阿毘達磨七論（巴利文）</li><li><span class="wl">部派佛教</span> — 阿毘達磨論辯是部派分裂的核心推力</li><li><span class="wl">玄奘</span> — 漢傳阿毘達磨最重要的翻譯者</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%81%96%E5%85%B8%E7%B5%90%E9%9B%86%E8%88%87%E9%83%A8%E6%B4%BE%E5%88%86%E5%8C%96.html" target="_top">聖典結集與部派分化</a> — 印順考證：阿毘達磨五大論題精確定義、《發智論》造論年代、《舍利弗阿毘曇論》部派歸屬、呂澂「九分毘曇」文獻學糾謬</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%A4%A7%E4%B9%98%E6%99%82%E4%BB%A3%E4%B9%8B%E8%81%B2%E8%81%9E%E5%AD%B8%E6%B4%BE.html" target="_top">大乘時代之聲聞學派</a> — 印順考證（《印度佛教思想史》第六章）：《大毘婆沙論》集成史考證（駁迦膩色迦王結集說）、三世實有四家說精確區分、西方系精簡化論書系譜（甘露味論→心論→雜心論→俱舍論）</li><li><span class="wl">俱舍論</span>、<span class="wl">大毘婆沙論</span> — 兩篇獨立典籍條目，本文所提及論典的完整深入考證</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%A1%93%E8%AA%9E%E8%A9%9E%E5%85%B8.html" target="_top">術語詞典</a></li><li><span class="wl">那爛陀寺</span> — 「對法」科教學內容所屬的獨立術語條目：五科佛學體系完整介紹</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%89%E7%9A%88%E4%BE%9D.html" target="_top">三皈依</a> — 筏喻（法尚應捨，何況非法）的完整脈絡，與阿毘達磨「精密化 vs 放下」張力的方法論呼應</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E9%BE%8D%E6%A8%B9%E4%B8%AD%E8%A7%80%E8%88%87%E6%80%A7%E7%A9%BA%E5%94%AF%E5%90%8D%E8%AB%96.html" target="_top">龍樹中觀與性空唯名論</a> — 大乘對部派繁瑣論義的批判性繼承與轉向</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>阿毘達磨 - 維基百科，自由的百科全書</li><li>06_第二章　聖典結集與部派分化</li><li>王利杰_阿毘達摩：佛陀給神講的秘密原始碼，佛教哲學的地基與迷宮</li></ul>
+  <div>建立日期：2026-06-23 · 最後更新：2026-07-30</div>
+</footer>
+
+</div>
+</body>
+</html>

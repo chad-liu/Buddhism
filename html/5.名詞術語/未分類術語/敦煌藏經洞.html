@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>敦煌藏經洞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">佛學術語 · 敦煌藏經洞</p>
+  <h1>敦煌藏經洞</h1>
+  <p class="lede">「敦煌者，吾國學術之傷心史也。」——陳寅恪</p>
+  <div class="tags"><span>敦煌藏經洞</span><span>敦煌文書</span><span>敦煌學</span><span>王圓籙</span><span>陳寅恪</span><span>榮新江</span><span>均田制</span><span>敦煌曲子詞</span><span>斯坦因</span><span>伯希和</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一句話定位</a></li><li><a href="#s2">一、發現經過</a></li><li><a href="#s3">二、藏經洞封閉原因：三種學界解釋</a></li><li><a href="#s4">三、流散史：斯坦因、伯希和與各國收藏現況</a></li><li><a href="#s5">四、敦煌學的學術貢獻：具體案例</a></li><li><a href="#s6">五、普通文獻的價值：北京大學榮新江教授的案例</a></li><li><a href="#s7">六、材料價值的相對性：從釋放家奴文書談起</a></li><li><a href="#s8">七、中國史學傳統的雙面性：編纂與毀滅</a></li><li><a href="#s9">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>一句話定位</h2>
+<p>敦煌藏經洞（今編號第17窟）是1900年於<span class="wl">莫高窟</span>內偶然發現的一處密封窟室，內藏4世紀至11世紀（十六國至北宋）歷代文書、紙畫、絹畫、刺繡等文物5萬餘件，因遭列強考古學家大量取走而興起「敦煌學」——這批未經任何後世史家整理、訂正、篡改的原始材料，改寫了中國歷史、文學、宗教、科學幾乎所有學術領域的既有認識。本條目聚焦藏經洞文獻的發現、流散與學術意義；莫高窟作為建築雕塑壁畫藝術遺產的完整面貌，詳見<span class="wl">莫高窟</span>。</p>
+</section>
+<section id="s2"><h2>一、發現經過</h2>
+<p>1900年，在莫高窟居住的道士王圓籙為將部分已遭遺棄的洞窟改建為道觀而進行大規模清掃，於第16窟清除淤沙時偶然發現北側甬道壁上一處小門，開啟後即為長寬各2.6公尺、高3公尺的方形密室（今編號第17窟），內藏5萬餘件古代文書與藝術品，即「藏經洞」。王圓籙曾多次通報清政府、甚至上書慈禧太后，均石沉大海，最終導致這批文物在缺乏官方妥善保護的狀態下，逐一流散至西方考古學家手中。</p>
+</section>
+<section id="s3"><h2>二、藏經洞封閉原因：三種學界解釋</h2>
+<p>藏經洞為何被封存，學界至今未有定論，主要有三種解釋：</p>
+<ol><li><strong>躲避西夏戰亂說</strong>：公元1036年西夏李元昊佔領敦煌，當地人在恐慌中將大量文獻藏入洞內並封閉洞口以求保護。此說是最廣為流傳的版本，但也受到不少學者質疑——藏經洞內文物依千字文分門別類、整齊排列，文件外還以高級絲綢包裹（這批絲綢包裝本身現已被視為頂級藝術品，收藏於歐洲各大博物館），洞外並繪有壁畫精心掩飾封存，種種跡象都不像是為了躲避緊急戰亂而倉促為之</li><li><strong>末法時代準備說</strong>：藏經洞內文書明確記載最晚年代為1002年，早於1036年，故有學者推測其封閉時間應更早；當時中國北方（包括敦煌、遼、日本）普遍認為公元1052年是佛教「末法時代」降臨之年，遼朝多處佛教遺跡刻文可為佐證，因此藏經洞或是為迎接末法時代而預先妥善保存佛經</li><li><strong>寺廟圖書館庫房說</strong>：藏經洞內佛經大部分為殘本（缺頁不全），較主流的解釋認為藏經洞其實是某寺廟圖書館的庫房，僧人將待補全的殘缺經卷分門別類整理收藏於此</li></ol>
+<p>無論哪種解釋成立，學界的共識是：這批文獻異常珍貴，卻因流散各國而造成陳寅恪「敦煌者，吾國學術之傷心史也」的沉痛評語。</p>
+</section>
+<section id="s4"><h2>三、流散史：斯坦因、伯希和與各國收藏現況</h2>
+<p>藏經洞發現後迅速吸引西方考古學家與探險者聞風而至：</p>
+<ul><li><strong>1907年</strong>：英國考古學家馬爾克·奧萊爾·斯坦因取得王圓籙信任，以200兩銀兩購得24箱寫本及5箱其他藝術品；1914年再以500兩銀兩購得570段敦煌文獻，這些藏品大都捐贈給大英博物館及印度部分博物館</li><li><strong>1908年</strong>：法國漢學家伯希和在洞中揀選三星期，以600兩銀兩獲取逾1萬件堪稱菁華的敦煌文書，後大都入藏法國國家圖書館</li><li><strong>1909年</strong>：伯希和在北京向學者展示敦煌珍本，引起學界震動，清廷始下令清點運京，但沿途及押運官員本人皆有攫取散失，最終僅8757件入藏京師圖書館（今中國國家圖書館）</li><li>王圓籙私藏部分後續售予日本探險家吉川小一郎、橘瑞超；1914年俄羅斯佛學家奧爾登堡對已搬空的藏經洞再度挖掘，獲文物碎片逾萬件，現藏俄羅斯科學院東方學研究所</li></ul>
+<p>現存分佈概況：英國近6000件、法國約6000件、俄羅斯約12000件、日本約1萬件、中國國內約1萬5千件，另有部分散於世界各地私人藏家手中。</p>
+</section>
+<section id="s5"><h2>四、敦煌學的學術貢獻：具體案例</h2>
+<p>藏經洞文獻之所以被視為20世紀最重大的學術發現之一，陳寅恪曾言：「一時代之學術，必有其新材料與新問題」——用了敦煌文書這批新材料研究中國文化，才稱得上「入流」。具體貢獻包括：</p>
+<ul><li><strong>均田制實證</strong>：傳世史料（《二十四史》《資治通鑑》）對唐代均田制記載過於簡略，一度有學者懷疑均田制只是一紙空文、從未真正實行。敦煌文獻中大量戶籍資料詳細記載了具體人戶的受田、欠田情況，證實均田制確曾施行，只是各地依政府手中土地資源多寡而有落差（未受足額者即在文件上「打白條」記錄），一舉解開這樁學術懸案</li><li><strong>敦煌曲子詞</strong>：宋人所知最早的「詞」（如李白、白居易、溫庭筠所作）皆已是精緻的文人化作品，早期詞的粗糙原貌一直是文學史空白。敦煌文獻中發現上千首「敦煌曲子詞」，如《菩薩蠻》詞牌下與李白文人化版本截然不同的鄙俗直白版本（「枕前發盡千般願，要休且待青山爛」），一舉補上了從詩到詞演變過程中最關鍵的一段空白</li><li><strong>詩歌版本演化</strong>：李白《將進酒》名句「古來聖賢皆寂寞，唯有飲者留其名」，敦煌抄本作「古來聖賢皆死盡」——印證手抄時代並無強烈的「定本」「對錯」觀念，同一首詩隨作者本人反覆抄錄而屢有異文，也讓後人得以窺見李白形象中更為咬牙切齒、直白狠辣的一面</li><li><strong>音韻學與通俗文學</strong>：敦煌文獻中發現唐代陸法言《切韻》，解開中國音韻學史上諸多懸案；又發現大量「變文」（說唱文學底本），將中國通俗文學史研究向前大幅推進</li></ul>
+<p><strong>類比羅塞塔石碑</strong>：敦煌文獻對中國學術史的作用，常被類比為大英博物館鎮館之寶羅塞塔石碑（同一段文字以古埃及象形文、通俗文字、希臘文三種文字並列，成為解讀古埃及文明的關鍵鑰匙）——一份斷簡殘篇，往往足以推倒學術難題的第一張骨牌，引發連鎖性的重大突破。</p>
+</section>
+<section id="s6"><h2>五、普通文獻的價值：北京大學榮新江教授的案例</h2>
+<p>敦煌學專家榮新江在《滿世界尋找敦煌》中記述：20世紀50年代中國學者編纂的《敦煌資料》一書，曾被日本學者挑出300餘處錯誤——並非因為中國學者學養不足，而是當時條件所限，只能透過影印本、微縮膠片研究，日本學者則親赴倫敦、巴黎博物館查看原件。<strong>其中關鍵差異在於</strong>：敦煌文獻絕大多數是佛經，其中不少是唐代官府作廢公文（背面被和尚用來抄寫佛經、廢物利用），這些公文原件上往往寫有時間、地點等關鍵資訊，卻因和尚抄經時將這部分紙張裁去黏貼於文件內側而被遮蔽——查看原件、對光透視即可辨識，影印本卻完全看不出來。</p>
+<p>榮新江在《敦煌學十八講》中總結敦煌學的魅力：「敦煌藏經洞發現的敦煌文書，提供給我們一批從未經過任何史家整理、訂正甚至篡改過的原始材料……我們甚至可以從原始的文件，揭示出即使被掩蓋住的某些歷史真相。」——這使歷史學者得以擺脫舊史家既定框架的束縛，獨立根據原始材料重新審視歷史。</p>
+</section>
+<section id="s7"><h2>六、材料價值的相對性：從釋放家奴文書談起</h2>
+<p>藏經洞中編號 S.6537V 的一份文書，內容是一份釋放家奴為自由民的契約——文中先鋪陳一番因果修行的道理，再交代家奴「在義」服務50餘年、表現良好，主人「念其孝道」放其自由身，末尾更宣稱此舉功德無量、祈求佛祖保佑闔家無病無災。這份文書在當時不過是一份普通民間契約，毫無「重要性」可言；但隔了千年時光重讀，卻能清晰照見一個為富不仁、以偽善包裝殘忍（榨盡60餘歲老奴最後價值後棄之不顧）的大戶人家嘴臉，其歷史生動性遠超許多正史中的抽象記載。</p>
+<p>這一案例揭示了一項重要的方法論反思：<strong>「重要」與「不重要」的判斷從來是一時一地一人的立場</strong>，隨著時空坐標的變化，價值判斷的標準也隨之改變（例如今日學者研究蘇東坡，家用採購清單、詩詞草稿的史料價值，往往高於當年被視為重要的官方詔書、謄清定稿）。</p>
+</section>
+<section id="s8"><h2>七、中國史學傳統的雙面性：編纂與毀滅</h2>
+<p>中國素有發達的官修史書傳統（孔子刪定《春秋》、司馬遷《史記》、《二十四史》、三通），但這份驕傲的背面，是大量原始檔案在編纂過程中被視為「已無用處」而遭銷毀——明太祖修《元史》時燒毀了徐達繳獲的元代十三朝皇帝實錄原件；清代修《明史》時（乾隆48年）明實錄原件同樣被下令焚毀（今日所見明實錄，是清代官員為修史重新抄錄的一份，輾轉保存於台北故宮博物院）。相較之下，西方教堂常年完整保存數百年份的原始民間檔案（出生紙、王室令狀等），這種差異部分即源於中國編纂史學過於發達——「歷史編纂是什麼？他既是留存和珍藏其中的一部分，同時，也在依據自己的價值觀去銷毀、甚至是毀棄另外一部分」。</p>
+<p>正因如此，敦煌文獻的獨特價值，不僅在於保存了公認重要的文獻，更在於它<strong>意外保存了大量當時人視為「不重要」而隨手處置的普通文書</strong>（如上述官府廢棄公文），使這些原本注定被歷史編纂者的剪刀與爐火抹去的材料，逃過了800多年的時光，在1900年重見天日。</p>
+</section>
+<section id="s9"><h2>相關條目</h2>
+<ul><li><span class="wl">莫高窟</span> — 藏經洞所在的石窟建築群，建築雕塑壁畫藝術的完整面貌</li><li><span class="wl">玄奘</span> — 莫高窟壁畫描繪玄奘取經東返情景，敦煌文獻與唐代西行求法史的交會</li><li><span class="wl">大唐西域記</span> — 玄奘西行記載，與敦煌歷史地理研究的參照關係</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>羅振宇_敦煌(莫高窟)偉大在哪裡？</li><li>莫高窟 - 維基百科，自由的百科全書</li></ul>
+  <div>建立日期：2026-08-04 · 最後更新：2026-08-04</div>
+</footer>
+
+</div>
+</body>
+</html>

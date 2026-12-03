@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">佛學術語 · 公案</p>
+  <h1>公案</h1>
+  <p class="lede">問：狗子還有佛性也無？師曰：無。——《五燈會元》卷四，趙州</p>
+  <div class="tags"><span>公案</span><span>機緣</span><span>語錄</span><span>燈錄</span><span>景德傳燈錄</span><span>五燈會元</span><span>碧巖錄</span><span>無門關</span><span>頌古</span><span>評唱</span><span>看話禪</span><span>默照禪</span><span>趙州無字</span><span>臨濟</span><span>雲門</span><span>洞山</span><span>大慧宗杲</span><span>宏智正覺</span><span>五家七宗</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、從機緣到公案：處方怎麼變成教科書</a></li><li><a href="#s3">二、三家門風</a></li><li><a href="#s4">三、大慧與宏智：看話與默照</a></li><li><a href="#s5">四、禪宗為何能傳到今天</a></li><li><a href="#s6">五、離佛陀更近還是更遠</a></li><li><a href="#s7">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>字義</td><td>原指官府判案的案卷，借指禪門祖師接引學人的問答、言行記錄，供後人參究</td></tr><tr><td>前身</td><td>「機緣」——禪師與弟子之間一次性的現場碰撞</td></tr><tr><td>數量</td><td>俗稱「一千七百則公案」，是約數：《景德傳燈錄》（約1004年）列入家譜者約一千七百位，其中九百多位記有機緣問答</td></tr><tr><td>代表集子</td><td>《碧巖錄》（雪竇頌古百則＋圜悟評唱）、《無門關》（南宋，四十八則，第一則即趙州「無」字）</td></tr><tr><td>根本矛盾</td><td>號稱「不立文字」的傳統，靠最大的一堆文字活了下來</td></tr></tbody></table></div>
+</section>
+<section id="s2"><h2>一、從機緣到公案：處方怎麼變成教科書</h2>
+<h3>種子：馬祖的「為止小兒啼」</h3>
+<p>《五燈會元》卷三記：僧問馬祖「和尚為什麼說即心即佛？」師曰：「為止小兒啼。」曰：「啼止時如何？」師曰：「非心非佛。」——兩句話字面相反卻不矛盾：一帖給還在哭的人，一帖給已經不哭的人。<strong>這就是後來所有公案的種子</strong>：每一次問答本是一張一次性處方——這個人、這一刻、卡在這個地方，就下這一味藥；換一個人問同一句話，答案可能完全不同。當時稱這種現場碰撞為「<strong>機緣</strong>」。</p>
+<h3>四步演變</h3>
+<ol><li><strong>語錄</strong>：門人把師父說過的話記下來。</li><li><strong>燈錄</strong>：北宋初《景德傳燈錄》把過去七佛到當時的歷代禪師排成家譜；南宋《五燈會元》單部即五十多萬字。</li><li><strong>頌古</strong>：雲門宗雪竇重顯從古人機緣中挑出一百則，每則配一首頌，在文人圈極受歡迎。</li><li><strong>評唱</strong>：數十年後，臨濟宗楊岐派圜悟克勤以雪竇百頌授課，前加垂示、中加點評、後加評唱，學生整理成《<strong>碧巖錄</strong>》（圜悟之師即五祖法演）。</li></ol>
+<p>到此，一張一次性的處方被收進書裡、配上詩、加上註解，成了可以從頭讀到尾的教科書——教科書是好東西，但副作用是：<strong>人一旦有了標準答案，就不想自己出汗了。</strong></p>
+</section>
+<section id="s3"><h2>二、三家門風</h2>
+<p>晚唐至五代一百多年間，禪門先後長出溈仰、臨濟、曹洞、雲門、法眼五家，宋代臨濟再分黃龍、楊岐兩派，合稱「五家七宗」（宗派表詳見<a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E7%A6%AA%E5%AE%97.html" target="_top">禪宗</a>）。</p>
+<h3>臨濟：一喝如寶劍</h3>
+<p>臨濟義玄在黃檗門下三年未曾請益，經師兄催促去問「如何是佛法的大意」，三度問、三度被打。灰心欲去，黃檗遣他見大愚；大愚說：「黃檗與麼老婆心切，為汝得徹困，更來這裡問有過無過？」臨濟言下大悟。《臨濟錄》記四種喝：「有時一喝如金剛王寶劍，有時一喝如踞地金毛獅子，有時一喝如探竿影草，有時一喝不作一喝用。」上堂又說：「赤肉團上有一無位真人，常從汝等諸人面門出入，未證據者看看。」有僧問何為無位真人，臨濟下禪床揪住他「道！道！」，僧擬議，臨濟托開說「無位真人是什麼乾屎橛」——剛指給你看，你一琢磨就把它踩碎，不讓你把這四個字帶回家。</p>
+<h3>曹洞：一針一線</h3>
+<p>洞山良价與臨濟同時代，脾氣相反：開悟時無人打喝，只是過河低頭見水中自己的影子，留偈「我今獨自往，處處得逢渠。渠今正是我，我今不是渠」——像照鏡子：鏡中人就是你，你卻不是鏡中人。後世發展成曹洞宗精密的說法。<strong>臨濟是一刀下去，曹洞是一針一線。</strong></p>
+<h3>雲門：一字關</h3>
+<p>雲門文偃常以一字答大問題（「如何是正法眼？」「普。」），後人稱「雲門一字關」（是後人總結，不一定是雲門自語）。又上堂：「十五日以前事，不問汝；十五日以後，道將一句來。」無人能答，自代云：「<strong>日日是好日</strong>。」——它不是祝福，是一個無人答得出的問題底下的答案。</p>
+<h3>法演評五家與「光影邊事」</h3>
+<p>五祖法演被問各家門風，答：臨濟「五逆聞雷」、雲門「紅旗閃爍」、曹洞「馱書不到家」、溈仰「斷碑橫古路」（《五燈會元》卷十九）。另一位禪師點完五家後補一句：「然五家宗派，門庭施設則不無，直饒辨得悉皆分明，猶是光影邊事。」（卷十八）</p>
+</section>
+<section id="s4"><h2>三、大慧與宏智：看話與默照</h2>
+<h3>大慧宗杲：用腦子理解出來的不算</h3>
+<p>大慧年輕時讀遍語錄、對答不輸，早年老師湛堂卻說他的病在「意識領解」——全是用腦子理解出來的。後在圜悟門下前後際斷，圜悟仍說他「死了還沒活過來」，又半年才印可。正因吃過這苦，他最看不慣年輕僧人背《碧巖錄》裡的好句子去應付問答。相傳<strong>大慧焚《碧巖錄》</strong>，此說見於其身後一百多年元代重刊本序文，焚與不焚、焚了多少已難確定；寫序者反說圜悟編書、大慧燒書，用心是一樣的。</p>
+<p>大慧的教法：手持竹篦問「喚作竹篦則觸，不喚作竹篦則背，不得下語，不得無語，速道速道」。最常給學生的功課就是趙州「無」字——不去想趙州為何說無、不查書、不解釋，吃飯走路都把「無」字拎著，把一切聰明耗死在這個字上，讓疑團越積越大直到炸開。這就是「<strong>看話禪</strong>」（參話頭）。繞一大圈，傳說燒了公案書的人，手裡的武器仍是一則公案——<strong>他反對的不是公案，是把公案當標準答案</strong>。</p>
+<h3>宏智正覺：默照，像一面鏡子</h3>
+<p>同時代曹洞宗的宏智正覺教人靜下來如鏡子默默照、靜中仍清清楚楚，稱「<strong>默照禪</strong>」。大慧斥之甚厲（說默照者終年坐在鬼窟裡）。講者比較兩者風險：看話的風險是話頭本身變成新執著（抓「無」字比抓錢還緊）；默照的風險是以為安住、其實昏沉。「刻意」不能一刀切——剛學游泳的人划水總是刻意的；真正的問題是有沒有發現自己抓住了什麼、肯不肯鬆。</p>
+<p>然而宏智臨終，卻寫信請住在育王山的大慧主持後事，留偈「夢幻空花，六十七年。白鳥煙沒，秋水連天」，擲筆而逝（《五燈會元》卷十四）。門庭之爭可以吵得很兇，人與人之間卻可以這樣信得過——正應了「光影邊事」。</p>
+</section>
+<section id="s5"><h2>四、禪宗為何能傳到今天</h2>
+<p>講者歸納三點：</p>
+<ol><li><strong>一起勞作</strong>：百丈「一日不作，一日不食」（見<span class="wl">百丈懷海</span>），讓寺院日常多一份自立本事；唐後期滅佛時，依賴經典講習與大寺產的宗派元氣大傷。</li><li><strong>師徒當面傳習</strong>：大劫之後只要人在，就能在別處重新發芽。</li><li><strong>最反直覺的一點</strong>：把一樣本來不能傳授的東西，做成了一套可以傳授的方法——公案、《碧巖錄》、《無門關》，讓身邊沒有臨濟那樣老師的普通年輕僧人，也有一個下手處。</li></ol>
+</section>
+<section id="s6"><h2>五、離佛陀更近還是更遠</h2>
+<ul><li><strong>近</strong>：把覺醒從經論、學問、儀式拉回眼前「這個人，這一刻」——臨濟「無位真人就在你的面門出入」。</li><li><strong>遠</strong>：機緣變考題、處方變題庫、門風變家譜，連打破執著的「無」字也可能變成新執著。兩件事同時發生在同一堆文字裡。</li></ul>
+</section>
+<section id="s7"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E7%A6%AA%E5%AE%97.html" target="_top">禪宗</a> — 五宗七派、默照與話頭禪、不立文字的考古</li><li><span class="wl">馬祖道一</span>、<span class="wl">百丈懷海</span> — 機緣與叢林制度</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E9%96%8B%E6%82%9F.html" target="_top">開悟</a> — 賈題韜論公案為「超邏輯的邏輯」</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>王利杰_臨濟與趙州_禪宗為何傳到今天_逐字稿整理</li><li>王利杰_不立文字的禪宗，是被文字立起來的？</li></ul>
+  <div>建立日期：2026-11-26 · 最後更新：2026-11-26</div>
+</footer>
+
+</div>
+</body>
+</html>

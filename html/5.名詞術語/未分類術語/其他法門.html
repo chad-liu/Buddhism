@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>其他法門</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">佛學術語 · 其他法門</p>
+  <h1>其他法門</h1>
+  <p class="lede">大乘佛法，是依「經藏」，及傳說的「本生」「譬喻」「因緣」等而發展起來的；有關僧制的「律藏」，對於初期大乘，關係是極為輕微的。<br>——印順，《初期大乘佛教之起源與開展》第十四章</p>
+  <div class="tags"><span>密迹金剛力士經</span><span>海龍王經</span><span>十善業道</span><span>寶積經</span><span>惡取空</span><span>法華經</span><span>開權顯實</span><span>開跡顯本</span><span>大乘戒定慧</span><span>金剛句</span><span>字門陀羅尼</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、鬼國與龍宮：五部同構經典</a></li><li><a href="#s3">二、《寶積經》：不著空見、兼通聲聞</a></li><li><a href="#s4">三、《法華經》：開權顯實、開跡顯本</a></li><li><a href="#s5">四、大乘戒學：十善為根本、僧制的鬆與緊</a></li><li><a href="#s6">五、大乘定學：從坐禪到三昧</a></li><li><a href="#s7">六、大乘慧學：從聞思修到金剛句</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>章節出處</td><td>印順《<span class="wl">初期大乘佛教之起源與開展</span>》第十四章〈其他法門〉——收攏前幾章未涵蓋的重要初期大乘支流與通貫議題</td></tr><tr><td>涵蓋範圍</td><td>鬼國與龍宮五部經／《寶積經》對惡取空的糾偏／《法華經》的開權顯實與開跡顯本／初期大乘的戒、定、慧三學通論</td></tr></tbody></table></div>
+<p>本章與前幾章按「法門」分類的方式略有不同，最後兩節（戒、定、慧）是印順對初期大乘<strong>修學實踐</strong>的通貫整理，補足了前面各章偏重義理與文獻考證的空缺。</p>
+</section>
+<section id="s2"><h2>一、鬼國與龍宮：五部同構經典</h2>
+<p>印順將五部以鬼類、畜類（八部眾）菩薩為主體、組織形式相同的經典歸為一類：《密迹金剛力士經》（曠野城密迹宮）、《大樹緊那羅王所問經》（香山緊那羅王宮）、《海龍王經》（娑伽羅龍王宮）、《弘道廣顯三昧經》（阿耨達龍王宮）、《超日明三昧經》（日天王宮）——每部經都分三會，中間佛受請前往非人世界應供。</p>
+<p><strong>八部眾</strong>（天、龍、夜叉、乾闥婆、阿修羅、迦樓羅、緊那羅、摩睺羅伽）是低階天神，也是高階的鬼與畜生，有神力與享受，但仍受貪瞋癡束縛。這五部經共同的教學核心是<strong>十善業道</strong>：透過斷十惡、行十善，讓鬼、畜眾生淨化人性乃至佛性——「十善之德，具足十力、四無所畏，成諸佛法」，十善被定位為人天乃至佛道共同的根本（與《華嚴經．十地品》離垢地「十善為一切善法因」的說法相合，見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%8F%AF%E5%9A%B4%E6%B3%95%E9%96%80.html" target="_top">華嚴法門</a>）。</p>
+<p><strong>業由心造的先聲</strong>：《海龍王經》與《超日明三昧經》都以「畫師作畫」為喻，說明善惡業報、乃至一切世間形貌「皆自從心而已獲之」——印順指出，這是「三界所有唯是一心」（〈十地品〉一心緣起）的又一表述來源，透過如幻如化的業感緣起說，為後起的唯心（識）論提供了重要的思想準備。</p>
+</section>
+<section id="s3"><h2>二、《寶積經》：不著空見、兼通聲聞</h2>
+<h3>古寶積經的版本考證</h3>
+<p>現存《大寶積經》第四十三會〈普明菩薩會〉的原始形態，最早由支婁迦讖譯出（《遺日摩尼寶經》，西元179年前），是佛為大迦葉說菩薩正行與聲聞正道並重的重要早期經典，受到龍樹《大智度論》與瑜伽行派（《瑜伽師地論．攝決擇分》、世親《大寶積經論》）的高度重視。</p>
+<h3>「寧起我見，不起空見」的著名教證</h3>
+<p>本經最著名的一段（〈普明菩薩會〉）：「非無人故名曰為空，但空自空……當依於空，莫依於人！若以得空便依於空，是於佛法則為退墮。……寧起我見積若須彌，非以空見起增上慢。」印順指出，<strong>這是站內首次處理「惡取空」議題的原典級直接證據</strong>：性空不是由觀察、破斥而成立的結論，而是「法性自空」——一旦把「空」當成可以執取、依止的見解本身，就已經違背了空義。這段經文為龍樹《中論》「大聖說空法，為離諸見故，若復見有空，諸佛所不化」提供了直接的經證來源，中觀與瑜伽兩系後學都反覆引用這段話來評斥「惡取空」者。</p>
+<p>印順並指出，本經傳出於西元150年前，可見<strong>大乘空義昂揚的極早期，就已經出現了執空成見的流弊</strong>，須要正面糾偏。</p>
+<h3>兩部佐證經典：對治空見流弊</h3>
+<ul><li><strong>《慧印三昧經》</strong>（支謙譯，西元250年前）：批評末世比丘「口但說空，住在有中」——自稱知空，其實不知空為何物，仍執著於有相之中</li><li><strong>《濟諸方等學經》</strong>（竺法護譯，西元300年前，佛為彌勒說）：明確批評「大乘學者輕毀聲聞、辟支佛經典」「般若學者輕毀其餘經典」的兩種偏執，指出這類誹謗三寶的行為將導致墮地獄的果報，主張大乘行者應遍學一切法門，不應獨尊般若而輕蔑其餘</li></ul>
+<p>印順指出，這兩部經與《寶積經》共同代表了「學菩薩而尊聲聞」「尊重空義而不廢事行」的立場，是<strong>未來中觀與瑜伽兩大論師系統共同秉承的方針</strong>——這解釋了為何空有兩輪的後期論師，儘管義理立場分歧，卻同樣被推崇為「大乘正軌」。</p>
+</section>
+<section id="s4"><h2>三、《法華經》：開權顯實、開跡顯本</h2>
+<h3>版本考證：兩處後起段落</h3>
+<p>比對竺法護《正法華經》、鳩摩羅什《妙法蓮華經》、闍那崛多《添品妙法蓮華經》三譯，印順指出兩處明確的後加痕跡：</p>
+<ol><li><strong>〈提婆達多品〉</strong>：羅什原譯本沒有這一品，是後來才從西域補譯進來的（約西元三世紀初編入）——插入後打斷了〈見寶塔品〉末「如來付囑弘揚」與〈勸持品〉初「藥王菩薩等立願弘揚」之間原本一氣呵成的文義</li><li><strong>〈囑累品〉</strong>：位置在經文中段（〈如來神力品〉之後），而非全經末尾——印順比照「下品般若」囑累後又續編「中品般若」的先例，說明這是《法華經》續編部分（〈藥王菩薩本事品〉等六品）插入的痕跡</li></ol>
+<h3>開權顯實：一佛乘與二乘授記</h3>
+<p>《法華經》宣說「無二亦無三」的一佛乘，聲聞、緣覺果證都只是方便說。印順將此放入初期大乘思想史的脈絡中理解：釋尊教弟子證阿羅漢，自己卻修菩薩道成佛，這一落差引發的困惑（「我等同入法性，云何如來以小乘法而見濟度」），正是《法華經》要解決的核心問題——聲聞緣覺的修證是佛乘的「預修」，方便說二乘是為了先讓根鈍眾生得到「涅槃一日之價」的休息，最終仍引入佛慧。印順指出，「阿羅漢入涅槃其實只是禪定境界的暫時休息，命不離身」這一說法（見《無極寶三昧經》），是後期大乘「意成身」「變易生死」說的前奏。</p>
+<h3>繫珠喻的精確意涵：不是「本有佛性」</h3>
+<p>印順特別重要的一項辨正：後世常將「衣裡明珠」比喻解讀為「二乘本有佛性」，但依經文本義，寶珠所喻的是<strong>過去世釋迦菩薩教化五百羅漢時所植下、後來一時忘失的「一切智願」</strong>（即菩提心種子）——「佛種從緣起」，是<strong>從善知識勸發之緣而起的</strong>，並非眾生本自具足的形上本體。印順指出：「這那裡是本有『佛性』？」明確與後期如來藏系「一切眾生本有佛性」的讀法區分開來——這一辨正修正了<span class="wl">法華經</span>條目中「衣珠喻＝如來藏思想具體化」的通行理解，說明《法華經》原本的思想仍立足於「一切法無性，故從緣起」的般若畢竟空義，而非後起的真常本體論。</p>
+<h3>開跡顯本：多寶佛塔與久遠實成</h3>
+<p>多寶佛塔涌現空中為《法華》說法作證，印順考證此一情節在事相上淵源於大迦葉「涌身虛空」的傳說；釋迦分身十方諸佛、壽命久遠實成的敘述，與<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%8F%AF%E5%9A%B4%E6%B3%95%E9%96%80.html" target="_top">華嚴法門</a>毘盧遮那佛「一即一切」的表述路數不同——《法華》直接訴諸壽命與分身數量的極致誇張，來表達佛「常住不滅」的真實。印順強調，這一切最終仍指向「佛涅槃後，佛弟子心中的永恒懷念」這條貫穿全書的總線索：「一心欲見佛，不自惜身命……佛是可以見到的」。</p>
+<h3>對聲聞道的兩種立場對比</h3>
+<p>印順以《寶積》（重事實，肯認聲聞道，從三學要義解說「實行沙門」）與《法華》（重理想，判聲聞為方便、終須迴入一佛乘）作結，指出這兩種立場的並存與張力，將在後世「一性皆成」（天台、華嚴一乘家）與「五性各別」（法相三乘家）的判教論諍中進一步展開（見<span class="wl">部派佛教</span>「小乘與大乘」相關討論）。</p>
+</section>
+<section id="s5"><h2>四、大乘戒學：十善為根本、僧制的鬆與緊</h2>
+<h3>十善作為菩薩戒的理由</h3>
+<p>印順反駁「十善戒＝在家菩薩戒」的簡化理解：十善（身語意三業清淨）在《阿含經》「三清淨」「四清淨」（含命清淨）架構中，本來就<strong>通於出家與在家</strong>——十善的「離欲邪行」古譯也作「離非梵行」，正是出家戒的表述方式。《六度集經》所述菩薩「戒波羅蜜」的核心正是十惡加五逆、盜用塔物、誹謗三寶等重罪，適用於通於在家出家、有佛無佛時代的菩薩「本生」原型。第五章對戒學三階段（四清淨→戒具足→戒成就）的完整考證，及對平川彰「十善為尸波羅蜜多因而重視在家意義」論點的正面駁論，詳見 <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%B3%95%E4%B9%8B%E6%96%BD%E8%A8%AD%E8%88%87%E7%99%BC%E5%B1%95%E8%B6%A8%E5%8B%A2.html" target="_top">法之施設與發展趨勢</a>。</p>
+<h3>出家菩薩戒法的三階段演變</h3>
+<p>印順考證，初期出家菩薩比丘經歷了一個從<strong>鬆到緊</strong>的具體歷史過程：</p>
+<ol><li><strong>早期</strong>：以四清淨（身語意命清淨）、四聖種（衣食住藥知足）、八正道正業正語正命為戒，不強調「二百五十戒」波羅提木叉律儀——這正是釋尊成道十二年（或二十年）內、尚未制立學處以前的早期比丘生活形態，並非「小乘教理」</li><li><strong>過渡期</strong>（竺法護譯經時代，約西元三世紀初）：《諸佛要集經》《海龍王經》《慧上菩薩問大善權經》已明文記載菩薩比丘「受具足戒」「安住波羅提木叉律儀」</li><li><strong>龍樹的未竟嘗試</strong>：《龍樹菩薩傳》記載龍樹曾設想「立師教戒，更造衣服」，欲使菩薩僧完全獨立於聲聞比丘僧之外，但<strong>這一構想始終未能成為事實</strong>——終龍樹之世，出家菩薩仍「總說在比丘、比丘尼中」</li></ol>
+<p>印順將這一演變類比於「原始佛教從『佛法』移向僧伽『佛教』」的先例：早期菩薩比丘不重律制的階段，適合小規模、精進修證的初興期；但要達成大乘佛法的永久宏傳，終究要回歸波羅提木叉律儀的組織基礎，只是在實行上加以通變。</p>
+<h3>不說他人過失：獨特的菩薩倫理</h3>
+<p>印順從多部經（《遺日摩尼寶經》《須真天子經》《持心梵天所問經》等）中歸納出初期菩薩比丘的一項共同倫理特徵：<strong>見他人有無犯戒過失，一概不舉發、不評論</strong>——這與聲聞律制「見罪舉罪」以維護僧團清淨的原則正相反。印順推測，這可能與部派佛教因舉罪而引發的紛諍史（如拘舍彌大諍）有關，反映菩薩比丘對僧團事相糾紛的疏離態度，與文殊「不守安居制」等不拘小節的作風（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%96%87%E6%AE%8A%E5%B8%AB%E5%88%A9%E6%B3%95%E9%96%80.html" target="_top">文殊師利法門</a>）屬於同一精神脈絡。</p>
+</section>
+<section id="s6"><h2>五、大乘定學：從坐禪到三昧</h2>
+<h3>禪波羅蜜的通說內容</h3>
+<p>「六度」中的禪波羅蜜，內容主要繼承部派佛教固有的<strong>四禪、四無量心、四無色定</strong>，並無特別的大乘新意；差異在於修習時須與菩提心、大悲心、方便、般若無所得相應（「以應薩婆若心，自以方便入諸禪，不隨禪生」），而非禪定本身的內容。</p>
+<h3>三昧成為大乘定學的主流名稱</h3>
+<p>印順指出，大乘經真正富有特色的定學術語是「<strong>三昧</strong>」（samādhi），並列舉近三十部以三昧為名的初期漢譯經典（《首楞嚴三昧經》《般舟三昧經》《月燈三昧經》等），顯示三昧法門在大乘經中占有的核心地位。三昧多依觀慧內容立名（如空、無相、無願三三昧），大乘經中甚至出現「無量阿僧祇三昧門」的說法——因為一切法皆可作為悟入的方便，三昧的數量在理論上是無限的。</p>
+<h3>行住坐皆定：不偏於靜坐的修行特色</h3>
+<p>印順特別指出大乘三昧行與聲聞禪行的一項重要差異：聲聞禪行以<strong>坐禪</strong>為主（入定時五識不起）；大乘三昧行者（尤其般舟三昧修習者）強調<strong>行、住、坐三威儀中修行而不睡眠</strong>（《賢劫三昧經》「修三品：一經行，二住立，三坐定」），此說源出〈龍相應頌〉讚佛「龍行止俱定，坐定臥亦定，龍一切時定」。維摩詰呵責舍利弗宴坐「不起滅定而現諸威儀，是為宴坐」，正是這一動靜一如禪法傳統的著名表述（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%96%87%E6%AE%8A%E5%B8%AB%E5%88%A9%E6%B3%95%E9%96%80.html" target="_top">文殊師利法門</a>），也解釋了大眾部「在等引位有發語言」（定中能言）這一異於上座部禪法主流的立場（見<span class="wl">部派佛教</span>）。</p>
+</section>
+<section id="s7"><h2>六、大乘慧學：從聞思修到金剛句</h2>
+<h3>大乘的「四依」新詮</h3>
+<p>「依義不依語，依智不依識，依了義經不依不了義經，依法不依人」——印順指出，這一原本通於聲聞的聞思修抉擇準則，在大乘經中被賦予了<strong>專屬大乘的內容</strong>：「依義」指依文字不能宣說的實義；「依智」指依不取相的無分別智；「依了義」指依平等、空、無生的了義教；「依法」指依法界平等——外殼相同而內涵已徹底大乘化。</p>
+<h3>善巧法門的類集：七至九善巧比較</h3>
+<p>印順比對八部經典所說的「善巧」法門系列（陰、界、入、緣起、諦、道品、三世、諸乘、有為無為等），製成對照表，顯示這是原始結集相應教（陰界入緣起諦）在大乘經中的系統化擴充——般若的「一無所得」與「遍學一切法」是同一件事的兩面：了達一切法不可得，反而能通達一切法門的內容。</p>
+<h3>字門陀羅尼與金剛句：秘密大乘的前奏</h3>
+<p>四十二字門（見<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E6%B3%95%E9%96%80.html" target="_top">般若波羅蜜法門</a>）在多部經典中被摘取為十六字、八字等簡化陀羅尼，並發展出「金剛句」「印句」「法門句」等固定表述套語（如「空印句」「無相印句」「本際印句」），用以概括甚深法相。印順指出，這些名相原本內容一致，只是名稱不同（門是能入義，印是顯義，金剛是不可壞義，句是「足跡」義），但<strong>這一「字門、陀羅尼、印、種子」逐漸融合統一的傾向，正是「秘密大乘」的前奏</strong>（呼應<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%8F%AF%E5%9A%B4%E6%B3%95%E9%96%80.html" target="_top">華嚴法門</a>執金剛神演變為密教普賢的觀察，以及<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%B7%A8%E5%9C%9F%E8%88%87%E5%BF%B5%E4%BD%9B%E6%B3%95%E9%96%80.html" target="_top">淨土與念佛法門</a>念佛觀相導向天慢說的線索）。</p>
+<h3>重要方法論收束：「文殊法門」的表詮語句只是「隨宜」，非了義</h3>
+<p>本章末尾提供了一項極具總結性的方法論澄清：印順依《思益梵天所問經》「佛以五力說法」（言說、隨宜、方便、示理趣、大悲）的架構，明確指出<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%96%87%E6%AE%8A%E5%B8%AB%E5%88%A9%E6%B3%95%E9%96%80.html" target="_top">文殊師利法門</a>那些「貪欲是實際」「生死是涅槃」等<strong>表詮式（正面肯定）的悖論語句，屬於「隨宜」——是對特定聽眾的方便說法，目的是「令眾生捨增上慢」，並非究竟了義</strong>。印順特別提醒：「表詮的肯定說，如認為『密意』，經過解說，可以會通而無礙於佛法；如傾向於表詮，作為積極的（妙有、顯德）說明，一般化起來（這是『隨宜』，是不應該一般化的），那就要面目一新了！」——這是對後期大乘（尤其真常唯心系）將文殊式悖論語句直接實體化、本體化傾向的一項預警，也是印順「性空為了義、真常為方便」判教立場在文獻證據上的具體落實。</p>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><span class="wl">法華經</span> — 本文對繫珠喻、多寶佛塔等情節提供的文獻學與思想史脈絡，可與該條目的哲學義理介紹互相參照校正</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E6%B3%95%E9%96%80.html" target="_top">般若波羅蜜法門</a> — 三解脫門、甚深法相諸名，是本章金剛句、法門句的直接源頭</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E6%96%87%E6%AE%8A%E5%B8%AB%E5%88%A9%E6%B3%95%E9%96%80.html" target="_top">文殊師利法門</a> — 本章末尾對文殊法門「隨宜」性質的方法論定位，是理解該法門悖論語句的關鍵框架</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E8%8F%AF%E5%9A%B4%E6%B3%95%E9%96%80.html" target="_top">華嚴法門</a> — 字門陀羅尼發展為秘密大乘前奏的觀察，與執金剛神／普賢菩薩的線索相呼應</li><li><span class="wl">部派佛教</span> — 大眾部「等引位有發語言」與大乘「行住坐皆定」禪法傳統的關聯</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%85%AD%E5%BA%A6.html" target="_top">六度</a> — 禪波羅蜜、戒波羅蜜的通說內容</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%A4%A7%E4%B9%98%E7%B6%93%E4%B9%8B%E5%BA%8F%E6%9B%B2.html" target="_top">大乘經之序曲</a> — 「懺悔法門」與本章「不著空見」議題同屬印順對初期大乘內部偏差的糾正性考證</li><li><span class="wl">初期大乘佛教之起源與開展</span> — 本文所屬章節的總覽條目</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%88%9D%E6%9C%9F%E5%A4%A7%E4%B9%98%E7%B6%93%E4%B9%8B%E6%B5%81%E5%B8%83%E8%88%87%E6%96%B9%E4%BE%BF%E9%81%93.html" target="_top">初期大乘經之流布與方便道</a> — 印順考證（《印度佛教思想史》第三章）：《法華經》「我成佛已來甚大久遠」與《華嚴經》《首楞嚴三昧經》如來壽量三種表述的比較</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>18_第十四章　其他法門</li></ul>
+  <div>建立日期：2026-07-29 · 最後更新：2026-07-29</div>
+</footer>
+
+</div>
+</body>
+</html>

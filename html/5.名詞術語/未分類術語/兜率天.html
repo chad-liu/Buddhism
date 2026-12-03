@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>兜率天</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Tuṣita</p>
+  <h1>兜率天</h1>
+  <p class="lede">「其他五層都在享樂，只有這一層有人在講課，有人在聽課。」</p>
+  <div class="tags"><span>兜率天</span><span>Tuṣita</span><span>欲界六天</span><span>天人五衰</span><span>知足</span><span>彌勒</span><span>內院</span><span>外院</span><span>波旬</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一句話定位</a></li><li><a href="#s2">一、欲界六天：從粗重慾望到自動化享樂</a></li><li><a href="#s3">二、天人五衰：福報耗盡的殘忍劇本</a></li><li><a href="#s4">三、兜率天為何不同：知足的內院</a></li><li><a href="#s5">四、三個天界角色的隱喻：第四天、波旬、兜率天</a></li><li><a href="#s6">五、教室終究不是考場</a></li><li><a href="#s7">相關條目</a></li></ol></nav>
+
+
+<section id="s1"><h2>一句話定位</h2>
+<p>兜率天（梵語 Tuṣita，意譯「知足天」）是佛教欲界六天中的第四層，站內既有的<span class="wl">彌勒</span>、<a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%BD%8C%E9%99%80%E4%BF%A1%E4%BB%B0%E8%88%87%E5%BD%8C%E5%8B%92%E4%BF%A1%E4%BB%B0.html" target="_top">彌陀信仰與彌勒信仰</a>兩篇條目已對其「內院／外眾」結構、無著上升受學傳說、中國高僧（道安、玄奘、窺基）發願往生等內容有深入處理，<strong>本文聚焦這兩篇既有條目尚未觸及的部分</strong>：欲界六天的完整結構與「慾望自動化」框架、天人五衰、以及兜率天為何是「六層天堂裡唯一還在上課的一層」這一修行方法論意義上的獨特定位。</p>
+</section>
+<section id="s2"><h2>一、欲界六天：從粗重慾望到自動化享樂</h2>
+<p>佛教宇宙觀中欲界有六層天，由下而上：四天王天、忉利天、夜摩天、兜率天、化樂天、他化自在天。六層的共同點是天人皆仍有慾望，但慾望的粗細程度隨樓層升高而遞減：</p>
+<div class="tbl"><table><thead><tr><th>層級</th><th>滿足慾望的方式</th></tr></thead><tbody><tr><td>四天王天</td><td>與人間類似，需要肉身接觸</td></tr><tr><td>忉利天（帝釋天所居）</td><td>較前者輕微</td></tr><tr><td>夜摩天</td><td>拉手即可滿足</td></tr><tr><td><strong>兜率天</strong></td><td>對視一眼即滿足；亦可自心念一動變化出所欲之物</td></tr><tr><td>化樂天</td><td>心念一動即能變化出想要的一切</td></tr><tr><td>他化自在天（<span class="wl">波旬</span>所居）</td><td>連自己動念都不需要，直接享用他人變化出的快樂</td></tr></tbody></table></div>
+<p>最底二層（四天王天、忉利天）在須彌山上，屬「地居天」；夜摩天以上四層懸於虛空，屬「空居天」，越往上慾望越稀薄精緻。這套遞增的自動化，看似層級越高越好，卻藏著一個關鍵陷阱：<strong>越不費力的快樂，越讓人無法覺醒</strong>——人通常在碰壁、痛苦、預期與現實出現落差時才會開始反思生命；天堂恰恰是一個「預測永遠正確」的地方，想要什麼就有什麼，沒有落差、沒有更新的信號，一個永遠不出錯的系統，也就是一個永遠不進步的系統。人間雖苦，但苦本身是覺醒的催化劑；天界雖樂，樂本身卻是沉睡的麻醉劑。</p>
+<p>若以唯識學的種子理論解讀：天界的快樂，本質是在<strong>消耗</strong>過去積累的善業種子——每享受一分快樂，對應的善業種子便減少一分，卻幾乎不會在享樂過程中種下新的善業種子，更遑論解脫的種子。</p>
+</section>
+<section id="s3"><h2>二、天人五衰：福報耗盡的殘忍劇本</h2>
+<p>經典描述天人福報將盡時會出現五種徵兆，稱「<strong>天人五衰</strong>」：</p>
+<ol><li><strong>頭上花冠開始枯萎</strong>——天人平時所戴之花永遠鮮豔不敗，花謝即是信號</li><li><strong>天衣開始髒污</strong>——天衣本應自潔無塵，突然沾灰</li><li><strong>腋下開始出汗</strong>——天人身體本無汗液，出汗意味著這具身體的神聖性正在剝落</li><li><strong>身體開始發臭</strong>——天人平時自帶香氣，臭味出現意味著人間業力開始牽引</li><li><strong>坐立不安</strong>——再也無法安住於自己的寶座</li></ol>
+<p>天人五衰出現時，天人已能預見自己即將墮落到哪一道，卻完全無力改變，因為在天界的漫長歲月裡，一顆新的善業種子都未曾種下——這被視為六道輪迴裡最殘忍的劇本：不是地獄之火最痛，而是天堂花謝最痛，因為地獄眾生從未享受過好日子、沒有對比落差；天人卻是在經歷極致快樂後突然墜落，那種反差才是真正的痛。</p>
+</section>
+<section id="s4"><h2>三、兜率天為何不同：知足的內院</h2>
+<p>兜率天雖仍在欲界之中、天人仍享五欲之樂，卻擁有整個欲界其他五層都沒有的東西——一座<strong>內院</strong>。梵文 Tuṣita 意為「<strong>知足</strong>」，是欲界六天中唯一以「內在狀態」而非「享受方式與程度」命名的一層——知足不是不想要了，而是清楚知道「到這裡就夠了」；在一個所有人都在追求更精緻快樂的系統裡，知足本身就是一種清醒。</p>
+<p>兜率天分<strong>外院</strong>與<strong>內院</strong>：外院與其他天界相近，天女以五欲引誘天人心智，多數天人沉迷其中；內院則是「一生補處菩薩」（下一位即將成佛的候選人，此世即為<span class="wl">彌勒</span>）的居所，晝夜恆說法。兜率天位居欲界六天中間偏上的位置並非偶然——比它低的天慾望太粗、干擾太大；比它高的天快樂太精緻自動化、修行動力趨近於零；唯有兜率天恰好落在「有足夠福報不必為生存掙扎，又因知足底色而不至沉溺」的平衡點上。</p>
+<p>（無著菩薩夜昇兜率、於彌勒座前受學《瑜伽師地論》的完整傳說，以及道安、玄奘、窺基等中國高僧發願往生兜率內院的歷史脈絡，站內<span class="wl">彌勒</span>條目已有詳盡整理，此處不重複。）</p>
+</section>
+<section id="s5"><h2>四、三個天界角色的隱喻：第四天、波旬、兜率天</h2>
+<p>若將兜率天與欲界最高層的<span class="wl">波旬</span>（他化自在天主）並置對照，可見三種面對福報的不同姿態：<strong>善業做到極致所能到達的頂點</strong>，代表福報正在被單純消費；<strong>波旬</strong>以最精緻的快樂考驗修行者是否真正看破，代表福報被轉化為「稅收」式的試煉；<strong>兜率天</strong>則代表第三種可能——在天界的舒適區裡，主動選擇保持學習與覺察，福報被當作「投資」而非單純消費或被課稅的對象。三者共同構成欲界頂層對「福報與覺醒關係」的三種示範。</p>
+</section>
+<section id="s6"><h2>五、教室終究不是考場</h2>
+<p>兜率天內院是欲界唯一仍在進行系統教學的道場，但它終究還在欲界之內，彌勒終究還未成佛——仍在等待人間因緣成熟、等待下生的時機；一個仍在等待的狀態，終究是未完成的狀態。佛陀本人即是從兜率天下生人間，經歷苦行與動搖，最終在菩提樹下、在真實的泥土與真實的痛苦中覺醒的——他沒有在兜率天的教室裡覺醒。天界是獎賞，但獎賞終會用完；地獄是懲罰，但懲罰也會結束；唯有人間苦樂參半，才是唯一能真正覺醒的考場。兜率天內院所做的事，本質上是在天堂裡盡可能模擬人間的學習條件——但要真正「畢業」，終究得下到人間來：<strong>教室再好，終究不是考場</strong>。</p>
+</section>
+<section id="s7"><h2>相關條目</h2>
+<ul><li><span class="wl">彌勒</span> — 兜率天內院居主、無著受學傳說、中國高僧發願往生的完整歷史脈絡</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%BD%8C%E9%99%80%E4%BF%A1%E4%BB%B0%E8%88%87%E5%BD%8C%E5%8B%92%E4%BF%A1%E4%BB%B0.html" target="_top">彌陀信仰與彌勒信仰</a> — 兜率上生信仰與彌陀信仰的系統性對比（自動扶梯 vs 爬樓的比喻）</li><li><span class="wl">波旬</span> — 他化自在天主，欲界最高層的慾望考驗者，與兜率天構成福報觀的對照組</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 阿賴耶識種子理論，天界享樂消耗善業種子的義理背景</li><li><span class="wl">瑜伽師地論</span> — 傳說無著於兜率天內院受學此論的原典依據</li><li><span class="wl">無著</span> — 夜昇兜率、白晝講宣妙理的傳說主角</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>王利杰_兜率天_六層天堂裡唯一的學校</li></ul>
+  <div>建立日期：2026-08-03 · 最後更新：2026-08-03</div>
+</footer>
+
+</div>
+</body>
+</html>

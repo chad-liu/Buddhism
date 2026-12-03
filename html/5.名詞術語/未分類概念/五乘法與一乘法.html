@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五乘法與一乘法</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Pañca-yāna &amp; Eka-yāna · 人天聲緣菩薩與一佛乘</p>
+  <h1>五乘法與一乘法</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>五乘法</span><span>一乘法</span><span>三皈依</span><span>人乘</span><span>天乘</span><span>聲聞乘</span><span>緣覺乘</span><span>菩薩乘</span><span>圓教</span><span>戒定慧</span><span>五戒</span><span>十善</span><span>六度</span><span>佛法綱要</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">概說</a></li><li><a href="#s2">壹、三皈依——全部佛法的總綱</a></li><li><a href="#s3">貳、五乘法</a></li><li><a href="#s4">叁、一乘法（圓教）</a></li><li><a href="#s5">五乘法修行累積圖</a></li><li><a href="#s6">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>概說</h2>
+<p>道源長老（1900–1988，台灣淨土宗重要師祖）以「全部佛法的綱要」為題，將八萬四千法門歸納為一個三層架構：</p>
+<blockquote>三皈依（基礎）→ 五乘法（漸次）→ 一乘法（圓滿）</blockquote>
+<p>核心法則：<strong>深法能含攝淺法；淺法不能攝深法。</strong> 一乘法可以含攝五乘，但人乘法不能含攝天乘法。因此，修最高一乘法者，所修任何法門皆屬圓教。</p>
+<p>全部佛法的根本綱要是<strong>三無漏學</strong>（戒學、定學、慧學）——一切大藏經所說，不出此三項。</p>
+</section>
+<section id="s2"><h2>壹、三皈依——全部佛法的總綱</h2>
+<h3>三皈依的地位</h3>
+<p>三皈依是佛法的<strong>始與終</strong>：</p>
+<ul><li>入門時，受三皈依才成佛弟子</li><li>受五戒，先受三皈依（三皈五戒）</li><li>受菩薩戒，先受三皈依</li><li>出家受具足戒，先受三皈依</li><li>直到成佛，仍是皈依佛法僧三寶</li></ul>
+<p>三寶如香爐三腳，缺一腳香爐即歪——三寶必須同時皈依。</p>
+<h3>三皈依文</h3>
+<p>「我某甲，盡形壽，皈依佛。我某甲，盡形壽，皈依法。我某甲，盡形壽，皈依僧。」</p>
+<p>「<strong>盡形壽</strong>」：形（身體）+壽（壽命）皆盡，方結束皈依，即<strong>終身誓願</strong>。</p>
+<h3>三種錯誤的皈依形態</h3>
+<div class="tbl"><table><thead><tr><th>形態</th><th>問題</th></tr></thead><tbody><tr><td><strong>單信佛</strong>，不信法僧</td><td>神佛不分，把拜佛等同拜天公</td></tr><tr><td><strong>單信法</strong>，不信佛僧</td><td>把佛經當世間學問研究，不肯禮拜</td></tr><tr><td><strong>單信僧</strong>，不信佛法</td><td>信師父有秘法，不考究師父知見正否</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>貳、五乘法</h2>
+<p>五乘是「乘」（yana，vehicle）的五個層次，各有修行方法與目標：</p>
+<div class="tbl"><table><thead><tr><th>乘</th><th>修行方法</th><th>目標</th><th>突破界限</th></tr></thead><tbody><tr><td><strong>人乘</strong></td><td>五戒</td><td>保持人身不失</td><td>出三惡道</td></tr><tr><td><strong>天乘</strong></td><td>十善法</td><td>往生欲界天</td><td>出三惡道（生善道）</td></tr><tr><td><strong>聲聞乘</strong></td><td>四聖諦 / 三十七道品</td><td>阿羅漢、出三界</td><td>了生死</td></tr><tr><td><strong>緣覺乘</strong></td><td>十二因緣（還滅）</td><td>辟支佛、出三界</td><td>了生死</td></tr><tr><td><strong>菩薩乘</strong></td><td>六度法門</td><td>菩薩果位 / 權教佛</td><td>利他度眾</td></tr></tbody></table></div>
+<p>五乘是<strong>累積而非平行</strong>：修天乘需以三皈五戒為基礎；修聲聞/緣覺/菩薩乘，仍需五戒為根本，殺盜淫妄「四根本戒」貫穿一切。</p>
+<h3>一、人乘法——五戒</h3>
+<p>目標：保持人身不失，不墮三惡道。</p>
+<div class="tbl"><table><thead><tr><th>戒條</th><th>性質</th><th>五常對應</th></tr></thead><tbody><tr><td>不殺生</td><td>性罪（根本）</td><td>仁（仁慈心，不忍傷生）</td></tr><tr><td>不偷盜</td><td>性罪（根本）</td><td>義（正當做人）</td></tr><tr><td>不邪淫</td><td>性罪（根本）</td><td>禮（合禮節）</td></tr><tr><td>不妄語</td><td>性罪（根本）</td><td>信（誠信）</td></tr><tr><td>不飲酒</td><td><strong>遮罪</strong>（保護前四戒）</td><td>智（飲酒亂性障智慧）</td></tr></tbody></table></div>
+<p><strong>遮罪 vs 性罪</strong>：前四戒本性是惡法（性罪），犯之必有業報；不飲酒是佛特別遮止，防止昏神亂性犯前四戒，在家弟子受幾條受幾條，有方便（出家戒須一起受）。</p>
+<p><strong>大妄語 vs 小妄語</strong>：大妄語（以凡濫聖、未得謂得）不通懺悔，犯戒需具備「存心騙人」+「對方相信」兩條件。小妄語（口與心違）通懺悔。</p>
+<h3>二、天乘法——十善</h3>
+<p>目標：往生欲界天（修四禪生色界天，修四空定生無色界天，另論）。</p>
+<p>十善 = 止十惡 + 積極行善（止惡是消極善，行善才是積極善）：</p>
+<div class="tbl"><table><thead><tr><th>業</th><th>止惡（消極）</th><th>行善（積極）</th><th>對治</th></tr></thead><tbody><tr><td><strong>身三</strong></td><td></td><td></td><td></td></tr><tr><td>不殺生</td><td>不殺</td><td>放生業（救護生命）</td><td>—</td></tr><tr><td>不偷盜</td><td>不盜</td><td>布施業（施捨錢財）</td><td>—</td></tr><tr><td>不邪淫</td><td>不淫</td><td>梵行業（清淨行門）</td><td>—</td></tr><tr><td><strong>口四</strong></td><td></td><td></td><td></td></tr><tr><td>不妄言</td><td>不說謊</td><td>誠實語</td><td>—</td></tr><tr><td>不綺語</td><td>不說不正當話</td><td>質直語</td><td>—</td></tr><tr><td>不兩舌</td><td>不搬弄是非</td><td>和諍語（勸和）</td><td>—</td></tr><tr><td>不惡口</td><td>不說傷人話</td><td>柔軟語</td><td>—</td></tr><tr><td><strong>意三</strong></td><td></td><td></td><td></td></tr><tr><td>不貪</td><td>不貪財色名食睡</td><td>不淨觀</td><td>對治身見貪著</td></tr><tr><td>不瞋</td><td>不起瞋恨心</td><td>慈悲觀（與樂拔苦）</td><td>對治瞋恚</td></tr><tr><td>不癡</td><td>不打錯因果妄想</td><td>因緣觀（緣起則生緣散則滅）</td><td>對治愚癡邪見</td></tr></tbody></table></div>
+<p><strong>意業為主</strong>：身口二業由心念驅動，心若清淨，身口自然清淨。</p>
+<h3>三、聲聞乘法——四聖諦</h3>
+<p>四諦 = 世間 / 出世間各一組因果：</p>
+<div class="tbl"><table><thead><tr><th>諦</th><th>性質</th><th>對象</th></tr></thead><tbody><tr><td>苦諦</td><td>世間<strong>果</strong>（逼迫性）</td><td>六道眾生的苦果</td></tr><tr><td>集諦</td><td>世間<strong>因</strong>（招感性）</td><td>煩惱造業招感苦果</td></tr><tr><td>滅諦</td><td>出世間<strong>果</strong>（可證性）</td><td>阿羅漢涅槃（寂滅）</td></tr><tr><td>道諦</td><td>出世間<strong>因</strong>（可修性）</td><td>三十七道品</td></tr></tbody></table></div>
+<p>總結：<strong>知苦斷集，慕滅修道。</strong></p>
+<p>四諦先說果後說因，因為「果法易見，因法難明」——苦果直接可感，煩惱之因不易察覺。</p>
+<p><strong>三轉法輪</strong>（佛鹿野苑度五比丘）：</p>
+<div class="tbl"><table><thead><tr><th>轉</th><th>形式</th><th>效果</th></tr></thead><tbody><tr><td>示相轉</td><td>說苦/集/滅/道之相貌</td><td>憍陳如一人開悟</td></tr><tr><td>勸行轉</td><td>汝應知/斷/證/修</td><td>又二人開悟</td></tr><tr><td>佛證轉</td><td>我已知/斷/證/修（自身作證）</td><td>最後二人開悟</td></tr></tbody></table></div>
+<p>三轉後，世界才有佛（佛寶）、法（四諦法）、僧（五比丘）三寶具足。</p>
+<h3>四、緣覺乘法——十二因緣</h3>
+<p><strong>緣覺 vs 聲聞的差異</strong>：</p>
+<ul><li>聲聞（鈍根）：修四諦，觀苦果由<strong>見惑+思惑</strong>招感，分四果成道</li><li>緣覺（利根）：更進一步，觀見惑思惑源自<strong>無明</strong>，一悟即了生死，不分四果</li></ul>
+<p><strong>十二因緣</strong>（三世流轉）：</p>
+<div class="tbl"><table><thead><tr><th>世</th><th>法</th><th>性質</th></tr></thead><tbody><tr><td>過去世</td><td>無明、行</td><td>過去之因</td></tr><tr><td>現在世</td><td>識、名色、六入、觸、受</td><td>現在之果</td></tr><tr><td>現在世</td><td>愛、取、有</td><td>現在之因（≒過去無明）</td></tr><tr><td>未來世</td><td>生、老死</td><td>未來之果</td></tr></tbody></table></div>
+<p><strong>流轉 vs 還滅</strong>：</p>
+<ul><li>流轉：無明→行→識→…→老死（三世輪迴不絕）</li><li><strong>還滅</strong>：從根本滅無明 → 行滅 → 識滅 → … → 老死滅（生死了脫）</li></ul>
+<p>修行入手處：<strong>愛、取、有</strong>三個現在因——不動貪愛心，不取為己有，斷現在惑，即不造未來業。</p>
+<blockquote>「當知輪迴，愛為根本。」——《圓覺經》</blockquote>
+<h3>五、菩薩乘法——六度</h3>
+<p>菩薩乘與前四乘的根本差異在<strong>發心</strong>：前四乘以自利為目的，菩薩乘以<strong>利他度眾</strong>為出發點。</p>
+<p>六度法門詳見→ <a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%85%AD%E5%BA%A6.html" target="_top">六度</a></p>
+</section>
+<section id="s4"><h2>叁、一乘法（圓教）</h2>
+<h3>五乘 vs 一乘的關係</h3>
+<p>《金剛經》（第十五分）：「如來為發大乘者說，為發最上乘者說。」</p>
+<ul><li>「大乘」= 五乘法的菩薩乘（<strong>權教大乘</strong>）</li><li>「最上乘」= 一乘法（<strong>實教大乘</strong>，一佛乘）</li></ul>
+<p>《法華經》火宅譬喻：</p>
+<ul><li>三種車（羊車/鹿車/牛車）= 聲聞/緣覺/菩薩三乘（權設中途站）</li><li><strong>大白牛車</strong> = 一乘法（真實目的地）</li></ul>
+<h3>天台宗的一乘法</h3>
+<p><strong>四教判攝</strong>：藏（小乘）→ 通（通大小乘）→ 別（別為菩薩）→ <strong>圓（一乘）</strong></p>
+<ul><li>通教、別教菩薩：<strong>權教</strong>菩薩</li><li>圓教菩薩：<strong>實教</strong>菩薩（一乘法）</li><li>依《法華經》修，以諸法實相為所觀境</li></ul>
+<p><strong>天台三觀</strong>（次第修→圓融為一心三觀）：</p>
+<div class="tbl"><table><thead><tr><th>觀</th><th>內容</th></tr></thead><tbody><tr><td>空觀</td><td>觀一切諸法皆空</td></tr><tr><td>假觀</td><td>觀一切諸法如幻假有（緣起假名）</td></tr><tr><td>中觀</td><td>不偏空不偏假，即空即假即中</td></tr></tbody></table></div>
+<p>→ 一心三觀修成，證<strong>諸法實相</strong>，成實教佛。</p>
+<h3>華嚴宗的一乘法</h3>
+<p><strong>五教判攝</strong>：小→始→終→頓（禪宗）→ <strong>圓（一乘）</strong></p>
+<ul><li>依《華嚴經》修，以<strong>一真法界</strong>為所觀境</li></ul>
+<p><strong>四法界</strong>（從凡到聖的視野層次）：</p>
+<div class="tbl"><table><thead><tr><th>法界</th><th>境界</th></tr></thead><tbody><tr><td>事法界</td><td>凡夫境：人是人，物是物，各有界限</td></tr><tr><td>理法界</td><td>真如實相理體（真空）</td></tr><tr><td>理事無礙法界</td><td>理與事相即不礙</td></tr><tr><td><strong>事事無礙法界</strong></td><td>每事每物圓融含攝，重重無盡（因陀羅網）</td></tr></tbody></table></div>
+<p><strong>華嚴三觀</strong>（對應四法界後三層）：</p>
+<div class="tbl"><table><thead><tr><th>觀</th><th>對應法界</th><th>內容</th></tr></thead><tbody><tr><td>真空絕相觀</td><td>理法界</td><td>絕除事相，顯真空理體（≒空觀）</td></tr><tr><td>理事無礙觀</td><td>理事無礙法界</td><td>事能顯理，理能成事，互不相礙</td></tr><tr><td>周遍含容觀</td><td>事事無礙法界</td><td>每一事相全體即真理，重重無盡</td></tr></tbody></table></div>
+<p><strong>因陀羅網譬喻</strong>（事事無礙的形象說明）：</p>
+<p>帝釋天善法堂天花板上，千顆寶珠織成網——每顆珠映射其餘所有珠的影像，每個影像中又映射所有珠，層層反射，<strong>重重無盡</strong>。法界諸法亦如此：一即一切，一切即一。</p>
+<p>（→ 參見<a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E8%8F%AF%E5%9A%B4%E5%AE%97.html" target="_top">華嚴宗</a>的因陀羅網詳解）</p>
+<h3>一乘含攝五乘</h3>
+<blockquote>「圓人修法，無法不圓。」</blockquote>
+<p>修到一乘根機，所修任何法門（念佛、持戒、禪定）皆自然成圓教法門。</p>
+<p><strong>念佛法門的定位</strong>：</p>
+<ul><li>念佛生西方 = <strong>權教大乘</strong>（菩薩乘）</li><li>上品上生，花開見佛，「即聞佛乘，頓開佛慧」→ 在極樂世界轉入<strong>一乘法</strong>（實教大乘）</li><li>若具備一乘根機：念佛即達「理一心不亂」，不必等生西方，在娑婆即證一乘</li></ul>
+</section>
+<section id="s5"><h2>五乘法修行累積圖</h2>
+<pre class="flow">一乘法（圓教）← 含攝一切
+    ↑
+菩薩乘法（六度：布施/持戒/忍辱/精進/禪定/般若）← 利他
+    ↑
+緣覺乘法（十二因緣還滅）← 自度出三界
+聲聞乘法（四諦：三十七道品）← 自度出三界
+    ↑
+天乘法（十善：身三口四意三）← 出三惡道，生善道
+    ↑
+人乘法（五戒：殺盜淫妄酒）← 保持人身不失
+    ↑
+三皈依（佛法僧三寶）← 貫穿始終，一切戒律的前提</pre>
+<p>深法能攝淺法；修圓教者，無法不圓。</p>
+</section>
+<section id="s6"><h2>相關條目</h2>
+<ul><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%85%AD%E5%BA%A6.html" target="_top">六度</a> — 菩薩乘六波羅蜜詳解（布施/持戒/忍辱/精進/禪定/般若各對治一種煩惱）</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a> — 聲聞乘的核心修法</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%8D%81%E4%BA%8C%E5%9B%A0%E7%B7%A3.html" target="_top">十二因緣</a> — 緣覺乘的觀想對象</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E6%A6%82%E5%BF%B5%2F%E6%A5%AD%E5%8A%9B%E8%88%87%E8%BC%AA%E8%BF%B4.html" target="_top">業力與輪迴</a> — 五乘理論背後的因果論基礎</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E6%9C%AA%E5%88%86%E9%A1%9E%E8%A1%93%E8%AA%9E%2F%E5%88%A4%E6%95%99.html" target="_top">判教</a> — 天台四教/華嚴五教判攝體系的哲學背景</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E5%A4%A9%E5%8F%B0%E5%AE%97.html" target="_top">天台宗</a> — 圓教修行（三觀、諸法實相）</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E8%8F%AF%E5%9A%B4%E5%AE%97.html" target="_top">華嚴宗</a> — 圓教修行（四法界、因陀羅網）</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E6%B7%A8%E5%9C%9F%E5%AE%97.html" target="_top">淨土宗</a> — 念佛法門在五乘架構中的定位（信願行三要）</li><li><span class="wl">大乘佛教</span> — 菩薩乘的整體脈絡</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>道源長老_全部佛法的綱要</li></ul>
+  <div>建立日期：2026-06-28 · 最後更新：2026-06-28</div>
+</footer>
+
+</div>
+</body>
+</html>
