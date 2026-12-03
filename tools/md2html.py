@@ -1,0 +1,300 @@
+"""把佛學 wiki 的 Markdown 條目轉成與 html/ 既有頁面同風格的單檔 HTML。
+
+用法：python tools/md2html.py <輸入.md> <輸出.html> <眉標文字>
+例：python tools/md2html.py "D:/佛學研究/wiki/01_概念/五蘊.md" "html/5.名詞術語/主要名詞/五蘊.html" "Pañca-skandha · 構成生命的五類積聚"
+轉完記得執行 node build.js 更新左欄目錄（或直接 push，讓 Cloudflare 建置時執行）。
+"""
+import html
+import os
+import re
+import sys
+import urllib.parse
+
+SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo 根目錄
+HTML_DIR = os.path.join(SITE_ROOT, "html")
+
+
+def site_pages() -> dict[str, str]:
+    """檔名（不含 .html）→ 站內路徑，用來把 [[連結]] 接到網站上已有的頁面。"""
+    pages: dict[str, str] = {}
+    for root, _, files in os.walk(HTML_DIR):
+        for f in files:
+            if f.endswith(".html"):
+                rel = os.path.relpath(os.path.join(root, f), SITE_ROOT).replace("\\", "/")
+                pages.setdefault(f[:-5], rel)
+    return pages
+
+
+PAGES = site_pages()
+
+
+def parse_front(text: str) -> tuple[dict, str]:
+    meta: dict = {}
+    if not text.startswith("---"):
+        return meta, text
+    end = text.index("\n---", 3)
+    block, body = text[3:end], text[end + 4:]
+    key = None
+    for line in block.splitlines():
+        m = re.match(r"^([^\s:][^:]*):\s*(.*)$", line)
+        if m:
+            key, val = m.group(1).strip(), m.group(2).strip()
+            if val.startswith("[") and val.endswith("]"):
+                meta[key] = [v.strip() for v in val[1:-1].split(",") if v.strip()]
+            elif val:
+                meta[key] = val
+            else:
+                meta[key] = []
+        elif key and line.strip().startswith("-"):
+            meta.setdefault(key, [])
+            if isinstance(meta[key], list):
+                meta[key].append(line.strip()[1:].strip().strip('"'))
+    return meta, body
+
+
+def wiki_link(m: re.Match) -> str:
+    target, _, alias = m.group(1).partition("|")
+    label = alias or target  # 已在 inline() 中跳脫過
+    path = PAGES.get(target.strip())
+    if path:
+        href = "/#f=" + urllib.parse.quote(path, safe="")
+        return f'<a class="wl" href="{href}" target="_top">{label}</a>'
+    return f'<span class="wl">{label}</span>'
+
+
+def inline(s: str) -> str:
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\[\[([^\]]+)\]\]", wiki_link, s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    return s
+
+
+def table(rows: list[str]) -> str:
+    cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
+    head, body = cells[0], cells[2:]
+    out = ['<div class="tbl"><table><thead><tr>']
+    out += [f"<th>{inline(c)}</th>" for c in head]
+    out.append("</tr></thead><tbody>")
+    for r in body:
+        out.append("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>")
+    out.append("</tbody></table></div>")
+    return "".join(out)
+
+
+def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
+    """回傳（h1 標題、內文 HTML、h2 目錄清單）。"""
+    lines = body.strip("\n").splitlines()
+    out: list[str] = []
+    toc: list[tuple[str, str]] = []
+    title = ""
+    i, n, sec_open = 0, len(lines), False
+    para: list[str] = []
+
+    def flush_para() -> None:
+        if para:
+            out.append("<p>" + "<br>".join(inline(p) for p in para) + "</p>")
+            para.clear()
+
+    while i < n:
+        line = lines[i]
+        st = line.strip()
+        if st.startswith("```"):
+            flush_para()
+            j = i + 1
+            code = []
+            while j < n and not lines[j].strip().startswith("```"):
+                code.append(lines[j])
+                j += 1
+            out.append('<pre class="flow">' + html.escape("\n".join(code)) + "</pre>")
+            i = j + 1
+            continue
+        if not st:
+            flush_para()
+            i += 1
+            continue
+        if st == "---":
+            flush_para()
+            i += 1
+            continue
+        m = re.match(r"^(#{1,3})\s+(.*)$", st)
+        if m:
+            flush_para()
+            level, text = len(m.group(1)), m.group(2)
+            if level == 1:
+                title = text
+            elif level == 2:
+                if sec_open:
+                    out.append("</section>")
+                sid = f"s{len(toc) + 1}"
+                plain = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", r"\1", text)
+                toc.append((sid, plain))
+                out.append(f'<section id="{sid}"><h2>{inline(text)}</h2>')
+                sec_open = True
+            else:
+                out.append(f"<h3>{inline(text)}</h3>")
+            i += 1
+            continue
+        if st.startswith("|"):
+            flush_para()
+            rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                rows.append(lines[i])
+                i += 1
+            out.append(table(rows))
+            continue
+        if st.startswith(">"):
+            flush_para()
+            q = []
+            while i < n and lines[i].strip().startswith(">"):
+                q.append(lines[i].strip()[1:].strip())
+                i += 1
+            out.append("<blockquote>" + "<br>".join(inline(x) for x in q if x) + "</blockquote>")
+            continue
+        if re.match(r"^[-*]\s+", st) or re.match(r"^\d+\.\s+", st):
+            flush_para()
+            ordered = bool(re.match(r"^\d+\.\s+", st))
+            tag = "ol" if ordered else "ul"
+            items = []
+            pat = r"^\d+\.\s+" if ordered else r"^[-*]\s+"
+            while i < n and re.match(pat, lines[i].strip()):
+                items.append(re.sub(pat, "", lines[i].strip()))
+                i += 1
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>")
+            continue
+        para.append(st)
+        i += 1
+    flush_para()
+    if sec_open:
+        out.append("</section>")
+    return title, "\n".join(out), toc
+
+
+CSS = """
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+"""
+
+
+def build(src: str, dst: str, eyebrow: str) -> None:
+    text = open(src, encoding="utf-8").read()
+    meta, body = parse_front(text)
+    title, content, toc = convert(body)
+    title = re.sub(r"（.*?）$", "", title).strip() or meta.get("標題", "")
+
+    # 導言：取第一個 h2 之前的第一個引言或段落，移到頁首
+    lede = ""
+    first_sec = content.find("<section")
+    pre, rest = content[:first_sec], content[first_sec:]
+    m = re.search(r"<blockquote>(.*?)</blockquote>|<p>(.*?)</p>", pre, re.S)
+    if m and "<table" not in pre[:m.start()]:
+        lede = m.group(1) or m.group(2)
+        pre = pre[:m.start()] + pre[m.end():]
+    content = pre + rest
+
+    tags = "".join(f"<span>{html.escape(t)}</span>" for t in meta.get("標籤", []))
+    toc_html = "".join(f'<li><a href="#{sid}">{html.escape(t)}</a></li>' for sid, t in toc)
+    sources = "".join(
+        "<li>" + html.escape(s.strip("[]").strip()) + "</li>" for s in meta.get("來源", [])
+    )
+    dates = " · ".join(
+        f"{k}：{html.escape(meta[k])}" for k in ("建立日期", "最後更新") if isinstance(meta.get(k), str)
+    )
+    page = f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">{html.escape(eyebrow)}</p>
+  <h1>{html.escape(title)}</h1>
+  <p class="lede">{lede}</p>
+  <div class="tags">{tags}</div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol>{toc_html}</ol></nav>
+
+{content}
+
+<footer>
+  <div>資料來源：</div>
+  <ul>{sources}</ul>
+  <div>{dates}</div>
+</footer>
+
+</div>
+</body>
+</html>
+"""
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    open(dst, "w", encoding="utf-8", newline="\n").write(page)
+    print(f"{dst}  ({len(page.encode('utf-8')) // 1024} KB, {len(toc)} 節)")
+
+
+if __name__ == "__main__":
+    build(sys.argv[1], sys.argv[2], sys.argv[3])
