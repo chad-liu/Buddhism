@@ -218,7 +218,9 @@ function setZoom(z){
 function buildItem(it, depth){
   depth = depth || 0;
   var li = document.createElement('li');
-  li.style.paddingLeft = (it.group ? 12 + depth*18 : 28 + depth*18) + 'px';
+  // 子層的 <ul> 包在父分組 <li> 裡，會沿用父層的左內距，所以這裡只設「相對父層」的距離：
+  // 每深一層只多縮 16px（分組的 ▼ 對齊上一層分組的文字，檔案再對齊同層分組的文字）
+  li.style.paddingLeft = (depth === 0 ? (it.group ? 12 : 28) : (it.group ? 16 : 32)) + 'px';
   if (it.group) {                     // 子資料夾分組（可多層）
     li.className = 'group';
     li.innerHTML = '<span class="tgl">▼</span><b>' + esc(it.n) +
