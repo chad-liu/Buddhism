@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五蘊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Pañca-skandha · 構成生命的五類積聚</p>
+  <h1>五蘊</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>五蘊</span><span>五陰</span><span>色受想行識</span><span>緣起性空</span><span>無我</span><span>般若</span><span>心經</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">簡介</a></li><li><a href="#s2">五蘊一覽</a></li><li><a href="#s3">各蘊詳說</a></li><li><a href="#s4">五蘊皆空</a></li><li><a href="#s5">五蘊與無我</a></li><li><a href="#s6">延伸框架：從五蘊到十八界</a></li><li><a href="#s7">現代視角：五蘊作為認知科學</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>簡介</h2>
+<p>五蘊（梵：pañca-skandha，巴利：pañca-khandha）是佛教對「人」與「世界」構成要素的核心分析框架。「蘊」（skandha）原意為<strong>積聚</strong>，謂五類積聚可以成就有情的身心。</p>
+<p>舊譯「五陰」（陰 = 遮蔽）——五蘊遮蔽真性，令眾生無法顯發本有清淨。</p>
+<blockquote><strong>《心經》的核心命題</strong>：「觀自在菩薩，行深般若波羅蜜多時，<strong>照見五蘊皆空，度一切苦厄</strong>。」</blockquote>
+<p>五蘊並非中國的「五行」（金木水火土，出自《易經》）。五蘊出自佛教，描述的是生命的心理與物質結構；五行描述的是宇宙物質元素的循環。</p>
+</section>
+<section id="s2"><h2>五蘊一覽</h2>
+<div class="tbl"><table><thead><tr><th>蘊</th><th>梵文</th><th>性質</th><th>核心功能</th></tr></thead><tbody><tr><td><strong>色</strong></td><td>rūpa</td><td>物質</td><td>構成肉身與外在世界的物質現象；地水火風四大所成</td></tr><tr><td><strong>受</strong></td><td>vedanā</td><td>精神</td><td>感受：苦受、樂受、不苦不樂受（捨受）</td></tr><tr><td><strong>想</strong></td><td>saṃjñā</td><td>精神</td><td>知覺、取像、形成概念與語言</td></tr><tr><td><strong>行</strong></td><td>saṃskāra</td><td>精神</td><td>意志、造作，心理的持續流轉與變動</td></tr><tr><td><strong>識</strong></td><td>vijñāna</td><td>精神</td><td>了別作用：分別認識的精神主體</td></tr></tbody></table></div>
+<p>色蘊為「物」，受想行識四蘊為「心」——五蘊聚合，表示世界既非純物質（唯物論）亦非純意識（唯心論），而是<strong>心物和合的緣起法界</strong>。</p>
+</section>
+<section id="s3"><h2>各蘊詳說</h2>
+<h3>色蘊（物質現象）</h3>
+<p>色蘊對應物質概念，定義為「質礙」：有形體、佔空間、且會<strong>變壞</strong>（無常）。</p>
+<p>色不是獨立個體，而是由<strong>四大積聚</strong>而成：</p>
+<div class="tbl"><table><thead><tr><th>四大</th><th>對應</th><th>舉例</th></tr></thead><tbody><tr><td><strong>地大</strong></td><td>固體</td><td>皮膚、骨骼、肌肉、五臟六腑</td></tr><tr><td><strong>水大</strong></td><td>流體</td><td>血液、眼淚、唾液、汗水</td></tr><tr><td><strong>火大</strong></td><td>熱能</td><td>體溫、消化能量</td></tr><tr><td><strong>風大</strong></td><td>氣體</td><td>呼吸、廢氣排除、氣脈流動</td></tr></tbody></table></div>
+<p>色蘊包含有情的<strong>色身</strong>（五種感覺器官）與<strong>器世間</strong>（山河大地一切物質現象）。<br>粗的物質肉眼可見，細的物質（微生物、原子）仍屬色蘊範疇，只是難以肉眼察覺。</p>
+<h3>受蘊（感受）</h3>
+<p>受（vedanā）是有情接觸境界後的<strong>感受作用</strong>，由根、境、識三法和合生「觸」，觸再引生對境界的領納。</p>
+<p><strong>三受（基本分類）</strong>：</p>
+<div class="tbl"><table><thead><tr><th>受</th><th>說明</th><th>對應煩惱</th></tr></thead><tbody><tr><td><strong>樂受</strong></td><td>可意境界帶來愉悅感</td><td>貪愛（執取樂境）</td></tr><tr><td><strong>苦受</strong></td><td>不可意境界帶來痛苦感</td><td>瞋恨（排斥苦境）</td></tr><tr><td><strong>捨受</strong>（不苦不樂）</td><td>中性境界，既不歡喜也不厭惡</td><td>愚癡（對無常不自知）</td></tr></tbody></table></div>
+<p>舉例說明「受」的無常本質：即使是最深的苦受（如末期疼痛），在時光中也有消長變化。苦如此，樂、憂、喜、捨皆如此——<strong>一切受皆是短暫、流動、無自性的</strong>。</p>
+<h3>想蘊（知覺與概念）</h3>
+<p>想（saṃjñā）的功能：<strong>於境取像為性，施設名言為業</strong>。</p>
+<ul><li>接觸六塵境界時，攝取境界的<strong>表相</strong>（如「這是紅色」「這是玫瑰」）</li><li>形成<strong>語言概念</strong>（思想、判斷、記憶、推理）</li></ul>
+<p>六想身：色想、聲想、香想、味想、觸想、法想——對應六根接觸六塵時各自生起的知覺。</p>
+<p>想蘊的無常：人的思考角度、立場隨年歲、經歷而蛻變。笛卡兒說「我思，故我在」——但這個「思」每分鐘都在改變，以流動不實的想法建構的「我」，同樣是空寂的。</p>
+<h3>行蘊（意志與流轉）</h3>
+<p>行（saṃskāra）有兩個層次：</p>
+<p><strong>廣義（淺層）</strong>：一切心理活動——受與想都含有「行」的質素，因為行的特質就是「持續不住的轉變」。</p>
+<p><strong>狹義（深層）</strong>：除受、想以外的心理作用。在部派佛學（阿毘達磨）中，行蘊包含：</p>
+<ul><li>44 個心所有法（除受、想的其餘心所）</li><li>14 個不相應行法（時間、空間、因果等抽象結構）</li></ul>
+<p>行蘊的特點——深淺兩層：</p>
+<ul><li><strong>可察覺的行</strong>：喜怒哀樂、意志決定等明顯心理活動</li><li><strong>不可察覺的行</strong>：深睡無夢時、禪定時的隱微心理流轉——雖無意識活動，行蘊仍在流轉不止</li></ul>
+<p>「諸行無常」的「行」即指此——一切有為的生滅流轉，皆屬行蘊。</p>
+<h3>識蘊（了別認知）</h3>
+<p>識（vijñāna）是透過分析、分類對象而生起的<strong>了別作用</strong>，是一切精神活動的主體。</p>
+<p><strong>原始佛教：六識</strong></p>
+<div class="tbl"><table><thead><tr><th>識</th><th>依根</th><th>了別境界</th></tr></thead><tbody><tr><td>眼識</td><td>眼根</td><td>色塵（顏色、形狀）</td></tr><tr><td>耳識</td><td>耳根</td><td>聲塵</td></tr><tr><td>鼻識</td><td>鼻根</td><td>香塵</td></tr><tr><td>舌識</td><td>舌根</td><td>味塵</td></tr><tr><td>身識</td><td>身根</td><td>觸塵</td></tr><tr><td>意識</td><td>意根</td><td>法塵（概念、思想）</td></tr></tbody></table></div>
+<p>第六意識能<strong>獨頭運作</strong>（不依五根），出現在夢中、精神錯亂時、深禪定時。</p>
+<p><strong>大乘唯識的深化</strong></p>
+<p>原始六識架構無法完整解釋業力如何跨越生死傳遞（連續性問題）。<span class="wl">唯識學</span>為此深化出：</p>
+<ul><li><strong>第七識（末那識）</strong>：時刻執取阿賴耶識，產生「我」的錯覺——是我執的根本</li><li><strong>第八識（阿賴耶識）</strong>：儲藏一切種子、承擔業力的「藏識」——業力的連續性載體</li></ul>
+<p>識蘊不是靈魂。無論六識或八識，識的本質都是<strong>「瀑流」</strong>——表面上持續，實則每剎那都在生滅，並非固定不變的「真我」。</p>
+</section>
+<section id="s4"><h2>五蘊皆空</h2>
+<p>《心經》的「照見五蘊皆空」，是大乘般若智慧的核心實踐。</p>
+<p><strong>兩個層次的觀察</strong>：</p>
+<ol><li><strong>分析層</strong>：逐一觀察五蘊，每一蘊都是依因緣和合而生，無自性、無常、苦、空、無我。五蘊少一項，生命即不存在——說明五蘊之間互相依存，沒有任何一項能獨立自足。</li></ol>
+<ol><li><strong>直觀層（般若空慧）</strong>：超越分析，直接以般若智慧「當體即空」——不須逐一分析，隨時照見五蘊所成之「我」本自空寂。</li></ol>
+<p>「空」不是虛無主義（斷滅見）。「五蘊皆空」的意思是：五蘊是緣起的，沒有<strong>自性</strong>（獨立、永恆、不依賴條件的本質），並不是說五蘊不存在。</p>
+<blockquote><strong>色不異空，空不異色；色即是空，空即是色。</strong>（《心經》）</blockquote>
+<p>現象（色）與空性並非兩件事，而是同一實相的兩個面向，如硬幣的正反面——這是《心經》最核心的洞見。</p>
+</section>
+<section id="s5"><h2>五蘊與無我</h2>
+<p>五蘊分析是「無我」（anattā）教法的直接展開：</p>
+<blockquote>你的身體、感受、思考、意志、意識——哪一個是「我」？</blockquote>
+<ul><li>色蘊會老病死，不是「我」</li><li>受蘊無常流動，不是「我」</li><li>想蘊念念更迭，不是「我」</li><li>行蘊剎那生滅，不是「我」</li><li>識蘊瀑流轉變，不是「我」</li></ul>
+<p>五蘊合和，假名施設為「人」、為「我」——但找不到一個固定、不變、獨立自主的「我」在五蘊中。這就是「人無我」（補特伽羅無我）。</p>
+<p>各部派對「無我而有輪迴」的解法：</p>
+<div class="tbl"><table><thead><tr><th>部派</th><th>解決方案</th></tr></thead><tbody><tr><td><span class="wl">犢子部</span></td><td>立「補特伽羅」（非即蘊非離蘊的人我）作為連續主體</td></tr><tr><td><span class="wl">說一切有部</span></td><td>五蘊中的識蘊種子「三世實有」，業力在諸法的法體中保存</td></tr><tr><td><span class="wl">上座部南傳</span></td><td>以心流（citta-santāna）解釋連續性，不立獨立主體</td></tr><tr><td><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-8.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a></td><td>以第八阿賴耶識儲存種子，作為業力連續的無我載體</td></tr></tbody></table></div>
+</section>
+<section id="s6"><h2>延伸框架：從五蘊到十八界</h2>
+<p>五蘊可進一步展開為更精細的分析框架：</p>
+<pre class="flow">五蘊
+ └── 色蘊
+      └── 六根（眼耳鼻舌身意）× 六塵（色聲香味觸法）
+           = 十二處（如何與外界接觸的出入口）
+           + 六識（根塵接觸後生起的了別）
+           = 十八界</pre>
+<p>「界」（dhātu）意指「分際」——十八界是對有情認知活動的更細緻剖析，回答「外境如何進入心識」的問題。</p>
+</section>
+<section id="s7"><h2>現代視角：五蘊作為認知科學</h2>
+<p>現代神經科學的「受控幻覺」（controlled hallucination）理論主張：大腦不是攝影機，而是「預測機器」——根據過去經驗生成預測模型，投射為當下感知到的現實。</p>
+<p>這與五蘊分析有驚人呼應：</p>
+<ul><li>你看到的世界，是眼識 + 意識聯合建構的「相分」（唯識術語），而非直接的外在實在</li><li>五蘊的緣起性，對應量子力學的「觀察者效應」——現象依賴觀察而湧現，沒有獨立於認知之外的「客觀實體」</li></ul>
+<p>《駭客任務》（Matrix）的核心設定——感官輸入全是被建構的模擬信號——是五蘊皆空的現代敘事外殼：<strong>建構者不是超級電腦，而是你自己的五蘊</strong>。</p>
+</section>
+<section id="s8"><h2>相關條目</h2>
+<ul><li><span class="wl">無我</span> — 五蘊分析的目的：找不到「我」</li><li><span class="wl">心經與大般若經</span> — 「照見五蘊皆空」的原典</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F%E4%B8%BB%E8%A6%81%E5%90%8D%E8%A9%9E%2F%E5%9B%9B%E8%81%96%E8%AB%A6.html" target="_top">四聖諦</a> — 五蘊熾盛苦：五蘊合和本身即是苦的根源</li><li><span class="wl">十二因緣</span> — 緣起鏈的「名色支」即五蘊的早期表述（名 = 受想行識，色 = 色蘊）</li><li><span class="wl">唯識論概論</span> — 識蘊的深化：六識→八識，種子熏習機制</li><li><span class="wl">說一切有部</span> — 以 75 法框架重新詮釋五蘊的物質分析（色法 11 種 + 心所法等）</li><li><span class="wl">空性與中觀</span> — 五蘊皆空的哲學基礎：緣起性空</li><li><span class="wl">術語詞典</span> — 蘊（skandha）、色（rūpa）、受（vedanā）等術語的巴梵英中對照</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>聖嚴法師_五蘊  -體解生命的元素</li><li>王利杰_既然五蘊皆空，那還修個空氣？  在夢中醒來的終極自由</li><li>王利杰_為何你能接受 Matrix 卻排斥五蘊皆空  認知覺醒</li><li>《大般若經》五蘊十八界 – 凡人筆記彙集</li><li>五蘊是構成世間的基本質料</li><li>五蘊義理(一)</li></ul>
+  <div>建立日期：2026-06-19 · 最後更新：2026-06-19</div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四聖諦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Catvāri Āryasatyāni · 四種聖者的真理</p>
+  <h1>四聖諦</h1>
+  <p class="lede"></p>
+  <div class="tags"><span>四聖諦</span><span>苦諦</span><span>集諦</span><span>滅諦</span><span>道諦</span><span>八正道</span><span>涅槃</span><span>三轉法輪</span><span>原始佛教</span><span>阿含經</span><span>初轉法輪</span><span>四法印</span><span>藏傳佛教</span><span>達賴喇嘛</span><span>密乘</span></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、地位：一切佛法的根本</a></li><li><a href="#s3">二、醫學類比：最直觀的入門</a></li><li><a href="#s4">三、苦諦（Dukkha）：現象界的實相</a></li><li><a href="#s5">四、集諦（Samudaya）：苦的成因</a></li><li><a href="#s6">五、滅諦（Nirodha）：涅槃的境界</a></li><li><a href="#s7">六、道諦（Mārga）：滅苦的路徑</a></li><li><a href="#s8">七、三轉法輪：四諦的三階段教學</a></li><li><a href="#s9">八、四聖諦的大乘展開：四弘誓願</a></li><li><a href="#s10">九、四諦十六行相</a></li><li><a href="#s11">十、與各宗派的關係</a></li><li><a href="#s12">十一、四聖諦與十二因緣的關係</a></li><li><a href="#s13">十二、藏傳佛教詮釋視角（達賴喇嘛教法）</a></li><li><a href="#s14">相關條目</a></li></ol></nav>
+
+<section id="s1"><h2>基本資料</h2>
+<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>梵文</td><td>catvāri āryasatyāni（四種聖者的真理）</td></tr><tr><td>巴利文</td><td>cattāri ariyasaccāni</td></tr><tr><td>藏文</td><td>བདེན་པ་བཞི།</td></tr><tr><td>中文全稱</td><td>苦聖諦、苦集聖諦、苦滅聖諦、苦滅道跡聖諦</td></tr><tr><td>出處</td><td>佛陀在鹿野苑初轉法輪，為五比丘所說</td></tr><tr><td>地位</td><td>佛陀核心教法，三藏十二部的總綱</td></tr></tbody></table></div>
+<blockquote><strong>一句話定義</strong>：四聖諦是佛陀的「宇宙人生診斷書」——苦是症狀，集是病因，道是藥方，滅是痊癒——引導眾生從迷的世間走向悟的涅槃。</blockquote>
+</section>
+<section id="s2"><h2>一、地位：一切佛法的根本</h2>
+<p>四聖諦是佛陀成道後<strong>第一轉法輪</strong>的核心教法，也是他臨涅槃前最後重申的教誨。</p>
+<blockquote><strong>《中阿含》</strong>：「無量善法，彼一切法皆四聖諦所攝，來入四聖諦中；謂四聖諦於一切法，最為第一。」</blockquote>
+<blockquote><strong>《佛遺教經》</strong>（阿那律引佛語）：「日可令冷，月可令熱；佛說四諦，不可令異。」</blockquote>
+<p>四聖諦、<span class="wl">十二因緣</span>、三法印構成<strong>佛教教義的三大綱領</strong>：</p>
+<ul><li><strong>三法印</strong>：諸行無常、諸法無我、涅槃寂靜——存在的基本特性</li><li><strong>十二因緣</strong>：苦是如何緣起的——機制展開</li><li><strong>四聖諦</strong>：苦的診斷與出路——實踐框架</li></ul>
+<p>三者意義相通，是佛法從理到行的完整架構。</p>
+</section>
+<section id="s3"><h2>二、醫學類比：最直觀的入門</h2>
+<p>《瑜伽師地論》以治病為喻，清晰呈現四諦的邏輯關係：</p>
+<div class="tbl"><table><thead><tr><th>四聖諦</th><th>醫學類比</th><th>說明</th></tr></thead><tbody><tr><td><strong>苦諦</strong></td><td>症狀（診斷）</td><td>認識人生是苦的實相</td></tr><tr><td><strong>集諦</strong></td><td>病因（探源）</td><td>找出造成苦的原因</td></tr><tr><td><strong>道諦</strong></td><td>藥方（治療）</td><td>提出滅苦的方法</td></tr><tr><td><strong>滅諦</strong></td><td>痊癒（目標）</td><td>達到苦滅的涅槃境界</td></tr></tbody></table></div>
+<p><strong>世間因果</strong>：集（因）→ 苦（果）<br><strong>出世間因果</strong>：道（因）→ 滅（果）</p>
+<blockquote>佛陀的教學順序是「苦—集—道—滅」（先呈現症狀，再探病因，再給藥方，最後描述康復狀態），而非邏輯順序（集—苦—道—滅）。原因是：「果易明，因難曉」——眾生先感受到苦，才願意探索原因。</blockquote>
+</section>
+<section id="s4"><h2>三、苦諦（Dukkha）：現象界的實相</h2>
+<p>「苦」（dukkha）字源：du（不好、困難）+ kha（虛空、空間）= <strong>有漏洞的空間</strong>。</p>
+<p>佛陀將苦分為三個層次：</p>
+<h3>三苦（分析角度）</h3>
+<div class="tbl"><table><thead><tr><th>苦</th><th>定義</th><th>說明</th></tr></thead><tbody><tr><td><strong>苦苦</strong></td><td>直接的痛苦感受</td><td>生、老、病、死等明顯苦受</td></tr><tr><td><strong>壞苦</strong></td><td>快樂消逝時的苦</td><td>一切樂受皆無常，消失時即苦</td></tr><tr><td><strong>行苦</strong></td><td>存在本身的苦</td><td>一切有為法皆剎那變遷，本質上是漏洞（不圓滿）</td></tr></tbody></table></div>
+<h3>八苦（入門教學）</h3>
+<p>為初學者設立的直觀分類：</p>
+<div class="tbl"><table><thead><tr><th>苦</th><th>內容</th></tr></thead><tbody><tr><td><strong>生苦</strong></td><td>有生必有死，生是一切苦的起點</td></tr><tr><td><strong>老苦</strong></td><td>衰老造成的苦</td></tr><tr><td><strong>病苦</strong></td><td>四大假合之身必然生病</td></tr><tr><td><strong>死苦</strong></td><td>人必然會面對死亡</td></tr><tr><td><strong>愛別離苦</strong></td><td>所愛所欲，終有分別之日</td></tr><tr><td><strong>怨憎會苦</strong></td><td>所憎所怨，強迫往來之苦</td></tr><tr><td><strong>求不得苦</strong></td><td>欲求而得不到</td></tr><tr><td><strong>五蘊熾盛苦</strong></td><td>根本苦——執取五蘊（色受想行識）而引生一切苦</td></tr></tbody></table></div>
+<p>八苦歸根結底是「<strong>五取蘊苦</strong>」：不認識五蘊的無常、空、無我，因而執取，造成一切苦的根源。</p>
+<h3>行苦的哲學基礎：四法印（達賴喇嘛詮釋）</h3>
+<p>達賴喇嘛特別指出，「行苦」是<strong>佛教獨有的見解</strong>，是前兩種苦（苦苦、壞苦）能夠出現和發展的「基礎」——我們身心所有集合體，以及一切外在現象，都是其他兩種苦的根基。它遍滿於所有痛苦經驗，根本原因是<strong>沒有醒悟</strong>（無明）。</p>
+<p>要理解行苦，需先了解<strong>四法印</strong>：</p>
+<div class="tbl"><table><thead><tr><th>法印</th><th>內容</th><th>說明</th></tr></thead><tbody><tr><td><strong>諸行無常</strong></td><td>一切緣起現象皆短暫</td><td>造成現象現起的因緣，同時也是使它解體的原因；不需次要因緣才能消逝</td></tr><tr><td><strong>有漏皆苦</strong></td><td>一切有垢染現象本質是苦</td><td>受到負面情緒及行為控制的現象，在本質上即為苦（對應行苦）</td></tr><tr><td><strong>諸法無我</strong></td><td>一切現象實質是空的</td><td>現象不具<strong>獨立和本有的存在</strong>；這是了解無明、終止苦的關鍵</td></tr><tr><td><strong>涅槃寂滅</strong></td><td>涅槃是真正的祥和</td><td>從無明中解脫後的狀態，非虛無，而是真實的祥和</td></tr></tbody></table></div>
+<blockquote><strong>四法印 vs 三法印</strong>：南傳常用的三法印（諸行無常、諸法無我、涅槃寂靜）未單獨列出「有漏皆苦」；四法印特別強調「緣起 = 苦」這一佛教獨有見解，<span class="wl">格魯派</span>尤其重視。</blockquote>
+<h3>苦的現代分類（喇嘛網詮釋）</h3>
+<div class="tbl"><table><thead><tr><th>關係失調</th><th>說明</th></tr></thead><tbody><tr><td>我與人</td><td>愛別離、怨憎會</td></tr><tr><td>我與身</td><td>老、病、死</td></tr><tr><td>我與心</td><td>貪瞋痴煩惱</td></tr><tr><td>我與物</td><td>所求不得、居所不適</td></tr><tr><td>我與社會</td><td>治安、經濟問題</td></tr><tr><td>我與自然</td><td>氣候、天災</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>四、集諦（Samudaya）：苦的成因</h2>
+<p>「集」= 積聚、招感——苦是如何「集起」的？</p>
+<p>核心鏈：<strong>惑（煩惱）→ 業（行為）→ 苦（果報）→ 惑（煩惱）……</strong></p>
+<p>循環不息，形成生死輪迴。</p>
+<h3>煩惱的異名（展現煩惱的多重面向）</h3>
+<div class="tbl"><table><thead><tr><th>比喻/名稱</th><th>說明</th></tr></thead><tbody><tr><td><strong>漏</strong></td><td>從六根門頭漏泄過患</td></tr><tr><td><strong>隨眠</strong></td><td>潛伏在深層意識中的微細煩惱</td></tr><tr><td><strong>縛/結</strong></td><td>像繩索綁縛身心，令不得自在</td></tr><tr><td><strong>瀑流</strong></td><td>如洪水沖走善品</td></tr><tr><td><strong>垢/塵勞</strong></td><td>污染心性</td></tr><tr><td><strong>客塵</strong></td><td>非心性固有，因迷理而起</td></tr><tr><td><strong>稠林</strong></td><td>繁茂糾結，難以脫離</td></tr></tbody></table></div>
+<h3>集的根本：愛（taṇhā）</h3>
+<p>從更深層看，集的根本是<strong>愛渴</strong>（taṇhā，貪愛）：</p>
+<ul><li>貪愛現在 → 未來瞋（失去時憤怒）</li><li>瞋恚現在 → 未來貪（期盼擺脫而生欲）</li></ul>
+<p>如此相互為因，輾轉增長，根本是<strong>無明</strong>——不知苦諦，才會有愛集的驅動。</p>
+</section>
+<section id="s6"><h2>五、滅諦（Nirodha）：涅槃的境界</h2>
+<p>「滅」= <strong>寂滅</strong>，非壞滅——不是把煩惱「打碎消滅」，而是讓它<strong>自然止息</strong>。</p>
+<p>滅諦即涅槃（Nirvāṇa，「無為」）：斷盡無明煩惱後，顯現清淨真如體性的究竟解脫境界。</p>
+<h3>涅槃四境界</h3>
+<div class="tbl"><table><thead><tr><th>境界</th><th>說明</th></tr></thead><tbody><tr><td><strong>無生</strong></td><td>不再有染淨的生滅，超越生死變異</td></tr><tr><td><strong>無住</strong></td><td>無處不在，住在清淨心、法性、真如之中；法身如如不動</td></tr><tr><td><strong>無我</strong></td><td>打破我執，到達無我的大自在；「無我之我是真我」</td></tr><tr><td><strong>無得</strong></td><td>從「無得而得」、「無有而有」——充滿法樂、平靜、究竟解脫</td></tr></tbody></table></div>
+<h3>有餘涅槃 vs 無餘涅槃</h3>
+<ul><li><strong>有餘涅槃</strong>：斷盡煩惱，但色身（報身）仍在（如佛陀成道至涅槃的40年）</li><li><strong>無餘涅槃</strong>：不但煩惱斷盡，色身也滅，完全超越生死輪迴</li></ul>
+</section>
+<section id="s7"><h2>六、道諦（Mārga）：滅苦的路徑</h2>
+<p>道諦即<strong>八正道</strong>——通向涅槃的正確路徑：</p>
+<div class="tbl"><table><thead><tr><th>八正道</th><th>類別</th><th>內容</th></tr></thead><tbody><tr><td><strong>正見</strong></td><td>慧</td><td>正確了解因緣果報、無常苦空、空有不二</td></tr><tr><td><strong>正思惟</strong></td><td>慧</td><td>觀身不淨、觀受是苦、觀心無常、觀法無我</td></tr><tr><td><strong>正語</strong></td><td>戒</td><td>真實、慈悲、讚歎、利行的語言；不妄語、不兩舌、不惡口</td></tr><tr><td><strong>正業</strong></td><td>戒</td><td>不殺生、不偷盜、不邪淫</td></tr><tr><td><strong>正命</strong></td><td>戒</td><td>合理的經濟生活，不從事傷害他人的職業</td></tr><tr><td><strong>正精進</strong></td><td>定</td><td>未生善令生、已生善令長；未生惡令不生、已生惡令斷</td></tr><tr><td><strong>正念</strong></td><td>定</td><td>四念住：身受心法，時時保持清明覺察</td></tr><tr><td><strong>正定</strong></td><td>定</td><td>禪定——止觀雙運，達到心的穩定與清明</td></tr></tbody></table></div>
+<p>八正道可歸納為<strong>三學</strong>：</p>
+<ul><li><strong>戒</strong>（正語、正業、正命）</li><li><strong>定</strong>（正精進、正念、正定）</li><li><strong>慧</strong>（正見、正思惟）</li></ul>
+<p>三學的關係：由戒生定，由定發慧，戒定慧相互增上。</p>
+<p>八正道可進一步展開為<strong>三十七道品</strong>（七組修行法門的總稱）。</p>
+</section>
+<section id="s8"><h2>七、三轉法輪：四諦的三階段教學</h2>
+<p>佛陀在鹿野苑向五比丘說法時，對四聖諦作了三輪宣說（<strong>三轉十二行</strong>）：</p>
+<div class="tbl"><table><thead><tr><th>轉法輪</th><th>形式</th><th>苦</th><th>集</th><th>滅</th><th>道</th></tr></thead><tbody><tr><td><strong>示相轉</strong></td><td>定義說明</td><td>此是苦，逼迫性</td><td>此是集，招感性</td><td>此是滅，可證性</td><td>此是道，可修性</td></tr><tr><td><strong>勸修轉</strong></td><td>勸導修持</td><td>汝應<strong>知</strong></td><td>汝應<strong>斷</strong></td><td>汝應<strong>證</strong></td><td>汝應<strong>修</strong></td></tr><tr><td><strong>作證轉</strong></td><td>自身見證</td><td>我已<strong>知</strong></td><td>我已<strong>斷</strong></td><td>我已<strong>證</strong></td><td>我已<strong>修</strong></td></tr></tbody></table></div>
+<p>這三轉合計十二種行（每轉四行），稱為「<strong>三轉十二行</strong>」，代表對四聖諦認知的三個深度：</p>
+<ol><li><strong>了解</strong>（知道是什麼）</li><li><strong>實踐</strong>（知道應該做什麼）</li><li><strong>證悟</strong>（確認已經完成）</li></ol>
+<blockquote>注意：<span class="wl">解深密經</span>中的「三轉法輪」是指佛陀一生教法的三個時期（四聖諦→般若空性→唯識），與此鹿野苑「三轉」是不同概念。完整的歧義辨析見<span class="wl">三轉法輪</span>。</blockquote>
+</section>
+<section id="s9"><h2>八、四聖諦的大乘展開：四弘誓願</h2>
+<p>四聖諦在大乘佛教中轉化為菩薩道的四弘誓願：</p>
+<div class="tbl"><table><thead><tr><th>四聖諦</th><th>四弘誓願</th><th>轉化邏輯</th></tr></thead><tbody><tr><td>苦諦（眾生多苦）</td><td>眾生無邊誓願度</td><td>見苦→發願救度</td></tr><tr><td>集諦（苦由業集）</td><td>煩惱無盡誓願斷</td><td>知因→誓斷煩惱</td></tr><tr><td>道諦（通往解脫）</td><td>法門無量誓願學</td><td>修道→學無量法門</td></tr><tr><td>滅諦（究竟解脫）</td><td>佛道無上誓願成</td><td>證果→成無上佛道</td></tr></tbody></table></div>
+<p>四弘誓願是四聖諦從個人修行<strong>向外擴展</strong>為菩薩行的關鍵——不只自己出苦，而是引導一切眾生同離苦海。</p>
+</section>
+<section id="s10"><h2>九、四諦十六行相</h2>
+<p>部派佛教對四諦各開出四種深層特質：</p>
+<h3>北傳（《集異門論》）</h3>
+<div class="tbl"><table><thead><tr><th>諦</th><th>四相（梵文）</th></tr></thead><tbody><tr><td>苦諦</td><td>非常（無常）、苦、空、非我</td></tr><tr><td>集諦</td><td>因、集、生、緣</td></tr><tr><td>滅諦</td><td>滅、靜、妙、離</td></tr><tr><td>道諦</td><td>道、如、行、出</td></tr></tbody></table></div>
+<h3>南傳（《無礙解道》）</h3>
+<div class="tbl"><table><thead><tr><th>諦</th><th>四相</th></tr></thead><tbody><tr><td>苦諦</td><td>逼迫、有為、熱惱、變易</td></tr><tr><td>集諦</td><td>堆積、因緣、結縛、障礙</td></tr><tr><td>滅諦</td><td>出離、遠離、無為、不死</td></tr><tr><td>道諦</td><td>出、因、見、增上</td></tr></tbody></table></div>
+</section>
+<section id="s11"><h2>十、與各宗派的關係</h2>
+<div class="tbl"><table><thead><tr><th>宗派/系統</th><th>四聖諦的地位與詮釋</th></tr></thead><tbody><tr><td><strong>原始佛教/南傳上座部</strong></td><td>修行的核心框架；四果（須陀洹/斯陀含/阿那含/阿羅漢）皆以透徹了知四聖諦為標準</td></tr><tr><td><strong>部派佛教</strong></td><td>各部派對四諦內容有細部爭論（如有部主張三世實有，影響「集諦」的理解）</td></tr><tr><td><strong>大乘佛教</strong></td><td>《勝鬘經》《大般涅槃經》等發展大乘四聖諦義；四弘誓願是其實踐展開</td></tr><tr><td><strong>藏傳佛教</strong></td><td>達賴喇嘛等強調四聖諦為理解一切佛法的基礎，格魯派尤重次第修學</td></tr><tr><td><strong>禪宗</strong></td><td>雖不以四聖諦為頓悟法門，但「苦→尋出路→見性」的結構與禪宗問道相通</td></tr></tbody></table></div>
+</section>
+<section id="s12"><h2>十一、四聖諦與<span class="wl">十二因緣</span>的關係</h2>
+<p>兩者並非獨立理論，而是同一真理的<strong>不同視角</strong>：</p>
+<div class="tbl"><table><thead><tr><th>比較</th><th>四聖諦</th><th>十二因緣</th></tr></thead><tbody><tr><td>形式</td><td>四種真理的陳述</td><td>十二個環節的因果鏈</td></tr><tr><td>重點</td><td><strong>診斷與出路</strong>（苦→因→滅→道）</td><td><strong>機制展開</strong>（無明如何一步步造成苦）</td></tr><tr><td>互補</td><td>告訴你「要斷什麼」（集諦=愛/無明）</td><td>告訴你「苦如何運作」（十二鏈）</td></tr><tr><td>關係</td><td>集諦說「苦從愛渴而起」</td><td>十二因緣說「愛→取→有→生→老死」</td></tr></tbody></table></div>
+<blockquote><strong>三轉十二行</strong>直接與<strong>十二因緣</strong>相連：知苦、知苦因（三轉的第一轉），是理解十二因緣從了解到滅盡的過程。</blockquote>
+</section>
+<section id="s13"><h2>十二、藏傳佛教詮釋視角（達賴喇嘛教法）</h2>
+<p><em>來源：達賴喇嘛法教，《雜誌》第 603 期（2016 年 12 月），藏傳佛教篇</em></p>
+<h3>空性、無明與滅諦的連接機制</h3>
+<p>達賴喇嘛以中觀空性解釋滅諦的可能性——這是<span class="wl">格魯派</span>詮釋四聖諦的核心：</p>
+<pre class="flow">集諦的根源：負面情緒 + 業
+        ↓ 根本原因
+無明——以為現象有「獨立、本有的存在」
+        ↓ 對治
+領悟空性——現象只是因緣和合，不具獨立自性
+        ↓ 結果
+看穿無明的欺妄 → 終止負面情緒 → 苦滅 = 涅槃</pre>
+<p><strong>關鍵洞見</strong>：在日常認知中，事物看起來是「實質存在的」，我們即刻追逐並攀附。但分析性地檢驗，會發現這是<strong>欺妄</strong>：事情的實際存在狀態，並不如它所呈現的那樣（不具獨立自性）。了解這個落差，就是對空性的領悟，從根本上切斷集諦的鏈條。</p>
+<h3>修行路次：從出離心到無上瑜伽密續</h3>
+<div class="tbl"><table><thead><tr><th>修行層次</th><th>觸發條件</th><th>核心修行</th><th>對應四聖諦</th></tr></thead><tbody><tr><td><strong>基本乘</strong>（出離道）</td><td>深刻認識「緣起遍滿苦」（行苦）→ 出離心生起</td><td><strong>止</strong>（單一專注）+ <strong>觀</strong>（對現象本性的觀照）</td><td>苦諦深刻認識</td></tr><tr><td><strong>大乘</strong>（菩薩道）</td><td>出離心擴展為<strong>菩提心</strong>（願利益一切眾生）</td><td><strong>六度</strong>（布施/持戒/忍辱/精進/禪定/智慧）</td><td>苦諦擴展至眾生</td></tr><tr><td><strong>密乘</strong>（金剛乘）</td><td>智慧與善巧方便的<strong>不二合一</strong></td><td>顯教只能「說合一」；密續才能在<strong>單一意識</strong>中真正合一</td><td>道諦的最深展開</td></tr></tbody></table></div>
+<h3>意識層次論（無上瑜伽密續）</h3>
+<p>密乘修行的獨特之處在於利用<strong>極微細意識</strong>作為領悟空性的基底：</p>
+<div class="tbl"><table><thead><tr><th>意識層次</th><th>說明</th></tr></thead><tbody><tr><td><strong>粗糙意識</strong></td><td>感官覺受（眼耳鼻舌身意）活躍時</td></tr><tr><td><strong>微細意識</strong></td><td>夢境中的意識狀態</td></tr><tr><td><strong>更微細意識</strong></td><td>昏倒或進入無意識時</td></tr><tr><td><strong>極微細意識</strong></td><td><strong>死亡時刻</strong>的意識狀態——最深、最細</td></tr></tbody></table></div>
+<p>無上瑜伽密續的修行，是學習在活著時進入「極微細意識」的狀態，以此最深層的意識作為<strong>領悟空性的智慧基底</strong>。達賴喇嘛稱此為「快速而甚深之道」——這也是密乘被稱為「果乘」、主張可在一世或數世成就的理論根據。</p>
+</section>
+<section id="s14"><h2>相關條目</h2>
+<ul><li><span class="wl">十二因緣</span> — 集諦的機制展開；四聖諦的「因」部分的詳細分析</li><li><span class="wl">無我</span> — 苦諦深層：五蘊熾盛苦的根源在於誤執五蘊有「我」</li><li><span class="wl">業力與輪迴</span> — 集諦的業惑機制；道諦是出離業惑的方法</li><li><span class="wl">原始佛教</span> — 四聖諦的歷史脈絡；鹿野苑初轉法輪</li><li><span class="wl">佛陀</span> — 說法者；初轉法輪的歷史事件</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E7%A6%AA%E5%AE%97.html" target="_top">禪宗</a> — 四聖諦在禪宗中的簡化與直指：不立次第，直見本性</li><li><span class="wl">如來藏思想</span> — 大乘對滅諦（涅槃）的深化：非斷滅，而是本來清淨的顯現</li><li><span class="wl">藏傳佛教與密教</span> — 密乘修行路次、無上瑜伽密續、意識層次論的完整脈絡</li><li><span class="wl">佛法的興起與中道正法</span> — 印順考證：苦集滅道「世出世間因果」二分教學法的侷限、五支緣起說作為十二支原型的文獻學論證</li></ul>
+</section>
+
+<footer>
+  <div>資料來源：</div>
+  <ul><li>喇嘛網_四聖諦</li><li>達賴喇嘛說四聖締</li><li>四聖諦 - 維基百科，自由的百科全書</li></ul>
+  <div>建立日期：2026-06-18 · 最後更新：2026-06-20</div>
+</footer>
+
+</div>
+</body>
+</html>
