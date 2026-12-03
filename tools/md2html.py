@@ -103,6 +103,8 @@ LONE_LINK = re.compile(r"^!?\[([^\[\]]*)\]\((https?://[^)\s]+)\)$")
 
 
 def is_image(url: str) -> bool:
+    if "/wiki/File" in url:  # Wikimedia 的「File:xxx.jpg」是介紹頁，不是圖檔本身
+        return False
     return ("images.openai.com" in url
             or re.search(r"\.(jpe?g|png|gif|webp|svg)(\?|$)", url, re.I) is not None)
 
