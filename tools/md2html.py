@@ -181,11 +181,39 @@ def parse_list(lines: list[str], i: int) -> tuple[str, int]:
     return f"<{tag}>" + "".join("<li>" + "".join(x) + "</li>" for x in items) + f"</{tag}>", i
 
 
+FAVICON = re.compile(r"^\[[^\]]*\]\(https://www\.google\.com/s2/favicons[^)]*\)$")
+SECTION_NO = re.compile(r"^(\*\*)?[一二三四五六七八九十]+、")
+
+
+def clean_chatgpt(body: str) -> str:
+    """清掉 ChatGPT「複製」帶出來的雜訊：網址裡的 \\& 跳脫與 utm_source 追蹤參數、
+    引用小圖示行（favicon）與緊接其後的「來源名+2」標籤。"""
+    body = body.replace("\\&", "&")
+    body = re.sub(r"\?utm_source=chatgpt\.com&", "?", body)
+    body = re.sub(r"[?&]utm_source=chatgpt\.com", "", body)
+    out: list[str] = []
+    skip_tag = False
+    for line in body.splitlines():
+        st = line.strip()
+        if FAVICON.match(st):
+            skip_tag = True
+            continue
+        if skip_tag and st:
+            skip_tag = False
+            if re.search(r"\+\d+$", st):
+                continue
+        out.append(line)
+    return "\n".join(out)
+
+
 def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
     """回傳（h1 標題、內文 HTML、h2 目錄清單）。"""
     # 略過剪貼來源的私人對話連結（如「來自 <https://claude.ai/chat/...>」），公開網頁不需要
-    lines = [l for l in body.strip("\n").splitlines()
+    lines = [l for l in clean_chatgpt(body.strip("\n")).splitlines()
              if not re.match(r"^\s*來自\s*<\[?https://claude\.ai/chat/", l)]
+    # ChatGPT 會把圖解卡片的標題複製成 # 或 ## 標題：第一個 # 之後的 # 一律降為小標；
+    # 若大節用「一、二、…」編號，沒有編號的 ## 也當作卡片小標，不進目錄
+    numbered = any(re.match(r"^##\s+" + SECTION_NO.pattern[1:], l.strip()) for l in lines)
     out: list[str] = []
     toc: list[tuple[str, str]] = []
     title = ""
@@ -222,6 +250,8 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
         if m:
             flush_para()
             level, text = len(m.group(1)), m.group(2)
+            if (level == 1 and title) or (level == 2 and numbered and not SECTION_NO.match(text)):
+                level = 4
             text = re.sub(r"^\*\*(.+)\*\*$", r"\1", text)  # 整行加粗的標題，粗體多餘
             if level == 1:
                 title = text
