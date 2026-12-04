@@ -49,8 +49,11 @@ function readDir(dir, relDir) {
 
 const count = (items) => items.reduce((sum, f) => sum + (f.group ? f.total : 1), 0);
 
+// 不列在左邊目錄的分類（書籍文獻只留在私人書庫）
+const HIDDEN = new Set(['A.書籍文獻']);
+
 const tree = [];
-for (const top of subDirs(path.join(ROOT, CONTENT))) {
+for (const top of subDirs(path.join(ROOT, CONTENT)).filter((d) => !HIDDEN.has(d))) {
   const files = readDir(path.join(ROOT, CONTENT, top), CONTENT + '/' + top);
   const total = count(files);
   if (total) tree.push({ name: label(top), total, files });
