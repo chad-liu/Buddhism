@@ -200,7 +200,7 @@ def latex_plain(s: str) -> str:
 def clean_chatgpt(body: str) -> str:
     """清掉 ChatGPT「複製」帶出來的雜訊：網址裡的 \\& 跳脫與 utm_source 追蹤參數、
     引用小圖示行（favicon）與緊接其後的「來源名+2」標籤。"""
-    body = body.replace("\\&", "&").replace("\\*\\*", "**")
+    body = body.replace("\\&", "&").replace("\\*\\*", "**").replace("\\_", "_")
     body = re.sub(r"^(\s*\d+)\\\.", r"\1.", body, flags=re.M)  # 「1\. 無明」→ 一般編號清單
     body = re.sub(r"^\\\\\[\s*(.*?)\s*\\\\\]$", lambda m: "**" + latex_plain(m.group(1)) + "**", body, flags=re.M)
     body = re.sub(r"\?utm_source=chatgpt\.com&", "?", body)
