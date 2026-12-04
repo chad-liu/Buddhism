@@ -75,8 +75,7 @@ def wiki_link(m: re.Match) -> str:
 def inline(s: str) -> str:
     s = html.escape(s, quote=False)
     s = re.sub(r"\[\[([^\]]+)\]\]", wiki_link, s)
-    s = re.sub(r"\[([^\[\]]+)\]\((https?://[^)\s]+)\)",
-               r'<a class="ext" href="\2" target="_blank" rel="noopener">\1</a>', s)
+    s = re.sub(r"\[([^\[\]]+)\]\((https?://[^)\s]+)\)", ext_link, s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
@@ -115,7 +114,15 @@ def is_image(url: str) -> bool:
 
 
 def clean_url(url: str) -> str:
-    return re.sub(r"[?&]utm_source=chatgpt\.com$", "", url)
+    """去掉 Markdown 跳脫的「\\&」與 ChatGPT 加上的 utm_source 追蹤參數。"""
+    url = url.replace("\\&", "&")
+    url = re.sub(r"([?&])utm_source=chatgpt\.com(&|(?=#)|$)", lambda m: m.group(1) if m.group(2) == "&" else "", url)
+    return re.sub(r"[?&](?=#|$)", "", url)
+
+
+def ext_link(m: re.Match) -> str:
+    url = html.escape(clean_url(html.unescape(m.group(2))))
+    return f'<a class="ext" href="{url}" target="_blank" rel="noopener">{m.group(1)}</a>'
 
 
 def gallery(lines: list[str], i: int) -> tuple[str, int]:
@@ -303,6 +310,14 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
             out.append(lst)
             continue
         m = LONE_LINK.match(st)
+        if m and "google.com/s2/favicons" in m.group(2):
+            # ChatGPT 的引用小圖示，連同下一行的來源標籤（如「OUP Academic+2」）一起略過
+            i += 1
+            while i < n and not lines[i].strip():
+                i += 1
+            if i < n and re.fullmatch(r".{1,60}\+\d+", lines[i].strip()):
+                i += 1
+            continue
         if m and is_image(m.group(2)):
             flush_para()
             g, i = gallery(lines, i)
