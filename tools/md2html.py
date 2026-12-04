@@ -190,10 +190,19 @@ FAVICON = re.compile(r"^\[[^\]]*\]\(https://www\.google\.com/s2/favicons[^)]*\)$
 SECTION_NO = re.compile(r"^(\*\*)?[一二三四五六七八九十]+、")
 
 
+def latex_plain(s: str) -> str:
+    """ChatGPT 的簡單公式 \\[ \\text{緣起} \\Rightarrow \\text{空} \\] → 「緣起 → 空」（網站沒有載入數學排版）"""
+    s = re.sub(r"\\(?:text|boxed|mathrm)\{", "", s).replace("}", "")
+    s = s.replace("\\Rightarrow", " → ").replace("\\rightarrow", " → ").replace("=", " ＝ ")
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def clean_chatgpt(body: str) -> str:
     """清掉 ChatGPT「複製」帶出來的雜訊：網址裡的 \\& 跳脫與 utm_source 追蹤參數、
     引用小圖示行（favicon）與緊接其後的「來源名+2」標籤。"""
-    body = body.replace("\\&", "&")
+    body = body.replace("\\&", "&").replace("\\*\\*", "**")
+    body = re.sub(r"^(\s*\d+)\\\.", r"\1.", body, flags=re.M)  # 「1\. 無明」→ 一般編號清單
+    body = re.sub(r"^\\\\\[\s*(.*?)\s*\\\\\]$", lambda m: "**" + latex_plain(m.group(1)) + "**", body, flags=re.M)
     body = re.sub(r"\?utm_source=chatgpt\.com&", "?", body)
     body = re.sub(r"[?&]utm_source=chatgpt\.com", "", body)
     out: list[str] = []
