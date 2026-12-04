@@ -98,7 +98,7 @@ def table(rows: list[str]) -> str:
 
 MARK = re.compile(r"^([-*]|\d+\.)\s+")
 # 獨立成行的連結：[說明](網址) 或 ![說明](網址)
-LONE_LINK = re.compile(r"^!?\[([^\[\]]*)\]\((https?://[^)\s]+)\)$")
+LONE_LINK = re.compile(r"^!?\[((?:\\.|[^\[\]\\])*)\]\((https?://[^)\s]+)\)$")  # 說明文字可含 \[ \]
 
 
 # 獨立成行的本機圖片：![說明](檔名.png)，圖檔放在 md 旁邊
@@ -136,7 +136,7 @@ def gallery(lines: list[str], i: int) -> tuple[str, int]:
         if not st or re.fullmatch(r"\d+", st):
             i += 1
         elif m and is_image(m.group(2)):
-            figs.append([m.group(1), m.group(2), ""])
+            figs.append([re.sub(r"\\([\[\]])", r"\1", m.group(1)), m.group(2), ""])
             i += 1
         elif m and figs and not figs[-1][2]:
             figs[-1][2] = clean_url(m.group(2))
@@ -234,6 +234,15 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
              if not re.match(r"^\s*來自\s*<\[?https://claude\.ai/chat/", l)]
     # ChatGPT 會把圖解卡片的標題複製成 # 或 ## 標題：第一個 # 之後的 # 一律降為小標；
     # 若大節用「一、二、…」編號，沒有編號的 ## 也當作卡片小標，不進目錄
+    # 有些稿子大節用「# 一、…」（與頁面標題同級）、小節用 ##：第一個 # 當標題，其後標題各降一級
+    #（同一份稿子偶有大節寫成「## 十二、」，這種已經是正確層級的大節不再降）
+    h1_secs = sum(1 for l in lines[1:] if re.match(r"^#\s+" + SECTION_NO.pattern[1:], l.strip()))
+    h2_secs = sum(1 for l in lines if re.match(r"^##\s+" + SECTION_NO.pattern[1:], l.strip()))
+    if h1_secs > h2_secs:
+        first = next(k for k, l in enumerate(lines) if re.match(r"^#\s", l))
+        lines = [l if k <= first or not re.match(r"^#{1,3}\s", l)
+                 or re.match(r"^##\s+" + SECTION_NO.pattern[1:], l.strip()) else "#" + l
+                 for k, l in enumerate(lines)]
     numbered = any(re.match(r"^##\s+" + SECTION_NO.pattern[1:], l.strip()) for l in lines)
     out: list[str] = []
     toc: list[tuple[str, str]] = []
