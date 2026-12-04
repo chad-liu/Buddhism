@@ -358,7 +358,7 @@ function activate(i){
   $('#empty').style.display='none'; $('#panes').style.display='flex';
   $('#bar').style.display='flex';
   $('#bar .path').textContent = t.p.replace(/\.html$/,'').replace(/^html\//,'')
-    .replace(/(^|\/)[\d-]+[-.]\s*/g,'$1').split('/').join(' › ');
+    .replace(/(^|\/)(?:[\d-]+|[A-Za-z])[-.]\s*/g,'$1').split('/').join(' › ');
   $('#pop').href = url(t.p);
   document.querySelectorAll('#side li[data-path]').forEach(function(li){
     li.classList.toggle('on', li.dataset.path === t.p); });

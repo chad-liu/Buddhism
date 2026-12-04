@@ -16,8 +16,8 @@ try {
   ignored = new Set(out.split('\0').filter(Boolean));
 } catch (e) { /* 沒有 git 時（如部署環境）照常掃描；被忽略的檔案本來就不在那裡 */ }
 
-// 資料夾名稱前面的「1.」「2-1.」只用來排序，顯示時拿掉
-const label = (name) => name.replace(/^[\d-]+[-.]\s*/, '');
+// 資料夾名稱前面的「1.」「2-1.」「A.」只用來排序，顯示時拿掉
+const label = (name) => name.replace(/^(?:[\d-]+|[A-Za-z])[-.]\s*/, '');
 const byNumber = (a, b) => a.localeCompare(b, 'zh-Hant', { numeric: true });
 
 function subDirs(dir) {
