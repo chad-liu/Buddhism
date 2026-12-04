@@ -16,6 +16,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 :root{
   --bg:#f6f2ea;--panel:#fffdf8;--ink:#2f2618;--muted:#76664f;--line:#e3d8c4;
   --accent:#9a5b13;--accent2:#6b2e1a;--hot:#b8442a;
+  --lv2:#24587a;   /* 左欄第二層（子分組）文字：藍灰，和第一層的赭紅區分 */
   --side:#faf6ee;--hover:#f0e7d6;--sel:#ead9b9;
   /* 佛教旗五色：藍、黃、紅、白、橙 */
   --stripe:linear-gradient(90deg,#0050a0 0 20%,#ffc61e 20% 40%,#c8102e 40% 60%,#fff 60% 80%,#ff7a1a 80%);
@@ -25,6 +26,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 :root[data-theme="dark"]{
   --bg:#17130e;--panel:#201a13;--ink:#ece3d3;--muted:#b3a38a;--line:#3a3024;
   --accent:#e0a95a;--accent2:#f0c98a;--hot:#ef8a6e;
+  --lv2:#8ec5e6;
   --side:#1b1610;--hover:#2a2219;--sel:#3d2f1d;
   --stripe:linear-gradient(90deg,#0050a0 0 20%,#ffc61e 20% 40%,#c8102e 40% 60%,#e8e8e8 60% 80%,#ff7a1a 80%);
   color-scheme:dark;
@@ -80,7 +82,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .fold li .tgl{display:inline-block;width:16px;text-align:center;font-size:9px;color:var(--muted)}
 .fold li.closed>ul.children{display:none}
 .fold li ul.children li{font-size:12.5px;font-weight:400}
-.fold li.group>b{font-weight:600;color:var(--accent2)}
+.fold li.group>b{font-weight:600;color:var(--lv2)}
 .fold li ul.children li.on{font-weight:600}
 #noHit{display:none;padding:14px;color:var(--muted);font-size:12.5px}
 
