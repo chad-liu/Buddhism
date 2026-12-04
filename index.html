@@ -222,8 +222,8 @@ function buildItem(it, depth){
   // 每深一層只多縮 16px（分組的 ▼ 對齊上一層分組的文字，檔案再對齊同層分組的文字）
   li.style.paddingLeft = (depth === 0 ? (it.group ? 12 : 28) : (it.group ? 16 : 32)) + 'px';
   if (it.group) {                     // 子資料夾分組（可多層）
-    li.className = 'group';
-    li.innerHTML = '<span class="tgl">▼</span><b>' + esc(it.n) +
+    li.className = 'group closed';     // 分組預設收合
+    li.innerHTML = '<span class="tgl">▶</span><b>' + esc(it.n) +
       '</b><span class="no">' + it.total + '</span>';
     var cu = document.createElement('ul');
     cu.className = 'children';
@@ -243,10 +243,11 @@ function buildItem(it, depth){
   return li;
 }
 function buildTree(){
-  var side = $('#side'), open = LS('open') || {};   // 預設全部展開，只有收合過的才記住
+  // 預設全部收合，只有手動展開過的分類才記住（用新的 key 'fold'，舊的 'open' 是「預設展開」時代的紀錄）
+  var side = $('#side'), open = LS('fold') || {};
   TREE.forEach(function(f){
     var d = document.createElement('div');
-    d.className = 'fold' + (open[f.name] === false ? ' closed' : '');
+    d.className = 'fold' + (open[f.name] === true ? '' : ' closed');
     d.dataset.name = f.name;
     var hd = document.createElement('div');
     hd.className = 'hd';
@@ -254,7 +255,7 @@ function buildTree(){
                    '</span><span class="cnt">'+f.total+'</span>';
     hd.onclick = function(){
       d.classList.toggle('closed');
-      var o = LS('open')||{}; o[f.name] = !d.classList.contains('closed'); LS('open',o);
+      var o = LS('fold')||{}; o[f.name] = !d.classList.contains('closed'); LS('fold',o);
       syncArrow(d);
     };
     d.appendChild(hd);
@@ -276,7 +277,7 @@ function fmt(n){ return n>=1048576 ? (n/1048576).toFixed(1)+' MB'
 /* ---------- 搜尋 ---------- */
 function search(){
   var t = $('#q').value.trim().toLowerCase(), hit = 0;
-  var open = LS('open') || {};
+  var open = LS('fold') || {};
   document.querySelectorAll('.fold').forEach(function(d){
     var folderHit = t && d.dataset.name.toLowerCase().indexOf(t) >= 0, any = folderHit;
     d.querySelectorAll('li[data-path]').forEach(function(li){
@@ -290,12 +291,14 @@ function search(){
     d.querySelectorAll('li.group').forEach(function(g){
       var vis = !!g.querySelector('li[data-path]:not(.hid)');
       g.classList.toggle('hid', !vis);
-      if (t && vis) { g.classList.remove('closed'); g.querySelector(':scope > .tgl').textContent = '▼'; }
+      if (t && vis) g.classList.remove('closed');
+      else if (!t) g.classList.add('closed');        // 清空搜尋：分組回到預設收合
+      g.querySelector(':scope > .tgl').textContent = g.classList.contains('closed') ? '▶' : '▼';
     });
     d.classList.toggle('hid', !!t && !any);
     if (!t || any) hit++;
     if (t && any) d.classList.remove('closed');
-    else if (!t) d.classList.toggle('closed', open[d.dataset.name] === false);
+    else if (!t) d.classList.toggle('closed', open[d.dataset.name] !== true);
     syncArrow(d);
   });
   $('#noHit').style.display = (t && !hit) ? 'block' : 'none';
