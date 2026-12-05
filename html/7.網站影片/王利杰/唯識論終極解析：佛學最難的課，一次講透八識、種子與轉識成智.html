@@ -96,11 +96,10 @@
 
 <div style="position:relative;padding-top:56.25%;margin:0 0 36px;background:#000;border:1px solid var(--rule)"><iframe src="https://www.youtube-nocookie.com/embed/IfT9Lu4Mx_w" title="唯識論終極解析" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
 <script>
-// 直接雙擊開啟（file://）時瀏覽器不送來源網址，YouTube 會顯示「錯誤 153」：改成縮圖連到 YouTube
+// 直接雙擊開啟（file://）時 YouTube 會顯示「錯誤 153」：改嵌網站上的播放器頁，影片一樣在頁面內播放
 if (location.protocol === 'file:') {
-  document.querySelector('iframe').parentElement.innerHTML = '<a href="https://www.youtube.com/watch?v=IfT9Lu4Mx_w" target="_blank" rel="noopener">'
-    + '<img src="https://i.ytimg.com/vi/IfT9Lu4Mx_w/hqdefault.jpg" alt="在 YouTube 觀看" '
-    + 'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></a>';
+  const yt = document.querySelector('iframe[src*="youtube-nocookie.com/embed/"]');
+  yt.src = 'https://buddhism.liu-happy123.workers.dev/player.html?v=' + yt.src.split('/embed/')[1];
 }
 </script>
 

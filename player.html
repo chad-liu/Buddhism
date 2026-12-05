@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>影片播放器</title>
+<style>
+  html,body{margin:0;height:100%;background:#000}
+  iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<script>
+// 給從本機直接開啟（file://）的頁面內嵌用：YouTube 要求嵌入頁有來源網址，file:// 沒有會出現「錯誤 153」，
+// 所以本機頁面改嵌這個網站上的播放器，再由它嵌 YouTube。用法：player.html?v=<YouTube 影片 ID>
+const id = new URLSearchParams(location.search).get('v') || '';
+if (/^[\w-]{11}$/.test(id)) {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + id;
+  f.title = 'YouTube 影片';
+  f.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
