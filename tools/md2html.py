@@ -212,6 +212,7 @@ def clean_chatgpt(body: str) -> str:
     body = re.sub(r"^\\\\\[\s*(.*?)\s*\\\\\]$", lambda m: "**" + latex_plain(m.group(1)) + "**", body, flags=re.M)
     body = re.sub(r"\?utm_source=chatgpt\.com&", "?", body)
     body = re.sub(r"[?&]utm_source=chatgpt\.com", "", body)
+    body = re.sub(r"\\[ \t]*$", "", body, flags=re.M)  # 行尾「\」是 Markdown 強制換行；段落與引言本來就逐行換行
     out: list[str] = []
     skip_tag = False
     for line in body.splitlines():
