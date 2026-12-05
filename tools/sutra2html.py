@@ -128,8 +128,10 @@ def convert(src: str, eyebrow: str) -> str:
     for ln in lines:
         if ln.strip():
             raw = ln.replace("\u200b", "")  # 去掉複製時夾帶的零寬空白
+            # 從 CBETA 複製時夾帶的校勘註記編號，如「[7]」「[＊]」：註記內容沒有收錄，編號一併去掉
+            raw = re.sub(r"\[(?:\d+|＊|\*)\]", "", raw)
             t = raw.strip()
-            five = re.fullmatch(r"[^\s。，、；：！？「」]{20}", t)
+            five =re.fullmatch(r"[^\s。，、；：！？「」]{20}", t)
             if five:
                 t = "　".join(t[i:i + 5] for i in range(0, 20, 5))
                 if paras[-1]:                 # 每一頌自成一段，才能逐頌編號
@@ -138,7 +140,8 @@ def convert(src: str, eyebrow: str) -> str:
                 kinds[-1].add("num")
             # 複製經文時夾帶的半形空白：緊鄰標點的刪掉，其餘（如咒語分句）改成全形空白
             t = re.sub(r"\s+(?=[。，、；：！？])|(?<=[。，、；：！？])\s+", "", t)
-            kinds[-1].add("verse" if (five or raw.startswith("　")) else "prose")
+            # 全形空白開頭但含「。」的是段首縮排的散文（如《大乘百法明門論》），不是偈頌
+            kinds[-1].add("verse" if (five or (raw.startswith("　") and "。" not in t)) else "prose")
             paras[-1].append(re.sub(r"\s+", "　", t))
             if five:
                 paras.append([])
