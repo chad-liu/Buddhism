@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本佛教傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+</style>
+</head>
+<body>
+
+<h1>日本佛教傳承流變表</h1>
+<p class="sub">6世紀傳入 → 南都六宗 → 平安新佛教 → 鎌倉新佛教 → 明治以後</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="日本佛教傳承流變表">
+
+  <!-- ===== 連接線 ===== -->
+  <g class="ln">
+    <!-- 傳入 → 南都六宗 → 平安分支 -->
+    <path d="M500 64V100 M500 160V180 M170 180H830 M170 180V200 M500 180V200 M830 180V200"/>
+    <!-- 天台 → 臨濟、曹洞 -->
+    <path d="M170 260V280 M170 280H500 M170 280V300 M500 280V300"/>
+    <!-- 淨土 → 淨土真宗 -->
+    <path d="M830 260V300"/>
+  </g>
+
+  <!-- ===== 傳入與南都六宗 ===== -->
+  <g class="node main">
+    <rect x="340" y="20" width="320" height="44"/>
+    <text x="500" y="48">佛教傳入（6世紀）</text>
+
+    <rect x="340" y="100" width="320" height="60"/>
+    <text x="500" y="125" class="t">南都六宗</text>
+    <text x="500" y="147" style="font-size:14px">三論、法相、華嚴、律等</text>
+  </g>
+
+  <!-- ===== 平安與鎌倉初期 ===== -->
+  <g class="node left">
+    <rect x="40" y="200" width="260" height="60"/>
+    <text x="170" y="225" class="t">天台宗</text>
+    <text x="170" y="247" style="font-size:14px">最澄・比叡山延曆寺</text>
+
+    <rect x="340" y="200" width="320" height="60"/>
+    <text x="500" y="225" class="t">真言宗</text>
+    <text x="500" y="247" style="font-size:14px">空海・高野山金剛峯寺</text>
+
+    <rect x="40" y="300" width="260" height="60"/>
+    <text x="170" y="325" class="t">榮西</text>
+    <text x="170" y="347" style="font-size:14px">臨濟宗（建仁寺）</text>
+
+    <rect x="340" y="300" width="320" height="60"/>
+    <text x="500" y="325" class="t">道元</text>
+    <text x="500" y="347" style="font-size:14px">曹洞宗（永平寺）</text>
+  </g>
+
+  <!-- ===== 鎌倉淨土系 ===== -->
+  <g class="node right">
+    <rect x="700" y="200" width="260" height="60"/>
+    <text x="830" y="225" class="t">淨土宗</text>
+    <text x="830" y="247" style="font-size:14px">法然（1175年）</text>
+
+    <rect x="700" y="300" width="260" height="60"/>
+    <text x="830" y="325" class="t">親鸞</text>
+    <text x="830" y="347" style="font-size:14px">淨土真宗</text>
+  </g>
+
+  <!-- ===== 獨立分支與事件（原表未標示與主線的直接連線） ===== -->
+  <g class="node foot">
+    <rect x="700" y="400" width="260" height="60"/>
+    <text x="830" y="425" class="t">日蓮宗</text>
+    <text x="830" y="447" style="font-size:14px">同屬鎌倉新佛教</text>
+
+    <rect x="340" y="400" width="320" height="60"/>
+    <text x="500" y="425" class="t">明治維新・廢佛毀釋</text>
+    <text x="500" y="447" style="font-size:14px">1868年後對佛教的衝擊</text>
+
+    <rect x="40" y="400" width="260" height="60"/>
+    <text x="170" y="425" class="t">鈴木大拙</text>
+    <text x="170" y="447" style="font-size:14px">禪的現代西方傳播</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">傳入與南都六宗（主幹）</span>
+  <span class="lg-left">平安與鎌倉禪、天台脈絡</span>
+  <span class="lg-right">鎌倉淨土系</span>
+  <span class="lg-foot">獨立分支與近代事件（獨立）</span>
+</div>
+</div>
+
+</body>
+</html>

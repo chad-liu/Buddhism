@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯識學佛經傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .rail { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 3; fill: none; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .cap { font-size: 13px; fill: var(--muted); }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+  .note { text-align: center; color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+
+<h1>唯識學佛經傳承流變表</h1>
+<p class="sub">解深密經 → 瑜伽師地論 → 攝大乘論 → 唯識三十頌 → 成唯識論 → 成唯識論述記；各主線之下為相關論典與人物</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="唯識學佛經傳承流變表">
+
+  <text x="10" y="88" class="cap">主線（由左至右）</text>
+
+  <!-- ===== 主線連接（由左至右） ===== -->
+  <g class="ln">
+    <path d="M160 130H176 M326 130H342 M492 130H508 M658 130H674 M824 130H840"/>
+  </g>
+
+  <!-- ===== 支線軌道（先畫，置於方框之下） ===== -->
+  <g class="rail">
+    <path d="M85 160V250"/>
+    <path d="M251 160V310"/>
+    <path d="M417 160V310"/>
+    <path d="M583 160V250"/>
+    <path d="M749 160V370"/>
+    <path d="M915 160V370"/>
+  </g>
+
+  <!-- ===== 主線：六部核心典籍 ===== -->
+  <g class="node main">
+    <rect x="10" y="100" width="150" height="60"/>
+    <text x="85" y="126" class="t">解深密經</text>
+    <text x="85" y="146" style="font-size:14px">三時教根本經典</text>
+
+    <rect x="176" y="100" width="150" height="60"/>
+    <text x="251" y="126" class="t">瑜伽師地論</text>
+    <text x="251" y="146" style="font-size:14px">彌勒說・無著記</text>
+
+    <rect x="342" y="100" width="150" height="60"/>
+    <text x="417" y="126" class="t">攝大乘論</text>
+    <text x="417" y="146" style="font-size:14px">無著撰</text>
+
+    <rect x="508" y="100" width="150" height="60"/>
+    <text x="583" y="126" class="t">唯識三十頌</text>
+    <text x="583" y="146" style="font-size:14px">世親造</text>
+
+    <rect x="674" y="100" width="150" height="60"/>
+    <text x="749" y="126" class="t">成唯識論</text>
+    <text x="749" y="146" style="font-size:14px">玄奘譯集十家釋</text>
+
+    <rect x="840" y="100" width="150" height="60"/>
+    <text x="915" y="126" class="t">成唯識論述記</text>
+    <text x="915" y="146" style="font-size:14px">窺基撰</text>
+  </g>
+
+  <!-- ===== 解深密經支線 ===== -->
+  <g class="node left">
+    <rect x="10" y="190" width="150" height="50"/>
+    <text x="85" y="211" class="t">楞伽經</text>
+    <text x="85" y="229" style="font-size:14px">如來藏思想</text>
+
+    <rect x="10" y="250" width="150" height="50"/>
+    <text x="85" y="271" class="t">大乘阿毘達磨經</text>
+    <text x="85" y="289" style="font-size:14px">三時教相關</text>
+  </g>
+
+  <!-- ===== 瑜伽師地論支線 ===== -->
+  <g class="node left">
+    <rect x="176" y="190" width="150" height="50"/>
+    <text x="251" y="211" class="t">顯揚聖教論</text>
+    <text x="251" y="229" style="font-size:14px">無著</text>
+
+    <rect x="176" y="250" width="150" height="50"/>
+    <text x="251" y="271" class="t">大乘莊嚴經論</text>
+    <text x="251" y="289" style="font-size:14px">彌勒傳說</text>
+
+    <rect x="176" y="310" width="150" height="50"/>
+    <text x="251" y="331" class="t">辯中邊論</text>
+    <text x="251" y="349" style="font-size:14px">彌勒・世親</text>
+  </g>
+
+  <!-- ===== 攝大乘論支線 ===== -->
+  <g class="node left">
+    <rect x="342" y="190" width="150" height="50"/>
+    <text x="417" y="211" class="t">攝大乘論釋</text>
+    <text x="417" y="229" style="font-size:14px">世親</text>
+
+    <rect x="342" y="250" width="150" height="50"/>
+    <text x="417" y="271" class="t">真諦譯本</text>
+    <text x="417" y="289" style="font-size:14px">陳代譯出</text>
+
+    <rect x="342" y="310" width="150" height="50"/>
+    <text x="417" y="331" class="t">大乘百法明門論</text>
+    <text x="417" y="349" style="font-size:14px">世親</text>
+  </g>
+
+  <!-- ===== 唯識三十頌支線 ===== -->
+  <g class="node left">
+    <rect x="508" y="190" width="150" height="50"/>
+    <text x="583" y="211" class="t">唯識二十論</text>
+    <text x="583" y="229" style="font-size:14px">世親</text>
+
+    <rect x="508" y="250" width="150" height="50"/>
+    <text x="583" y="271" class="t">俱舍論</text>
+    <text x="583" y="289" style="font-size:14px">世親・小乘</text>
+  </g>
+
+  <!-- ===== 成唯識論支線 ===== -->
+  <g class="node left">
+    <rect x="674" y="190" width="150" height="50"/>
+    <text x="749" y="211" class="t">十大論師</text>
+    <text x="749" y="229" style="font-size:14px">護法・安慧等</text>
+
+    <rect x="674" y="250" width="150" height="50"/>
+    <text x="749" y="271" class="t">集量論</text>
+    <text x="749" y="289" style="font-size:14px">陳那</text>
+
+    <rect x="674" y="310" width="150" height="50"/>
+    <text x="749" y="331" class="t">因明入正理論</text>
+    <text x="749" y="349" style="font-size:14px">因明學</text>
+
+    <rect x="674" y="370" width="150" height="50"/>
+    <text x="749" y="391" class="t">七部量論</text>
+    <text x="749" y="409" style="font-size:14px">法稱</text>
+  </g>
+
+  <!-- ===== 成唯識論述記支線 ===== -->
+  <g class="node right">
+    <rect x="840" y="190" width="150" height="50"/>
+    <text x="915" y="211" class="t">玄奘譯本</text>
+    <text x="915" y="229" style="font-size:14px">瑜伽、成唯識等</text>
+
+    <rect x="840" y="250" width="150" height="50"/>
+    <text x="915" y="271" class="t">道昭・玄昉</text>
+    <text x="915" y="289" style="font-size:14px">傳入日本</text>
+
+    <rect x="840" y="310" width="150" height="50"/>
+    <text x="915" y="331" class="t">慧沼・智周</text>
+    <text x="915" y="349" style="font-size:14px">法相三傳</text>
+
+    <rect x="840" y="370" width="150" height="50"/>
+    <text x="915" y="391" class="t">大乘起信論</text>
+    <text x="915" y="409" style="font-size:14px">真偽爭議</text>
+  </g>
+
+  <!-- ===== 獨立分支：譯本、日本、藏譯與近代（原表未標示與主線的直接連線） ===== -->
+  <g class="node foot">
+    <rect x="10" y="460" width="300" height="56"/>
+    <text x="160" y="484" class="t">藏譯《丹珠爾》</text>
+    <text x="160" y="504" style="font-size:14px">收錄瑜伽行論典</text>
+
+    <rect x="350" y="460" width="300" height="56"/>
+    <text x="500" y="484" class="t">內學院刻經</text>
+    <text x="500" y="504" style="font-size:14px">歐陽竟無、呂澂</text>
+
+    <rect x="690" y="460" width="300" height="56"/>
+    <text x="840" y="484" class="t">印順《唯識學探源》</text>
+    <text x="840" y="504" style="font-size:14px">近代唯識學研究</text>
+
+    <rect x="10" y="540" width="300" height="56"/>
+    <text x="160" y="564" class="t">熊十力《新唯識論》</text>
+    <text x="160" y="584" style="font-size:14px">近代哲學化詮釋</text>
+
+    <rect x="350" y="540" width="300" height="56"/>
+    <text x="500" y="564" class="t">日本法相宗</text>
+    <text x="500" y="584" style="font-size:14px">興福寺、藥師寺</text>
+
+    <rect x="690" y="540" width="300" height="56"/>
+    <text x="840" y="564" class="t">後世注疏</text>
+    <text x="840" y="584" style="font-size:14px">多家注釋與傳承</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">主線（經、論、釋的相承）</span>
+  <span class="lg-left">相關論典與人物</span>
+  <span class="lg-right">傳譯、日本與因明、起信之爭</span>
+  <span class="lg-foot">譯本、藏譯、近代與注疏（獨立）</span>
+</div>
+<p class="note">主線由左至右為大致的撰述與譯述順序；各欄之下的虛線為相關論典與人物，不一定是直接師承。內容依一般知識整理，請對照史料核實。</p>
+</div>
+
+</body>
+</html>

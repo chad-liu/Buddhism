@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>近代禪宗傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+  .note { text-align: center; color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+
+<h1>近代禪宗傳承流變表</h1>
+<p class="sub">清末民初的復興 → 日本臨濟與西方傳播 → 韓國曹溪宗 → 台灣法鼓山 → 越南與西方正念</p>
+
+<div class="wrap">
+<svg viewBox="0 0 960 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="近代禪宗傳承流變表">
+
+  <!-- ===== 連接線（同欄由上至下為時序相接） ===== -->
+  <g class="ln">
+    <!-- 欄 A：中國大陸 -->
+    <path d="M98 70V100 M98 156V172 M98 228V244 M98 300V316 M98 372V388"/>
+    <!-- 欄 B：日本 -->
+    <path d="M287 70V100 M287 156V172 M287 228V244 M287 300V316 M287 372V388"/>
+    <!-- 欄 C：韓國 -->
+    <path d="M476 70V100 M476 156V172 M476 228V244"/>
+    <!-- 欄 D：台灣 -->
+    <path d="M665 70V100 M665 156V172 M665 228V244 M665 300V316"/>
+    <!-- 欄 E：越南與西方 -->
+    <path d="M854 70V100 M854 156V172 M854 228V244 M854 300V316"/>
+  </g>
+
+  <!-- ===== 欄標題 ===== -->
+  <g class="node main">
+    <rect x="10" y="20" width="176" height="50"/>
+    <text x="98" y="43" class="t">中國大陸近代</text>
+    <text x="98" y="59" style="font-size:14px">禪寺復興</text>
+
+    <rect x="199" y="20" width="176" height="50"/>
+    <text x="287" y="43" class="t">日本近代禪</text>
+    <text x="287" y="59" style="font-size:14px">臨濟與曹洞</text>
+
+    <rect x="388" y="20" width="176" height="50"/>
+    <text x="476" y="43" class="t">韓國近代禪</text>
+    <text x="476" y="59" style="font-size:14px">曹溪宗</text>
+
+    <rect x="577" y="20" width="176" height="50"/>
+    <text x="665" y="43" class="t">台灣與華人地區</text>
+    <text x="665" y="59" style="font-size:14px">法鼓山禪修</text>
+
+    <rect x="766" y="20" width="176" height="50"/>
+    <text x="854" y="43" class="t">越南與西方</text>
+    <text x="854" y="59" style="font-size:14px">正念禪</text>
+  </g>
+
+  <!-- ===== 欄 A：中國大陸 ===== -->
+  <g class="node left">
+    <rect x="10" y="100" width="176" height="56"/>
+    <text x="98" y="125" class="t">虛雲</text>
+    <text x="98" y="143" style="font-size:14px">南華寺・禪七</text>
+
+    <rect x="10" y="172" width="176" height="56"/>
+    <text x="98" y="197" class="t">圓瑛</text>
+    <text x="98" y="215" style="font-size:14px">中國佛教會</text>
+
+    <rect x="10" y="244" width="176" height="56"/>
+    <text x="98" y="269" class="t">鼓山湧泉寺</text>
+    <text x="98" y="287" style="font-size:14px">福州禪寺</text>
+
+    <rect x="10" y="316" width="176" height="56"/>
+    <text x="98" y="341" class="t">1949年後</text>
+    <text x="98" y="359" style="font-size:14px">寺院恢復與變遷</text>
+
+    <rect x="10" y="388" width="176" height="56"/>
+    <text x="98" y="413" class="t">當代禪寺</text>
+    <text x="98" y="431" style="font-size:14px">南華寺、鼓山</text>
+  </g>
+
+  <!-- ===== 欄 B：日本 ===== -->
+  <g class="node right">
+    <rect x="199" y="100" width="176" height="56"/>
+    <text x="287" y="125" class="t">道元・榮西</text>
+    <text x="287" y="143" style="font-size:14px">鎌倉禪源流</text>
+
+    <rect x="199" y="172" width="176" height="56"/>
+    <text x="287" y="197" class="t">今北洪川</text>
+    <text x="287" y="215" style="font-size:14px">臨濟近代復興</text>
+
+    <rect x="199" y="244" width="176" height="56"/>
+    <text x="287" y="269" class="t">釋宗演</text>
+    <text x="287" y="287" style="font-size:14px">赴美弘法（1893）</text>
+
+    <rect x="199" y="316" width="176" height="56"/>
+    <text x="287" y="341" class="t">鈴木大拙</text>
+    <text x="287" y="359" style="font-size:14px">禪的西方傳播</text>
+
+    <rect x="199" y="388" width="176" height="56"/>
+    <text x="287" y="413" class="t">西方禪</text>
+    <text x="287" y="431" style="font-size:14px">鈴木影響西方</text>
+  </g>
+
+  <!-- ===== 欄 C：韓國 ===== -->
+  <g class="node right">
+    <rect x="388" y="100" width="176" height="56"/>
+    <text x="476" y="125" class="t">鏡虛</text>
+    <text x="476" y="143" style="font-size:14px">近代禪復興</text>
+
+    <rect x="388" y="172" width="176" height="56"/>
+    <text x="476" y="197" class="t">性徹</text>
+    <text x="476" y="215" style="font-size:14px">看話禪・曹溪宗</text>
+
+    <rect x="388" y="244" width="176" height="56"/>
+    <text x="476" y="269" class="t">曹溪宗</text>
+    <text x="476" y="287" style="font-size:14px">現代韓國禪宗</text>
+  </g>
+
+  <!-- ===== 欄 D：台灣與華人地區 ===== -->
+  <g class="node left">
+    <rect x="577" y="100" width="176" height="56"/>
+    <text x="665" y="125" class="t">聖嚴法師</text>
+    <text x="665" y="143" style="font-size:14px">法鼓山（1989）</text>
+
+    <rect x="577" y="172" width="176" height="56"/>
+    <text x="665" y="197" class="t">禪七與禪修</text>
+    <text x="665" y="215" style="font-size:14px">法鼓山禪修教育</text>
+
+    <rect x="577" y="244" width="176" height="56"/>
+    <text x="665" y="269" class="t">海外法鼓</text>
+    <text x="665" y="287" style="font-size:14px">海外分支道場</text>
+
+    <rect x="577" y="316" width="176" height="56"/>
+    <text x="665" y="341" class="t">人間禪</text>
+    <text x="665" y="359" style="font-size:14px">禪的生活化</text>
+  </g>
+
+  <!-- ===== 欄 E：越南與西方 ===== -->
+  <g class="node left">
+    <rect x="766" y="100" width="176" height="56"/>
+    <text x="854" y="125" class="t">一行禪師</text>
+    <text x="854" y="143" style="font-size:14px">越南禪、梅村</text>
+
+    <rect x="766" y="172" width="176" height="56"/>
+    <text x="854" y="197" class="t">梅村（1982）</text>
+    <text x="854" y="215" style="font-size:14px">法國禪修中心</text>
+
+    <rect x="766" y="244" width="176" height="56"/>
+    <text x="854" y="269" class="t">正念運動</text>
+    <text x="854" y="287" style="font-size:14px">西方應用</text>
+
+    <rect x="766" y="316" width="176" height="56"/>
+    <text x="854" y="341" class="t">西方禪中心</text>
+    <text x="854" y="359" style="font-size:14px">歐美禪修道場</text>
+  </g>
+
+  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
+  <g class="node foot">
+    <rect x="199" y="680" width="176" height="56"/>
+    <text x="287" y="705" class="t">日本禪宗當代</text>
+    <text x="287" y="723" style="font-size:14px">臨濟、曹洞、黃檗</text>
+
+    <rect x="388" y="680" width="176" height="56"/>
+    <text x="476" y="705" class="t">韓國禪佛教</text>
+    <text x="476" y="723" style="font-size:14px">大韓佛教曹溪宗</text>
+
+    <rect x="577" y="680" width="176" height="56"/>
+    <text x="665" y="705" class="t">台灣禪寺</text>
+    <text x="665" y="723" style="font-size:14px">見台灣佛教表</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">欄標題（地域）</span>
+  <span class="lg-left">中國大陸與台灣、越南的禪脈</span>
+  <span class="lg-right">日本與韓國的禪脈</span>
+  <span class="lg-foot">各地當代與獨立分支</span>
+</div>
+<p class="note">同欄由上至下為時序，連線表示時序相接；虛線框為各地獨立的當代分支。內容依一般知識整理，細節請對照史料核實。</p>
+</div>
+
+</body>
+</html>

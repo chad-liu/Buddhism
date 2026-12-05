@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>佛經發展傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+</style>
+</head>
+<body>
+
+<h1>佛經發展傳承流變表</h1>
+<p class="sub">佛陀說法 → 三藏結集 → 經、律、論三藏 → 大乘經典 → 漢譯、大藏經與巴利三藏</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="佛經發展傳承流變表">
+
+  <!-- ===== 連接線 ===== -->
+  <g class="ln">
+    <!-- 佛陀 → 結集 → 三藏 -->
+    <path d="M500 64V100 M500 160V180 M170 180H830 M170 180V200 M500 180V200 M830 180V200"/>
+    <!-- 三藏 → 各類典籍 -->
+    <path d="M170 260V300 M500 260V300 M830 260V300"/>
+    <!-- 大乘經典 → 各經 -->
+    <path d="M500 460V480 M110 480H870 M110 480V500 M300 480V500 M490 480V500 M680 480V500 M870 480V500"/>
+  </g>
+
+  <!-- ===== 佛陀與結集 ===== -->
+  <g class="node main">
+    <rect x="340" y="20" width="320" height="44"/>
+    <text x="500" y="48">佛陀說法</text>
+
+    <rect x="340" y="100" width="320" height="60"/>
+    <text x="500" y="125" class="t">三藏結集</text>
+    <text x="500" y="147" style="font-size:14px">口傳，王舍城、毘舍離</text>
+  </g>
+
+  <!-- ===== 三藏 ===== -->
+  <g class="node left">
+    <rect x="40" y="200" width="260" height="60"/>
+    <text x="170" y="225" class="t">經藏</text>
+    <text x="170" y="247" style="font-size:14px">阿含、尼柯耶</text>
+
+    <rect x="40" y="300" width="260" height="60"/>
+    <text x="170" y="325" class="t">四阿含（北傳）</text>
+    <text x="170" y="347" style="font-size:14px">中、長、雜、增一阿含</text>
+  </g>
+
+  <g class="node main">
+    <rect x="370" y="200" width="260" height="60"/>
+    <text x="500" y="225" class="t">律藏</text>
+    <text x="500" y="247" style="font-size:14px">戒律的結集</text>
+
+    <rect x="370" y="300" width="260" height="60"/>
+    <text x="500" y="325" class="t">律典（諸部）</text>
+    <text x="500" y="347" style="font-size:14px">四分、十誦、摩訶僧祇律</text>
+  </g>
+
+  <g class="node right">
+    <rect x="700" y="200" width="260" height="60"/>
+    <text x="830" y="225" class="t">論藏</text>
+    <text x="830" y="247" style="font-size:14px">阿毘達磨的整理</text>
+
+    <rect x="700" y="300" width="260" height="60"/>
+    <text x="830" y="325" class="t">論典</text>
+    <text x="830" y="347" style="font-size:14px">《阿毘達磨》、《俱舍論》</text>
+  </g>
+
+  <!-- ===== 大乘經典（獨立，約公元前後出現） ===== -->
+  <g class="node foot">
+    <rect x="340" y="400" width="320" height="60"/>
+    <text x="500" y="425" class="t">大乘經典</text>
+    <text x="500" y="447" style="font-size:14px">約公元前後出現（學界有不同說法）</text>
+  </g>
+
+  <!-- ===== 大乘各系經典 ===== -->
+  <g class="node right">
+    <rect x="20" y="500" width="180" height="60"/>
+    <text x="110" y="525" class="t">般若</text>
+    <text x="110" y="547" style="font-size:14px">《金剛經》《心經》</text>
+
+    <rect x="210" y="500" width="180" height="60"/>
+    <text x="300" y="525" class="t">法華</text>
+    <text x="300" y="547" style="font-size:14px">《妙法蓮華經》</text>
+
+    <rect x="400" y="500" width="180" height="60"/>
+    <text x="490" y="525" class="t">華嚴</text>
+    <text x="490" y="547" style="font-size:14px">《大方廣佛華嚴經》</text>
+
+    <rect x="590" y="500" width="180" height="60"/>
+    <text x="680" y="525" class="t">涅槃</text>
+    <text x="680" y="547" style="font-size:14px">《大般涅槃經》</text>
+
+    <rect x="780" y="500" width="180" height="60"/>
+    <text x="870" y="525" class="t">淨土</text>
+    <text x="870" y="547" style="font-size:14px">《無量壽經》等</text>
+  </g>
+
+  <!-- ===== 傳譯與結集的後續（獨立） ===== -->
+  <g class="node foot">
+    <rect x="40" y="600" width="300" height="60"/>
+    <text x="190" y="625" class="t">漢譯</text>
+    <text x="190" y="647" style="font-size:14px">安世高、鳩摩羅什、玄奘、不空</text>
+
+    <rect x="350" y="600" width="300" height="60"/>
+    <text x="500" y="625" class="t">大藏經</text>
+    <text x="500" y="647" style="font-size:14px">宋開寶藏至清乾隆藏</text>
+
+    <rect x="660" y="600" width="300" height="60"/>
+    <text x="810" y="625" class="t">巴利三藏</text>
+    <text x="810" y="647" style="font-size:14px">南傳經典，保存尼柯耶與律論</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">結集與律典（主幹）</span>
+  <span class="lg-left">經藏與四阿含</span>
+  <span class="lg-right">論藏與大乘各系經典</span>
+  <span class="lg-foot">大乘總述、譯本與大藏經（獨立）</span>
+</div>
+</div>
+
+</body>
+</html>

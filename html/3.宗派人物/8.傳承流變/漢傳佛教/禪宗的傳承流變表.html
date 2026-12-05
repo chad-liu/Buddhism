@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>禪宗的傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+  .note { text-align: center; color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+
+<h1>禪宗的傳承流變表</h1>
+<p class="sub">西天初祖至東土六祖 → 南北二宗 → 五家分派 → 日本、近代</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 1110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="禪宗的傳承流變表">
+
+  <!-- ===== 連接線 ===== -->
+  <g class="ln">
+    <!-- 主幹：釋迦 → 弘忍 -->
+    <path d="M500 64V100 M500 144V180 M500 224V260 M500 304V340 M500 384V420 M500 464V500 M500 544V580"/>
+    <!-- 分為北宗 / 南宗 -->
+    <path d="M200 580H560 M200 580V640 M560 580V640"/>
+    <!-- 北宗：神秀 → 普寂 -->
+    <path d="M200 700V740"/>
+    <!-- 南宗：慧能 → 南嶽懷讓 / 青原行思 -->
+    <path d="M560 700V720 M420 720H740 M420 720V760 M740 720V760"/>
+    <!-- 南嶽 → 馬祖；青原 → 石頭 -->
+    <path d="M420 804V840 M740 804V840"/>
+    <!-- 馬祖 → 臨濟宗 / 潙仰宗 -->
+    <path d="M420 884V920 M120 920H420 M120 920V940 M340 920V940"/>
+    <!-- 石頭 → 曹洞宗 / 雪峰義存 -->
+    <path d="M740 884V920 M580 920H840 M580 920V940 M840 920V940"/>
+    <!-- 雪峰 → 雲門宗 / 法眼宗 -->
+    <path d="M840 1000V1020 M710 1020H900 M710 1020V1030 M900 1020V1030"/>
+  </g>
+
+  <!-- ===== 主幹：印度至五祖 ===== -->
+  <g class="node main">
+    <rect x="340" y="20" width="320" height="44"/>
+    <text x="500" y="48">釋迦牟尼佛（拈花微笑）</text>
+
+    <rect x="340" y="100" width="320" height="44"/>
+    <text x="500" y="128">摩訶迦葉（西天初祖）</text>
+
+    <rect x="340" y="180" width="320" height="44"/>
+    <text x="500" y="208">菩提達磨（東土初祖）</text>
+
+    <rect x="340" y="260" width="320" height="44"/>
+    <text x="500" y="288">慧可（二祖）</text>
+
+    <rect x="340" y="340" width="320" height="44"/>
+    <text x="500" y="368">僧璨（三祖）</text>
+
+    <rect x="340" y="420" width="320" height="44"/>
+    <text x="500" y="448">道信（四祖）</text>
+
+    <rect x="340" y="500" width="320" height="44"/>
+    <text x="500" y="528">弘忍（五祖）</text>
+  </g>
+
+  <!-- ===== 北宗（漸修） ===== -->
+  <g class="node left">
+    <rect x="100" y="640" width="200" height="60"/>
+    <text x="200" y="665" class="t">神秀</text>
+    <text x="200" y="687" style="font-size:14px">北宗・漸修</text>
+
+    <rect x="100" y="740" width="200" height="44"/>
+    <text x="200" y="768">普寂</text>
+  </g>
+
+  <!-- ===== 南宗（頓悟） ===== -->
+  <g class="node right">
+    <rect x="460" y="640" width="200" height="60"/>
+    <text x="560" y="665" class="t">慧能</text>
+    <text x="560" y="687" style="font-size:14px">六祖・南宗頓悟</text>
+
+    <rect x="320" y="760" width="200" height="44"/>
+    <text x="420" y="788">南嶽懷讓</text>
+
+    <rect x="640" y="760" width="200" height="44"/>
+    <text x="740" y="788">青原行思</text>
+
+    <rect x="320" y="840" width="200" height="44"/>
+    <text x="420" y="868">馬祖道一</text>
+
+    <rect x="640" y="840" width="200" height="44"/>
+    <text x="740" y="868">石頭希遷</text>
+
+    <rect x="20" y="940" width="200" height="60"/>
+    <text x="120" y="965" class="t">臨濟宗</text>
+    <text x="120" y="987" style="font-size:14px">臨濟義玄</text>
+
+    <rect x="240" y="940" width="200" height="60"/>
+    <text x="340" y="965" class="t">潙仰宗</text>
+    <text x="340" y="987" style="font-size:14px">潙山靈祐、仰山慧寂</text>
+
+    <rect x="480" y="940" width="200" height="60"/>
+    <text x="580" y="965" class="t">曹洞宗</text>
+    <text x="580" y="987" style="font-size:14px">洞山良价、曹山本寂</text>
+
+    <rect x="740" y="940" width="200" height="60"/>
+    <text x="840" y="965" class="t">雪峰義存</text>
+    <text x="840" y="987" style="font-size:14px">（下開雲門、法眼）</text>
+
+    <rect x="610" y="1030" width="200" height="60"/>
+    <text x="710" y="1055" class="t">雲門文偃</text>
+    <text x="710" y="1077" style="font-size:14px">雲門宗</text>
+
+    <rect x="815" y="1030" width="170" height="60"/>
+    <text x="900" y="1055" class="t">法眼文益</text>
+    <text x="900" y="1077" style="font-size:14px">（經玄沙、地藏）</text>
+  </g>
+
+  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
+  <g class="node foot">
+    <rect x="20" y="1030" width="280" height="70"/>
+    <text x="160" y="1060">日本：臨濟宗、曹洞宗</text>
+    <text x="160" y="1082" style="font-size:14px">（鎌倉時期傳入）</text>
+
+    <rect x="330" y="1030" width="260" height="70"/>
+    <text x="460" y="1060">近代：虛雲</text>
+    <text x="460" y="1082" style="font-size:14px">（禪宗復興）</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">印度至五祖（主幹）</span>
+  <span class="lg-left">北宗（漸修）</span>
+  <span class="lg-right">南宗（頓悟）</span>
+  <span class="lg-foot">日本／近代（獨立分支）</span>
+</div>
+<p class="note">中間世代已簡化：例如洞山良价實際經藥山、雲巖，雪峰義存經德山、龍潭，此處以直線相連。</p>
+</div>
+
+</body>
+</html>

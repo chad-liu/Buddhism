@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯識學派的傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .head text { font-weight: 700; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+</style>
+</head>
+<body>
+
+<h1>唯識學派的傳承流變表</h1>
+<p class="sub">印度 → 中國、西藏、日本 → 近代</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 990" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="唯識學派的傳承流變表">
+
+  <!-- ===== 連接線 ===== -->
+  <g class="ln">
+    <!-- 主幹 -->
+    <path d="M500 64V100 M500 144V180 M500 224V260 M500 304V340"/>
+    <!-- 分叉至兩大傳統 -->
+    <path d="M230 340H770 M230 340V380 M770 340V380"/>
+    <!-- 義理註釋傳統 → 十大論師 -->
+    <path d="M230 424V460"/>
+    <!-- 十大論師 → 安慧系 / 護法系 -->
+    <path d="M230 504V520 M130 520H350 M130 520V560 M350 520V560"/>
+    <!-- 安慧系 → 真諦 → 與如來藏合流 -->
+    <path d="M130 604V640 M130 700V730"/>
+    <!-- 護法系 → 戒賢 → 玄奘 -->
+    <path d="M350 604V640 M350 684V720"/>
+    <!-- 玄奘 → 窺基 / 圓測 -->
+    <path d="M350 764V800 M250 800H470 M250 800V830 M470 800V830"/>
+    <!-- 圓測 → 影響藏傳 -->
+    <path d="M470 890V920"/>
+    <!-- 量論傳統 → 陳那 → 法稱 → 傳入西藏 -->
+    <path d="M770 424V460 M770 520V550 M770 610V640"/>
+  </g>
+
+  <!-- ===== 第一段：經論源流 ===== -->
+  <g class="node main">
+    <rect x="340" y="20" width="320" height="44"/>
+    <text x="500" y="48">解深密經、楞伽經等</text>
+
+    <rect x="340" y="100" width="320" height="44"/>
+    <text x="500" y="128">彌勒（《瑜伽師地論》等）</text>
+
+    <rect x="340" y="180" width="320" height="44"/>
+    <text x="500" y="208">無著（《攝大乘論》）</text>
+
+    <rect x="340" y="260" width="320" height="44"/>
+    <text x="500" y="288">世親（《二十論》《三十頌》）</text>
+  </g>
+
+  <!-- ===== 兩大傳統標題 ===== -->
+  <g class="node left head">
+    <rect x="110" y="380" width="240" height="44"/>
+    <text x="230" y="408" class="t">義理註釋傳統</text>
+  </g>
+  <g class="node right head">
+    <rect x="650" y="380" width="240" height="44"/>
+    <text x="770" y="408" class="t">量論傳統</text>
+  </g>
+
+  <!-- ===== 左側：義理註釋傳統 ===== -->
+  <g class="node left">
+    <rect x="130" y="460" width="200" height="44"/>
+    <text x="230" y="488">十大論師</text>
+
+    <rect x="30" y="560" width="200" height="44"/>
+    <text x="130" y="588">安慧系（無相）</text>
+
+    <rect x="250" y="560" width="200" height="44"/>
+    <text x="350" y="588">護法系（有相）</text>
+
+    <rect x="20" y="640" width="220" height="60"/>
+    <text x="130" y="665" class="t">真諦</text>
+    <text x="130" y="687" style="font-size:14px">攝論宗・唯識古學・第九識</text>
+
+    <rect x="20" y="730" width="220" height="60"/>
+    <text x="130" y="755" class="t">與如來藏合流</text>
+    <text x="130" y="777" style="font-size:14px">《起信論》→ 華嚴、禪</text>
+
+    <rect x="250" y="640" width="200" height="44"/>
+    <text x="350" y="668">戒賢</text>
+
+    <rect x="250" y="720" width="200" height="44"/>
+    <text x="350" y="748">玄奘</text>
+
+    <rect x="150" y="830" width="200" height="60"/>
+    <text x="250" y="855" class="t">窺基</text>
+    <text x="250" y="877" style="font-size:14px">法相宗（慈恩系）</text>
+
+    <rect x="370" y="830" width="200" height="60"/>
+    <text x="470" y="855" class="t">圓測</text>
+    <text x="470" y="877" style="font-size:14px">西明系</text>
+
+    <rect x="370" y="920" width="200" height="44"/>
+    <text x="470" y="948">影響藏傳</text>
+  </g>
+
+  <!-- ===== 右側：量論傳統 ===== -->
+  <g class="node right">
+    <rect x="660" y="460" width="220" height="60"/>
+    <text x="770" y="485" class="t">陳那</text>
+    <text x="770" y="507" style="font-size:14px">《集量論》</text>
+
+    <rect x="660" y="550" width="220" height="60"/>
+    <text x="770" y="575" class="t">法稱</text>
+    <text x="770" y="597" style="font-size:14px">《七部量論》</text>
+
+    <rect x="660" y="640" width="220" height="60"/>
+    <text x="770" y="665" class="t">傳入西藏</text>
+    <text x="770" y="687" style="font-size:14px">（因明傳統）</text>
+  </g>
+
+  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
+  <g class="node foot">
+    <rect x="650" y="740" width="240" height="90"/>
+    <text x="770" y="769">日本：道昭、玄昉</text>
+    <text x="770" y="791">→ 法相宗</text>
+    <text x="770" y="813" style="font-size:14px">（興福寺、藥師寺，傳承至今）</text>
+
+    <rect x="650" y="860" width="240" height="110"/>
+    <text x="770" y="888">近代：楊仁山</text>
+    <text x="770" y="910" style="font-size:14px">→ 歐陽竟無、呂澂（內學院）</text>
+    <text x="770" y="932" style="font-size:14px">→ 韓清淨（三時學會）</text>
+    <text x="770" y="954" style="font-size:14px">→ 太虛、印順</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">經論源流</span>
+  <span class="lg-left">義理註釋傳統</span>
+  <span class="lg-right">量論傳統</span>
+  <span class="lg-foot">日本／近代（獨立分支）</span>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中觀學派的傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .ln.dash { stroke-dasharray: 5 4; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+</style>
+</head>
+<body>
+
+<h1>中觀學派的傳承流變表</h1>
+<p class="sub">印度 → 中國、西藏、日本 → 近代</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中觀學派的傳承流變表">
+
+  <!-- ===== 連接線 ===== -->
+  <g class="ln">
+    <!-- 般若 → 龍樹 → 提婆 → 分支 -->
+    <path d="M500 64V100 M500 144V180 M500 224V260"/>
+    <path d="M230 260H770 M230 260V300 M770 260V300"/>
+    <!-- 左：應成派 -->
+    <path d="M230 360V390 M230 450V480 M230 540V570"/>
+    <!-- 右：自續派 -->
+    <path d="M770 360V390 M770 450V480 M770 540V570"/>
+  </g>
+  <g class="ln dash">
+    <!-- 中國譯經路線 -->
+    <path d="M500 260V300 M500 360V390 M500 434V480"/>
+  </g>
+
+  <!-- ===== 印度源頭 ===== -->
+  <g class="node main">
+    <rect x="340" y="20" width="320" height="44"/>
+    <text x="500" y="48">般若經典</text>
+
+    <rect x="310" y="100" width="380" height="44"/>
+    <text x="500" y="128">龍樹（《中論》《迴諍論》《十二門論》）</text>
+
+    <rect x="340" y="180" width="320" height="44"/>
+    <text x="500" y="208">提婆（《百論》）</text>
+  </g>
+
+  <!-- ===== 左：應成派（歸謬論證） ===== -->
+  <g class="node left">
+    <rect x="110" y="300" width="240" height="60"/>
+    <text x="230" y="325" class="t">佛護</text>
+    <text x="230" y="347" style="font-size:14px">應成派先驅（歸謬論證）</text>
+
+    <rect x="110" y="390" width="240" height="60"/>
+    <text x="230" y="415" class="t">月稱</text>
+    <text x="230" y="437" style="font-size:14px">《入中論》</text>
+
+    <rect x="110" y="480" width="240" height="60"/>
+    <text x="230" y="505" class="t">寂天</text>
+    <text x="230" y="527" style="font-size:14px">《入菩薩行論》</text>
+
+    <rect x="110" y="570" width="240" height="60"/>
+    <text x="230" y="595" class="t">宗喀巴</text>
+    <text x="230" y="617" style="font-size:14px">格魯派（西藏）</text>
+  </g>
+
+  <!-- ===== 右：自續派（自立論證） ===== -->
+  <g class="node right">
+    <rect x="650" y="300" width="240" height="60"/>
+    <text x="770" y="325" class="t">清辯</text>
+    <text x="770" y="347" style="font-size:14px">自續派（自立論證）</text>
+
+    <rect x="650" y="390" width="240" height="60"/>
+    <text x="770" y="415" class="t">寂護</text>
+    <text x="770" y="437" style="font-size:14px">《中觀莊嚴論》</text>
+
+    <rect x="650" y="480" width="240" height="60"/>
+    <text x="770" y="505" class="t">蓮華戒</text>
+    <text x="770" y="527" style="font-size:14px">《修習次第》</text>
+
+    <rect x="650" y="570" width="240" height="60"/>
+    <text x="770" y="595" class="t">中觀瑜伽行派</text>
+    <text x="770" y="617" style="font-size:14px">（融合唯識）</text>
+  </g>
+
+  <!-- ===== 中：中國傳承 ===== -->
+  <g class="node main">
+    <rect x="390" y="300" width="220" height="60"/>
+    <text x="500" y="325" class="t">鳩摩羅什</text>
+    <text x="500" y="347" style="font-size:14px">譯《中論》《百論》</text>
+
+    <rect x="390" y="390" width="220" height="44"/>
+    <text x="500" y="418">僧肇、道生</text>
+
+    <rect x="390" y="480" width="220" height="60"/>
+    <text x="500" y="505" class="t">吉藏（嘉祥大師）</text>
+    <text x="500" y="527" style="font-size:14px">三論宗</text>
+  </g>
+
+  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
+  <g class="node foot">
+    <rect x="110" y="680" width="240" height="70"/>
+    <text x="230" y="710">日本：三論宗</text>
+    <text x="230" y="732" style="font-size:14px">（奈良時期傳入）</text>
+
+    <rect x="650" y="680" width="240" height="70"/>
+    <text x="770" y="710">近代：印順</text>
+    <text x="770" y="732" style="font-size:14px">《中觀論頌講記》</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">印度源頭／中國譯經</span>
+  <span class="lg-left">應成派（歸謬論證）</span>
+  <span class="lg-right">自續派（自立論證）</span>
+  <span class="lg-foot">日本／近代（獨立分支）</span>
+</div>
+</div>
+
+</body>
+</html>

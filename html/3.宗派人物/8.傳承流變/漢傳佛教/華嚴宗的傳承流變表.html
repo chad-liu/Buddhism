@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華嚴宗的傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+</style>
+</head>
+<body>
+
+<h1>華嚴宗的傳承流變表</h1>
+<p class="sub">《華嚴經》→ 杜順、智儼 → 法藏完成 → 澄觀、宗密 → 東亞傳播 → 近代</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 730" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="華嚴宗的傳承流變表">
+
+  <!-- ===== 連接線 ===== -->
+  <g class="ln">
+    <!-- 主幹：經典 → 杜順 → 智儼 → 法藏 → 澄觀 → 宗密 -->
+    <path d="M500 64V100 M500 144V180 M500 224V260 M500 320V360 M500 420V460"/>
+    <!-- 旁支：智儼 → 義湘；法藏 → 慧苑 -->
+    <path d="M340 200H280 M340 290H280"/>
+  </g>
+
+  <!-- ===== 主幹 ===== -->
+  <g class="node main">
+    <rect x="340" y="20" width="320" height="44"/>
+    <text x="500" y="48">《華嚴經》（所依經典）</text>
+
+    <rect x="340" y="100" width="320" height="44"/>
+    <text x="500" y="128">杜順（初祖）</text>
+
+    <rect x="340" y="180" width="320" height="44"/>
+    <text x="500" y="208">智儼（二祖・雲華尊者）</text>
+
+    <rect x="340" y="260" width="320" height="60"/>
+    <text x="500" y="285" class="t">法藏（三祖・賢首大師）</text>
+    <text x="500" y="307" style="font-size:14px">華嚴宗的完成者</text>
+
+    <rect x="340" y="360" width="320" height="60"/>
+    <text x="500" y="385" class="t">澄觀（四祖・清涼國師）</text>
+    <text x="500" y="407" style="font-size:14px">《華嚴經疏》</text>
+
+    <rect x="340" y="460" width="320" height="60"/>
+    <text x="500" y="485" class="t">宗密（五祖・圭峰禪師）</text>
+    <text x="500" y="507" style="font-size:14px">華嚴與禪合流</text>
+  </g>
+
+  <!-- ===== 旁支 ===== -->
+  <g class="node left">
+    <rect x="60" y="170" width="220" height="60"/>
+    <text x="170" y="195" class="t">義湘</text>
+    <text x="170" y="217" style="font-size:14px">新羅・華嚴傳入韓國</text>
+
+    <rect x="60" y="260" width="220" height="60"/>
+    <text x="170" y="285" class="t">慧苑</text>
+    <text x="170" y="307" style="font-size:14px">新華嚴（異說）</text>
+  </g>
+
+  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
+  <g class="node foot">
+    <rect x="60" y="640" width="300" height="70"/>
+    <text x="210" y="670">日本：審祥、良辨</text>
+    <text x="210" y="692" style="font-size:14px">（奈良東大寺，華嚴宗傳入）</text>
+
+    <rect x="640" y="640" width="300" height="70"/>
+    <text x="790" y="670">近代：方東美</text>
+    <text x="790" y="692" style="font-size:14px">《華嚴宗哲學》</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">印度至五祖（主幹）</span>
+  <span class="lg-left">旁支（義湘、慧苑）</span>
+  <span class="lg-foot">日本／近代（獨立分支）</span>
+</div>
+</div>
+
+</body>
+</html>

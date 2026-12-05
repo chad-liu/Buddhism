@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>佛陀與弟子傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .ln.dash { stroke-dasharray: 5 4; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+</style>
+</head>
+<body>
+
+<h1>佛陀與弟子傳承流變表</h1>
+<p class="sub">釋迦牟尼佛 → 三藏結集 → 部派分化 → 後世大乘</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="佛陀與弟子傳承流變表">
+
+  <!-- ===== 連接線 ===== -->
+  <g class="ln">
+    <!-- 主幹：佛陀 → 結集 → 部派 -->
+    <path d="M500 64V100 M500 144V180 M500 240V280 M500 324V360"/>
+    <!-- 部派分化 -->
+    <path d="M230 360H770 M230 360V400 M770 360V400"/>
+    <!-- 上座部 → 說一切有部 → 經量部 -->
+    <path d="M230 460V500 M230 544V580"/>
+    <!-- 大眾部 → 大乘佛教 -->
+    <path d="M770 460V500"/>
+  </g>
+  <g class="ln dash">
+    <!-- 十大弟子、在家弟子 與 佛陀的關係 -->
+    <path d="M340 42H320 M660 42H680"/>
+  </g>
+
+  <!-- ===== 主幹：佛陀與結集 ===== -->
+  <g class="node main">
+    <rect x="340" y="20" width="320" height="44"/>
+    <text x="500" y="48">釋迦牟尼佛（教主）</text>
+
+    <rect x="340" y="100" width="320" height="44"/>
+    <text x="500" y="128">摩訶迦葉（第一次結集主持）</text>
+
+    <rect x="340" y="180" width="320" height="60"/>
+    <text x="500" y="205" class="t">阿難（誦經藏）</text>
+    <text x="500" y="227" style="font-size:14px">優波離（誦律藏）</text>
+
+    <rect x="340" y="280" width="320" height="44"/>
+    <text x="500" y="308">第二次結集（毘舍離）</text>
+  </g>
+
+  <!-- ===== 部派分化 ===== -->
+  <g class="node left">
+    <rect x="90" y="400" width="280" height="60"/>
+    <text x="230" y="425" class="t">上座部</text>
+    <text x="230" y="447" style="font-size:14px">保守派、重視戒律</text>
+
+    <rect x="130" y="500" width="200" height="44"/>
+    <text x="230" y="528">說一切有部</text>
+
+    <rect x="130" y="580" width="200" height="44"/>
+    <text x="230" y="608">經量部</text>
+  </g>
+
+  <g class="node right">
+    <rect x="630" y="400" width="280" height="60"/>
+    <text x="770" y="425" class="t">大眾部</text>
+    <text x="770" y="447" style="font-size:14px">一般認為與大乘思想有關</text>
+
+    <rect x="670" y="500" width="200" height="44"/>
+    <text x="770" y="528">大乘佛教（後世）</text>
+  </g>
+
+  <!-- ===== 獨立弟子群（原表未標示與主線的直接連線） ===== -->
+  <g class="node foot">
+    <rect x="20" y="20" width="300" height="290"/>
+    <text x="170" y="46" class="t">十大弟子</text>
+    <text x="170" y="72" style="font-size:14px">舍利弗（智慧第一）</text>
+    <text x="170" y="94" style="font-size:14px">目犍連（神通第一）</text>
+    <text x="170" y="116" style="font-size:14px">摩訶迦葉（頭陀第一）</text>
+    <text x="170" y="138" style="font-size:14px">阿難（多聞第一）</text>
+    <text x="170" y="160" style="font-size:14px">優波離（持律第一）</text>
+    <text x="170" y="182" style="font-size:14px">羅睺羅（密行第一）</text>
+    <text x="170" y="204" style="font-size:14px">富樓那（說法第一）</text>
+    <text x="170" y="226" style="font-size:14px">迦旃延（論議第一）</text>
+    <text x="170" y="248" style="font-size:14px">阿那律（天眼第一）</text>
+    <text x="170" y="270" style="font-size:14px">須菩提（解空第一）</text>
+
+    <rect x="680" y="20" width="300" height="140"/>
+    <text x="830" y="46" class="t">其他重要弟子與人物</text>
+    <text x="830" y="72" style="font-size:14px">維摩詰（居士）</text>
+    <text x="830" y="94" style="font-size:14px">須達（給孤獨長者）</text>
+    <text x="830" y="116" style="font-size:14px">摩訶波闍波提（比丘尼始祖）</text>
+    <text x="830" y="138" style="font-size:14px">提婆達多（佛陀堂弟，曾分裂僧團）</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">佛陀與結集（主幹）</span>
+  <span class="lg-left">上座部</span>
+  <span class="lg-right">大眾部</span>
+  <span class="lg-foot">弟子群（獨立）</span>
+</div>
+</div>
+
+</body>
+</html>

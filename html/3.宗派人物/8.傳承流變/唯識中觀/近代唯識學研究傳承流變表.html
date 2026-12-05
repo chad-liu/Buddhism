@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>近代唯識學研究傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .ln.dash { stroke-dasharray: 5 4; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+</style>
+</head>
+<body>
+
+<h1>近代唯識學研究傳承流變表</h1>
+<p class="sub">金陵刻經處 → 支那內學院 → 內學院與新唯識論 → 太虛、印順與三時學會 → 日本研究</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="近代唯識學研究傳承流變表">
+
+  <!-- ===== 連接線 ===== -->
+  <g class="ln">
+    <!-- 楊仁山 → 歐陽竟無；楊仁山 → 梁啟超 -->
+    <path d="M500 64V100 M660 42H700"/>
+    <!-- 歐陽竟無 → 呂澂 / 熊十力 -->
+    <path d="M500 160V200 M230 200H770 M230 200V240 M770 200V240"/>
+    <!-- 熊十力 → 牟宗三 → 唐君毅、徐復觀 -->
+    <path d="M770 300V340 M770 400V440"/>
+  </g>
+  <g class="ln dash">
+    <!-- 太虛 → 印順 -->
+    <path d="M260 570H300"/>
+  </g>
+
+  <!-- ===== 主幹：楊仁山 → 歐陽竟無 ===== -->
+  <g class="node main">
+    <rect x="340" y="20" width="320" height="44"/>
+    <text x="500" y="48">楊仁山（楊文會）</text>
+
+    <rect x="700" y="20" width="240" height="60"/>
+    <text x="820" y="45" class="t">梁啟超</text>
+    <text x="820" y="67" style="font-size:14px">向楊仁山學唯識</text>
+
+    <rect x="340" y="100" width="320" height="60"/>
+    <text x="500" y="125" class="t">歐陽竟無</text>
+    <text x="500" y="147" style="font-size:14px">支那內學院</text>
+  </g>
+
+  <!-- ===== 內學院一系 ===== -->
+  <g class="node left">
+    <rect x="130" y="240" width="200" height="60"/>
+    <text x="230" y="265" class="t">呂澂</text>
+    <text x="230" y="287" style="font-size:14px">內學院傳承</text>
+  </g>
+
+  <!-- ===== 熊十力一系 ===== -->
+  <g class="node right">
+    <rect x="670" y="240" width="200" height="60"/>
+    <text x="770" y="265" class="t">熊十力</text>
+    <text x="770" y="287" style="font-size:14px">《新唯識論》</text>
+
+    <rect x="670" y="340" width="200" height="60"/>
+    <text x="770" y="365" class="t">牟宗三</text>
+    <text x="770" y="387" style="font-size:14px">現代新儒家</text>
+
+    <rect x="670" y="440" width="200" height="60"/>
+    <text x="770" y="465" class="t">唐君毅、徐復觀</text>
+    <text x="770" y="487" style="font-size:14px">同為熊十力弟子</text>
+  </g>
+
+  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
+  <g class="node foot">
+    <rect x="40" y="540" width="220" height="60"/>
+    <text x="150" y="565" class="t">太虛</text>
+    <text x="150" y="587" style="font-size:14px">佛教改革・同時期</text>
+
+    <rect x="300" y="540" width="220" height="60"/>
+    <text x="410" y="565" class="t">印順</text>
+    <text x="410" y="587" style="font-size:14px">《唯識學探源》</text>
+
+    <rect x="540" y="540" width="200" height="60"/>
+    <text x="640" y="565" class="t">韓清淨</text>
+    <text x="640" y="587" style="font-size:14px">三時學會</text>
+
+    <rect x="760" y="540" width="220" height="60"/>
+    <text x="870" y="565" class="t">日本：宇井伯壽</text>
+    <text x="870" y="587" style="font-size:14px">印度哲學、唯識研究</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">楊仁山→歐陽竟無（主幹）</span>
+  <span class="lg-left">內學院一系（呂澂）</span>
+  <span class="lg-right">熊十力一系</span>
+  <span class="lg-foot">同時期與獨立分支</span>
+</div>
+</div>
+
+</body>
+</html>
