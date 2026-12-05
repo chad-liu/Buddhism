@@ -195,6 +195,7 @@ def parse_list(lines: list[str], i: int) -> tuple[str, int]:
 
 FAVICON = re.compile(r"^\[[^\]]*\]\(https://www\.google\.com/s2/favicons[^)]*\)$")
 SECTION_NO = re.compile(r"^(\*\*)?[一二三四五六七八九十]+、")
+NUM_CARD = re.compile(r"^#{2,4}\s+(\*\*)?\d+(\*\*)?\s*$")  # 只有數字的標題：ChatGPT 編號卡片
 
 
 def latex_plain(s: str) -> str:
@@ -276,6 +277,29 @@ def convert(body: str) -> tuple[str, str, list[tuple[str, str]]]:
         if st == "---":
             flush_para()
             i += 1
+            continue
+        if NUM_CARD.match(st):
+            # ChatGPT 的編號卡片（## 1 / **慧遠** / 334－416 · … / 一祖）：連續幾張卡片合成一個編號清單，
+            # 每張卡片的幾行併成一列；張數以外的行數比照第一張，避免吃掉卡片後面的正文
+            flush_para()
+            cards: list[list[str]] = []
+            size = 0
+            while i < n and NUM_CARD.match(lines[i].strip()):
+                j, body_lines = i + 1, []
+                while j < n and not NUM_CARD.match(lines[j].strip()) and not lines[j].lstrip().startswith("#") \
+                        and (not size or len(body_lines) < size):
+                    if lines[j].strip():
+                        body_lines.append(lines[j].strip())
+                    j += 1
+                size = size or len(body_lines)
+                cards.append(body_lines)
+                i = j
+                while j < n and not lines[j].strip():  # 卡片之間的空行
+                    j += 1
+                if j < n and NUM_CARD.match(lines[j].strip()):
+                    i = j
+            out.append('<ol class="cards">' + "".join(
+                "<li>" + "　".join(inline(x) for x in c) + "</li>" for c in cards) + "</ol>")
             continue
         m = re.match(r"^(#{1,4})\s+(.*)$", st)
         if m:
