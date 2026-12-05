@@ -35,6 +35,11 @@
   .sutra p:last-child{margin-bottom:0}
   .sutra .ln{display:block}
   .sutra .mantra{color:var(--cinnabar)}
+  /* 偈頌：置中；三十頌這類全篇偈頌另加頌次編號 */
+  .sutra p.verse{text-align:center;color:var(--gold)}
+  .sutra p.verse.num{counter-increment:verse;position:relative}
+  .sutra p.verse.num::before{content:"第" counter(verse,trad-chinese-informal) "頌";display:block;
+    font-size:12px;letter-spacing:.3em;color:var(--muted);line-height:1.6}
   /* 直排：由右至左，一句一行 */
   body.vert .sutra{writing-mode:vertical-rl;width:100%;height:min(78vh,640px);overflow-x:auto;
     padding:32px 28px;line-height:2.3}
@@ -62,7 +67,7 @@
 <p><span class="ln">觀世音菩薩。行深般若波羅蜜時。照見五陰空。度一切苦厄。</span><span class="ln">舍利弗色空故無惱壞相。受空故無受相。想空故無知相。行空故無作相。識空故無覺相。</span><span class="ln">何以故。舍利弗非色異空。非空異色。色即是空。空即是色。受想行識亦如是。</span><span class="ln">舍利弗是諸法空相。不生不滅。不垢不淨。不增不減。</span><span class="ln">是空法。非過去非未來非現在。是故空中。無色　無受想行識。無眼耳鼻舌身意。無色聲香味觸法。</span><span class="ln">無眼界乃至無意識界。無無明亦無無明盡。乃至無老死無老死盡。</span><span class="ln">無苦集滅道。無智亦無得。以無所得故。菩薩依般若波羅蜜故。心無罣礙。</span><span class="ln">無罣礙故無有恐怖。離一切顛倒夢想苦惱。究竟涅槃。</span><span class="ln">三世諸佛依般若波羅蜜故。得阿耨多羅三藐三菩提。</span><span class="ln">故知般若波羅蜜是大明咒。無上明咒。無等等明咒。能除一切苦真實不虛故說般若波羅蜜咒</span><span class="ln">即說咒曰<span class="mantra">　竭帝竭帝　波羅竭帝　波羅僧竭帝　菩提僧莎呵</span></span></p>
 </article>
 
-<footer>經文依原檔逐字收錄，共 298 字（不計標點）。</footer>
+<footer>全文共 298 字（不計標點）。</footer>
 
 </div>
 <script>

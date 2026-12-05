@@ -35,6 +35,11 @@
   .sutra p:last-child{margin-bottom:0}
   .sutra .ln{display:block}
   .sutra .mantra{color:var(--cinnabar)}
+  /* 偈頌：置中；三十頌這類全篇偈頌另加頌次編號 */
+  .sutra p.verse{text-align:center;color:var(--gold)}
+  .sutra p.verse.num{counter-increment:verse;position:relative}
+  .sutra p.verse.num::before{content:"第" counter(verse,trad-chinese-informal) "頌";display:block;
+    font-size:12px;letter-spacing:.3em;color:var(--muted);line-height:1.6}
   /* 直排：由右至左，一句一行 */
   body.vert .sutra{writing-mode:vertical-rl;width:100%;height:min(78vh,640px);overflow-x:auto;
     padding:32px 28px;line-height:2.3}
@@ -184,7 +189,7 @@
 <p><span class="ln">佛說是經已，長老須菩提及諸比丘、比丘尼、優婆塞、優婆夷、一切世間、天、人、阿修羅，聞佛所說，皆大歡喜，信受奉行。</span></p>
 </article>
 
-<footer>經文依原檔逐字收錄，共 5178 字（不計標點）。</footer>
+<footer>全文共 5178 字（不計標點）。</footer>
 
 </div>
 <script>

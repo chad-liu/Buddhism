@@ -35,6 +35,11 @@
   .sutra p:last-child{margin-bottom:0}
   .sutra .ln{display:block}
   .sutra .mantra{color:var(--cinnabar)}
+  /* 偈頌：置中；三十頌這類全篇偈頌另加頌次編號 */
+  .sutra p.verse{text-align:center;color:var(--gold)}
+  .sutra p.verse.num{counter-increment:verse;position:relative}
+  .sutra p.verse.num::before{content:"第" counter(verse,trad-chinese-informal) "頌";display:block;
+    font-size:12px;letter-spacing:.3em;color:var(--muted);line-height:1.6}
   /* 直排：由右至左，一句一行 */
   body.vert .sutra{writing-mode:vertical-rl;width:100%;height:min(78vh,640px);overflow-x:auto;
     padding:32px 28px;line-height:2.3}
@@ -62,7 +67,7 @@
 <p><span class="ln">觀自在菩薩。行深般若波羅蜜多時。</span><span class="ln">照見五蘊皆空。度一切苦厄。</span><span class="ln">舍利子。色不異空。空不異色。色即是空。空即是色。</span><span class="ln">受想行識。亦復如是。</span><span class="ln">舍利子。是諸法空相。</span><span class="ln">不生不滅。不垢不淨。不增不減。</span><span class="ln">是故空中無色。無受想行識。</span><span class="ln">無眼耳鼻舌身意。無色聲香味觸法。</span><span class="ln">無眼界。乃至無意識界。</span><span class="ln">無無明。亦無無明盡。</span><span class="ln">乃至無老死。亦無老死盡。</span><span class="ln">無苦集滅道。無智亦無得。</span><span class="ln">以無所得故。菩提薩埵。依般若波羅蜜多故。</span><span class="ln">心無罣礙。無罣礙故。無有恐怖。</span><span class="ln">遠離顛倒夢想。究竟涅槃。</span><span class="ln">三世諸佛。依般若波羅蜜多故。</span><span class="ln">得阿耨多羅三藐三菩提。</span><span class="ln">故知般若波羅蜜多。</span><span class="ln">是大神咒。是大明咒。是無上咒。是無等等咒。</span><span class="ln">能除一切苦。真實不虛。</span><span class="ln">故說般若波羅蜜多咒。即說咒曰。</span><span class="ln mantra">揭諦揭諦。波羅揭諦。波羅僧揭諦。菩提薩婆訶。</span></p>
 </article>
 
-<footer>經文依原檔逐字收錄，共 260 字（不計標點）。</footer>
+<footer>全文共 260 字（不計標點）。</footer>
 
 </div>
 <script>

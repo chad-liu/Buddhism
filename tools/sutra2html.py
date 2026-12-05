@@ -49,6 +49,11 @@ TEMPLATE = """<!DOCTYPE html>
   .sutra p:last-child{{margin-bottom:0}}
   .sutra .ln{{display:block}}
   .sutra .mantra{{color:var(--cinnabar)}}
+  /* 偈頌：置中；三十頌這類全篇偈頌另加頌次編號 */
+  .sutra p.verse{{text-align:center;color:var(--gold)}}
+  .sutra p.verse.num{{counter-increment:verse;position:relative}}
+  .sutra p.verse.num::before{{content:"第" counter(verse,trad-chinese-informal) "頌";display:block;
+    font-size:12px;letter-spacing:.3em;color:var(--muted);line-height:1.6}}
   /* 直排：由右至左，一句一行 */
   body.vert .sutra{{writing-mode:vertical-rl;width:100%;height:min(78vh,640px);overflow-x:auto;
     padding:32px 28px;line-height:2.3}}
@@ -75,7 +80,7 @@ TEMPLATE = """<!DOCTYPE html>
 {body}
 </article>
 
-<footer>經文依原檔逐字收錄，共 {count} 字（不計標點）。</footer>
+<footer>全文共 {count} 字（不計標點）。</footer>
 
 </div>
 <script>
@@ -102,31 +107,54 @@ def convert(src: str, eyebrow: str) -> str:
         lines.pop(0)
     title = lines.pop(0).lstrip("#").strip()
 
-    # 經名下一行若是「……譯」（如「姚秦天竺三藏鳩摩羅什譯」），當作譯者標示，不算經文
-    byline = ""
-    rest = [ln for ln in lines if ln.strip()]
-    if rest and re.fullmatch(r"[^。，]{2,30}譯", rest[0].strip()):
-        byline = rest[0].strip()
-        lines.remove(rest[0])
+    # 經名之後的作者／譯者行：「〈世親菩薩造〉」「姚秦天竺三藏鳩摩羅什譯」這類，不算經文
+    bylines: list[str] = []
+    while True:
+        rest = [ln for ln in lines if ln.strip()]
+        if not rest or len(bylines) >= 3:
+            break
+        t = rest[0].strip()
+        if re.fullmatch(r"〈[^〉]+〉", t) or re.fullmatch(r"[^。，]{2,30}[譯造]", t):
+            bylines.append(t.strip("〈〉"))
+            lines.remove(rest[0])
+        else:
+            break
 
     # 空行分段；每一行是一句，獨立成行顯示
+    # 偈頌的辨認：原檔以全形空白開頭的行（如《唯識二十論》的頌），
+    # 或整行無標點、正好 20 字的五言四句（如《唯識三十頌》，自動切成四句）
     paras: list[list[str]] = [[]]
+    kinds: list[set] = [set()]
     for ln in lines:
         if ln.strip():
+            raw = ln.replace("\u200b", "")  # 去掉複製時夾帶的零寬空白
+            t = raw.strip()
+            five = re.fullmatch(r"[^\s。，、；：！？「」]{20}", t)
+            if five:
+                t = "　".join(t[i:i + 5] for i in range(0, 20, 5))
+                if paras[-1]:                 # 每一頌自成一段，才能逐頌編號
+                    paras.append([])
+                    kinds.append(set())
+                kinds[-1].add("num")
             # 複製經文時夾帶的半形空白：緊鄰標點的刪掉，其餘（如咒語分句）改成全形空白
-            t = re.sub(r"\s+(?=[。，、；：！？])|(?<=[。，、；：！？])\s+", "", ln.strip())
+            t = re.sub(r"\s+(?=[。，、；：！？])|(?<=[。，、；：！？])\s+", "", t)
+            kinds[-1].add("verse" if (five or raw.startswith("　")) else "prose")
             paras[-1].append(re.sub(r"\s+", "　", t))
+            if five:
+                paras.append([])
+                kinds.append(set())
         elif paras[-1]:
             paras.append([])
-    paras = [p for p in paras if p]
+            kinds.append(set())
+    pairs = [(p, k) for p, k in zip(paras, kinds) if p]
 
     # 「即說咒曰」之後的咒語用朱色標出（咒語和「即說咒曰」在同一行時，只標後半）
     trigger = re.compile(r"(即說咒曰|即說呪曰|說咒曰|說呪曰|即說咒|即說呪)[：:。]?")
     out, in_mantra, count = [], False, 0
-    for p in paras:
+    for p, kind in pairs:
         spans = []
         for ln in p:
-            count += len(re.sub(r"[\s。，、；：！？「」『』（）()．·]", "", ln))
+            count += len(re.sub(r"[\s。，、；：！？?「」『』（）()．·]", "", ln))
             m = None if in_mantra else trigger.search(ln)
             if m and ln[m.end():].strip("　 "):
                 spans.append(f'<span class="ln">{html.escape(ln[:m.end()])}'
@@ -136,14 +164,24 @@ def convert(src: str, eyebrow: str) -> str:
                 spans.append(f'<span class="{cls}">{html.escape(ln)}</span>')
             if m:
                 in_mantra = True
-        out.append("<p>" + "".join(spans) + "</p>")
+        cls = ""
+        if kind == {"verse"} or kind == {"verse", "num"}:
+            cls = ' class="verse num"' if "num" in kind else ' class="verse"'
+        out.append(f"<p{cls}>" + "".join(spans) + "</p>")
 
     m = re.search(r"[（(]([^()（）]+)[)）]\s*$", os.path.splitext(os.path.basename(src))[0])
-    by = ""
-    who = byline or (m.group(1) if m else "")
-    if who:
-        who = re.sub(r"\s+", "　", re.sub(r"譯$", "", who).strip())
-        by = f'<p class="by">{html.escape(who)}　譯</p>'
+    if not bylines and m:
+        bylines = [m.group(1)]
+    by_html = []
+    for b in bylines:
+        if "　" in b:  # 原文已有全形空格（如「奉　詔譯」的抬頭），照原樣顯示
+            by_html.append(f'<p class="by">{html.escape(b.strip())}</p>')
+            continue
+        mm = re.fullmatch(r"(.+?)\s*([譯造])", b.strip())
+        who, act = (mm.group(1), mm.group(2)) if mm else (b, "")
+        who = re.sub(r"\s+", "　", who.strip())
+        by_html.append(f'<p class="by">{html.escape(who)}{"　" + act if act else ""}</p>')
+    by = "\n  ".join(by_html)
     eb = f'<p class="eyebrow">{html.escape(eyebrow)}</p>\n  ' if eyebrow else ""
     return TEMPLATE.format(title=html.escape(title), eyebrow=eb, by=by,
                            body="\n".join(out), count=count)
