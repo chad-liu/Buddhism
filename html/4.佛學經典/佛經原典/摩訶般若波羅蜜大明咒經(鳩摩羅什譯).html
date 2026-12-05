@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="sutra2html">
+<title>摩訶般若波羅蜜大明咒經</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:24px;margin-bottom:28px;text-align:center}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(26px,5vw,38px);letter-spacing:.18em;margin:0 0 10px}
+  .by{margin:0;color:var(--muted);font-family:"Noto Serif TC",serif;font-size:15px;letter-spacing:.3em}
+  .tools{display:flex;justify-content:center;gap:8px;margin:0 0 24px}
+  .tools button{font:inherit;font-size:12.5px;color:var(--ink-black);background:var(--paper);
+    border:1px solid var(--rule);padding:3px 12px;cursor:pointer;letter-spacing:.1em}
+  .tools button:hover{color:var(--cinnabar);border-color:var(--cinnabar)}
+  .sutra{background:var(--paper);border:1px solid var(--rule);padding:36px 32px;
+    font-family:"Noto Serif TC",serif;font-size:21px;line-height:2.2;letter-spacing:.14em;
+    color:var(--ink-black)}
+  .sutra p{margin:0 0 1.1em}
+  .sutra p:last-child{margin-bottom:0}
+  .sutra .ln{display:block}
+  .sutra .mantra{color:var(--cinnabar)}
+  /* 直排：由右至左，一句一行 */
+  body.vert .sutra{writing-mode:vertical-rl;width:100%;height:min(78vh,640px);overflow-x:auto;
+    padding:32px 28px;line-height:2.3}
+  body.vert .sutra p{margin:0 0 0 1.1em}
+  footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:16px;color:var(--muted);
+    font-size:12.5px;text-align:center}
+  @media (max-width:600px){ .wrap{padding:36px 14px 72px}
+    .sutra{padding:24px 18px;font-size:18.5px;letter-spacing:.1em} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Mahāprajñāpāramitā Mahāvidyā Sūtra</p>
+  <h1>摩訶般若波羅蜜大明咒經</h1>
+  <p class="by">姚秦天竺三藏鳩摩羅什　譯</p>
+</header>
+
+<div class="tools">
+  <button type="button" id="dir">直排閱讀</button>
+</div>
+
+<article class="sutra">
+<p><span class="ln">觀世音菩薩。行深般若波羅蜜時。照見五陰空。度一切苦厄。</span><span class="ln">舍利弗色空故無惱壞相。受空故無受相。想空故無知相。行空故無作相。識空故無覺相。</span><span class="ln">何以故。舍利弗非色異空。非空異色。色即是空。空即是色。受想行識亦如是。</span><span class="ln">舍利弗是諸法空相。不生不滅。不垢不淨。不增不減。</span><span class="ln">是空法。非過去非未來非現在。是故空中。無色　無受想行識。無眼耳鼻舌身意。無色聲香味觸法。</span><span class="ln">無眼界乃至無意識界。無無明亦無無明盡。乃至無老死無老死盡。</span><span class="ln">無苦集滅道。無智亦無得。以無所得故。菩薩依般若波羅蜜故。心無罣礙。</span><span class="ln">無罣礙故無有恐怖。離一切顛倒夢想苦惱。究竟涅槃。</span><span class="ln">三世諸佛依般若波羅蜜故。得阿耨多羅三藐三菩提。</span><span class="ln">故知般若波羅蜜是大明咒。無上明咒。無等等明咒。能除一切苦真實不虛故說般若波羅蜜咒</span><span class="ln">即說咒曰<span class="mantra">　竭帝竭帝　波羅竭帝　波羅僧竭帝　菩提僧莎呵</span></span></p>
+</article>
+
+<footer>經文依原檔逐字收錄，共 298 字（不計標點）。</footer>
+
+</div>
+<script>
+  // 直排／橫排切換，記住上次的選擇
+  (function(){
+    var b = document.getElementById('dir'), k = 'sutra.vert';
+    function set(v){ document.body.classList.toggle('vert', v);
+      b.textContent = v ? '橫排閱讀' : '直排閱讀';
+      try{ localStorage.setItem(k, v ? '1' : '0'); }catch(e){} }
+    var v = false; try{ v = localStorage.getItem(k) === '1'; }catch(e){}
+    set(v);
+    b.onclick = function(){ set(!document.body.classList.contains('vert')); };
+  })();
+</script>
+</body>
+</html>
