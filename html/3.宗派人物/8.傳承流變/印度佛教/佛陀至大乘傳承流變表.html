@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>佛陀與弟子傳承流變表</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2a27;
+    --muted: #6b675e;
+    --line: #8a8478;
+    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
+    --right-fill: #f6e8da; --right-stroke: #a4622c;
+    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
+    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    letter-spacing: .08em;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 20px;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
+  .ln.dash { stroke-dasharray: 5 4; }
+  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
+  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
+  .node text.t { font-size: 16px; font-weight: 700; }
+  .node text.s { font-size: 13px; fill: var(--muted); }
+  .node text.l { font-size: 14px; text-anchor: middle; }
+  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
+  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
+  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
+  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
+  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
+  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
+  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+</style>
+</head>
+<body>
+
+<h1>佛陀與弟子傳承流變表</h1>
+<p class="sub">釋迦牟尼佛 → 歷次結集 → 部派分化 → 大乘與後期佛教・時序由上而下</p>
+
+<div class="wrap">
+<svg viewBox="0 0 1000 1250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="佛陀與弟子傳承流變表">
+
+  <!-- ===== 連接線 ===== -->
+  <g class="ln">
+    <!-- 主線縱向 -->
+    <path d="M500 100V130 M500 200V230 M500 300V330 M500 400V430 M500 500V530 M500 600V630 M500 700V730 M500 800V830"/>
+    <!-- 左支（上座部系）縱向 -->
+    <path d="M180 300V330 M180 400V430 M180 500V530 M180 600V630 M180 700V730 M180 800V830"/>
+    <!-- 右支（大眾部系）縱向 -->
+    <path d="M820 300V330 M820 400V430 M820 500V530 M820 600V630 M820 700V730 M820 800V830"/>
+    <!-- 第二次結集 → 上座部 / 大眾部 -->
+    <path d="M320 265H360 M640 265H680"/>
+    <!-- 部派佛教時期 → 經量部 / 東山住部・西山住部 -->
+    <path d="M320 465H360 M640 465H680"/>
+    <!-- 大乘佛教興起 → 大乘經典形成；大乘思想成熟 → 中觀學派 -->
+    <path d="M640 565H680 M640 665H680"/>
+  </g>
+
+  <!-- ===== 主線：佛陀與結集 → 部派 → 大乘 → 衰微 ===== -->
+  <g class="node main">
+    <rect x="360" y="30" width="280" height="70"/>
+    <text class="t" x="500" y="56">釋迦牟尼佛（教主）</text>
+    <text class="s" x="500" y="76">約前5世紀（生卒年有多說）</text>
+    <text class="s" x="500" y="92">悟道後說法四十五年</text>
+
+    <rect x="360" y="130" width="280" height="70"/>
+    <text class="t" x="500" y="156">第一次結集（王舍城）</text>
+    <text class="s" x="500" y="176">摩訶迦葉主持</text>
+    <text class="s" x="500" y="192">阿難誦經藏・優波離誦律藏</text>
+
+    <rect x="360" y="230" width="280" height="70"/>
+    <text class="t" x="500" y="256">第二次結集（毘舍離）</text>
+    <text class="s" x="500" y="276">約佛滅後百年</text>
+    <text class="s" x="500" y="292">因「十事」爭議而分裂</text>
+
+    <rect x="360" y="330" width="280" height="70"/>
+    <text class="t" x="500" y="356">第三次結集（華氏城）</text>
+    <text class="s" x="500" y="376">阿育王時期・約前3世紀</text>
+    <text class="s" x="500" y="392">目犍連子帝須主持・派遣傳教</text>
+
+    <rect x="360" y="430" width="280" height="70"/>
+    <text class="t" x="500" y="456">部派佛教時期</text>
+    <text class="s" x="500" y="476">約前3–前1世紀</text>
+    <text class="s" x="500" y="492">上座與大眾各派林立</text>
+
+    <rect x="360" y="530" width="280" height="70"/>
+    <text class="t" x="500" y="556">大乘佛教興起</text>
+    <text class="s" x="500" y="576">約1世紀起</text>
+    <text class="s" x="500" y="592">般若・法華・華嚴</text>
+
+    <rect x="360" y="630" width="280" height="70"/>
+    <text class="t" x="500" y="656">大乘思想成熟</text>
+    <text class="s" x="500" y="676">約2–5世紀</text>
+    <text class="s" x="500" y="692">龍樹・無著・世親</text>
+
+    <rect x="360" y="730" width="280" height="70"/>
+    <text class="t" x="500" y="756">密教與後期印度佛教</text>
+    <text class="s" x="500" y="776">約7–12世紀</text>
+    <text class="s" x="500" y="792">那爛陀寺為重要中心</text>
+
+    <rect x="360" y="830" width="280" height="70"/>
+    <text class="t" x="500" y="856">佛教在印度衰微</text>
+    <text class="s" x="500" y="876">約13世紀</text>
+    <text class="s" x="500" y="892">那爛陀寺遭毀・僧團離散</text>
+  </g>
+
+  <!-- ===== 左支：上座部系 ===== -->
+  <g class="node left">
+    <rect x="40" y="230" width="280" height="70"/>
+    <text class="t" x="180" y="256">上座部</text>
+    <text class="s" x="180" y="276">第二次結集後形成</text>
+    <text class="s" x="180" y="292">保守派・重視戒律</text>
+
+    <rect x="40" y="330" width="280" height="70"/>
+    <text class="t" x="180" y="356">說一切有部</text>
+    <text class="s" x="180" y="376">約前3世紀起</text>
+    <text class="s" x="180" y="392">主張三世實有・《大毘婆沙論》</text>
+
+    <rect x="40" y="430" width="280" height="70"/>
+    <text class="t" x="180" y="456">經量部</text>
+    <text class="s" x="180" y="476">約前2世紀</text>
+    <text class="s" x="180" y="492">依經為量・不立論藏</text>
+
+    <rect x="40" y="530" width="280" height="70"/>
+    <text class="t" x="180" y="556">犢子・化地・法藏・飲光</text>
+    <text class="s" x="180" y="576">約前3世紀起</text>
+    <text class="s" x="180" y="592">各派各執一說</text>
+
+    <rect x="40" y="630" width="280" height="70"/>
+    <text class="t" x="180" y="656">分別說部</text>
+    <text class="s" x="180" y="676">南傳上座部的源頭</text>
+    <text class="s" x="180" y="692">巴利三藏傳統</text>
+
+    <rect x="40" y="730" width="280" height="70"/>
+    <text class="t" x="180" y="756">錫蘭大寺派</text>
+    <text class="s" x="180" y="776">摩哂陀傳入斯里蘭卡</text>
+    <text class="s" x="180" y="792">南傳佛教的根本</text>
+
+    <rect x="40" y="830" width="280" height="70"/>
+    <text class="t" x="180" y="856">北傳說一切有部</text>
+    <text class="s" x="180" y="876">玄奘・義淨譯經</text>
+    <text class="s" x="180" y="892">《俱舍論》《根本說一切有部律》</text>
+  </g>
+
+  <!-- ===== 右支：大眾部系 ===== -->
+  <g class="node right">
+    <rect x="680" y="230" width="280" height="70"/>
+    <text class="t" x="820" y="256">大眾部</text>
+    <text class="s" x="820" y="276">第二次結集後分出</text>
+    <text class="s" x="820" y="292">主張多元・僧團較開放</text>
+
+    <rect x="680" y="330" width="280" height="70"/>
+    <text class="t" x="820" y="356">一說・說出世・雞胤等</text>
+    <text class="s" x="820" y="376">一說部・說出世部・雞胤部</text>
+    <text class="s" x="820" y="392">多聞部・說假部・制多山部</text>
+
+    <rect x="680" y="430" width="280" height="70"/>
+    <text class="t" x="820" y="456">東山住部・西山住部</text>
+    <text class="s" x="820" y="476">制多山系</text>
+    <text class="s" x="820" y="492">大乘思想的萌芽地</text>
+
+    <rect x="680" y="530" width="280" height="70"/>
+    <text class="t" x="820" y="556">大乘經典形成</text>
+    <text class="s" x="820" y="576">約1–3世紀</text>
+    <text class="s" x="820" y="592">般若・法華・華嚴・淨土</text>
+
+    <rect x="680" y="630" width="280" height="70"/>
+    <text class="t" x="820" y="656">中觀學派</text>
+    <text class="s" x="820" y="676">龍樹</text>
+    <text class="s" x="820" y="692">《中論》《大智度論》</text>
+
+    <rect x="680" y="730" width="280" height="70"/>
+    <text class="t" x="820" y="756">瑜伽行派（唯識）</text>
+    <text class="s" x="820" y="776">無著・世親</text>
+    <text class="s" x="820" y="792">《攝大乘論》《唯識三十頌》</text>
+
+    <rect x="680" y="830" width="280" height="70"/>
+    <text class="t" x="820" y="856">大乘傳入中國與東亞</text>
+    <text class="s" x="820" y="876">漢譯佛典</text>
+    <text class="s" x="820" y="892">中國・朝鮮・日本</text>
+  </g>
+
+  <!-- ===== 獨立弟子群（虛線，不與主線直接相連） ===== -->
+  <g class="node foot">
+    <rect x="40" y="940" width="280" height="290"/>
+    <text class="t" x="180" y="966">十大弟子</text>
+    <text class="l" x="180" y="992">舍利弗（智慧第一）</text>
+    <text class="l" x="180" y="1014">目犍連（神通第一）</text>
+    <text class="l" x="180" y="1036">摩訶迦葉（頭陀第一）</text>
+    <text class="l" x="180" y="1058">阿難（多聞第一）</text>
+    <text class="l" x="180" y="1080">優波離（持律第一）</text>
+    <text class="l" x="180" y="1102">羅睺羅（密行第一）</text>
+    <text class="l" x="180" y="1124">富樓那（說法第一）</text>
+    <text class="l" x="180" y="1146">迦旃延（論議第一）</text>
+    <text class="l" x="180" y="1168">阿那律（天眼第一）</text>
+    <text class="l" x="180" y="1190">須菩提（解空第一）</text>
+
+    <rect x="360" y="940" width="280" height="290"/>
+    <text class="t" x="500" y="966">結集與護持人物</text>
+    <text class="l" x="500" y="992">摩訶迦葉（第一次結集主持）</text>
+    <text class="l" x="500" y="1014">阿難（誦經藏）</text>
+    <text class="l" x="500" y="1036">優波離（誦律藏）</text>
+    <text class="l" x="500" y="1058">目犍連子帝須（第三次結集主持）</text>
+    <text class="l" x="500" y="1080">阿育王（護持第三次結集）</text>
+    <text class="l" x="500" y="1102">摩哂陀（阿育王之子，南傳傳教）</text>
+    <text class="l" x="500" y="1124">優婆毱多（阿育王時期長老）</text>
+
+    <rect x="680" y="940" width="280" height="290"/>
+    <text class="t" x="820" y="966">在家護法與女眾</text>
+    <text class="l" x="820" y="992">須達（給孤獨長者）</text>
+    <text class="l" x="820" y="1014">頻婆娑羅王（護持佛陀）</text>
+    <text class="l" x="820" y="1036">波斯匿王（護持佛陀）</text>
+    <text class="l" x="820" y="1058">維摩詰（居士）</text>
+    <text class="l" x="820" y="1080">摩訶波闍波提（比丘尼始祖）</text>
+    <text class="l" x="820" y="1102">蓮華色尼（比丘尼）</text>
+    <text class="l" x="820" y="1124">耶輸陀羅（佛陀之妻）</text>
+    <text class="l" x="820" y="1146">提婆達多（堂弟，曾分裂僧團）</text>
+  </g>
+
+</svg>
+
+<div class="legend">
+  <span class="lg-main">佛陀與結集（主線）</span>
+  <span class="lg-left">上座部系</span>
+  <span class="lg-right">大眾部系</span>
+  <span class="lg-foot">弟子與護法（獨立）</span>
+</div>
+</div>
+
+</body>
+</html>
