@@ -136,7 +136,7 @@ def gallery(lines: list[str], i: int) -> tuple[str, int]:
         if not st or re.fullmatch(r"\d+", st):
             i += 1
         elif m and is_image(m.group(2)):
-            figs.append([re.sub(r"\\([\[\]])", r"\1", m.group(1)), m.group(2), ""])
+            figs.append([re.sub(r"\\([\[\]*_])", r"\1", m.group(1)), m.group(2), ""])
             i += 1
         elif m and figs and not figs[-1][2]:
             figs[-1][2] = clean_url(m.group(2))
