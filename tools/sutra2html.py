@@ -1,10 +1,12 @@
 """把 md/佛經原典 的經文（純文字 Markdown）轉成適合誦讀的單檔 HTML，風格與 md2html 產生的頁面一致。
 
 用法：python tools/sutra2html.py <輸入.md> <輸出.html> [眉標文字]
-例：python tools/sutra2html.py "md/佛經原典/摩訶般若波羅蜜多心經(玄奘譯).md" "html/4.佛學經典/佛經原典/摩訶般若波羅蜜多心經(玄奘譯).html" "Prajñāpāramitā Hṛdaya Sūtra"
+例：python tools/sutra2html.py "md/佛經原典/摩訶般若波羅蜜多心經(玄奘譯).md" "html/4.佛學經典/1.佛經原典/1.摩訶般若波羅蜜多心經(玄奘譯).html" "Prajñāpāramitā Hṛdaya Sūtra"
 
 輸入格式：第一個非空行是經名（可帶 # ），其後每一行是一句經文，空行分段。
+「## 品名」是分章標題（會列進頁首目錄），「> 」開頭的行是偈頌。
 經文照原檔逐字輸出，不做任何校改。檔名括號內的文字（如「玄奘譯」）當作譯者標示。
+CBETA 上的經典可以用 tools/cbeta_sutra.py 一次完成取文、轉 md、產生頁面。
 轉完記得執行 node build.js 更新左欄目錄（或直接 push，讓 Cloudflare 建置時執行）。
 """
 import html

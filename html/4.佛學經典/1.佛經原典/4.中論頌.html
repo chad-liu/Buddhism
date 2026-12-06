@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="sutra2html">
+<title>中論頌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:24px;margin-bottom:28px;text-align:center}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(26px,5vw,38px);letter-spacing:.18em;margin:0 0 10px}
+  .by{margin:0;color:var(--muted);font-family:"Noto Serif TC",serif;font-size:15px;letter-spacing:.3em}
+  .tools{display:flex;justify-content:center;gap:8px;margin:0 0 24px}
+  .tools button{font:inherit;font-size:12.5px;color:var(--ink-black);background:var(--paper);
+    border:1px solid var(--rule);padding:3px 12px;cursor:pointer;letter-spacing:.1em}
+  .tools button:hover{color:var(--cinnabar);border-color:var(--cinnabar)}
+  .sutra{background:var(--paper);border:1px solid var(--rule);padding:36px 32px;
+    font-family:"Noto Serif TC",serif;font-size:21px;line-height:2.2;letter-spacing:.14em;
+    color:var(--ink-black)}
+  .sutra p{margin:0 0 1.1em}
+  .sutra p:last-child{margin-bottom:0}
+  .sutra .ln{display:block}
+  .sutra .mantra{color:var(--cinnabar)}
+  /* 長經的章節（品）標題與頁首目錄 */
+  .sutra h2{font-size:19px;font-weight:700;letter-spacing:.3em;color:var(--cinnabar);text-align:center;
+    margin:2.2em 0 1.2em;padding-top:1em;border-top:1px solid var(--rule)}
+  .sutra h2:first-child{margin-top:0;padding-top:0;border-top:0}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:16px 22px;margin:0 0 24px;
+    font-family:"Noto Serif TC",serif;font-size:14.5px;columns:2 14em;column-gap:28px}
+  nav.toc a{display:block;color:var(--ink-black);text-decoration:none;padding:3px 0;letter-spacing:.08em}
+  nav.toc a:hover{color:var(--cinnabar)}
+  /* 偈頌：置中；三十頌這類全篇偈頌另加頌次編號 */
+  .sutra p.verse{text-align:center;color:var(--gold)}
+  .sutra p.verse.num{counter-increment:verse;position:relative}
+  .sutra p.verse.num::before{content:"第" counter(verse,trad-chinese-informal) "頌";display:block;
+    font-size:12px;letter-spacing:.3em;color:var(--muted);line-height:1.6}
+  /* 直排：由右至左，一句一行 */
+  body.vert .sutra{writing-mode:vertical-rl;width:100%;height:min(78vh,640px);overflow-x:auto;
+    padding:32px 28px;line-height:2.3}
+  body.vert .sutra p{margin:0 0 0 1.1em}
+  footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:16px;color:var(--muted);
+    font-size:12.5px;text-align:center}
+  @media (max-width:600px){ .wrap{padding:36px 14px 72px}
+    .sutra{padding:24px 18px;font-size:18.5px;letter-spacing:.1em} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Mūlamadhyamaka-kārikā</p>
+  <h1>中論頌</h1>
+  <p class="by">龍樹菩薩　造</p>
+  <p class="by">姚秦三藏鳩摩羅什　譯</p>
+</header>
+
+<div class="tools">
+  <button type="button" id="dir">直排閱讀</button>
+</div>
+
+<nav class="toc">
+<a href="#s1">觀因緣品第一（十六偈）</a>
+<a href="#s2">觀去來品第二（二十五偈）</a>
+<a href="#s3">觀六情品第三（八偈）</a>
+<a href="#s4">觀五陰品第四（九偈）</a>
+<a href="#s5">觀六種品第五（八偈）</a>
+<a href="#s6">觀染染者品第六（十偈）</a>
+<a href="#s7">觀三相品第七（三十五偈）</a>
+<a href="#s8">觀作作者品第八（十二偈）</a>
+<a href="#s9">觀本住品第九（十二偈）</a>
+<a href="#s10">觀燃可燃品第十（十六偈）</a>
+<a href="#s11">觀本際品第十一（八偈）</a>
+<a href="#s12">觀苦品第十二（十偈）</a>
+<a href="#s13">觀行品第十三（九偈）</a>
+<a href="#s14">觀合品第十四（八偈）</a>
+<a href="#s15">觀有無品第十五（十一偈）</a>
+<a href="#s16">觀縛解品第十六（十偈）</a>
+<a href="#s17">觀業品第十七（三十三偈）</a>
+<a href="#s18">觀法品第十八（十二偈）</a>
+<a href="#s19">觀時品第十九（六偈）</a>
+<a href="#s20">觀因果品第二十（二十四偈）</a>
+<a href="#s21">觀成壞品第二十一（二十偈）</a>
+<a href="#s22">觀如來品第二十二（十六偈）</a>
+<a href="#s23">觀顛倒品第二十三（二十四偈）</a>
+<a href="#s24">觀四諦品第二十四（四十偈）</a>
+<a href="#s25">觀涅槃品第二十五（二十四偈）</a>
+<a href="#s26">觀十二因緣品第二十六（九偈）</a>
+<a href="#s27">觀邪見品第二十七（三十一偈）</a>
+</nav>
+
+<article class="sutra">
+<h2 id="s1">觀因緣品第一（十六偈）</h2>
+<p class="verse"><span class="ln">不生亦不滅　不常亦不斷　不一亦不異　不來亦不出</span><span class="ln">能說是因緣　善滅諸戲論　我稽首禮佛　諸說中第一</span></p>
+<p class="verse"><span class="ln">諸法不自生　亦不從他生　不共不無因　是故知無生</span></p>
+<p class="verse"><span class="ln">如諸法自性　不在於緣中　以無自性故　他性亦復無</span></p>
+<p class="verse"><span class="ln">因緣次第緣　緣緣增上緣　四緣生諸法　更無第五緣</span></p>
+<p class="verse"><span class="ln">果為從緣生　為從非緣生　是緣為有果　是緣為無果</span></p>
+<p class="verse"><span class="ln">因是法生果　是法名為緣　若是果未生　何不名非緣</span></p>
+<p class="verse"><span class="ln">果先於緣中　有無俱不可　先無為誰緣　先有何用緣</span></p>
+<p class="verse"><span class="ln">若果非有生　亦復非無生　亦非有無生　何得言有緣</span></p>
+<p class="verse"><span class="ln">果若未生時　則不應有滅　滅法何能緣　故無次第緣</span></p>
+<p class="verse"><span class="ln">如諸佛所說　真實微妙法　於此無緣法　云何有緣緣</span></p>
+<p class="verse"><span class="ln">諸法無自性　故無有有相　說有是事故　是事有不然</span></p>
+<p class="verse"><span class="ln">略廣因緣中　求果不可得　因緣中若無　云何從緣出</span></p>
+<p class="verse"><span class="ln">若謂緣無果　而從緣中出　是果何不從　非緣中而出</span></p>
+<p class="verse"><span class="ln">若果從緣生　是緣無自性　從無自性生　何得從緣生</span><span class="ln">果不從緣生　不從非緣生　以果無有故　緣非緣亦無</span></p>
+<h2 id="s2">觀去來品第二（二十五偈）</h2>
+<p class="verse"><span class="ln">已去無有去　未去亦無去　離已去未去　去時亦無去</span></p>
+<p class="verse"><span class="ln">動處則有去　此中有去時　非已去未去　是故去時去</span></p>
+<p class="verse"><span class="ln">云何於去時　而當有去法　若離於去法　去時不可得</span></p>
+<p class="verse"><span class="ln">若言去時去　是人則有咎　離去有去時　去時獨去故</span></p>
+<p class="verse"><span class="ln">若去時有去　則有二種去　一謂為去時　二謂去時去</span></p>
+<p class="verse"><span class="ln">若有二去法　則有二去者　以離於去者　去法不可得</span></p>
+<p class="verse"><span class="ln">若離於去者　去法不可得　以無去法故　何得有去者</span></p>
+<p class="verse"><span class="ln">去者則不去　不去者不去　離去不去者　無第三去者</span></p>
+<p class="verse"><span class="ln">若言去者去　云何有此義　若離於去法　去者不可得</span></p>
+<p class="verse"><span class="ln">若去者有去　則有二種去　一謂去者去　二謂去法去</span></p>
+<p class="verse"><span class="ln">若謂去者去　是人則有咎　離去有去者　說去者有去</span></p>
+<p class="verse"><span class="ln">已去中無發　未去中無發　去時中無發　何處當有發</span></p>
+<p class="verse"><span class="ln">未發無去時　亦無有已去　是二應有發　未去何有發</span><span class="ln">無去無未去　亦復無去時　一切無有發　何故而分別</span></p>
+<p class="verse"><span class="ln">去者則不住　不去者不住　離去不去者　何有第三住</span></p>
+<p class="verse"><span class="ln">去者若當住　云何有此義　若當離於去　去者不可得</span></p>
+<p class="verse"><span class="ln">去未去無住　去時亦無住　所有行止法　皆同於去義</span></p>
+<p class="verse"><span class="ln">去法即去者　是事則不然　去法異去者　是事亦不然</span></p>
+<p class="verse"><span class="ln">若謂於去法　即為是去者　作者及作業　是事則為一</span><span class="ln">若謂於去法　有異於去者　離去者有去　離去有去者</span></p>
+<p class="verse"><span class="ln">去去者是二　若一異法成　二門俱不成　云何當有成</span></p>
+<p class="verse"><span class="ln">因去知去者　不能用是去　先無有去法　故無去者去</span></p>
+<p class="verse"><span class="ln">因去知去者　不能用異去　於一去者中　不得二去故</span></p>
+<p class="verse"><span class="ln">決定有去者　不能用三去　不決定去者　亦不用三去</span><span class="ln">去法定不定　去者不用三　是故去去者　所去處皆無</span></p>
+<h2 id="s3">觀六情品第三（八偈）</h2>
+<p class="verse"><span class="ln">眼耳及鼻舌　身意等六情　此眼等六情　行色等六塵</span></p>
+<p class="verse"><span class="ln">是眼則不能　自見其己體　若不能自見　云何見餘物</span></p>
+<p class="verse"><span class="ln">火喻則不能　成於眼見法　去未去去時　已總答是事</span></p>
+<p class="verse"><span class="ln">見若未見時　則不名為見　而言見能見　是事則不然</span></p>
+<p class="verse"><span class="ln">見不能有見　非見亦不見　若已破於見　則為破見者</span></p>
+<p class="verse"><span class="ln">離見不離見　見者不可得　以無見者故　何有見可見</span></p>
+<p class="verse"><span class="ln">見可見無故　識等四法無　四取等諸緣　云何當得有</span></p>
+<p class="verse"><span class="ln">耳鼻舌身意　聲及聞者等　當知如是義　皆同於上說</span></p>
+<h2 id="s4">觀五陰品第四（九偈）</h2>
+<p class="verse"><span class="ln">若離於色因　色則不可得　若當離於色　色因不可得</span></p>
+<p class="verse"><span class="ln">離色因有色　是色則無因　無因而有法　是事則不然</span></p>
+<p class="verse"><span class="ln">若離色有因　則是無果因　若言無果因　則無有是處</span></p>
+<p class="verse"><span class="ln">若已有色者　則不用色因　若無有色者　亦不用色因</span></p>
+<p class="verse"><span class="ln">無因而有色　是事終不然　是故有智者　不應分別色</span></p>
+<p class="verse"><span class="ln">若果似於因　是事則不然　果若不似因　是事亦不然</span></p>
+<p class="verse"><span class="ln">受陰及想陰　行陰識陰等　其餘一切法　皆同於色陰</span></p>
+<p class="verse"><span class="ln">若人有問者　離空而欲答　是則不成答　俱同於彼疑</span><span class="ln">若人有難問　離空說其過　是不成難問　俱同於彼疑</span></p>
+<h2 id="s5">觀六種品第五（八偈）</h2>
+<p class="verse"><span class="ln">空相未有時　則無虛空法　若先有虛空　即為是無相</span></p>
+<p class="verse"><span class="ln">是無相之法　一切處無有　於無相法中　相則無所相</span></p>
+<p class="verse"><span class="ln">有相無相中　相則無所住　離有相無相　餘處亦不住</span></p>
+<p class="verse"><span class="ln">相法無有故　可相法亦無　可相法無故　相法亦復無</span></p>
+<p class="verse"><span class="ln">是故今無相　亦無有可相　離相可相已　更亦無有物</span></p>
+<p class="verse"><span class="ln">若使無有有　云何當有無　有無既已無　知有無者誰</span></p>
+<p class="verse"><span class="ln">是故知虛空　非有亦非無　非相非可相　餘五同虛空</span></p>
+<p class="verse"><span class="ln">淺智見諸法　若有若無相　是則不能見　滅見安隱法</span></p>
+<h2 id="s6">觀染染者品第六（十偈）</h2>
+<p class="verse"><span class="ln">若離於染法　先自有染者　因是染欲者　應生於染法</span><span class="ln">若無有染者　云何當有染　若有若無染　染者亦如是</span></p>
+<p class="verse"><span class="ln">染者及染法　俱成則不然　染者染法俱　則無有相待</span></p>
+<p class="verse"><span class="ln">染者染法一　一法云何合　染者染法異　異法云何合</span></p>
+<p class="verse"><span class="ln">若一有合者　離伴應有合　若異有合者　離伴亦應合</span></p>
+<p class="verse"><span class="ln">若異而有合　染染者何事　是二相先異　然後說合相</span></p>
+<p class="verse"><span class="ln">若染及染者　先各成異相　既已成異相　云何而言合</span></p>
+<p class="verse"><span class="ln">異相無有成　是故汝欲合　合相竟無成　而復說異相</span></p>
+<p class="verse"><span class="ln">異相不成故　合相則不成　於何異相中　而欲說合相</span></p>
+<p class="verse"><span class="ln">如是染染者　非合不合成　諸法亦如是　非合不合成</span></p>
+<h2 id="s7">觀三相品第七（三十五偈）</h2>
+<p class="verse"><span class="ln">若生是有為　則應有三相　若生是無為　何名有為相</span></p>
+<p class="verse"><span class="ln">三相若聚散　不能有所相　云何於一處　一時有三相</span></p>
+<p class="verse"><span class="ln">若謂生住滅　更有有為相　是即為無窮　無即非有為</span></p>
+<p class="verse"><span class="ln">生生之所生　生於彼本生　本生之所生　還生於生生</span></p>
+<p class="verse"><span class="ln">若謂是生生　能生於本生　生生從本生　何能生本生</span></p>
+<p class="verse"><span class="ln">若謂是本生　能生於生生　本生從彼生　何能生生生</span></p>
+<p class="verse"><span class="ln">若生生生時　能生於本生　生生尚未有　何能生本生</span></p>
+<p class="verse"><span class="ln">若本生生時　能生於生生　本生尚未有　何能生生生</span></p>
+<p class="verse"><span class="ln">如燈能自照　亦能照於彼　生法亦如是　自生亦生彼</span></p>
+<p class="verse"><span class="ln">燈中自無闇　住處亦無闇　破闇乃名照　無闇則無照</span></p>
+<p class="verse"><span class="ln">云何燈生時　而能破於闇　此燈初生時　不能及於闇</span></p>
+<p class="verse"><span class="ln">燈若未及闇　而能破闇者　燈在於此間　則破一切闇</span></p>
+<p class="verse"><span class="ln">若燈能自照　亦能照於彼　闇亦應自闇　亦能闇於彼</span></p>
+<p class="verse"><span class="ln">此生若未生　云何能自生　若生已自生　生已何用生</span></p>
+<p class="verse"><span class="ln">生非生已生　亦非未生生　生時亦不生　去來中已答</span></p>
+<p class="verse"><span class="ln">若謂生時生　是事已不成　云何眾緣合　爾時而得生</span></p>
+<p class="verse"><span class="ln">若法眾緣生　即是寂滅性　是故生生時　是二俱寂滅</span></p>
+<p class="verse"><span class="ln">若有未生法　說言有生者　此法先已有　更復何用生</span></p>
+<p class="verse"><span class="ln">若言生時生　是能有所生　何得更有生　而能生是生</span></p>
+<p class="verse"><span class="ln">若謂更有生　生生則無窮　離生生有生　法皆能自生</span></p>
+<p class="verse"><span class="ln">有法不應生　無亦不應生　有無亦不生　此義先已說</span></p>
+<p class="verse"><span class="ln">若諸法滅時　是時不應生　法若不滅者　終無有是事</span></p>
+<p class="verse"><span class="ln">不住法不住　住法亦不住　住時亦不住　無生云何住</span></p>
+<p class="verse"><span class="ln">若諸法滅時　是則不應住　法若不滅者　終無有是事</span></p>
+<p class="verse"><span class="ln">所有一切法　皆是老死相　終不見有法　離老死有住</span></p>
+<p class="verse"><span class="ln">住不自相住　亦不異相住　如生不自生　亦不異相生</span></p>
+<p class="verse"><span class="ln">法已滅不滅　未滅亦不滅　滅時亦不滅　無生何有滅</span></p>
+<p class="verse"><span class="ln">法若有住者　是則不應滅　法若不住者　是亦不應滅</span></p>
+<p class="verse"><span class="ln">是法於是時　不於是時滅　是法於異時　不於異時滅</span></p>
+<p class="verse"><span class="ln">如一切諸法　生相不可得　以無生相故　即亦無滅相</span></p>
+<p class="verse"><span class="ln">若法是有者　是即無有滅　不應於一法　而有有無相</span></p>
+<p class="verse"><span class="ln">若法是無者　是即無有滅　譬如第二頭　無故不可斷</span></p>
+<p class="verse"><span class="ln">法不自相滅　他相亦不滅　如自相不生　他相亦不生</span></p>
+<p class="verse"><span class="ln">生住滅不成　故無有有為　有為法無故　何得有無為</span></p>
+<p class="verse"><span class="ln">如幻亦如夢　如乾闥婆城　所說生住滅　其相亦如是</span></p>
+<h2 id="s8">觀作作者品第八（十二偈）</h2>
+<p class="verse"><span class="ln">決定有作者　不作決定業　決定無作者　不作無定業</span></p>
+<p class="verse"><span class="ln">決定業無作　是業無作者　定作者無作　作者亦無業</span></p>
+<p class="verse"><span class="ln">若定有作者　亦定有作業　作者及作業　即墮於無因</span></p>
+<p class="verse"><span class="ln">若墮於無因　則無因無果　無作無作者　無所用作法</span><span class="ln">若無作等法　則無有罪福　罪福等無故　罪福報亦無</span><span class="ln">若無罪福報　亦無有涅槃　諸可有所作　皆空無有果</span></p>
+<p class="verse"><span class="ln">作者定不定　不能作二業　有無相違故　一處則無二</span></p>
+<p class="verse"><span class="ln">有不能作無　無不能作有　若有作作者　其過如先說</span></p>
+<p class="verse"><span class="ln">作者不作定　亦不作不定　及定不定業　其過如先說</span></p>
+<p class="verse"><span class="ln">作者定不定　亦定亦不定　不能作於業　其過如先說</span></p>
+<p class="verse"><span class="ln">因業有作者　因作者有業　成業義如是　更無有餘事</span></p>
+<p class="verse"><span class="ln">如破作作者　受受者亦爾　及一切諸法　亦應如是破</span></p>
+<h2 id="s9">觀本住品第九（十二偈）</h2>
+<p class="verse"><span class="ln">眼耳等諸根　苦樂等諸法　誰有如是事　是則名本住</span><span class="ln">若無有本住　誰有眼等法　以是故當知　先已有本住</span></p>
+<p class="verse"><span class="ln">若離眼等根　及苦樂等法　先有本住者　以何而可知</span></p>
+<p class="verse"><span class="ln">若離眼耳等　而有本住者　亦應離本住　而有眼耳等</span></p>
+<p class="verse"><span class="ln">以法知有人　以人知有法　離法何有人　離人何有法</span></p>
+<p class="verse"><span class="ln">一切眼等根　實無有本住　眼耳等諸根　異相而分別</span></p>
+<p class="verse"><span class="ln">若眼等諸根　無有本住者　眼等一一根　云何能知塵</span></p>
+<p class="verse"><span class="ln">見者即聞者　聞者即受者　如是等諸根　則應有本住</span></p>
+<p class="verse"><span class="ln">若見聞各異　受者亦各異　見時亦應聞　如是則神多</span></p>
+<p class="verse"><span class="ln">眼耳等諸根　苦樂等諸法　所從生諸大　彼大亦無神</span></p>
+<p class="verse"><span class="ln">若眼耳等根　苦樂等諸法　無有本住者　眼等亦應無</span></p>
+<p class="verse"><span class="ln">眼等無本住　今後亦復無　以三世無故　無有無分別</span></p>
+<h2 id="s10">觀燃可燃品第十（十六偈）</h2>
+<p class="verse"><span class="ln">若燃是可燃　作作者則一　若燃異可燃　離可燃有燃</span></p>
+<p class="verse"><span class="ln">如是常應燃　不因可燃生　則無燃火功　亦名無作火</span></p>
+<p class="verse"><span class="ln">燃不待可燃　則不從緣生　火若常燃者　人功則應空</span></p>
+<p class="verse"><span class="ln">若汝謂燃時　名為可燃者　爾時但有薪　何物燃可燃</span></p>
+<p class="verse"><span class="ln">若異則不至　不至則不燒　不燒則不滅　不滅則常住</span></p>
+<p class="verse"><span class="ln">燃與可燃異　而能至可燃　如此至彼人　彼人至此人</span></p>
+<p class="verse"><span class="ln">若謂燃可燃　二俱相離者　如是燃則能　至於彼可燃</span></p>
+<p class="verse"><span class="ln">若因可燃燃　因燃有可燃　先定有何法　而有燃可燃</span></p>
+<p class="verse"><span class="ln">若因可燃燃　則燃成復成　是為可燃中　則為無有燃</span></p>
+<p class="verse"><span class="ln">若法因待成　是法還成待　今則無因待　亦無所成法</span></p>
+<p class="verse"><span class="ln">若法有待成　未成云何待　若成已有待　成已何用待</span></p>
+<p class="verse"><span class="ln">因可燃無燃　不因亦無燃　因燃無可燃　不因無可燃</span></p>
+<p class="verse"><span class="ln">燃不餘處來　燃處亦無燃　可燃亦如是　餘如去來說</span></p>
+<p class="verse"><span class="ln">可燃即非燃　離可燃無燃　燃無有可燃　燃中無可燃</span><span class="ln">可燃中無燃</span></p>
+<p class="verse"><span class="ln">以燃可燃法　說受受者法　及以說瓶衣　一切等諸法</span></p>
+<p class="verse"><span class="ln">若人說有我　諸法各異相　當知如是人　不得佛法味</span></p>
+<h2 id="s11">觀本際品第十一（八偈）</h2>
+<p class="verse"><span class="ln">大聖之所說　本際不可得　生死無有始　亦復無有終</span></p>
+<p class="verse"><span class="ln">若無有始終　中當云何有　是故於此中　先後共亦無</span></p>
+<p class="verse"><span class="ln">若使先有生　後有老死者　不老死有生　不生有老死</span><span class="ln">若先有老死　而後有生者　是則為無因　不生有老死</span></p>
+<p class="verse"><span class="ln">生及於老死　不得一時共　生時則有死　是二俱無因</span></p>
+<p class="verse"><span class="ln">若使初後共　是皆不然者　何故而戲論　謂有生老死</span></p>
+<p class="verse"><span class="ln">諸所有因果　相及可相法　受及受者等　所有一切法</span><span class="ln">非但於生死　本際不可得　如是一切法　本際皆亦無</span></p>
+<h2 id="s12">觀苦品第十二（十偈）</h2>
+<p class="verse"><span class="ln">自作及他作　共作無因作　如是說諸苦　於果則不然</span></p>
+<p class="verse"><span class="ln">苦若自作者　則不從緣生　因有此陰故　而有彼陰生</span></p>
+<p class="verse"><span class="ln">若謂此五陰　異彼五陰者　如是則應言　從他而作苦</span></p>
+<p class="verse"><span class="ln">若人自作苦　離苦何有人　而謂於彼人　而能自作苦</span></p>
+<p class="verse"><span class="ln">若苦他人作　而與此人者　若當離於苦　何有此人受</span></p>
+<p class="verse"><span class="ln">苦若彼人作　持與此人者　離苦何有人　而能授於此</span></p>
+<p class="verse"><span class="ln">自作若不成　云何彼作苦　若彼人作苦　即亦名自作</span></p>
+<p class="verse"><span class="ln">苦不名自作　法不自作法　彼無有自體　何有彼作苦</span></p>
+<p class="verse"><span class="ln">若此彼苦成　應有共作苦　此彼尚無作　何況無因作</span></p>
+<p class="verse"><span class="ln">非但說於苦　四種義不成　一切外萬物　四義亦不成</span></p>
+<h2 id="s13">觀行品第十三（九偈）</h2>
+<p class="verse"><span class="ln">如佛經所說　虛誑妄取相　諸行妄取故　是名為虛誑</span></p>
+<p class="verse"><span class="ln">虛誑妄取者　是中何所取　佛說如是事　欲以示空義</span></p>
+<p class="verse"><span class="ln">諸法有異故　知皆是無性　無性法亦無　一切法空故</span></p>
+<p class="verse"><span class="ln">諸法若無性　云何說嬰兒　乃至於老年　而有種種異</span></p>
+<p class="verse"><span class="ln">若諸法有性　云何而得異　若諸法無性　云何而有異</span></p>
+<p class="verse"><span class="ln">是法則無異　異法亦無異　如壯不作老　老亦不作壯</span></p>
+<p class="verse"><span class="ln">若是法即異　乳應即是酪　離乳有何法　而能作於酪</span></p>
+<p class="verse"><span class="ln">若有不空法　則應有空法　實無不空法　何得有空法</span></p>
+<p class="verse"><span class="ln">大聖說空法　為離諸見故　若復見有空　諸佛所不化</span></p>
+<h2 id="s14">觀合品第十四（八偈）</h2>
+<p class="verse"><span class="ln">見可見見者　是三各異方　如是三法異　終無有合時</span></p>
+<p class="verse"><span class="ln">染與於可染　染者亦復然　餘入餘煩惱　皆亦復如是</span></p>
+<p class="verse"><span class="ln">異法當有合　見等無有異　異相不成故　見等云何合</span></p>
+<p class="verse"><span class="ln">非但見等法　異相不可得　所有一切法　皆亦無異相</span></p>
+<p class="verse"><span class="ln">異因異有異　異離異無異　若法從因出　是法不異因</span></p>
+<p class="verse"><span class="ln">若離從異異　應餘異有異　離從異無異　是故無有異</span></p>
+<p class="verse"><span class="ln">異中無異相　不異中亦無　無有異相故　則無此彼異</span></p>
+<p class="verse"><span class="ln">是法不自合　異法亦不合　合者及合時　合法亦皆無</span></p>
+<h2 id="s15">觀有無品第十五（十一偈）</h2>
+<p class="verse"><span class="ln">眾緣中有性　是事則不然　性從眾緣出　即名為作法</span></p>
+<p class="verse"><span class="ln">性若是作者　云何有此義　性名為無作　不待異法成</span></p>
+<p class="verse"><span class="ln">法若無自性　云何有他性　自性於他性　亦名為他性</span></p>
+<p class="verse"><span class="ln">離自性他性　何得更有法　若有自他性　諸法則得成</span></p>
+<p class="verse"><span class="ln">有若不成者　無云何可成　因有有法故　有壞名為無</span></p>
+<p class="verse"><span class="ln">若人見有無　見自性他性　如是則不見　佛法真實義</span></p>
+<p class="verse"><span class="ln">佛能滅有無　如化迦旃延　經中之所說　離有亦離無</span></p>
+<p class="verse"><span class="ln">若法實有性　後則不應異　性若有異相　是事終不然</span></p>
+<p class="verse"><span class="ln">若法實有性　云何而可異　若法實無性　云何而可異</span></p>
+<p class="verse"><span class="ln">定有則著常　定無則著斷　是故有智者　不應著有無</span></p>
+<p class="verse"><span class="ln">若法有定性　非無則是常　先有而今無　是則為斷滅</span></p>
+<h2 id="s16">觀縛解品第十六（十偈）</h2>
+<p class="verse"><span class="ln">諸行往來者　常不應往來　無常亦不應　眾生亦復然</span></p>
+<p class="verse"><span class="ln">若眾生往來　陰界諸入中　五種求盡無　誰有往來者</span></p>
+<p class="verse"><span class="ln">若從身至身　往來即無身　若其無有身　則無有往來</span></p>
+<p class="verse"><span class="ln">諸行若滅者　是事終不然　眾生若滅者　是事亦不然</span></p>
+<p class="verse"><span class="ln">諸行生滅相　不縛亦不解　眾生如先說　不縛亦不解</span></p>
+<p class="verse"><span class="ln">若身名為縛　有身則不縛　無身亦不縛　於何而有縛</span></p>
+<p class="verse"><span class="ln">若可縛先縛　則應縛可縛　而先實無縛　餘如去來答</span></p>
+<p class="verse"><span class="ln">縛者無有解　無縛亦無解　縛時有解者　縛解則一時</span></p>
+<p class="verse"><span class="ln">若不受諸法　我當得涅槃　若人如是者　還為受所縛</span></p>
+<p class="verse"><span class="ln">不離於生死　而別有涅槃　實相義如是　云何有分別</span></p>
+<h2 id="s17">觀業品第十七（三十三偈）</h2>
+<p class="verse"><span class="ln">人能降伏心　利益於眾生　是名為慈善　二世果報種</span></p>
+<p class="verse"><span class="ln">大聖說二業　思與從思生　是業別相中　種種分別說</span></p>
+<p class="verse"><span class="ln">佛所說思者　所謂意業是　所從思生者　即是身口業</span></p>
+<p class="verse"><span class="ln">身業及口業　作與無作業　如是四事中　亦善亦不善</span><span class="ln">從用生福德　罪生亦如是　及思為七法　能了諸業相</span></p>
+<p class="verse"><span class="ln">業住至受報　是業即為常　若滅即無業　云何生果報</span></p>
+<p class="verse"><span class="ln">如芽等相續　皆從種子生　從是而生果　離種無相續</span><span class="ln">從種有相續　從相續有果　先種後有果　不斷亦不常</span><span class="ln">如是從初心　心法相續生　從是而有果　離心無相續</span><span class="ln">從心有相續　從相續有果　先業後有果　不斷亦不常</span></p>
+<p class="verse"><span class="ln">能成福德者　是十白業道　二世五欲樂　即是白業報</span></p>
+<p class="verse"><span class="ln">若如汝分別　其過則甚多　是故汝所說　於義則不然</span></p>
+<p class="verse"><span class="ln">今當復更說　順業果報義　諸佛辟支佛　賢聖所稱歎</span></p>
+<p class="verse"><span class="ln">不失法如券　業如負財物　此性則無記　分別有四種</span><span class="ln">見諦所不斷　但思惟所斷　以是不失法　諸業有果報</span><span class="ln">若見諦所斷　而業至相似　則得破業等　如是之過咎</span><span class="ln">一切諸行業　相似不相似　一界初受身　爾時報獨生</span><span class="ln">如是二種業　現世受果報　或言受報已　而業猶故在</span><span class="ln">若度果已滅　若死已而滅　於是中分別　有漏及無漏</span></p>
+<p class="verse"><span class="ln">雖空亦不斷　雖有亦不常　業果報不失　是名佛所說</span></p>
+<p class="verse"><span class="ln">諸業本不生　以無定性故　諸業亦不滅　以其不生故</span><span class="ln">若業有性者　是則名為常　不作亦名業　常則不可作</span><span class="ln">若有不作業　不作而有罪　不斷於梵行　而有不淨過</span><span class="ln">是則破一切　世間語言法　作罪及作福　亦無有差別</span><span class="ln">若言業決定　而自有性者　受於果報已　而應更復受</span><span class="ln">若諸世間業　從於煩惱生　是煩惱非實　業當何有實</span></p>
+<p class="verse"><span class="ln">諸煩惱及業　是說身因緣　煩惱諸業空　何況於諸身</span></p>
+<p class="verse"><span class="ln">無明之所蔽　愛結之所縛　而於本作者　不即亦不異</span></p>
+<p class="verse"><span class="ln">業不從緣生　不從非緣生　是故則無有　能起於業者</span><span class="ln">無業無作者　何有業生果　若其無有果　何有受果者</span></p>
+<p class="verse"><span class="ln">如世尊神通　所作變化人　如是變化人　復變作化人</span><span class="ln">如初變化人　是名為作者　變化人所作　是則名為業</span><span class="ln">諸煩惱及業　作者及果報　皆如幻與夢　如炎亦如嚮</span></p>
+<h2 id="s18">觀法品第十八（十二偈）</h2>
+<p class="verse"><span class="ln">若我是五陰　我即為生滅　若我異五陰　則非五陰相</span><span class="ln">若無有我者　何得有我所　滅我我所故　名得無我智</span><span class="ln">得無我智者　是則名實觀　得無我智者　是人為希有</span><span class="ln">內外我我所　盡滅無有故　諸受即為滅　受滅則身滅</span><span class="ln">業煩惱滅故　名之為解脫　業煩惱非實　入空戲論滅</span><span class="ln">諸佛或說我　或說於無我　諸法實相中　無我無非我</span><span class="ln">諸法實相者　心行言語斷　無生亦無滅　寂滅如涅槃</span><span class="ln">一切實非實　亦實亦非實　非實非非實　是名諸佛法</span><span class="ln">自知不隨他　寂滅無戲論　無異無分別　是則名實相</span><span class="ln">若法從緣生　不即不異因　是故名實相　不斷亦不常</span><span class="ln">不一亦不異　不常亦不斷　是名諸世尊　教化甘露味</span><span class="ln">若佛不出世　佛法已滅盡　諸辟支佛智　從於遠離生</span></p>
+<h2 id="s19">觀時品第十九（六偈）</h2>
+<p class="verse"><span class="ln">若因過去時　有未來現在　未來及現在　應在過去時</span></p>
+<p class="verse"><span class="ln">若過去時中　無未來現在　未來現在時　云何因過去</span></p>
+<p class="verse"><span class="ln">不因過去時　則無未來時　亦無現在時　是故無二時</span></p>
+<p class="verse"><span class="ln">以如是義故　則知餘二時　上中下一異　是等法皆無</span></p>
+<p class="verse"><span class="ln">時住不可得　時去亦叵得　時若不可得　云何說時相</span><span class="ln">因物故有時　離物何有時　物尚無所有　何況當有時</span></p>
+<h2 id="s20">觀因果品第二十（二十四偈）</h2>
+<p class="verse"><span class="ln">若眾緣和合　而有果生者　和合中已有　何須和合生</span></p>
+<p class="verse"><span class="ln">若眾緣和合　是中無果者　云何從眾緣　和合而果生</span></p>
+<p class="verse"><span class="ln">若眾緣和合　是中有果者　和合中應有　而實不可得</span></p>
+<p class="verse"><span class="ln">若眾緣和合　是中無果者　是則眾因緣　與非因緣同</span></p>
+<p class="verse"><span class="ln">若因與果因　作因已而滅　是因有二體　一與一則滅</span></p>
+<p class="verse"><span class="ln">若因不與果　作因已而滅　因滅而果生　是果則無因</span></p>
+<p class="verse"><span class="ln">若眾緣合時　而有果生者　生者及可生　則為一時俱</span></p>
+<p class="verse"><span class="ln">若先有果生　而後眾緣合　此即離因緣　名為無因果</span></p>
+<p class="verse"><span class="ln">若因變為果　因即至於果　是則前生因　生已而復生</span></p>
+<p class="verse"><span class="ln">云何因滅失　而能生於果　又若因在果　云何因生果</span></p>
+<p class="verse"><span class="ln">若因遍有果　更生何等果　因見不見果　是二俱不生</span></p>
+<p class="verse"><span class="ln">若言過去因　而於過去果　未來現在果　是則終不合</span><span class="ln">若言未來因　而於未來果　現在過去果　是則終不合</span><span class="ln">若言現在因　而於現在果　未來過去果　是則終不合</span></p>
+<p class="verse"><span class="ln">若不和合者　因何能生果　若有和合者　因何能生果</span></p>
+<p class="verse"><span class="ln">若因空無果　因何能生果　若因不空果　因何能生果</span></p>
+<p class="verse"><span class="ln">果不空不生　果不空不滅　以果不空故　不生亦不滅</span><span class="ln">果空故不生　果空故不滅　以果是空故　不生亦不滅</span></p>
+<p class="verse"><span class="ln">因果是一者　是事終不然　因果若異者　是事亦不然</span><span class="ln">若因果是一　生及所生一　若因果是異　因則同非因</span><span class="ln">若果定有性　因為何所生　若果定無性　因為何所生</span><span class="ln">因不生果者　則無有因相　若無有因相　誰能有是果</span><span class="ln">若從眾因緣　而有和合生　和合自不生　云何能生果</span><span class="ln">是故果不從　緣合不合生　若無有果者　何處有合法</span></p>
+<h2 id="s21">觀成壞品第二十一（二十偈）</h2>
+<p class="verse"><span class="ln">離成及共成　是中無有壞　離壞及共壞　是中亦無成</span></p>
+<p class="verse"><span class="ln">若離於成者　云何而有壞　如離生有死　是事則不然</span><span class="ln">成壞共有者　云何有成壞　如世間生死　一時俱不然</span><span class="ln">若離於壞者　云何當有成　無常未曾有　不在諸法時</span></p>
+<p class="verse"><span class="ln">成壞共無成　離亦無有成　是二俱不可　云何當有成</span></p>
+<p class="verse"><span class="ln">盡則無有成　不盡亦無成　盡則無有壞　不盡亦不壞</span></p>
+<p class="verse"><span class="ln">若離於成壞　是亦無有法　若當離於法　亦無有成壞</span></p>
+<p class="verse"><span class="ln">若法性空者　誰當有成壞　若性不空者　亦無有成壞</span></p>
+<p class="verse"><span class="ln">成壞若一者　是事則不然　成壞若異者　是事亦不然</span></p>
+<p class="verse"><span class="ln">若謂以眼見　而有生滅者　則為是癡妄　而見有生滅</span></p>
+<p class="verse"><span class="ln">從法不生法　亦不生非法　從非法不生　法及於非法</span></p>
+<p class="verse"><span class="ln">法不從自生　亦不從他生　不從自他生　云何而有生</span></p>
+<p class="verse"><span class="ln">若有所受法　即墮於斷常　當知所受法　為常為無常</span></p>
+<p class="verse"><span class="ln">所有受法者　不墮於斷常　因果相續故　不斷亦不常</span></p>
+<p class="verse"><span class="ln">若因果生滅　相續而不斷　滅更不生故　因即為斷滅</span></p>
+<p class="verse"><span class="ln">法住於自性　不應有有無　涅槃滅相續　則墮於斷滅</span></p>
+<p class="verse"><span class="ln">若初有滅者　則無有後有　初有若不滅　亦無有後有</span></p>
+<p class="verse"><span class="ln">若初有滅時　而後有生者　滅時是一有　生時是一有</span></p>
+<p class="verse"><span class="ln">若言於生滅　而謂一時者　則於此陰死　即於此陰生</span></p>
+<p class="verse"><span class="ln">三世中求有　相續不可得　若三世中無　何有有相續</span></p>
+<h2 id="s22">觀如來品第二十二（十六偈）</h2>
+<p class="verse"><span class="ln">非陰不離陰　此彼不相在　如來不有陰　何處有如來</span></p>
+<p class="verse"><span class="ln">陰合有如來　則無有自性　若無有自性　云何因他有</span></p>
+<p class="verse"><span class="ln">法若因他生　是即為非我　若法非我者　云何是如來</span></p>
+<p class="verse"><span class="ln">若無有自性　云何有他性　離自性他性　何名為如來</span></p>
+<p class="verse"><span class="ln">若不因五陰　先有如來者　以今受陰故　則說為如來</span><span class="ln">今實不受陰　更無如來法　若以不受無　今當云何受</span><span class="ln">若其未有受　所受不名受　無有無受法　而名為如來</span><span class="ln">若於一異中　如來不可得　五種求亦無　云何受中有</span><span class="ln">又所受五陰　不從自性有　若無自性者　云何有他性</span></p>
+<p class="verse"><span class="ln">以如是義故　受空受者空　云何當以空　而說空如來</span></p>
+<p class="verse"><span class="ln">空則不可說　非空不可說　共不共叵說　但以假名說</span></p>
+<p class="verse"><span class="ln">寂滅相中無　常無常等四　寂滅相中無　邊無邊等四</span></p>
+<p class="verse"><span class="ln">邪見深厚者　則說無如來　如來寂滅相　分別有亦非</span></p>
+<p class="verse"><span class="ln">如是性空中　思惟亦不可　如來滅度後　分別於有無</span></p>
+<p class="verse"><span class="ln">如來過戲論　而人生戲論　戲論破慧眼　是皆不見佛</span></p>
+<p class="verse"><span class="ln">如來所有性　即是世間性　如來無有性　世間亦無性</span></p>
+<h2 id="s23">觀顛倒品第二十三（二十四偈）</h2>
+<p class="verse"><span class="ln">從憶想分別　生於貪恚癡　淨不淨顛倒　皆從眾緣生</span></p>
+<p class="verse"><span class="ln">若因淨不淨　顛倒生三毒　三毒即無性　故煩惱無實</span></p>
+<p class="verse"><span class="ln">我法有以無　是事終不成　無我諸煩惱　有無亦不成</span></p>
+<p class="verse"><span class="ln">誰有此煩惱　是即為不成　若離是而有　煩惱則無屬</span></p>
+<p class="verse"><span class="ln">如身見五種　求之不可得　煩惱於垢心　五求亦不得</span></p>
+<p class="verse"><span class="ln">淨不淨顛倒　是則無自性　云何因此二　而生諸煩惱</span></p>
+<p class="verse"><span class="ln">色聲香味觸　及法為六種　如是之六種　是三毒根本</span></p>
+<p class="verse"><span class="ln">色聲香味觸　及法體六種　皆空如炎夢　如乾闥婆城</span><span class="ln">如是六種中　何有淨不淨　猶如幻化人　亦如鏡中像</span></p>
+<p class="verse"><span class="ln">不因於淨相　則無有不淨　因淨有不淨　是故無不淨</span></p>
+<p class="verse"><span class="ln">不因於不淨　則亦無有淨　因不淨有淨　是故無有淨</span></p>
+<p class="verse"><span class="ln">若無有淨者　何由而有貪　若無有不淨　何由而有恚</span></p>
+<p class="verse"><span class="ln">於無常著常　是則名顛倒　空中無有常　何處有常倒</span></p>
+<p class="verse"><span class="ln">若於無常中　著無常非倒　空中無無常　何有非顛倒</span></p>
+<p class="verse"><span class="ln">可著著者著　及所用著法　是皆寂滅相　云何而有著</span></p>
+<p class="verse"><span class="ln">若無有著法　言邪是顛倒　言正不顛倒　誰有如是事</span></p>
+<p class="verse"><span class="ln">有倒不生倒　無倒不生倒　倒者不生倒　不倒亦不生</span><span class="ln">若於顛倒時　亦不生顛倒　汝可自觀察　誰生於顛倒</span></p>
+<p class="verse"><span class="ln">諸顛倒不生　云何有此義　無有顛倒故　何有顛倒者</span></p>
+<p class="verse"><span class="ln">若常我樂淨　而是實有者　是常我樂淨　則非是顛倒</span></p>
+<p class="verse"><span class="ln">若常我樂淨　而實無有者　無常苦不淨　是則亦應無</span></p>
+<p class="verse"><span class="ln">如是顛倒滅　無明則亦滅　以無明滅故　諸行等亦滅</span></p>
+<p class="verse"><span class="ln">若煩惱性實　而有所屬者　云何當可斷　誰能斷其性</span></p>
+<p class="verse"><span class="ln">若煩惱虛妄　無性無屬者　云何當可斷　誰能斷無性</span></p>
+<h2 id="s24">觀四諦品第二十四（四十偈）</h2>
+<p class="verse"><span class="ln">若一切皆空　無生亦無滅　如是則無有　四聖諦之法</span><span class="ln">以無四諦故　見苦與斷集　證滅及修道　如是事皆無</span><span class="ln">以是事無故　則無四道果　無有四果故　得向者亦無</span><span class="ln">若無八賢聖　則無有僧寶　以無四諦故　亦無有法寶</span><span class="ln">以無法僧寶　亦無有佛寶　如是說空者　是則破三寶</span></p>
+<p class="verse"><span class="ln">空法壞因果　亦壞於罪福　亦復悉毀壞　一切世俗法</span></p>
+<p class="verse"><span class="ln">汝今實不能　知空空因緣　及知於空義　是故自生惱</span></p>
+<p class="verse"><span class="ln">諸佛依二諦　為眾生說法　一以世俗諦　二第一義諦</span><span class="ln">若人不能知　分別於二諦　則於深佛法　不知真實義</span></p>
+<p class="verse"><span class="ln">若不依俗諦　不得第一義　不得第一義　則不得涅槃</span></p>
+<p class="verse"><span class="ln">不能正觀空　鈍根則自害　如不善呪術　不善捉毒蛇</span></p>
+<p class="verse"><span class="ln">世尊知是法　甚深微妙相　非鈍根所及　是故不欲說</span></p>
+<p class="verse"><span class="ln">汝謂我著空　而為我生過　汝今所說過　於空則無有</span></p>
+<p class="verse"><span class="ln">以有空義故　一切法得成　若無空義者　一切則不成</span></p>
+<p class="verse"><span class="ln">汝今自有過　而以迴向我　如人乘馬者　自忘於所乘</span></p>
+<p class="verse"><span class="ln">若汝見諸法　決定有性者　即為見諸法　無因亦無緣</span></p>
+<p class="verse"><span class="ln">即為破因果　作作者作法　亦復壞一切　萬物之生滅</span></p>
+<p class="verse"><span class="ln">眾因緣生法　我說即是無　亦為是假名　亦是中道義</span><span class="ln">未曾有一法　不從因緣生　是故一切法　無不是空者</span></p>
+<p class="verse"><span class="ln">若一切不空　則無有生滅　如是則無有　四聖諦之法</span></p>
+<p class="verse"><span class="ln">苦不從緣生　云何當有苦　無常是苦義　定性無無常</span></p>
+<p class="verse"><span class="ln">若苦有定性　何故從集生　是故無有集　以破空義故</span></p>
+<p class="verse"><span class="ln">苦若有定性　則不應有滅　汝著定性故　即破於滅諦</span></p>
+<p class="verse"><span class="ln">苦若有定性　則無有修道　若道可修習　即無有定性</span></p>
+<p class="verse"><span class="ln">若無有苦諦　及無集滅諦　所可滅苦道　竟為何所至</span></p>
+<p class="verse"><span class="ln">若苦定有性　先來所不見　於今云何見　其性不異故</span></p>
+<p class="verse"><span class="ln">如見苦不然　斷集及證滅　修道及四果　是亦皆不然</span></p>
+<p class="verse"><span class="ln">是四道果性　先來不可得　諸法性若定　今云何可得</span></p>
+<p class="verse"><span class="ln">若無有四果　則無得向者　以無八聖故　則無有僧寶</span></p>
+<p class="verse"><span class="ln">無四聖諦故　亦無有法寶　無法寶僧寶　云何有佛寶</span></p>
+<p class="verse"><span class="ln">汝說則不因　菩提而有佛　亦復不因佛　而有於菩提</span></p>
+<p class="verse"><span class="ln">雖復勤精進　修行菩提道　若先非佛性　不應得成佛</span></p>
+<p class="verse"><span class="ln">若諸法不空　無作罪福者　不空何所作　以其性定故</span></p>
+<p class="verse"><span class="ln">汝於罪福中　不生果報者　是則離罪福　而有諸果報</span></p>
+<p class="verse"><span class="ln">若謂從罪福　而生果報者　果從罪福生　云何言不空</span></p>
+<p class="verse"><span class="ln">汝破一切法　諸因緣空義　則破於世俗　諸餘所有法</span></p>
+<p class="verse"><span class="ln">若破於空義　即應無所作　無作而有作　不作名作者</span></p>
+<p class="verse"><span class="ln">若有決定性　世間種種相　則不生不滅　常住而不壞</span></p>
+<p class="verse"><span class="ln">若無有空者　未得不應得　亦無斷煩惱　亦無苦盡事</span></p>
+<p class="verse"><span class="ln">是故經中說　若見因緣法　則為能見佛　見苦集滅道</span></p>
+<h2 id="s25">觀涅槃品第二十五（二十四偈）</h2>
+<p class="verse"><span class="ln">若一切法空　無生無滅者　何斷何所滅　而稱為涅槃</span></p>
+<p class="verse"><span class="ln">若諸法不空　則無生無滅　何斷何所滅　而稱為涅槃</span></p>
+<p class="verse"><span class="ln">無得亦無至　不斷亦不常　不生亦不滅　是說名涅槃</span></p>
+<p class="verse"><span class="ln">涅槃不名有　有則老死相　終無有有法　離於老死相</span></p>
+<p class="verse"><span class="ln">若涅槃是有　涅槃即有為　終無有一法　而是無為者</span></p>
+<p class="verse"><span class="ln">若涅槃是有　云何名無受　無有不從受　而名為有法</span></p>
+<p class="verse"><span class="ln">有尚非涅槃　何況於無耶　涅槃無有有　何處當有無</span></p>
+<p class="verse"><span class="ln">若無是涅槃　云何名不受　未曾有不受　而名為無法</span></p>
+<p class="verse"><span class="ln">受諸因緣故　輪轉生死中　不受諸因緣　是名為涅槃</span></p>
+<p class="verse"><span class="ln">如佛經中說　斷有斷非有　是故知涅槃　非有亦非無</span></p>
+<p class="verse"><span class="ln">若謂於有無　合為涅槃者　有無即解脫　是事則不然</span></p>
+<p class="verse"><span class="ln">若謂於有無　合為涅槃者　涅槃非無受　是二從受生</span></p>
+<p class="verse"><span class="ln">有無共合成　云何名涅槃　涅槃名無為　有無是有為</span></p>
+<p class="verse"><span class="ln">有無二事共　云何是涅槃　是二不同處　如明暗不俱</span></p>
+<p class="verse"><span class="ln">若非有非無　名之為涅槃　此非有非無　以何而分別</span></p>
+<p class="verse"><span class="ln">分別非有無　如是名涅槃　若有無成者　非有非無成</span></p>
+<p class="verse"><span class="ln">如來滅度後　不言有與無　亦不言有無　非有及非無</span><span class="ln">如來現在時　不言有與無　亦不言有無　非有及非無</span></p>
+<p class="verse"><span class="ln">涅槃與世間　無有少分別　世間與涅槃　亦無少分別</span></p>
+<p class="verse"><span class="ln">涅槃之實際　及與世間際　如是二際者　無毫釐差別</span></p>
+<p class="verse"><span class="ln">滅後有無等　有邊等常等　諸見依涅槃　未來過去世</span></p>
+<p class="verse"><span class="ln">一切法空故　何有邊無邊　亦邊亦無邊　非有非無邊</span><span class="ln">何者為一異　何有常無常　亦常亦無常　非常非無常</span><span class="ln">諸法不可得　滅一切戲論　無人亦無處　佛亦無所說</span></p>
+<h2 id="s26">觀十二因緣品第二十六（九偈）</h2>
+<p class="verse"><span class="ln">眾生癡所覆　為後起三行　以起是行故　隨行墮六趣</span><span class="ln">以諸行因緣　識受六道身　以有識著故　增長於名色</span><span class="ln">名色增長故　因而生六入　情塵識和合　而生於六觸</span><span class="ln">因於六觸故　即生於三受　以因三受故　而生於渴愛</span><span class="ln">因愛有四取　因取故有有　若取者不取　則解脫無有</span><span class="ln">從有而有生　從生有老死　從老死故有　憂悲諸苦惱</span><span class="ln">如是等諸事　皆從生而有　但以是因緣　而集大苦陰</span><span class="ln">是謂為生死　諸行之根本　無明者所造　智者所不為</span><span class="ln">以是事滅故　是事則不生　但是苦陰聚　如是而正滅</span></p>
+<h2 id="s27">觀邪見品第二十七（三十一偈）</h2>
+<p class="verse"><span class="ln">我於過去世　為有為是無　世間常等見　皆依過去世</span><span class="ln">我於未來世　為作為不作　有邊等諸見　皆依未來世</span></p>
+<p class="verse"><span class="ln">過去世有我　是事不可得　過去世中我　不作今世我</span><span class="ln">若謂我即是　而身有異相　若當離於身　何處別有我</span><span class="ln">離身無有我　是事為已成　若謂身即我　若都無有我</span><span class="ln">但身不為我　身相生滅故　云何當以受　而作於受者</span><span class="ln">若離身有我　是事則不然　無受而有我　而實不可得</span><span class="ln">今我不離受　亦不即是受　非無受非無　此即決定義</span></p>
+<p class="verse"><span class="ln">過去我不作　是事則不然　過去世中我　異今亦不然</span><span class="ln">若謂有異者　離彼應有今　我住過去世　而今我自生</span><span class="ln">如是則斷滅　失於業果報　彼作而此受　有如是等過</span><span class="ln">先無而今有　此中亦有過　我則是作法　亦為是無因</span></p>
+<p class="verse"><span class="ln">如過去世中　有我無我見　若共若不共　是事皆不然</span></p>
+<p class="verse"><span class="ln">我於未來世　為作為不作　如是之見者　皆同過去世</span></p>
+<p class="verse"><span class="ln">若天即是人　則墮於常邊　天則為無生　常法不生故</span></p>
+<p class="verse"><span class="ln">若天異於人　是即為無常　若天異人者　是則無相續</span></p>
+<p class="verse"><span class="ln">若半天半人　則墮於二邊　常及於無常　是事則不然</span></p>
+<p class="verse"><span class="ln">若常及無常　是二俱成者　如是則應成　非常非無常</span></p>
+<p class="verse"><span class="ln">法若定有來　及定有去者　生死則無始　而實無此事</span></p>
+<p class="verse"><span class="ln">今若無有常　云何有無常　亦常亦無常　非常非無常</span></p>
+<p class="verse"><span class="ln">若世間有邊　云何有後世　若世間無邊　云何有後世</span></p>
+<p class="verse"><span class="ln">五陰常相續　猶如燈火炎　以是故世間　不應邊無邊</span></p>
+<p class="verse"><span class="ln">若先五陰壞　不因是五陰　更生後五陰　世間則有邊</span><span class="ln">若先陰不壞　亦不因是陰　而生後五陰　世間則無邊</span></p>
+<p class="verse"><span class="ln">真法及說者　聽者難得故　如是則生死　非有邊無邊</span></p>
+<p class="verse"><span class="ln">若世半有邊　世間半無邊　是則亦有邊　亦無邊不然</span></p>
+<p class="verse"><span class="ln">彼受五陰者　云何一分破　一分而不破　是事則不然</span><span class="ln">受亦復如是　云何一分破　一分而不破　是事亦不然</span></p>
+<p class="verse"><span class="ln">若亦有無邊　是二得成者　非有非無邊　是則亦應成</span></p>
+<p class="verse"><span class="ln">一切法空故　世間常等見　何處於何時　誰起是諸見</span></p>
+<p class="verse"><span class="ln">瞿曇大聖主　憐愍說是法　悉斷一切見　我今稽首禮</span></p>
+</article>
+
+<footer>全文共 8925 字（不計標點）。</footer>
+
+</div>
+<script>
+  // 直排／橫排切換，記住上次的選擇
+  (function(){
+    var b = document.getElementById('dir'), k = 'sutra.vert';
+    function set(v){ document.body.classList.toggle('vert', v);
+      b.textContent = v ? '橫排閱讀' : '直排閱讀';
+      try{ localStorage.setItem(k, v ? '1' : '0'); }catch(e){} }
+    var v = false; try{ v = localStorage.getItem(k) === '1'; }catch(e){}
+    set(v);
+    b.onclick = function(){ set(!document.body.classList.contains('vert')); };
+  })();
+</script>
+</body>
+</html>
