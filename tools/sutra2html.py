@@ -49,6 +49,14 @@ TEMPLATE = """<!DOCTYPE html>
   .sutra p:last-child{{margin-bottom:0}}
   .sutra .ln{{display:block}}
   .sutra .mantra{{color:var(--cinnabar)}}
+  /* 長經的章節（品）標題與頁首目錄 */
+  .sutra h2{{font-size:19px;font-weight:700;letter-spacing:.3em;color:var(--cinnabar);text-align:center;
+    margin:2.2em 0 1.2em;padding-top:1em;border-top:1px solid var(--rule)}}
+  .sutra h2:first-child{{margin-top:0;padding-top:0;border-top:0}}
+  nav.toc{{background:var(--paper);border:1px solid var(--rule);padding:16px 22px;margin:0 0 24px;
+    font-family:"Noto Serif TC",serif;font-size:14.5px;columns:2 14em;column-gap:28px}}
+  nav.toc a{{display:block;color:var(--ink-black);text-decoration:none;padding:3px 0;letter-spacing:.08em}}
+  nav.toc a:hover{{color:var(--cinnabar)}}
   /* 偈頌：置中；三十頌這類全篇偈頌另加頌次編號 */
   .sutra p.verse{{text-align:center;color:var(--gold)}}
   .sutra p.verse.num{{counter-increment:verse;position:relative}}
@@ -76,7 +84,7 @@ TEMPLATE = """<!DOCTYPE html>
   <button type="button" id="dir">直排閱讀</button>
 </div>
 
-<article class="sutra">
+{toc}<article class="sutra">
 {body}
 </article>
 
@@ -126,6 +134,21 @@ def convert(src: str, eyebrow: str) -> str:
     paras: list[list[str]] = [[]]
     kinds: list[set] = [set()]
     for ln in lines:
+        # 長經的分章：「## 序品第一」自成一段，輸出成標題並列入頁首目錄
+        if ln.startswith("## "):
+            if paras[-1]:
+                paras.append([])
+                kinds.append(set())
+            paras[-1].append(ln[3:].strip())
+            kinds[-1].add("head")
+            paras.append([])
+            kinds.append(set())
+            continue
+        # 「> 」開頭的行明確標為偈頌（句間以全形空白分開，如《法華經》的重頌）
+        if ln.startswith("> "):
+            kinds[-1].add("verse")
+            paras[-1].append(ln[2:].strip())
+            continue
         if ln.strip():
             raw = ln.replace("\u200b", "")  # 去掉複製時夾帶的零寬空白
             # 從 CBETA 複製時夾帶的校勘註記編號，如「[7]」「[＊]」：註記內容沒有收錄，編號一併去掉
@@ -153,9 +176,14 @@ def convert(src: str, eyebrow: str) -> str:
 
     # 「即說咒曰」之後的咒語用朱色標出（咒語和「即說咒曰」在同一行時，只標後半）
     trigger = re.compile(r"(即說咒曰|即說呪曰|說咒曰|說呪曰|即說咒|即說呪)[：:。]?")
-    out, in_mantra, count = [], False, 0
+    out, toc, in_mantra, count = [], [], False, 0
     for p, kind in pairs:
-        spans = []
+        if kind == {"head"}:
+            hid = f"s{len(toc) + 1}"
+            toc.append(f'<a href="#{hid}">{html.escape(p[0])}</a>')
+            out.append(f'<h2 id="{hid}">{html.escape(p[0])}</h2>')
+            continue
+        spans, said = [], False
         for ln in p:
             count += len(re.sub(r"[\s。，、；：！？?「」『』（）()．·]", "", ln))
             m = None if in_mantra else trigger.search(ln)
@@ -165,8 +193,12 @@ def convert(src: str, eyebrow: str) -> str:
             else:
                 cls = "ln mantra" if in_mantra else "ln"
                 spans.append(f'<span class="{cls}">{html.escape(ln)}</span>')
+                said = said or in_mantra
             if m:
                 in_mantra = True
+                said = said or bool(ln[m.end():].strip("　 "))
+        if said:  # 咒語唸完了：之後的經文恢復一般顏色（一部經可能有好幾段咒）
+            in_mantra = False
         cls = ""
         if kind == {"verse"} or kind == {"verse", "num"}:
             cls = ' class="verse num"' if "num" in kind else ' class="verse"'
@@ -186,7 +218,8 @@ def convert(src: str, eyebrow: str) -> str:
         by_html.append(f'<p class="by">{html.escape(who)}{"　" + act if act else ""}</p>')
     by = "\n  ".join(by_html)
     eb = f'<p class="eyebrow">{html.escape(eyebrow)}</p>\n  ' if eyebrow else ""
-    return TEMPLATE.format(title=html.escape(title), eyebrow=eb, by=by,
+    toc_html = ('<nav class="toc">\n' + "\n".join(toc) + "\n</nav>\n\n") if toc else ""
+    return TEMPLATE.format(title=html.escape(title), eyebrow=eb, by=by, toc=toc_html,
                            body="\n".join(out), count=count)
 
 
