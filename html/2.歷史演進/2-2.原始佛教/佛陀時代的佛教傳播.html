@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>佛陀時代的佛教傳播</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly, a museum wall map
+   IDEA: an exhibition map panel of the Ganges plain, sites as numbered pins
+   PICTURE: the subcontinent with the river, Magadha glow, expansion routes
+   COLOUR and TYPE: saffron robe accent, deep maroon support, river blue; Noto Sans TC
+   LAYOUT: title band, map with detail panel beside it, site list below */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#231a16,#efe6dd);--mute:light-dark(#6d5f57,#b3a59a);
+--land:light-dark(#f1e7d6,#2a221d);--coast:light-dark(#c9b79c,#5a4a3e);--sea:light-dark(#eef4f8,#101a20);
+--saf:light-dark(#d9771a,#f0a24a);--safbg:light-dark(#fdf0e1,#3a2814);
+--mar:light-dark(#7d2a3a,#e08a9a);--marbg:light-dark(#f8e7ea,#3a1c22);
+--river:light-dark(#3d82c4,#6aa8de);--line:light-dark(#e6ddd2,#3a302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--saf);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:0 0 10px;font-weight:700;text-wrap:balance}
+.head p{margin:0;max-width:66ch;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;border-radius:22px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.d1{background:var(--saf)}.d2{background:var(--mar)}
+</style>
+<header class="band head" style="padding-bottom:0"><div class="wrap">
+<h1>佛陀在世時，佛法流布於恆河中游</h1>
+<p>佛陀約生於前6至前5世紀之間，一生四十餘年在恆河中游的摩揭陀、拘薩羅、跋耆等國之間遊化說法。佛滅後，經弟子與阿育王（約前3世紀）的推動，才向西北的犍陀羅與南方的錫蘭擴展。點選地圖上的編號可看說明。</p>
+<div class="filters" role="group" aria-label="篩選時期">
+<button data-f="all" aria-pressed="true">全部地點</button>
+<button data-f="b" aria-pressed="false"><span class="dot d1"></span>佛陀在世時的活動地</button>
+<button data-f="l" aria-pressed="false"><span class="dot d2"></span>佛滅後的擴展</button>
+</div>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.mapbox{background:var(--sea);border-radius:16px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer;transition:opacity .25s}
+.pin circle{stroke:var(--bg);stroke-width:2}
+.pin text{font-size:11px;font-weight:700;fill:#fff;pointer-events:none}
+.pin.b circle{fill:var(--saf)}.pin.l circle{fill:var(--mar)}
+.pin.on circle{stroke:var(--ink);stroke-width:2.5}
+.pin.dim{opacity:.15;pointer-events:none}
+.lbl{font-size:12px;fill:var(--mute)}
+.sea{font-size:13px;fill:var(--river);opacity:.75;letter-spacing:.2em}
+.route{fill:none;stroke:var(--mar);stroke-width:1.6;stroke-dasharray:6 5;transition:opacity .25s}
+.panel{border-top:4px solid var(--saf);padding-top:16px;border-radius:0}
+.panel.l{border-top-color:var(--mar)}
+.panel .tag{font-size:13px;color:var(--mute);margin:0}
+.panel h2{font-size:28px;line-height:1.2;margin:4px 0 4px}
+.panel .alt{color:var(--mute);margin:0 0 12px;font-size:15px}
+.panel .ev{display:inline-block;padding:4px 12px;border-radius:14px;font-size:14px;background:var(--safbg);color:var(--saf);margin-bottom:12px}
+.panel.l .ev{background:var(--marbg);color:var(--mar)}
+.panel p.body{margin:0}
+.nav{display:flex;gap:8px;margin-top:20px}
+.nav button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:transparent;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap main">
+<div class="mapbox"><svg id="map" viewBox="90 50 600 610" role="img" aria-label="南亞次大陸示意地圖，標示佛陀時代的佛教地點">
+<path d="M220,60 L250,70 L290,90 L316,110 L330,150 L360,196 L390,210 L420,224 L460,240 L504,256 L516,272 L538,266 L580,260 L610,240 L640,230 L670,230 L660,280 L630,320 L600,340 L580,356 L540,364 L510,364 L480,370 L470,400 L440,414 L390,464 L346,490 L344,540 L336,594 L310,622 L290,638 L270,610 L256,570 L236,540 L210,480 L192,420 L192,380 L150,384 L120,354 L104,330 L140,310 L160,314 L150,260 L140,230 L160,210 L140,170 L170,120 L220,104 Z" fill="var(--land)" stroke="var(--coast)" stroke-width="1"/>
+<path d="M344,620 L352,626 L350,642 L342,644 L338,632 Z" fill="var(--land)" stroke="var(--coast)" stroke-width="1"/>
+<path d="M330,190 Q420,200 520,232" fill="none" stroke="var(--coast)" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="lbl" x="440" y="196">喜馬拉雅山麓</text>
+<ellipse cx="440" cy="300" rx="62" ry="40" fill="var(--saf)" opacity=".12"/>
+<path d="M303,221 L330,255 L377,311 L400,314 L443,308 L480,318 L502,324 L517,386" fill="none" stroke="var(--river)" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+<text class="lbl" x="298" y="212" style="fill:var(--river)">恆河</text>
+<text class="lbl" x="468" y="356">摩揭陀</text>
+<text class="lbl" x="322" y="270" text-anchor="end">拘薩羅</text>
+<path class="route" d="M392,282 Q290,170 210,132"/>
+<path class="route" d="M440,334 Q400,470 352,618"/>
+<path class="route" d="M400,300 Q320,300 266,332"/>
+<text class="sea" x="120" y="470">阿拉伯海</text>
+<text class="sea" x="530" y="440">孟加拉灣</text>
+<text class="sea" x="440" y="600">印度洋</text>
+<g id="pins"></g>
+</svg></div>
+<div>
+<article id="panel" class="panel" aria-live="polite"></article>
+<div class="nav"><button id="prev">上一個</button><button id="next">下一個</button></div>
+<p class="note">地圖輪廓與位置為示意，非精確比例；年代依通行說法，學界對佛陀生卒年仍有不同意見。</p>
+</div>
+</div></section>
+
+<style>
+.list h2{font-size:22px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 28px;list-style:none;margin:0;padding:0}
+.grid li button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:44px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.grid li button:hover,.grid li button.on{background:var(--safbg)}
+.grid li.l button:hover,.grid li.l button.on{background:var(--marbg)}
+.num{width:26px;height:26px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.grid .b .num{background:var(--saf)}.grid .l .num{background:var(--mar)}
+.grid small{display:block;color:var(--mute);font-size:13px}
+.grid li.dim{display:none}
+</style>
+<section class="band list" style="padding-top:0"><div class="wrap">
+<h2>地點一覽</h2>
+<ul class="grid" id="list"></ul>
+</div></section>
+
+<script>
+{
+const S=[
+{n:1,p:'b',x:403,y:250,name:'蘭毗尼・迦毗羅衛',alt:'Lumbinī・Kapilavastu｜今尼泊爾南部',ev:'誕生與成長',d:'釋迦族的國都迦毗羅衛位於喜馬拉雅山麓。悉達多太子誕生於附近的蘭毗尼園，在王城中長大，約二十九歲時離開王宮出家。'},
+{n:2,p:'b',x:417,y:265,name:'拘尸那羅',alt:'Kuśinagara｜末羅國',ev:'入滅',d:'佛陀八十歲時自王舍城一路北行，最後於拘尸那羅娑羅雙樹間入般涅槃。遺骨（舍利）分給八國，各自建塔供養。'},
+{n:3,p:'b',x:442,y:280,name:'毘舍離',alt:'Vaiśālī｜跋耆聯盟',ev:'比丘尼僧團成立',d:'離車族等組成的跋耆共和聯盟首都，佛陀多次在此遊化。相傳佛陀在此允許姨母摩訶波闍波提出家，成立比丘尼僧團。佛滅約百年後的第二次結集也在這裡舉行。'},
+{n:4,p:'b',x:400,y:292,name:'鹿野苑',alt:'Sārnāth｜迦尸國，近波羅奈',ev:'初轉法輪',d:'佛陀成道後來到波羅奈城外的鹿野苑，為昔日同修的五比丘說四聖諦，是為初轉法輪，佛、法、僧三寶由此具足。'},
+{n:5,p:'b',x:434,y:302,name:'菩提伽耶',alt:'Bodh Gayā｜摩揭陀',ev:'成道',d:'悉達多經多年苦行後，在尼連禪河畔的菩提樹下靜坐，證悟成佛，約三十五歲。此地成為佛教最重要的聖地。'},
+{n:6,p:'b',x:460,y:320,name:'王舍城',alt:'Rājagṛha｜摩揭陀國都',ev:'竹林精舍・第一次結集',d:'摩揭陀國頻婆娑羅王皈依佛陀，供養竹林精舍，是僧團第一座住處。佛陀常在城外靈鷲山說法。佛滅後，摩訶迦葉召集五百阿羅漢在七葉窟進行第一次結集。'},
+{n:7,p:'b',x:381,y:250,name:'舍衛城',alt:'Śrāvastī｜拘薩羅國都',ev:'祇園精舍',d:'拘薩羅國由波斯匿王統治。給孤獨長者向祇陀太子購地建造祇樹給孤獨園（祇園精舍），佛陀在此度過最多次雨安居，許多經典都以「一時佛在舍衛國」開頭。'},
+{n:8,p:'b',x:367,y:289,name:'憍賞彌',alt:'Kauśāmbī｜跋蹉國都',ev:'瞿師羅園',d:'位於恆河支流閻牟那河畔的商業大城，長者瞿師羅建園供養。律典記載此地僧眾曾發生爭執，佛陀勸和不成而獨自離去。'},
+{n:9,p:'b',x:480,y:295,name:'瞻波',alt:'Campā｜鴦伽國都',ev:'遊化東界',d:'位於恆河下游的鴦伽國首都，後併入摩揭陀，大致是佛陀遊化範圍的東端。'},
+{n:10,p:'l',x:293,y:250,name:'摩偷羅',alt:'Mathurā｜蘇羅娑國',ev:'西部重鎮',d:'位在佛陀活動圈的西緣，佛滅後逐漸成為佛教重鎮，後來是說一切有部的中心之一，也是早期佛像雕刻的重要產地。'},
+{n:11,p:'l',x:255,y:336,name:'優禪尼',alt:'Ujjayinī｜阿槃提國',ev:'大迦旃延弘法',d:'佛陀弟子大迦旃延出身阿槃提，回鄉弘法，使佛法傳到西南方。阿育王即位前曾在此擔任總督，此地是佛教南傳德干的通道。'},
+{n:12,p:'l',x:197,y:125,name:'呾叉始羅',alt:'Takṣaśilā｜犍陀羅',ev:'阿育王傳教',d:'阿育王時期第三次結集後，派遣末闡提等僧人前往罽賓、犍陀羅一帶傳教。此地後來成為佛教向中亞與中國傳播的出發點。'},
+{n:13,p:'l',x:348,y:633,name:'錫蘭',alt:'Laṅkā｜今斯里蘭卡',ev:'摩哂陀傳入',d:'約前250年，阿育王之子摩哂陀率僧團渡海至錫蘭，天愛帝須王皈依，建立大寺。上座部佛教由此保存並向東南亞傳播。'}
+];
+const T={b:'佛陀在世時的活動地・約前5世紀',l:'佛滅後的擴展・約前4至前3世紀'};
+const pins=document.getElementById('pins'),list=document.getElementById('list'),panel=document.getElementById('panel');
+const NS='http://www.w3.org/2000/svg';
+let cur=6,filt='all';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+pins.innerHTML=S.map(s=>`<g class="pin ${s.p}" data-n="${s.n}" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle cx="${s.x}" cy="${s.y}" r="10"/><text x="${s.x}" y="${s.y}" text-anchor="middle" dominant-baseline="central">${s.n}</text></g>`).join('');
+list.innerHTML=S.map(s=>`<li class="${s.p}" data-n="${s.n}"><button data-n="${s.n}"><span class="num">${s.n}</span><span>${esc(s.name)}<small>${esc(s.ev)}</small></span></button></li>`).join('');
+const vis=()=>S.filter(s=>filt==='all'||s.p===filt);
+function show(n){
+  cur=n;const s=S.find(v=>v.n===n);
+  panel.className='panel '+s.p;
+  panel.innerHTML=`<p class="tag">${T[s.p]}</p><h2>${s.n}．${esc(s.name)}</h2><p class="alt">${esc(s.alt)}</p><span class="ev">${esc(s.ev)}</span><p class="body">${esc(s.d)}</p>`;
+  pins.querySelectorAll('.pin').forEach(g=>g.classList.toggle('on',+g.dataset.n===n));
+  list.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
+}
+function setF(f){
+  filt=f;
+  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  pins.querySelectorAll('.pin').forEach(g=>g.classList.toggle('dim',f!=='all'&&!g.classList.contains(f)));
+  list.querySelectorAll('li').forEach(li=>li.classList.toggle('dim',f!=='all'&&!li.classList.contains(f)));
+  document.querySelectorAll('.route').forEach(r=>r.style.opacity=f==='b'?0:1);
+  const v=vis();if(!v.some(s=>s.n===cur))show(v[0].n);
+}
+function step(d){const v=vis();const i=v.findIndex(s=>s.n===cur);show(v[(i+d+v.length)%v.length].n)}
+pins.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)show(+g.dataset.n)});
+pins.addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.n)}});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.n);if(innerWidth<=820)panel.scrollIntoView({behavior:'smooth',block:'start'})}});
+document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.f)});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+show(cur);
+}
+</script>
+</body>
+</html>
