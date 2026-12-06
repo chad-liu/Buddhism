@@ -122,7 +122,7 @@ def convert(src: str, eyebrow: str) -> str:
         if not rest or len(bylines) >= 3:
             break
         t = rest[0].strip()
-        if re.fullmatch(r"〈[^〉]+〉", t) or re.fullmatch(r"[^。，]{2,30}[譯造]", t):
+        if re.fullmatch(r"〈[^〉]+〉", t) or re.fullmatch(r"[^。，]{2,30}[譯造編撰集述]", t):
             bylines.append(t.strip("〈〉"))
             lines.remove(rest[0])
         else:
@@ -212,7 +212,7 @@ def convert(src: str, eyebrow: str) -> str:
         if "　" in b:  # 原文已有全形空格（如「奉　詔譯」的抬頭），照原樣顯示
             by_html.append(f'<p class="by">{html.escape(b.strip())}</p>')
             continue
-        mm = re.fullmatch(r"(.+?)\s*([譯造])", b.strip())
+        mm = re.fullmatch(r"(.+?)\s*([譯造編撰集述])", b.strip())
         who, act = (mm.group(1), mm.group(2)) if mm else (b, "")
         who = re.sub(r"\s+", "　", who.strip())
         by_html.append(f'<p class="by">{html.escape(who)}{"　" + act if act else ""}</p>')
