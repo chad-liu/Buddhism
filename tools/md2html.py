@@ -12,6 +12,28 @@ import sys
 import urllib.parse
 
 GENERATOR = '<meta name="generator" content="md2html">'
+
+# 回頁首按鈕：在網站外框（index.html）裡由外框自己的按鈕負責，這顆只在單獨開啟本頁時出現
+TO_TOP = """<!-- pgTop -->
+<style>
+  #pgTop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--rule);background:var(--paper);color:var(--cinnabar);font-size:20px;line-height:1;
+    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .2s}
+  #pgTop.show{opacity:.9;visibility:visible}
+  #pgTop:hover{opacity:1;border-color:var(--cinnabar)}
+</style>
+<button id="pgTop" title="回頁首" aria-label="回頁首">↑</button>
+<script>
+(function () {
+  let framed = false;
+  try { framed = window.top !== window && !!window.parent.document.getElementById('toTop'); } catch (e) {}
+  if (framed) return;
+  const b = document.getElementById('pgTop');
+  addEventListener('scroll', () => b.classList.toggle('show', scrollY > innerHeight / 2));
+  b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+})();
+</script>
+"""
 SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo 根目錄
 HTML_DIR = os.path.join(SITE_ROOT, "html")
 
@@ -510,7 +532,7 @@ def build(src: str, dst: str, eyebrow: str = "") -> None:
 {footer}
 
 </div>
-</body>
+{TO_TOP}</body>
 </html>
 """
     os.makedirs(os.path.dirname(dst), exist_ok=True)

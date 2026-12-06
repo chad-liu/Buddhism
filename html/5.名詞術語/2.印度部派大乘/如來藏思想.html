@@ -174,5 +174,24 @@
 </footer>
 
 </div>
+<!-- pgTop -->
+<style>
+  #pgTop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--rule);background:var(--paper);color:var(--cinnabar);font-size:20px;line-height:1;
+    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .2s}
+  #pgTop.show{opacity:.9;visibility:visible}
+  #pgTop:hover{opacity:1;border-color:var(--cinnabar)}
+</style>
+<button id="pgTop" title="回頁首" aria-label="回頁首">↑</button>
+<script>
+(function () {
+  let framed = false;
+  try { framed = window.top !== window && !!window.parent.document.getElementById('toTop'); } catch (e) {}
+  if (framed) return;
+  const b = document.getElementById('pgTop');
+  addEventListener('scroll', () => b.classList.toggle('show', scrollY > innerHeight / 2));
+  b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+})();
+</script>
 </body>
 </html>
