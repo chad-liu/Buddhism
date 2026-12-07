@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>印度大乘佛教地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly, a museum wall map
+   IDEA: an exhibition map panel of Mahayana India, sites as numbered pins
+   PICTURE: the subcontinent, Andhra and Magadha glows, outbound routes
+   COLOUR and TYPE: saffron robe accent, deep maroon support, river blue; Noto Sans TC
+   LAYOUT: title band, map with detail panel beside it, site list below */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#231a16,#efe6dd);--mute:light-dark(#6d5f57,#b3a59a);
+--land:light-dark(#f1e7d6,#2a221d);--coast:light-dark(#c9b79c,#5a4a3e);--sea:light-dark(#eef4f8,#101a20);
+--saf:light-dark(#d9771a,#f0a24a);--safbg:light-dark(#fdf0e1,#3a2814);
+--mar:light-dark(#7d2a3a,#e08a9a);--marbg:light-dark(#f8e7ea,#3a1c22);
+--river:light-dark(#3d82c4,#6aa8de);--line:light-dark(#e6ddd2,#3a302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--saf);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:0 0 10px;font-weight:700;text-wrap:balance}
+.head p{margin:0;max-width:66ch;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;border-radius:22px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.d1{background:var(--saf)}.d2{background:var(--mar)}
+</style>
+<header class="band head" style="padding-bottom:0"><div class="wrap">
+<h1>大乘佛教在印度興起，再由此走向亞洲</h1>
+<p>大乘佛教約在西元前後至1世紀興起，貴霜帝國治下的西北與南方案達羅是早期重鎮，龍樹在此開創中觀學。笈多與波羅王朝時期，無著、世親的瑜伽行派與那爛陀、超戒寺等大寺院相繼興盛，直到12世紀末衰落。大乘也從這些地方經陸路與海路傳往中國、西藏與東南亞。點選地圖上的編號可看說明。</p>
+<div class="filters" role="group" aria-label="篩選時期">
+<button data-f="all" aria-pressed="true">全部地點</button>
+<button data-f="b" aria-pressed="false"><span class="dot d1"></span>興起期（約1–3世紀）</button>
+<button data-f="l" aria-pressed="false"><span class="dot d2"></span>學派與大寺院期（約4–12世紀）</button>
+<button id="rt" aria-pressed="true">顯示傳播路線</button>
+</div>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.mapbox{background:var(--sea);border-radius:16px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer;transition:opacity .25s}
+.pin circle{stroke:var(--bg);stroke-width:2}
+.pin text{font-size:11px;font-weight:700;fill:#fff;pointer-events:none}
+.pin.b circle{fill:var(--saf)}.pin.l circle{fill:var(--mar)}
+.pin.on circle{stroke:var(--ink);stroke-width:2.5}
+.pin.dim{opacity:.15;pointer-events:none}
+.lbl{font-size:12px;fill:var(--mute)}
+.sea{font-size:13px;fill:var(--river);opacity:.75;letter-spacing:.2em}
+.route{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5;opacity:.6}
+.rl{font-size:13px;fill:var(--ink);font-weight:500}
+.routes{transition:opacity .25s}
+.panel{border-top:4px solid var(--saf);padding-top:16px;border-radius:0}
+.panel.l{border-top-color:var(--mar)}
+.panel .tag{font-size:13px;color:var(--mute);margin:0}
+.panel h2{font-size:28px;line-height:1.2;margin:4px 0 4px}
+.panel .alt{color:var(--mute);margin:0 0 12px;font-size:15px}
+.panel .ev{display:inline-block;padding:4px 12px;border-radius:14px;font-size:14px;background:var(--safbg);color:var(--saf);margin-bottom:12px}
+.panel.l .ev{background:var(--marbg);color:var(--mar)}
+.panel p.body{margin:0}
+.nav{display:flex;gap:8px;margin-top:20px}
+.nav button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:transparent;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap main">
+<div class="mapbox"><svg id="map" viewBox="70 36 620 620" role="img" aria-label="南亞次大陸示意地圖，標示印度大乘佛教重要地點與向外傳播路線">
+<path d="M220,60 L250,70 L290,90 L316,110 L330,150 L360,196 L390,210 L420,224 L460,240 L504,256 L516,272 L538,266 L580,260 L610,240 L640,230 L670,230 L660,280 L630,320 L600,340 L580,356 L540,364 L510,364 L480,370 L470,400 L440,414 L390,464 L346,490 L344,540 L336,594 L310,622 L290,638 L270,610 L256,570 L236,540 L210,480 L192,420 L192,380 L150,384 L120,354 L104,330 L140,310 L160,314 L150,260 L140,230 L160,210 L140,170 L170,120 L220,104 Z" fill="var(--land)" stroke="var(--coast)" stroke-width="1"/>
+<path d="M344,620 L352,626 L350,642 L342,644 L338,632 Z" fill="var(--land)" stroke="var(--coast)" stroke-width="1"/>
+<path d="M303,221 L330,255 L377,311 L400,314 L443,308 L480,318 L502,324 L517,386" fill="none" stroke="var(--river)" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+<text class="lbl" x="298" y="212" style="fill:var(--river)">恆河</text>
+<ellipse cx="350" cy="462" rx="44" ry="30" fill="var(--saf)" opacity=".12"/>
+<text class="lbl" x="350" y="508" text-anchor="middle">案達羅</text>
+<ellipse cx="456" cy="298" rx="40" ry="24" fill="var(--mar)" opacity=".1"/>
+<text class="lbl" x="440" y="332" text-anchor="middle">摩揭陀</text>
+<text class="lbl" x="196" y="160">犍陀羅</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="var(--ink)" stroke-width="1.6"/></marker></defs>
+<g class="routes">
+<path class="route" d="M188,118 Q170,90 150,58" marker-end="url(#ah)"/>
+<text class="rl" x="76" y="52">經中亞往中國、東亞</text>
+<path class="route" d="M476,282 Q486,250 498,214" marker-end="url(#ah)"/>
+<text class="rl" x="506" y="214">入尼泊爾、西藏</text>
+<path class="route" d="M492,366 Q560,420 652,402" marker-end="url(#ah)"/>
+<text class="rl" x="548" y="436">海路往東南亞</text>
+<path class="route" d="M346,543 Q352,580 350,616" marker-end="url(#ah)"/>
+<text class="rl" x="362" y="640">錫蘭（無畏山寺）</text>
+</g>
+<text class="sea" x="110" y="470">阿拉伯海</text>
+<text class="sea" x="540" y="470">孟加拉灣</text>
+<text class="sea" x="440" y="600">印度洋</text>
+<g id="pins"></g>
+</svg></div>
+<div>
+<article id="panel" class="panel" aria-live="polite"></article>
+<div class="nav"><button id="prev">上一個</button><button id="next">下一個</button></div>
+<p class="note">地圖輪廓與位置為示意，非精確比例。大乘起源地（西北說、南印度說等）與多數年代，學界仍有不同看法，此處依通行說法。</p>
+</div>
+</div></section>
+
+<style>
+.list h2{font-size:22px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 28px;list-style:none;margin:0;padding:0}
+.grid li button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:44px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.grid li button:hover,.grid li button.on{background:var(--safbg)}
+.grid li.l button:hover,.grid li.l button.on{background:var(--marbg)}
+.num{width:26px;height:26px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.grid .b .num{background:var(--saf)}.grid .l .num{background:var(--mar)}
+.grid small{display:block;color:var(--mute);font-size:13px}
+.grid li.dim{display:none}
+</style>
+<section class="band list" style="padding-top:0"><div class="wrap">
+<h2>地點一覽</h2>
+<ul class="grid" id="list"></ul>
+</div></section>
+
+<script>
+{
+const S=[
+{n:1,p:'b',x:190,y:128,name:'布路沙布邏・犍陀羅',alt:'Puruṣapura（今白沙瓦）｜犍陀羅',ev:'貴霜都城・無著世親故鄉',d:'貴霜帝國迦膩色迦王（約2世紀）的都城，犍陀羅佛像藝術在此興盛。瑜伽行派的無著、世親兄弟（約4世紀）都出生於此。早期傳入中國的大乘經典，多半經犍陀羅與中亞的商路輾轉而來。'},
+{n:2,p:'b',x:300,y:252,name:'摩偷羅',alt:'Mathurā｜恆河上游',ev:'佛像與阿彌陀信仰',d:'貴霜時期與犍陀羅並列的佛像製作中心。此地出土一座胡毗色迦王時期（約2世紀中）的佛像台座，刻有「阿彌陀佛」之名，是印度本土目前所知最早提到阿彌陀佛的銘文。'},
+{n:3,p:'b',x:362,y:452,name:'阿瑪拉瓦提',alt:'Amarāvatī｜案達羅，克里希納河畔',ev:'大眾部重鎮・般若南方起源說',d:'案達羅地區大眾部（制多部一系）的中心，大塔浮雕是南印度佛教藝術的代表。不少學者認為《般若經》最早成形於南印度這一帶，與大眾部的思想關係密切。'},
+{n:4,p:'b',x:336,y:472,name:'龍樹山・吉祥山',alt:'Nāgārjunakoṇḍa / Śrīparvata｜案達羅',ev:'龍樹與中觀學',d:'中觀學派創始人龍樹（約2–3世紀）相傳晚年住在吉祥山，此地因而得名「龍樹山」。3世紀甘蔗王朝時寺院林立，也有來自錫蘭等地的僧團。龍樹曾寫《寶行王正論》給南印度的娑多婆訶王。'},
+{n:5,p:'l',x:384,y:264,name:'阿踰陀',alt:'Ayodhyā（娑枳多）｜笈多時期',ev:'瑜伽行派的弘傳',d:'笈多時期的重要城市。傳說無著在此依彌勒菩薩的教授講出《瑜伽師地論》等論典；世親受兄長影響由說一切有部轉入大乘，在此一帶著述，奠定瑜伽行唯識學。'},
+{n:6,p:'l',x:276,y:386,name:'阿旃陀石窟',alt:'Ajaṇṭā｜德干高原西北',ev:'大乘壁畫藝術',d:'石窟最早開鑿於前2世紀，5世紀伐迦陀迦王朝時大規模擴建。後期窟中壁畫以菩薩像與本生故事為主，持蓮花的觀音菩薩像是其中最著名的作品。'},
+{n:7,p:'l',x:212,y:360,name:'伐臘毘',alt:'Valabhī｜西印度，梅特拉卡王朝',ev:'西方學術中心',d:'6–7世紀西印度的學術重鎮，義淨將它與那爛陀相提並論。唯識論師安慧、德慧曾在此弘法；當地也有不少正量部僧眾。'},
+{n:8,p:'l',x:344,y:531,name:'建志補羅',alt:'Kāñcīpura｜南印度，帕拉瓦王朝都城',ev:'陳那・護法故鄉',d:'南印度的宗教與學術大城。佛教因明學的奠基者陳那出生於附近，後來主持那爛陀寺的唯識論師護法也來自這裡。玄奘曾到此參訪，此地也是佛教往錫蘭傳播的門戶。'},
+{n:9,p:'l',x:441,y:300,name:'那爛陀寺',alt:'Nālandā｜摩揭陀，王舍城附近',ev:'大乘最高學府',d:'約5世紀笈多王朝時建立，歷代擴建，最盛時僧眾數千，兼習中觀、瑜伽、因明與醫方等學。7世紀玄奘在此師事戒賢學唯識，義淨也曾留學。12世紀末被突厥軍隊焚毀。'},
+{n:10,p:'l',x:474,y:292,name:'超戒寺',alt:'Vikramaśīla｜恆河南岸，波羅王朝',ev:'密教重鎮・阿底峽入藏',d:'約8世紀末由波羅王朝達摩波羅王建立，與那爛陀並為晚期大乘與金剛乘（密教）的中心。1042年住持阿底峽應邀前往西藏弘法，對藏傳佛教影響深遠。約1200年毀於戰火。'},
+{n:11,p:'l',x:482,y:356,name:'耽摩栗底',alt:'Tāmralipti｜恆河口海港',ev:'海上絲路港口',d:'恆河三角洲的國際港口。5世紀法顯從這裡搭船前往錫蘭再返回中國；7世紀義淨由海路來印度時也在此上岸。大乘與密教經此港傳往東南亞的室利佛逝、爪哇等地。'}
+];
+const T={b:'興起期・約1–3世紀（貴霜、案達羅）',l:'學派與大寺院期・約4–12世紀（笈多、波羅）'};
+const pins=document.getElementById('pins'),list=document.getElementById('list'),panel=document.getElementById('panel');
+const NS='http://www.w3.org/2000/svg';
+let cur=9,filt='all';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+pins.innerHTML=S.map(s=>`<g class="pin ${s.p}" data-n="${s.n}" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle cx="${s.x}" cy="${s.y}" r="10"/><text x="${s.x}" y="${s.y}" text-anchor="middle" dominant-baseline="central">${s.n}</text></g>`).join('');
+list.innerHTML=S.map(s=>`<li class="${s.p}" data-n="${s.n}"><button data-n="${s.n}"><span class="num">${s.n}</span><span>${esc(s.name)}<small>${esc(s.ev)}</small></span></button></li>`).join('');
+const vis=()=>S.filter(s=>filt==='all'||s.p===filt);
+function show(n){
+  cur=n;const s=S.find(v=>v.n===n);
+  panel.className='panel '+s.p;
+  panel.innerHTML=`<p class="tag">${T[s.p]}</p><h2>${s.n}．${esc(s.name)}</h2><p class="alt">${esc(s.alt)}</p><span class="ev">${esc(s.ev)}</span><p class="body">${esc(s.d)}</p>`;
+  pins.querySelectorAll('.pin').forEach(g=>g.classList.toggle('on',+g.dataset.n===n));
+  list.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
+}
+function setF(f){
+  filt=f;
+  document.querySelectorAll('.filters button[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  pins.querySelectorAll('.pin').forEach(g=>g.classList.toggle('dim',f!=='all'&&!g.classList.contains(f)));
+  list.querySelectorAll('li').forEach(li=>li.classList.toggle('dim',f!=='all'&&!li.classList.contains(f)));
+  const v=vis();if(!v.some(s=>s.n===cur))show(v[0].n);
+}
+function step(d){const v=vis();const i=v.findIndex(s=>s.n===cur);show(v[(i+d+v.length)%v.length].n)}
+pins.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)show(+g.dataset.n)});
+pins.addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.n)}});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.n);if(innerWidth<=820)panel.scrollIntoView({behavior:'smooth',block:'start'})}});
+document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b)setF(b.dataset.f)});
+const rt=document.getElementById('rt');rt.addEventListener('click',()=>{const on=rt.getAttribute('aria-pressed')!=='true';rt.setAttribute('aria-pressed',on);document.querySelector('.routes').style.opacity=on?1:0});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+show(cur);
+}
+</script>
+</body>
+</html>
