@@ -18,7 +18,9 @@ try {
 
 // 資料夾名稱前面的「1.」「2-1.」「A.」只用來排序，顯示時拿掉
 const label = (name) => name.replace(/^(?:[\d-]+|[A-Za-z])[-.]\s*/, '');
-const byNumber = (a, b) => a.localeCompare(b, 'zh-Hant', { numeric: true });
+// 「EP01.」這類集數編號照數字排序，排在沒有編號的檔案之前（和「01.」一樣）
+const sortKey = (name) => name.replace(/^EP(?=\d)/, '');
+const byNumber = (a, b) => sortKey(a).localeCompare(sortKey(b), 'zh-Hant', { numeric: true });
 
 function subDirs(dir) {
   return fs.readdirSync(dir, { withFileTypes: true })
