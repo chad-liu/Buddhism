@@ -135,7 +135,8 @@ def convert(pages: list[str], title_strip: str, verses_only: bool = False,
                     n = sum(1 for x in body if x.startswith("## ")) + 1
                     t = t.split("品")[0] + "品第" + chinese_number(n)
                 if title_strip:
-                    t = re.sub(rf"^{re.escape(title_strip)}", "", t)
+                    # 經次括號之後的經名也拿掉（《中阿含經》「（一）中阿含七法品善法經第一」）
+                    t = re.sub(rf"^((?:（[^）]*）)?){re.escape(title_strip)}", r"\1", t)
                 if t:  # 以卷次當章節時，經文自己的分節（如《雜阿含經》的「（一）」）降一級，不列入目錄
                     body += ["", ("### " if juan_heads else "## ") + t, ""]
             elif el.name == "p" and (not cls or "dharani" in cls):

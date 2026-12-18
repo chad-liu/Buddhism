@@ -128,7 +128,7 @@ def convert(src: str, eyebrow: str) -> str:
         if not rest or len(bylines) >= 3:
             break
         t = rest[0].strip()
-        if re.fullmatch(r"〈[^〉]+〉", t) or re.fullmatch(r"[^。，]{2,30}[譯造編撰集述]", t):
+        if re.fullmatch(r"〈[^〉]+〉", t) or re.fullmatch(r"[^。，]{2,80}(?:[譯造編撰集述]|筆受)", t):
             bylines.append(t.strip("〈〉"))
             lines.remove(rest[0])
         else:
