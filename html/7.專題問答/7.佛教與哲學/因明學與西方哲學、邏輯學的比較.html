@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md2html">
+<title>因明學與西方哲學、邏輯學的比較</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  a.ext{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  a.ext:hover{border-bottom-style:solid}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:6px 0 22px;align-items:start}
+  figure{margin:0;background:var(--paper);border:1px solid var(--rule)}
+  figure img{display:block;width:100%;height:auto;background:#E3E1D6}  /* 依原圖比例完整顯示，不裁切 */
+  figure.wide{margin:6px 0 22px}
+  figure.wide img{height:auto;object-fit:contain}
+  figcaption{font-size:12px;line-height:1.55;color:var(--muted);padding:7px 10px}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Hetuvidyā · Logic</p>
+  <h1>因明學與西方哲學、邏輯學的比較</h1>
+  <p class="lede"><strong>從陳那、法稱，到亞里斯多德、笛卡兒、休謨與康德</strong></p>
+  <div class="tags"></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一、兩大思想傳統的歷史背景</a></li><li><a href="#s2">二、因明學與西方邏輯學：最基本的差異</a></li><li><a href="#s3">三、因明學與休謨：因果關係究竟如何成立？</a></li><li><a href="#s4">四、因明學與笛卡兒：如何找到可靠的知識？</a></li><li><a href="#s5">五、因明學與康德：人類認識的界限</a></li><li><a href="#s6">六、因明學與現代形式邏輯：弗雷格、羅素與數理邏輯</a></li><li><a href="#s7">七、兩大思想傳統的核心哲學問題比較</a></li><li><a href="#s8">八、最值得深入比較的問題：龍樹與康德、休謨</a></li><li><a href="#s9">九、因明學與西方哲學的六項根本差異</a></li><li><a href="#s10">十、推薦閱讀：東西方哲學對照學習</a></li><li><a href="#s11">十一、最後的哲學思考：邏輯能否帶我們走向真理？</a></li></ol></nav>
+
+
+<p>佛教因明學與西方哲學、邏輯學的比較，是一個非常有意思的哲學課題。</p>
+<p>因為古印度與古希臘雖然發展出不同的思想傳統，卻都曾經面對幾個相同的根本問題：</p>
+<ol><li>人如何知道一件事情是真的？</li><li>我們如何證明自己的觀點？</li><li>感官經驗與理性推論，哪一種比較可靠？</li><li>因果關係究竟是真實存在，還是人類思維建立的關係？</li><li>人類的認識能力有沒有界限？</li><li>我們能否透過理性認識世界的本質？</li></ol>
+<p>印度佛教的陳那（Dignāga）、法稱（Dharmakīrti），以及西方的亞里斯多德（Aristotle）、笛卡兒（Descartes）、休謨（Hume）、康德（Kant），都曾從不同角度探討這些問題。</p>
+<p>不過，首先要釐清一個重要觀念：</p>
+<p><strong>因明學不只是印度版的形式邏輯，它同時也是一套認識論、推理學與哲學論證體系。</strong></p>
+<p>西方哲學則逐漸發展出形式邏輯、經驗論、理性論、先驗哲學及現代數理邏輯等不同方向，因此不能將西方哲學簡化成單一的邏輯學傳統。</p>
+<section id="s1"><h2>一、兩大思想傳統的歷史背景</h2>
+<h3>1. 印度佛教因明學的發展</h3>
+<p><strong>陳那（約5至6世紀）</strong></p>
+<p>建立新因明的重要理論架構，發展三支作法、因的三相、九句因，以及現量與比量的認識論。</p>
+<p><strong>法稱（約7世紀）</strong></p>
+<p>深化陳那的量論，研究知識的有效性、因果推理、自性推理，以及佛教無我思想的哲學論證。</p>
+<p>因明學的發展與印度哲學各學派的辯論密切相關。</p>
+<p>當時印度有許多哲學傳統，例如：</p>
+<ul><li>正理派：研究邏輯、知識來源及推理。</li><li>勝論派：研究世界的基本存在類別。</li><li>數論派：提出神我與自性等理論。</li><li>吠檀多學派：探討梵、我及終極實在。</li><li>佛教：提出無我、緣起及空性等思想。</li></ul>
+<p>佛教思想家必須回答其他學派的質疑，也必須檢驗自己理論中的矛盾。</p>
+<p>因明學就在這樣的思想環境中逐漸成熟。</p>
+<h3>2. 西方哲學與邏輯學的發展</h3>
+<p><strong>亞里斯多德（384－322 BCE）</strong></p>
+<p>建立古典三段論邏輯，研究演繹推理、範疇及科學知識。</p>
+<p><strong>笛卡兒（1596－1650）</strong></p>
+<p>透過方法論懷疑，尋找確定知識的基礎。</p>
+<p><strong>休謨（1711－1776）</strong></p>
+<p>質疑因果關係的必然性，分析經驗與人類知識的界限。</p>
+<p><strong>康德（1724－1804）</strong></p>
+<p>研究人類認識的先天條件，以及現象與物自身的區別。</p>
+<p><strong>弗雷格（1848－1925）</strong></p>
+<p>推動現代數理邏輯發展，建立重要的形式化邏輯體系。</p>
+<p>這些人物並不是同一個學派的成員，而是代表西方哲學在不同歷史階段，對知識、理性與邏輯的探索。</p>
+</section>
+<section id="s2"><h2>二、因明學與西方邏輯學：最基本的差異</h2>
+<p>這是兩大思想傳統最直接的比較。</p>
+<h3>1. 亞里斯多德的三段論</h3>
+<p>亞里斯多德將推理整理成具有固定形式的論證。</p>
+<p>例如：</p>
+<ul><li>大前提：所有人都會死亡。</li><li>小前提：蘇格拉底是人。</li><li>結論：蘇格拉底會死亡。</li></ul>
+<p>這是典型的演繹推理。</p>
+<p>只要前提為真，而且推理形式有效，結論就必然成立。</p>
+<h3>2. 陳那的三支作法</h3>
+<p>佛教因明學則使用宗、因、喻來建立論證。</p>
+<p>例如：</p>
+<ul><li>宗：山上有火。</li><li>因：因為山上有煙。</li><li>喻：凡是有煙的地方都有火，例如廚房。</li></ul>
+<p>這裡的重點不只是論證形式，而是「煙」與「火」之間的可靠關係。</p>
+<h3>3. 兩種論證的比較</h3>
+<p><strong>亞里斯多德：三段論</strong></p>
+<p>所有人都會死亡。</p>
+<p>蘇格拉底是人。</p>
+<p><strong>所以蘇格拉底會死亡。</strong></p>
+<p><strong>陳那：三支作法</strong></p>
+<p>宗：山上有火。</p>
+<p>因：因為山上有煙。</p>
+<p>喻：凡有煙處有火，如廚房。</p>
+<p><strong>因此山上有火。</strong></p>
+<div class="tbl"><table><thead><tr><th>比較</th><th>亞里斯多德</th><th>陳那</th></tr></thead><tbody><tr><td>核心方法</td><td>三段論</td><td>三支作法</td></tr><tr><td>推理重點</td><td>前提與結論的形式關係</td><td>因與宗之間的可靠關係</td></tr><tr><td>重要概念</td><td>大前提、小前提、結論</td><td>宗、因、喻</td></tr><tr><td>推理類型</td><td>以演繹為核心</td><td>演繹式、歸納式及因果推理等問題的分析</td></tr><tr><td>認識論</td><td>與邏輯、科學知識相連</td><td>與現量、比量密切結合</td></tr></tbody></table></div>
+<p>這裡要避免一個常見誤解：</p>
+<p>亞里斯多德並非只研究形式，因明學也並非不重視形式。兩者都關心前提、理由與結論，只是理論架構與關注重心不同。</p>
+</section>
+<section id="s3"><h2>三、因明學與休謨：因果關係究竟如何成立？</h2>
+<p>這是兩大思想傳統最值得比較的問題之一。</p>
+<p>因為佛教的緣起思想與西方經驗論，都必須面對一個問題：</p>
+<p><strong>我們如何知道一件事情是另一件事情的原因？</strong></p>
+<h3>1. 休謨的因果懷疑論</h3>
+<p><strong>休謨</strong></p>
+<p>休謨認為，人類經驗中可以觀察到事件的先後關係，卻無法直接觀察到一種獨立存在的「必然因果力量」。</p>
+<p>例如：</p>
+<p>我們看到：</p>
+<ol><li>太陽升起。</li><li>地面逐漸變熱。</li><li>這種現象反覆發生。</li></ol>
+<p>因此，我們相信太陽照射會使地面升溫。</p>
+<p>但是休謨會進一步追問：</p>
+<p>我們真的看見了「原因必然產生結果」嗎？</p>
+<p>還是我們只是反覆觀察到兩件事情經常一起出現，於是形成心理上的期待？</p>
+<p>休謨認為，因果信念與人類的習慣（custom）密切相關。</p>
+<p>這就是他的因果問題。</p>
+<h3>2. 佛教因明學如何看待因果？</h3>
+<p>法稱對因果關係有更系統的分析。</p>
+<p>他將因果推理與自性推理作區分。</p>
+<p>例如：</p>
+<p><strong>因果推理：</strong></p>
+<ul><li>宗：山上曾經有火。</li><li>因：因為現在可以看到煙。</li><li>推理基礎：煙是火所產生的結果。</li></ul>
+<p>這種推理從結果推知原因。</p>
+<p>另一種是：</p>
+<p><strong>自性推理：</strong></p>
+<ul><li>聲音是無常的。</li><li>因為聲音是因緣造作的。</li><li>所作性與無常性具有必然的關聯。</li></ul>
+<p>這裡不是單純觀察兩件事情經常一起出現，而是試圖理解它們之間的性質關係。</p>
+<h3>3. 休謨與法稱的比較</h3>
+<div class="tbl"><table><thead><tr><th>問題</th><th>休謨</th><th>法稱</th></tr></thead><tbody><tr><td>因果關係</td><td>必然性無法直接由經驗觀察</td><td>可透過因果關係建立可靠推理</td></tr><tr><td>認識來源</td><td>感官經驗與觀念聯想</td><td>現量與比量</td></tr><tr><td>因果知識</td><td>習慣與經驗形成期待</td><td>依賴因果關係及正確的推理</td></tr><tr><td>主要問題</td><td>我們如何知道因果必然性？</td><td>什麼條件使推理成為有效知識？</td></tr></tbody></table></div>
+<p>兩者的差別相當值得注意。</p>
+<p>休謨主要在追問人類是否有充分理由相信因果必然性；法稱則是在佛教量論的架構內，研究哪些因果關係可以成為可靠推理的根據。</p>
+<p>這並不表示法稱已經以同一套問題回答休謨，也不代表兩人對因果的立場完全對立。</p>
+<h3>4. 與佛教緣起思想的關係</h3>
+<p>佛教的緣起思想比單純的因果關係更加廣泛。</p>
+<p>緣起不只是：</p>
+<p>A 發生，所以 B 發生。</p>
+<p>還包括：</p>
+<ul><li>事物依賴其他條件而存在。</li><li>條件改變，事物也隨之改變。</li><li>沒有任何事物能完全獨立存在。</li><li>事物沒有永恆不變的自性。</li></ul>
+<p>因此，休謨的因果懷疑論與佛教緣起思想可以進行哲學比較，但不能直接畫上等號。</p>
+</section>
+<section id="s4"><h2>四、因明學與笛卡兒：如何找到可靠的知識？</h2>
+<p><strong>笛卡兒</strong></p>
+<p>近代西方理性主義的重要代表人物，以方法論懷疑與「我思故我在」聞名。</p>
+<h3>1. 笛卡兒的方法論懷疑</h3>
+<p>笛卡兒希望找到一種絕對可靠、不可能被懷疑的知識基礎。</p>
+<p>他提出一系列問題：</p>
+<ul><li>感官有時會欺騙我們，感官知識可靠嗎？</li><li>我們如何確定自己不是在作夢？</li><li>我們如何確定外在世界真的存在？</li><li>是否存在一個極端情況，使我們所有的認識都受到欺騙？</li></ul>
+<p>最後，他發現：</p>
+<p>即使我懷疑一切，我仍然無法否認「正在懷疑的我」這個思考活動。</p>
+<p>因此提出：</p>
+<p><strong>我思故我在（Cogito, ergo sum）。</strong></p>
+<h3>2. 因明學如何處理認識的可靠性？</h3>
+<p>陳那與法稱並不以尋找一個永恆不變的思考主體作為認識的基礎。</p>
+<p>他們關心的是：</p>
+<ul><li>什麼是正確的認識？</li><li>感官經驗是否可靠？</li><li>概念分別會不會扭曲事物？</li><li>推理的理由是否充分？</li><li>錯誤認識如何產生？</li></ul>
+<p>例如：</p>
+<p>我們看到一條繩子，卻誤以為是一條蛇。</p>
+<p>這代表感官經驗可能受到條件影響，形成錯誤認識。</p>
+<p>因此，必須進一步檢驗認識是否正確。</p>
+<h3>3. 兩者的根本差異</h3>
+<div class="tbl"><table><thead><tr><th>比較</th><th>笛卡兒</th><th>陳那、法稱</th></tr></thead><tbody><tr><td>核心問題</td><td>如何找到不可懷疑的知識基礎？</td><td>如何判斷認識是否正確？</td></tr><tr><td>主要方法</td><td>方法論懷疑</td><td>現量、比量及量論分析</td></tr><tr><td>對自我的看法</td><td>思考主體是認識的起點</td><td>不承認永恆不變的自我</td></tr><tr><td>思想目的</td><td>建立可靠知識體系</td><td>建立正確認識的理論，並服務佛教解脫論</td></tr></tbody></table></div>
+<p>這裡有一個非常有意思的哲學差異：</p>
+<p>笛卡兒從「我正在思考」尋找知識的確定性。</p>
+<p>佛教無我思想則進一步追問：</p>
+<p><strong>這個正在思考的我，究竟是一個獨立存在的實體，還是身心活動與認識過程的集合？</strong></p>
+<p>兩者對「認識主體」的理解有根本不同。</p>
+</section>
+<section id="s5"><h2>五、因明學與康德：人類認識的界限</h2>
+<p><strong>康德</strong></p>
+<p>康德試圖調和理性主義與經驗主義，研究人類認識世界的先天條件。</p>
+<h3>1. 康德的現象與物自身</h3>
+<p>康德認為，人類不是被動地接受外界資訊。</p>
+<p>我們的認識受到先天形式與概念範疇的組織。</p>
+<p>例如：</p>
+<ul><li>時間。</li><li>空間。</li><li>因果性。</li><li>實體性。</li></ul>
+<p>這些條件參與了人類經驗世界的形成。</p>
+<p>康德區分：</p>
+<div class="tbl"><table><thead><tr><th>概念</th><th>意義</th></tr></thead><tbody><tr><td>現象（Phenomenon）</td><td>事物在人類認識條件下呈現的樣貌</td></tr><tr><td>物自身（Noumenon）</td><td>不依賴人類感性直觀而存在的事物本身</td></tr></tbody></table></div>
+<p>我們能夠認識經驗中的現象，但不能把人類認識的範圍無限制地擴張到物自身。</p>
+<h3>2. 佛教因明學與康德的比較</h3>
+<p>陳那與法稱的量論，也關心認識主體、認識對象與認識過程。</p>
+<p>尤其唯識思想與因明學結合之後，更深入探討：</p>
+<ul><li>認識是否直接接觸外境？</li><li>認識對象是否受到識的影響？</li><li>我們所認識的世界是否就是世界本身？</li><li>概念分別是否造成認識上的限制？</li></ul>
+<p>但不能因此認為唯識學就是康德哲學的印度版本。</p>
+<p>兩者的出發點不同：</p>
+<ul><li>康德試圖說明經驗知識何以可能。</li><li>唯識與因明則研究識的認識活動、知識的有效性，以及如何藉智慧解除錯誤認識。</li></ul>
+<h3>3. 一個重要的比較</h3>
+<p>康德認為，人類認識具有先天結構，不能任意超越經驗的可能範圍。</p>
+<p>佛教則進一步思考：</p>
+<p>我們平常的認識是否受到無明、習氣及執著的影響？</p>
+<p>如果透過戒、定、慧的修行，能否改變認識世界的方式？</p>
+<p>這裡便出現兩種哲學傳統非常不同的研究方向：</p>
+<p><strong>康德主要研究人類認識的先天條件與界限；佛教則同時研究認識的錯誤如何產生，以及如何透過修行轉化認識。</strong></p>
+</section>
+<section id="s6"><h2>六、因明學與現代形式邏輯：弗雷格、羅素與數理邏輯</h2>
+<p>這部分是從古典哲學進入現代邏輯學的重要轉折。</p>
+<p><strong>弗雷格（1848－1925）</strong></p>
+<p>現代數理邏輯的重要奠基者，發展量詞邏輯與形式化語言。</p>
+<p><strong>羅素（1872－1970）</strong></p>
+<p>與懷特海共同撰寫《數學原理》，推動數理邏輯與分析哲學。</p>
+<p>現代形式邏輯與古典因明學有一個很大的差別：</p>
+<p>它能夠將推理轉化為精確的符號系統，檢查論證是否有效。</p>
+<p>例如：</p>
+<blockquote>P → Q<br>P<br>∴ Q</blockquote>
+<p>這是命題邏輯中的肯定前件式（Modus Ponens）。</p>
+<p>意思是：</p>
+<ul><li>如果 P 成立，就會有 Q。</li><li>P 成立。</li><li>所以 Q 成立。</li></ul>
+<p>現代邏輯還能處理：</p>
+<ul><li>命題之間的關係。</li><li>全稱與存在量詞。</li><li>集合與關係。</li><li>數學證明。</li><li>多值邏輯與模態邏輯。</li></ul>
+<p>因明學則更關注理由如何與具體事物建立可靠的關係，以及這個認識是否具有知識上的正當性。</p>
+<div class="tbl"><table><thead><tr><th>比較</th><th>佛教因明學</th><th>現代形式邏輯</th></tr></thead><tbody><tr><td>主要代表</td><td>陳那、法稱</td><td>弗雷格、羅素</td></tr><tr><td>核心問題</td><td>何種認識與推理可靠？</td><td>何種推理形式有效？</td></tr><tr><td>主要工具</td><td>宗、因、喻、因三相</td><td>符號、量詞、形式系統</td></tr><tr><td>經驗與認識</td><td>非常重要</td><td>形式邏輯本身不決定前提真假</td></tr><tr><td>哲學應用</td><td>無我、因果、唯識、佛教教義</td><td>數學、科學、語言、哲學</td></tr></tbody></table></div>
+<p>必須補充：現代邏輯並非完全不研究認識論。當代還有知識邏輯、認知邏輯、非單調邏輯等領域，只是它們與形式邏輯的基本有效性研究有所區別。</p>
+</section>
+<section id="s7"><h2>七、兩大思想傳統的核心哲學問題比較</h2>
+<p>將前面幾位思想家放在一起，可以看出兩大傳統在不同問題上的關注。</p>
+<div class="tbl"><table><thead><tr><th>哲學問題</th><th>印度佛教代表</th><th>西方哲學代表</th></tr></thead><tbody><tr><td>如何正確認識？</td><td>陳那、法稱</td><td>笛卡兒、康德</td></tr><tr><td>如何建立有效推理？</td><td>陳那</td><td>亞里斯多德、弗雷格</td></tr><tr><td>如何認識因果？</td><td>法稱</td><td>休謨、康德</td></tr><tr><td>認識主體是否獨立存在？</td><td>世親、陳那</td><td>笛卡兒</td></tr><tr><td>認識是否受到概念影響？</td><td>陳那、法稱</td><td>康德</td></tr><tr><td>如何理解世界的存在？</td><td>龍樹</td><td>亞里斯多德、康德</td></tr><tr><td>如何處理知識的界限？</td><td>法稱、中觀思想家</td><td>休謨、康德</td></tr></tbody></table></div>
+<p>這張表最值得注意的地方是：</p>
+<p>印度佛教哲學與西方哲學並不是完全沿著不同道路發展，而是在知識、因果、主體、客體與存在等問題上，出現許多可以相互對話的思想。</p>
+</section>
+<section id="s8"><h2>八、最值得深入比較的問題：龍樹與康德、休謨</h2>
+<p>除了因明學與邏輯學的比較，還有三組哲學問題特別值得研究。</p>
+<h3>1. 龍樹的空性與康德的物自身</h3>
+<p><strong>龍樹</strong></p>
+<p>緣起性空</p>
+<p><strong>康德</strong></p>
+<p>現象與物自身</p>
+<p>兩者都對人類能否掌握事物的真實本質提出深刻問題。</p>
+<p>但是兩者的結論不同：</p>
+<ul><li>龍樹：一切法皆無自性，事物依緣而生。</li><li>康德：人類認識受到先天認識條件限制，不能將現象知識直接等同於物自身。</li></ul>
+<p>龍樹不是說存在一個我們無法認識的物自身，而是透過緣起論證，否定事物具有獨立自性。</p>
+<p>這是兩者最重要的差異。</p>
+<h3>2. 唯識學與笛卡兒：認識主體與外在世界</h3>
+<p><strong>世親</strong></p>
+<p>唯識思想</p>
+<p><strong>笛卡兒</strong></p>
+<p>我思故我在</p>
+<p>笛卡兒以思考主體為知識確定性的出發點。</p>
+<p>唯識學則分析認識活動本身，尤其是能取與所取的關係。</p>
+<p>可以提出一個共同問題：</p>
+<p>我們所認識的世界，究竟是外在世界本身，還是經過認識活動所呈現的世界？</p>
+<p>但唯識學並不只是主張「只有我的個人意識存在」，也不能直接等同於笛卡兒的心物二元論，或柏克萊式的主觀唯心論。</p>
+<h3>3. 佛教無我與西方自我哲學</h3>
+<p><strong>佛教無我</strong></p>
+<p>五蘊、緣起、無常</p>
+<p><strong>笛卡兒的自我</strong></p>
+<p>思考主體與確定性</p>
+<p>這兩種思想可以從一個問題開始比較：</p>
+<p>「當我說『我正在思考』時，這個我究竟是什麼？」</p>
+<p>佛教的回答是：</p>
+<p>我們可以觀察色、受、想、行、識五蘊，但找不到一個獨立、永恆、不變的自我實體。</p>
+<p>笛卡兒則從思考活動的不可懷疑性，確立思考主體的存在。</p>
+<p>兩者對自我的理解有根本差異，也可以成為東西方哲學對話的重要起點。</p>
+</section>
+<section id="s9"><h2>九、因明學與西方哲學的六項根本差異</h2>
+<p>將前面的討論歸納，可以得到以下比較：</p>
+<div class="tbl"><table><thead><tr><th>面向</th><th>佛教因明學</th><th>西方哲學與邏輯學</th></tr></thead><tbody><tr><td>思想核心</td><td>正確認識與有效推理</td><td>知識、存在、理性與推理</td></tr><tr><td>認識來源</td><td>現量、比量</td><td>經驗、理性、先天認識條件等</td></tr><tr><td>推理方法</td><td>三支作法、因三相</td><td>三段論、歸納、形式邏輯</td></tr><tr><td>因果問題</td><td>因果推理與緣起</td><td>因果必然性與經驗問題</td></tr><tr><td>自我問題</td><td>無我、識的活動</td><td>思考主體、人格與自我</td></tr><tr><td>最終目的</td><td>服務正確認識與解脫智慧</td><td>依不同學派追求知識、真理與理性理解</td></tr></tbody></table></div>
+<p>有三個觀念尤其值得記住：</p>
+<p><strong>第一，邏輯正確不等於前提一定為真。</strong></p>
+<p>一個人可以使用完全正確的推理形式，卻從錯誤的前提出發。</p>
+<p><strong>第二，感官經驗不等於正確認識。</strong></p>
+<p>人可能看錯、聽錯，也可能受到既有觀念影響。</p>
+<p><strong>第三，理解哲學不只是記住結論，更要理解結論如何成立。</strong></p>
+<p>這也是因明學最值得學習的地方。</p>
+</section>
+<section id="s10"><h2>十、推薦閱讀：東西方哲學對照學習</h2>
+<p>如果想真正掌握這個領域，可以採取「一部印度佛教著作，搭配一部西方哲學著作」的方式。</p>
+<p><strong>1. 《因明入正理論》</strong></p>
+<p>商羯羅主造，玄奘譯。</p>
+<p>學習宗、因、喻、因三相及因明論式。</p>
+<p><strong>2. 《工具論》（Organon）</strong></p>
+<p>亞里斯多德。</p>
+<p>理解古典三段論與演繹邏輯。</p>
+<p><strong>3. 《人類理解研究》</strong></p>
+<p>休謨。</p>
+<p>研究經驗、因果關係與知識的界限。</p>
+<p><strong>4. 《純粹理性批判》</strong></p>
+<p>康德。</p>
+<p>研究認識的先天條件與理性的界限。</p>
+<p><strong>5. 《釋量論》</strong></p>
+<p>法稱。</p>
+<p>深入研究佛教量論、現量、比量與知識有效性。</p>
+</section>
+<section id="s11"><h2>十一、最後的哲學思考：邏輯能否帶我們走向真理？</h2>
+<p>這是整個比較研究最值得思考的問題。</p>
+<p>我們可以將人類追求真理的方法分成三個層次：</p>
+<h3>第一層：經驗</h3>
+<p><strong>我看到了什麼？</strong></p>
+<p>透過感官與直接經驗認識世界。</p>
+<h3>第二層：理性</h3>
+<p><strong>我如何知道這是真的？</strong></p>
+<p>透過邏輯、推理、分析與哲學思辨檢驗認識。</p>
+<h3>第三層：智慧</h3>
+<p><strong>我是否真正理解事物的實相？</strong></p>
+<p>佛教進一步透過戒、定、慧的修行，轉化錯誤認識與執著。</p>
+<p>西方哲學在經驗、理性與知識的分析上，發展出非常豐富的理論。</p>
+<p>佛教則在這些問題之外，進一步提出一個不同的方向：</p>
+<p><strong>認識世界，不只是為了知道世界是什麼，也是為了理解痛苦如何產生，以及如何從無明與執著中解脫。</strong></p>
+<p>因明學正好位於這兩個方向的交會處：它使用嚴謹的理性方法，研究正確認識，同時又將認識的轉化與佛教智慧、解脫思想連結起來。</p>
+<p>這也是研究因明學最有價值的地方。</p>
+</section>
+
+
+
+</div>
+<!-- pgTop -->
+<style>
+  #pgTop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--rule);background:var(--paper);color:var(--cinnabar);font-size:20px;line-height:1;
+    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .2s}
+  #pgTop.show{opacity:.9;visibility:visible}
+  #pgTop:hover{opacity:1;border-color:var(--cinnabar)}
+</style>
+<button id="pgTop" title="回頁首" aria-label="回頁首">↑</button>
+<script>
+(function () {
+  let framed = false;
+  try { framed = window.top !== window && !!window.parent.document.getElementById('toTop'); } catch (e) {}
+  if (framed) return;
+  const b = document.getElementById('pgTop');
+  addEventListener('scroll', () => b.classList.toggle('show', scrollY > innerHeight / 2));
+  b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+})();
+</script>
+</body>
+</html>
