@@ -4,10 +4,12 @@
 例：python tools/cbeta_sutra.py T0262 7.妙法蓮華經 "Saddharmapuṇḍarīka Sūtra" 妙法蓮華經
 
 - 經號：CBETA 的經號，如 T0262（大正藏第 262 經）。卷數自動偵測。
-- 檔名：輸出到 html/4.佛學經典/1.佛經原典/<檔名>.html；開頭的排序序號（如「7.」）不帶進 md 檔名。
+- 檔名：輸出到 html/4.佛學經典/0.佛經原典/<檔名>.html，可帶分類資料夾（如「1.早期經典/雜阿含經」）；
+  開頭的排序序號（如「7.」）與資料夾不帶進 md 檔名。
 - 品名前要拿掉的經名：有些經每品標題前都冠上經名（「妙法蓮華經方便品第二」），給了就拿掉。
 - --verses-only：只收偈頌，不收長行（如《中論》只收龍樹的頌，不收青目的解釋），經名後加「頌」。
-- --juan-heads：經文本身不分品時（如《成唯識論》），用「卷第一」等卷次當章節與目錄。
+- --juan-heads：經文本身不分品時（如《成唯識論》），用「卷第一」等卷次當章節與目錄；
+  經文自己的分節（如《雜阿含經》的「（一）」經次）降為小節標題，不列入目錄。
 
 經文來源是 CBETA 的 cbdata API（https://cbdata.dila.edu.tw），授權為「歡迎自由流通，禁止營利使用」。
 取回的原始資料暫存在系統暫存資料夾的 cbeta_cache，重跑同一部經不會再下載。
@@ -26,7 +28,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(tempfile.gettempdir(), "cbeta_cache")
 MD = os.path.join(ROOT, "md", "佛經原典")
-HTML = os.path.join(ROOT, "html", "4.佛學經典", "1.佛經原典")
+HTML = os.path.join(ROOT, "html", "4.佛學經典", "0.佛經原典")
 DROP = {"lb", "noteAnchor", "star", "lineInfo", "facsimile", "footnote", "line_space"}  # 行號、註記符號等
 SKIP_DIV = {"div-xu", "div-w"}  # 序、題記、附錄：不是經文本身
 END_PUNC = "，。、；：！？"
@@ -134,8 +136,8 @@ def convert(pages: list[str], title_strip: str, verses_only: bool = False,
                     t = t.split("品")[0] + "品第" + chinese_number(n)
                 if title_strip:
                     t = re.sub(rf"^{re.escape(title_strip)}", "", t)
-                if t:
-                    body += ["", "## " + t, ""]
+                if t:  # 以卷次當章節時，經文自己的分節（如《雜阿含經》的「（一）」）降一級，不列入目錄
+                    body += ["", ("### " if juan_heads else "## ") + t, ""]
             elif el.name == "p" and (not cls or "dharani" in cls):
                 if verses_only:
                     continue
@@ -176,10 +178,11 @@ def main() -> None:
         title += "頌"
     md = re.sub(r"\n{3,}", "\n\n", "\n".join([f"# {title}", "", byline, ""] + body)).strip() + "\n"
     os.makedirs(MD, exist_ok=True)
-    src = os.path.join(MD, re.sub(r"^[\d-]+[.、]\s*", "", name) + ".md")
+    src = os.path.join(MD, re.sub(r"^[\d-]+[.、]\s*", "", os.path.basename(name)) + ".md")
     with open(src, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(md)
     dst = os.path.join(HTML, name + ".html")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "sutra2html.py"), src, dst, eyebrow],
                    check=True, stdout=subprocess.DEVNULL)
     with open(dst, encoding="utf-8") as fh:

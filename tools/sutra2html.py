@@ -4,7 +4,7 @@
 例：python tools/sutra2html.py "md/佛經原典/摩訶般若波羅蜜多心經(玄奘譯).md" "html/4.佛學經典/1.佛經原典/1.摩訶般若波羅蜜多心經(玄奘譯).html" "Prajñāpāramitā Hṛdaya Sūtra"
 
 輸入格式：第一個非空行是經名（可帶 # ），其後每一行是一句經文，空行分段。
-「## 品名」是分章標題（會列進頁首目錄），「> 」開頭的行是偈頌。
+「## 品名」是分章標題（會列進頁首目錄），「### 」是章之下的小節標題（不列進目錄），「> 」開頭的行是偈頌。
 經文照原檔逐字輸出，不做任何校改。檔名括號內的文字（如「玄奘譯」）當作譯者標示。
 CBETA 上的經典可以用 tools/cbeta_sutra.py 一次完成取文、轉 md、產生頁面。
 轉完記得執行 node build.js 更新左欄目錄（或直接 push，讓 Cloudflare 建置時執行）。
@@ -55,6 +55,10 @@ TEMPLATE = """<!DOCTYPE html>
   .sutra h2{{font-size:19px;font-weight:700;letter-spacing:.3em;color:var(--cinnabar);text-align:center;
     margin:2.2em 0 1.2em;padding-top:1em;border-top:1px solid var(--rule)}}
   .sutra h2:first-child{{margin-top:0;padding-top:0;border-top:0}}
+  /* 卷之下的小節（如《雜阿含經》各卷裡的「（一）」經次）：不列入目錄 */
+  .sutra h3{{font-size:15px;font-weight:600;letter-spacing:.2em;color:var(--gold);text-align:center;
+    margin:1.8em 0 .6em}}
+  .sutra h2+h3{{margin-top:0}}
   nav.toc{{background:var(--paper);border:1px solid var(--rule);padding:16px 22px;margin:0 0 24px;
     font-family:"Noto Serif TC",serif;font-size:14.5px;columns:2 14em;column-gap:28px}}
   nav.toc a{{display:block;color:var(--ink-black);text-decoration:none;padding:3px 0;letter-spacing:.08em}}
@@ -137,12 +141,14 @@ def convert(src: str, eyebrow: str) -> str:
     kinds: list[set] = [set()]
     for ln in lines:
         # 長經的分章：「## 序品第一」自成一段，輸出成標題並列入頁首目錄
-        if ln.startswith("## "):
+        # 「### 」是卷之下的小節標題，同樣自成一段，但不列入目錄
+        if ln.startswith(("## ", "### ")):
             if paras[-1]:
                 paras.append([])
                 kinds.append(set())
-            paras[-1].append(ln[3:].strip())
-            kinds[-1].add("head")
+            sub = ln.startswith("### ")
+            paras[-1].append(ln[4 if sub else 3:].strip())
+            kinds[-1].add("sub" if sub else "head")
             paras.append([])
             kinds.append(set())
             continue
@@ -184,6 +190,9 @@ def convert(src: str, eyebrow: str) -> str:
             hid = f"s{len(toc) + 1}"
             toc.append(f'<a href="#{hid}">{html.escape(p[0])}</a>')
             out.append(f'<h2 id="{hid}">{html.escape(p[0])}</h2>')
+            continue
+        if kind == {"sub"}:
+            out.append(f'<h3>{html.escape(p[0])}</h3>')
             continue
         spans, said = [], False
         for ln in p:
