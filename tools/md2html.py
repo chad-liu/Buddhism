@@ -39,7 +39,7 @@ HTML_DIR = os.path.join(SITE_ROOT, "html")
 
 
 # 排序序號（01.）與檔名中的生卒年（(602~664)、(約150~250)、(1935~)）
-BARE = re.compile(r"^[\d-]+[.、]\s*|\((?:約)?前?\d+~(?:約)?(?:前?\d+)?\)")
+BARE = re.compile(r"^[\d-]+[.、]\s*|\((?:約)?前?\d+~(?:約)?(?:前?\d+)?\)|[《》]")
 
 
 def site_pages() -> dict[str, str]:
