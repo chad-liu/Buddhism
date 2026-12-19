@@ -38,10 +38,15 @@ SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo 
 HTML_DIR = os.path.join(SITE_ROOT, "html")
 
 
+# 排序序號（01.）與檔名中的生卒年（(602~664)、(約150~250)、(1935~)）
+BARE = re.compile(r"^[\d-]+[.、]\s*|\((?:約)?前?\d+~(?:約)?(?:前?\d+)?\)")
+
+
 def site_pages() -> dict[str, str]:
     """檔名（不含 .html）→ 站內路徑，用來把 [[連結]] 接到網站上已有的頁面。"""
     pages: dict[str, str] = {}
     gen: set[str] = set()
+    bare_pages: dict[str, str] = {}
     for root, _, files in os.walk(HTML_DIR):
         for f in files:
             if f.endswith(".html"):
@@ -54,6 +59,12 @@ def site_pages() -> dict[str, str]:
                     pages[f[:-5]] = rel
                 if generated:
                     gen.add(f[:-5])
+                # 也登記去掉排序序號與生卒年的名稱，讓 [[玄奘]] 連得到「01.玄奘(602~664).html」
+                bare = BARE.sub("", f[:-5])
+                if bare != f[:-5]:
+                    bare_pages.setdefault(bare, rel)
+    for k, v in bare_pages.items():
+        pages.setdefault(k, v)
     return pages
 
 

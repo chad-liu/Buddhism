@@ -13,6 +13,11 @@ import urllib.parse
 GENERATOR = '<meta name="generator" content="md2html">'
 
 
+def bare(name: str) -> str:
+    """去掉排序序號（01.）與生卒年（(602~664)），檔名加了這些之後舊連結仍找得到。"""
+    return re.sub(r"^[\d-]+[.、]\s*|\((?:約)?前?\d+~(?:約)?(?:前?\d+)?\)", "", name)
+
+
 def scan(root: str) -> tuple[dict[str, str], list[str]]:
     """回傳（檔名 → 站內路徑，同名優先 md2html 產生的頁面）與所有產生頁面清單。"""
     pages: dict[str, str] = {}
@@ -31,6 +36,7 @@ def scan(root: str) -> tuple[dict[str, str], list[str]]:
             if generated:
                 gen_names.add(f)
                 gen_files.append(full)
+            pages.setdefault(bare(f), rel)
     return pages, gen_files
 
 
@@ -49,7 +55,8 @@ def main(root: str) -> None:
             name = os.path.basename(path)
             # 找不到時，試試加上／去掉書名號的版本（例如 阿含經.html ↔ 《阿含經》.html）
             new = (pages.get(name) or pages.get("《" + name[:-5] + "》.html")
-                   or pages.get(name.replace("《", "").replace("》", "")))
+                   or pages.get(name.replace("《", "").replace("》", ""))
+                   or pages.get(bare(name)))
             if not new:
                 broken.add(path)
                 return m.group(0)
