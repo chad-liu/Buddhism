@@ -99,6 +99,9 @@ def wiki_link(m: re.Match) -> str:
     target, _, alias = m.group(1).replace("\\|", "|").partition("|")
     label = alias or target  # 已在 inline() 中跳脫過
     path = PAGES.get(target.strip())
+    # 網站上有同名頁面時，可寫完整路徑 [[html/分類/.../檔名.html|名稱]] 指定是哪一頁
+    if target.startswith("html/") and os.path.isfile(os.path.join(SITE_ROOT, html.unescape(target))):
+        path = html.unescape(target)
     if path:
         href = "/#f=" + urllib.parse.quote(path, safe="")
         return f'<a class="wl" href="{href}" target="_top">{label}</a>'
