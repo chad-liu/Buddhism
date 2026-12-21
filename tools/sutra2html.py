@@ -128,7 +128,7 @@ def convert(src: str, eyebrow: str) -> str:
         if not rest or len(bylines) >= 3:
             break
         t = rest[0].strip()
-        if re.fullmatch(r"〈[^〉]+〉", t) or re.fullmatch(r"[^。，]{2,80}(?:[譯造編撰集述釋]|筆受)", t):
+        if re.fullmatch(r"〈[^〉]+〉", t) or re.fullmatch(r"[^。，]{2,80}(?:[譯造編撰集述釋說]|筆受)", t):
             bylines.append(t.strip("〈〉"))
             lines.remove(rest[0])
         else:
@@ -223,7 +223,7 @@ def convert(src: str, eyebrow: str) -> str:
         if "　" in b:  # 原文已有全形空格（如「奉　詔譯」的抬頭），照原樣顯示
             by_html.append(f'<p class="by">{html.escape(b.strip())}</p>')
             continue
-        mm = re.fullmatch(r"(.+?)\s*([譯造編撰集述釋])", b.strip())
+        mm = re.fullmatch(r"(.+?)\s*([譯造編撰集述釋說])", b.strip())
         who, act = (mm.group(1), mm.group(2)) if mm else (b, "")
         who = re.sub(r"\s+", "　", who.strip())
         who = re.sub(r"造(?=.)", "　造　", who)  # 造論者與釋論者同一行（「龍樹菩薩造梵志青目釋」）

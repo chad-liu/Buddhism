@@ -22,6 +22,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
@@ -42,8 +43,13 @@ def fetch(work: str) -> list[str]:
         f = os.path.join(CACHE, f"{work}_{j}.json")
         if not os.path.exists(f):
             url = f"https://cbdata.dila.edu.tw/stable/juans?edition=CBETA&work={work}&juan={j}"
-            data = subprocess.run(["curl", "-s", "-m", "60", url], capture_output=True,
-                                  check=True).stdout.decode("utf-8")
+            while True:
+                data = subprocess.run(["curl", "-s", "-m", "60", url], capture_output=True,
+                                      check=True).stdout.decode("utf-8")
+                # 流量限制是每分鐘 60 次：超過一百卷的經會被擋（429），等一分鐘再抓同一卷
+                if json.loads(data).get("error", {}).get("code") != 429:
+                    break
+                time.sleep(61)
             if json.loads(data).get("num_found", 0) == 0:
                 break
             with open(f, "w", encoding="utf-8") as fh:
@@ -105,7 +111,7 @@ def convert(pages: list[str], title_strip: str, verses_only: bool = False,
             juan_heads: bool = False) -> tuple[str, str, list[str]]:
     """回傳（經名, 作者譯者行, md 內文行）。品名成「## 」，偈頌成「> 」，段落之間空一行。"""
     body: list[str] = []
-    title, bylines, notes, seen = None, [], [], set()
+    title, bylines, notes, seen, vols = None, [], [], set(), set()
     for h in pages:
         soup = BeautifulSoup(h, "html.parser")
         for el in soup.find_all(["p", "div"]):
@@ -113,12 +119,22 @@ def convert(pages: list[str], title_strip: str, verses_only: bool = False,
             if skipped(el) or el.find_parent("div", class_="lg") or el.find_parent("p"):
                 continue
             if el.name == "p" and "juan" in cls:  # 卷首卷尾的「某某經卷第一」：只取第一次當經名
+                # 《瑜伽師地論》的卷首把作者譯者行和本卷所屬的分、地包在同一段裡：
+                # 包在裡面的作者譯者行（子段落）不算，卷次之後剩下的文字是本卷的分節標題
+                inner = [c for c in el.find_all("p") if c is not el]
+                for c in inner:
+                    c.extract()
                 t = text(el)
                 if title is None:
-                    title = re.sub(r"（[^）]*）|卷[上中下第一二三四五六七八九十]+$|一卷$", "", t)
-                vol = re.search(r"卷[上中下第一二三四五六七八九十]+$", t)
-                if juan_heads and vol and "## " + vol.group(0) not in body:  # 卷首卷尾各有一次，只取卷首
-                    body += ["", "## " + vol.group(0), ""]
+                    title = re.sub(r"（[^）]*）|卷[上中下第一二三四五六七八九十百]+$|一卷$", "", t)
+                vol = re.search(r"卷[上中下第一二三四五六七八九十百]+", t)
+                if vol and vol.group(0) not in vols:  # 卷首卷尾各有一次，只取卷首
+                    vols.add(vol.group(0))
+                    if juan_heads:
+                        body += ["", "## " + vol.group(0), ""]
+                    rest = re.sub(r"^[◎　]+", "", t[vol.end():])
+                    if inner and rest:
+                        body += ["", ("### " if juan_heads else "## ") + rest, ""]
                 continue
             if el.name == "p" and "byline" in cls:
                 # 經文開始前的作者、譯者、編者（可能有好幾行；《中論》的在第一品標題之後）
@@ -179,7 +195,7 @@ def main() -> None:
         title += "頌"
     md = re.sub(r"\n{3,}", "\n\n", "\n".join([f"# {title}", "", byline, ""] + body)).strip() + "\n"
     os.makedirs(MD, exist_ok=True)
-    src = os.path.join(MD, re.sub(r"^[\d-]+[.、]\s*", "", os.path.basename(name)) + ".md")
+    src = os.path.join(MD, re.sub(r"^[\d-]+[.、]\s*|[《》]", "", os.path.basename(name)) + ".md")
     with open(src, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(md)
     dst = os.path.join(HTML, name + ".html")
