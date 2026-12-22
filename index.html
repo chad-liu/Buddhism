@@ -290,6 +290,89 @@ function showSrc(p){                                 // 工具列上的標籤與
   }).join('');
 }
 
+/* ---------- 內文自動連結 ---------- */
+/* 頁面打開後，把每個詞第一次出現的地方連到它的專頁；詞表直接取自目錄的頁面名稱，新增或搬移頁面都不用另外維護。
+   只處理「AI 整理、網路、心得」，經論原文與原書保持原貌。 */
+// 站內頁面用別的名稱時：內文的寫法 → 頁面名稱
+var ALIAS = { '釋迦牟尼':'佛陀', '阿羅漢':'羅漢', '熏習':'薰習', '慧能':'惠能', '智者大師':'智顗', 
+  '三性':'三自性', '業力':'業力與輪迴', '中觀派':'中觀學派', '瑜伽行派':'唯識學派', '阿賴耶':'阿賴耶識', '慧遠大師':'廬山慧遠',
+  '宗喀巴':'宗喀巴大師', '那爛陀':'那爛陀寺', '百法明門論':'大乘百法明門論', '唐三藏':'玄奘' };
+// 容易誤連的詞：只有前後文符合時才連（例如「護法」多半指護持佛法，「法藏」可能是法藏比丘）
+var STRICT = {
+  '護法':'護法(?=菩薩|論師|、安慧|、難陀|、戒賢|、陳那)|(?<=安慧、|難陀、|陳那、|無性、)護法(?!神)',
+  '難陀':'(?<!阿|跋|羅|美)難陀(?=論師|、安慧|、護法)|(?<=安慧、|護法、)難陀',
+  '法藏':'(?<![正佛大如密說持寶眼聖])法藏(?![部比菩館經])', '無著':'(?<![住依縛礙相得心而皆所無])無著(?![無於相心])',
+  '真諦':'真諦(?=三藏|譯|法師|大師)|(?<=鳩摩羅什、|玄奘、)真諦', '提婆':'(?<!伽)提婆(?![達設犀薩奢])',
+  '法稱':'(?<![佛方說此教心])法稱(?![為之作其「])', '佛護':'(?<![諸十方千])佛護(?![念佑持])',
+  '法顯':'(?<![無能方設])法顯(?![示現得出明然教宗發])', '善導':'(?<![以能])善導(?![眾他人其])', '太虛':'太虛(?![空幻])',
+  '安慧':'(?<!定)安慧', '六度':'(?<![第十百\\d])六度(?!集)', '八識':'(?<!第)八識(?!規)', '律宗':'(?<!戒)律宗(?!旨)',
+  '密宗':'(?<!秘)密宗(?!教)', '三性':'(?<![第])三性(?!相|質)', '真如':'真如(?![此同是果何])', '佛性':'佛性(?!質)', '無我':'(?<![毫並若])無我(?![們])',
+  '佛陀':'佛陀(?![耶跋扇蜜難什密多波])', '中論':'(?<=《)中論(?=》)', '彌勒':'彌勒(?!經|上生|下生|淨土)', '業力':'業力(?!與輪)'
+};
+var termRe = null, termOf = {};                      // termOf：詞 → { to:連到的路徑, all:同主題的所有路徑 }
+function buildTerms(){
+  var pages = {};
+  Object.keys(srcOf).forEach(function(p){
+    if (!/^html\/[23458]\./.test(p) || /傳承流變|總表|年表|關係圖|學習藍圖|深度介紹|深入介紹/.test(p)) return;
+    var n = p.split('/').pop().replace(/\.html$/, '').replace(/^(?:\d+[-_]\d+[.、]?|[\d_-]+[.、])\s*/, '')
+      .split(/：|——/)[0].replace(/[（(][^（()）]*[)）]/g, '').replace(/[《》\s]/g, '');
+    if (n.length < 2 || n.length > 9 || n.indexOf('與') > 0 && n !== '業力與輪迴') return;
+    (pages[n] = pages[n] || []).push(p);
+  });
+  // 同名時挑條目式的那頁：先避開原典、知識圖譜與唯識復興的副本，再取檔名最短的
+  var rank = function(p){ return (srcOf[p] === 'sutra' ? 200 : 0) + (/知識圖譜|唯識復興/.test(p) ? 100 : 0) + p.split('/').pop().length; };
+  Object.keys(pages).forEach(function(n){
+    pages[n].sort(function(a, b){ return rank(a) - rank(b); });
+    termOf[n] = { to:pages[n][0], all:pages[n] };
+  });
+  Object.keys(ALIAS).forEach(function(a){ if (!termOf[a] && termOf[ALIAS[a]]) termOf[a] = termOf[ALIAS[a]]; });
+  // 長的詞先比對，「提婆達多」才不會連成「提婆」
+  var list = Object.keys(termOf).sort(function(a, b){ return b.length - a.length; });
+  try { termRe = new RegExp(list.map(function(n){ return STRICT[n] || n; }).join('|'), 'g'); }
+  catch(e){ termRe = null; }                         // 太舊的瀏覽器不支援前後文比對，就不加連結
+}
+function autoLink(d, path){
+  if (!termRe) buildTerms();
+  if (!termRe || !/^(ai|web|note)$/.test(srcOf[path])) return 0;
+  var done = [path], n = 0;                          // 已經連過的頁面（含本頁）不重複連
+  d.querySelectorAll('a[href*="#f="]').forEach(function(a){
+    try { done.push(decodeURIComponent(a.getAttribute('href').split('#f=')[1])); } catch(e){}
+  });
+  var skip = 'a,h1,h2,h3,h4,h5,h6,header,footer,nav,button,label,summary,script,style,noscript,svg,pre,code,textarea,select,.toc,.tags,.tools,.legend';
+  var tw = d.createTreeWalker(d.body, 4), nodes = [], t;
+  while ((t = tw.nextNode())) if (/[\u4e00-\u9fff]{2}/.test(t.data) && !t.parentElement.closest(skip)) nodes.push(t);
+  nodes.forEach(function(t){
+    var m, at = 0, s = t.data, frag = null;
+    termRe.lastIndex = 0;
+    while ((m = termRe.exec(s))) {
+      var e = termOf[m[0]];
+      if (!e || e.all.some(function(p){ return done.indexOf(p) >= 0; })) continue;
+      done.push(e.to); n++;
+      frag = frag || d.createDocumentFragment();
+      frag.appendChild(d.createTextNode(s.slice(at, m.index)));
+      var a = d.createElement('a');
+      a.className = 'bd-auto'; a.target = '_top'; a.textContent = m[0];
+      a.href = '/#f=' + encodeURIComponent(e.to); a.title = '站內頁面：' + title({ n:e.to.split('/').pop(), p:e.to });
+      frag.appendChild(a);
+      at = m.index + m[0].length;
+    }
+    if (frag) { frag.appendChild(d.createTextNode(s.slice(at))); t.parentNode.replaceChild(frag, t); }
+  });
+  if (n) {
+    var st = d.createElement('style');
+    st.textContent = 'a.bd-auto{color:inherit;text-decoration:underline dotted;text-decoration-color:#a8642a;text-underline-offset:.22em}' +
+      'a.bd-auto:hover{color:#8a4b12;text-decoration-style:solid}@media print{a.bd-auto{text-decoration:none}}';
+    d.head.appendChild(st);
+  }
+  return n;
+}
+function linkFrame(){
+  try{
+    var d = $('#view').contentDocument, u = decodeURIComponent(d.location.pathname).replace(/^\//, '').replace(/\.html$/, '') + '.html';
+    if (srcOf[u]) autoLink(d, u);
+  }catch(e){}                                        // file:// 之下取不到 iframe 內容
+}
+
 /* ---------- 樹狀選單 ---------- */
 function buildItem(it, depth){
   depth = depth || 0;
@@ -470,7 +553,7 @@ function moreHits(){                                 // 每次列 40 筆
     b.onclick = function(){
       box.querySelectorAll('.hit.on').forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on');
-      var same = $('#view').getAttribute('src') === url(it.p) && $('#panes').style.display !== 'none';
+      var same = $('#view').dataset.src === url(it.p) && $('#panes').style.display !== 'none';
       pendingFind = ts;
       openTab(it);
       if (same) markFound();
@@ -492,7 +575,7 @@ function markFound(){
     var v = $('#view'), now = v.contentDocument;
     // 新頁還沒載入完（畫面上可能還是上一頁），等 onload 再標示；線上會把 .html 轉址拿掉，所以比對時不看副檔名
     var tail = function(u){ return decodeURIComponent(u).split('/').pop().replace(/\.html$/, ''); };
-    if (now.readyState !== 'complete' || tail(now.location.pathname) !== tail(v.getAttribute('src'))) return;
+    if (now.readyState !== 'complete' || tail(now.location.pathname) !== tail(v.dataset.src || '')) return;
     pendingFind = null;
     var w = $('#view').contentWindow, d = w.document, key = ts.join(' ');
     // 閱讀器格式的書一次只顯示一章：列出有這個詞的章節，這一章看完再換下一章
@@ -613,11 +696,14 @@ function activate(i){
     li.classList.toggle('on', li.dataset.path === t.p); });
   renderTabs();
   var want = url(t.p);
-  if ($('#view').getAttribute('src') !== want) $('#view').setAttribute('src', want);
+  // 用 replace 換頁，瀏覽紀錄只由外框的網址記錄；否則按「上一頁」時內容退回去了，分頁和路徑卻不會跟著變
+  var v = $('#view');
+  if (v.dataset.src !== want) { v.dataset.src = want; v.contentWindow.location.replace(new URL(want, location.href).href); }
   document.title = title(t) + '｜佛學導覽';
   saveTabs();
   // 網址列同步成 #f=<路徑>，複製網址就能分享這一頁
-  history.replaceState(null, '', '#f=' + encodeURIComponent(t.p));
+  var h = '#f=' + encodeURIComponent(t.p);
+  if (location.hash !== h) history[location.hash ? 'pushState' : 'replaceState'](null, '', h);
 }
 function showEmpty(){
   active=-1; $('#empty').style.display='flex'; $('#panes').style.display='none';
@@ -657,6 +743,7 @@ function openFromHash(){
   if (!it) return false;
   var i = tabs.findIndex(function(t){ return t.p === it.p; });
   if (i < 0){ tabs.push({ p:it.p, n:it.n, s:it.s }); i = tabs.length - 1; }
+  history.replaceState(null, '', '#f=' + encodeURIComponent(it.p));   // 舊連結先換成現在的路徑，才不會多留一筆紀錄
   activate(i); renderTabs(); saveTabs();
   var li = document.querySelector('#side li[data-path="'+CSS.escape(it.p)+'"]');
   if (li){
@@ -689,7 +776,7 @@ function init(){
   $('#q').onfocus = function(){ $('#side').classList.remove('hide'); };
   $('#fsUp').onclick = function(){ setZoom(zoom + 0.1); };
   $('#fsDn').onclick = function(){ setZoom(zoom - 0.1); };
-  $('#view').onload = function(){ applyZoom(); applyFrameTheme(); watchScroll(); markFound(); };
+  $('#view').onload = function(){ applyZoom(); applyFrameTheme(); linkFrame(); watchScroll(); markFound(); };
   $('#toTop').onclick = function(){
     try{ $('#view').contentWindow.scrollTo({top:0, behavior:'smooth'}); }catch(e){}
   };
