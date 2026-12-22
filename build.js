@@ -1,4 +1,5 @@
 // 掃描 html/ 底下的分類資料夾，把檔案樹寫進 index.html 的 `var TREE = ...;` 那一行。
+// 並把各頁內文抽成 search/*.json，供左欄的「內文」搜尋使用（不進 git，部署時重新產生）。
 // 新增／移除 HTML 後執行：node build.js（Cloudflare 從 GitHub 自動部署時也會執行）
 const fs = require('fs');
 const path = require('path');
@@ -69,3 +70,48 @@ if (!next.includes(line)) {
 }
 fs.writeFileSync(INDEX, next);
 console.log('已更新 index.html：' + tree.length + ' 個分類，' + count(tree.map((f) => ({ group: true, total: f.total }))) + ' 個頁面');
+
+/* ---------- 全文搜尋索引 ---------- */
+// 分成固定幾塊讓瀏覽器平行下載；塊數要和 index.html 的 FULL_N 一致
+const FULL_N = 8;
+const SEARCH = path.join(ROOT, 'search');
+const ENTITY = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·',
+  mdash: '—', ndash: '–', hellip: '…', laquo: '«', raquo: '»', times: '×', rarr: '→', larr: '←' };
+const INLINE = /<\/?(?:a|abbr|b|bdi|cite|code|em|font|i|mark|q|ruby|s|small|span|strong|sub|sup|tspan|u|wbr)\b[^>]*>/gi;
+
+// HTML → 純文字：行內標籤直接拿掉（詞才不會被切斷），其他標籤當成換行
+function plainText(html) {
+  // 閱讀器格式的書把各章 HTML 放在 `const chapters = {...};`，改抽那裡的內文
+  const book = html.match(/^const chapters = (\{.*\});\r?$/m);
+  if (book) html = Object.values(JSON.parse(book[1])).join('\n');
+  return html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(script|style|head|noscript)\b[\s\S]*?<\/\1\s*>/gi, '\n')
+    .replace(INLINE, '')
+    .replace(/<[^>]+>/g, '\n')
+    .replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, dec, hex, name) =>
+      dec ? String.fromCodePoint(+dec) : hex ? String.fromCodePoint(parseInt(hex, 16)) : ENTITY[name] || all)
+    .replace(/[^\S\n]+/g, ' ')
+    .replace(/ ?\n[\n ]*/g, '\n')
+    .trim();
+}
+
+const pages = [];
+(function walk(items) {
+  for (const f of items) {
+    if (f.group) walk(f.children);
+    else pages.push([f.p, plainText(fs.readFileSync(path.join(ROOT, f.p), 'utf8'))]);
+  }
+})(tree.flatMap((t) => t.files));
+
+// 由大到小依序放進目前最小的一塊，讓各塊大小接近
+const chunks = Array.from({ length: FULL_N }, () => ({ size: 0, pages: [] }));
+for (const p of pages.sort((a, b) => b[1].length - a[1].length)) {
+  const c = chunks.reduce((min, x) => (x.size < min.size ? x : min));
+  c.pages.push(p);
+  c.size += p[1].length;
+}
+fs.mkdirSync(SEARCH, { recursive: true });
+fs.writeFileSync(path.join(SEARCH, '.gitignore'), '*\n');
+chunks.forEach((c, i) => fs.writeFileSync(path.join(SEARCH, i + '.json'), JSON.stringify(c.pages)));
+console.log('已產生全文索引：' + (pages.reduce((n, p) => n + p[1].length, 0) / 10000).toFixed(0) + ' 萬字');
