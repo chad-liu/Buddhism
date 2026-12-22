@@ -1,7 +1,7 @@
 """從〈宗派人物總表〉與各人物頁的內文產生「人物關係圖」頁。
 
 用法：python tools/relations.py [總表.html] [輸出.html]
-預設讀 html/3.宗派人物/01.宗派人物總表.html，輸出 html/3.宗派人物/03.宗派人物關係圖.html。
+預設讀 html/1.佛學總論/3-1.宗派人物總表.html，輸出 html/1.佛學總論/3-3.宗派人物關係圖.html。
 總表或人物頁有增減時，先用 md2html 重轉總表，再執行本程式，最後 node build.js。
 
 關係怎麼算：
@@ -20,8 +20,8 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lifespans import SITE_ROOT, read_people  # noqa: E402
 
-SRC = os.path.join(SITE_ROOT, "html", "3.宗派人物", "01.宗派人物總表.html")
-OUT = os.path.join(SITE_ROOT, "html", "3.宗派人物", "03.宗派人物關係圖.html")
+SRC = os.path.join(SITE_ROOT, "html", "1.佛學總論", "3-1.宗派人物總表.html")
+OUT = os.path.join(SITE_ROOT, "html", "1.佛學總論", "3-3.宗派人物關係圖.html")
 
 # 別名與比對規則（正規式）；沒列的人只比對總表上的名稱
 ALIASES = {

@@ -15,7 +15,7 @@ GENERATOR = '<meta name="generator" content="md2html">'
 
 def bare(name: str) -> str:
     """去掉排序序號（01.）、生卒年（(602~664)、(約1世紀)、(約2~3世紀)）與書名號（《》），檔名加了這些之後舊連結仍找得到。"""
-    return re.sub(r"^[\d-]+[.、]\s*|\((?:約)?前?\d+(?:世紀(?:前期|中期|後期)?|~(?:約)?(?:前?\d+)?(?:世紀)?)\)|[《》]", "", name)
+    return re.sub(r"^(?:\d+[-_]\d+[.、]?|[\d_-]+[.、])\s*|\((?:約)?前?\d+(?:世紀(?:前期|中期|後期)?|~(?:約)?(?:前?\d+)?(?:世紀)?)\)|[《》]", "", name)
 
 
 def scan(root: str) -> tuple[dict[str, str], list[str]]:

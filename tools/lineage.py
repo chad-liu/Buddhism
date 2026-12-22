@@ -1,7 +1,7 @@
 """把 html/3.宗派人物/8.傳承流變 底下各頁的流變圖整合成一個大網頁。
 
 用法：python tools/lineage.py
-輸出 html/3.宗派人物/8.傳承流變/傳承流變總圖.html。順序照左欄目錄（index.html 的 TREE），
+輸出 html/1.佛學總論/3-4.傳承流變總圖.html。順序照左欄目錄（index.html 的 TREE），
 所以新增、搬移流變圖之後，先 node build.js，再執行本程式，最後再 node build.js 一次。
 
 每張圖原本是獨立頁面、各自帶一份 <style>，類別名稱（.main、.left……）彼此重複但定義不同。
@@ -18,7 +18,7 @@ from md2html import TO_TOP
 
 SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDER = "html/3.宗派人物/8.傳承流變"
-OUT_NAME = "傳承流變總圖.html"
+OUT = "html/1.佛學總論/3-4.傳承流變總圖.html"
 
 
 def tree_order() -> list[tuple[str, list[str]]]:
@@ -28,7 +28,7 @@ def tree_order() -> list[tuple[str, list[str]]]:
     people = next(c for c in tree if c["name"] == "宗派人物")
     group = next(x for x in people["files"] if x.get("group") and x["n"] == "傳承流變")
     out: list[tuple[str, list[str]]] = []
-    loose = [x["p"] for x in group["children"] if "p" in x and not x["p"].endswith(OUT_NAME)]
+    loose = [x["p"] for x in group["children"] if "p" in x and x["p"] != OUT]
     if loose:
         out.append(("其他", loose))
     for sub in group["children"]:
@@ -57,7 +57,7 @@ def scope_css(css: str, sid: str) -> str:
 def read_page(path: str) -> tuple[str, str, str]:
     doc = open(os.path.join(SITE_ROOT, path), encoding="utf-8").read()
     # 標題用檔名（去掉序號），和左欄目錄一致；有些原頁的 <title> 沿用了別頁的名稱
-    title = re.sub(r"^[\d-]+[.、]\s*", "", os.path.basename(path)).removesuffix(".html")
+    title = re.sub(r"^(?:\d+[-_]\d+[.、]?|[\d_-]+[.、])\s*", "", os.path.basename(path)).removesuffix(".html")
     css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", doc, re.S))
     body = re.search(r"<body[^>]*>(.*)</body>", doc, re.S).group(1).strip()
     return title, css, body
@@ -138,10 +138,10 @@ def main() -> None:
         toc.append("</div>")
     page = (PAGE.replace("__SCOPED__", "\n".join(scoped)).replace("__TOC__", "\n".join(toc))
             .replace("__BODY__", "\n".join(body)).replace("__COUNT__", str(n)).replace("__TOTOP__", TO_TOP))
-    out = os.path.join(SITE_ROOT, FOLDER, OUT_NAME)
+    out = os.path.join(SITE_ROOT, OUT)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
-    print(f"{FOLDER}/{OUT_NAME}  （{n} 張圖，{len(page) // 1024} KB）")
+    print(f"{OUT}  （{n} 張圖，{len(page) // 1024} KB）")
 
 
 if __name__ == "__main__":
