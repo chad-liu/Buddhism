@@ -50,9 +50,12 @@ svg{display:block;width:100%;height:auto;min-width:900px}
 .study-card p{margin:0;color:var(--muted);font-size:.95rem}
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#eee7db;
   color:var(--accent);font-size:.78rem;margin-bottom:8px}
-table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:18px;overflow:hidden}
-th,td{padding:12px 14px;border-bottom:1px solid #e4dacb;text-align:left;vertical-align:top}
-th{background:#eee7db;color:#493b2c}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  box-shadow:0 8px 24px rgba(64,45,24,.06)}
+th,td{padding:13px 18px;border-bottom:1px solid #e4dacb;text-align:left;vertical-align:middle}
+th{background:var(--accent);color:#fffdf8;font-family:"Noto Serif TC",serif;letter-spacing:.06em;border-bottom:0}
+tbody tr:nth-child(even) td{background:#f6efe3}
+tbody td:first-child{border-left:5px solid var(--accent2);color:var(--accent);font-family:"Noto Serif TC",serif;font-weight:700;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 .qa{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .qa .card{padding:20px}
@@ -86,111 +89,98 @@ footer{padding:40px 0 70px;text-align:center;color:var(--muted)}
 <section id="tree">
 <div class="section-title"><h2>① 佛學核心知識樹</h2><span>SVG 取代 ASCII Tree</span></div>
 <div class="card tree-wrap">
-<svg viewBox="0 0 1400 1080" role="img" aria-label="佛學學習核心知識樹">
-<defs>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-    <path d="M0,0 L10,5 L0,10 z" class="arrow"/>
-  </marker>
-</defs>
-
-<!-- root -->
-<rect x="570" y="35" width="260" height="78" rx="20" class="node root"/>
-<text x="700" y="70" text-anchor="middle" class="node-text">佛學</text>
-<text x="700" y="94" text-anchor="middle" class="node-small">Buddhist Studies</text>
-
-<!-- main branches -->
-<path d="M700 113 V160 H180 V195" class="edge" marker-end="url(#arrow)"/>
-<path d="M700 113 V160 H520 V195" class="edge" marker-end="url(#arrow)"/>
-<path d="M700 113 V160 H880 V195" class="edge" marker-end="url(#arrow)"/>
-<path d="M700 113 V160 H1220 V195" class="edge" marker-end="url(#arrow)"/>
-
-<rect x="70" y="195" width="220" height="72" rx="16" class="node a"/>
-<text x="180" y="228" text-anchor="middle" class="node-text">佛教史</text>
-<text x="180" y="251" text-anchor="middle" class="node-small">起源 → 部派</text>
-
-<rect x="410" y="195" width="220" height="72" rx="16" class="node a"/>
-<text x="520" y="228" text-anchor="middle" class="node-text">基本教義</text>
-<text x="520" y="251" text-anchor="middle" class="node-small">苦、集、滅、道</text>
-
-<rect x="770" y="195" width="220" height="72" rx="16" class="node b"/>
-<text x="880" y="228" text-anchor="middle" class="node-text">大乘佛教</text>
-<text x="880" y="251" text-anchor="middle" class="node-small">菩薩道、般若</text>
-
-<rect x="1110" y="195" width="220" height="72" rx="16" class="node c"/>
-<text x="1220" y="228" text-anchor="middle" class="node-text">漢傳佛教</text>
-<text x="1220" y="251" text-anchor="middle" class="node-small">中國化與宗派化</text>
-
-<!-- history -->
-<path d="M180 267 V315 H105 V350" class="edge" marker-end="url(#arrow)"/>
-<path d="M180 267 V315 H255 V350" class="edge" marker-end="url(#arrow)"/>
-<rect x="20" y="350" width="170" height="68" rx="14" class="node"/>
-<text x="105" y="380" text-anchor="middle" class="node-text">佛陀與早期</text>
-<text x="105" y="403" text-anchor="middle" class="node-small">教團、戒律</text>
-<rect x="170" y="350" width="170" height="68" rx="14" class="node"/>
-<text x="255" y="380" text-anchor="middle" class="node-text">部派佛教</text>
-<text x="255" y="403" text-anchor="middle" class="node-small">阿毘達磨</text>
-
-<!-- basic doctrine -->
-<path d="M520 267 V315 H435 V350" class="edge" marker-end="url(#arrow)"/>
-<path d="M520 267 V315 H605 V350" class="edge" marker-end="url(#arrow)"/>
-<rect x="350" y="350" width="170" height="68" rx="14" class="node"/>
-<text x="435" y="380" text-anchor="middle" class="node-text">四聖諦／八正道</text>
-<text x="435" y="403" text-anchor="middle" class="node-small">解脫的實踐架構</text>
-<rect x="520" y="350" width="170" height="68" rx="14" class="node"/>
-<text x="605" y="380" text-anchor="middle" class="node-text">緣起／五蘊／無我</text>
-<text x="605" y="403" text-anchor="middle" class="node-small">存在與經驗分析</text>
-
-<!-- Mahayana -->
-<path d="M880 267 V315 H795 V350" class="edge" marker-end="url(#arrow)"/>
-<path d="M880 267 V315 H965 V350" class="edge" marker-end="url(#arrow)"/>
-<rect x="710" y="350" width="170" height="68" rx="14" class="node b"/>
-<text x="795" y="380" text-anchor="middle" class="node-text">般若</text>
-<text x="795" y="403" text-anchor="middle" class="node-small">空與智慧</text>
-<rect x="880" y="350" width="170" height="68" rx="14" class="node b"/>
-<text x="965" y="380" text-anchor="middle" class="node-text">菩薩道</text>
-<text x="965" y="403" text-anchor="middle" class="node-small">菩提心、六度</text>
-
-<!-- philosophy -->
-<path d="M880 418 V465 H735 V500" class="edge" marker-end="url(#arrow)"/>
-<path d="M880 418 V465 H880 V500" class="edge" marker-end="url(#arrow)"/>
-<path d="M880 418 V465 H1025 V500" class="edge" marker-end="url(#arrow)"/>
-<rect x="650" y="500" width="170" height="68" rx="14" class="node d"/>
-<text x="735" y="530" text-anchor="middle" class="node-text">中觀</text>
-<text x="735" y="553" text-anchor="middle" class="node-small">龍樹、二諦、中道</text>
-<rect x="795" y="500" width="170" height="68" rx="14" class="node d"/>
-<text x="880" y="530" text-anchor="middle" class="node-text">唯識</text>
-<text x="880" y="553" text-anchor="middle" class="node-small">心識、種子、轉識成智</text>
-<rect x="940" y="500" width="170" height="68" rx="14" class="node d"/>
-<text x="1025" y="530" text-anchor="middle" class="node-text">如來藏／佛性</text>
-<text x="1025" y="553" text-anchor="middle" class="node-small">成佛可能性</text>
-
-<!-- Chinese schools -->
-<path d="M1220 267 V315 H1120 V350" class="edge" marker-end="url(#arrow)"/>
-<path d="M1220 267 V315 H1220 V350" class="edge" marker-end="url(#arrow)"/>
-<path d="M1220 267 V315 H1320 V350" class="edge" marker-end="url(#arrow)"/>
-<rect x="1035" y="350" width="170" height="68" rx="14" class="node c"/>
-<text x="1120" y="380" text-anchor="middle" class="node-text">天台／三論</text>
-<text x="1120" y="403" text-anchor="middle" class="node-small">法華、三諦、中觀</text>
-<rect x="1135" y="430" width="170" height="68" rx="14" class="node c"/>
-<text x="1220" y="460" text-anchor="middle" class="node-text">華嚴</text>
-<text x="1220" y="483" text-anchor="middle" class="node-small">法界緣起、事事無礙</text>
-<rect x="1235" y="350" width="170" height="68" rx="14" class="node c"/>
-<text x="1320" y="380" text-anchor="middle" class="node-text">法相／禪／淨土</text>
-<text x="1320" y="403" text-anchor="middle" class="node-small">唯識、禪修、念佛</text>
-
-<!-- synthesis -->
-<path d="M180 418 V620 H700 V690" class="edge" marker-end="url(#arrow)"/>
-<path d="M605 418 V620 H700 V690" class="edge" marker-end="url(#arrow)"/>
-<path d="M880 568 V620 H700 V690" class="edge" marker-end="url(#arrow)"/>
-<path d="M1220 498 V620 H700 V690" class="edge" marker-end="url(#arrow)"/>
-<rect x="520" y="690" width="360" height="92" rx="20" class="node root"/>
-<text x="700" y="728" text-anchor="middle" class="node-text">佛學的整合</text>
-<text x="700" y="755" text-anchor="middle" class="node-small">智慧 × 慈悲 × 戒定慧 × 生命實踐</text>
-
-<path d="M700 782 V830" class="edge" marker-end="url(#arrow)"/>
-<rect x="410" y="830" width="580" height="105" rx="20" class="node"/>
-<text x="700" y="865" text-anchor="middle" class="node-text">核心方向：理解苦 → 看見緣起 → 體會無我 → 開展智慧與慈悲</text>
-<text x="700" y="895" text-anchor="middle" class="node-small">由知識理解走向觀照、修行與生命轉化</text>
+<svg viewBox="0 0 940 718" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="佛學學習核心知識樹">
+<rect x="350" y="16" width="240" height="62" rx="8" fill="#765536"/>
+<text x="470" y="43" font-size="21" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛學</text>
+<text x="470" y="66" font-size="13.5" fill="#FFFFFF" text-anchor="middle">Buddhist Studies</text>
+<path d="M470,78 V98" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M124.0,118 V104 Q124.0,98 130.0,98 H810.0 Q816.0,98 816.0,104 V118" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M332.0,98 V118" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M574.0,98 V118" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M124,127 l-5,-9 h10 Z" fill="#A08B70"/>
+<path d="M332,127 l-5,-9 h10 Z" fill="#A08B70"/>
+<path d="M574,127 l-5,-9 h10 Z" fill="#A08B70"/>
+<path d="M816,127 l-5,-9 h10 Z" fill="#A08B70"/>
+<rect x="24" y="128" width="200" height="362" rx="7" fill="#F0EDE1" stroke="#64745B" stroke-opacity="0.5"/>
+<path d="M24,190 V135 a7,7 0 0 1 7,-7 H217 a7,7 0 0 1 7,7 V190 Z" fill="#64745B"/>
+<text x="124" y="156" font-size="19" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛教史</text>
+<text x="124" y="179" font-size="13.5" fill="#FFFFFF" text-anchor="middle">起源 → 部派</text>
+<rect x="232" y="128" width="200" height="362" rx="7" fill="#F0EDE1" stroke="#64745B" stroke-opacity="0.5"/>
+<path d="M232,190 V135 a7,7 0 0 1 7,-7 H425 a7,7 0 0 1 7,7 V190 Z" fill="#64745B"/>
+<text x="332" y="156" font-size="19" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">基本教義</text>
+<text x="332" y="179" font-size="13.5" fill="#FFFFFF" text-anchor="middle">苦、集、滅、道</text>
+<rect x="440" y="128" width="268" height="362" rx="7" fill="#EFECE5" stroke="#5E7180" stroke-opacity="0.5"/>
+<path d="M440,190 V135 a7,7 0 0 1 7,-7 H701 a7,7 0 0 1 7,7 V190 Z" fill="#5E7180"/>
+<text x="574" y="156" font-size="19" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大乘佛教</text>
+<text x="574" y="179" font-size="13.5" fill="#FFFFFF" text-anchor="middle">菩薩道、般若</text>
+<rect x="716" y="128" width="200" height="362" rx="7" fill="#F3EBE1" stroke="#8A6258" stroke-opacity="0.5"/>
+<path d="M716,190 V135 a7,7 0 0 1 7,-7 H909 a7,7 0 0 1 7,7 V190 Z" fill="#8A6258"/>
+<text x="816" y="156" font-size="19" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">漢傳佛教</text>
+<text x="816" y="179" font-size="13.5" fill="#FFFFFF" text-anchor="middle">中國化與宗派化</text>
+<rect x="36" y="202" width="176" height="134" rx="6" fill="#FFFEFB" stroke="#64745B" stroke-opacity="0.55"/>
+<path d="M42,202 V336 H41 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#64745B"/>
+<text x="126" y="265" font-size="16" fill="#64745B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛陀與早期</text>
+<text x="126" y="288" font-size="13.5" fill="#3F3A32" text-anchor="middle">教團、戒律</text>
+<rect x="36" y="344" width="176" height="134" rx="6" fill="#FFFEFB" stroke="#64745B" stroke-opacity="0.55"/>
+<path d="M42,344 V478 H41 a5,5 0 0 1 -5,-5 V349 a5,5 0 0 1 5,-5 Z" fill="#64745B"/>
+<text x="126" y="407" font-size="16" fill="#64745B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">部派佛教</text>
+<text x="126" y="430" font-size="13.5" fill="#3F3A32" text-anchor="middle">阿毘達磨</text>
+<rect x="244" y="202" width="176" height="134" rx="6" fill="#FFFEFB" stroke="#64745B" stroke-opacity="0.55"/>
+<path d="M250,202 V336 H249 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#64745B"/>
+<text x="334" y="265" font-size="16" fill="#64745B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">四聖諦／八正道</text>
+<text x="334" y="288" font-size="13.5" fill="#3F3A32" text-anchor="middle">解脫的實踐架構</text>
+<rect x="244" y="344" width="176" height="134" rx="6" fill="#FFFEFB" stroke="#64745B" stroke-opacity="0.55"/>
+<path d="M250,344 V478 H249 a5,5 0 0 1 -5,-5 V349 a5,5 0 0 1 5,-5 Z" fill="#64745B"/>
+<text x="334" y="407" font-size="16" fill="#64745B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">緣起／五蘊／無我</text>
+<text x="334" y="430" font-size="13.5" fill="#3F3A32" text-anchor="middle">存在與經驗分析</text>
+<rect x="728" y="202" width="176" height="86.6667" rx="6" fill="#FFFEFB" stroke="#8A6258" stroke-opacity="0.55"/>
+<path d="M734,202 V288.667 H733 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#8A6258"/>
+<text x="818" y="241.333" font-size="16" fill="#8A6258" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">天台／三論</text>
+<text x="818" y="264.333" font-size="13.5" fill="#3F3A32" text-anchor="middle">法華、三諦、中觀</text>
+<rect x="728" y="296.667" width="176" height="86.6667" rx="6" fill="#FFFEFB" stroke="#8A6258" stroke-opacity="0.55"/>
+<path d="M734,296.667 V383.333 H733 a5,5 0 0 1 -5,-5 V301.667 a5,5 0 0 1 5,-5 Z" fill="#8A6258"/>
+<text x="818" y="336" font-size="16" fill="#8A6258" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">華嚴</text>
+<text x="818" y="359" font-size="13.5" fill="#3F3A32" text-anchor="middle">法界緣起、事事無礙</text>
+<rect x="728" y="391.333" width="176" height="86.6667" rx="6" fill="#FFFEFB" stroke="#8A6258" stroke-opacity="0.55"/>
+<path d="M734,391.333 V478 H733 a5,5 0 0 1 -5,-5 V396.333 a5,5 0 0 1 5,-5 Z" fill="#8A6258"/>
+<text x="818" y="430.667" font-size="16" fill="#8A6258" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法相／禪／淨土</text>
+<text x="818" y="453.667" font-size="13.5" fill="#3F3A32" text-anchor="middle">唯識、禪修、念佛</text>
+<rect x="452" y="202" width="118" height="60" rx="6" fill="#FFFEFB" stroke="#5E7180" stroke-opacity="0.55"/>
+<path d="M458,202 V262 H457 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#5E7180"/>
+<text x="513" y="228" font-size="16" fill="#5E7180" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">般若</text>
+<text x="513" y="251" font-size="13.5" fill="#3F3A32" text-anchor="middle">空與智慧</text>
+<rect x="578" y="202" width="118" height="60" rx="6" fill="#FFFEFB" stroke="#5E7180" stroke-opacity="0.55"/>
+<path d="M584,202 V262 H583 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#5E7180"/>
+<text x="639" y="228" font-size="16" fill="#5E7180" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩薩道</text>
+<text x="639" y="251" font-size="13.5" fill="#3F3A32" text-anchor="middle">菩提心、六度</text>
+<path d="M574,266 V276" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M574,285 l-5,-9 h10 Z" fill="#A08B70"/>
+<rect x="452" y="288" width="244" height="58" rx="6" fill="#FFFEFB" stroke="#75627B" stroke-opacity="0.55"/>
+<path d="M458,288 V346 H457 a5,5 0 0 1 -5,-5 V293 a5,5 0 0 1 5,-5 Z" fill="#75627B"/>
+<text x="576" y="313" font-size="16" fill="#75627B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">中觀</text>
+<text x="576" y="336" font-size="13.5" fill="#3F3A32" text-anchor="middle">龍樹、二諦、中道</text>
+<rect x="452" y="354" width="244" height="58" rx="6" fill="#FFFEFB" stroke="#75627B" stroke-opacity="0.55"/>
+<path d="M458,354 V412 H457 a5,5 0 0 1 -5,-5 V359 a5,5 0 0 1 5,-5 Z" fill="#75627B"/>
+<text x="576" y="379" font-size="16" fill="#75627B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">唯識</text>
+<text x="576" y="402" font-size="13.5" fill="#3F3A32" text-anchor="middle">心識、種子、轉識成智</text>
+<rect x="452" y="420" width="244" height="58" rx="6" fill="#FFFEFB" stroke="#75627B" stroke-opacity="0.55"/>
+<path d="M458,420 V478 H457 a5,5 0 0 1 -5,-5 V425 a5,5 0 0 1 5,-5 Z" fill="#75627B"/>
+<text x="576" y="445" font-size="16" fill="#75627B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">如來藏／佛性</text>
+<text x="576" y="468" font-size="13.5" fill="#3F3A32" text-anchor="middle">成佛可能性</text>
+<path d="M124.0,490 V504 Q124.0,510 130.0,510 H810.0 Q816.0,510 816.0,504 V490" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M332.0,490 V510" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M574.0,490 V510" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M470,510 V526" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M470,535 l-5,-9 h10 Z" fill="#A08B70"/>
+<rect x="270" y="536" width="400" height="66" rx="8" fill="#765536"/>
+<text x="470" y="565" font-size="19" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛學的整合</text>
+<text x="470" y="589" font-size="14" fill="#FFFFFF" text-anchor="middle">智慧 × 慈悲 × 戒定慧 × 生命實踐</text>
+<path d="M470,602 V616" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M470,625 l-5,-9 h10 Z" fill="#A08B70"/>
+<rect x="150" y="626" width="640" height="76" rx="8" fill="#FFFEFB" stroke="#765536" stroke-opacity="0.8"/>
+<path d="M156,626 V702 H155 a5,5 0 0 1 -5,-5 V631 a5,5 0 0 1 5,-5 Z" fill="#765536"/>
+<text x="472" y="658" font-size="17.5" fill="#765536" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">核心方向：理解苦 → 看見緣起 → 體會無我 → 開展智慧與慈悲</text>
+<text x="472" y="684" font-size="14" fill="#3F3A32" text-anchor="middle">由知識理解走向觀照、修行與生命轉化</text>
 </svg>
 </div>
 </section>
@@ -198,29 +188,43 @@ footer{padding:40px 0 70px;text-align:center;color:var(--muted)}
 <section id="route">
 <div class="section-title"><h2>② 核心學習路線</h2><span>由基礎到宗派</span></div>
 <div class="card tree-wrap">
-<svg viewBox="0 0 1400 330" role="img" aria-label="佛學核心學習路線">
-<defs>
-<marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-<path d="M0,0 L10,5 L0,10 z" class="arrow"/>
-</marker>
-</defs>
-<text x="700" y="35" text-anchor="middle" class="svg-title">一條可以反覆循環的佛學學習路線</text>
-<g transform="translate(30,85)">
-<rect x="0" y="0" width="150" height="72" rx="16" class="node root"/><text x="75" y="43" text-anchor="middle" class="node-text">苦</text>
-<path d="M150 36 H205" class="edge" marker-end="url(#arr2)"/>
-<rect x="205" y="0" width="150" height="72" rx="16" class="node a"/><text x="280" y="43" text-anchor="middle" class="node-text">四聖諦</text>
-<path d="M355 36 H410" class="edge" marker-end="url(#arr2)"/>
-<rect x="410" y="0" width="150" height="72" rx="16" class="node a"/><text x="485" y="43" text-anchor="middle" class="node-text">緣起</text>
-<path d="M560 36 H615" class="edge" marker-end="url(#arr2)"/>
-<rect x="615" y="0" width="150" height="72" rx="16" class="node b"/><text x="690" y="43" text-anchor="middle" class="node-text">無我</text>
-<path d="M765 36 H820" class="edge" marker-end="url(#arr2)"/>
-<rect x="820" y="0" width="150" height="72" rx="16" class="node b"/><text x="895" y="43" text-anchor="middle" class="node-text">大乘</text>
-<path d="M970 36 H1025" class="edge" marker-end="url(#arr2)"/>
-<rect x="1025" y="0" width="150" height="72" rx="16" class="node d"/><text x="1100" y="43" text-anchor="middle" class="node-text">中觀／唯識</text>
-<path d="M1175 36 H1230" class="edge" marker-end="url(#arr2)"/>
-<rect x="1230" y="0" width="120" height="72" rx="16" class="node c"/><text x="1290" y="43" text-anchor="middle" class="node-text">漢傳</text>
-</g>
-<text x="700" y="215" text-anchor="middle" class="svg-sub">深入後再回到「苦、緣起、無我」：佛學不是只累積知識，而是讓理解與實踐互相驗證。</text>
+<svg viewBox="0 0 940 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="佛學核心學習路線">
+<text x="470" y="36" font-size="20" fill="#3F3A32" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一條可以反覆循環的佛學學習路線</text>
+<rect x="24" y="62" width="112" height="58" rx="8" fill="#765536"/>
+<text x="80" y="97" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">苦</text>
+<rect x="154" y="62" width="112" height="58" rx="8" fill="#64745B"/>
+<text x="210" y="97" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">四聖諦</text>
+<path d="M137,91 H145" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M153,91 l-9,-5 v10 Z" fill="#A08B70"/>
+<rect x="284" y="62" width="112" height="58" rx="8" fill="#64745B"/>
+<text x="340" y="97" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">緣起</text>
+<path d="M267,91 H275" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M283,91 l-9,-5 v10 Z" fill="#A08B70"/>
+<rect x="414" y="62" width="112" height="58" rx="8" fill="#5E7180"/>
+<text x="470" y="97" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">無我</text>
+<path d="M397,91 H405" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M413,91 l-9,-5 v10 Z" fill="#A08B70"/>
+<rect x="544" y="62" width="112" height="58" rx="8" fill="#5E7180"/>
+<text x="600" y="97" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大乘</text>
+<path d="M527,91 H535" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M543,91 l-9,-5 v10 Z" fill="#A08B70"/>
+<rect x="674" y="62" width="112" height="58" rx="8" fill="#75627B"/>
+<text x="730" y="97" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">中觀／唯識</text>
+<path d="M657,91 H665" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M673,91 l-9,-5 v10 Z" fill="#A08B70"/>
+<rect x="804" y="62" width="112" height="58" rx="8" fill="#8A6258"/>
+<text x="860" y="97" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">漢傳</text>
+<path d="M787,91 H795" fill="none" stroke="#A08B70" stroke-width="2"/>
+<path d="M803,91 l-9,-5 v10 Z" fill="#A08B70"/>
+<path d="M860.0,120 V146 Q860.0,154 852.0,154 H88.0 Q80.0,154 80.0,146 V132" fill="none" stroke="#A08B70" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M340.0,154 V132" fill="none" stroke="#A08B70" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M470.0,154 V132" fill="none" stroke="#A08B70" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M80,122 l-5,9 h10 Z" fill="#A08B70"/>
+<path d="M340,122 l-5,9 h10 Z" fill="#A08B70"/>
+<path d="M470,122 l-5,9 h10 Z" fill="#A08B70"/>
+<rect x="24" y="172" width="892" height="48" rx="7" fill="#FFFEFB" stroke="#765536" stroke-opacity="0.6"/>
+<path d="M30,172 V220 H29 a5,5 0 0 1 -5,-5 V177 a5,5 0 0 1 5,-5 Z" fill="#765536"/>
+<text x="472" y="201" font-size="15" fill="#3F3A32" text-anchor="middle">深入後再回到「苦、緣起、無我」：佛學不是只累積知識，而是讓理解與實踐互相驗證。</text>
 </svg>
 </div>
 </section>

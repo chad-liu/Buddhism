@@ -58,9 +58,18 @@
   .warn{border-left:3px solid var(--cinnabar);padding:10px 0 10px 16px;
     color:var(--ink);font-size:14px;background:rgba(156,58,40,.05)}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
-  .tscroll table{margin:0}
   .src{color:var(--muted);font-size:12.5px}
   a{color:var(--indigo)}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -83,22 +92,24 @@
 <section>
   <h2>一、禪宗與淨土宗的核心差異</h2>
   <div class="frame">
-<svg viewBox="0 0 940 192.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一、禪宗與淨土宗的核心差異">
-<text x="40" y="26" font-size="11" fill="#685C45">一、禪宗與淨土宗的核心差異</text>
-<rect x="40" y="44" width="418" height="128.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="249" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">禪宗</text>
-<text x="54" y="87.75" font-size="11.5" fill="#1C2538">核心：觀心、參禪、明心見性</text>
-<text x="54" y="104.75" font-size="11.5" fill="#1C2538">參究心性與自我執著</text>
-<text x="54" y="121.75" font-size="11.5" fill="#1C2538">重視禪定與智慧</text>
-<text x="54" y="138.75" font-size="11.5" fill="#1C2538">以覺悟、解脫為目標</text>
-<text x="54" y="155.75" font-size="11.5" fill="#1C2538">常見方法：坐禪、參話頭、默照</text>
-<rect x="482" y="44" width="418" height="128.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="691" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">淨土宗</text>
-<text x="496" y="87.75" font-size="11.5" fill="#3A3020">核心：信、願、持名念佛</text>
-<text x="496" y="104.75" font-size="11.5" fill="#3A3020">信受阿彌陀佛本願</text>
-<text x="496" y="121.75" font-size="11.5" fill="#3A3020">發願往生西方極樂世界</text>
-<text x="496" y="138.75" font-size="11.5" fill="#3A3020">持念「南無阿彌陀佛」</text>
-<text x="496" y="155.75" font-size="11.5" fill="#3A3020">以往生淨土、繼續修行為重要目標</text>
+<svg viewBox="0 0 940 227" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一、禪宗與淨土宗的核心差異">
+<text x="12" y="26" font-size="13" fill="#685C45">一、禪宗與淨土宗的核心差異</text>
+<rect x="9.9" y="44" width="447.3" height="171" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="233.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">禪宗</text>
+<text x="25.9" y="107.5" font-size="14" fill="#3A3020">核心：觀心、參禪、明心見性</text>
+<text x="25.9" y="130.5" font-size="14" fill="#3A3020">參究心性與自我執著</text>
+<text x="25.9" y="153.5" font-size="14" fill="#3A3020">重視禪定與智慧</text>
+<text x="25.9" y="176.5" font-size="14" fill="#3A3020">以覺悟、解脫為目標</text>
+<text x="25.9" y="199.5" font-size="14" fill="#3A3020">常見方法：坐禪、參話頭、默照</text>
+<rect x="482.8" y="44" width="447.3" height="171" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="706.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">淨土宗</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">核心：信、願、持名念佛</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">信受阿彌陀佛本願</text>
+<text x="498.8" y="153.5" font-size="14" fill="#3A3020">發願往生西方極樂世界</text>
+<text x="498.8" y="176.5" font-size="14" fill="#3A3020">持念「南無阿彌陀佛」</text>
+<text x="498.8" y="199.5" font-size="14" fill="#3A3020">以往生淨土、繼續修行為重要目標</text>
 </svg>
 </div>
   <div class="tscroll">
@@ -119,42 +130,51 @@
   <h2>二、禪淨合流的歷史發展</h2>
   <p>禪淨合流<b>不是某一位祖師突然創造的</b>，而是經過長期的思想交流、修行實踐與佛教社會生活逐漸形成的。</p>
   <div class="frame">
-<svg viewBox="0 0 940 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、禪淨合流的歷史發展">
-<text x="40" y="26" font-size="11" fill="#685C45">二、禪淨合流的歷史發展</text>
-<rect x="300" y="44" width="440" height="48" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="520" y="72.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">慧遠與廬山念佛傳統</text>
-<text x="280" y="64" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">東晉</text>
-<text x="280" y="80" font-size="10" fill="#685C45" text-anchor="end">4–5世紀</text>
-<line x1="520" y1="92" x2="520" y2="112" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M516.5,106 L523.5,106 L520,112 Z" fill="#8A7A58"/>
-<rect x="300" y="112" width="440" height="48" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="520" y="140.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">禪宗興盛，淨土修行持續發展</text>
-<text x="280" y="132" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">唐代</text>
-<text x="280" y="148" font-size="10" fill="#685C45" text-anchor="end">7–9世紀</text>
-<line x1="520" y1="160" x2="520" y2="180" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M516.5,174 L523.5,174 L520,180 Z" fill="#8A7A58"/>
-<rect x="300" y="180" width="440" height="48" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="520" y="208.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">永明延壽：禪淨融合的重要代表</text>
-<text x="280" y="200" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">五代、北宋</text>
-<text x="280" y="216" font-size="10" fill="#685C45" text-anchor="end">10世紀</text>
-<line x1="520" y1="228" x2="520" y2="248" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M516.5,242 L523.5,242 L520,248 Z" fill="#8A7A58"/>
-<rect x="300" y="248" width="440" height="48" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="520" y="276.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">中峰明本：禪與念佛的交融</text>
-<text x="280" y="268" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">元代</text>
-<text x="280" y="284" font-size="10" fill="#685C45" text-anchor="end">13–14世紀</text>
-<line x1="520" y1="296" x2="520" y2="316" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M516.5,310 L523.5,310 L520,316 Z" fill="#8A7A58"/>
-<rect x="300" y="316" width="440" height="48" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="520" y="344.5" font-size="12" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">蓮池袾宏、蕅益智旭：禪淨思想深化</text>
-<text x="280" y="336" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">明末</text>
-<text x="280" y="352" font-size="10" fill="#685C45" text-anchor="end">16–17世紀</text>
-<line x1="520" y1="364" x2="520" y2="384" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M516.5,378 L523.5,378 L520,384 Z" fill="#8A7A58"/>
-<rect x="300" y="384" width="440" height="48" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="520" y="412.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">印光等近代祖師推廣念佛</text>
-<text x="280" y="404" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">清末民初</text>
-<text x="280" y="420" font-size="10" fill="#685C45" text-anchor="end">19–20世紀</text>
+<svg viewBox="0 0 940 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、禪淨合流的歷史發展">
+<text x="12" y="26" font-size="13" fill="#685C45">二、禪淨合流的歷史發展</text>
+<path d="M200,67 L200,367" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M200,374 L205,365 L195,365 Z" fill="#8A7A58"/>
+<path d="M200,67 H230" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="200" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="66" font-size="16" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">東晉</text>
+<text x="178" y="84" font-size="13" fill="#3A3020" text-anchor="end">4–5世紀</text>
+<path d="M200,121 H230" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="200" cy="121" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="120" font-size="16" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">唐代</text>
+<text x="178" y="138" font-size="13" fill="#3A3020" text-anchor="end">7–9世紀</text>
+<path d="M200,175 H230" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="200" cy="175" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="174" font-size="16" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">五代、北宋</text>
+<text x="178" y="192" font-size="13" fill="#3A3020" text-anchor="end">10世紀</text>
+<path d="M200,229 H230" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="200" cy="229" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="228" font-size="16" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">元代</text>
+<text x="178" y="246" font-size="13" fill="#3A3020" text-anchor="end">13–14世紀</text>
+<path d="M200,283 H230" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="200" cy="283" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="282" font-size="16" fill="#2E3E62" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">明末</text>
+<text x="178" y="300" font-size="13" fill="#3A3020" text-anchor="end">16–17世紀</text>
+<path d="M200,337 H230" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="200" cy="337" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="336" font-size="16" fill="#3E5C4E" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">清末民初</text>
+<text x="178" y="354" font-size="13" fill="#3A3020" text-anchor="end">19–20世紀</text>
+<rect x="230" y="44" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M236,44 V90 H235 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="252" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">慧遠與廬山念佛傳統</text>
+<rect x="230" y="98" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M236,98 V144 H235 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="252" y="127" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">禪宗興盛，淨土修行持續發展</text>
+<rect x="230" y="152" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M236,152 V198 H235 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="252" y="181" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">永明延壽：禪淨融合的重要代表</text>
+<rect x="230" y="206" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M236,206 V252 H235 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="252" y="235" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">中峰明本：禪與念佛的交融</text>
+<rect x="230" y="260" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M236,260 V306 H235 a5,5 0 0 1 -5,-5 V265 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="252" y="289" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">蓮池袾宏、蕅益智旭：禪淨思想深化</text>
+<rect x="230" y="314" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M236,314 V360 H235 a5,5 0 0 1 -5,-5 V319 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="252" y="343" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">印光等近代祖師推廣念佛</text>
 </svg>
 </div>
 
@@ -175,20 +195,22 @@
   <h3>歷史上的關鍵人物：永明延壽</h3>
   <p>永明延壽常被視為禪淨雙修的重要象徵。他的思想有三個值得掌握的重點：</p>
   <div class="frame">
-<svg viewBox="0 0 940 141.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="歷史上的關鍵人物：永明延壽">
-<text x="40" y="26" font-size="11" fill="#685C45">歷史上的關鍵人物：永明延壽</text>
-<rect x="40" y="44" width="270.667" height="77.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="175.333" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">理事兼修</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">理解心性與實際修行</text>
-<text x="54" y="104.75" font-size="11.5" fill="#3A3020">不能偏廢。</text>
-<rect x="334.667" y="44" width="270.667" height="77.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">萬善齊修</text>
-<text x="348.667" y="87.75" font-size="11.5" fill="#5A241A">不應以單一法門否定</text>
-<text x="348.667" y="104.75" font-size="11.5" fill="#5A241A">其他有助於解脫的善行。</text>
-<rect x="629.333" y="44" width="270.667" height="77.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="764.667" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">念佛與禪定可以相輔相成</text>
-<text x="643.333" y="87.75" font-size="11.5" fill="#1C2538">念佛既可以攝心，也可以與</text>
-<text x="643.333" y="104.75" font-size="11.5" fill="#1C2538">對心性、實相的觀照相結合。</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="歷史上的關鍵人物：永明延壽">
+<text x="12" y="26" font-size="13" fill="#685C45">歷史上的關鍵人物：永明延壽</text>
+<rect x="9.9" y="44" width="289.6" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">理事兼修</text>
+<text x="154.7" y="119" font-size="14" fill="#3A3020" text-anchor="middle">理解心性與實際修行不能偏廢。</text>
+<rect x="325.2" y="44" width="289.6" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">萬善齊修</text>
+<text x="341.2" y="107.5" font-size="14" fill="#3A3020">不應以單一法門否定其他有助於解</text>
+<text x="341.2" y="130.5" font-size="14" fill="#3A3020">脫的善行。</text>
+<rect x="640.5" y="44" width="289.6" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">念佛與禪定可以相輔相成</text>
+<text x="656.5" y="107.5" font-size="14" fill="#3A3020">念佛既可以攝心，也可以與對心性、實相</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">的觀照相結合。</text>
 </svg>
 </div>
   <p class="caveat">後世常引用相傳與永明延壽有關的「四料簡」來表達禪淨並重的思想。不過，<b>這段文字的作者歸屬與傳承問題，在文獻研究上仍應審慎處理，不宜只憑後世流傳便視為毫無爭議的原始史料。</b></p>
@@ -198,23 +220,26 @@
   <h2>三、禪淨合流的三種主要形式</h2>
   <p>「禪淨合流」<b>不是單一修法</b>，而是有不同深度與側重的實踐方式。</p>
   <div class="frame">
-<svg viewBox="0 0 940 383.375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三、禪淨合流的三種主要形式">
-<text x="40" y="26" font-size="11" fill="#685C45">三、禪淨合流的三種主要形式</text>
-<rect x="40" y="44" width="860" height="97.125" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="66.375" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第一種：禪淨雙修</text>
-<text x="470" y="87.375" font-size="11" fill="#3A3020" text-anchor="middle">兩種法門並行</text>
-<text x="470" y="106.375" font-size="11" fill="#3A3020" text-anchor="middle">一方面坐禪、參話頭或觀照自心，另一方面持名念佛、發願往生淨土。</text>
-<text x="470" y="125.375" font-size="11" fill="#3A3020" text-anchor="middle">特色：兩種修行方式各有作用，彼此補充。</text>
-<rect x="40" y="155.125" width="860" height="97.125" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="177.5" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第二種：念佛禪</text>
-<text x="470" y="198.5" font-size="11" fill="#5A241A" text-anchor="middle">以念佛攝心入定</text>
-<text x="470" y="217.5" font-size="11" fill="#5A241A" text-anchor="middle">將念佛作為禪修的主要方法，不只口念佛號，也重視心念與佛號相應。</text>
-<text x="470" y="236.5" font-size="11" fill="#5A241A" text-anchor="middle">特色：念佛本身就可以成為攝心、修定與觀照的法門。</text>
-<rect x="40" y="266.25" width="860" height="97.125" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="288.625" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第三種：禪淨在義理上的會通</text>
-<text x="470" y="309.625" font-size="11" fill="#1C2538" text-anchor="middle">從心性與佛願理解兩者</text>
-<text x="470" y="328.625" font-size="11" fill="#1C2538" text-anchor="middle">進一步探討「自性彌陀」「唯心淨土」與西方極樂世界之間的關係。</text>
-<text x="470" y="347.625" font-size="11" fill="#1C2538" text-anchor="middle">特色：不只在日常功課上兼修，也在教理上探討禪與淨土如何相通。</text>
+<svg viewBox="0 0 940 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三、禪淨合流的三種主要形式">
+<text x="12" y="26" font-size="13" fill="#685C45">三、禪淨合流的三種主要形式</text>
+<rect x="10" y="44" width="920" height="104" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M16,44 V148 H15 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="32" y="69" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">第一種：禪淨雙修</text>
+<text x="32" y="91" font-size="14" fill="#3A3020">兩種法門並行</text>
+<text x="32" y="113" font-size="14" fill="#3A3020">一方面坐禪、參話頭或觀照自心，另一方面持名念佛、發願往生淨土。</text>
+<text x="32" y="135" font-size="14" fill="#3A3020">特色：兩種修行方式各有作用，彼此補充。</text>
+<rect x="10" y="156" width="920" height="104" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M16,156 V260 H15 a5,5 0 0 1 -5,-5 V161 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="32" y="181" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">第二種：念佛禪</text>
+<text x="32" y="203" font-size="14" fill="#3A3020">以念佛攝心入定</text>
+<text x="32" y="225" font-size="14" fill="#3A3020">將念佛作為禪修的主要方法，不只口念佛號，也重視心念與佛號相應。</text>
+<text x="32" y="247" font-size="14" fill="#3A3020">特色：念佛本身就可以成為攝心、修定與觀照的法門。</text>
+<rect x="10" y="268" width="920" height="104" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M16,268 V372 H15 a5,5 0 0 1 -5,-5 V273 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="32" y="293" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">第三種：禪淨在義理上的會通</text>
+<text x="32" y="315" font-size="14" fill="#3A3020">從心性與佛願理解兩者</text>
+<text x="32" y="337" font-size="14" fill="#3A3020">進一步探討「自性彌陀」「唯心淨土」與西方極樂世界之間的關係。</text>
+<text x="32" y="359" font-size="14" fill="#3A3020">特色：不只在日常功課上兼修，也在教理上探討禪與淨土如何相通。</text>
 </svg>
 </div>
   <p>各形式的例子：第一種是「平時禪坐，早晚念佛；念佛時專注佛號，也觀察妄念如何生滅」；第二種是「專注持念『南無阿彌陀佛』，妄念生起時覺察它，不隨妄念散亂，再回到佛號」；第三種則是「一方面理解心性與境界的關係，另一方面仍以信願持名，祈願往生極樂世界」。</p>
@@ -240,16 +265,16 @@
   <h2>五、禪淨合流如何看待「自力」與「他力」？</h2>
   <p>這是禪淨思想中另一個關鍵問題。</p>
   <div class="frame">
-<svg viewBox="0 0 940 141.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五、禪淨合流如何看待「自力」與「他力」？">
-<text x="40" y="26" font-size="11" fill="#685C45">五、禪淨合流如何看待「自力」與「他力」？</text>
-<rect x="40" y="44" width="418" height="77.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="249" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">自力</text>
-<text x="54" y="87.75" font-size="11.5" fill="#1C2538">透過持戒、禪定、智慧與實踐，</text>
-<text x="54" y="104.75" font-size="11.5" fill="#1C2538">逐步對治煩惱。</text>
-<rect x="482" y="44" width="418" height="77.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="691" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">他力</text>
-<text x="496" y="87.75" font-size="11.5" fill="#3A3020">在淨土信仰中，依靠阿彌陀佛本願的救度，</text>
-<text x="496" y="104.75" font-size="11.5" fill="#3A3020">發願往生極樂世界。</text>
+<svg viewBox="0 0 940 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五、禪淨合流如何看待「自力」與「他力」？">
+<text x="12" y="26" font-size="13" fill="#685C45">五、禪淨合流如何看待「自力」與「他力」？</text>
+<rect x="9.9" y="44" width="447.3" height="79" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="233.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">自力</text>
+<text x="233.5" y="107.5" font-size="14" fill="#3A3020" text-anchor="middle">透過持戒、禪定、智慧與實踐，逐步對治煩惱。</text>
+<rect x="482.8" y="44" width="447.3" height="79" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="706.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">他力</text>
+<text x="706.5" y="107.5" font-size="14" fill="#3A3020" text-anchor="middle">在淨土信仰中，依靠阿彌陀佛本願的救度，發願往生極樂世界。</text>
 </svg>
 </div>
   <p>禪淨合流的不同思想家，對兩者的關係有不同解釋。有些強調兩者互補，有些以佛願與信願持名為主，也有些從心性與佛力感應的關係來說明。</p>
@@ -260,30 +285,37 @@
   <h2>六、如何實踐禪淨合流？</h2>
   <p>以下提供一個適合初學者的日常安排，<b>重點是讓禪修、念佛與教理學習互相支持，而不是追求特殊境界</b>。</p>
   <div class="frame">
-<svg viewBox="0 0 940 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="每日禪淨共修範例">
-<text x="40" y="26" font-size="11" fill="#685C45">每日禪淨共修範例</text>
-<rect x="290" y="44" width="480" height="52" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="530" y="66" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一、安住身心</text>
-<text x="530" y="83" font-size="10.5" fill="#1E3822" text-anchor="middle">端坐或採舒適姿勢，調整呼吸，放鬆身體，讓心逐漸安定。</text>
-<text x="270" y="75" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">5 分</text>
-<line x1="530" y1="96" x2="530" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,110 L533.5,110 L530,116 Z" fill="#8A7A58"/>
-<rect x="290" y="116" width="480" height="52" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="530" y="138" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">二、持名念佛</text>
-<text x="530" y="155" font-size="10.5" fill="#3A3020" text-anchor="middle">持念「南無阿彌陀佛」，可以出聲、默念或配合念珠。</text>
-<text x="270" y="147" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">10 分</text>
-<line x1="530" y1="168" x2="530" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,182 L533.5,182 L530,188 Z" fill="#8A7A58"/>
-<rect x="290" y="188" width="480" height="52" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="530" y="210" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">三、靜坐觀心</text>
-<text x="530" y="227" font-size="10.5" fill="#1C2538" text-anchor="middle">觀察念頭、情緒與感受的生起和消退，不急著壓制，也不隨之追逐。</text>
-<text x="270" y="219" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">5 分</text>
-<line x1="530" y1="240" x2="530" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,254 L533.5,254 L530,260 Z" fill="#8A7A58"/>
-<rect x="290" y="260" width="480" height="52" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="530" y="282" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">四、發願與迴向</text>
-<text x="530" y="299" font-size="10.5" fill="#5A241A" text-anchor="middle">依自己的信仰發願往生淨土，並將修持功德迴向一切眾生。</text>
-<text x="270" y="291" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">2 分</text>
+<svg viewBox="0 0 940 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="每日禪淨共修範例">
+<text x="12" y="26" font-size="13" fill="#685C45">每日禪淨共修範例</text>
+<path d="M200,67 L200,259" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M200,266 L205,257 L195,257 Z" fill="#8A7A58"/>
+<path d="M200,67 H230" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="200" cy="67" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="73" font-size="16" fill="#3E5C4E" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">5 分</text>
+<path d="M200,121 H230" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="200" cy="121" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="127" font-size="16" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">10 分</text>
+<path d="M200,175 H230" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="200" cy="175" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="181" font-size="16" fill="#2E3E62" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">5 分</text>
+<path d="M200,229 H230" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="200" cy="229" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="235" font-size="16" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">2 分</text>
+<rect x="230" y="44" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M236,44 V90 H235 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="252" y="73" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">一、安住身心</text>
+<text x="407" y="72" font-size="14" fill="#3A3020">端坐或採舒適姿勢，調整呼吸，放鬆身體，讓心逐漸安定。</text>
+<rect x="230" y="98" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M236,98 V144 H235 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="252" y="127" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">二、持名念佛</text>
+<text x="407" y="126" font-size="14" fill="#3A3020">持念「南無阿彌陀佛」，可以出聲、默念或配合念珠。</text>
+<rect x="230" y="152" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M236,152 V198 H235 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="252" y="181" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">三、靜坐觀心</text>
+<text x="407" y="180" font-size="14" fill="#3A3020">觀察念頭、情緒與感受的生起和消退，不急著壓制，也不隨之追逐。</text>
+<rect x="230" y="206" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M236,206 V252 H235 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="252" y="235" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">四、發願與迴向</text>
+<text x="407" y="234" font-size="14" fill="#3A3020">依自己的信仰發願往生淨土，並將修持功德迴向一切眾生。</text>
 </svg>
 </div>
   <p>第二步的完整說明是：持念「南無阿彌陀佛」，可以出聲、默念或配合念珠。<b>妄念生起時，不必責備自己</b>，再將注意力帶回佛號。</p>
@@ -294,26 +326,28 @@
   <h2>七、禪淨合流對漢傳佛教的歷史意義</h2>
   <p>禪淨合流的影響，<b>不只是增加一種念佛方法</b>，而是改變了漢傳佛教修行與弘法的整體面貌。</p>
   <div class="frame">
-<svg viewBox="0 0 940 158.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七、禪淨合流對漢傳佛教的歷史意義">
-<text x="40" y="26" font-size="11" fill="#685C45">七、禪淨合流對漢傳佛教的歷史意義</text>
-<rect x="40" y="44" width="197" height="94.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="138.5" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">擴大修行的適用範圍</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">禪修與念佛可以依不同</text>
-<text x="54" y="104.75" font-size="11.5" fill="#3A3020">根機、生活條件與修行</text>
-<text x="54" y="121.75" font-size="11.5" fill="#3A3020">目標來安排。</text>
-<rect x="261" y="44" width="197" height="94.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="359.5" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">促進宗派交流</text>
-<text x="275" y="87.75" font-size="11.5" fill="#5A241A">禪宗、淨土思想與其他</text>
-<text x="275" y="104.75" font-size="11.5" fill="#5A241A">大乘教理有了更多交會。</text>
-<rect x="482" y="44" width="197" height="94.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="580.5" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">將修行帶入日常生活</text>
-<text x="496" y="87.75" font-size="11.5" fill="#1C2538">念佛容易融入家庭、</text>
-<text x="496" y="104.75" font-size="11.5" fill="#1C2538">寺院、社群與臨終</text>
-<text x="496" y="121.75" font-size="11.5" fill="#1C2538">關懷等場景。</text>
-<rect x="703" y="44" width="197" height="94.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="801.5" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">形成漢傳佛教的重要特色</text>
-<text x="717" y="87.75" font-size="11.5" fill="#1E3822">後世不少僧人與居士同時</text>
-<text x="717" y="104.75" font-size="11.5" fill="#1E3822">重視禪修、念佛、戒律與經教。</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七、禪淨合流對漢傳佛教的歷史意義">
+<text x="12" y="26" font-size="13" fill="#685C45">七、禪淨合流對漢傳佛教的歷史意義</text>
+<rect x="9.9" y="44" width="210.8" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H213.7 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="115.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">擴大修行的適用範圍</text>
+<text x="25.9" y="107.5" font-size="14" fill="#3A3020">禪修與念佛可以依不同根機、</text>
+<text x="25.9" y="130.5" font-size="14" fill="#3A3020">生活條件與修行目標來安排。</text>
+<rect x="246.4" y="44" width="210.8" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M246.4,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="351.8" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">促進宗派交流</text>
+<text x="262.4" y="107.5" font-size="14" fill="#3A3020">禪宗、淨土思想與其他大乘</text>
+<text x="262.4" y="130.5" font-size="14" fill="#3A3020">教理有了更多交會。</text>
+<rect x="482.8" y="44" width="210.8" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H686.6 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="588.2" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">將修行帶入日常生活</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">念佛容易融入家庭、寺院、</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">社群與臨終關懷等場景。</text>
+<rect x="719.3" y="44" width="210.8" height="102" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M719.3,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="824.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">形成漢傳佛教的重要特色</text>
+<text x="735.3" y="107.5" font-size="14" fill="#3A3020">後世不少僧人與居士同時重</text>
+<text x="735.3" y="130.5" font-size="14" fill="#3A3020">視禪修、念佛、戒律與經教。</text>
 </svg>
 </div>
 </section>
@@ -339,21 +373,23 @@
 <section>
   <h2>總結</h2>
   <div class="frame">
-<svg viewBox="0 0 940 175.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="禪淨合流可以從三個層次理解">
-<text x="40" y="26" font-size="11" fill="#685C45">禪淨合流可以從三個層次理解</text>
-<rect x="40" y="44" width="270.667" height="111.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="175.333" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修行方法</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">參禪與念佛並行。</text>
-<rect x="334.667" y="44" width="270.667" height="111.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">心性思想</text>
-<text x="348.667" y="87.75" font-size="11.5" fill="#5A241A">探討自性彌陀、唯心淨土</text>
-<text x="348.667" y="104.75" font-size="11.5" fill="#5A241A">與西方淨土的關係。</text>
-<rect x="629.333" y="44" width="270.667" height="111.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="764.667" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛教史發展</text>
-<text x="643.333" y="87.75" font-size="11.5" fill="#1C2538">從永明延壽等人的思想，</text>
-<text x="643.333" y="104.75" font-size="11.5" fill="#1C2538">到明末祖師與近代佛教的</text>
-<text x="643.333" y="121.75" font-size="11.5" fill="#1C2538">廣泛實踐，逐步形成漢傳</text>
-<text x="643.333" y="138.75" font-size="11.5" fill="#1C2538">佛教的重要修行特色。</text>
+<svg viewBox="0 0 940 181" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="禪淨合流可以從三個層次理解">
+<text x="12" y="26" font-size="13" fill="#685C45">禪淨合流可以從三個層次理解</text>
+<rect x="9.9" y="44" width="289.6" height="125" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">修行方法</text>
+<text x="154.7" y="130.5" font-size="14" fill="#3A3020" text-anchor="middle">參禪與念佛並行。</text>
+<rect x="325.2" y="44" width="289.6" height="125" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">心性思想</text>
+<text x="341.2" y="119" font-size="14" fill="#3A3020">探討自性彌陀、唯心淨土與西方淨</text>
+<text x="341.2" y="142" font-size="14" fill="#3A3020">土的關係。</text>
+<rect x="640.5" y="44" width="289.6" height="125" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛教史發展</text>
+<text x="656.5" y="107.5" font-size="14" fill="#3A3020">從永明延壽等人的思想，到明末祖師與近</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">代佛教的廣泛實踐，逐步形成漢傳佛教的</text>
+<text x="656.5" y="153.5" font-size="14" fill="#3A3020">重要修行特色。</text>
 </svg>
 </div>
 </section>
