@@ -484,7 +484,12 @@ CSS = """
 """
 
 # 強調樣式的表格（深金表頭、斑馬紋、首欄加重），只用在列出的資料夾，其他頁面維持原樣
-STYLED_TABLE_DIRS = ("2-4.印度大乘", "2-5.漢傳佛教")
+STYLED_TABLE_DIRS = (
+    "2-4.印度大乘", "2-5.漢傳佛教",
+    # 4.佛學經典
+    "1.佛前印度", "2.早期經典", "2.阿毘達磨", "3.初期大乘", "4.般若與中觀系",
+    "5.如來藏", "6.瑜伽行系(唯識)", "7.淨土三經", "8.禪宗", "9.其他",
+)
 TABLE_CSS = """
   .tbl{border:1px solid #A89F7C;border-radius:8px;background:#F6F4EA}
   .tbl table{border-collapse:separate;border-spacing:0}

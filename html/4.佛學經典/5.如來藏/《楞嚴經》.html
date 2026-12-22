@@ -58,9 +58,18 @@
   .warn{border-left:3px solid var(--cinnabar);padding:10px 0 10px 16px;
     color:var(--ink);font-size:14px;background:rgba(156,58,40,.05)}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
-  .tscroll table{margin:0}
   .src{color:var(--muted);font-size:12.5px}
   a{color:var(--indigo)}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -77,23 +86,26 @@
   如果說《大乘起信論》以「一心、二門、三大」說明眾生心與真如、生滅的關係，那麼《楞嚴經》特別著重於追問：<b>我們平常所認為的「心」，究竟是真正的心，還是隨境而生滅的妄心？又如何由妄識返照真心，走向解脫？</b>
 </div>
 <div class="frame">
-<svg viewBox="0 0 940 158.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="如何由妄識返照真心，走向解脫">
-<text x="40" y="26" font-size="11" fill="#685C45">如何由妄識返照真心，走向解脫</text>
-<rect x="40" y="44" width="270.667" height="94.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="175.333" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">心性</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">一、辨心：什麼是真心？</text>
-<text x="54" y="104.75" font-size="11.5" fill="#3A3020">區分攀緣分別的妄心與經中所說的</text>
-<text x="54" y="121.75" font-size="11.5" fill="#3A3020">常住真心、妙明真心。</text>
-<rect x="334.667" y="44" width="270.667" height="94.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">觀照</text>
-<text x="348.667" y="87.75" font-size="11.5" fill="#5A241A">二、返觀：如何認識身心？</text>
-<text x="348.667" y="104.75" font-size="11.5" fill="#5A241A">從六根、六塵、六識及七大等層面，</text>
-<text x="348.667" y="121.75" font-size="11.5" fill="#5A241A">檢視身心與世界的關係。</text>
-<rect x="629.333" y="44" width="270.667" height="94.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="764.667" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修證</text>
-<text x="643.333" y="87.75" font-size="11.5" fill="#1E3822">三、修行：如何由迷轉悟？</text>
-<text x="643.333" y="104.75" font-size="11.5" fill="#1E3822">以戒律、禪定、智慧及觀音耳根</text>
-<text x="643.333" y="121.75" font-size="11.5" fill="#1E3822">圓通等法門，實踐返妄歸真的修行。</text>
+<svg viewBox="0 0 940 181" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="如何由妄識返照真心，走向解脫">
+<text x="12" y="26" font-size="13" fill="#685C45">如何由妄識返照真心，走向解脫</text>
+<rect x="9.9" y="44" width="289.6" height="125" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">心性</text>
+<text x="25.9" y="107.5" font-size="14" fill="#3A3020">一、辨心：什麼是真心？</text>
+<text x="25.9" y="130.5" font-size="14" fill="#3A3020">區分攀緣分別的妄心與經中所說的常住真</text>
+<text x="25.9" y="153.5" font-size="14" fill="#3A3020">心、妙明真心。</text>
+<rect x="325.2" y="44" width="289.6" height="125" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">觀照</text>
+<text x="341.2" y="107.5" font-size="14" fill="#3A3020">二、返觀：如何認識身心？</text>
+<text x="341.2" y="130.5" font-size="14" fill="#3A3020">從六根、六塵、六識及七大等層面，檢視</text>
+<text x="341.2" y="153.5" font-size="14" fill="#3A3020">身心與世界的關係。</text>
+<rect x="640.5" y="44" width="289.6" height="125" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">修證</text>
+<text x="656.5" y="107.5" font-size="14" fill="#3A3020">三、修行：如何由迷轉悟？</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">以戒律、禪定、智慧及觀音耳根圓通等法</text>
+<text x="656.5" y="153.5" font-size="14" fill="#3A3020">門，實踐返妄歸真的修行。</text>
 </svg>
 </div>
 
@@ -117,48 +129,58 @@
   <h2>二、《楞嚴經》的整體架構</h2>
   <p>《楞嚴經》共十卷。各版本分科方式略有不同，以下依主要思想脈絡整理，方便掌握全經。</p>
   <div class="frame">
-<svg viewBox="0 0 940 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、《楞嚴經》的整體架構">
-<text x="40" y="26" font-size="11" fill="#685C45">二、《楞嚴經》的整體架構</text>
-<rect x="290" y="44" width="480" height="52" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="530" y="66" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">七處徵心、十番顯見等心性辨析</text>
-<text x="530" y="83" font-size="10.5" fill="#3A3020" text-anchor="middle">心在哪裡？能見的本性是什麼？</text>
-<text x="270" y="75" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">卷一至卷二</text>
-<line x1="530" y1="96" x2="530" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,110 L533.5,110 L530,116 Z" fill="#8A7A58"/>
-<rect x="290" y="116" width="480" height="52" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="530" y="138" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">五蘊、六入、十二處、十八界、七大，以及如來藏思想</text>
-<text x="530" y="155" font-size="10.5" fill="#3A3020" text-anchor="middle">身心與世界如何成立？</text>
-<text x="270" y="147" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">卷三至卷四</text>
-<line x1="530" y1="168" x2="530" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,182 L533.5,182 L530,188 Z" fill="#8A7A58"/>
-<rect x="290" y="188" width="480" height="52" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="530" y="210" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修行次第、選擇圓通法門</text>
-<text x="530" y="227" font-size="10.5" fill="#5A241A" text-anchor="middle">如何從迷惑走向覺悟？</text>
-<text x="270" y="219" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">卷四至卷五</text>
-<line x1="530" y1="240" x2="530" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,254 L533.5,254 L530,260 Z" fill="#8A7A58"/>
-<rect x="290" y="260" width="480" height="52" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="530" y="282" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">二十五圓通、觀音耳根圓通</text>
-<text x="530" y="299" font-size="10.5" fill="#5A241A" text-anchor="middle">哪一種修行方法適合返照自性？</text>
-<text x="270" y="291" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">卷五至卷六</text>
-<line x1="530" y1="312" x2="530" y2="332" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,326 L533.5,326 L530,332 Z" fill="#8A7A58"/>
-<rect x="290" y="332" width="480" height="52" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="530" y="354" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">四種清淨明誨、楞嚴咒及相關修持</text>
-<text x="530" y="371" font-size="10.5" fill="#1C2538" text-anchor="middle">修定需要什麼戒行與護持？</text>
-<text x="270" y="363" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">卷六至卷七</text>
-<line x1="530" y1="384" x2="530" y2="404" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,398 L533.5,398 L530,404 Z" fill="#8A7A58"/>
-<rect x="290" y="404" width="480" height="52" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="530" y="426" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修行階位、四禪、四空定及不同生命境界</text>
-<text x="530" y="443" font-size="10.5" fill="#1C2538" text-anchor="middle">修行境界如何辨別？</text>
-<text x="270" y="435" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">卷八至卷九</text>
-<line x1="530" y1="456" x2="530" y2="476" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,470 L533.5,470 L530,476 Z" fill="#8A7A58"/>
-<rect x="290" y="476" width="480" height="52" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="530" y="498" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">五十陰魔</text>
-<text x="530" y="515" font-size="10.5" fill="#1E3822" text-anchor="middle">如何避免把禪定境界誤認為究竟證悟？</text>
-<text x="270" y="507" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">卷九至卷十</text>
+<svg viewBox="0 0 940 536" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、《楞嚴經》的整體架構">
+<text x="12" y="26" font-size="13" fill="#685C45">二、《楞嚴經》的整體架構</text>
+<path d="M200,74 L200,519" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M200,526 L205,517 L195,517 Z" fill="#8A7A58"/>
+<path d="M200,74 H230" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="200" cy="74" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="80" font-size="16" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">卷一至卷二</text>
+<path d="M200,142 H230" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="200" cy="142" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="148" font-size="16" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">卷三至卷四</text>
+<path d="M200,210 H230" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="200" cy="210" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="216" font-size="16" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">卷四至卷五</text>
+<path d="M200,278 H230" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="200" cy="278" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="284" font-size="16" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">卷五至卷六</text>
+<path d="M200,346 H230" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="200" cy="346" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="352" font-size="16" fill="#2E3E62" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">卷六至卷七</text>
+<path d="M200,414 H230" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="200" cy="414" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="420" font-size="16" fill="#2E3E62" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">卷八至卷九</text>
+<path d="M200,482 H230" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="200" cy="482" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="488" font-size="16" fill="#3E5C4E" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">卷九至卷十</text>
+<rect x="230" y="44" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M236,44 V104 H235 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="252" y="69" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">七處徵心、十番顯見等心性辨析</text>
+<text x="252" y="91" font-size="14" fill="#3A3020">心在哪裡？能見的本性是什麼？</text>
+<rect x="230" y="112" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M236,112 V172 H235 a5,5 0 0 1 -5,-5 V117 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="252" y="137" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">五蘊、六入、十二處、十八界、七大，以及如來藏思想</text>
+<text x="252" y="159" font-size="14" fill="#3A3020">身心與世界如何成立？</text>
+<rect x="230" y="180" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M236,180 V240 H235 a5,5 0 0 1 -5,-5 V185 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="252" y="205" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">修行次第、選擇圓通法門</text>
+<text x="252" y="227" font-size="14" fill="#3A3020">如何從迷惑走向覺悟？</text>
+<rect x="230" y="248" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M236,248 V308 H235 a5,5 0 0 1 -5,-5 V253 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="252" y="273" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">二十五圓通、觀音耳根圓通</text>
+<text x="252" y="295" font-size="14" fill="#3A3020">哪一種修行方法適合返照自性？</text>
+<rect x="230" y="316" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M236,316 V376 H235 a5,5 0 0 1 -5,-5 V321 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="252" y="341" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">四種清淨明誨、楞嚴咒及相關修持</text>
+<text x="252" y="363" font-size="14" fill="#3A3020">修定需要什麼戒行與護持？</text>
+<rect x="230" y="384" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M236,384 V444 H235 a5,5 0 0 1 -5,-5 V389 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="252" y="409" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">修行階位、四禪、四空定及不同生命境界</text>
+<text x="252" y="431" font-size="14" fill="#3A3020">修行境界如何辨別？</text>
+<rect x="230" y="452" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M236,452 V512 H235 a5,5 0 0 1 -5,-5 V457 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="252" y="477" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">五十陰魔</text>
+<text x="252" y="499" font-size="14" fill="#3A3020">如何避免把禪定境界誤認為究竟證悟？</text>
 </svg>
 </div>
   <div class="tscroll">
@@ -183,17 +205,20 @@
   <h3>七處徵心的思想意義</h3>
   <p class="caveat">傳統註解通常將其整理為七種對心所在的判定與檢驗。<b>各家分科用語略有差異，學習時不必只背名稱</b>，更重要的是理解其共同目的。</p>
   <div class="frame">
-<svg viewBox="0 0 940 269.375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七處徵心的思想意義">
-<text x="40" y="26" font-size="11" fill="#685C45">七處徵心的思想意義</text>
-<rect x="40" y="44" width="860" height="59.125" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="66.375" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">心在身內？</text>
-<text x="470" y="87.375" font-size="11" fill="#3A3020" text-anchor="middle">如果心在身內，對身體內部與外部的認識應當如何成立？</text>
-<rect x="40" y="117.125" width="860" height="59.125" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="139.5" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">心在身外？</text>
-<text x="470" y="160.5" font-size="11" fill="#5A241A" text-anchor="middle">如果心與身體完全分離，又如何能夠感受身體的痛癢與苦樂？</text>
-<rect x="40" y="190.25" width="860" height="59.125" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="212.625" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">心是否位於眼根等感官之中、或在內外之間？</text>
-<text x="470" y="233.625" font-size="11" fill="#1C2538" text-anchor="middle">經文持續檢驗我們對心與身體、感官、空間的直覺判斷。</text>
+<svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七處徵心的思想意義">
+<text x="12" y="26" font-size="13" fill="#685C45">七處徵心的思想意義</text>
+<rect x="10" y="44" width="920" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M16,44 V90 H15 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="32" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">心在身內？</text>
+<text x="407.9" y="72" font-size="14" fill="#3A3020">如果心在身內，對身體內部與外部的認識應當如何成立？</text>
+<rect x="10" y="98" width="920" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M16,98 V144 H15 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="32" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">心在身外？</text>
+<text x="407.9" y="126" font-size="14" fill="#3A3020">如果心與身體完全分離，又如何能夠感受身體的痛癢與苦樂？</text>
+<rect x="10" y="152" width="920" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M16,152 V198 H15 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="32" y="181" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">心是否位於眼根等感官之中、或在內外之間？</text>
+<text x="407.9" y="180" font-size="14" fill="#3A3020">經文持續檢驗我們對心與身體、感官、空間的直覺判斷。</text>
 </svg>
 </div>
   <p>其餘各處的論辯也沿著類似方向，檢驗心是否能被固定在某個位置或以某種方式界定。<b>重點不是找到一個藏在身體裡的神祕心臟</b>，而是看清：我們平常認定為「心」的東西，往往只是隨著境界而起的分別活動。例如：</p>
@@ -221,16 +246,18 @@
   <h3>「客塵」的譬喻</h3>
   <p>「客」有來去之意，「塵」則有擾動、遮蔽之意。客塵譬喻常被用來說明：煩惱與妄念雖然會出現，卻不必因此認定它們就是心的全部。</p>
   <div class="frame">
-<svg viewBox="0 0 940 141.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「客塵」的譬喻">
-<text x="40" y="26" font-size="11" fill="#685C45">「客塵」的譬喻</text>
-<rect x="40" y="44" width="418" height="77.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="249" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">客塵：隨境而變</text>
-<text x="54" y="87.75" font-size="11.5" fill="#5A241A">妄念、情緒、分別、執著</text>
-<text x="54" y="104.75" font-size="11.5" fill="#5A241A">來了又去，隨因緣而生滅。</text>
-<rect x="482" y="44" width="418" height="77.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="691" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">主人：不隨客塵而被完全限定</text>
-<text x="496" y="87.75" font-size="11.5" fill="#1E3822">經中所要顯明的見性與心性問題</text>
-<text x="496" y="104.75" font-size="11.5" fill="#1E3822">不把每一個生滅念頭都誤認為心的究竟本性。</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「客塵」的譬喻">
+<text x="12" y="26" font-size="13" fill="#685C45">「客塵」的譬喻</text>
+<rect x="9.9" y="44" width="447.3" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="233.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">客塵：隨境而變</text>
+<text x="25.9" y="107.5" font-size="14" fill="#3A3020">妄念、情緒、分別、執著</text>
+<text x="25.9" y="130.5" font-size="14" fill="#3A3020">來了又去，隨因緣而生滅。</text>
+<rect x="482.8" y="44" width="447.3" height="102" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="706.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">主人：不隨客塵而被完全限定</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">經中所要顯明的見性與心性問題</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">不把每一個生滅念頭都誤認為心的究竟本性。</text>
 </svg>
 </div>
   <p class="caveat">這個譬喻<b>並不是要我們在身心裡找到一個永恆不變、獨立存在的個人靈魂</b>。理解《楞嚴經》時，仍須放在佛教的無我、如來藏及解脫思想脈絡中，<b>而不能直接把「真心」解釋成一個常住的自我</b>。</p>
@@ -290,33 +317,31 @@
 
   <h3>二十五圓通的分類</h3>
   <div class="frame">
-<svg viewBox="0 0 940 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二十五圓通分類">
-<text x="40" y="26" font-size="11" fill="#685C45">二十五圓通的分類</text>
-<rect x="350" y="44" width="240" height="52" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="470" y="66" font-size="14" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">二十五圓通</text>
-<text x="470" y="83" font-size="10.5" fill="#2A2416" text-anchor="middle">不同的入道方法</text>
-<line x1="470" y1="96" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="140" y1="116" x2="800" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="140" y1="116" x2="140" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M136.5,140 L143.5,140 L140,146 Z" fill="#8A7A58"/>
-<line x1="360" y1="116" x2="360" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M356.5,140 L363.5,140 L360,146 Z" fill="#8A7A58"/>
-<line x1="580" y1="116" x2="580" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M576.5,140 L583.5,140 L580,146 Z" fill="#8A7A58"/>
-<line x1="800" y1="116" x2="800" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M796.5,140 L803.5,140 L800,146 Z" fill="#8A7A58"/>
-<rect x="40" y="146" width="200" height="52" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="140" y="168" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">六塵圓通</text>
-<text x="140" y="185" font-size="10" fill="#3A3020" text-anchor="middle">色、聲、香、味、觸、法</text>
-<rect x="260" y="146" width="200" height="52" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="360" y="168" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">六根圓通</text>
-<text x="360" y="185" font-size="10" fill="#5A241A" text-anchor="middle">眼、耳、鼻、舌、身、意</text>
-<rect x="480" y="146" width="200" height="52" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="580" y="168" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">六識圓通</text>
-<text x="580" y="185" font-size="10" fill="#1C2538" text-anchor="middle">眼識至意識</text>
-<rect x="700" y="146" width="200" height="52" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="800" y="168" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">七大圓通</text>
-<text x="800" y="185" font-size="10" fill="#1E3822" text-anchor="middle">地、水、火、風、空、見、識</text>
+<svg viewBox="0 0 940 243.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二十五圓通分類">
+<text x="12" y="26" font-size="13" fill="#685C45">二十五圓通的分類</text>
+<path d="M470,107.4 L470,119.8 Q470,131.8 482,131.8 L575.7,131.8 Q587.7,131.8 587.7,143.8 L587.7,161.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M587.7,168.4 L592.7,159.4 L582.7,159.4 Z" fill="#8A7A58"/>
+<path d="M470,107.4 L470,119.8 Q470,131.8 458,131.8 L364.3,131.8 Q352.3,131.8 352.3,143.8 L352.3,161.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M352.3,168.4 L357.3,159.4 L347.3,159.4 Z" fill="#8A7A58"/>
+<path d="M470,107.4 L470,119.8 Q470,131.8 482,131.8 L811.1,131.8 Q823.1,131.8 823.1,143.8 L823.1,161.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M823.1,168.4 L828.1,159.4 L818.1,159.4 Z" fill="#8A7A58"/>
+<path d="M470,107.4 L470,119.8 Q470,131.8 458,131.8 L128.9,131.8 Q116.9,131.8 116.9,143.8 L116.9,161.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M116.9,168.4 L121.9,159.4 L111.9,159.4 Z" fill="#8A7A58"/>
+<rect x="341.6" y="44" width="256.8" height="63.4" rx="8" fill="#5A4F3A"/>
+<text x="470" y="72.4" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">二十五圓通</text>
+<text x="470" y="91.6" font-size="13" fill="#FBF6EA" text-anchor="middle">不同的入道方法</text>
+<rect x="9.9" y="168.4" width="214" height="63.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M15.9,168.4 V231.9 H14.9 a5,5 0 0 1 -5,-5 V173.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="119.9" y="196.9" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">六塵圓通</text>
+<text x="119.9" y="216.1" font-size="13" fill="#3A3020" text-anchor="middle">色、聲、香、味、觸、法</text>
+<rect x="245.3" y="168.4" width="214" height="63.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M251.3,168.4 V231.9 H250.3 a5,5 0 0 1 -5,-5 V173.4 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="355.3" y="196.9" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">六根圓通</text>
+<text x="355.3" y="216.1" font-size="13" fill="#3A3020" text-anchor="middle">眼、耳、鼻、舌、身、意</text>
+<rect x="480.7" y="168.4" width="214" height="63.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M486.7,168.4 V231.9 H485.7 a5,5 0 0 1 -5,-5 V173.4 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="590.7" y="196.9" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">六識圓通</text>
+<text x="590.7" y="216.1" font-size="13" fill="#3A3020" text-anchor="middle">眼識至意識</text>
+<rect x="716.1" y="168.4" width="214" height="63.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M722.1,168.4 V231.9 H721.1 a5,5 0 0 1 -5,-5 V173.4 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="826.1" y="196.9" font-size="16.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">七大圓通</text>
+<text x="826.1" y="216.1" font-size="13" fill="#3A3020" text-anchor="middle">地、水、火、風、空、見、識</text>
 </svg>
 </div>
   <div class="tscroll">
@@ -333,21 +358,27 @@
 
   <h3>觀音耳根圓通：從聽聞返照</h3>
   <div class="frame">
-<svg viewBox="0 0 940 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="觀音耳根圓通：從聽聞返照">
-<text x="40" y="26" font-size="11" fill="#685C45">觀音耳根圓通：從聽聞返照</text>
-<rect x="190" y="44" width="560" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="65" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第一步：聞聲</text>
-<text x="470" y="82" font-size="9.5" fill="#3A3020" text-anchor="middle">聲音出現，耳根與聲塵相接。</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="190" y="116" width="560" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="137" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第二步：不只追逐聲音</text>
-<text x="470" y="154" font-size="9.5" fill="#5A241A" text-anchor="middle">不讓注意力一味向外追逐聲音、評價與分別。</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="190" y="188" width="560" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="209" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第三步：反聞聞自性</text>
-<text x="470" y="226" font-size="9.5" fill="#1E3822" text-anchor="middle">從聽聞經驗返照，觀察能聞、所聞及分別活動的關係。</text>
+<svg viewBox="0 0 940 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="觀音耳根圓通：從聽聞返照">
+<text x="12" y="26" font-size="13" fill="#685C45">觀音耳根圓通：從聽聞返照</text>
+<path d="M40,67 L40,205" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,212 L45,203 L35,203 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">第一步：聞聲</text>
+<text x="298" y="72" font-size="14" fill="#3A3020">聲音出現，耳根與聲塵相接。</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">第二步：不只追逐聲音</text>
+<text x="298" y="126" font-size="14" fill="#3A3020">不讓注意力一味向外追逐聲音、評價與分別。</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="181" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">第三步：反聞聞自性</text>
+<text x="298" y="180" font-size="14" fill="#3A3020">從聽聞經驗返照，觀察能聞、所聞及分別活動的關係。</text>
 </svg>
 </div>
   <p class="caveat">「反聞聞自性」<b>不是單純把注意力集中在耳朵，也不是努力聽見一個神祕的內在聲音</b>，而是以聽聞為修行入口，逐步鬆開對聲音與分別的執著。<br>二十五圓通<b>也不是要求每個人同時修習二十五種法門</b>。它提供多種修行途徑，而耳根圓通在漢傳佛教中被特別推崇。</p>
@@ -357,22 +388,25 @@
   <h2>八、第六個核心：戒律、禪定與四種清淨明誨</h2>
   <p>《楞嚴經》<b>並不認為只要得到某種禪定經驗，就代表修行成功</b>。經文特別重視戒律，並將清淨的身口意行為視為修定的重要基礎。傳統所說的「四種清淨明誨」，主要涉及四種根本戒行：</p>
   <div class="frame">
-<svg viewBox="0 0 940 158.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四種清淨明誨">
-<text x="40" y="26" font-size="11" fill="#685C45">四種清淨明誨</text>
-<rect x="40" y="44" width="197" height="94.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="138.5" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不淫</text>
-<text x="54" y="87.75" font-size="11.5" fill="#1C2538">不以欲染破壞清淨修行。</text>
-<rect x="261" y="44" width="197" height="94.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="359.5" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不殺</text>
-<text x="275" y="87.75" font-size="11.5" fill="#1C2538">不以殺害眾生作為行為。</text>
-<rect x="482" y="44" width="197" height="94.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580.5" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不偷盜</text>
-<text x="496" y="87.75" font-size="11.5" fill="#3A3020">不取不與之物。</text>
-<rect x="703" y="44" width="197" height="94.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="801.5" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不妄語</text>
-<text x="717" y="87.75" font-size="11.5" fill="#5A241A">不以虛妄言語欺騙他人，</text>
-<text x="717" y="104.75" font-size="11.5" fill="#5A241A">尤其不可妄稱自己</text>
-<text x="717" y="121.75" font-size="11.5" fill="#5A241A">已證得聖果。</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四種清淨明誨">
+<text x="12" y="26" font-size="13" fill="#685C45">四種清淨明誨</text>
+<rect x="9.9" y="44" width="210.8" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H213.7 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="115.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不淫</text>
+<text x="115.3" y="119" font-size="14" fill="#3A3020" text-anchor="middle">不以欲染破壞清淨修行。</text>
+<rect x="246.4" y="44" width="210.8" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M246.4,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="351.8" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不殺</text>
+<text x="351.8" y="119" font-size="14" fill="#3A3020" text-anchor="middle">不以殺害眾生作為行為。</text>
+<rect x="482.8" y="44" width="210.8" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H686.6 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="588.2" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不偷盜</text>
+<text x="588.2" y="119" font-size="14" fill="#3A3020" text-anchor="middle">不取不與之物。</text>
+<rect x="719.3" y="44" width="210.8" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M719.3,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="824.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不妄語</text>
+<text x="735.3" y="107.5" font-size="14" fill="#3A3020">不以虛妄言語欺騙他人，尤</text>
+<text x="735.3" y="130.5" font-size="14" fill="#3A3020">其不可妄稱自己已證得聖果。</text>
 </svg>
 </div>
   <p>其思想重點在於：<b>戒律不是禪定之外的附加條件，而是防止欲望、傷害與自我欺騙破壞修行的重要基礎。</b></p>
@@ -433,15 +467,17 @@
   </ul>
   <p class="caveat">部分學者認為它是中國撰述的疑偽經；另有研究者重新檢視傳譯史，認為中國文化元素也可能來自翻譯、潤飾與文化交流，<b>不能單憑這一點便判定為中國偽撰</b>。<b>學術界並未形成一致結論。</b></p>
   <div class="frame">
-<svg viewBox="0 0 940 141.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="這裡要區分兩個問題">
-<text x="40" y="26" font-size="11" fill="#685C45">這裡要區分兩個問題</text>
-<rect x="40" y="44" width="418" height="77.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="249" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">歷史問題</text>
-<text x="54" y="87.75" font-size="11.5" fill="#1C2538">這部經究竟如何形成、翻譯與流傳？</text>
-<rect x="482" y="44" width="418" height="77.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="691" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">思想史問題</text>
-<text x="496" y="87.75" font-size="11.5" fill="#1E3822">不論其來源如何，它在漢傳佛教中</text>
-<text x="496" y="104.75" font-size="11.5" fill="#1E3822">產生了什麼影響？</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="這裡要區分兩個問題">
+<text x="12" y="26" font-size="13" fill="#685C45">這裡要區分兩個問題</text>
+<rect x="9.9" y="44" width="447.3" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="233.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">歷史問題</text>
+<text x="233.5" y="119" font-size="14" fill="#3A3020" text-anchor="middle">這部經究竟如何形成、翻譯與流傳？</text>
+<rect x="482.8" y="44" width="447.3" height="102" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="706.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">思想史問題</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">不論其來源如何，它在漢傳佛教中</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">產生了什麼影響？</text>
 </svg>
 </div>
   <p class="chainline">即使對第一個問題持不同看法，<b>也不會抹去《楞嚴經》對漢傳禪修、心性論述與佛教文化的深遠影響</b>。</p>
@@ -451,31 +487,39 @@
   <h2>十二、建議的研讀順序</h2>
   <p>若要真正理解《楞嚴經》，<b>不建議一開始就把十卷經文當作需要背誦的名相集合</b>。可以依照以下順序研讀。</p>
   <div class="frame">
-<svg viewBox="0 0 940 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="十二、建議的研讀順序">
-<text x="40" y="26" font-size="11" fill="#685C45">十二、建議的研讀順序</text>
-<rect x="150" y="44" width="640" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="65" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第一階段：七處徵心與十番顯見</text>
-<text x="470" y="82" font-size="9.5" fill="#3A3020" text-anchor="middle">先掌握「妄心與真心」「能見與所見」等問題</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="150" y="116" width="640" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="137" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第二階段：五蘊、六入、十二處、十八界與七大</text>
-<text x="470" y="154" font-size="9.5" fill="#3A3020" text-anchor="middle">把分類放回日常經驗理解</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="150" y="188" width="640" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="209" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第三階段：如來藏與二十五圓通</text>
-<text x="470" y="226" font-size="9.5" fill="#5A241A" text-anchor="middle">比較心性論述與具體修行法門之間的關係</text>
-<line x1="470" y1="238" x2="470" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,254 L473.5,254 L470,260 Z" fill="#8A7A58"/>
-<rect x="150" y="260" width="640" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="281" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第四階段：四種清淨明誨與禪定</text>
-<text x="470" y="298" font-size="9.5" fill="#1C2538" text-anchor="middle">先理解戒行對修定的重要性，不要只追求特殊體驗。</text>
-<line x1="470" y1="310" x2="470" y2="332" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,326 L473.5,326 L470,332 Z" fill="#8A7A58"/>
-<rect x="150" y="332" width="640" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="353" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第五階段：五十陰魔</text>
-<text x="470" y="370" font-size="9.5" fill="#1E3822" text-anchor="middle">最後閱讀修行境界的辨析</text>
+<svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="十二、建議的研讀順序">
+<text x="12" y="26" font-size="13" fill="#685C45">十二、建議的研讀順序</text>
+<path d="M40,67 L40,313" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,320 L45,311 L35,311 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,229 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="229" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,283 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="283" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">第一階段：七處徵心與十番顯見</text>
+<text x="484.9" y="72" font-size="14" fill="#3A3020">先掌握「妄心與真心」「能見與所見」等問題</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="127" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">第二階段：五蘊、六入、十二處、十八界與七大</text>
+<text x="484.9" y="126" font-size="14" fill="#3A3020">把分類放回日常經驗理解</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="181" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">第三階段：如來藏與二十五圓通</text>
+<text x="484.9" y="180" font-size="14" fill="#3A3020">比較心性論述與具體修行法門之間的關係</text>
+<rect x="70" y="206" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,206 V252 H75 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="235" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">第四階段：四種清淨明誨與禪定</text>
+<text x="484.9" y="234" font-size="14" fill="#3A3020">先理解戒行對修定的重要性，不要只追求特殊體驗。</text>
+<rect x="70" y="260" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,260 V306 H75 a5,5 0 0 1 -5,-5 V265 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="289" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">第五階段：五十陰魔</text>
+<text x="484.9" y="288" font-size="14" fill="#3A3020">最後閱讀修行境界的辨析</text>
 </svg>
 </div>
   <h3>各階段的重點</h3>
@@ -493,19 +537,21 @@
   <h2>總結：用一句話掌握《楞嚴經》</h2>
   <p class="chainline">《楞嚴經》要我們不只追問「我在想什麼」，更要追問「<b>我為何把生滅不定的念頭，認作真正的自己</b>」；並透過辨心、持戒、修定與智慧，逐步鬆開這種執著。</p>
   <div class="frame">
-<svg viewBox="0 0 940 141.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最值得深入研究的三條主線">
-<text x="40" y="26" font-size="11" fill="#685C45">最值得深入研究的三條主線</text>
-<rect x="40" y="44" width="270.667" height="77.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="175.333" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">哲學主線</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">真心、妄心、見性與如來藏。</text>
-<rect x="334.667" y="44" width="270.667" height="77.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修行主線</text>
-<text x="348.667" y="87.75" font-size="11.5" fill="#5A241A">戒律、禪定、二十五圓通與</text>
-<text x="348.667" y="104.75" font-size="11.5" fill="#5A241A">返聞聞自性。</text>
-<rect x="629.333" y="44" width="270.667" height="77.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="764.667" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">辨誤主線</text>
-<text x="643.333" y="87.75" font-size="11.5" fill="#1C2538">五十陰魔，以及如何區分</text>
-<text x="643.333" y="104.75" font-size="11.5" fill="#1C2538">特殊體驗與真正的解脫智慧。</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最值得深入研究的三條主線">
+<text x="12" y="26" font-size="13" fill="#685C45">最值得深入研究的三條主線</text>
+<rect x="9.9" y="44" width="289.6" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">哲學主線</text>
+<text x="154.7" y="119" font-size="14" fill="#3A3020" text-anchor="middle">真心、妄心、見性與如來藏。</text>
+<rect x="325.2" y="44" width="289.6" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">修行主線</text>
+<text x="470" y="119" font-size="14" fill="#3A3020" text-anchor="middle">戒律、禪定、二十五圓通與返聞聞自性。</text>
+<rect x="640.5" y="44" width="289.6" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">辨誤主線</text>
+<text x="656.5" y="107.5" font-size="14" fill="#3A3020">五十陰魔，以及如何區分特殊體驗與真正</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">的解脫智慧。</text>
 </svg>
 </div>
 </section>

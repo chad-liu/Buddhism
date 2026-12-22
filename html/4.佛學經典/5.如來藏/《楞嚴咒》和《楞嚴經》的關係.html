@@ -58,9 +58,18 @@
   .warn{border-left:3px solid var(--cinnabar);padding:10px 0 10px 16px;
     color:var(--ink);font-size:14px;background:rgba(156,58,40,.05)}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
-  .tscroll table{margin:0}
   .src{color:var(--muted);font-size:12.5px}
   a{color:var(--indigo)}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -100,29 +109,36 @@
   <p>要理解兩者的關係，最直接的方法是看《楞嚴經》的故事脈絡。</p>
   <div class="frame">
 <svg viewBox="0 0 940 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、《楞嚴咒》為什麼會出現在《楞嚴經》？">
-<text x="40" y="26" font-size="11" fill="#685C45">二、《楞嚴咒》為什麼會出現在《楞嚴經》？</text>
-<rect x="290" y="44" width="480" height="52" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="530" y="66" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">阿難遭遇危難</text>
-<text x="530" y="83" font-size="10.5" fill="#5A241A" text-anchor="middle">經文敘述阿難外出乞食時，遭遇摩登伽女以咒術迷惑的危險。</text>
-<text x="270" y="75" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">第一步｜卷一</text>
-<line x1="530" y1="96" x2="530" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,110 L533.5,110 L530,116 Z" fill="#8A7A58"/>
-<rect x="290" y="116" width="480" height="52" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="530" y="138" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛陀宣說神咒，文殊師利前往救護</text>
-<text x="530" y="155" font-size="10.5" fill="#3A3020" text-anchor="middle">並命文殊師利菩薩持咒前往救護阿難，使阿難脫離危難。</text>
-<text x="270" y="147" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">第二步｜卷一</text>
-<line x1="530" y1="168" x2="530" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,182 L533.5,182 L530,188 Z" fill="#8A7A58"/>
-<rect x="290" y="188" width="480" height="52" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="530" y="210" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">阿難進一步追問修行之道</text>
-<text x="530" y="227" font-size="10.5" fill="#1C2538" text-anchor="middle">經文逐步展開辨心、顯見、如來藏、修行次第與圓通法門等教理。</text>
-<text x="270" y="219" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">第三步｜卷二至卷六</text>
-<line x1="530" y1="240" x2="530" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M526.5,254 L533.5,254 L530,260 Z" fill="#8A7A58"/>
-<rect x="290" y="260" width="480" height="52" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="530" y="282" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">再次宣說楞嚴神咒，說明修持與護持</text>
-<text x="530" y="299" font-size="10.5" fill="#1E3822" text-anchor="middle">經文進一步談到持戒、建立道場、持誦神咒，以及修習三摩地的相關條件。</text>
-<text x="270" y="291" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">第四步｜卷七</text>
+<text x="12" y="26" font-size="13" fill="#685C45">二、《楞嚴咒》為什麼會出現在《楞嚴經》？</text>
+<path d="M200,74 L200,315" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M200,322 L205,313 L195,313 Z" fill="#8A7A58"/>
+<path d="M200,74 H230" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="200" cy="74" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="80" font-size="16" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">第一步｜卷一</text>
+<path d="M200,142 H230" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="200" cy="142" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="148" font-size="16" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">第二步｜卷一</text>
+<path d="M200,210 H230" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="200" cy="210" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="216" font-size="16" fill="#2E3E62" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">第三步｜卷二至卷六</text>
+<path d="M200,278 H230" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="200" cy="278" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="284" font-size="16" fill="#3E5C4E" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">第四步｜卷七</text>
+<rect x="230" y="44" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M236,44 V104 H235 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="252" y="69" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">阿難遭遇危難</text>
+<text x="252" y="91" font-size="14" fill="#3A3020">經文敘述阿難外出乞食時，遭遇摩登伽女以咒術迷惑的危險。</text>
+<rect x="230" y="112" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M236,112 V172 H235 a5,5 0 0 1 -5,-5 V117 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="252" y="137" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">佛陀宣說神咒，文殊師利前往救護</text>
+<text x="252" y="159" font-size="14" fill="#3A3020">並命文殊師利菩薩持咒前往救護阿難，使阿難脫離危難。</text>
+<rect x="230" y="180" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M236,180 V240 H235 a5,5 0 0 1 -5,-5 V185 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="252" y="205" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">阿難進一步追問修行之道</text>
+<text x="252" y="227" font-size="14" fill="#3A3020">經文逐步展開辨心、顯見、如來藏、修行次第與圓通法門等教理。</text>
+<rect x="230" y="248" width="700" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M236,248 V308 H235 a5,5 0 0 1 -5,-5 V253 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="252" y="273" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">再次宣說楞嚴神咒，說明修持與護持</text>
+<text x="252" y="295" font-size="14" fill="#3A3020">經文進一步談到持戒、建立道場、持誦神咒，以及修習三摩地的相關條件。</text>
 </svg>
 </div>
   <p>其中第二步的完整敘述是：依經中敘事，佛陀宣說佛頂神咒，並命文殊師利菩薩持咒前往救護阿難，使阿難脫離危難。</p>
@@ -149,24 +165,26 @@
   <h2>四、持《楞嚴咒》是否就等於修《楞嚴經》？</h2>
   <p><b>不完全相同，但兩者可以互相配合。</b></p>
   <div class="frame">
-<svg viewBox="0 0 940 175.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="持《楞嚴咒》是否就等於修《楞嚴經》？">
-<text x="40" y="26" font-size="11" fill="#685C45">持《楞嚴咒》是否就等於修《楞嚴經》？</text>
-<rect x="40" y="44" width="270.667" height="111.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="175.333" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">讀經</text>
-<text x="54" y="87.75" font-size="11.5" fill="#1C2538">理解佛法</text>
-<text x="54" y="104.75" font-size="11.5" fill="#1C2538">研讀真心與妄心、無我、如來藏、</text>
-<text x="54" y="121.75" font-size="11.5" fill="#1C2538">戒定慧等內容，建立正確的見解。</text>
-<rect x="334.667" y="44" width="270.667" height="111.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">持咒</text>
-<text x="348.667" y="87.75" font-size="11.5" fill="#3A3020">培養專注與恭敬</text>
-<text x="348.667" y="104.75" font-size="11.5" fill="#3A3020">透過規律持誦攝心，並依佛教傳統</text>
-<text x="348.667" y="121.75" font-size="11.5" fill="#3A3020">將持咒視為祈願、護持與修持的</text>
-<text x="348.667" y="138.75" font-size="11.5" fill="#3A3020">一種方式。</text>
-<rect x="629.333" y="44" width="270.667" height="111.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="764.667" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">實踐</text>
-<text x="643.333" y="87.75" font-size="11.5" fill="#1E3822">落實戒定慧</text>
-<text x="643.333" y="104.75" font-size="11.5" fill="#1E3822">將讀經與持咒融入生活，減少貪瞋癡，</text>
-<text x="643.333" y="121.75" font-size="11.5" fill="#1E3822">培養慈悲、正念與智慧。</text>
+<svg viewBox="0 0 940 181" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="持《楞嚴咒》是否就等於修《楞嚴經》？">
+<text x="12" y="26" font-size="13" fill="#685C45">持《楞嚴咒》是否就等於修《楞嚴經》？</text>
+<rect x="9.9" y="44" width="289.6" height="125" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">讀經</text>
+<text x="25.9" y="107.5" font-size="14" fill="#3A3020">理解佛法</text>
+<text x="25.9" y="130.5" font-size="14" fill="#3A3020">研讀真心與妄心、無我、如來藏、戒定慧</text>
+<text x="25.9" y="153.5" font-size="14" fill="#3A3020">等內容，建立正確的見解。</text>
+<rect x="325.2" y="44" width="289.6" height="125" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">持咒</text>
+<text x="341.2" y="107.5" font-size="14" fill="#3A3020">培養專注與恭敬</text>
+<text x="341.2" y="130.5" font-size="14" fill="#3A3020">透過規律持誦攝心，並依佛教傳統將持咒</text>
+<text x="341.2" y="153.5" font-size="14" fill="#3A3020">視為祈願、護持與修持的一種方式。</text>
+<rect x="640.5" y="44" width="289.6" height="125" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">實踐</text>
+<text x="656.5" y="107.5" font-size="14" fill="#3A3020">落實戒定慧</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">將讀經與持咒融入生活，減少貪瞋癡，培</text>
+<text x="656.5" y="153.5" font-size="14" fill="#3A3020">養慈悲、正念與智慧。</text>
 </svg>
 </div>
   <p class="caveat"><b>只持咒而完全不理解經義，並不等於掌握了《楞嚴經》的全部思想</b>；反過來，<b>只研究經文卻忽略戒行與實際修持，也沒有完整落實經典所強調的修行精神</b>。</p>
@@ -177,22 +195,21 @@
   <h2>五、最值得注意的一點：持咒與明心見性有什麼關係？</h2>
   <p>《楞嚴經》的主線並不只是「如何持咒」，而是「如何修習三摩地、辨明心性並走向解脫」。因此，可以用下面的方式理解兩者的關係：</p>
   <div class="frame">
-<svg viewBox="0 0 940 217.125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="教理與持誦共同指向修行">
-<text x="40" y="26" font-size="11" fill="#685C45">持咒與明心見性有什麼關係？</text>
-<rect x="40" y="44" width="420" height="59.125" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="250" y="66.375" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《楞嚴經》的教理</text>
-<text x="250" y="87.375" font-size="11" fill="#1C2538" text-anchor="middle">辨心、顯見、如來藏、戒定慧、圓通</text>
-<rect x="480" y="44" width="420" height="59.125" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="690" y="66.375" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《楞嚴咒》的持誦</text>
-<text x="690" y="87.375" font-size="11" fill="#3A3020" text-anchor="middle">攝心、恭敬、祈願與傳統護持修持</text>
-<line x1="250" y1="103.125" x2="250" y2="123.125" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="690" y1="103.125" x2="690" y2="123.125" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="250" y1="123.125" x2="690" y2="123.125" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="470" y1="123.125" x2="470" y2="145.125" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,139.125 L473.5,139.125 L470,145.125 Z" fill="#8A7A58"/>
-<rect x="170" y="145.125" width="600" height="52" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="167.125" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">共同指向修行</text>
-<text x="470" y="184.125" font-size="10.5" fill="#1E3822" text-anchor="middle">持戒、修定、培養智慧，減少執著與煩惱</text>
+<svg viewBox="0 0 940 242.8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="教理與持誦共同指向修行">
+<text x="12" y="26" font-size="13" fill="#685C45">持咒與明心見性有什麼關係？</text>
+<path d="M234.6,116.1 L234.6,128.5 Q234.6,140.5 246.6,140.5 L460.1,140.5 Q470,140.5 470,150.4 L470,160.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,167.4 L475,158.4 L465,158.4 Z" fill="#8A7A58"/>
+<path d="M705.4,116.1 L705.4,128.5 Q705.4,140.5 693.4,140.5 L479.9,140.5 Q470,140.5 470,150.4 L470,160.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,167.4 L475,158.4 L465,158.4 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="449.4" height="72.1" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M15.9,44 V116.1 H14.9 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="237.6" y="76.8" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《楞嚴經》的教理</text>
+<text x="237.6" y="96" font-size="13" fill="#3A3020" text-anchor="middle">辨心、顯見、如來藏、戒定慧、圓通</text>
+<rect x="480.7" y="44" width="449.4" height="72.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M486.7,44 V116.1 H485.7 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="708.4" y="76.8" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《楞嚴咒》的持誦</text>
+<text x="708.4" y="96" font-size="13" fill="#3A3020" text-anchor="middle">攝心、恭敬、祈願與傳統護持修持</text>
+<rect x="149" y="167.4" width="642" height="63.4" rx="8" fill="#3E5C4E"/>
+<text x="470" y="195.8" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">共同指向修行</text>
+<text x="470" y="215" font-size="13" fill="#FBF6EA" text-anchor="middle">持戒、修定、培養智慧，減少執著與煩惱</text>
 </svg>
 </div>
   <p class="caveat">這<b>並不是說只要持咒，就必然能夠明心見性</b>；而是說，在《楞嚴經》的整體修行脈絡中，咒語與教理、戒律、禪定並非互相排斥的項目。</p>

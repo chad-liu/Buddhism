@@ -57,9 +57,18 @@
     font-size:13.5px}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;
     max-width:100%}
-  .tscroll table{min-width:640px;margin:0}
   ol.eight{padding-left:1.5em}
   ol.eight li{margin-bottom:10px;font-size:14.5px}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -76,34 +85,33 @@
   <blockquote>《法華經》的核心，是「三乘方便，究竟一佛乘；眾生皆有成佛之可能」。</blockquote>
   <p>可以濃縮成：</p>
   <div class="frame">
-<svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《法華經》的一句話濃縮">
-<text x="40" y="26" font-size="11" fill="#685C45">《法華經》的一句話濃縮</text>
-<rect x="40" y="54" width="197" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="138.5" y="80.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">三乘</text>
-<line x1="241" y1="76" x2="257" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M251,72.5 L251,79.5 L257,76 Z" fill="#8A7A58"/>
-<rect x="261" y="54" width="197" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="359.5" y="80.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">方便</text>
-<line x1="462" y1="76" x2="478" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M472,72.5 L472,79.5 L478,76 Z" fill="#8A7A58"/>
-<rect x="482" y="54" width="197" height="44" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="580.5" y="80.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一乘</text>
-<line x1="683" y1="76" x2="699" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M693,72.5 L693,79.5 L699,76 Z" fill="#8A7A58"/>
-<rect x="703" y="54" width="197" height="44" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="801.5" y="80.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">開權顯實</text>
-<line x1="801.5" y1="98" x2="801.5" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M798,140 L805,140 L801.5,146 Z" fill="#8A7A58"/>
-<rect x="482" y="146" width="197" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="580.5" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">人人皆可成佛</text>
-<line x1="478" y1="168" x2="462" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M468,164.5 L468,171.5 L462,168 Z" fill="#8A7A58"/>
-<rect x="261" y="146" width="197" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="359.5" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">菩薩行</text>
-<line x1="257" y1="168" x2="241" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M247,164.5 L247,171.5 L241,168 Z" fill="#8A7A58"/>
-<rect x="40" y="146" width="197" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="138.5" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛果</text>
+<svg viewBox="0 0 940 221.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《法華經》的一句話濃縮">
+<text x="12" y="26" font-size="13" fill="#685C45">《法華經》的一句話濃縮</text>
+<path d="M225,70.8 L235.1,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M242.1,70.8 L233.1,75.8 L233.1,65.8 Z" fill="#8A7A58"/>
+<path d="M461.4,70.8 L471.6,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M478.6,70.8 L469.6,75.8 L469.6,65.8 Z" fill="#8A7A58"/>
+<path d="M697.9,70.8 L708,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M715,70.8 L706,75.8 L706,65.8 Z" fill="#8A7A58"/>
+<path d="M824.7,97.7 L824.7,171.1 Q824.7,183.1 812.7,183.1 L703.8,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M696.8,183.1 L705.8,178.1 L705.8,188.1 Z" fill="#8A7A58"/>
+<path d="M478.6,183.1 L468.4,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M461.4,183.1 L470.4,178.1 L470.4,188.1 Z" fill="#8A7A58"/>
+<path d="M242.1,183.1 L232,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M225,183.1 L234,178.1 L234,188.1 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="210.8" height="53.7" rx="8" fill="#70581B"/>
+<text x="115.3" y="76.2" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三乘</text>
+<rect x="246.4" y="44" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M252.4,44 V97.7 H251.4 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="354.8" y="76.2" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">方便</text>
+<rect x="482.8" y="44" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M488.8,44 V97.7 H487.8 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="591.2" y="76.2" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一乘</text>
+<rect x="719.3" y="44" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M725.3,44 V97.7 H724.3 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="827.7" y="76.2" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">開權顯實</text>
+<rect x="9.9" y="156.2" width="210.8" height="53.7" rx="8" fill="#3E5C4E"/>
+<text x="115.3" y="188.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛果</text>
+<rect x="246.4" y="156.2" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M252.4,156.2 V209.9 H251.4 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="354.8" y="188.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩薩行</text>
+<rect x="482.8" y="156.2" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M488.8,156.2 V209.9 H487.8 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="591.2" y="188.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">人人皆可成佛</text>
 </svg>
 </div>
   <p>所以《法華經》最重要的精神不是單純「講故事」，而是：<b>把佛陀一生所說的不同教法，重新放進「一佛乘」的框架中理解。</b></p>
@@ -120,71 +128,70 @@
   <h2>三、《法華經》最核心的問題：為什麼佛陀說三乘？</h2>
   <p>這是理解《法華經》的入口。佛教中有：</p>
   <div class="frame">
-<svg viewBox="0 0 940 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="傳統上看起來像三條不同的道路">
-<text x="40" y="26" font-size="11" fill="#685C45">傳統上看起來像三條不同的道路</text>
-<rect x="50" y="46" width="260" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="69.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">聲聞乘</text>
-<line x1="180" y1="84" x2="180" y2="100" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,94 L183.5,94 L180,100 Z" fill="#8A7A58"/>
-<rect x="50" y="100" width="260" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="123.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修四聖諦</text>
-<line x1="180" y1="138" x2="180" y2="154" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,148 L183.5,148 L180,154 Z" fill="#8A7A58"/>
-<rect x="50" y="154" width="260" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="177.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">證阿羅漢</text>
-<rect x="340" y="46" width="260" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="69.5" font-size="12" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">緣覺乘</text>
-<line x1="470" y1="84" x2="470" y2="100" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,94 L473.5,94 L470,100 Z" fill="#8A7A58"/>
-<rect x="340" y="100" width="260" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="123.5" font-size="12" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">觀十二因緣</text>
-<line x1="470" y1="138" x2="470" y2="154" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,148 L473.5,148 L470,154 Z" fill="#8A7A58"/>
-<rect x="340" y="154" width="260" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="177.5" font-size="12" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">證緣覺</text>
-<rect x="630" y="46" width="260" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="760" y="69.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">菩薩乘</text>
-<line x1="760" y1="84" x2="760" y2="100" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,94 L763.5,94 L760,100 Z" fill="#8A7A58"/>
-<rect x="630" y="100" width="260" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="760" y="123.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">六波羅蜜</text>
-<line x1="760" y1="138" x2="760" y2="154" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,148 L763.5,148 L760,154 Z" fill="#8A7A58"/>
-<rect x="630" y="154" width="260" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="760" y="177.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">成佛</text>
+<svg viewBox="0 0 940 234.1" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="傳統上看起來像三條不同的道路">
+<text x="12" y="26" font-size="13" fill="#685C45">傳統上看起來像三條不同的道路</text>
+<path d="M159.7,90.4 L159.7,102.9" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,109.9 L164.7,100.9 L154.7,100.9 Z" fill="#8A7A58"/>
+<path d="M159.7,156.2 L159.7,168.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,175.8 L164.7,166.8 L154.7,166.8 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.9" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,109.9 L475,100.9 L465,100.9 Z" fill="#8A7A58"/>
+<path d="M470,156.2 L470,168.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,175.8 L475,166.8 L465,166.8 Z" fill="#8A7A58"/>
+<path d="M780.3,90.4 L780.3,102.9" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,109.9 L785.3,100.9 L775.3,100.9 Z" fill="#8A7A58"/>
+<path d="M780.3,156.2 L780.3,168.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,175.8 L785.3,166.8 L775.3,166.8 Z" fill="#8A7A58"/>
+<rect x="20.6" y="44" width="278.2" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M26.6,44 V90.4 H25.6 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="72.6" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">聲聞乘</text>
+<rect x="330.9" y="44" width="278.2" height="46.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M336.9,44 V90.4 H335.9 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="72.6" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">緣覺乘</text>
+<rect x="641.2" y="44" width="278.2" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M647.2,44 V90.4 H646.2 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="783.3" y="72.6" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩薩乘</text>
+<rect x="20.6" y="109.9" width="278.2" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M26.6,109.9 V156.2 H25.6 a5,5 0 0 1 -5,-5 V114.9 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="138.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">修四聖諦</text>
+<rect x="330.9" y="109.9" width="278.2" height="46.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M336.9,109.9 V156.2 H335.9 a5,5 0 0 1 -5,-5 V114.9 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="138.5" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">觀十二因緣</text>
+<rect x="641.2" y="109.9" width="278.2" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M647.2,109.9 V156.2 H646.2 a5,5 0 0 1 -5,-5 V114.9 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="783.3" y="138.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">六波羅蜜</text>
+<rect x="20.6" y="175.8" width="278.2" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M26.6,175.8 V222.1 H25.6 a5,5 0 0 1 -5,-5 V180.8 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="204.3" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">證阿羅漢</text>
+<rect x="330.9" y="175.8" width="278.2" height="46.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M336.9,175.8 V222.1 H335.9 a5,5 0 0 1 -5,-5 V180.8 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="204.3" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">證緣覺</text>
+<rect x="641.2" y="175.8" width="278.2" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M647.2,175.8 V222.1 H646.2 a5,5 0 0 1 -5,-5 V180.8 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="783.3" y="204.3" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成佛</text>
 </svg>
 </div>
   <p>看起來好像是三條不同道路。但《法華經》提出一個非常重要的思想：<b>其實究竟只有一佛乘。</b>也就是：</p>
   <div class="frame">
-<svg viewBox="0 0 940 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三乘歸一佛乘圖">
-<text x="40" y="26" font-size="11" fill="#685C45">三乘究竟歸於一佛乘</text>
-<rect x="350" y="40" width="240" height="38" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="470" y="63.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛道</text>
-<line x1="470" y1="78" x2="470" y2="98" stroke="#8A7A58" stroke-width="1.2"/>
-<rect x="350" y="98" width="240" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="121.5" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一佛乘</text>
-<line x1="470" y1="136" x2="470" y2="154" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="154" x2="760" y2="154" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="154" x2="180" y2="196" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,190 L183.5,190 L180,196 Z" fill="#8A7A58"/>
-<line x1="470" y1="154" x2="470" y2="196" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,190 L473.5,190 L470,196 Z" fill="#8A7A58"/>
-<line x1="760" y1="154" x2="760" y2="196" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,190 L763.5,190 L760,196 Z" fill="#8A7A58"/>
-<rect x="80" y="196" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="219.5" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">聲聞</text>
-<rect x="370" y="196" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="219.5" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">緣覺</text>
-<rect x="660" y="196" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="760" y="219.5" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">菩薩</text>
-<line x1="180" y1="234" x2="180" y2="256" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="470" y1="234" x2="470" y2="256" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="760" y1="234" x2="760" y2="256" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="256" x2="760" y2="256" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="470" y1="256" x2="470" y2="278" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,272 L473.5,272 L470,278 Z" fill="#8A7A58"/>
-<rect x="350" y="278" width="240" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="301.5" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">成佛</text>
+<svg viewBox="0 0 940 392.7" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三乘歸一佛乘圖">
+<text x="12" y="26" font-size="13" fill="#685C45">三乘究竟歸於一佛乘</text>
+<path d="M470,90.4 L470,114.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M470,161.1 L470,227.3" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,234.3 L475,225.3 L465,225.3 Z" fill="#8A7A58"/>
+<path d="M470,161.1 L470,172.1 Q470,183.1 481,183.1 L768.3,183.1 Q780.3,183.1 780.3,195.1 L780.3,227.3" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,234.3 L785.3,225.3 L775.3,225.3 Z" fill="#8A7A58"/>
+<path d="M470,161.1 L470,172.1 Q470,183.1 459,183.1 L171.7,183.1 Q159.7,183.1 159.7,195.1 L159.7,227.3" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,234.3 L164.7,225.3 L154.7,225.3 Z" fill="#8A7A58"/>
+<path d="M470,280.7 L470,327.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,334.4 L475,325.4 L465,325.4 Z" fill="#8A7A58"/>
+<path d="M159.7,280.7 L159.7,295.5 Q159.7,307.5 171.7,307.5 L460.1,307.5 Q470,307.5 470,317.4 L470,327.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,334.4 L475,325.4 L465,325.4 Z" fill="#8A7A58"/>
+<path d="M780.3,280.7 L780.3,295.5 Q780.3,307.5 768.3,307.5 L479.9,307.5 Q470,307.5 470,317.4 L470,327.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,334.4 L475,325.4 L465,325.4 Z" fill="#8A7A58"/>
+<rect x="341.6" y="44" width="256.8" height="46.4" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M347.6,44 V90.4 H346.6 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="473" y="73.1" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛道</text>
+<rect x="341.6" y="114.8" width="256.8" height="46.4" rx="8" fill="#9C3A28"/>
+<text x="470" y="143.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一佛乘</text>
+<rect x="52.7" y="234.3" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M58.7,234.3 V280.7 H57.7 a5,5 0 0 1 -5,-5 V239.3 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="263.4" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">聲聞</text>
+<rect x="363" y="234.3" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M369,234.3 V280.7 H368 a5,5 0 0 1 -5,-5 V239.3 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="473" y="263.4" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">緣覺</text>
+<rect x="673.3" y="234.3" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M679.3,234.3 V280.7 H678.3 a5,5 0 0 1 -5,-5 V239.3 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="783.3" y="263.4" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩薩</text>
+<rect x="341.6" y="334.4" width="256.8" height="46.4" rx="8" fill="#3E5C4E"/>
+<text x="470" y="363.5" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成佛</text>
 </svg>
 </div>
 </section>
@@ -192,12 +199,14 @@
 <section>
   <h2>四、「三乘」與「一乘」</h2>
   <p>這是《法華經》最重要的思想之一。傳統上的三乘：</p>
+  <div class="tscroll">
   <table>
     <tr><th>道路</th><th>主要目標</th></tr>
     <tr><th>聲聞乘</th><td>阿羅漢</td></tr>
     <tr><th>緣覺乘</th><td>辟支佛</td></tr>
     <tr><th>菩薩乘</th><td>佛</td></tr>
   </table>
+  </div>
   <p>《法華經》則說：前面所說的三乘，是為了引導不同根機眾生的<b>方便說法</b>。究竟而言，<b>只有一佛乘</b>。</p>
 </section>
 
@@ -206,50 +215,57 @@
   <p>這就是<b>火宅三車喻</b>。故事大意：一座房子著火了，孩子們卻不知道危險，仍然在屋內玩耍。父親告訴他們「外面有羊車、鹿車、牛車」，孩子們因此跑出火宅。結果出了火宅之後，父親給他們的並不是三種不同的車，而是<b>同樣珍貴的大白牛車</b>。</p>
   <h3>它代表什麼？</h3>
   <div class="frame">
-<svg viewBox="0 0 940 434" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="火宅三車喻的對應">
-<text x="40" y="26" font-size="11" fill="#685C45">火宅三車喻的對應</text>
-<rect x="150" y="50" width="180" height="40" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="240" y="74.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">火宅</text>
-<line x1="334" y1="70" x2="366" y2="70" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M360,66.5 L360,73.5 L366,70 Z" fill="#8A7A58"/>
-<rect x="370" y="50" width="420" height="40" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580" y="74.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">三界生死</text>
-<rect x="150" y="104" width="180" height="40" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="240" y="128.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">孩子</text>
-<line x1="334" y1="124" x2="366" y2="124" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M360,120.5 L360,127.5 L366,124 Z" fill="#8A7A58"/>
-<rect x="370" y="104" width="420" height="40" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580" y="128.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">眾生</text>
-<rect x="150" y="158" width="180" height="40" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="240" y="182.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">父親</text>
-<line x1="334" y1="178" x2="366" y2="178" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M360,174.5 L360,181.5 L366,178 Z" fill="#8A7A58"/>
-<rect x="370" y="158" width="420" height="40" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580" y="182.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛</text>
-<rect x="150" y="212" width="180" height="40" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="240" y="236.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">羊車</text>
-<line x1="334" y1="232" x2="366" y2="232" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M360,228.5 L360,235.5 L366,232 Z" fill="#8A7A58"/>
-<rect x="370" y="212" width="420" height="40" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580" y="236.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">聲聞乘</text>
-<rect x="150" y="266" width="180" height="40" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="240" y="290.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">鹿車</text>
-<line x1="334" y1="286" x2="366" y2="286" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M360,282.5 L360,289.5 L366,286 Z" fill="#8A7A58"/>
-<rect x="370" y="266" width="420" height="40" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580" y="290.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">緣覺乘</text>
-<rect x="150" y="320" width="180" height="40" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="240" y="344.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">牛車</text>
-<line x1="334" y1="340" x2="366" y2="340" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M360,336.5 L360,343.5 L366,340 Z" fill="#8A7A58"/>
-<rect x="370" y="320" width="420" height="40" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580" y="344.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">菩薩乘</text>
-<rect x="150" y="374" width="180" height="40" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="240" y="398.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">大白牛車</text>
-<line x1="334" y1="394" x2="366" y2="394" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M360,390.5 L360,397.5 L366,394 Z" fill="#8A7A58"/>
-<rect x="370" y="374" width="420" height="40" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580" y="398.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一佛乘</text>
+<svg viewBox="0 0 940 500.1" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="火宅三車喻的對應">
+<text x="12" y="26" font-size="13" fill="#685C45">火宅三車喻的對應</text>
+<path d="M324.5,68.4 L351.7,68.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M358.7,68.4 L349.7,73.4 L349.7,63.4 Z" fill="#8A7A58"/>
+<path d="M324.5,134.3 L351.7,134.3" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M358.7,134.3 L349.7,139.3 L349.7,129.3 Z" fill="#8A7A58"/>
+<path d="M324.5,200.2 L351.7,200.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M358.7,200.2 L349.7,205.2 L349.7,195.2 Z" fill="#8A7A58"/>
+<path d="M324.5,266 L351.7,266" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M358.7,266 L349.7,271 L349.7,261 Z" fill="#8A7A58"/>
+<path d="M324.5,331.9 L351.7,331.9" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M358.7,331.9 L349.7,336.9 L349.7,326.9 Z" fill="#8A7A58"/>
+<path d="M324.5,397.8 L351.7,397.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M358.7,397.8 L349.7,402.8 L349.7,392.8 Z" fill="#8A7A58"/>
+<path d="M324.5,463.7 L351.7,463.7" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M358.7,463.7 L349.7,468.7 L349.7,458.7 Z" fill="#8A7A58"/>
+<rect x="127.6" y="44" width="192.6" height="48.8" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M133.6,44 V92.8 H132.6 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="226.9" y="74.3" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">火宅</text>
+<rect x="363" y="44" width="449.4" height="48.8" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M369,44 V92.8 H368 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="590.7" y="73.8" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三界生死</text>
+<rect x="127.6" y="109.9" width="192.6" height="48.8" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M133.6,109.9 V158.7 H132.6 a5,5 0 0 1 -5,-5 V114.9 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="226.9" y="140.2" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">孩子</text>
+<rect x="363" y="109.9" width="449.4" height="48.8" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M369,109.9 V158.7 H368 a5,5 0 0 1 -5,-5 V114.9 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="590.7" y="139.7" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">眾生</text>
+<rect x="127.6" y="175.8" width="192.6" height="48.8" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M133.6,175.8 V224.6 H132.6 a5,5 0 0 1 -5,-5 V180.8 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="226.9" y="206.1" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">父親</text>
+<rect x="363" y="175.8" width="449.4" height="48.8" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M369,175.8 V224.6 H368 a5,5 0 0 1 -5,-5 V180.8 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="590.7" y="205.6" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛</text>
+<rect x="127.6" y="241.6" width="192.6" height="48.8" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M133.6,241.6 V290.4 H132.6 a5,5 0 0 1 -5,-5 V246.6 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="226.9" y="272" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">羊車</text>
+<rect x="363" y="241.6" width="449.4" height="48.8" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M369,241.6 V290.4 H368 a5,5 0 0 1 -5,-5 V246.6 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="590.7" y="271.4" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">聲聞乘</text>
+<rect x="127.6" y="307.5" width="192.6" height="48.8" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M133.6,307.5 V356.3 H132.6 a5,5 0 0 1 -5,-5 V312.5 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="226.9" y="337.9" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">鹿車</text>
+<rect x="363" y="307.5" width="449.4" height="48.8" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M369,307.5 V356.3 H368 a5,5 0 0 1 -5,-5 V312.5 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="590.7" y="337.3" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">緣覺乘</text>
+<rect x="127.6" y="373.4" width="192.6" height="48.8" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M133.6,373.4 V422.2 H132.6 a5,5 0 0 1 -5,-5 V378.4 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="226.9" y="403.7" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">牛車</text>
+<rect x="363" y="373.4" width="449.4" height="48.8" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M369,373.4 V422.2 H368 a5,5 0 0 1 -5,-5 V378.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="590.7" y="403.2" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩薩乘</text>
+<rect x="127.6" y="439.3" width="192.6" height="48.8" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M133.6,439.3 V488.1 H132.6 a5,5 0 0 1 -5,-5 V444.3 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="226.9" y="469.6" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大白牛車</text>
+<rect x="363" y="439.3" width="449.4" height="48.8" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M369,439.3 V488.1 H368 a5,5 0 0 1 -5,-5 V444.3 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="590.7" y="469.1" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一佛乘</text>
 </svg>
 </div>
   <p>所以：<b>三乘是方便，一乘是究竟。</b></p>
@@ -260,30 +276,29 @@
   <p class="caveat">這裡的「方便」不是「佛陀說了假話」，而是：<b>佛陀依眾生不同根機，用不同方式引導眾生走向究竟覺悟。</b></p>
   <p>可以理解為：</p>
   <div class="frame">
-<svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「方便」不是欺騙，而是教育方法">
-<text x="40" y="26" font-size="11" fill="#685C45">「方便」不是欺騙，而是教育方法</text>
-<rect x="40" y="54" width="270.667" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="175.333" y="80.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">究竟真理</text>
-<line x1="314.667" y1="76" x2="330.667" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M324.667,72.5 L324.667,79.5 L330.667,76 Z" fill="#8A7A58"/>
-<rect x="334.667" y="54" width="270.667" height="44" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="470" y="80.5" font-size="12" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛陀</text>
-<line x1="609.333" y1="76" x2="625.333" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M619.333,72.5 L619.333,79.5 L625.333,76 Z" fill="#8A7A58"/>
-<rect x="629.333" y="54" width="270.667" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="764.667" y="80.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">觀察眾生根機</text>
-<line x1="764.667" y1="98" x2="764.667" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M761.167,140 L768.167,140 L764.667,146 Z" fill="#8A7A58"/>
-<rect x="629.333" y="146" width="270.667" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="764.667" y="172.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不同教法</text>
-<line x1="625.333" y1="168" x2="609.333" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M615.333,164.5 L615.333,171.5 L609.333,168 Z" fill="#8A7A58"/>
-<rect x="334.667" y="146" width="270.667" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="172.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">聲聞、緣覺、菩薩等</text>
-<line x1="330.667" y1="168" x2="314.667" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M320.667,164.5 L320.667,171.5 L314.667,168 Z" fill="#8A7A58"/>
-<rect x="40" y="146" width="270.667" height="44" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="175.333" y="172.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">最終引導到佛道</text>
+<svg viewBox="0 0 940 221.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「方便」不是欺騙，而是教育方法">
+<text x="12" y="26" font-size="13" fill="#685C45">「方便」不是欺騙，而是教育方法</text>
+<path d="M303.8,70.8 L313.9,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M320.9,70.8 L311.9,75.8 L311.9,65.8 Z" fill="#8A7A58"/>
+<path d="M619.1,70.8 L629.2,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M636.2,70.8 L627.2,75.8 L627.2,65.8 Z" fill="#8A7A58"/>
+<path d="M785.3,97.7 L785.3,149.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M785.3,156.2 L790.3,147.2 L780.3,147.2 Z" fill="#8A7A58"/>
+<path d="M636.2,183.1 L626.1,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M619.1,183.1 L628.1,178.1 L628.1,188.1 Z" fill="#8A7A58"/>
+<path d="M320.9,183.1 L310.8,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M303.8,183.1 L312.8,178.1 L312.8,188.1 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="289.6" height="53.7" rx="8" fill="#3E5C4E"/>
+<text x="154.7" y="76.2" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">究竟真理</text>
+<rect x="325.2" y="44" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M331.2,44 V97.7 H330.2 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="473" y="76.2" font-size="15" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛陀</text>
+<rect x="640.5" y="44" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M646.5,44 V97.7 H645.5 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="788.3" y="76.2" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">觀察眾生根機</text>
+<rect x="9.9" y="156.2" width="289.6" height="53.7" rx="8" fill="#9C3A28"/>
+<text x="154.7" y="188.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">最終引導到佛道</text>
+<rect x="325.2" y="156.2" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M331.2,156.2 V209.9 H330.2 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="473" y="188.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">聲聞、緣覺、菩薩等</text>
+<rect x="640.5" y="156.2" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M646.5,156.2 V209.9 H645.5 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="788.3" y="188.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不同教法</text>
 </svg>
 </div>
   <p>因此：<b>方便不是欺騙，而是教育方法。</b></p>
@@ -293,40 +308,35 @@
   <h2>七、「開權顯實」</h2>
   <p>這是理解《法華經》最重要的四個字之一。<b>權</b>代表權巧方便、暫時性的教法；<b>實</b>代表究竟真實的佛乘。所以<b>開權顯實</b>就是：把過去不同的方便教法重新揭示其真正目的，顯示它們最後都導向佛道。可以表示成：</p>
   <div class="frame">
-<svg viewBox="0 0 940 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="開權顯實圖">
-<text x="40" y="26" font-size="11" fill="#685C45">開權顯實</text>
-<rect x="350" y="40" width="240" height="38" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="470" y="63.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">權</text>
-<line x1="470" y1="78" x2="470" y2="96" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="96" x2="760" y2="96" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="96" x2="180" y2="120" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,114 L183.5,114 L180,120 Z" fill="#8A7A58"/>
-<line x1="470" y1="96" x2="470" y2="120" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,114 L473.5,114 L470,120 Z" fill="#8A7A58"/>
-<line x1="760" y1="96" x2="760" y2="120" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,114 L763.5,114 L760,120 Z" fill="#8A7A58"/>
-<rect x="80" y="120" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="143.5" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">聲聞</text>
-<rect x="370" y="120" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="143.5" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">緣覺</text>
-<rect x="660" y="120" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="760" y="143.5" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">菩薩</text>
-<line x1="180" y1="158" x2="180" y2="180" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="470" y1="158" x2="470" y2="180" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="760" y1="158" x2="760" y2="180" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="180" x2="760" y2="180" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="470" y1="180" x2="470" y2="202" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,196 L473.5,196 L470,202 Z" fill="#8A7A58"/>
-<rect x="350" y="202" width="240" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="225.5" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">開權</text>
-<line x1="470" y1="240" x2="470" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,254 L473.5,254 L470,260 Z" fill="#8A7A58"/>
-<rect x="350" y="260" width="240" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="283.5" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">顯實</text>
-<line x1="470" y1="298" x2="470" y2="318" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,312 L473.5,312 L470,318 Z" fill="#8A7A58"/>
-<rect x="350" y="318" width="240" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="341.5" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一佛乘</text>
+<svg viewBox="0 0 940 441.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="開權顯實圖">
+<text x="12" y="26" font-size="13" fill="#685C45">開權顯實</text>
+<path d="M470,90.4 L470,134.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,141.6 L475,132.6 L465,132.6 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,101.3 Q470,112.3 459,112.3 L170.8,112.3 Q159.7,112.3 159.7,123.5 L159.7,134.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,141.6 L164.7,132.6 L154.7,132.6 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,101.3 Q470,112.3 481,112.3 L769.2,112.3 Q780.3,112.3 780.3,123.5 L780.3,134.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,141.6 L785.3,132.6 L775.3,132.6 Z" fill="#8A7A58"/>
+<path d="M470,188 L470,234.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,241.6 L475,232.6 L465,232.6 Z" fill="#8A7A58"/>
+<path d="M159.7,188 L159.7,202.8 Q159.7,214.8 171.7,214.8 L460.1,214.8 Q470,214.8 470,224.7 L470,234.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,241.6 L475,232.6 L465,232.6 Z" fill="#8A7A58"/>
+<path d="M780.3,188 L780.3,202.8 Q780.3,214.8 768.3,214.8 L479.9,214.8 Q470,214.8 470,224.7 L470,234.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,241.6 L475,232.6 L465,232.6 Z" fill="#8A7A58"/>
+<path d="M470,288 L470,305.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,312.4 L475,303.4 L465,303.4 Z" fill="#8A7A58"/>
+<path d="M470,358.8 L470,376.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,383.2 L475,374.2 L465,374.2 Z" fill="#8A7A58"/>
+<rect x="341.6" y="44" width="256.8" height="46.4" rx="8" fill="#5A4F3A"/>
+<text x="470" y="73.1" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">權</text>
+<rect x="52.7" y="141.6" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M58.7,141.6 V188 H57.7 a5,5 0 0 1 -5,-5 V146.6 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="170.7" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">聲聞</text>
+<rect x="363" y="141.6" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M369,141.6 V188 H368 a5,5 0 0 1 -5,-5 V146.6 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="473" y="170.7" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">緣覺</text>
+<rect x="673.3" y="141.6" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M679.3,141.6 V188 H678.3 a5,5 0 0 1 -5,-5 V146.6 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="783.3" y="170.7" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩薩</text>
+<rect x="341.6" y="241.6" width="256.8" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M347.6,241.6 V288 H346.6 a5,5 0 0 1 -5,-5 V246.6 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="473" y="270.8" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">開權</text>
+<rect x="341.6" y="312.4" width="256.8" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M347.6,312.4 V358.8 H346.6 a5,5 0 0 1 -5,-5 V317.4 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="473" y="341.5" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">顯實</text>
+<rect x="341.6" y="383.2" width="256.8" height="46.4" rx="8" fill="#3E5C4E"/>
+<text x="470" y="412.3" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一佛乘</text>
 </svg>
 </div>
 </section>
@@ -337,36 +347,38 @@
   <p><b>《阿含經》</b>的重點是苦、集、滅、道，以及緣起、無我、五蘊、四念處、八正道、解脫、阿羅漢。</p>
   <p><b>《法華經》</b>則進一步提出：<b>阿羅漢道也不是佛道的最終終點。</b>佛陀之所以說聲聞乘，是為了讓眾生先離苦，再進一步走向<b>一佛乘</b>。因此可以形成：</p>
   <div class="frame">
-<svg viewBox="0 0 940 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《阿含經》與《法華經》">
-<text x="40" y="26" font-size="11" fill="#685C45">《阿含經》與《法華經》</text>
-<rect x="100" y="46" width="300" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="250" y="69.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《阿含經》</text>
-<line x1="250" y1="84" x2="250" y2="100" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M246.5,94 L253.5,94 L250,100 Z" fill="#8A7A58"/>
-<rect x="100" y="100" width="300" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="250" y="123.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">苦 → 集 → 滅 → 道</text>
-<line x1="250" y1="138" x2="250" y2="154" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M246.5,148 L253.5,148 L250,154 Z" fill="#8A7A58"/>
-<rect x="100" y="154" width="300" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="250" y="177.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">解脫</text>
-<rect x="540" y="46" width="300" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="69.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《法華經》</text>
-<line x1="690" y1="84" x2="690" y2="100" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M686.5,94 L693.5,94 L690,100 Z" fill="#8A7A58"/>
-<rect x="540" y="100" width="300" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="123.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">承認前面的解脫道路</text>
-<line x1="690" y1="138" x2="690" y2="154" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M686.5,148 L693.5,148 L690,154 Z" fill="#8A7A58"/>
-<rect x="540" y="154" width="300" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="177.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">但重新詮釋其究竟意義</text>
-<line x1="690" y1="192" x2="690" y2="208" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M686.5,202 L693.5,202 L690,208 Z" fill="#8A7A58"/>
-<rect x="540" y="208" width="300" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="231.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一佛乘</text>
-<line x1="690" y1="246" x2="690" y2="262" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M686.5,256 L693.5,256 L690,262 Z" fill="#8A7A58"/>
-<rect x="540" y="262" width="300" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="285.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">成佛</text>
+<svg viewBox="0 0 940 365.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《阿含經》與《法華經》">
+<text x="12" y="26" font-size="13" fill="#685C45">《阿含經》與《法華經》</text>
+<path d="M234.6,90.4 L234.6,102.9" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M234.6,109.9 L239.6,100.9 L229.6,100.9 Z" fill="#8A7A58"/>
+<path d="M234.6,156.2 L234.6,168.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M234.6,175.8 L239.6,166.8 L229.6,166.8 Z" fill="#8A7A58"/>
+<path d="M705.4,90.4 L705.4,102.9" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M705.4,109.9 L710.4,100.9 L700.4,100.9 Z" fill="#8A7A58"/>
+<path d="M705.4,156.2 L705.4,168.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M705.4,175.8 L710.4,166.8 L700.4,166.8 Z" fill="#8A7A58"/>
+<path d="M705.4,222.1 L705.4,234.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M705.4,241.6 L710.4,232.6 L700.4,232.6 Z" fill="#8A7A58"/>
+<path d="M705.4,288 L705.4,300.5" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M705.4,307.5 L710.4,298.5 L700.4,298.5 Z" fill="#8A7A58"/>
+<rect x="74.1" y="44" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M80.1,44 V90.4 H79.1 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="237.6" y="72.6" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《阿含經》</text>
+<rect x="544.9" y="44" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M550.9,44 V90.4 H549.9 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="72.6" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《法華經》</text>
+<rect x="74.1" y="109.9" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M80.1,109.9 V156.2 H79.1 a5,5 0 0 1 -5,-5 V114.9 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="237.6" y="138.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">苦 → 集 → 滅 → 道</text>
+<rect x="544.9" y="109.9" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M550.9,109.9 V156.2 H549.9 a5,5 0 0 1 -5,-5 V114.9 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="138.5" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">承認前面的解脫道路</text>
+<rect x="74.1" y="175.8" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M80.1,175.8 V222.1 H79.1 a5,5 0 0 1 -5,-5 V180.8 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="237.6" y="204.3" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">解脫</text>
+<rect x="544.9" y="175.8" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M550.9,175.8 V222.1 H549.9 a5,5 0 0 1 -5,-5 V180.8 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="204.3" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">但重新詮釋其究竟意義</text>
+<rect x="544.9" y="241.6" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M550.9,241.6 V288 H549.9 a5,5 0 0 1 -5,-5 V246.6 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="270.2" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一佛乘</text>
+<rect x="544.9" y="307.5" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M550.9,307.5 V353.9 H549.9 a5,5 0 0 1 -5,-5 V312.5 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="336.1" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成佛</text>
 </svg>
 </div>
   <p>這就是《法華經》非常重要的<b>統攝性</b>。</p>
@@ -375,6 +387,7 @@
 <section>
   <h2>九、《法華經》與《般若經》</h2>
   <p>兩者都屬於大乘佛教重要經典，但關注點不同。</p>
+  <div class="tscroll">
   <table>
     <tr><th>《般若經》</th><th>《法華經》</th></tr>
     <tr><td>空</td><td>一乘</td></tr>
@@ -384,6 +397,7 @@
     <tr><td>破除實體執著</td><td>統攝不同教法</td></tr>
     <tr><td>菩薩行</td><td>一切眾生走向佛道</td></tr>
   </table>
+  </div>
   <p>可以簡化：<b>般若問「諸法為何不可執著？」；法華問「佛陀為什麼要用不同方式教導眾生？」</b></p>
 </section>
 
@@ -391,37 +405,39 @@
   <h2>十、《法華經》與《中論》</h2>
   <p>兩者也很有意思。《中論》的核心是<b>緣起 → 無自性 → 空 → 中道</b>；《法華經》的核心是<b>方便 → 一乘 → 佛道 → 成佛</b>。所以：</p>
   <div class="frame">
-<svg viewBox="0 0 940 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《中論》與《法華經》關心的不是同一個問題">
-<text x="40" y="26" font-size="11" fill="#685C45">《中論》與《法華經》關心的不是同一個問題</text>
-<rect x="100" y="46" width="300" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="250" y="69.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《般若經》</text>
-<line x1="250" y1="84" x2="250" y2="100" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M246.5,94 L253.5,94 L250,100 Z" fill="#8A7A58"/>
-<rect x="100" y="100" width="300" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="250" y="123.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">空</text>
-<line x1="250" y1="138" x2="250" y2="154" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M246.5,148 L253.5,148 L250,154 Z" fill="#8A7A58"/>
-<rect x="100" y="154" width="300" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="250" y="177.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《中論》</text>
-<line x1="250" y1="192" x2="250" y2="208" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M246.5,202 L253.5,202 L250,208 Z" fill="#8A7A58"/>
-<rect x="100" y="208" width="300" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="250" y="231.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">破除實體執著</text>
-<rect x="540" y="46" width="300" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="69.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《法華經》</text>
-<line x1="690" y1="84" x2="690" y2="100" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M686.5,94 L693.5,94 L690,100 Z" fill="#8A7A58"/>
-<rect x="540" y="100" width="300" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="123.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">方便</text>
-<line x1="690" y1="138" x2="690" y2="154" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M686.5,148 L693.5,148 L690,154 Z" fill="#8A7A58"/>
-<rect x="540" y="154" width="300" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="177.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一乘</text>
-<line x1="690" y1="192" x2="690" y2="208" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M686.5,202 L693.5,202 L690,208 Z" fill="#8A7A58"/>
-<rect x="540" y="208" width="300" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="231.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">統攝不同修行道路</text>
-<text x="470" y="152" font-size="15" fill="#685C45" text-anchor="middle" font-weight="600">＋</text>
+<svg viewBox="0 0 940 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《中論》與《法華經》關心的不是同一個問題">
+<text x="12" y="26" font-size="13" fill="#685C45">《中論》與《法華經》關心的不是同一個問題</text>
+<path d="M234.6,90.4 L234.6,102.9" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M234.6,109.9 L239.6,100.9 L229.6,100.9 Z" fill="#8A7A58"/>
+<path d="M234.6,156.2 L234.6,168.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M234.6,175.8 L239.6,166.8 L229.6,166.8 Z" fill="#8A7A58"/>
+<path d="M234.6,222.1 L234.6,234.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M234.6,241.6 L239.6,232.6 L229.6,232.6 Z" fill="#8A7A58"/>
+<path d="M705.4,90.4 L705.4,102.9" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M705.4,109.9 L710.4,100.9 L700.4,100.9 Z" fill="#8A7A58"/>
+<path d="M705.4,156.2 L705.4,168.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M705.4,175.8 L710.4,166.8 L700.4,166.8 Z" fill="#8A7A58"/>
+<path d="M705.4,222.1 L705.4,234.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M705.4,241.6 L710.4,232.6 L700.4,232.6 Z" fill="#8A7A58"/>
+<rect x="74.1" y="44" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M80.1,44 V90.4 H79.1 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="237.6" y="72.6" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《般若經》</text>
+<rect x="544.9" y="44" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M550.9,44 V90.4 H549.9 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="72.6" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《法華經》</text>
+<rect x="74.1" y="109.9" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M80.1,109.9 V156.2 H79.1 a5,5 0 0 1 -5,-5 V114.9 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="237.6" y="138.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">空</text>
+<rect x="544.9" y="109.9" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M550.9,109.9 V156.2 H549.9 a5,5 0 0 1 -5,-5 V114.9 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="138.5" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">方便</text>
+<rect x="74.1" y="175.8" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M80.1,175.8 V222.1 H79.1 a5,5 0 0 1 -5,-5 V180.8 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="237.6" y="204.3" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《中論》</text>
+<rect x="544.9" y="175.8" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M550.9,175.8 V222.1 H549.9 a5,5 0 0 1 -5,-5 V180.8 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="204.3" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一乘</text>
+<rect x="74.1" y="241.6" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M80.1,241.6 V288 H79.1 a5,5 0 0 1 -5,-5 V246.6 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="237.6" y="270.2" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">破除實體執著</text>
+<rect x="544.9" y="241.6" width="321" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M550.9,241.6 V288 H549.9 a5,5 0 0 1 -5,-5 V246.6 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="270.2" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">統攝不同修行道路</text>
+<text x="470" y="175.4" font-size="19" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">＋</text>
 </svg>
 </div>
   <p class="caveat"><b>兩者不是同一個問題。</b></p>
@@ -443,30 +459,29 @@
   <h2>十三、《法華經》的另一個核心：佛陀真的「入滅」了嗎？</h2>
   <p>這就進入《法華經》非常重要的〈<b>如來壽量品</b>〉。一般人理解：</p>
   <div class="frame">
-<svg viewBox="0 0 940 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一般人理解的佛陀一生">
-<text x="40" y="26" font-size="11" fill="#685C45">一般人理解的佛陀一生</text>
-<rect x="40" y="54" width="123.333" height="46" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="101.667" y="81.5" font-size="12" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">釋迦牟尼</text>
-<line x1="167.333" y1="77" x2="183.333" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M177.333,73.5 L177.333,80.5 L183.333,77 Z" fill="#8A7A58"/>
-<rect x="187.333" y="54" width="123.333" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="249" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">出生</text>
-<line x1="314.667" y1="77" x2="330.667" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M324.667,73.5 L324.667,80.5 L330.667,77 Z" fill="#8A7A58"/>
-<rect x="334.667" y="54" width="123.333" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="396.333" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">成道</text>
-<line x1="462" y1="77" x2="478" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M472,73.5 L472,80.5 L478,77 Z" fill="#8A7A58"/>
-<rect x="482" y="54" width="123.333" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="543.667" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">說法</text>
-<line x1="609.333" y1="77" x2="625.333" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M619.333,73.5 L619.333,80.5 L625.333,77 Z" fill="#8A7A58"/>
-<rect x="629.333" y="54" width="123.333" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="691" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">八十歲</text>
-<line x1="756.667" y1="77" x2="772.667" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M766.667,73.5 L766.667,80.5 L772.667,77 Z" fill="#8A7A58"/>
-<rect x="776.667" y="54" width="123.333" height="46" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="838.333" y="81.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">入涅槃</text>
+<svg viewBox="0 0 940 112.1" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一般人理解的佛陀一生">
+<text x="12" y="26" font-size="13" fill="#685C45">一般人理解的佛陀一生</text>
+<path d="M146.1,72.1 L156.3,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M163.3,72.1 L154.3,77.1 L154.3,67.1 Z" fill="#8A7A58"/>
+<path d="M303.8,72.1 L313.9,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M320.9,72.1 L311.9,77.1 L311.9,67.1 Z" fill="#8A7A58"/>
+<path d="M461.4,72.1 L471.6,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M478.6,72.1 L469.6,77.1 L469.6,67.1 Z" fill="#8A7A58"/>
+<path d="M619.1,72.1 L629.2,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M636.2,72.1 L627.2,77.1 L627.2,67.1 Z" fill="#8A7A58"/>
+<path d="M776.7,72.1 L786.9,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M793.9,72.1 L784.9,77.1 L784.9,67.1 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="132" height="56.1" rx="8" fill="#5A4F3A"/>
+<text x="75.9" y="77.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">釋迦牟尼</text>
+<rect x="167.5" y="44" width="132" height="56.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M173.5,44 V100.1 H172.5 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="236.5" y="77.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">出生</text>
+<rect x="325.2" y="44" width="132" height="56.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M331.2,44 V100.1 H330.2 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="394.2" y="77.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成道</text>
+<rect x="482.8" y="44" width="132" height="56.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M488.8,44 V100.1 H487.8 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="551.8" y="77.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">說法</text>
+<rect x="640.5" y="44" width="132" height="56.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M646.5,44 V100.1 H645.5 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="709.5" y="77.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">八十歲</text>
+<rect x="798.1" y="44" width="132" height="56.1" rx="8" fill="#9C3A28"/>
+<text x="864.1" y="77.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">入涅槃</text>
 </svg>
 </div>
   <p>《法華經》卻進一步說明：<b>佛陀的生命與存在，並不能簡單地理解為「出生 → 死亡」。</b>佛陀示現入滅，是為了教化眾生。</p>
@@ -476,38 +491,37 @@
   <h2>十四、「佛陀常住」</h2>
   <p>〈如來壽量品〉的思想可以簡化成：</p>
   <div class="frame">
-<svg viewBox="0 0 940 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="歷史上的佛：示現">
-<text x="40" y="26" font-size="11" fill="#685C45">歷史上的佛：示現</text>
-<rect x="40" y="54" width="197" height="46" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="138.5" y="81.5" font-size="12" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">歷史上的佛</text>
-<line x1="241" y1="77" x2="257" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M251,73.5 L251,80.5 L257,77 Z" fill="#8A7A58"/>
-<rect x="261" y="54" width="197" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="359.5" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">示現出生</text>
-<line x1="462" y1="77" x2="478" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M472,73.5 L472,80.5 L478,77 Z" fill="#8A7A58"/>
-<rect x="482" y="54" width="197" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580.5" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">示現成道</text>
-<line x1="683" y1="77" x2="699" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M693,73.5 L693,80.5 L699,77 Z" fill="#8A7A58"/>
-<rect x="703" y="54" width="197" height="46" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="801.5" y="81.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">示現入滅</text>
+<svg viewBox="0 0 940 112.1" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="歷史上的佛：示現">
+<text x="12" y="26" font-size="13" fill="#685C45">歷史上的佛：示現</text>
+<path d="M225,72.1 L235.1,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M242.1,72.1 L233.1,77.1 L233.1,67.1 Z" fill="#8A7A58"/>
+<path d="M461.4,72.1 L471.6,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M478.6,72.1 L469.6,77.1 L469.6,67.1 Z" fill="#8A7A58"/>
+<path d="M697.9,72.1 L708,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M715,72.1 L706,77.1 L706,67.1 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="210.8" height="56.1" rx="8" fill="#5A4F3A"/>
+<text x="115.3" y="77.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">歷史上的佛</text>
+<rect x="246.4" y="44" width="210.8" height="56.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M252.4,44 V100.1 H251.4 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="354.8" y="77.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">示現出生</text>
+<rect x="482.8" y="44" width="210.8" height="56.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M488.8,44 V100.1 H487.8 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="591.2" y="77.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">示現成道</text>
+<rect x="719.3" y="44" width="210.8" height="56.1" rx="8" fill="#9C3A28"/>
+<text x="824.7" y="77.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">示現入滅</text>
 </svg>
 </div>
   <p>但是：</p>
   <div class="frame">
-<svg viewBox="0 0 940 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="但是——">
-<text x="40" y="26" font-size="11" fill="#685C45">但是——</text>
-<rect x="40" y="54" width="270.667" height="46" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="175.333" y="81.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">如來的佛智／佛身</text>
-<line x1="314.667" y1="77" x2="330.667" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M324.667,73.5 L324.667,80.5 L330.667,77 Z" fill="#8A7A58"/>
-<rect x="334.667" y="54" width="270.667" height="46" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="81.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">並非普通生滅所能限制</text>
-<line x1="609.333" y1="77" x2="625.333" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M619.333,73.5 L619.333,80.5 L625.333,77 Z" fill="#8A7A58"/>
-<rect x="629.333" y="54" width="270.667" height="46" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="764.667" y="81.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛陀仍以種種方式教化眾生</text>
+<svg viewBox="0 0 940 112.1" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="但是——">
+<text x="12" y="26" font-size="13" fill="#685C45">但是——</text>
+<path d="M303.8,72.1 L313.9,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M320.9,72.1 L311.9,77.1 L311.9,67.1 Z" fill="#8A7A58"/>
+<path d="M619.1,72.1 L629.2,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M636.2,72.1 L627.2,77.1 L627.2,67.1 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="289.6" height="56.1" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M15.9,44 V100.1 H14.9 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="157.7" y="77.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">如來的佛智／佛身</text>
+<rect x="325.2" y="44" width="289.6" height="56.1" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M331.2,44 V100.1 H330.2 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="473" y="77.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">並非普通生滅所能限制</text>
+<rect x="640.5" y="44" width="289.6" height="56.1" rx="8" fill="#3E5C4E"/>
+<text x="785.3" y="77.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛陀仍以種種方式教化眾生</text>
 </svg>
 </div>
   <p>這就是後來東亞佛教「佛身論」發展的重要思想來源之一。</p>
@@ -527,6 +541,7 @@
 <section>
   <h2>十七、《法華經》的重要譬喻</h2>
   <p>《法華經》非常擅長使用譬喻。其中最重要的包括：</p>
+  <div class="tscroll">
   <table>
     <tr><th>譬喻</th><th>核心思想</th></tr>
     <tr><th>火宅三車</th><td>三乘方便、一佛乘</td></tr>
@@ -537,6 +552,7 @@
     <tr><th>髻中明珠</th><td>佛陀最後才說最究竟的教法</td></tr>
     <tr><th>良醫喻</th><td>佛陀以方便方法救度眾生</td></tr>
   </table>
+  </div>
 </section>
 
 <section>
@@ -544,30 +560,29 @@
   <p>一個人離開父親多年，生活貧困。後來來到富裕的父親家中，卻不知道父親就是自己的父親。父親知道：如果直接告訴他「你是我的兒子，這一切都是你的」，他反而會害怕。於是父親先讓他做比較簡單的工作，慢慢建立信心，最後才告訴他：<b>你其實是我的兒子。</b></p>
   <p>這象徵：</p>
   <div class="frame">
-<svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="窮子喻的象徵">
-<text x="40" y="26" font-size="11" fill="#685C45">窮子喻的象徵</text>
-<rect x="40" y="54" width="270.667" height="44" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="175.333" y="80.5" font-size="12" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">眾生</text>
-<line x1="314.667" y1="76" x2="330.667" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M324.667,72.5 L324.667,79.5 L330.667,76 Z" fill="#8A7A58"/>
-<rect x="334.667" y="54" width="270.667" height="44" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="80.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不知道自己具有佛道可能</text>
-<line x1="609.333" y1="76" x2="625.333" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M619.333,72.5 L619.333,79.5 L625.333,76 Z" fill="#8A7A58"/>
-<rect x="629.333" y="54" width="270.667" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="764.667" y="80.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛陀方便教導</text>
-<line x1="764.667" y1="98" x2="764.667" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M761.167,140 L768.167,140 L764.667,146 Z" fill="#8A7A58"/>
-<rect x="629.333" y="146" width="270.667" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="764.667" y="172.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">逐步修行</text>
-<line x1="625.333" y1="168" x2="609.333" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M615.333,164.5 L615.333,171.5 L609.333,168 Z" fill="#8A7A58"/>
-<rect x="334.667" y="146" width="270.667" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">最後發現</text>
-<line x1="330.667" y1="168" x2="314.667" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M320.667,164.5 L320.667,171.5 L314.667,168 Z" fill="#8A7A58"/>
-<rect x="40" y="146" width="270.667" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="175.333" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">自己真正走向佛果</text>
+<svg viewBox="0 0 940 221.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="窮子喻的象徵">
+<text x="12" y="26" font-size="13" fill="#685C45">窮子喻的象徵</text>
+<path d="M303.8,70.8 L313.9,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M320.9,70.8 L311.9,75.8 L311.9,65.8 Z" fill="#8A7A58"/>
+<path d="M619.1,70.8 L629.2,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M636.2,70.8 L627.2,75.8 L627.2,65.8 Z" fill="#8A7A58"/>
+<path d="M785.3,97.7 L785.3,149.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M785.3,156.2 L790.3,147.2 L780.3,147.2 Z" fill="#8A7A58"/>
+<path d="M636.2,183.1 L626.1,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M619.1,183.1 L628.1,178.1 L628.1,188.1 Z" fill="#8A7A58"/>
+<path d="M320.9,183.1 L310.8,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M303.8,183.1 L312.8,178.1 L312.8,188.1 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="289.6" height="53.7" rx="8" fill="#5A4F3A"/>
+<text x="154.7" y="76.2" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">眾生</text>
+<rect x="325.2" y="44" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M331.2,44 V97.7 H330.2 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="473" y="76.2" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不知道自己具有佛道可能</text>
+<rect x="640.5" y="44" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M646.5,44 V97.7 H645.5 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="788.3" y="76.2" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛陀方便教導</text>
+<rect x="9.9" y="156.2" width="289.6" height="53.7" rx="8" fill="#3E5C4E"/>
+<text x="154.7" y="188.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">自己真正走向佛果</text>
+<rect x="325.2" y="156.2" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M331.2,156.2 V209.9 H330.2 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="473" y="188.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">最後發現</text>
+<rect x="640.5" y="156.2" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M646.5,156.2 V209.9 H645.5 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="788.3" y="188.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">逐步修行</text>
 </svg>
 </div>
 </section>
@@ -576,26 +591,25 @@
   <h2>十九、藥草喻</h2>
   <p>這個譬喻非常漂亮。天下降下同樣的雨，但不同植物吸收的水量、成長方式不同。象徵：<b>佛陀說法平等，但眾生因根機不同而有不同理解與修行成果。</b>因此：</p>
   <div class="frame">
-<svg viewBox="0 0 940 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="藥草喻：同一場法雨，不同的受益">
-<text x="40" y="26" font-size="11" fill="#685C45">藥草喻：同一場法雨，不同的受益</text>
-<rect x="40" y="54" width="152.8" height="46" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="116.4" y="81.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">同一場法雨</text>
-<line x1="196.8" y1="77" x2="212.8" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M206.8,73.5 L206.8,80.5 L212.8,77 Z" fill="#8A7A58"/>
-<rect x="216.8" y="54" width="152.8" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="293.2" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不同眾生</text>
-<line x1="373.6" y1="77" x2="389.6" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M383.6,73.5 L383.6,80.5 L389.6,77 Z" fill="#8A7A58"/>
-<rect x="393.6" y="54" width="152.8" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不同根機</text>
-<line x1="550.4" y1="77" x2="566.4" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M560.4,73.5 L560.4,80.5 L566.4,77 Z" fill="#8A7A58"/>
-<rect x="570.4" y="54" width="152.8" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="646.8" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不同教法／理解</text>
-<line x1="727.2" y1="77" x2="743.2" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M737.2,73.5 L737.2,80.5 L743.2,77 Z" fill="#8A7A58"/>
-<rect x="747.2" y="54" width="152.8" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="823.6" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不同修行階段</text>
+<svg viewBox="0 0 940 112.1" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="藥草喻：同一場法雨，不同的受益">
+<text x="12" y="26" font-size="13" fill="#685C45">藥草喻：同一場法雨，不同的受益</text>
+<path d="M177.7,72.1 L187.8,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M194.8,72.1 L185.8,77.1 L185.8,67.1 Z" fill="#8A7A58"/>
+<path d="M366.9,72.1 L377,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M384,72.1 L375,77.1 L375,67.1 Z" fill="#8A7A58"/>
+<path d="M556,72.1 L566.1,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M573.1,72.1 L564.1,77.1 L564.1,67.1 Z" fill="#8A7A58"/>
+<path d="M745.2,72.1 L755.3,72.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M762.3,72.1 L753.3,77.1 L753.3,67.1 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="163.5" height="56.1" rx="8" fill="#3E5C4E"/>
+<text x="91.6" y="77.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">同一場法雨</text>
+<rect x="199.1" y="44" width="163.5" height="56.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M205.1,44 V100.1 H204.1 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="283.8" y="77.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不同眾生</text>
+<rect x="388.3" y="44" width="163.5" height="56.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M394.3,44 V100.1 H393.3 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="473" y="77.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不同根機</text>
+<rect x="577.4" y="44" width="163.5" height="56.1" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M583.4,44 V100.1 H582.4 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="662.2" y="77.5" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不同教法／理解</text>
+<rect x="766.6" y="44" width="163.5" height="56.1" rx="8" fill="#70581B"/>
+<text x="848.4" y="77.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不同修行階段</text>
 </svg>
 </div>
   <p>這也正是「方便」思想的重要說明。</p>
@@ -611,30 +625,29 @@
   <h2>二十一、《法華經》與「菩薩道」</h2>
   <p>《法華經》不是叫人「只相信自己將來成佛」，而是要求<b>發心、修行、弘法、利益眾生</b>。因此：</p>
   <div class="frame">
-<svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《法華經》要求的菩薩道">
-<text x="40" y="26" font-size="11" fill="#685C45">《法華經》要求的菩薩道</text>
-<rect x="40" y="54" width="270.667" height="44" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="175.333" y="80.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">相信一佛乘</text>
-<line x1="314.667" y1="76" x2="330.667" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M324.667,72.5 L324.667,79.5 L330.667,76 Z" fill="#8A7A58"/>
-<rect x="334.667" y="54" width="270.667" height="44" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="80.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">發菩提心</text>
-<line x1="609.333" y1="76" x2="625.333" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M619.333,72.5 L619.333,79.5 L625.333,76 Z" fill="#8A7A58"/>
-<rect x="629.333" y="54" width="270.667" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="764.667" y="80.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修菩薩行</text>
-<line x1="764.667" y1="98" x2="764.667" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M761.167,140 L768.167,140 L764.667,146 Z" fill="#8A7A58"/>
-<rect x="629.333" y="146" width="270.667" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="764.667" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">利益眾生</text>
-<line x1="625.333" y1="168" x2="609.333" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M615.333,164.5 L615.333,171.5 L609.333,168 Z" fill="#8A7A58"/>
-<rect x="334.667" y="146" width="270.667" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">弘揚佛法</text>
-<line x1="330.667" y1="168" x2="314.667" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M320.667,164.5 L320.667,171.5 L314.667,168 Z" fill="#8A7A58"/>
-<rect x="40" y="146" width="270.667" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="175.333" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">成就佛道</text>
+<svg viewBox="0 0 940 221.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《法華經》要求的菩薩道">
+<text x="12" y="26" font-size="13" fill="#685C45">《法華經》要求的菩薩道</text>
+<path d="M303.8,70.8 L313.9,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M320.9,70.8 L311.9,75.8 L311.9,65.8 Z" fill="#8A7A58"/>
+<path d="M619.1,70.8 L629.2,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M636.2,70.8 L627.2,75.8 L627.2,65.8 Z" fill="#8A7A58"/>
+<path d="M785.3,97.7 L785.3,149.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M785.3,156.2 L790.3,147.2 L780.3,147.2 Z" fill="#8A7A58"/>
+<path d="M636.2,183.1 L626.1,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M619.1,183.1 L628.1,178.1 L628.1,188.1 Z" fill="#8A7A58"/>
+<path d="M320.9,183.1 L310.8,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M303.8,183.1 L312.8,178.1 L312.8,188.1 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="289.6" height="53.7" rx="8" fill="#9C3A28"/>
+<text x="154.7" y="76.2" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">相信一佛乘</text>
+<rect x="325.2" y="44" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M331.2,44 V97.7 H330.2 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="473" y="76.2" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">發菩提心</text>
+<rect x="640.5" y="44" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M646.5,44 V97.7 H645.5 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="788.3" y="76.2" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">修菩薩行</text>
+<rect x="9.9" y="156.2" width="289.6" height="53.7" rx="8" fill="#3E5C4E"/>
+<text x="154.7" y="188.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成就佛道</text>
+<rect x="325.2" y="156.2" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M331.2,156.2 V209.9 H330.2 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="473" y="188.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">弘揚佛法</text>
+<rect x="640.5" y="156.2" width="289.6" height="53.7" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M646.5,156.2 V209.9 H645.5 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="788.3" y="188.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">利益眾生</text>
 </svg>
 </div>
 </section>
@@ -652,14 +665,16 @@
   <p>前面已經學過《如來藏》，這裡非常值得比較。<b>如來藏</b>的核心問題是「為什麼煩惱眾生仍能成佛？」，回答是佛性／如來藏；<b>法華經</b>的核心問題是「為什麼聲聞、緣覺等不同道路最終都能通向佛道？」，回答是<b>一佛乘</b>。</p>
   <p>因此可以看到兩者有相通之處：</p>
   <div class="frame">
-<svg viewBox="0 0 940 122" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="如來藏與法華的相通之處">
-<text x="40" y="26" font-size="11" fill="#685C45">如來藏與法華的相通之處</text>
-<rect x="40" y="46" width="420" height="56" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="250" y="70" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">如來藏</text>
-<text x="250" y="87" font-size="10.5" fill="#3A3020" text-anchor="middle">眾生具有成佛可能</text>
-<rect x="480" y="46" width="420" height="56" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="70" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">法華</text>
-<text x="690" y="87" font-size="10.5" fill="#5A241A" text-anchor="middle">眾生最終皆可走向佛道</text>
+<svg viewBox="0 0 940 124.3" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="如來藏與法華的相通之處">
+<text x="12" y="26" font-size="13" fill="#685C45">如來藏與法華的相通之處</text>
+<rect x="9.9" y="44" width="449.4" height="68.3" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M15.9,44 V112.3 H14.9 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="237.6" y="74.9" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">如來藏</text>
+<text x="237.6" y="94.1" font-size="13" fill="#3A3020" text-anchor="middle">眾生具有成佛可能</text>
+<rect x="480.7" y="44" width="449.4" height="68.3" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M486.7,44 V112.3 H485.7 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="708.4" y="74.9" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法華</text>
+<text x="708.4" y="94.1" font-size="13" fill="#3A3020" text-anchor="middle">眾生最終皆可走向佛道</text>
 </svg>
 </div>
   <p class="caveat">但<b>兩者的理論語境並不完全相同</b>。</p>
@@ -688,6 +703,7 @@
 <section>
   <h2>二十五、《法華經》與《華嚴經》</h2>
   <p>這也是漢傳佛教非常重要的比較。</p>
+  <div class="tscroll">
   <table>
     <tr><th>《法華經》</th><th>《華嚴經》</th></tr>
     <tr><td>一佛乘</td><td>法界緣起</td></tr>
@@ -697,6 +713,7 @@
     <tr><td>普遍成佛</td><td>法界互攝</td></tr>
     <tr><td>佛陀教化</td><td>菩薩宇宙觀</td></tr>
   </table>
+  </div>
   <p>如果用一句話：</p>
   <blockquote>《法華經》強調「所有道路最後歸於佛乘」；《華嚴經》強調「佛與法界的圓融無礙」。</blockquote>
 </section>
@@ -704,6 +721,7 @@
 <section>
   <h2>二十六、《法華經》的經典結構</h2>
   <p>漢譯《妙法蓮華經》通常作<b>二十八品</b>。其中最重要、最值得優先學習的幾品：</p>
+  <div class="tscroll">
   <table>
     <tr><th>品</th><th>主題</th></tr>
     <tr><th>〈序品〉</th><td>法會開始</td></tr>
@@ -718,6 +736,7 @@
     <tr><th>〈常不輕菩薩品〉</th><td><b>人人皆可成佛</b></td></tr>
     <tr><th>〈普賢菩薩勸發品〉</th><td>受持、修行、弘傳</td></tr>
   </table>
+  </div>
 </section>
 
 <section>
@@ -738,141 +757,135 @@
   <h2>二十八、把《法華經》放進目前的佛學主線</h2>
   <p>現在可以把學習地圖擴充成：</p>
   <div class="frame">
-<svg viewBox="0 0 940 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="法華經在佛學主線上的位置">
-<text x="40" y="26" font-size="11" fill="#685C45">把《法華經》放進佛學主線</text>
-<rect x="350" y="40" width="240" height="38" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="470" y="63.5" font-size="12.5" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛教思想</text>
-<line x1="470" y1="78" x2="470" y2="96" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="96" x2="760" y2="96" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="96" x2="180" y2="120" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,114 L183.5,114 L180,120 Z" fill="#8A7A58"/>
-<line x1="470" y1="96" x2="470" y2="120" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,114 L473.5,114 L470,120 Z" fill="#8A7A58"/>
-<line x1="760" y1="96" x2="760" y2="120" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,114 L763.5,114 L760,120 Z" fill="#8A7A58"/>
-<rect x="80" y="120" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="143.5" font-size="11.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">解脫論</text>
-<line x1="180" y1="158" x2="180" y2="174" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,168 L183.5,168 L180,174 Z" fill="#8A7A58"/>
-<rect x="80" y="174" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="197.5" font-size="11.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《阿含經》</text>
-<line x1="180" y1="212" x2="180" y2="228" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,222 L183.5,222 L180,228 Z" fill="#8A7A58"/>
-<rect x="80" y="228" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="251.5" font-size="11.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">緣起、無我</text>
-<line x1="180" y1="266" x2="180" y2="282" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,276 L183.5,276 L180,282 Z" fill="#8A7A58"/>
-<rect x="80" y="282" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="305.5" font-size="11.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">阿毗達摩</text>
-<line x1="180" y1="320" x2="180" y2="336" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,330 L183.5,330 L180,336 Z" fill="#8A7A58"/>
-<rect x="80" y="336" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="180" y="359.5" font-size="11.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《俱舍論》</text>
-<rect x="370" y="120" width="200" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="143.5" font-size="11.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">空性論</text>
-<line x1="470" y1="158" x2="470" y2="174" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,168 L473.5,168 L470,174 Z" fill="#8A7A58"/>
-<rect x="370" y="174" width="200" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="197.5" font-size="11.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《般若經》</text>
-<line x1="470" y1="212" x2="470" y2="228" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,222 L473.5,222 L470,228 Z" fill="#8A7A58"/>
-<rect x="370" y="228" width="200" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="251.5" font-size="11.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">空、般若</text>
-<line x1="470" y1="266" x2="470" y2="282" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,276 L473.5,276 L470,282 Z" fill="#8A7A58"/>
-<rect x="370" y="282" width="200" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="305.5" font-size="11.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《中論》</text>
-<line x1="470" y1="320" x2="470" y2="336" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,330 L473.5,330 L470,336 Z" fill="#8A7A58"/>
-<rect x="370" y="336" width="200" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="359.5" font-size="11.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">中道</text>
-<rect x="660" y="120" width="200" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="760" y="143.5" font-size="11.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">大乘佛道</text>
-<line x1="760" y1="158" x2="760" y2="174" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,168 L763.5,168 L760,174 Z" fill="#8A7A58"/>
-<rect x="660" y="174" width="200" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="760" y="197.5" font-size="11.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《法華經》</text>
-<line x1="760" y1="212" x2="760" y2="228" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,222 L763.5,222 L760,228 Z" fill="#8A7A58"/>
-<rect x="660" y="228" width="200" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="760" y="251.5" font-size="11.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一乘、方便</text>
-<line x1="760" y1="266" x2="760" y2="282" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,276 L763.5,276 L760,282 Z" fill="#8A7A58"/>
-<rect x="660" y="282" width="200" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="760" y="305.5" font-size="11.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">開權顯實</text>
-<line x1="760" y1="320" x2="760" y2="336" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,330 L763.5,330 L760,336 Z" fill="#8A7A58"/>
-<rect x="660" y="336" width="200" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="760" y="359.5" font-size="11.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛陀壽量</text>
-<line x1="760" y1="374" x2="760" y2="390" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,384 L763.5,384 L760,390 Z" fill="#8A7A58"/>
-<rect x="660" y="390" width="200" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="760" y="413.5" font-size="11.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">成佛</text>
-<line x1="180" y1="374" x2="180" y2="448" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="470" y1="374" x2="470" y2="448" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="760" y1="428" x2="760" y2="448" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="448" x2="760" y2="448" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="470" y1="448" x2="470" y2="470" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,464 L473.5,464 L470,470 Z" fill="#8A7A58"/>
-<rect x="350" y="470" width="240" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="493.5" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">菩薩道</text>
-<line x1="470" y1="508" x2="470" y2="528" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="528" x2="760" y2="528" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="528" x2="180" y2="548" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,542 L183.5,542 L180,548 Z" fill="#8A7A58"/>
-<line x1="470" y1="528" x2="470" y2="548" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,542 L473.5,542 L470,548 Z" fill="#8A7A58"/>
-<line x1="760" y1="528" x2="760" y2="548" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,542 L763.5,542 L760,548 Z" fill="#8A7A58"/>
-<rect x="80" y="548" width="200" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="180" y="571.5" font-size="11.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《解深密經》</text>
-<line x1="180" y1="586" x2="180" y2="602" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,596 L183.5,596 L180,602 Z" fill="#8A7A58"/>
-<rect x="80" y="602" width="200" height="36" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="180" y="624.5" font-size="11.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">三性三無性</text>
-<line x1="180" y1="638" x2="180" y2="654" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M176.5,648 L183.5,648 L180,654 Z" fill="#8A7A58"/>
-<rect x="80" y="654" width="200" height="36" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="180" y="676.5" font-size="11.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">阿賴耶識</text>
-<rect x="370" y="548" width="200" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="571.5" font-size="11.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《瑜伽師地論》</text>
-<line x1="470" y1="586" x2="470" y2="602" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,596 L473.5,596 L470,602 Z" fill="#8A7A58"/>
-<rect x="370" y="602" width="200" height="36" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="624.5" font-size="11.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修行體系</text>
-<line x1="470" y1="638" x2="470" y2="654" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,648 L473.5,648 L470,654 Z" fill="#8A7A58"/>
-<rect x="370" y="654" width="200" height="36" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="676.5" font-size="11.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">菩薩地</text>
-<rect x="660" y="548" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="760" y="571.5" font-size="11.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《如來藏》</text>
-<line x1="760" y1="586" x2="760" y2="602" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,596 L763.5,596 L760,602 Z" fill="#8A7A58"/>
-<rect x="660" y="602" width="200" height="36" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="760" y="624.5" font-size="11.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛性</text>
-<line x1="760" y1="638" x2="760" y2="654" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M756.5,648 L763.5,648 L760,654 Z" fill="#8A7A58"/>
-<rect x="660" y="654" width="200" height="36" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="760" y="676.5" font-size="11.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">成佛可能</text>
-<line x1="180" y1="690" x2="180" y2="710" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="470" y1="690" x2="470" y2="710" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="760" y1="690" x2="760" y2="710" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="180" y1="710" x2="760" y2="710" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="470" y1="710" x2="470" y2="732" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,726 L473.5,726 L470,732 Z" fill="#8A7A58"/>
-<rect x="350" y="732" width="240" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="755.5" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">唯識思想</text>
-<line x1="470" y1="770" x2="470" y2="786" stroke="#8A7A58" stroke-width="1.2"/>
-<rect x="350" y="786" width="240" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="809.5" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《攝大乘論》</text>
-<line x1="470" y1="824" x2="470" y2="844" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,838 L473.5,838 L470,844 Z" fill="#8A7A58"/>
-<rect x="350" y="844" width="240" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="867.5" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《唯識三十頌》</text>
-<line x1="470" y1="882" x2="470" y2="902" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,896 L473.5,896 L470,902 Z" fill="#8A7A58"/>
-<rect x="350" y="902" width="240" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="925.5" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《成唯識論》</text>
+<svg viewBox="0 0 940 1154" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="法華經在佛學主線上的位置">
+<text x="12" y="26" font-size="13" fill="#685C45">把《法華經》放進佛學主線</text>
+<path d="M470,90.4 L470,134.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,141.6 L475,132.6 L465,132.6 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,101.3 Q470,112.3 459,112.3 L170.8,112.3 Q159.7,112.3 159.7,123.5 L159.7,134.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,141.6 L164.7,132.6 L154.7,132.6 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,101.3 Q470,112.3 481,112.3 L769.2,112.3 Q780.3,112.3 780.3,123.5 L780.3,134.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,141.6 L785.3,132.6 L775.3,132.6 Z" fill="#8A7A58"/>
+<path d="M159.7,188 L159.7,200.5" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,207.5 L164.7,198.5 L154.7,198.5 Z" fill="#8A7A58"/>
+<path d="M159.7,253.8 L159.7,266.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,273.4 L164.7,264.4 L154.7,264.4 Z" fill="#8A7A58"/>
+<path d="M159.7,319.7 L159.7,332.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,339.2 L164.7,330.2 L154.7,330.2 Z" fill="#8A7A58"/>
+<path d="M159.7,385.6 L159.7,398.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,405.1 L164.7,396.1 L154.7,396.1 Z" fill="#8A7A58"/>
+<path d="M470,188 L470,200.5" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,207.5 L475,198.5 L465,198.5 Z" fill="#8A7A58"/>
+<path d="M470,253.8 L470,266.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,273.4 L475,264.4 L465,264.4 Z" fill="#8A7A58"/>
+<path d="M470,319.7 L470,332.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,339.2 L475,330.2 L465,330.2 Z" fill="#8A7A58"/>
+<path d="M470,385.6 L470,398.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,405.1 L475,396.1 L465,396.1 Z" fill="#8A7A58"/>
+<path d="M780.3,188 L780.3,200.5" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,207.5 L785.3,198.5 L775.3,198.5 Z" fill="#8A7A58"/>
+<path d="M780.3,253.8 L780.3,266.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,273.4 L785.3,264.4 L775.3,264.4 Z" fill="#8A7A58"/>
+<path d="M780.3,319.7 L780.3,332.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,339.2 L785.3,330.2 L775.3,330.2 Z" fill="#8A7A58"/>
+<path d="M780.3,385.6 L780.3,398.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,405.1 L785.3,396.1 L775.3,396.1 Z" fill="#8A7A58"/>
+<path d="M780.3,451.5 L780.3,464" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,471 L785.3,462 L775.3,462 Z" fill="#8A7A58"/>
+<path d="M470,451.5 L470,561.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,568.6 L475,559.6 L465,559.6 Z" fill="#8A7A58"/>
+<path d="M159.7,451.5 L159.7,529.8 Q159.7,541.8 171.7,541.8 L460.1,541.8 Q470,541.8 470,551.7 L470,561.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,568.6 L475,559.6 L465,559.6 Z" fill="#8A7A58"/>
+<path d="M780.3,517.4 L780.3,529.8 Q780.3,541.8 768.3,541.8 L479.9,541.8 Q470,541.8 470,551.7 L470,561.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,568.6 L475,559.6 L465,559.6 Z" fill="#8A7A58"/>
+<path d="M470,615 L470,656.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,663.8 L475,654.8 L465,654.8 Z" fill="#8A7A58"/>
+<path d="M470,615 L470,627.4 Q470,639.4 458,639.4 L168.4,639.4 Q159.7,639.4 159.7,648.1 L159.7,656.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,663.8 L164.7,654.8 L154.7,654.8 Z" fill="#8A7A58"/>
+<path d="M470,615 L470,627.4 Q470,639.4 482,639.4 L771.6,639.4 Q780.3,639.4 780.3,648.1 L780.3,656.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,663.8 L785.3,654.8 L775.3,654.8 Z" fill="#8A7A58"/>
+<path d="M159.7,710.1 L159.7,722.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,729.6 L164.7,720.6 L154.7,720.6 Z" fill="#8A7A58"/>
+<path d="M159.7,773.6 L159.7,786.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M159.7,793.1 L164.7,784.1 L154.7,784.1 Z" fill="#8A7A58"/>
+<path d="M470,710.1 L470,722.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,729.6 L475,720.6 L465,720.6 Z" fill="#8A7A58"/>
+<path d="M470,773.6 L470,786.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,793.1 L475,784.1 L465,784.1 Z" fill="#8A7A58"/>
+<path d="M780.3,710.1 L780.3,722.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,729.6 L785.3,720.6 L775.3,720.6 Z" fill="#8A7A58"/>
+<path d="M780.3,773.6 L780.3,786.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M780.3,793.1 L785.3,784.1 L775.3,784.1 Z" fill="#8A7A58"/>
+<path d="M470,837 L470,881.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,888.2 L475,879.2 L465,879.2 Z" fill="#8A7A58"/>
+<path d="M159.7,837 L159.7,849.4 Q159.7,861.4 171.7,861.4 L460.1,861.4 Q470,861.4 470,871.3 L470,881.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,888.2 L475,879.2 L465,879.2 Z" fill="#8A7A58"/>
+<path d="M780.3,837 L780.3,849.4 Q780.3,861.4 768.3,861.4 L479.9,861.4 Q470,861.4 470,871.3 L470,881.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,888.2 L475,879.2 L465,879.2 Z" fill="#8A7A58"/>
+<path d="M470,934.6 L470,954.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M470,1000.5 L470,1017.9" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,1024.9 L475,1015.9 L465,1015.9 Z" fill="#8A7A58"/>
+<path d="M470,1071.2 L470,1088.6" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,1095.6 L475,1086.6 L465,1086.6 Z" fill="#8A7A58"/>
+<rect x="341.6" y="44" width="256.8" height="46.4" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M347.6,44 V90.4 H346.6 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="473" y="73.1" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛教思想</text>
+<rect x="52.7" y="141.6" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M58.7,141.6 V188 H57.7 a5,5 0 0 1 -5,-5 V146.6 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="170.2" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">解脫論</text>
+<rect x="363" y="141.6" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M369,141.6 V188 H368 a5,5 0 0 1 -5,-5 V146.6 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="473" y="170.2" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">空性論</text>
+<rect x="673.3" y="141.6" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M679.3,141.6 V188 H678.3 a5,5 0 0 1 -5,-5 V146.6 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="783.3" y="170.2" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大乘佛道</text>
+<rect x="52.7" y="207.5" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M58.7,207.5 V253.8 H57.7 a5,5 0 0 1 -5,-5 V212.5 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="236.1" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《阿含經》</text>
+<rect x="363" y="207.5" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M369,207.5 V253.8 H368 a5,5 0 0 1 -5,-5 V212.5 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="473" y="236.1" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《般若經》</text>
+<rect x="673.3" y="207.5" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M679.3,207.5 V253.8 H678.3 a5,5 0 0 1 -5,-5 V212.5 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="783.3" y="236.1" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《法華經》</text>
+<rect x="52.7" y="273.4" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M58.7,273.4 V319.7 H57.7 a5,5 0 0 1 -5,-5 V278.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="301.9" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">緣起、無我</text>
+<rect x="363" y="273.4" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M369,273.4 V319.7 H368 a5,5 0 0 1 -5,-5 V278.4 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="473" y="301.9" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">空、般若</text>
+<rect x="673.3" y="273.4" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M679.3,273.4 V319.7 H678.3 a5,5 0 0 1 -5,-5 V278.4 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="783.3" y="301.9" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一乘、方便</text>
+<rect x="52.7" y="339.2" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M58.7,339.2 V385.6 H57.7 a5,5 0 0 1 -5,-5 V344.2 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="367.8" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">阿毗達摩</text>
+<rect x="363" y="339.2" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M369,339.2 V385.6 H368 a5,5 0 0 1 -5,-5 V344.2 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="473" y="367.8" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《中論》</text>
+<rect x="673.3" y="339.2" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M679.3,339.2 V385.6 H678.3 a5,5 0 0 1 -5,-5 V344.2 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="783.3" y="367.8" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">開權顯實</text>
+<rect x="52.7" y="405.1" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M58.7,405.1 V451.5 H57.7 a5,5 0 0 1 -5,-5 V410.1 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="162.7" y="433.7" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《俱舍論》</text>
+<rect x="363" y="405.1" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M369,405.1 V451.5 H368 a5,5 0 0 1 -5,-5 V410.1 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="473" y="433.7" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">中道</text>
+<rect x="673.3" y="405.1" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M679.3,405.1 V451.5 H678.3 a5,5 0 0 1 -5,-5 V410.1 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="783.3" y="433.7" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛陀壽量</text>
+<rect x="673.3" y="471" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M679.3,471 V517.4 H678.3 a5,5 0 0 1 -5,-5 V476 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="783.3" y="499.6" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成佛</text>
+<rect x="341.6" y="568.6" width="256.8" height="46.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M347.6,568.6 V615 H346.6 a5,5 0 0 1 -5,-5 V573.6 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="597.7" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩薩道</text>
+<rect x="52.7" y="663.8" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M58.7,663.8 V710.1 H57.7 a5,5 0 0 1 -5,-5 V668.8 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="162.7" y="692.3" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《解深密經》</text>
+<rect x="363" y="663.8" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M369,663.8 V710.1 H368 a5,5 0 0 1 -5,-5 V668.8 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="692.3" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《瑜伽師地論》</text>
+<rect x="673.3" y="663.8" width="214" height="46.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M679.3,663.8 V710.1 H678.3 a5,5 0 0 1 -5,-5 V668.8 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="783.3" y="692.3" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《如來藏》</text>
+<rect x="52.7" y="729.6" width="214" height="43.9" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M58.7,729.6 V773.6 H57.7 a5,5 0 0 1 -5,-5 V734.6 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="162.7" y="757" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三性三無性</text>
+<rect x="363" y="729.6" width="214" height="43.9" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M369,729.6 V773.6 H368 a5,5 0 0 1 -5,-5 V734.6 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="757" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">修行體系</text>
+<rect x="673.3" y="729.6" width="214" height="43.9" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M679.3,729.6 V773.6 H678.3 a5,5 0 0 1 -5,-5 V734.6 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="783.3" y="757" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛性</text>
+<rect x="52.7" y="793.1" width="214" height="43.9" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M58.7,793.1 V837 H57.7 a5,5 0 0 1 -5,-5 V798.1 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="162.7" y="820.4" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">阿賴耶識</text>
+<rect x="363" y="793.1" width="214" height="43.9" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M369,793.1 V837 H368 a5,5 0 0 1 -5,-5 V798.1 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="820.4" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩薩地</text>
+<rect x="673.3" y="793.1" width="214" height="43.9" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M679.3,793.1 V837 H678.3 a5,5 0 0 1 -5,-5 V798.1 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="783.3" y="820.4" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成佛可能</text>
+<rect x="341.6" y="888.2" width="256.8" height="46.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M347.6,888.2 V934.6 H346.6 a5,5 0 0 1 -5,-5 V893.2 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="917.4" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">唯識思想</text>
+<rect x="341.6" y="954.1" width="256.8" height="46.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M347.6,954.1 V1000.5 H346.6 a5,5 0 0 1 -5,-5 V959.1 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="983.2" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《攝大乘論》</text>
+<rect x="341.6" y="1024.9" width="256.8" height="46.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M347.6,1024.9 V1071.2 H346.6 a5,5 0 0 1 -5,-5 V1029.9 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="473" y="1054" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《唯識三十頌》</text>
+<rect x="341.6" y="1095.6" width="256.8" height="46.4" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M347.6,1095.6 V1142 H346.6 a5,5 0 0 1 -5,-5 V1100.6 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="473" y="1124.8" font-size="16.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《成唯識論》</text>
 </svg>
 </div>
 </section>
@@ -905,38 +918,37 @@
   <p class="chainline">方便 → 三乘 → 開權 → 顯實 → 一佛乘 → 菩薩行 → 久遠佛 → 普遍成佛</p>
   <p>或者更簡潔：</p>
   <div class="frame">
-<svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《法華經》濃縮成一條線">
-<text x="40" y="26" font-size="11" fill="#685C45">《法華經》濃縮成一條線</text>
-<rect x="40" y="54" width="197" height="44" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="138.5" y="80.5" font-size="12" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">眾生根機不同</text>
-<line x1="241" y1="76" x2="257" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M251,72.5 L251,79.5 L257,76 Z" fill="#8A7A58"/>
-<rect x="261" y="54" width="197" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="359.5" y="80.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛說不同教法</text>
-<line x1="462" y1="76" x2="478" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M472,72.5 L472,79.5 L478,76 Z" fill="#8A7A58"/>
-<rect x="482" y="54" width="197" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="580.5" y="80.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">三乘</text>
-<line x1="683" y1="76" x2="699" y2="76" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M693,72.5 L693,79.5 L699,76 Z" fill="#8A7A58"/>
-<rect x="703" y="54" width="197" height="44" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="801.5" y="80.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">這些都是方便</text>
-<line x1="801.5" y1="98" x2="801.5" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M798,140 L805,140 L801.5,146 Z" fill="#8A7A58"/>
-<rect x="703" y="146" width="197" height="44" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="801.5" y="172.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">開權顯實</text>
-<line x1="699" y1="168" x2="683" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M689,164.5 L689,171.5 L683,168 Z" fill="#8A7A58"/>
-<rect x="482" y="146" width="197" height="44" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="580.5" y="172.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一佛乘</text>
-<line x1="478" y1="168" x2="462" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M468,164.5 L468,171.5 L462,168 Z" fill="#8A7A58"/>
-<rect x="261" y="146" width="197" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="359.5" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">菩薩行</text>
-<line x1="257" y1="168" x2="241" y2="168" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M247,164.5 L247,171.5 L241,168 Z" fill="#8A7A58"/>
-<rect x="40" y="146" width="197" height="44" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="138.5" y="172.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">人人皆可成佛</text>
+<svg viewBox="0 0 940 221.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《法華經》濃縮成一條線">
+<text x="12" y="26" font-size="13" fill="#685C45">《法華經》濃縮成一條線</text>
+<path d="M225,70.8 L235.1,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M242.1,70.8 L233.1,75.8 L233.1,65.8 Z" fill="#8A7A58"/>
+<path d="M461.4,70.8 L471.6,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M478.6,70.8 L469.6,75.8 L469.6,65.8 Z" fill="#8A7A58"/>
+<path d="M697.9,70.8 L708,70.8" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M715,70.8 L706,75.8 L706,65.8 Z" fill="#8A7A58"/>
+<path d="M824.7,97.7 L824.7,149.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M824.7,156.2 L829.7,147.2 L819.7,147.2 Z" fill="#8A7A58"/>
+<path d="M715,183.1 L704.9,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M697.9,183.1 L706.9,178.1 L706.9,188.1 Z" fill="#8A7A58"/>
+<path d="M478.6,183.1 L468.4,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M461.4,183.1 L470.4,178.1 L470.4,188.1 Z" fill="#8A7A58"/>
+<path d="M242.1,183.1 L232,183.1" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M225,183.1 L234,178.1 L234,188.1 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="210.8" height="53.7" rx="8" fill="#5A4F3A"/>
+<text x="115.3" y="76.2" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">眾生根機不同</text>
+<rect x="246.4" y="44" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M252.4,44 V97.7 H251.4 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="354.8" y="76.2" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛說不同教法</text>
+<rect x="482.8" y="44" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M488.8,44 V97.7 H487.8 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="591.2" y="76.2" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三乘</text>
+<rect x="719.3" y="44" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M725.3,44 V97.7 H724.3 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="827.7" y="76.2" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">這些都是方便</text>
+<rect x="9.9" y="156.2" width="210.8" height="53.7" rx="8" fill="#3E5C4E"/>
+<text x="115.3" y="188.5" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">人人皆可成佛</text>
+<rect x="246.4" y="156.2" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M252.4,156.2 V209.9 H251.4 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="354.8" y="188.5" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩薩行</text>
+<rect x="482.8" y="156.2" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M488.8,156.2 V209.9 H487.8 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="591.2" y="188.5" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一佛乘</text>
+<rect x="719.3" y="156.2" width="210.8" height="53.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M725.3,156.2 V209.9 H724.3 a5,5 0 0 1 -5,-5 V161.2 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="827.7" y="188.5" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">開權顯實</text>
 </svg>
 </div>
   <h3>《法華經》的核心精神</h3>
