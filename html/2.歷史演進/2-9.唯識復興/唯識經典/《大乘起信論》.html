@@ -56,7 +56,6 @@
   .caveat{border-left:2px solid var(--rule);padding-left:14px;color:var(--muted);
     font-size:13.5px}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
-  .tscroll table{margin:0}
   .src{color:var(--muted);font-size:12.5px}
   a{color:var(--indigo)}
   dl.meta{margin:18px 0;border-top:1px solid var(--rule)}
@@ -65,6 +64,16 @@
   dl.meta dt{flex:0 0 92px;color:var(--gold);font-weight:600;font-size:13.5px;
     margin:0}
   dl.meta dd{margin:0;font-size:14.5px}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -104,31 +113,31 @@
   <h2>二、全論的五大部分</h2>
   <p>《大乘起信論》可以分成五個主要部分，從說明寫作目的，進入核心教義，再走向實際修行。</p>
   <div class="frame">
-<svg viewBox="0 0 940 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、全論的五大部分">
-<text x="40" y="26" font-size="11" fill="#685C45">二、全論的五大部分</text>
-<rect x="240" y="44" width="460" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="65" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">因緣分</text>
-<text x="470" y="82" font-size="9.5" fill="#3A3020" text-anchor="middle">說明造論的因緣與目的</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="240" y="116" width="460" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="137" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">立義分</text>
-<text x="470" y="154" font-size="9.5" fill="#5A241A" text-anchor="middle">提出一心、二門、三大</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="240" y="188" width="460" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="209" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">解釋分</text>
-<text x="470" y="226" font-size="9.5" fill="#5A241A" text-anchor="middle">解釋真如、生滅、熏習、修行等</text>
-<line x1="470" y1="238" x2="470" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,254 L473.5,254 L470,260 Z" fill="#8A7A58"/>
-<rect x="240" y="260" width="460" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="281" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修行信心分</text>
-<text x="470" y="298" font-size="9.5" fill="#1C2538" text-anchor="middle">說明信心與修行方法</text>
-<line x1="470" y1="310" x2="470" y2="332" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,326 L473.5,326 L470,332 Z" fill="#8A7A58"/>
-<rect x="240" y="332" width="460" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="353" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">勸修利益分</text>
-<text x="470" y="370" font-size="9.5" fill="#1E3822" text-anchor="middle">勸勉修學並說明其利益</text>
+<svg viewBox="0 0 940 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、全論的五大部分">
+<text x="12" y="26" font-size="13" fill="#685C45">二、全論的五大部分</text>
+<path d="M309,75 L330,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M337,75 L328,80 L328,70 Z" fill="#8A7A58"/>
+<path d="M603,75 L624,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M631,75 L622,80 L622,70 Z" fill="#8A7A58"/>
+<path d="M764,106 L764,133" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M764,140 L769,131 L759,131 Z" fill="#8A7A58"/>
+<path d="M631,173 L610,173" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M603,173 L612,168 L612,178 Z" fill="#8A7A58"/>
+<rect x="46" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M52,44 V106 H51 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="179" y="71.7" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">因緣分</text>
+<text x="179" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">說明造論的因緣與目的</text>
+<rect x="340" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M346,44 V106 H345 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="473" y="71.7" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">立義分</text>
+<text x="473" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">提出一心、二門、三大</text>
+<rect x="634" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M640,44 V106 H639 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="767" y="71.7" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">解釋分</text>
+<text x="767" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">解釋真如、生滅、熏習、修行等</text>
+<rect x="634" y="142" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M640,142 V204 H639 a5,5 0 0 1 -5,-5 V147 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="767" y="169.7" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">修行信心分</text>
+<text x="767" y="188.9" font-size="13" fill="#3A3020" text-anchor="middle">說明信心與修行方法</text>
+<rect x="340" y="142" width="260" height="62" rx="8" fill="#3E5C4E"/>
+<text x="470" y="169.7" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">勸修利益分</text>
+<text x="470" y="188.9" font-size="13" fill="#FBF6EA" text-anchor="middle">勸勉修學並說明其利益</text>
 </svg>
 </div>
   <div class="tscroll">
@@ -148,41 +157,43 @@
   <h2>三、核心架構：「一心、二門、三大」</h2>
   <p>這是《大乘起信論》最重要的理論架構。</p>
   <div class="frame">
-<svg viewBox="0 0 940 244.125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一心二門">
-<text x="40" y="26" font-size="11" fill="#685C45">三、核心架構：「一心、二門、三大」</text>
-<rect x="330" y="44" width="280" height="52" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="470" y="66" font-size="14" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一心　眾生心</text>
-<text x="470" y="83" font-size="10.5" fill="#2A2416" text-anchor="middle">以一心統攝真如與生滅兩個面向</text>
-<line x1="470" y1="96" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="250" y1="116" x2="690" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="250" y1="116" x2="250" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M246.5,140 L253.5,140 L250,146 Z" fill="#8A7A58"/>
-<line x1="690" y1="116" x2="690" y2="146" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M686.5,140 L693.5,140 L690,146 Z" fill="#8A7A58"/>
-<rect x="40" y="146" width="420" height="78.125" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="250" y="168.375" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">真如門</text>
-<text x="250" y="189.375" font-size="11" fill="#1E3822" text-anchor="middle">從不生不滅、離言說與分別的角度</text>
-<text x="250" y="208.375" font-size="11" fill="#1E3822" text-anchor="middle">理解心的真實性。</text>
-<rect x="480" y="146" width="420" height="78.125" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="690" y="168.375" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">生滅門</text>
-<text x="690" y="189.375" font-size="11" fill="#5A241A" text-anchor="middle">從因緣、無明、心識活動與染淨變化的</text>
-<text x="690" y="208.375" font-size="11" fill="#5A241A" text-anchor="middle">角度理解心。</text>
+<svg viewBox="0 0 940 275.8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一心二門">
+<text x="12" y="26" font-size="13" fill="#685C45">三、核心架構：「一心、二門、三大」</text>
+<path d="M470,107.4 L470,119.8 Q470,131.8 482,131.8 L693.4,131.8 Q705.4,131.8 705.4,143.8 L705.4,161.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M705.4,168.4 L710.4,159.4 L700.4,159.4 Z" fill="#8A7A58"/>
+<path d="M470,107.4 L470,119.8 Q470,131.8 458,131.8 L246.6,131.8 Q234.6,131.8 234.6,143.8 L234.6,161.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M234.6,168.4 L239.6,159.4 L229.6,159.4 Z" fill="#8A7A58"/>
+<rect x="320.2" y="44" width="299.6" height="63.4" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity="0.5"/>
+<path d="M326.2,44 V107.4 H325.2 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="473" y="72.4" font-size="16.5" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一心　眾生心</text>
+<text x="473" y="91.6" font-size="13" fill="#3A3020" text-anchor="middle">以一心統攝真如與生滅兩個面向</text>
+<rect x="9.9" y="168.4" width="449.4" height="95.3" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M9.9,206.4 V175.4 a7,7 0 0 1 7,-7 H452.3 a7,7 0 0 1 7,7 V206.4 Z" fill="#3E5C4E"/>
+<text x="234.6" y="193.4" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">真如門</text>
+<text x="234.6" y="228.6" font-size="14" fill="#3A3020" text-anchor="middle">從不生不滅、離言說與分別的角度</text>
+<text x="234.6" y="251.6" font-size="14" fill="#3A3020" text-anchor="middle">理解心的真實性。</text>
+<rect x="480.7" y="168.4" width="449.4" height="95.3" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M480.7,206.4 V175.4 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V206.4 Z" fill="#9C3A28"/>
+<text x="705.4" y="193.4" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">生滅門</text>
+<text x="705.4" y="228.6" font-size="14" fill="#3A3020" text-anchor="middle">從因緣、無明、心識活動與染淨變化的</text>
+<text x="705.4" y="251.6" font-size="14" fill="#3A3020" text-anchor="middle">角度理解心。</text>
 </svg>
 </div>
   <div class="frame">
-<svg viewBox="0 0 940 141.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三大：體大、相大、用大">
-<text x="40" y="26" font-size="11" fill="#685C45">三大：體大、相大、用大</text>
-<rect x="40" y="44" width="270.667" height="77.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="175.333" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">體大</text>
-<text x="54" y="87.75" font-size="11.5" fill="#1E3822">真如之體平等，不因凡夫與</text>
-<text x="54" y="104.75" font-size="11.5" fill="#1E3822">佛而有本質上的增減。</text>
-<rect x="334.667" y="44" width="270.667" height="77.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">相大</text>
-<text x="348.667" y="87.75" font-size="11.5" fill="#3A3020">如來藏具足無量性功德。</text>
-<rect x="629.333" y="44" width="270.667" height="77.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="764.667" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">用大</text>
-<text x="643.333" y="87.75" font-size="11.5" fill="#5A241A">真如與佛的功德能成為眾生</text>
-<text x="643.333" y="104.75" font-size="11.5" fill="#5A241A">修行、成佛的依據與作用。</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三大：體大、相大、用大">
+<text x="12" y="26" font-size="13" fill="#685C45">三大：體大、相大、用大</text>
+<rect x="9.9" y="44" width="289.6" height="102" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">體大</text>
+<text x="25.9" y="107.5" font-size="14" fill="#3A3020">真如之體平等，不因凡夫與佛而有本質上</text>
+<text x="25.9" y="130.5" font-size="14" fill="#3A3020">的增減。</text>
+<rect x="325.2" y="44" width="289.6" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">相大</text>
+<text x="470" y="119" font-size="14" fill="#3A3020" text-anchor="middle">如來藏具足無量性功德。</text>
+<rect x="640.5" y="44" width="289.6" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">用大</text>
+<text x="656.5" y="107.5" font-size="14" fill="#3A3020">真如與佛的功德能成為眾生修行、成佛的</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">依據與作用。</text>
 </svg>
 </div>
   <p class="caveat">這個架構的關鍵，<b>不是說人有兩顆心，也不是說世界分成真如世界與生滅世界兩個地方</b>。「一心」是統攝性的說法；「二門」是從兩種角度解釋同一心的真實性與生滅活動；「三大」則用體、相、用來說明大乘法的廣大意義。</p>
@@ -220,26 +231,33 @@
   <h3>以日常生活作比喻</h3>
   <p>假設一個人長期認為「我只要犯一次錯，就代表我是毫無價值的人」。</p>
   <div class="frame">
-<svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="以日常生活作比喻">
-<text x="40" y="26" font-size="11" fill="#685C45">以日常生活作比喻</text>
-<rect x="150" y="44" width="640" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="65" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不覺</text>
-<text x="470" y="82" font-size="9.5" fill="#5A241A" text-anchor="middle">他把一次失敗當成固定不變的自我本質，反覆陷入自責。</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="150" y="116" width="640" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="137" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">始覺</text>
-<text x="470" y="154" font-size="9.5" fill="#3A3020" text-anchor="middle">他開始觀察自己的想法，發現這個判斷受到過去經驗、恐懼與習慣影響。</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="150" y="188" width="640" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="209" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修行深化</text>
-<text x="470" y="226" font-size="9.5" fill="#1C2538" text-anchor="middle">他逐步減少對固定自我形象的執著，學習以智慧與慈悲面對自己和他人。</text>
-<line x1="470" y1="238" x2="470" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,254 L473.5,254 L470,260 Z" fill="#8A7A58"/>
-<rect x="150" y="260" width="640" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="281" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">究竟覺</text>
-<text x="470" y="298" font-size="9.5" fill="#1E3822" text-anchor="middle">在本論的宗教意義中，這不只是心理調適，而是徹底斷除根本無明、證得覺悟。</text>
+<svg viewBox="0 0 940 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="以日常生活作比喻">
+<text x="12" y="26" font-size="13" fill="#685C45">以日常生活作比喻</text>
+<path d="M40,67 L40,259" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,266 L45,257 L35,257 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,229 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="229" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="73" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">不覺</text>
+<text x="196" y="72" font-size="14" fill="#3A3020">他把一次失敗當成固定不變的自我本質，反覆陷入自責。</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="127" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">始覺</text>
+<text x="196" y="126" font-size="14" fill="#3A3020">他開始觀察自己的想法，發現這個判斷受到過去經驗、恐懼與習慣影響。</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="181" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">修行深化</text>
+<text x="196" y="180" font-size="14" fill="#3A3020">他逐步減少對固定自我形象的執著，學習以智慧與慈悲面對自己和他人。</text>
+<rect x="70" y="206" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,206 V252 H75 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="235" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">究竟覺</text>
+<text x="196" y="234" font-size="14" fill="#3A3020">在本論的宗教意義中，這不只是心理調適，而是徹底斷除根本無明、證得覺悟。</text>
 </svg>
 </div>
   <p class="caveat">這個例子<b>只是現代生活中的類比，不能把佛教所說的究竟覺直接等同於心理健康或情緒管理</b>。<br><b>本覺不等於凡夫已經具備佛陀的一切智慧</b>；它是說明迷惑並非不可改變，以及修行為何可能成功的理論基礎。</p>
@@ -256,15 +274,17 @@
   <h3>2. 熏習：迷惑如何延續，覺悟如何增長？</h3>
   <p>「熏習」是本論的重要概念，可以先理解為某種條件對心的持續影響。</p>
   <div class="frame">
-<svg viewBox="0 0 940 141.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="本論以熏習說明染污與清淨兩個方向">
-<text x="40" y="26" font-size="11" fill="#685C45">本論以熏習說明染污與清淨兩個方向</text>
-<rect x="40" y="44" width="418" height="77.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="249" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">染法熏習</text>
-<text x="54" y="87.75" font-size="11.5" fill="#5A241A">無明與染污活動互相影響，使迷惑持續。</text>
-<rect x="482" y="44" width="418" height="77.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="691" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">淨法熏習</text>
-<text x="496" y="87.75" font-size="11.5" fill="#1E3822">真如、信心、佛法教導及修行等因素，</text>
-<text x="496" y="104.75" font-size="11.5" fill="#1E3822">成為眾生逐步走向覺悟的條件。</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="本論以熏習說明染污與清淨兩個方向">
+<text x="12" y="26" font-size="13" fill="#685C45">本論以熏習說明染污與清淨兩個方向</text>
+<rect x="9.9" y="44" width="447.3" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="233.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">染法熏習</text>
+<text x="233.5" y="119" font-size="14" fill="#3A3020" text-anchor="middle">無明與染污活動互相影響，使迷惑持續。</text>
+<rect x="482.8" y="44" width="447.3" height="102" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="706.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">淨法熏習</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">真如、信心、佛法教導及修行等因素，成為眾生逐步走向覺</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">悟的條件。</text>
 </svg>
 </div>
   <p>因此，修行不只是偶爾產生一個正確觀念，而是持續改變認知、習慣與行為的過程。</p>
@@ -289,25 +309,26 @@
 
   <h3>四信</h3>
   <div class="frame">
-<svg viewBox="0 0 940 158.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四信">
-<text x="40" y="26" font-size="11" fill="#685C45">四信</text>
-<rect x="40" y="44" width="197" height="94.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="138.5" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">信根本</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">信受真如是大乘法的</text>
-<text x="54" y="104.75" font-size="11.5" fill="#3A3020">根本</text>
-<rect x="261" y="44" width="197" height="94.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="359.5" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">信佛</text>
-<text x="275" y="87.75" font-size="11.5" fill="#5A241A">信佛的智慧、功德與</text>
-<text x="275" y="104.75" font-size="11.5" fill="#5A241A">覺悟</text>
-<rect x="482" y="44" width="197" height="94.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="580.5" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">信法</text>
-<text x="496" y="87.75" font-size="11.5" fill="#1C2538">信受佛法所揭示的</text>
-<text x="496" y="104.75" font-size="11.5" fill="#1C2538">真理與修行道路</text>
-<rect x="703" y="44" width="197" height="94.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="801.5" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">信僧</text>
-<text x="717" y="87.75" font-size="11.5" fill="#1E3822">信受僧團及修行者在</text>
-<text x="717" y="104.75" font-size="11.5" fill="#1E3822">正法傳承與實踐上的</text>
-<text x="717" y="121.75" font-size="11.5" fill="#1E3822">重要性</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四信">
+<text x="12" y="26" font-size="13" fill="#685C45">四信</text>
+<rect x="9.9" y="44" width="210.8" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H213.7 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="115.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">信根本</text>
+<text x="115.3" y="119" font-size="14" fill="#3A3020" text-anchor="middle">信受真如是大乘法的根本</text>
+<rect x="246.4" y="44" width="210.8" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M246.4,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="351.8" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">信佛</text>
+<text x="351.8" y="119" font-size="14" fill="#3A3020" text-anchor="middle">信佛的智慧、功德與覺悟</text>
+<rect x="482.8" y="44" width="210.8" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H686.6 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="588.2" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">信法</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">信受佛法所揭示的真理與修</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">行道路</text>
+<rect x="719.3" y="44" width="210.8" height="102" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M719.3,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="824.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">信僧</text>
+<text x="735.3" y="107.5" font-size="14" fill="#3A3020">信受僧團及修行者在正法傳</text>
+<text x="735.3" y="130.5" font-size="14" fill="#3A3020">承與實踐上的重要性</text>
 </svg>
 </div>
   <div class="tscroll">
@@ -346,21 +367,27 @@
   <p>如果只有止而缺乏觀，可能過度追求安靜，卻沒有真正理解煩惱的根源；如果只有觀而缺乏止，則可能陷入概念思辨，心仍然散亂。兩者的配合，才能使修行不只是理論知識，也不只是短暫的寧靜經驗。</p>
   <p>以瞋怒為例：</p>
   <div class="frame">
-<svg viewBox="0 0 940 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="以瞋怒為例">
-<text x="40" y="26" font-size="11" fill="#685C45">以瞋怒為例</text>
-<rect x="190" y="44" width="560" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="65" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">先透過止</text>
-<text x="470" y="82" font-size="9.5" fill="#1C2538" text-anchor="middle">避免立即被情緒推動而作出傷害性的行為。</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="190" y="116" width="560" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="137" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">再透過觀</text>
-<text x="470" y="154" font-size="9.5" fill="#1E3822" text-anchor="middle">檢視瞋怒所依賴的判斷、執著與因緣。</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="190" y="188" width="560" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="209" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">在反覆練習中</text>
-<text x="470" y="226" font-size="9.5" fill="#3A3020" text-anchor="middle">逐步減少煩惱對行為的支配。</text>
+<svg viewBox="0 0 940 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="以瞋怒為例">
+<text x="12" y="26" font-size="13" fill="#685C45">以瞋怒為例</text>
+<path d="M40,67 L40,205" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,212 L45,203 L35,203 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="73" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">先透過止</text>
+<text x="230" y="72" font-size="14" fill="#3A3020">避免立即被情緒推動而作出傷害性的行為。</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="127" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">再透過觀</text>
+<text x="230" y="126" font-size="14" fill="#3A3020">檢視瞋怒所依賴的判斷、執著與因緣。</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="181" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">在反覆練習中</text>
+<text x="230" y="180" font-size="14" fill="#3A3020">逐步減少煩惱對行為的支配。</text>
 </svg>
 </div>
   <p class="caveat">這種練習<b>是現代生活中的初步應用</b>；本論所說的完整止觀，仍以大乘的真如理解及解脫目標為根本。</p>
@@ -370,24 +397,24 @@
   <h2>八、《大乘起信論》的思想史地位與作者問題</h2>
   <p>這部論在東亞佛教史上極為重要，對華嚴、禪宗及後來的佛教心性論產生深遠影響。它的「一心二門」與本覺思想，提供了一套容易與修行實踐連結的理論架構。<b>但現代學術研究對其起源仍有爭論。</b></p>
   <div class="frame">
-<svg viewBox="0 0 940 175.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八、《大乘起信論》的思想史地位與作者問題">
-<text x="40" y="26" font-size="11" fill="#685C45">八、《大乘起信論》的思想史地位與作者問題</text>
-<rect x="40" y="44" width="270.667" height="111.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="175.333" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">傳統說法</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">本論歸於印度馬鳴，</text>
-<text x="54" y="104.75" font-size="11.5" fill="#3A3020">並傳為真諦譯。</text>
-<rect x="334.667" y="44" width="270.667" height="111.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">現代研究中的一種主流看法</text>
-<text x="348.667" y="87.75" font-size="11.5" fill="#5A241A">由於現存文本只有漢文傳本，</text>
-<text x="348.667" y="104.75" font-size="11.5" fill="#5A241A">且尚無可確認的梵文原本，</text>
-<text x="348.667" y="121.75" font-size="11.5" fill="#5A241A">許多研究者認為它可能是</text>
-<text x="348.667" y="138.75" font-size="11.5" fill="#5A241A">在中國形成的論典。</text>
-<rect x="629.333" y="44" width="270.667" height="111.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="764.667" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">不同學術立場</text>
-<text x="643.333" y="87.75" font-size="11.5" fill="#1C2538">也有研究者根據古代經錄、</text>
-<text x="643.333" y="104.75" font-size="11.5" fill="#1C2538">譯經史料及真諦思想的關聯，</text>
-<text x="643.333" y="121.75" font-size="11.5" fill="#1C2538">主張傳統翻譯說仍有值得</text>
-<text x="643.333" y="138.75" font-size="11.5" fill="#1C2538">認真考慮的證據。</text>
+<svg viewBox="0 0 940 181" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八、《大乘起信論》的思想史地位與作者問題">
+<text x="12" y="26" font-size="13" fill="#685C45">八、《大乘起信論》的思想史地位與作者問題</text>
+<rect x="9.9" y="44" width="289.6" height="125" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">傳統說法</text>
+<text x="154.7" y="130.5" font-size="14" fill="#3A3020" text-anchor="middle">本論歸於印度馬鳴，並傳為真諦譯。</text>
+<rect x="325.2" y="44" width="289.6" height="125" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">現代研究中的一種主流看法</text>
+<text x="341.2" y="107.5" font-size="14" fill="#3A3020">由於現存文本只有漢文傳本，且尚無可確</text>
+<text x="341.2" y="130.5" font-size="14" fill="#3A3020">認的梵文原本，許多研究者認為它可能是</text>
+<text x="341.2" y="153.5" font-size="14" fill="#3A3020">在中國形成的論典。</text>
+<rect x="640.5" y="44" width="289.6" height="125" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">不同學術立場</text>
+<text x="656.5" y="107.5" font-size="14" fill="#3A3020">也有研究者根據古代經錄、譯經史料及真</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">諦思想的關聯，主張傳統翻譯說仍有值得</text>
+<text x="656.5" y="153.5" font-size="14" fill="#3A3020">認真考慮的證據。</text>
 </svg>
 </div>
   <p>例如，牛津大學出版社的佛教研究書目指出，本論的起源不確定；曼徹斯特大學收錄的研究則將其視為以印度論師名義流傳、對東亞佛教極具影響力的漢地佛教著作。另一方面，也有學者從經錄及譯經史料出發，支持真諦翻譯說。</p>

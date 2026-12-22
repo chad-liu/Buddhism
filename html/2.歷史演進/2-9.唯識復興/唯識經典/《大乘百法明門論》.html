@@ -56,7 +56,6 @@
   .caveat{border-left:2px solid var(--rule);padding-left:14px;color:var(--muted);
     font-size:13.5px}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
-  .tscroll table{margin:0}
   .src{color:var(--muted);font-size:12.5px}
   a{color:var(--indigo)}
   .eq{text-align:center;font-size:16px;color:var(--gold);letter-spacing:.04em;
@@ -67,6 +66,16 @@
   dl.meta dt{flex:0 0 92px;color:var(--gold);font-weight:600;font-size:13.5px;
     margin:0}
   dl.meta dd{margin:0;font-size:14.5px}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -102,43 +111,41 @@
 <section>
   <h2>二、五位百法：整體架構</h2>
   <div class="frame">
-<svg viewBox="0 0 940 210.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五位百法整體架構">
-<text x="40" y="26" font-size="11" fill="#685C45">二、五位百法：整體架構</text>
-<rect x="390" y="44" width="160" height="48" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="470" y="64" font-size="13" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一百法</text>
-<text x="470" y="81" font-size="10" fill="#2A2416" text-anchor="middle">分析一切法的五大類</text>
-<line x1="470" y1="92" x2="470" y2="107" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="120" y1="107" x2="820" y2="107" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="120" y1="107" x2="120" y2="122" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M116.5,116 L123.5,116 L120,122 Z" fill="#8A7A58"/>
-<line x1="295" y1="107" x2="295" y2="122" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M291.5,116 L298.5,116 L295,122 Z" fill="#8A7A58"/>
-<line x1="470" y1="107" x2="470" y2="122" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,116 L473.5,116 L470,122 Z" fill="#8A7A58"/>
-<line x1="645" y1="107" x2="645" y2="122" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M641.5,116 L648.5,116 L645,122 Z" fill="#8A7A58"/>
-<line x1="820" y1="107" x2="820" y2="122" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M816.5,116 L823.5,116 L820,122 Z" fill="#8A7A58"/>
-<rect x="41" y="122" width="158" height="68.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="120" y="140" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">一、心法</text>
-<text x="120" y="161" font-size="10.5" fill="#5A241A" text-anchor="middle">8 種</text>
-<text x="120" y="179" font-size="10.5" fill="#5A241A" text-anchor="middle">認知活動本身</text>
-<rect x="216" y="122" width="158" height="68.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="295" y="140" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">二、心所有法</text>
-<text x="295" y="161" font-size="10.5" fill="#5A241A" text-anchor="middle">51 種</text>
-<text x="295" y="179" font-size="10.5" fill="#5A241A" text-anchor="middle">伴隨心識而起的心理活動</text>
-<rect x="391" y="122" width="158" height="68.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="140" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">三、色法</text>
-<text x="470" y="161" font-size="10.5" fill="#3A3020" text-anchor="middle">11 種</text>
-<text x="470" y="179" font-size="10.5" fill="#3A3020" text-anchor="middle">物質與感官對象</text>
-<rect x="566" y="122" width="158" height="68.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="645" y="140" font-size="12" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">四、心不相應行法</text>
-<text x="645" y="161" font-size="10.5" fill="#1C2538" text-anchor="middle">24 種</text>
-<text x="645" y="179" font-size="10.5" fill="#1C2538" text-anchor="middle">依其他法建立的關係與概念</text>
-<rect x="741" y="122" width="158" height="68.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="820" y="140" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">五、無為法</text>
-<text x="820" y="161" font-size="10.5" fill="#1E3822" text-anchor="middle">6 種</text>
-<text x="820" y="179" font-size="10.5" fill="#1E3822" text-anchor="middle">不屬於生滅造作的法</text>
+<svg viewBox="0 0 940 234.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五位百法整體架構">
+<text x="12" y="26" font-size="13" fill="#685C45">二、五位百法：整體架構</text>
+<path d="M470,102.6 L470,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,139.2 L475,130.2 L465,130.2 Z" fill="#8A7A58"/>
+<path d="M470,102.6 L470,111.7 Q470,120.9 460.9,120.9 L288.4,120.9 Q282.8,120.9 282.8,126.5 L282.8,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M282.8,139.2 L287.8,130.2 L277.8,130.2 Z" fill="#8A7A58"/>
+<path d="M470,102.6 L470,111.7 Q470,120.9 479.1,120.9 L651.6,120.9 Q657.2,120.9 657.2,126.5 L657.2,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M657.2,139.2 L662.2,130.2 L652.2,130.2 Z" fill="#8A7A58"/>
+<path d="M470,102.6 L470,111.7 Q470,120.9 460.9,120.9 L101.2,120.9 Q95.5,120.9 95.5,126.5 L95.5,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M95.5,139.2 L100.5,130.2 L90.5,130.2 Z" fill="#8A7A58"/>
+<path d="M470,102.6 L470,111.7 Q470,120.9 479.1,120.9 L838.9,120.9 Q844.5,120.9 844.5,126.5 L844.5,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M844.5,139.2 L849.5,130.2 L839.5,130.2 Z" fill="#8A7A58"/>
+<rect x="384.4" y="44" width="171.2" height="58.6" rx="8" fill="#5A4F3A"/>
+<text x="470" y="70" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一百法</text>
+<text x="470" y="89.2" font-size="13" fill="#FBF6EA" text-anchor="middle">分析一切法的五大類</text>
+<rect x="11" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M17,139.2 V222.9 H16 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="98.5" y="168" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一、心法</text>
+<text x="98.5" y="186.7" font-size="13" fill="#3A3020" text-anchor="middle">8 種</text>
+<text x="98.5" y="205.1" font-size="13" fill="#3A3020" text-anchor="middle">認知活動本身</text>
+<rect x="198.2" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M204.2,139.2 V222.9 H203.2 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="285.8" y="168.3" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">二、心所有法</text>
+<text x="285.8" y="187" font-size="13" fill="#3A3020" text-anchor="middle">51 種</text>
+<text x="285.8" y="205" font-size="12.5" fill="#3A3020" text-anchor="middle">伴隨心識而起的心理活動</text>
+<rect x="385.5" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M391.5,139.2 V222.9 H390.5 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="473" y="168" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三、色法</text>
+<text x="473" y="186.7" font-size="13" fill="#3A3020" text-anchor="middle">11 種</text>
+<text x="473" y="205.1" font-size="13" fill="#3A3020" text-anchor="middle">物質與感官對象</text>
+<rect x="572.7" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M578.7,139.2 V222.9 H577.7 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="660.2" y="168.7" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">四、心不相應行法</text>
+<text x="660.2" y="187.4" font-size="13" fill="#3A3020" text-anchor="middle">24 種</text>
+<text x="660.2" y="204.8" font-size="12" fill="#3A3020" text-anchor="middle">依其他法建立的關係與概念</text>
+<rect x="760" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M766,139.2 V222.9 H765 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="847.5" y="168" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五、無為法</text>
+<text x="847.5" y="186.7" font-size="13" fill="#3A3020" text-anchor="middle">6 種</text>
+<text x="847.5" y="205.1" font-size="13" fill="#3A3020" text-anchor="middle">不屬於生滅造作的法</text>
 </svg>
 </div>
   <p class="caveat">這五類<b>並不是把世界分成五個互不相干的區域</b>，而是用不同的角度，分析經驗中的認知、心理因素、物質現象、抽象關係及無為法。</p>
@@ -164,25 +171,29 @@
   <h3>八識如何理解？</h3>
   <p>以「看到一朵花」為例：</p>
   <div class="frame">
-<svg viewBox="0 0 940 158.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八識如何理解？以「看到一朵花」為例">
-<text x="40" y="26" font-size="11" fill="#685C45">八識如何理解？以「看到一朵花」為例</text>
-<rect x="40" y="44" width="197" height="94.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="138.5" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">眼識</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">產生視覺認知。</text>
-<rect x="261" y="44" width="197" height="94.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="359.5" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">意識</text>
-<text x="275" y="87.75" font-size="11.5" fill="#5A241A">辨認它是花，聯想到</text>
-<text x="275" y="104.75" font-size="11.5" fill="#5A241A">名稱、用途與記憶。</text>
-<rect x="482" y="44" width="197" height="94.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="580.5" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">末那識</text>
-<text x="496" y="87.75" font-size="11.5" fill="#5A241A">可能把經驗與「我喜歡」</text>
-<text x="496" y="104.75" font-size="11.5" fill="#5A241A">「這是我的」等自我執著</text>
-<text x="496" y="121.75" font-size="11.5" fill="#5A241A">聯繫起來。</text>
-<rect x="703" y="44" width="197" height="94.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="801.5" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">阿賴耶識</text>
-<text x="717" y="87.75" font-size="11.5" fill="#1C2538">在唯識理論中，與過去</text>
-<text x="717" y="104.75" font-size="11.5" fill="#1C2538">熏習所形成的種子及</text>
-<text x="717" y="121.75" font-size="11.5" fill="#1C2538">經驗相續有關。</text>
+<svg viewBox="0 0 940 181" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八識如何理解？以「看到一朵花」為例">
+<text x="12" y="26" font-size="13" fill="#685C45">八識如何理解？以「看到一朵花」為例</text>
+<rect x="9.9" y="44" width="210.8" height="125" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H213.7 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="115.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">眼識</text>
+<text x="115.3" y="130.5" font-size="14" fill="#3A3020" text-anchor="middle">產生視覺認知。</text>
+<rect x="246.4" y="44" width="210.8" height="125" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M246.4,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="351.8" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">意識</text>
+<text x="262.4" y="119" font-size="14" fill="#3A3020">辨認它是花，聯想到名稱、</text>
+<text x="262.4" y="142" font-size="14" fill="#3A3020">用途與記憶。</text>
+<rect x="482.8" y="44" width="210.8" height="125" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H686.6 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="588.2" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">末那識</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">可能把經驗與「我喜歡」</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">「這是我的」等自我執著聯</text>
+<text x="498.8" y="153.5" font-size="14" fill="#3A3020">繫起來。</text>
+<rect x="719.3" y="44" width="210.8" height="125" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M719.3,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="824.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">阿賴耶識</text>
+<text x="735.3" y="107.5" font-size="14" fill="#3A3020">在唯識理論中，與過去熏習</text>
+<text x="735.3" y="130.5" font-size="14" fill="#3A3020">所形成的種子及經驗</text>
+<text x="735.3" y="153.5" font-size="14" fill="#3A3020">相續有關。</text>
 </svg>
 </div>
   <p class="caveat">這<b>只是便於理解的示例</b>。實際的唯識理論對八識的生起條件、同時活動及彼此關係，有更精細的分析。</p>
@@ -192,36 +203,34 @@
   <h2>四、第二位：心所有法（51 種）</h2>
   <p>「心所有法」又稱心所，指與心識相應的心理活動或心理因素。例如，看見一朵花時，除了視覺認知，還可能產生注意、感受、喜愛、判斷及記憶。唯識學把這些心理因素進一步分類。</p>
   <div class="frame">
-<svg viewBox="0 0 940 194" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="心所有法六組">
-<text x="40" y="26" font-size="11" fill="#685C45">四、第二位：心所有法（51 種）</text>
-<rect x="370" y="44" width="200" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="67.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第二位：心所有法（51 種）</text>
-<line x1="470" y1="82" x2="470" y2="102" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="107.5" y1="102" x2="832.5" y2="102" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="107.5" y1="102" x2="107.5" y2="132" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M104,126 L111,126 L107.5,132 Z" fill="#8A7A58"/>
-<line x1="252.5" y1="102" x2="252.5" y2="132" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M249,126 L256,126 L252.5,132 Z" fill="#8A7A58"/>
-<line x1="397.5" y1="102" x2="397.5" y2="132" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M394,126 L401,126 L397.5,132 Z" fill="#8A7A58"/>
-<line x1="542.5" y1="102" x2="542.5" y2="132" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M539,126 L546,126 L542.5,132 Z" fill="#8A7A58"/>
-<line x1="687.5" y1="102" x2="687.5" y2="132" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M684,126 L691,126 L687.5,132 Z" fill="#8A7A58"/>
-<line x1="832.5" y1="102" x2="832.5" y2="132" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M829,126 L836,126 L832.5,132 Z" fill="#8A7A58"/>
-<rect x="41" y="132" width="133" height="42" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="107.5" y="157.5" font-size="11" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">五遍行（5 種）</text>
-<rect x="186" y="132" width="133" height="42" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="252.5" y="157.5" font-size="11" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">五別境（5 種）</text>
-<rect x="331" y="132" width="133" height="42" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="397.5" y="157.5" font-size="11" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">十一善心所（11 種）</text>
-<rect x="476" y="132" width="133" height="42" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="542.5" y="157.5" font-size="11" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">六根本煩惱（6 種）</text>
-<rect x="621" y="132" width="133" height="42" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="687.5" y="157.5" font-size="11" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">二十隨煩惱（20 種）</text>
-<rect x="766" y="132" width="133" height="42" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="832.5" y="157.5" font-size="11" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">四不定心所（4 種）</text>
+<svg viewBox="0 0 940 214.6" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="心所有法六組">
+<text x="12" y="26" font-size="13" fill="#685C45">四、第二位：心所有法（51 種）</text>
+<path d="M470,90.4 L470,102.8 Q470,114.8 458,114.8 L404.4,114.8 Q392.4,114.8 392.4,126.8 L392.4,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M392.4,151.4 L397.4,142.4 L387.4,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 482,114.8 L535.6,114.8 Q547.6,114.8 547.6,126.8 L547.6,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M547.6,151.4 L552.6,142.4 L542.6,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 458,114.8 L249.3,114.8 Q237.3,114.8 237.3,126.8 L237.3,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M237.3,151.4 L242.3,142.4 L232.3,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 482,114.8 L690.7,114.8 Q702.7,114.8 702.7,126.8 L702.7,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M702.7,151.4 L707.7,142.4 L697.7,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 458,114.8 L94.1,114.8 Q82.1,114.8 82.1,126.8 L82.1,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M82.1,151.4 L87.1,142.4 L77.1,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 482,114.8 L845.9,114.8 Q857.9,114.8 857.9,126.8 L857.9,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M857.9,151.4 L862.9,142.4 L852.9,142.4 Z" fill="#8A7A58"/>
+<rect x="363" y="44" width="214" height="46.4" rx="8" fill="#9C3A28"/>
+<text x="470" y="72.6" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第二位：心所有法（51 種）</text>
+<rect x="11" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M17,151.4 V202.6 H16 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="85.1" y="182.4" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五遍行（5 種）</text>
+<rect x="166.1" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M172.1,151.4 V202.6 H171.1 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="240.3" y="182.4" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五別境（5 種）</text>
+<rect x="321.3" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M327.3,151.4 V202.6 H326.3 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="395.4" y="181.5" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">十一善心所（11 種）</text>
+<rect x="476.4" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M482.4,151.4 V202.6 H481.4 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="550.6" y="181.7" font-size="13" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">六根本煩惱（6 種）</text>
+<rect x="631.6" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M637.6,151.4 V202.6 H636.6 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="705.7" y="181.3" font-size="12" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">二十隨煩惱（20 種）</text>
+<rect x="786.7" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M792.7,151.4 V202.6 H791.7 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="860.9" y="181.7" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">四不定心所（4 種）</text>
 </svg>
 </div>
 
@@ -325,27 +334,25 @@
   <h2>五、第三位：色法（11 種）</h2>
   <p>色法指物質性或具有質礙、變礙特徵的法。百法分類中共有十一種。</p>
   <div class="frame">
-<svg viewBox="0 0 940 204" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="色法三分">
-<text x="40" y="26" font-size="11" fill="#685C45">五、第三位：色法（11 種）</text>
-<rect x="370" y="44" width="200" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="67.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第三位：色法（11 種）</text>
-<line x1="470" y1="82" x2="470" y2="102" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="176" y1="102" x2="764" y2="102" stroke="#8A7A58" stroke-width="1.2"/>
-<line x1="176" y1="102" x2="176" y2="132" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M172.5,126 L179.5,126 L176,132 Z" fill="#8A7A58"/>
-<line x1="470" y1="102" x2="470" y2="132" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,126 L473.5,126 L470,132 Z" fill="#8A7A58"/>
-<line x1="764" y1="102" x2="764" y2="132" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M760.5,126 L767.5,126 L764,132 Z" fill="#8A7A58"/>
-<rect x="40" y="132" width="272" height="52" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="176" y="154" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">五根（5）</text>
-<text x="176" y="171" font-size="10" fill="#3A3020" text-anchor="middle">眼根、耳根、鼻根、舌根、身根</text>
-<rect x="334" y="132" width="272" height="52" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="154" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">五境（5）</text>
-<text x="470" y="171" font-size="10" fill="#3A3020" text-anchor="middle">色境、聲境、香境、味境、觸境</text>
-<rect x="628" y="132" width="272" height="52" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="764" y="154" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">法處所攝色（1）</text>
-<text x="764" y="171" font-size="10" fill="#1C2538" text-anchor="middle">歸於法處的色法</text>
+<svg viewBox="0 0 940 226.8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="色法三分">
+<text x="12" y="26" font-size="13" fill="#685C45">五、第三位：色法（11 種）</text>
+<path d="M470,90.4 L470,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,151.4 L475,142.4 L465,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 482,114.8 L772.6,114.8 Q784.6,114.8 784.6,126.8 L784.6,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M784.6,151.4 L789.6,142.4 L779.6,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 458,114.8 L167.4,114.8 Q155.4,114.8 155.4,126.8 L155.4,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M155.4,151.4 L160.4,142.4 L150.4,142.4 Z" fill="#8A7A58"/>
+<rect x="363" y="44" width="214" height="46.4" rx="8" fill="#70581B"/>
+<text x="470" y="72.6" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第三位：色法（11 種）</text>
+<rect x="9.9" y="151.4" width="291" height="63.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M15.9,151.4 V214.8 H14.9 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="158.4" y="179.8" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五根（5）</text>
+<text x="158.4" y="199" font-size="13" fill="#3A3020" text-anchor="middle">眼根、耳根、鼻根、舌根、身根</text>
+<rect x="324.5" y="151.4" width="291" height="63.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M330.5,151.4 V214.8 H329.5 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="473" y="179.8" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五境（5）</text>
+<text x="473" y="199" font-size="13" fill="#3A3020" text-anchor="middle">色境、聲境、香境、味境、觸境</text>
+<rect x="639.1" y="151.4" width="291" height="63.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M645.1,151.4 V214.8 H644.1 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="787.6" y="179.8" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法處所攝色（1）</text>
+<text x="787.6" y="199" font-size="13" fill="#3A3020" text-anchor="middle">歸於法處的色法</text>
 </svg>
 </div>
   <div class="tscroll">
@@ -424,31 +431,39 @@
   <h2>八、百法與唯識修行有什麼關係？</h2>
   <p>百法<b>不是只供背誦的名詞清單</b>。它的修學意義，在於幫助我們分析經驗與煩惱。例如，當一個人受到批評而憤怒，可以試著依百法的概念來觀察：</p>
   <div class="frame">
-<svg viewBox="0 0 940 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八、百法與唯識修行有什麼關係？">
-<text x="40" y="26" font-size="11" fill="#685C45">八、百法與唯識修行有什麼關係？</text>
-<rect x="190" y="44" width="560" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="65" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">心法</text>
-<text x="470" y="82" font-size="9.5" fill="#5A241A" text-anchor="middle">意識正在理解對方說了什麼。</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="190" y="116" width="560" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="137" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">心所有法</text>
-<text x="470" y="154" font-size="9.5" fill="#5A241A" text-anchor="middle">受、想、思等心理活動參與其中。</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="190" y="188" width="560" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="209" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">煩惱心所</text>
-<text x="470" y="226" font-size="9.5" fill="#3A3020" text-anchor="middle">瞋、忿、恨或其他隨煩惱可能生起。</text>
-<line x1="470" y1="238" x2="470" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,254 L473.5,254 L470,260 Z" fill="#8A7A58"/>
-<rect x="190" y="260" width="560" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="281" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">因果與熏習</text>
-<text x="470" y="298" font-size="9.5" fill="#1C2538" text-anchor="middle">反覆採取相同的反應方式，可能形成更強的習慣。</text>
-<line x1="470" y1="310" x2="470" y2="332" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,326 L473.5,326 L470,332 Z" fill="#8A7A58"/>
-<rect x="190" y="332" width="560" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="353" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修行方向</text>
-<text x="470" y="370" font-size="9.5" fill="#1E3822" text-anchor="middle">藉由正確理解、正念與智慧，逐步減少煩惱的支配。</text>
+<svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八、百法與唯識修行有什麼關係？">
+<text x="12" y="26" font-size="13" fill="#685C45">八、百法與唯識修行有什麼關係？</text>
+<path d="M40,67 L40,313" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,320 L45,311 L35,311 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,229 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="229" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,283 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="283" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="73" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">心法</text>
+<text x="213" y="72" font-size="14" fill="#3A3020">意識正在理解對方說了什麼。</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">心所有法</text>
+<text x="213" y="126" font-size="14" fill="#3A3020">受、想、思等心理活動參與其中。</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="181" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">煩惱心所</text>
+<text x="213" y="180" font-size="14" fill="#3A3020">瞋、忿、恨或其他隨煩惱可能生起。</text>
+<rect x="70" y="206" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,206 V252 H75 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="235" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">因果與熏習</text>
+<text x="213" y="234" font-size="14" fill="#3A3020">反覆採取相同的反應方式，可能形成更強的習慣。</text>
+<rect x="70" y="260" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,260 V306 H75 a5,5 0 0 1 -5,-5 V265 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="289" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">修行方向</text>
+<text x="213" y="288" font-size="14" fill="#3A3020">藉由正確理解、正念與智慧，逐步減少煩惱的支配。</text>
 </svg>
 </div>
   <p class="caveat">這<b>只是把唯識分類用於日常反省的示例，不是說每次生氣都必然同時具備所有上述心所</b>。</p>
@@ -458,31 +473,31 @@
 <section>
   <h2>九、《百法明門論》與其他唯識經論的關係</h2>
   <div class="frame">
-<svg viewBox="0 0 940 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="九、《百法明門論》與其他唯識經論的關係">
-<text x="40" y="26" font-size="11" fill="#685C45">九、《百法明門論》與其他唯識經論的關係</text>
-<rect x="240" y="44" width="460" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="65" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《大乘百法明門論》</text>
-<text x="470" y="82" font-size="9.5" fill="#3A3020" text-anchor="middle">入門</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="240" y="116" width="460" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="137" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《唯識二十論》</text>
-<text x="470" y="154" font-size="9.5" fill="#5A241A" text-anchor="middle">入門後深化</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="240" y="188" width="460" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="209" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《唯識三十頌》</text>
-<text x="470" y="226" font-size="9.5" fill="#5A241A" text-anchor="middle">建立系統</text>
-<line x1="470" y1="238" x2="470" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,254 L473.5,254 L470,260 Z" fill="#8A7A58"/>
-<rect x="240" y="260" width="460" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="281" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《成唯識論》</text>
-<text x="470" y="298" font-size="9.5" fill="#1C2538" text-anchor="middle">進階</text>
-<line x1="470" y1="310" x2="470" y2="332" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,326 L473.5,326 L470,332 Z" fill="#8A7A58"/>
-<rect x="240" y="332" width="460" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="353" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">《成唯識論述記》</text>
-<text x="470" y="370" font-size="9.5" fill="#1E3822" text-anchor="middle">進階研究</text>
+<svg viewBox="0 0 940 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="九、《百法明門論》與其他唯識經論的關係">
+<text x="12" y="26" font-size="13" fill="#685C45">九、《百法明門論》與其他唯識經論的關係</text>
+<path d="M309,75 L330,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M337,75 L328,80 L328,70 Z" fill="#8A7A58"/>
+<path d="M603,75 L624,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M631,75 L622,80 L622,70 Z" fill="#8A7A58"/>
+<path d="M764,106 L764,133" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M764,140 L769,131 L759,131 Z" fill="#8A7A58"/>
+<path d="M631,173 L610,173" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M603,173 L612,168 L612,178 Z" fill="#8A7A58"/>
+<rect x="46" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M52,44 V106 H51 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="179" y="71.7" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《大乘百法明門論》</text>
+<text x="179" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">入門</text>
+<rect x="340" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M346,44 V106 H345 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="473" y="71.7" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《唯識二十論》</text>
+<text x="473" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">入門後深化</text>
+<rect x="634" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M640,44 V106 H639 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="767" y="71.7" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《唯識三十頌》</text>
+<text x="767" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">建立系統</text>
+<rect x="634" y="142" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M640,142 V204 H639 a5,5 0 0 1 -5,-5 V147 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="767" y="169.7" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《成唯識論》</text>
+<text x="767" y="188.9" font-size="13" fill="#3A3020" text-anchor="middle">進階</text>
+<rect x="340" y="142" width="260" height="62" rx="8" fill="#3E5C4E"/>
+<text x="470" y="169.7" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《成唯識論述記》</text>
+<text x="470" y="188.9" font-size="13" fill="#FBF6EA" text-anchor="middle">進階研究</text>
 </svg>
 </div>
   <div class="tscroll">

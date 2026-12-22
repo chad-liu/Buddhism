@@ -84,30 +84,34 @@ li{margin:.25em 0}
 
 /* ---------- tables ---------- */
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.6em 0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.6;min-width:440px}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-family:var(--brush);font-weight:700;color:var(--accent);border-bottom:2px solid var(--accent);font-size:1.02rem}
-td:first-child{white-space:nowrap}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.95rem;line-height:1.6;min-width:440px;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:11px 16px;border-top:1px solid var(--rule);vertical-align:middle}
+tbody tr:nth-child(even) td{background:var(--paper-2)}
+tbody td{background:var(--node)}
+th{font-family:var(--brush);font-weight:700;color:var(--paper);background:var(--accent);border-top:0;font-size:1.05rem;letter-spacing:.06em}
+td:first-child{white-space:nowrap;font-weight:600}
 
 /* ---------- diagrams ---------- */
 figure.diagram{margin:2em 0 2.2em;padding:22px 0 12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 figure.diagram .scroll{margin:0}
 figure.diagram svg{display:block;margin:0 auto;width:100%;height:auto;min-width:var(--minw,0)}
-figure.diagram.d1 svg{max-width:420px}
-figure.diagram.d5 svg,figure.diagram.d6 svg{max-width:300px}
-figure.diagram.d2 svg,figure.diagram.d7 svg{max-width:560px}
-figure.diagram.d3 svg,figure.diagram.d4 svg{max-width:500px}
+figure.diagram.d1 svg{max-width:507px}
+figure.diagram.d5 svg,figure.diagram.d6 svg{max-width:420px}
+figure.diagram.d2 svg,figure.diagram.d7 svg{max-width:676px}
+figure.diagram.d3 svg,figure.diagram.d4 svg{max-width:603px}
 figure.diagram.d8{margin-left:0;margin-right:0}
 @media (min-width:1080px){figure.diagram.d8{margin-right:-120px}}
 figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:10px}
-svg text{font-family:var(--serif);font-size:15px;fill:var(--ink)}
+svg text{font-family:var(--serif);font-size:16px;font-weight:600;fill:var(--ink)}
 svg .nd rect{fill:var(--node);stroke:var(--rule);stroke-width:1.2}
-svg .nd.key rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
-svg .nd.key text{font-weight:600}
-svg .nd.list rect{fill:none;stroke:var(--rule);stroke-dasharray:3 3}
-svg .nd.list text{fill:var(--muted)}
-svg .nd.era text{fill:var(--ochre);font-family:var(--brush);font-size:16px}
-svg .edge{fill:none;stroke:var(--line);stroke-width:1.3}
+svg .nd .bar{fill:var(--ochre)}
+svg .nd.key rect{fill:var(--accent);stroke:none}
+svg .nd.key text{fill:var(--paper)}
+svg .nd.list rect{fill:var(--accent-soft);stroke:none}
+svg .nd.list text{font-weight:400}
+svg .nd.era rect{fill:var(--paper);stroke:var(--ochre)}
+svg .nd.era text{fill:var(--ochre);font-family:var(--brush)}
+svg .edge{fill:none;stroke:var(--line);stroke-width:1.7}
 svg .ahead{fill:var(--line)}
 
 footer{border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,64px);color:var(--muted);font-size:.85rem;text-align:center}
@@ -158,50 +162,57 @@ footer{border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,64px);color:
 <p>因此，唯識復興的第一個關鍵不是「有人突然發明唯識」，而是：</p>
 <h4><strong>「文獻的重新發現」</strong></h4>
 <p>可以畫成：</p>
-<figure class="diagram d1"><div class="scroll"><svg viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="從唐代唯識到民初復興的文獻回流">
+<figure class="diagram d1"><div class="scroll"><svg viewBox="0 0 487.2 649.6" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="從唐代唯識到民初復興的文獻回流">
 <title>從唐代唯識到民初復興的文獻回流</title>
-<path class="edge" d="M170.0,49.5 V82.5" marker-end="url(#ah)"/>
-<path class="edge" d="M170.0,119.5 V152.5" marker-end="url(#ah)"/>
-<path class="edge" d="M170.0,189.5 V227.5" marker-end="url(#ah)"/>
-<path class="edge" d="M170.0,254.5 V292.5" marker-end="url(#ah)"/>
-<path class="edge" d="M170.0,329.5 V362.5" marker-end="url(#ah)"/>
-<path class="edge" d="M170.0,399.5 V432.5" marker-end="url(#ah)"/>
-<path class="edge" d="M170.0,469.5 V502.5" marker-end="url(#ah)"/>
-<path class="edge" d="M206.5,312 H288.5"/>
+<path class="edge" d="M197.2,57.4 L197.2,95.7" marker-end="url(#ah)"/>
+<path class="edge" d="M197.2,138.6 L197.2,176.9" marker-end="url(#ah)"/>
+<path class="edge" d="M197.2,219.8 L197.2,263.9" marker-end="url(#ah)"/>
+<path class="edge" d="M197.2,295.2 L197.2,339.3" marker-end="url(#ah)"/>
+<path class="edge" d="M197.2,382.2 L197.2,420.5" marker-end="url(#ah)"/>
+<path class="edge" d="M197.2,463.4 L197.2,501.7" marker-end="url(#ah)"/>
+<path class="edge" d="M197.2,544.6 L197.2,582.9" marker-end="url(#ah)"/>
+<path class="edge" d="M239.5,361.9 L334.7,361.9"/>
 <g class="nd plain">
-<rect x="103.5" y="14.5" width="133.0" height="35.0" rx="4"/>
-<text x="170" y="32.0" text-anchor="middle" dominant-baseline="central">唐代玄奘、窺基</text>
+<rect x="120.1" y="16.8" width="154.3" height="40.6" rx="6"/>
+<path class="bar" d="M125.1,16.8 V57.4 a5,5 0 0 1 -5,-5 V21.8 a5,5 0 0 1 5,-5 Z"/>
+<text x="199.2" y="37.1" text-anchor="middle" dominant-baseline="central">唐代玄奘、窺基</text>
 </g>
 <g class="nd plain">
-<rect x="96.0" y="84.5" width="148.0" height="35.0" rx="4"/>
-<text x="170" y="102.0" text-anchor="middle" dominant-baseline="central">宋元以後逐漸式微</text>
+<rect x="111.4" y="98" width="171.7" height="40.6" rx="6"/>
+<path class="bar" d="M116.4,98 V138.6 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z"/>
+<text x="199.2" y="118.3" text-anchor="middle" dominant-baseline="central">宋元以後逐漸式微</text>
 </g>
 <g class="nd plain">
-<rect x="66.0" y="154.5" width="208.0" height="35.0" rx="4"/>
-<text x="170" y="172.0" text-anchor="middle" dominant-baseline="central">明清佛教以禪、淨土等為主</text>
+<rect x="76.6" y="179.2" width="241.3" height="40.6" rx="6"/>
+<path class="bar" d="M81.6,179.2 V219.8 a5,5 0 0 1 -5,-5 V184.2 a5,5 0 0 1 5,-5 Z"/>
+<text x="199.2" y="199.5" text-anchor="middle" dominant-baseline="central">明清佛教以禪、淨土等為主</text>
 </g>
 <g class="nd era">
-<text x="170" y="242.0" text-anchor="middle" dominant-baseline="central">19世紀</text>
+<rect x="150.2" y="263.4" width="94" height="30" rx="15"/>
+<text x="197.2" y="278.4" text-anchor="middle" dominant-baseline="central">19世紀</text>
 </g>
 <g class="nd key">
-<rect x="133.5" y="294.5" width="73.0" height="35.0" rx="4"/>
-<text x="170" y="312.0" text-anchor="middle" dominant-baseline="central">楊仁山</text>
+<rect x="149.2" y="341.6" width="96" height="40.6" rx="6"/>
+<text x="197.2" y="361.9" text-anchor="middle" dominant-baseline="central">楊仁山</text>
 </g>
 <g class="nd plain">
-<rect x="111.0" y="364.5" width="118.0" height="35.0" rx="4"/>
-<text x="170" y="382.0" text-anchor="middle" dominant-baseline="central">中日佛教交流</text>
+<rect x="128.8" y="422.8" width="136.9" height="40.6" rx="6"/>
+<path class="bar" d="M133.8,422.8 V463.4 a5,5 0 0 1 -5,-5 V427.8 a5,5 0 0 1 5,-5 Z"/>
+<text x="199.2" y="443.1" text-anchor="middle" dominant-baseline="central">中日佛教交流</text>
 </g>
 <g class="nd plain">
-<rect x="73.5" y="434.5" width="193.0" height="35.0" rx="4"/>
-<text x="170" y="452.0" text-anchor="middle" dominant-baseline="central">唯識、因明典籍重新流通</text>
+<rect x="85.3" y="504" width="223.9" height="40.6" rx="6"/>
+<path class="bar" d="M90.3,504 V544.6 a5,5 0 0 1 -5,-5 V509 a5,5 0 0 1 5,-5 Z"/>
+<text x="199.2" y="524.3" text-anchor="middle" dominant-baseline="central">唯識、因明典籍重新流通</text>
 </g>
 <g class="nd key">
-<rect x="103.5" y="504.5" width="133.0" height="35.0" rx="4"/>
-<text x="170" y="522.0" text-anchor="middle" dominant-baseline="central">民初唯識學復興</text>
+<rect x="120.1" y="585.2" width="154.3" height="40.6" rx="6"/>
+<text x="197.2" y="605.5" text-anchor="middle" dominant-baseline="central">民初唯識學復興</text>
 </g>
 <g class="nd plain">
-<rect x="288.5" y="294.5" width="103.0" height="35.0" rx="4"/>
-<text x="340" y="312.0" text-anchor="middle" dominant-baseline="central">金陵刻經處</text>
+<rect x="334.7" y="341.6" width="119.5" height="40.6" rx="6"/>
+<path class="bar" d="M339.7,341.6 V382.2 a5,5 0 0 1 -5,-5 V346.6 a5,5 0 0 1 5,-5 Z"/>
+<text x="396.4" y="361.9" text-anchor="middle" dominant-baseline="central">金陵刻經處</text>
 </g>
 </svg></div><figcaption>從唐代唯識到民初復興的文獻回流</figcaption></figure>
 <p>這一點非常重要。</p>
@@ -272,46 +283,52 @@ footer{border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,64px);color:
 </section><section><h2 id="s4"><span class="num">五</span><span class="ht">支那內學院究竟在研究什麼？</span></h2>
 <p>支那內學院並不是只講「唯識很重要」。</p>
 <p>它實際上涉及一整套印度大乘佛教學術體系：</p>
-<figure class="diagram d2"><div class="scroll"><svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="支那內學院的研究範圍">
+<figure class="diagram d2"><div class="scroll"><svg viewBox="0 0 649.6 382.8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="支那內學院的研究範圍">
 <title>支那內學院的研究範圍</title>
-<path class="edge" d="M280.0,49.5 V75.0 H100.0 V100.5" marker-end="url(#ah)"/>
-<path class="edge" d="M280.0,49.5 V100.5" marker-end="url(#ah)"/>
-<path class="edge" d="M280.0,49.5 V75.0 H460.0 V100.5" marker-end="url(#ah)"/>
-<path class="edge" d="M100.0,137.5 V185.5" marker-end="url(#ah)"/>
-<path class="edge" d="M280.0,137.5 V185.5" marker-end="url(#ah)"/>
-<path class="edge" d="M460.0,137.5 V185.5" marker-end="url(#ah)"/>
-<path class="edge" d="M100.0,222.5 V272.5" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,57.4 L324.8,78 Q324.8,87 315.8,87 L125,87 Q116,87 116,96 L116,116.6" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,57.4 L324.8,116.6" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,57.4 L324.8,78 Q324.8,87 333.8,87 L524.6,87 Q533.6,87 533.6,96 L533.6,116.6" marker-end="url(#ah)"/>
+<path class="edge" d="M116,159.5 L116,215.2" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,159.5 L324.8,215.2" marker-end="url(#ah)"/>
+<path class="edge" d="M533.6,159.5 L533.6,215.2" marker-end="url(#ah)"/>
+<path class="edge" d="M116,258.1 L116,316.1" marker-end="url(#ah)"/>
 <g class="nd key">
-<rect x="228.5" y="14.5" width="103.0" height="35.0" rx="4"/>
-<text x="280" y="32.0" text-anchor="middle" dominant-baseline="central">支那內學院</text>
+<rect x="265.1" y="16.8" width="119.5" height="40.6" rx="6"/>
+<text x="324.8" y="37.1" text-anchor="middle" dominant-baseline="central">支那內學院</text>
 </g>
 <g class="nd plain">
-<rect x="63.5" y="102.5" width="73.0" height="35.0" rx="4"/>
-<text x="100" y="120.0" text-anchor="middle" dominant-baseline="central">唯識學</text>
+<rect x="68" y="118.9" width="96" height="40.6" rx="6"/>
+<path class="bar" d="M73,118.9 V159.5 a5,5 0 0 1 -5,-5 V123.9 a5,5 0 0 1 5,-5 Z"/>
+<text x="118" y="139.2" text-anchor="middle" dominant-baseline="central">唯識學</text>
 </g>
 <g class="nd plain">
-<rect x="243.5" y="102.5" width="73.0" height="35.0" rx="4"/>
-<text x="280" y="120.0" text-anchor="middle" dominant-baseline="central">因明學</text>
+<rect x="276.8" y="118.9" width="96" height="40.6" rx="6"/>
+<path class="bar" d="M281.8,118.9 V159.5 a5,5 0 0 1 -5,-5 V123.9 a5,5 0 0 1 5,-5 Z"/>
+<text x="326.8" y="139.2" text-anchor="middle" dominant-baseline="central">因明學</text>
 </g>
 <g class="nd plain">
-<rect x="416.0" y="102.5" width="88.0" height="35.0" rx="4"/>
-<text x="460" y="120.0" text-anchor="middle" dominant-baseline="central">佛典研究</text>
+<rect x="482.6" y="118.9" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M487.6,118.9 V159.5 a5,5 0 0 1 -5,-5 V123.9 a5,5 0 0 1 5,-5 Z"/>
+<text x="535.6" y="139.2" text-anchor="middle" dominant-baseline="central">佛典研究</text>
 </g>
 <g class="nd plain">
-<rect x="56.0" y="187.5" width="88.0" height="35.0" rx="4"/>
-<text x="100" y="205.0" text-anchor="middle" dominant-baseline="central">法相系統</text>
+<rect x="65" y="217.5" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M70,217.5 V258.1 a5,5 0 0 1 -5,-5 V222.5 a5,5 0 0 1 5,-5 Z"/>
+<text x="118" y="237.8" text-anchor="middle" dominant-baseline="central">法相系統</text>
 </g>
 <g class="nd plain">
-<rect x="221.0" y="187.5" width="118.0" height="35.0" rx="4"/>
-<text x="280" y="205.0" text-anchor="middle" dominant-baseline="central">邏輯／認識論</text>
+<rect x="256.4" y="217.5" width="136.9" height="40.6" rx="6"/>
+<path class="bar" d="M261.4,217.5 V258.1 a5,5 0 0 1 -5,-5 V222.5 a5,5 0 0 1 5,-5 Z"/>
+<text x="326.8" y="237.8" text-anchor="middle" dominant-baseline="central">邏輯／認識論</text>
 </g>
 <g class="nd plain">
-<rect x="416.0" y="187.5" width="88.0" height="35.0" rx="4"/>
-<text x="460" y="205.0" text-anchor="middle" dominant-baseline="central">梵漢文獻</text>
+<rect x="482.6" y="217.5" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M487.6,217.5 V258.1 a5,5 0 0 1 -5,-5 V222.5 a5,5 0 0 1 5,-5 Z"/>
+<text x="535.6" y="237.8" text-anchor="middle" dominant-baseline="central">梵漢文獻</text>
 </g>
 <g class="nd key">
-<rect x="41.0" y="274.5" width="118.0" height="35.0" rx="4"/>
-<text x="100" y="292.0" text-anchor="middle" dominant-baseline="central">印度佛教原典</text>
+<rect x="47.6" y="318.4" width="136.9" height="40.6" rx="6"/>
+<text x="116" y="338.7" text-anchor="middle" dominant-baseline="central">印度佛教原典</text>
 </g>
 </svg></div><figcaption>支那內學院的研究範圍</figcaption></figure>
 <p>而歐陽竟無特別強調：</p>
@@ -373,53 +390,56 @@ footer{border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,64px);color:
 <p>核心問題是：</p>
 <h4>「佛教的根本理論應該如何理解？」</h4>
 <p>可以簡化成兩條路線：</p>
-<figure class="diagram d3"><div class="scroll"><svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="民初佛學改革的兩條路線">
+<figure class="diagram d3"><div class="scroll"><svg viewBox="0 0 603.2 603.2" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="民初佛學改革的兩條路線">
 <title>民初佛學改革的兩條路線</title>
-<path class="edge" d="M260.0,49.5 V74.0 H130.0 V98.5" marker-end="url(#ah)"/>
-<path class="edge" d="M130.0,135.5 V176.5" marker-end="url(#ah)"/>
-<path class="edge" d="M130.0,213.5 V267.0" marker-end="url(#ah)"/>
-<path class="edge" d="M130.0,367.0 V414.8 H260.0 V462.5" marker-end="url(#ah)"/>
-<path class="edge" d="M260.0,49.5 V74.0 H390.0 V98.5" marker-end="url(#ah)"/>
-<path class="edge" d="M390.0,135.5 V176.5" marker-end="url(#ah)"/>
-<path class="edge" d="M390.0,213.5 V267.0" marker-end="url(#ah)"/>
-<path class="edge" d="M390.0,367.0 V414.8 H260.0 V462.5" marker-end="url(#ah)"/>
+<path class="edge" d="M301.6,57.4 L301.6,76.8 Q301.6,85.8 292.6,85.8 L159.8,85.8 Q150.8,85.8 150.8,94.8 L150.8,114.3" marker-end="url(#ah)"/>
+<path class="edge" d="M150.8,157.2 L150.8,204.7" marker-end="url(#ah)"/>
+<path class="edge" d="M150.8,247.7 L150.8,309.7" marker-end="url(#ah)"/>
+<path class="edge" d="M150.8,425.7 L150.8,472.2 Q150.8,481.2 159.8,481.2 L292.6,481.2 Q301.6,481.2 301.6,490.2 L301.6,536.5" marker-end="url(#ah)"/>
+<path class="edge" d="M301.6,57.4 L301.6,76.8 Q301.6,85.8 310.6,85.8 L443.4,85.8 Q452.4,85.8 452.4,94.8 L452.4,114.3" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,157.2 L452.4,204.7" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,247.7 L452.4,309.7" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,425.7 L452.4,472.2 Q452.4,481.2 443.4,481.2 L310.6,481.2 Q301.6,481.2 301.6,490.2 L301.6,536.5" marker-end="url(#ah)"/>
 <g class="nd plain">
-<rect x="201.0" y="14.5" width="118.0" height="35.0" rx="4"/>
-<text x="260" y="32.0" text-anchor="middle" dominant-baseline="central">民初佛學改革</text>
+<rect x="233.2" y="16.8" width="136.9" height="40.6" rx="6"/>
+<path class="bar" d="M238.2,16.8 V57.4 a5,5 0 0 1 -5,-5 V21.8 a5,5 0 0 1 5,-5 Z"/>
+<text x="303.6" y="37.1" text-anchor="middle" dominant-baseline="central">民初佛學改革</text>
 </g>
 <g class="nd plain">
-<rect x="71.0" y="100.5" width="118.0" height="35.0" rx="4"/>
-<text x="130" y="118.0" text-anchor="middle" dominant-baseline="central">印度唯識系統</text>
+<rect x="82.4" y="116.6" width="136.9" height="40.6" rx="6"/>
+<path class="bar" d="M87.4,116.6 V157.2 a5,5 0 0 1 -5,-5 V121.6 a5,5 0 0 1 5,-5 Z"/>
+<text x="152.8" y="136.9" text-anchor="middle" dominant-baseline="central">印度唯識系統</text>
 </g>
 <g class="nd plain">
-<rect x="331.0" y="100.5" width="118.0" height="35.0" rx="4"/>
-<text x="390" y="118.0" text-anchor="middle" dominant-baseline="central">中國佛學傳統</text>
+<rect x="384" y="116.6" width="136.9" height="40.6" rx="6"/>
+<path class="bar" d="M389,116.6 V157.2 a5,5 0 0 1 -5,-5 V121.6 a5,5 0 0 1 5,-5 Z"/>
+<text x="454.4" y="136.9" text-anchor="middle" dominant-baseline="central">中國佛學傳統</text>
 </g>
 <g class="nd key">
-<rect x="86.0" y="178.5" width="88.0" height="35.0" rx="4"/>
-<text x="130" y="196.0" text-anchor="middle" dominant-baseline="central">歐陽竟無</text>
+<rect x="99.8" y="207.1" width="102.1" height="40.6" rx="6"/>
+<text x="150.8" y="227.4" text-anchor="middle" dominant-baseline="central">歐陽竟無</text>
 </g>
 <g class="nd key">
-<rect x="361.0" y="178.5" width="58.0" height="35.0" rx="4"/>
-<text x="390" y="196.0" text-anchor="middle" dominant-baseline="central">太虛</text>
+<rect x="404.4" y="207.1" width="96" height="40.6" rx="6"/>
+<text x="452.4" y="227.4" text-anchor="middle" dominant-baseline="central">太虛</text>
 </g>
 <g class="nd list">
-<rect x="86.0" y="269.0" width="88.0" height="98.0" rx="4"/>
-<text x="130" y="286.5" text-anchor="middle" dominant-baseline="central">阿賴耶識</text>
-<text x="130" y="307.5" text-anchor="middle" dominant-baseline="central">八識</text>
-<text x="130" y="328.5" text-anchor="middle" dominant-baseline="central">三性</text>
-<text x="130" y="349.5" text-anchor="middle" dominant-baseline="central">三無性</text>
+<rect x="99.8" y="312" width="102.1" height="113.7" rx="6"/>
+<text x="150.8" y="332.3" text-anchor="middle" dominant-baseline="central">阿賴耶識</text>
+<text x="150.8" y="356.7" text-anchor="middle" dominant-baseline="central">八識</text>
+<text x="150.8" y="381.1" text-anchor="middle" dominant-baseline="central">三性</text>
+<text x="150.8" y="405.4" text-anchor="middle" dominant-baseline="central">三無性</text>
 </g>
 <g class="nd list">
-<rect x="353.5" y="269.0" width="73.0" height="98.0" rx="4"/>
-<text x="390" y="286.5" text-anchor="middle" dominant-baseline="central">真如</text>
-<text x="390" y="307.5" text-anchor="middle" dominant-baseline="central">佛性</text>
-<text x="390" y="328.5" text-anchor="middle" dominant-baseline="central">如來藏</text>
-<text x="390" y="349.5" text-anchor="middle" dominant-baseline="central">性空</text>
+<rect x="404.4" y="312" width="96" height="113.7" rx="6"/>
+<text x="452.4" y="332.3" text-anchor="middle" dominant-baseline="central">真如</text>
+<text x="452.4" y="356.7" text-anchor="middle" dominant-baseline="central">佛性</text>
+<text x="452.4" y="381.1" text-anchor="middle" dominant-baseline="central">如來藏</text>
+<text x="452.4" y="405.4" text-anchor="middle" dominant-baseline="central">性空</text>
 </g>
 <g class="nd key">
-<rect x="171.0" y="464.5" width="178.0" height="35.0" rx="4"/>
-<text x="260" y="482.0" text-anchor="middle" dominant-baseline="central">現代佛教應如何建立？</text>
+<rect x="198.4" y="538.8" width="206.5" height="40.6" rx="6"/>
+<text x="301.6" y="559.1" text-anchor="middle" dominant-baseline="central">現代佛教應如何建立？</text>
 </g>
 </svg></div><figcaption>民初佛學改革的兩條路線</figcaption></figure>
 <p>所以唯識復興並不只是「研究八識」。</p>
@@ -464,47 +484,50 @@ footer{border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,64px);color:
 <p>他在北京建立：</p>
 <h3>三時學會</h3>
 <p>因此民初唯識研究並非南京一地，而逐漸形成：</p>
-<figure class="diagram d4"><div class="scroll"><svg viewBox="0 0 500 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="民初唯識學的南京系與北京系">
+<figure class="diagram d4"><div class="scroll"><svg viewBox="0 0 580 510.4" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="民初唯識學的南京系與北京系">
 <title>民初唯識學的南京系與北京系</title>
-<path class="edge" d="M250.0,49.5 V72.5 H130.0 V95.5" marker-end="url(#ah)"/>
-<path class="edge" d="M130.0,122.5 V160.5" marker-end="url(#ah)"/>
-<path class="edge" d="M130.0,197.5 V242.0" marker-end="url(#ah)"/>
-<path class="edge" d="M130.0,300.0 V340.2 H250.0 V380.5" marker-end="url(#ah)"/>
-<path class="edge" d="M250.0,49.5 V72.5 H370.0 V95.5" marker-end="url(#ah)"/>
-<path class="edge" d="M370.0,122.5 V160.5" marker-end="url(#ah)"/>
-<path class="edge" d="M370.0,197.5 V242.0" marker-end="url(#ah)"/>
-<path class="edge" d="M370.0,300.0 V340.2 H250.0 V380.5" marker-end="url(#ah)"/>
+<path class="edge" d="M290,57.4 L290,75.1 Q290,84.1 281,84.1 L159.8,84.1 Q150.8,84.1 150.8,93.1 L150.8,110.8" marker-end="url(#ah)"/>
+<path class="edge" d="M150.8,142.1 L150.8,186.2" marker-end="url(#ah)"/>
+<path class="edge" d="M150.8,229.1 L150.8,280.7" marker-end="url(#ah)"/>
+<path class="edge" d="M150.8,348 L150.8,385.6 Q150.8,394.6 159.8,394.6 L281,394.6 Q290,394.6 290,403.6 L290,441.4" marker-end="url(#ah)"/>
+<path class="edge" d="M290,57.4 L290,75.1 Q290,84.1 299,84.1 L420.2,84.1 Q429.2,84.1 429.2,93.1 L429.2,110.8" marker-end="url(#ah)"/>
+<path class="edge" d="M429.2,142.1 L429.2,186.2" marker-end="url(#ah)"/>
+<path class="edge" d="M429.2,229.1 L429.2,280.7" marker-end="url(#ah)"/>
+<path class="edge" d="M429.2,348 L429.2,385.6 Q429.2,394.6 420.2,394.6 L299,394.6 Q290,394.6 290,403.6 L290,441.4" marker-end="url(#ah)"/>
 <g class="nd plain">
-<rect x="198.5" y="14.5" width="103.0" height="35.0" rx="4"/>
-<text x="250" y="32.0" text-anchor="middle" dominant-baseline="central">民初唯識學</text>
+<rect x="230.3" y="16.8" width="119.5" height="40.6" rx="6"/>
+<path class="bar" d="M235.3,16.8 V57.4 a5,5 0 0 1 -5,-5 V21.8 a5,5 0 0 1 5,-5 Z"/>
+<text x="292" y="37.1" text-anchor="middle" dominant-baseline="central">民初唯識學</text>
 </g>
 <g class="nd era">
-<text x="130" y="110.0" text-anchor="middle" dominant-baseline="central">南京系</text>
+<rect x="111.8" y="110.3" width="78" height="30" rx="15"/>
+<text x="150.8" y="125.3" text-anchor="middle" dominant-baseline="central">南京系</text>
 </g>
 <g class="nd key">
-<rect x="78.5" y="162.5" width="103.0" height="35.0" rx="4"/>
-<text x="130" y="180.0" text-anchor="middle" dominant-baseline="central">支那內學院</text>
+<rect x="91.1" y="188.5" width="119.5" height="40.6" rx="6"/>
+<text x="150.8" y="208.8" text-anchor="middle" dominant-baseline="central">支那內學院</text>
 </g>
 <g class="nd list">
-<rect x="86.0" y="244.0" width="88.0" height="56.0" rx="4"/>
-<text x="130" y="261.5" text-anchor="middle" dominant-baseline="central">歐陽竟無</text>
-<text x="130" y="282.5" text-anchor="middle" dominant-baseline="central">呂澂等</text>
+<rect x="99.8" y="283" width="102.1" height="65" rx="6"/>
+<text x="150.8" y="303.3" text-anchor="middle" dominant-baseline="central">歐陽竟無</text>
+<text x="150.8" y="327.7" text-anchor="middle" dominant-baseline="central">呂澂等</text>
 </g>
 <g class="nd era">
-<text x="370" y="110.0" text-anchor="middle" dominant-baseline="central">北京系</text>
+<rect x="390.2" y="110.3" width="78" height="30" rx="15"/>
+<text x="429.2" y="125.3" text-anchor="middle" dominant-baseline="central">北京系</text>
 </g>
 <g class="nd key">
-<rect x="326.0" y="162.5" width="88.0" height="35.0" rx="4"/>
-<text x="370" y="180.0" text-anchor="middle" dominant-baseline="central">三時學會</text>
+<rect x="378.2" y="188.5" width="102.1" height="40.6" rx="6"/>
+<text x="429.2" y="208.8" text-anchor="middle" dominant-baseline="central">三時學會</text>
 </g>
 <g class="nd list">
-<rect x="326.0" y="244.0" width="88.0" height="56.0" rx="4"/>
-<text x="370" y="261.5" text-anchor="middle" dominant-baseline="central">韓清淨</text>
-<text x="370" y="282.5" text-anchor="middle" dominant-baseline="central">周叔迦等</text>
+<rect x="378.2" y="283" width="102.1" height="65" rx="6"/>
+<text x="429.2" y="303.3" text-anchor="middle" dominant-baseline="central">韓清淨</text>
+<text x="429.2" y="327.7" text-anchor="middle" dominant-baseline="central">周叔迦等</text>
 </g>
 <g class="nd key">
-<rect x="191.0" y="382.5" width="118.0" height="35.0" rx="4"/>
-<text x="250" y="400.0" text-anchor="middle" dominant-baseline="central">唯識研究復興</text>
+<rect x="221.6" y="443.7" width="136.9" height="40.6" rx="6"/>
+<text x="290" y="464" text-anchor="middle" dominant-baseline="central">唯識研究復興</text>
 </g>
 </svg></div><figcaption>民初唯識學的南京系與北京系</figcaption></figure>
 <p>這使唯識成為民國佛學中非常重要的專門研究領域。</p>
@@ -523,36 +546,40 @@ footer{border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,64px);color:
 <p>「唯識能不能成為中國現代哲學？」</p>
 </blockquote>
 <p>因此：</p>
-<figure class="diagram d5"><div class="scroll"><svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="從印度唯識到新唯識論">
+<figure class="diagram d5"><div class="scroll"><svg viewBox="0 0 440.8 440.8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="從印度唯識到新唯識論">
 <title>從印度唯識到新唯識論</title>
-<path class="edge" d="M190.0,47.5 V74.5" marker-end="url(#ah)"/>
-<path class="edge" d="M190.0,111.5 V138.5" marker-end="url(#ah)"/>
-<path class="edge" d="M190.0,175.5 V202.5" marker-end="url(#ah)"/>
-<path class="edge" d="M190.0,239.5 V266.5" marker-end="url(#ah)"/>
-<path class="edge" d="M190.0,303.5 V330.5" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,55.1 L220.4,86.4" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,129.3 L220.4,160.7" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,203.6 L220.4,234.9" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,277.8 L220.4,309.1" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,352.1 L220.4,383.4" marker-end="url(#ah)"/>
 <g class="nd plain">
-<rect x="146.0" y="12.5" width="88.0" height="35.0" rx="4"/>
-<text x="190.0" y="30.0" text-anchor="middle" dominant-baseline="central">印度唯識</text>
+<rect x="169.4" y="14.5" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M174.4,14.5 V55.1 a5,5 0 0 1 -5,-5 V19.5 a5,5 0 0 1 5,-5 Z"/>
+<text x="222.4" y="34.8" text-anchor="middle" dominant-baseline="central">印度唯識</text>
 </g>
 <g class="nd plain">
-<rect x="146.0" y="76.5" width="88.0" height="35.0" rx="4"/>
-<text x="190.0" y="94.0" text-anchor="middle" dominant-baseline="central">玄奘唯識</text>
+<rect x="169.4" y="88.7" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M174.4,88.7 V129.3 a5,5 0 0 1 -5,-5 V93.7 a5,5 0 0 1 5,-5 Z"/>
+<text x="222.4" y="109" text-anchor="middle" dominant-baseline="central">玄奘唯識</text>
 </g>
 <g class="nd plain">
-<rect x="146.0" y="140.5" width="88.0" height="35.0" rx="4"/>
-<text x="190.0" y="158.0" text-anchor="middle" dominant-baseline="central">歐陽竟無</text>
+<rect x="169.4" y="163" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M174.4,163 V203.6 a5,5 0 0 1 -5,-5 V168 a5,5 0 0 1 5,-5 Z"/>
+<text x="222.4" y="183.3" text-anchor="middle" dominant-baseline="central">歐陽竟無</text>
 </g>
 <g class="nd key">
-<rect x="153.5" y="204.5" width="73.0" height="35.0" rx="4"/>
-<text x="190.0" y="222.0" text-anchor="middle" dominant-baseline="central">熊十力</text>
+<rect x="172.4" y="237.2" width="96" height="40.6" rx="6"/>
+<text x="220.4" y="257.5" text-anchor="middle" dominant-baseline="central">熊十力</text>
 </g>
 <g class="nd plain">
-<rect x="131.0" y="268.5" width="118.0" height="35.0" rx="4"/>
-<text x="190.0" y="286.0" text-anchor="middle" dominant-baseline="central">《新唯識論》</text>
+<rect x="152" y="311.5" width="136.9" height="40.6" rx="6"/>
+<path class="bar" d="M157,311.5 V352.1 a5,5 0 0 1 -5,-5 V316.5 a5,5 0 0 1 5,-5 Z"/>
+<text x="222.4" y="331.8" text-anchor="middle" dominant-baseline="central">《新唯識論》</text>
 </g>
 <g class="nd key">
-<rect x="123.5" y="332.5" width="133.0" height="35.0" rx="4"/>
-<text x="190.0" y="350.0" text-anchor="middle" dominant-baseline="central">中國哲學本體論</text>
+<rect x="143.3" y="385.7" width="154.3" height="40.6" rx="6"/>
+<text x="220.4" y="406" text-anchor="middle" dominant-baseline="central">中國哲學本體論</text>
 </g>
 </svg></div><figcaption>從印度唯識到新唯識論</figcaption></figure>
 <p>這是唯識復興非常重要的第二次轉化。</p>
@@ -613,36 +640,41 @@ footer{border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,64px);color:
 <p>印順（1906–2005）。</p>
 <p>印順受到民初佛學研究傳統影響，但並沒有把唯識視為佛教唯一的核心。</p>
 <p>他重新建立了一條：</p>
-<figure class="diagram d6"><div class="scroll"><svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="印順重建的佛教思想路線">
+<figure class="diagram d6"><div class="scroll"><svg viewBox="0 0 440.8 440.8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="印順重建的佛教思想路線">
 <title>印順重建的佛教思想路線</title>
-<path class="edge" d="M190.0,47.5 V74.5" marker-end="url(#ah)"/>
-<path class="edge" d="M190.0,111.5 V138.5" marker-end="url(#ah)"/>
-<path class="edge" d="M190.0,175.5 V202.5" marker-end="url(#ah)"/>
-<path class="edge" d="M190.0,239.5 V266.5" marker-end="url(#ah)"/>
-<path class="edge" d="M190.0,303.5 V330.5" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,55.1 L220.4,86.4" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,129.3 L220.4,160.7" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,203.6 L220.4,234.9" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,277.8 L220.4,309.1" marker-end="url(#ah)"/>
+<path class="edge" d="M220.4,352.1 L220.4,383.4" marker-end="url(#ah)"/>
 <g class="nd plain">
-<rect x="146.0" y="12.5" width="88.0" height="35.0" rx="4"/>
-<text x="190.0" y="30.0" text-anchor="middle" dominant-baseline="central">原始佛教</text>
+<rect x="169.4" y="14.5" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M174.4,14.5 V55.1 a5,5 0 0 1 -5,-5 V19.5 a5,5 0 0 1 5,-5 Z"/>
+<text x="222.4" y="34.8" text-anchor="middle" dominant-baseline="central">原始佛教</text>
 </g>
 <g class="nd plain">
-<rect x="161.0" y="76.5" width="58.0" height="35.0" rx="4"/>
-<text x="190.0" y="94.0" text-anchor="middle" dominant-baseline="central">阿含</text>
+<rect x="172.4" y="88.7" width="96" height="40.6" rx="6"/>
+<path class="bar" d="M177.4,88.7 V129.3 a5,5 0 0 1 -5,-5 V93.7 a5,5 0 0 1 5,-5 Z"/>
+<text x="222.4" y="109" text-anchor="middle" dominant-baseline="central">阿含</text>
 </g>
 <g class="nd plain">
-<rect x="146.0" y="140.5" width="88.0" height="35.0" rx="4"/>
-<text x="190.0" y="158.0" text-anchor="middle" dominant-baseline="central">般若性空</text>
+<rect x="169.4" y="163" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M174.4,163 V203.6 a5,5 0 0 1 -5,-5 V168 a5,5 0 0 1 5,-5 Z"/>
+<text x="222.4" y="183.3" text-anchor="middle" dominant-baseline="central">般若性空</text>
 </g>
 <g class="nd plain">
-<rect x="161.0" y="204.5" width="58.0" height="35.0" rx="4"/>
-<text x="190.0" y="222.0" text-anchor="middle" dominant-baseline="central">中觀</text>
+<rect x="172.4" y="237.2" width="96" height="40.6" rx="6"/>
+<path class="bar" d="M177.4,237.2 V277.8 a5,5 0 0 1 -5,-5 V242.2 a5,5 0 0 1 5,-5 Z"/>
+<text x="222.4" y="257.5" text-anchor="middle" dominant-baseline="central">中觀</text>
 </g>
 <g class="nd plain">
-<rect x="123.5" y="268.5" width="133.0" height="35.0" rx="4"/>
-<text x="190.0" y="286.0" text-anchor="middle" dominant-baseline="central">大乘佛教發展史</text>
+<rect x="143.3" y="311.5" width="154.3" height="40.6" rx="6"/>
+<path class="bar" d="M148.3,311.5 V352.1 a5,5 0 0 1 -5,-5 V316.5 a5,5 0 0 1 5,-5 Z"/>
+<text x="222.4" y="331.8" text-anchor="middle" dominant-baseline="central">大乘佛教發展史</text>
 </g>
 <g class="nd key">
-<rect x="146.0" y="332.5" width="88.0" height="35.0" rx="4"/>
-<text x="190.0" y="350.0" text-anchor="middle" dominant-baseline="central">人間佛教</text>
+<rect x="169.4" y="385.7" width="102.1" height="40.6" rx="6"/>
+<text x="220.4" y="406" text-anchor="middle" dominant-baseline="central">人間佛教</text>
 </g>
 </svg></div><figcaption>印順重建的佛教思想路線</figcaption></figure>
 <p>因此，他既不同於太虛，也不同於歐陽竟無。</p>
@@ -686,57 +718,61 @@ footer{border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,64px);color:
 <p><strong>「瑜伽行派在印度佛教史中究竟如何發展？」</strong></p>
 </blockquote>
 <p>因此研究方法也改變了。</p>
-<figure class="diagram d7"><div class="scroll"><svg viewBox="0 0 560 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="近代唯識研究的三種取向">
+<figure class="diagram d7"><div class="scroll"><svg viewBox="0 0 649.6 522" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="近代唯識研究的三種取向">
 <title>近代唯識研究的三種取向</title>
-<path class="edge" d="M280.0,49.5 V72.5 H95.0 V95.5" marker-end="url(#ah)"/>
-<path class="edge" d="M280.0,49.5 V95.5" marker-end="url(#ah)"/>
-<path class="edge" d="M280.0,49.5 V72.5 H465.0 V95.5" marker-end="url(#ah)"/>
-<path class="edge" d="M95.0,132.5 V181.5" marker-end="url(#ah)"/>
-<path class="edge" d="M280.0,132.5 V181.5" marker-end="url(#ah)"/>
-<path class="edge" d="M465.0,132.5 V181.5" marker-end="url(#ah)"/>
-<path class="edge" d="M280.0,260.5 V315.5" marker-end="url(#ah)"/>
-<path class="edge" d="M280.0,352.5 V400.5" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,57.4 L324.8,75.1 Q324.8,84.1 315.8,84.1 L119.2,84.1 Q110.2,84.1 110.2,93.1 L110.2,110.8" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,57.4 L324.8,110.8" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,57.4 L324.8,75.1 Q324.8,84.1 333.8,84.1 L530.4,84.1 Q539.4,84.1 539.4,93.1 L539.4,110.8" marker-end="url(#ah)"/>
+<path class="edge" d="M110.2,153.7 L110.2,210.5" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,153.7 L324.8,210.5" marker-end="url(#ah)"/>
+<path class="edge" d="M539.4,153.7 L539.4,210.5" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,302.2 L324.8,366" marker-end="url(#ah)"/>
+<path class="edge" d="M324.8,408.9 L324.8,464.6" marker-end="url(#ah)"/>
 <g class="nd key">
-<rect x="221.0" y="14.5" width="118.0" height="35.0" rx="4"/>
-<text x="280" y="32.0" text-anchor="middle" dominant-baseline="central">近代唯識研究</text>
+<rect x="256.4" y="16.8" width="136.9" height="40.6" rx="6"/>
+<text x="324.8" y="37.1" text-anchor="middle" dominant-baseline="central">近代唯識研究</text>
 </g>
 <g class="nd plain">
-<rect x="51.0" y="97.5" width="88.0" height="35.0" rx="4"/>
-<text x="95" y="115.0" text-anchor="middle" dominant-baseline="central">宗派研究</text>
+<rect x="59.2" y="113.1" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M64.2,113.1 V153.7 a5,5 0 0 1 -5,-5 V118.1 a5,5 0 0 1 5,-5 Z"/>
+<text x="112.2" y="133.4" text-anchor="middle" dominant-baseline="central">宗派研究</text>
 </g>
 <g class="nd plain">
-<rect x="236.0" y="97.5" width="88.0" height="35.0" rx="4"/>
-<text x="280" y="115.0" text-anchor="middle" dominant-baseline="central">哲學研究</text>
+<rect x="273.8" y="113.1" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M278.8,113.1 V153.7 a5,5 0 0 1 -5,-5 V118.1 a5,5 0 0 1 5,-5 Z"/>
+<text x="326.8" y="133.4" text-anchor="middle" dominant-baseline="central">哲學研究</text>
 </g>
 <g class="nd plain">
-<rect x="406.0" y="97.5" width="118.0" height="35.0" rx="4"/>
-<text x="465" y="115.0" text-anchor="middle" dominant-baseline="central">歷史文獻研究</text>
+<rect x="471" y="113.1" width="136.9" height="40.6" rx="6"/>
+<path class="bar" d="M476,113.1 V153.7 a5,5 0 0 1 -5,-5 V118.1 a5,5 0 0 1 5,-5 Z"/>
+<text x="541.4" y="133.4" text-anchor="middle" dominant-baseline="central">歷史文獻研究</text>
 </g>
 <g class="nd list">
-<rect x="58.5" y="183.5" width="73.0" height="77.0" rx="4"/>
-<text x="95" y="201.0" text-anchor="middle" dominant-baseline="central">法相宗</text>
-<text x="95" y="222.0" text-anchor="middle" dominant-baseline="central">八識</text>
-<text x="95" y="243.0" text-anchor="middle" dominant-baseline="central">三性</text>
+<rect x="62.2" y="212.9" width="96" height="89.3" rx="6"/>
+<text x="110.2" y="233.2" text-anchor="middle" dominant-baseline="central">法相宗</text>
+<text x="110.2" y="257.5" text-anchor="middle" dominant-baseline="central">八識</text>
+<text x="110.2" y="281.9" text-anchor="middle" dominant-baseline="central">三性</text>
 </g>
 <g class="nd list">
-<rect x="236.0" y="183.5" width="88.0" height="77.0" rx="4"/>
-<text x="280" y="201.0" text-anchor="middle" dominant-baseline="central">認識論</text>
-<text x="280" y="222.0" text-anchor="middle" dominant-baseline="central">心識哲學</text>
-<text x="280" y="243.0" text-anchor="middle" dominant-baseline="central">主體性</text>
+<rect x="273.8" y="212.9" width="102.1" height="89.3" rx="6"/>
+<text x="324.8" y="233.2" text-anchor="middle" dominant-baseline="central">認識論</text>
+<text x="324.8" y="257.5" text-anchor="middle" dominant-baseline="central">心識哲學</text>
+<text x="324.8" y="281.9" text-anchor="middle" dominant-baseline="central">主體性</text>
 </g>
 <g class="nd list">
-<rect x="436.0" y="183.5" width="58.0" height="77.0" rx="4"/>
-<text x="465" y="201.0" text-anchor="middle" dominant-baseline="central">梵文</text>
-<text x="465" y="222.0" text-anchor="middle" dominant-baseline="central">藏文</text>
-<text x="465" y="243.0" text-anchor="middle" dominant-baseline="central">漢譯</text>
+<rect x="491.4" y="212.9" width="96" height="89.3" rx="6"/>
+<text x="539.4" y="233.2" text-anchor="middle" dominant-baseline="central">梵文</text>
+<text x="539.4" y="257.5" text-anchor="middle" dominant-baseline="central">藏文</text>
+<text x="539.4" y="281.9" text-anchor="middle" dominant-baseline="central">漢譯</text>
 </g>
 <g class="nd plain">
-<rect x="236.0" y="317.5" width="88.0" height="35.0" rx="4"/>
-<text x="280" y="335.0" text-anchor="middle" dominant-baseline="central">比較哲學</text>
+<rect x="273.8" y="368.3" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M278.8,368.3 V408.9 a5,5 0 0 1 -5,-5 V373.3 a5,5 0 0 1 5,-5 Z"/>
+<text x="326.8" y="388.6" text-anchor="middle" dominant-baseline="central">比較哲學</text>
 </g>
 <g class="nd key">
-<rect x="221.0" y="402.5" width="118.0" height="35.0" rx="4"/>
-<text x="280" y="420.0" text-anchor="middle" dominant-baseline="central">現代佛學研究</text>
+<rect x="256.4" y="466.9" width="136.9" height="40.6" rx="6"/>
+<text x="324.8" y="487.2" text-anchor="middle" dominant-baseline="central">現代佛學研究</text>
 </g>
 </svg></div><figcaption>近代唯識研究的三種取向</figcaption></figure>
 <p>也就是：</p>
@@ -809,100 +845,113 @@ footer{border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,64px);color:
 
 </section><section><h2 id="s15"><span class="num">十六</span><span class="ht">最值得掌握的「人物關係圖」</span></h2>
 <p>如果把整個近代唯識復興濃縮成一張圖，大概是：</p>
-<figure class="diagram d8"><div class="scroll" style="--minw:620px"><svg viewBox="0 0 780 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="近代唯識復興人物關係圖">
+<figure class="diagram d8"><div class="scroll" style="--minw:620px"><svg viewBox="0 0 904.8 765.6" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="近代唯識復興人物關係圖">
 <title>近代唯識復興人物關係圖</title>
-<path class="edge" d="M390.0,49.5 V80.5" marker-end="url(#ah)"/>
-<path class="edge" d="M390.0,117.5 V147.5" marker-end="url(#ah)"/>
-<path class="edge" d="M390.0,174.5 V208.0" marker-end="url(#ah)"/>
-<path class="edge" d="M390.0,266.0 V290.2 H80.0 V314.5" marker-end="url(#ah)"/>
-<path class="edge" d="M390.0,266.0 V290.2 H270.0 V314.5" marker-end="url(#ah)"/>
-<path class="edge" d="M390.0,266.0 V290.2 H530.0 V314.5" marker-end="url(#ah)"/>
-<path class="edge" d="M390.0,266.0 V290.2 H710.0 V314.5" marker-end="url(#ah)"/>
-<path class="edge" d="M80.0,351.5 V389.5" marker-end="url(#ah)"/>
-<path class="edge" d="M270.0,351.5 V384.5" marker-end="url(#ah)"/>
-<path class="edge" d="M530.0,351.5 V384.5" marker-end="url(#ah)"/>
-<path class="edge" d="M80.0,416.5 V464.5" marker-end="url(#ah)"/>
-<path class="edge" d="M270.0,421.5 V443.0 H205.0 V464.5" marker-end="url(#ah)"/>
-<path class="edge" d="M270.0,421.5 V443.0 H335.0 V464.5" marker-end="url(#ah)"/>
-<path class="edge" d="M530.0,421.5 V443.0 H470.0 V464.5" marker-end="url(#ah)"/>
-<path class="edge" d="M530.0,421.5 V443.0 H595.0 V464.5" marker-end="url(#ah)"/>
-<path class="edge" d="M80.0,501.5 V534.5" marker-end="url(#ah)"/>
-<path class="edge" d="M470.0,501.5 V534.5" marker-end="url(#ah)"/>
-<path class="edge" d="M80.0,571.5 V604.5" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,57.4 L452.4,93.4" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,136.3 L452.4,171.1" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,202.4 L452.4,241.3" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,308.6 L452.4,327.6 Q452.4,336.6 443.4,336.6 L101.8,336.6 Q92.8,336.6 92.8,345.6 L92.8,364.8" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,308.6 L452.4,327.6 Q452.4,336.6 443.4,336.6 L322.2,336.6 Q313.2,336.6 313.2,345.6 L313.2,364.8" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,308.6 L452.4,327.6 Q452.4,336.6 461.4,336.6 L605.8,336.6 Q614.8,336.6 614.8,345.6 L614.8,364.8" marker-end="url(#ah)"/>
+<path class="edge" d="M452.4,308.6 L452.4,327.6 Q452.4,336.6 461.4,336.6 L814.6,336.6 Q823.6,336.6 823.6,345.6 L823.6,364.8" marker-end="url(#ah)"/>
+<path class="edge" d="M92.8,407.7 L92.8,451.8" marker-end="url(#ah)"/>
+<path class="edge" d="M313.2,407.7 L313.2,446" marker-end="url(#ah)"/>
+<path class="edge" d="M614.8,407.7 L614.8,446" marker-end="url(#ah)"/>
+<path class="edge" d="M92.8,483.1 L92.8,538.8" marker-end="url(#ah)"/>
+<path class="edge" d="M313.2,488.9 L313.2,504.9 Q313.2,513.9 304.2,513.9 L246.8,513.9 Q237.8,513.9 237.8,522.9 L237.8,538.8" marker-end="url(#ah)"/>
+<path class="edge" d="M313.2,488.9 L313.2,504.9 Q313.2,513.9 322.2,513.9 L379.6,513.9 Q388.6,513.9 388.6,522.9 L388.6,538.8" marker-end="url(#ah)"/>
+<path class="edge" d="M614.8,488.9 L614.8,504.9 Q614.8,513.9 605.8,513.9 L554.2,513.9 Q545.2,513.9 545.2,522.9 L545.2,538.8" marker-end="url(#ah)"/>
+<path class="edge" d="M614.8,488.9 L614.8,504.9 Q614.8,513.9 623.8,513.9 L681.2,513.9 Q690.2,513.9 690.2,522.9 L690.2,538.8" marker-end="url(#ah)"/>
+<path class="edge" d="M92.8,581.7 L92.8,620" marker-end="url(#ah)"/>
+<path class="edge" d="M545.2,581.7 L545.2,620" marker-end="url(#ah)"/>
+<path class="edge" d="M92.8,662.9 L92.8,701.2" marker-end="url(#ah)"/>
 <g class="nd plain">
-<rect x="338.5" y="14.5" width="103.0" height="35.0" rx="4"/>
-<text x="390" y="32.0" text-anchor="middle" dominant-baseline="central">玄奘、窺基</text>
+<rect x="392.7" y="16.8" width="119.5" height="40.6" rx="6"/>
+<path class="bar" d="M397.7,16.8 V57.4 a5,5 0 0 1 -5,-5 V21.8 a5,5 0 0 1 5,-5 Z"/>
+<text x="454.4" y="37.1" text-anchor="middle" dominant-baseline="central">玄奘、窺基</text>
 </g>
 <g class="nd plain">
-<rect x="346.0" y="82.5" width="88.0" height="35.0" rx="4"/>
-<text x="390" y="100.0" text-anchor="middle" dominant-baseline="central">唐代唯識</text>
+<rect x="401.4" y="95.7" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M406.4,95.7 V136.3 a5,5 0 0 1 -5,-5 V100.7 a5,5 0 0 1 5,-5 Z"/>
+<text x="454.4" y="116" text-anchor="middle" dominant-baseline="central">唐代唯識</text>
 </g>
 <g class="nd era">
-<text x="390" y="162.0" text-anchor="middle" dominant-baseline="central">宋元以後衰微</text>
+<rect x="389.4" y="170.6" width="126" height="30" rx="15"/>
+<text x="452.4" y="185.6" text-anchor="middle" dominant-baseline="central">宋元以後衰微</text>
 </g>
 <g class="nd key">
-<rect x="338.2" y="210.0" width="103.6" height="56.0" rx="4"/>
-<text x="390" y="227.5" text-anchor="middle" dominant-baseline="central">楊仁山</text>
-<text x="390" y="248.5" text-anchor="middle" dominant-baseline="central">1837–1911</text>
+<rect x="392.3" y="243.6" width="120.2" height="65" rx="6"/>
+<text x="452.4" y="263.9" text-anchor="middle" dominant-baseline="central">楊仁山</text>
+<text x="452.4" y="288.3" text-anchor="middle" dominant-baseline="central">1837–1911</text>
 </g>
 <g class="nd key">
-<rect x="43.5" y="316.5" width="73.0" height="35.0" rx="4"/>
-<text x="80" y="334.0" text-anchor="middle" dominant-baseline="central">章太炎</text>
+<rect x="44.8" y="367.1" width="96" height="40.6" rx="6"/>
+<text x="92.8" y="387.4" text-anchor="middle" dominant-baseline="central">章太炎</text>
 </g>
 <g class="nd key">
-<rect x="226.0" y="316.5" width="88.0" height="35.0" rx="4"/>
-<text x="270" y="334.0" text-anchor="middle" dominant-baseline="central">歐陽竟無</text>
+<rect x="262.2" y="367.1" width="102.1" height="40.6" rx="6"/>
+<text x="313.2" y="387.4" text-anchor="middle" dominant-baseline="central">歐陽竟無</text>
 </g>
 <g class="nd key">
-<rect x="501.0" y="316.5" width="58.0" height="35.0" rx="4"/>
-<text x="530" y="334.0" text-anchor="middle" dominant-baseline="central">太虛</text>
+<rect x="566.8" y="367.1" width="96" height="40.6" rx="6"/>
+<text x="614.8" y="387.4" text-anchor="middle" dominant-baseline="central">太虛</text>
 </g>
 <g class="nd plain">
-<rect x="666.0" y="316.5" width="88.0" height="35.0" rx="4"/>
-<text x="710" y="334.0" text-anchor="middle" dominant-baseline="central">其他弟子</text>
+<rect x="772.6" y="367.1" width="102.1" height="40.6" rx="6"/>
+<path class="bar" d="M777.6,367.1 V407.7 a5,5 0 0 1 -5,-5 V372.1 a5,5 0 0 1 5,-5 Z"/>
+<text x="825.6" y="387.4" text-anchor="middle" dominant-baseline="central">其他弟子</text>
 </g>
 <g class="nd era">
-<text x="80" y="404.0" text-anchor="middle" dominant-baseline="central">近代哲學化</text>
+<rect x="37.8" y="451.3" width="110" height="30" rx="15"/>
+<text x="92.8" y="466.3" text-anchor="middle" dominant-baseline="central">近代哲學化</text>
 </g>
 <g class="nd plain">
-<rect x="218.5" y="386.5" width="103.0" height="35.0" rx="4"/>
-<text x="270" y="404.0" text-anchor="middle" dominant-baseline="central">支那內學院</text>
+<rect x="253.5" y="448.3" width="119.5" height="40.6" rx="6"/>
+<path class="bar" d="M258.5,448.3 V488.9 a5,5 0 0 1 -5,-5 V453.3 a5,5 0 0 1 5,-5 Z"/>
+<text x="315.2" y="468.6" text-anchor="middle" dominant-baseline="central">支那內學院</text>
 </g>
 <g class="nd plain">
-<rect x="478.5" y="386.5" width="103.0" height="35.0" rx="4"/>
-<text x="530" y="404.0" text-anchor="middle" dominant-baseline="central">武昌佛學院</text>
+<rect x="555.1" y="448.3" width="119.5" height="40.6" rx="6"/>
+<path class="bar" d="M560.1,448.3 V488.9 a5,5 0 0 1 -5,-5 V453.3 a5,5 0 0 1 5,-5 Z"/>
+<text x="616.8" y="468.6" text-anchor="middle" dominant-baseline="central">武昌佛學院</text>
 </g>
 <g class="nd key">
-<rect x="43.5" y="466.5" width="73.0" height="35.0" rx="4"/>
-<text x="80" y="484.0" text-anchor="middle" dominant-baseline="central">熊十力</text>
+<rect x="44.8" y="541.1" width="96" height="40.6" rx="6"/>
+<text x="92.8" y="561.4" text-anchor="middle" dominant-baseline="central">熊十力</text>
 </g>
 <g class="nd plain">
-<rect x="176.0" y="466.5" width="58.0" height="35.0" rx="4"/>
-<text x="205" y="484.0" text-anchor="middle" dominant-baseline="central">呂澂</text>
+<rect x="189.8" y="541.1" width="96" height="40.6" rx="6"/>
+<path class="bar" d="M194.8,541.1 V581.7 a5,5 0 0 1 -5,-5 V546.1 a5,5 0 0 1 5,-5 Z"/>
+<text x="239.8" y="561.4" text-anchor="middle" dominant-baseline="central">呂澂</text>
 </g>
 <g class="nd plain">
-<rect x="298.5" y="466.5" width="73.0" height="35.0" rx="4"/>
-<text x="335" y="484.0" text-anchor="middle" dominant-baseline="central">梅光羲</text>
+<rect x="340.6" y="541.1" width="96" height="40.6" rx="6"/>
+<path class="bar" d="M345.6,541.1 V581.7 a5,5 0 0 1 -5,-5 V546.1 a5,5 0 0 1 5,-5 Z"/>
+<text x="390.6" y="561.4" text-anchor="middle" dominant-baseline="central">梅光羲</text>
 </g>
 <g class="nd key">
-<rect x="441.0" y="466.5" width="58.0" height="35.0" rx="4"/>
-<text x="470" y="484.0" text-anchor="middle" dominant-baseline="central">印順</text>
+<rect x="497.2" y="541.1" width="96" height="40.6" rx="6"/>
+<text x="545.2" y="561.4" text-anchor="middle" dominant-baseline="central">印順</text>
 </g>
 <g class="nd plain">
-<rect x="558.5" y="466.5" width="73.0" height="35.0" rx="4"/>
-<text x="595" y="484.0" text-anchor="middle" dominant-baseline="central">法尊等</text>
+<rect x="642.2" y="541.1" width="96" height="40.6" rx="6"/>
+<path class="bar" d="M647.2,541.1 V581.7 a5,5 0 0 1 -5,-5 V546.1 a5,5 0 0 1 5,-5 Z"/>
+<text x="692.2" y="561.4" text-anchor="middle" dominant-baseline="central">法尊等</text>
 </g>
 <g class="nd plain">
-<rect x="21.0" y="536.5" width="118.0" height="35.0" rx="4"/>
-<text x="80" y="554.0" text-anchor="middle" dominant-baseline="central">《新唯識論》</text>
+<rect x="24.4" y="622.3" width="136.9" height="40.6" rx="6"/>
+<path class="bar" d="M29.4,622.3 V662.9 a5,5 0 0 1 -5,-5 V627.3 a5,5 0 0 1 5,-5 Z"/>
+<text x="94.8" y="642.6" text-anchor="middle" dominant-baseline="central">《新唯識論》</text>
 </g>
 <g class="nd plain">
-<rect x="381.0" y="536.5" width="178.0" height="35.0" rx="4"/>
-<text x="470" y="554.0" text-anchor="middle" dominant-baseline="central">中觀／阿含／人間佛教</text>
+<rect x="442" y="622.3" width="206.5" height="40.6" rx="6"/>
+<path class="bar" d="M447,622.3 V662.9 a5,5 0 0 1 -5,-5 V627.3 a5,5 0 0 1 5,-5 Z"/>
+<text x="547.2" y="642.6" text-anchor="middle" dominant-baseline="central">中觀／阿含／人間佛教</text>
 </g>
 <g class="nd plain">
-<rect x="21.0" y="606.5" width="118.0" height="35.0" rx="4"/>
-<text x="80" y="624.0" text-anchor="middle" dominant-baseline="central">現代中國哲學</text>
+<rect x="24.4" y="703.5" width="136.9" height="40.6" rx="6"/>
+<path class="bar" d="M29.4,703.5 V744.1 a5,5 0 0 1 -5,-5 V708.5 a5,5 0 0 1 5,-5 Z"/>
+<text x="94.8" y="723.8" text-anchor="middle" dominant-baseline="central">現代中國哲學</text>
 </g>
 </svg></div><figcaption>近代唯識復興人物關係圖</figcaption></figure>
 

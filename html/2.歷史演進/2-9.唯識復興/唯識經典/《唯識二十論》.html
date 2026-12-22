@@ -56,7 +56,6 @@
   .caveat{border-left:2px solid var(--rule);padding-left:14px;color:var(--muted);
     font-size:13.5px}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
-  .tscroll table{margin:0}
   .src{color:var(--muted);font-size:12.5px}
   a{color:var(--indigo)}
   dl.meta{margin:18px 0;border-top:1px solid var(--rule)}
@@ -67,6 +66,16 @@
   dl.meta dd{margin:0;font-size:14.5px}
   blockquote{border-left:3px solid var(--rule);margin:18px 0;padding:2px 0 2px 18px;
     color:var(--muted)}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -110,26 +119,33 @@
   <h2>二、全論的核心架構</h2>
   <p>《唯識二十論》的論證，可以整理成四個連續問題：</p>
   <div class="frame">
-<svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、全論的核心架構">
-<text x="40" y="26" font-size="11" fill="#685C45">二、全論的核心架構</text>
-<rect x="160" y="44" width="620" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="65" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">問題一：外境真的存在嗎？</text>
-<text x="470" y="82" font-size="9.5" fill="#3A3020" text-anchor="middle">我們看見物體，是否就能證明心外有獨立的物體？</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="160" y="116" width="620" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="137" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">問題二：沒有外境，經驗如何成立？</text>
-<text x="470" y="154" font-size="9.5" fill="#5A241A" text-anchor="middle">夢境、地獄、多人共同經驗，能否由識的作用解釋？</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="160" y="188" width="620" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="209" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">問題三：沒有外境，因果如何成立？</text>
-<text x="470" y="226" font-size="9.5" fill="#1C2538" text-anchor="middle">既然不承認獨立外境，為何仍有規律、苦樂與行為結果？</text>
-<line x1="470" y1="238" x2="470" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,254 L473.5,254 L470,260 Z" fill="#8A7A58"/>
-<rect x="160" y="260" width="620" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="281" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">問題四：唯識如何導向解脫？</text>
-<text x="470" y="298" font-size="9.5" fill="#1E3822" text-anchor="middle">認識能取與所取的虛妄分別，如何改變我們對世界的執著？</text>
+<svg viewBox="0 0 940 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、全論的核心架構">
+<text x="12" y="26" font-size="13" fill="#685C45">二、全論的核心架構</text>
+<path d="M40,67 L40,259" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,266 L45,257 L35,257 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,229 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="229" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">問題一：外境真的存在嗎？</text>
+<text x="399.9" y="72" font-size="14" fill="#3A3020">我們看見物體，是否就能證明心外有獨立的物體？</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">問題二：沒有外境，經驗如何成立？</text>
+<text x="399.9" y="126" font-size="14" fill="#3A3020">夢境、地獄、多人共同經驗，能否由識的作用解釋？</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="181" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">問題三：沒有外境，因果如何成立？</text>
+<text x="399.9" y="180" font-size="14" fill="#3A3020">既然不承認獨立外境，為何仍有規律、苦樂與行為結果？</text>
+<rect x="70" y="206" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,206 V252 H75 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="235" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">問題四：唯識如何導向解脫？</text>
+<text x="399.9" y="234" font-size="14" fill="#3A3020">認識能取與所取的虛妄分別，如何改變我們對世界的執著？</text>
 </svg>
 </div>
   <p class="caveat">這是一種<b>便於學習的概念整理，並非原論逐品逐段的章節劃分</b>。</p>
@@ -138,30 +154,36 @@
 <section>
   <h2>三、六個最重要的論證</h2>
   <div class="frame">
-<svg viewBox="0 0 940 564.75" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三、六個最重要的論證">
-<text x="40" y="26" font-size="11" fill="#685C45">三、六個最重要的論證</text>
-<rect x="40" y="44" width="860" height="59.125" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="66.375" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">1. 夢境論證：經驗不必然證明外境實有</text>
-<text x="470" y="87.375" font-size="11" fill="#3A3020" text-anchor="middle">經驗中出現對象，不等於已證明外境實有。</text>
-<rect x="40" y="117.125" width="860" height="78.125" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="139.5" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">2. 地獄論證：不同眾生如何經驗同一環境？</text>
-<text x="470" y="160.5" font-size="11" fill="#3A3020" text-anchor="middle">即使不承認心外獨立的物質實體，</text>
-<text x="470" y="179.5" font-size="11" fill="#3A3020" text-anchor="middle">眾生仍可能因相應的業力而產生相似的經驗。</text>
-<rect x="40" y="209.25" width="860" height="59.125" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="231.625" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">3. 多人共同經驗：唯識是否等於個人主觀唯心論？</text>
-<text x="470" y="252.625" font-size="11" fill="#5A241A" text-anchor="middle">每個人的心識活動雖有差異，卻不代表所有經驗都彼此孤立。</text>
-<rect x="40" y="282.375" width="860" height="97.125" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="304.75" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">4. 微小與極遠的對象：知覺如何形成？</text>
-<text x="470" y="325.75" font-size="11" fill="#5A241A" text-anchor="middle">我們實際經驗到什麼。</text>
-<text x="470" y="344.75" font-size="11" fill="#5A241A" text-anchor="middle">我們根據經驗，推論外在世界必定以什麼方式存在。</text>
-<text x="470" y="363.75" font-size="11" fill="#5A241A" text-anchor="middle">兩者並不是同一件事。</text>
-<rect x="40" y="393.5" width="860" height="59.125" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="415.875" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">5. 因果論證：沒有外境，為什麼仍有因果？</text>
-<text x="470" y="436.875" font-size="11" fill="#1C2538" text-anchor="middle">否定外境獨立實有，不等於否定經驗的因果規律。</text>
-<rect x="40" y="466.625" width="860" height="78.125" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="489" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">6. 能取與所取：唯識最深層的問題</text>
-<text x="470" y="510" font-size="11" fill="#1E3822" text-anchor="middle">「唯識無境」不只是關於外在物質的問題，</text>
-<text x="470" y="529" font-size="11" fill="#1E3822" text-anchor="middle">也是關於我們如何建構「我」與「世界」的問題。</text>
+<svg viewBox="0 0 940 544" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三、六個最重要的論證">
+<text x="12" y="26" font-size="13" fill="#685C45">三、六個最重要的論證</text>
+<rect x="10" y="44" width="920" height="60" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M16,44 V104 H15 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="32" y="69" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">1. 夢境論證：經驗不必然證明外境實有</text>
+<text x="32" y="91" font-size="14" fill="#3A3020">經驗中出現對象，不等於已證明外境實有。</text>
+<rect x="10" y="112" width="920" height="82" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M16,112 V194 H15 a5,5 0 0 1 -5,-5 V117 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="32" y="137" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">2. 地獄論證：不同眾生如何經驗同一環境？</text>
+<text x="32" y="159" font-size="14" fill="#3A3020">即使不承認心外獨立的物質實體，</text>
+<text x="32" y="181" font-size="14" fill="#3A3020">眾生仍可能因相應的業力而產生相似的經驗。</text>
+<rect x="10" y="202" width="920" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M16,202 V262 H15 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="32" y="227" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">3. 多人共同經驗：唯識是否等於個人主觀唯心論？</text>
+<text x="32" y="249" font-size="14" fill="#3A3020">每個人的心識活動雖有差異，卻不代表所有經驗都彼此孤立。</text>
+<rect x="10" y="270" width="920" height="104" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M16,270 V374 H15 a5,5 0 0 1 -5,-5 V275 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="32" y="295" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">4. 微小與極遠的對象：知覺如何形成？</text>
+<text x="32" y="317" font-size="14" fill="#3A3020">我們實際經驗到什麼。</text>
+<text x="32" y="339" font-size="14" fill="#3A3020">我們根據經驗，推論外在世界必定以什麼方式存在。</text>
+<text x="32" y="361" font-size="14" fill="#3A3020">兩者並不是同一件事。</text>
+<rect x="10" y="382" width="920" height="60" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M16,382 V442 H15 a5,5 0 0 1 -5,-5 V387 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="32" y="407" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">5. 因果論證：沒有外境，為什麼仍有因果？</text>
+<text x="32" y="429" font-size="14" fill="#3A3020">否定外境獨立實有，不等於否定經驗的因果規律。</text>
+<rect x="10" y="450" width="920" height="82" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M16,450 V532 H15 a5,5 0 0 1 -5,-5 V455 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="32" y="475" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">6. 能取與所取：唯識最深層的問題</text>
+<text x="32" y="497" font-size="14" fill="#3A3020">「唯識無境」不只是關於外在物質的問題，</text>
+<text x="32" y="519" font-size="14" fill="#3A3020">也是關於我們如何建構「我」與「世界」的問題。</text>
 </svg>
 </div>
 
@@ -231,21 +253,21 @@
 <section>
   <h2>五、《唯識二十論》與《唯識三十頌》的關係</h2>
   <div class="frame">
-<svg viewBox="0 0 940 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五、《唯識二十論》與《唯識三十頌》的關係">
-<text x="40" y="26" font-size="11" fill="#685C45">五、《唯識二十論》與《唯識三十頌》的關係</text>
-<rect x="240" y="44" width="460" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="65" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">二十論</text>
-<text x="470" y="82" font-size="9.5" fill="#3A3020" text-anchor="middle">以辯論證成唯識</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="240" y="116" width="460" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="137" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">三十頌</text>
-<text x="470" y="154" font-size="9.5" fill="#5A241A" text-anchor="middle">以偈頌組織唯識理論</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="240" y="188" width="460" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="209" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">成唯識論</text>
-<text x="470" y="226" font-size="9.5" fill="#1C2538" text-anchor="middle">展開系統性注釋與教義論證</text>
+<svg viewBox="0 0 940 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五、《唯識二十論》與《唯識三十頌》的關係">
+<text x="12" y="26" font-size="13" fill="#685C45">五、《唯識二十論》與《唯識三十頌》的關係</text>
+<path d="M309,75 L330,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M337,75 L328,80 L328,70 Z" fill="#8A7A58"/>
+<path d="M603,75 L624,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M631,75 L622,80 L622,70 Z" fill="#8A7A58"/>
+<rect x="46" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M52,44 V106 H51 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="179" y="71.7" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">二十論</text>
+<text x="179" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">以辯論證成唯識</text>
+<rect x="340" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M346,44 V106 H345 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="473" y="71.7" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三十頌</text>
+<text x="473" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">以偈頌組織唯識理論</text>
+<rect x="634" y="44" width="260" height="62" rx="8" fill="#2E3E62"/>
+<text x="764" y="71.7" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成唯識論</text>
+<text x="764" y="90.9" font-size="13" fill="#FBF6EA" text-anchor="middle">展開系統性注釋與教義論證</text>
 </svg>
 </div>
   <h3>二十論｜以辯論證成唯識</h3>
@@ -260,26 +282,33 @@
   <h2>六、建議的閱讀順序</h2>
   <p>如果你的目標是深入研究唯識學，而不只是了解概念，我建議按以下順序閱讀：</p>
   <div class="frame">
-<svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六、建議的閱讀順序">
-<text x="40" y="26" font-size="11" fill="#685C45">六、建議的閱讀順序</text>
-<rect x="160" y="44" width="620" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="65" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">先讀《唯識二十論》</text>
-<text x="470" y="82" font-size="9.5" fill="#3A3020" text-anchor="middle">理解為什麼唯識學要質疑外境實有。</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="160" y="116" width="620" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="137" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">再讀《唯識三十頌》</text>
-<text x="470" y="154" font-size="9.5" fill="#5A241A" text-anchor="middle">掌握八識、三性、三能變與轉依。</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="160" y="188" width="620" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="209" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">接著讀《成唯識論》</text>
-<text x="470" y="226" font-size="9.5" fill="#1C2538" text-anchor="middle">理解印度唯識思想如何經由玄奘及唐代注疏發展成較完整的理論體系。</text>
-<line x1="470" y1="238" x2="470" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,254 L473.5,254 L470,260 Z" fill="#8A7A58"/>
-<rect x="160" y="260" width="620" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="281" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">最後進行專題比較</text>
-<text x="470" y="298" font-size="9.5" fill="#1E3822" text-anchor="middle">將唯識與中觀、現象學及現代心靈哲學對照，分辨相似問題與不同答案。</text>
+<svg viewBox="0 0 940 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六、建議的閱讀順序">
+<text x="12" y="26" font-size="13" fill="#685C45">六、建議的閱讀順序</text>
+<path d="M40,67 L40,259" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,266 L45,257 L35,257 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,229 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="229" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">先讀《唯識二十論》</text>
+<text x="281" y="72" font-size="14" fill="#3A3020">理解為什麼唯識學要質疑外境實有。</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">再讀《唯識三十頌》</text>
+<text x="281" y="126" font-size="14" fill="#3A3020">掌握八識、三性、三能變與轉依。</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="181" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">接著讀《成唯識論》</text>
+<text x="281" y="180" font-size="14" fill="#3A3020">理解印度唯識思想如何經由玄奘及唐代注疏發展成較完整的理論體系。</text>
+<rect x="70" y="206" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,206 V252 H75 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="235" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">最後進行專題比較</text>
+<text x="281" y="234" font-size="14" fill="#3A3020">將唯識與中觀、現象學及現代心靈哲學對照，分辨相似問題與不同答案。</text>
 </svg>
 </div>
   <p class="chainline">最值得反覆思考的問題是：<b>我們究竟是先有一個完全獨立的世界，再由心識如實地複製它；還是我們所認識的世界，始終是透過心識的條件、結構與活動而呈現？</b></p>

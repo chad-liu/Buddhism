@@ -56,7 +56,16 @@
   .caveat{border-left:2px solid var(--rule);padding-left:14px;color:var(--muted);
     font-size:13.5px}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
-  .tscroll table{margin:0}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -79,16 +88,17 @@
 <section>
   <h2>開場：兩件要先分開的事</h2>
   <div class="frame">
-<svg viewBox="0 0 940 141.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="要理解這段發展，首先要區分兩件事">
-<text x="40" y="26" font-size="11" fill="#685C45">要理解這段發展，首先要區分兩件事</text>
-<rect x="40" y="44" width="418" height="77.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="249" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">唯識學的弘揚與修學</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">透過寺院、佛學院、佛學班與講經活動</text>
-<text x="54" y="104.75" font-size="11.5" fill="#3A3020">傳承唯識教理。</text>
-<rect x="482" y="44" width="418" height="77.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="691" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">唯識學的學術研究</text>
-<text x="496" y="87.75" font-size="11.5" fill="#1C2538">以經論原文、翻譯史、思想史、梵文及哲學分析，</text>
-<text x="496" y="104.75" font-size="11.5" fill="#1C2538">研究瑜伽行派與漢傳法相唯識。</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="要理解這段發展，首先要區分兩件事">
+<text x="12" y="26" font-size="13" fill="#685C45">要理解這段發展，首先要區分兩件事</text>
+<rect x="9.9" y="44" width="447.3" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="233.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">唯識學的弘揚與修學</text>
+<text x="233.5" y="119" font-size="14" fill="#3A3020" text-anchor="middle">透過寺院、佛學院、佛學班與講經活動傳承唯識教理。</text>
+<rect x="482.8" y="44" width="447.3" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="706.5" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">唯識學的學術研究</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">以經論原文、翻譯史、思想史、梵文及哲學分析，研究瑜伽行派與</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">漢傳法相唯識。</text>
 </svg>
 </div>
   <p class="caveat">兩者彼此相關，但<b>研究目的、方法與成果形式並不完全相同</b>。這一頁談的主要是後者。</p>
@@ -97,30 +107,37 @@
 <section>
   <h2>一、台灣唯識學研究的發展階段</h2>
   <div class="frame">
-<svg viewBox="0 0 940 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一、台灣唯識學研究的發展階段">
-<text x="40" y="26" font-size="11" fill="#685C45">一、台灣唯識學研究的發展階段</text>
-<rect x="300" y="44" width="420" height="48" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="510" y="72.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第一階段：中國佛教學術傳統移入台灣</text>
-<text x="280" y="64" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">1940–50 年代</text>
-<text x="280" y="80" font-size="10" fill="#685C45" text-anchor="end">傳承建立</text>
-<line x1="510" y1="92" x2="510" y2="112" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M506.5,106 L513.5,106 L510,112 Z" fill="#8A7A58"/>
-<rect x="300" y="112" width="420" height="48" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="510" y="140.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第二階段：佛學教育與專題研究逐漸深化</text>
-<text x="280" y="132" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">1960–80 年代</text>
-<text x="280" y="148" font-size="10" fill="#685C45" text-anchor="end">教育發展</text>
-<line x1="510" y1="160" x2="510" y2="180" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M506.5,174 L513.5,174 L510,180 Z" fill="#8A7A58"/>
-<rect x="300" y="180" width="420" height="48" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="510" y="208.5" font-size="12" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第三階段：大學佛學研究逐漸制度化</text>
-<text x="280" y="200" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">1990 年代</text>
-<text x="280" y="216" font-size="10" fill="#685C45" text-anchor="end">學術制度化</text>
-<line x1="510" y1="228" x2="510" y2="248" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M506.5,242 L513.5,242 L510,248 Z" fill="#8A7A58"/>
-<rect x="300" y="248" width="420" height="48" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="510" y="276.5" font-size="12" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第四階段：原典研究與專題化發展</text>
-<text x="280" y="268" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">2000 年代至今</text>
-<text x="280" y="284" font-size="10" fill="#685C45" text-anchor="end">多元深化</text>
+<svg viewBox="0 0 940 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一、台灣唯識學研究的發展階段">
+<text x="12" y="26" font-size="13" fill="#685C45">一、台灣唯識學研究的發展階段</text>
+<path d="M200,67 L200,259" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M200,266 L205,257 L195,257 Z" fill="#8A7A58"/>
+<path d="M200,67 H230" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="200" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="66" font-size="16" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">1940–50 年代</text>
+<text x="178" y="84" font-size="13" fill="#3A3020" text-anchor="end">傳承建立</text>
+<path d="M200,121 H230" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="200" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="120" font-size="16" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">1960–80 年代</text>
+<text x="178" y="138" font-size="13" fill="#3A3020" text-anchor="end">教育發展</text>
+<path d="M200,175 H230" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="200" cy="175" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="174" font-size="16" fill="#2E3E62" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">1990 年代</text>
+<text x="178" y="192" font-size="13" fill="#3A3020" text-anchor="end">學術制度化</text>
+<path d="M200,229 H230" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="200" cy="229" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="228" font-size="16" fill="#3E5C4E" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">2000 年代至今</text>
+<text x="178" y="246" font-size="13" fill="#3A3020" text-anchor="end">多元深化</text>
+<rect x="230" y="44" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M236,44 V90 H235 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="252" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">第一階段：中國佛教學術傳統移入台灣</text>
+<rect x="230" y="98" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M236,98 V144 H235 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="252" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">第二階段：佛學教育與專題研究逐漸深化</text>
+<rect x="230" y="152" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M236,152 V198 H235 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="252" y="181" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">第三階段：大學佛學研究逐漸制度化</text>
+<rect x="230" y="206" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M236,206 V252 H235 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="252" y="235" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">第四階段：原典研究與專題化發展</text>
 </svg>
 </div>
   <h3>1940–50 年代　傳承建立｜第一階段：中國佛教學術傳統移入台灣</h3>
@@ -141,17 +158,20 @@
   <h2>二、台灣唯識學研究的重要人物與思想路線</h2>
   <p><b>台灣唯識學研究並非只有一條傳承。</b>若從思想史的角度觀察，可以分成三種相互交涉的路線：以印順法師為代表的佛教史與思想批判、承接玄奘系統的法相唯識研究，以及以現代文獻學與哲學分析為主的學術研究。</p>
   <div class="frame">
-<svg viewBox="0 0 940 269.375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、台灣唯識學研究的重要人物與思想路線">
-<text x="40" y="26" font-size="11" fill="#685C45">二、台灣唯識學研究的重要人物與思想路線</text>
-<rect x="40" y="44" width="860" height="59.125" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="66.375" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">印順法師（1906–2005）</text>
-<text x="470" y="87.375" font-size="11" fill="#3A3020" text-anchor="middle">路線：印度佛教史、唯識思想的歷史定位</text>
-<rect x="40" y="117.125" width="860" height="59.125" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="139.5" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">陳一標</text>
-<text x="470" y="160.5" font-size="11" fill="#5A241A" text-anchor="middle">路線：印度瑜伽行派、梵文與唯識哲學</text>
-<rect x="40" y="190.25" width="860" height="59.125" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="212.625" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">台灣佛教哲學與文獻研究群體</text>
-<text x="470" y="233.625" font-size="11" fill="#1C2538" text-anchor="middle">路線：經論考證、概念分析、東亞比較</text>
+<svg viewBox="0 0 940 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、台灣唯識學研究的重要人物與思想路線">
+<text x="12" y="26" font-size="13" fill="#685C45">二、台灣唯識學研究的重要人物與思想路線</text>
+<rect x="10" y="44" width="920" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M16,44 V90 H15 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="32" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">印順法師（1906–2005）</text>
+<text x="288.9" y="72" font-size="14" fill="#3A3020">路線：印度佛教史、唯識思想的歷史定位</text>
+<rect x="10" y="98" width="920" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M16,98 V144 H15 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="32" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">陳一標</text>
+<text x="288.9" y="126" font-size="14" fill="#3A3020">路線：印度瑜伽行派、梵文與唯識哲學</text>
+<rect x="10" y="152" width="920" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M16,152 V198 H15 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="32" y="181" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">台灣佛教哲學與文獻研究群體</text>
+<text x="288.9" y="180" font-size="14" fill="#3A3020">路線：經論考證、概念分析、東亞比較</text>
 </svg>
 </div>
   <h3>1. 印順法師（1906–2005）</h3>
@@ -170,25 +190,27 @@
   <h2>三、台灣唯識學研究的主要學術機構</h2>
   <p>以下是可以優先追蹤的研究資源。<b>它們的定位並不相同，也不是每個機構都以唯識學為唯一研究方向。</b></p>
   <div class="frame">
-<svg viewBox="0 0 940 175.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三、台灣唯識學研究的主要學術機構">
-<text x="40" y="26" font-size="11" fill="#685C45">三、台灣唯識學研究的主要學術機構</text>
-<rect x="40" y="44" width="270.667" height="111.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="175.333" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">國立台灣大學佛學研究中心</text>
-<text x="54" y="87.75" font-size="11.5" fill="#5A241A">以佛教學術研究與期刊出版為重要工作。</text>
-<text x="54" y="104.75" font-size="11.5" fill="#5A241A">《臺大佛學研究》收錄佛教哲學、</text>
-<text x="54" y="121.75" font-size="11.5" fill="#5A241A">歷史、文獻及其他相關領域的研究，</text>
-<text x="54" y="138.75" font-size="11.5" fill="#5A241A">適合尋找唯識學的專題論文。</text>
-<rect x="334.667" y="44" width="270.667" height="111.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">佛光大學佛教學院／佛教學系</text>
-<text x="348.667" y="87.75" font-size="11.5" fill="#3A3020">有佛教思想、印度佛教及唯識思想等</text>
-<text x="348.667" y="104.75" font-size="11.5" fill="#3A3020">研究與教學資源。可從教師研究專長</text>
-<text x="348.667" y="121.75" font-size="11.5" fill="#3A3020">與著作目錄追蹤相關論文，例如</text>
-<text x="348.667" y="138.75" font-size="11.5" fill="#3A3020">陳一標的唯識思想專題研究。</text>
-<rect x="629.333" y="44" width="270.667" height="111.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="764.667" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">法鼓文理學院</text>
-<text x="643.333" y="87.75" font-size="11.5" fill="#1C2538">可從佛教思想、印度佛教史、</text>
-<text x="643.333" y="104.75" font-size="11.5" fill="#1C2538">佛教哲學及相關學術活動</text>
-<text x="643.333" y="121.75" font-size="11.5" fill="#1C2538">追蹤唯識研究。</text>
+<svg viewBox="0 0 940 204" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三、台灣唯識學研究的主要學術機構">
+<text x="12" y="26" font-size="13" fill="#685C45">三、台灣唯識學研究的主要學術機構</text>
+<rect x="9.9" y="44" width="289.6" height="148" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">國立台灣大學佛學研究中心</text>
+<text x="25.9" y="107.5" font-size="14" fill="#3A3020">以佛教學術研究與期刊出版為重要工作。</text>
+<text x="25.9" y="130.5" font-size="14" fill="#3A3020">《臺大佛學研究》收錄佛教哲學、歷史、</text>
+<text x="25.9" y="153.5" font-size="14" fill="#3A3020">文獻及其他相關領域的研究，適合尋找唯</text>
+<text x="25.9" y="176.5" font-size="14" fill="#3A3020">識學的專題論文。</text>
+<rect x="325.2" y="44" width="289.6" height="148" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛光大學佛教學院／佛教學系</text>
+<text x="341.2" y="107.5" font-size="14" fill="#3A3020">有佛教思想、印度佛教及唯識思想等研究</text>
+<text x="341.2" y="130.5" font-size="14" fill="#3A3020">與教學資源。可從教師研究專長與著作目</text>
+<text x="341.2" y="153.5" font-size="14" fill="#3A3020">錄追蹤相關論文，例如陳一標的唯識思想</text>
+<text x="341.2" y="176.5" font-size="14" fill="#3A3020">專題研究。</text>
+<rect x="640.5" y="44" width="289.6" height="148" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法鼓文理學院</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">可從佛教思想、印度佛教史、佛教哲學及</text>
+<text x="656.5" y="153.5" font-size="14" fill="#3A3020">相關學術活動追蹤唯識研究。</text>
 </svg>
 </div>
   <p class="caveat">選擇研究資源時，<b>建議直接檢索教師專長、論文題名與學位論文，而不是將整個機構視為專門的唯識研究中心。</b></p>
@@ -231,22 +253,22 @@
 <section>
   <h2>六、如果要深入研究，建議怎麼讀？</h2>
   <div class="frame">
-<svg viewBox="0 0 940 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六、如果要深入研究，建議怎麼讀？">
-<text x="40" y="26" font-size="11" fill="#685C45">六、如果要深入研究，建議怎麼讀？</text>
-<rect x="260" y="44" width="420" height="38" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="67.5" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">先建立唯識基本概念</text>
-<line x1="470" y1="82" x2="470" y2="104" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,98 L473.5,98 L470,104 Z" fill="#8A7A58"/>
-<rect x="260" y="104" width="420" height="38" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="127.5" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">閱讀玄奘系核心論典</text>
-<line x1="470" y1="142" x2="470" y2="164" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,158 L473.5,158 L470,164 Z" fill="#8A7A58"/>
-<rect x="260" y="164" width="420" height="38" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="187.5" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">加入印度佛教史的視角</text>
-<line x1="470" y1="202" x2="470" y2="224" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,218 L473.5,218 L470,224 Z" fill="#8A7A58"/>
-<rect x="260" y="224" width="420" height="38" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="247.5" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">追蹤台灣當代學術論文</text>
+<svg viewBox="0 0 940 106" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六、如果要深入研究，建議怎麼讀？">
+<text x="12" y="26" font-size="13" fill="#685C45">六、如果要深入研究，建議怎麼讀？</text>
+<path d="M217.5,69 L238.5,69" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M245.5,69 L236.5,74 L236.5,64 Z" fill="#8A7A58"/>
+<path d="M456,69 L477,69" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M484,69 L475,74 L475,64 Z" fill="#8A7A58"/>
+<path d="M694.5,69 L715.5,69" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M722.5,69 L713.5,74 L713.5,64 Z" fill="#8A7A58"/>
+<rect x="10" y="44" width="204.5" height="50" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M16,44 V94 H15 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="115.2" y="74.9" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">先建立唯識基本概念</text>
+<rect x="248.5" y="44" width="204.5" height="50" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M254.5,44 V94 H253.5 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="353.8" y="74.9" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">閱讀玄奘系核心論典</text>
+<rect x="487" y="44" width="204.5" height="50" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M493,44 V94 H492 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="592.2" y="74.9" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">加入印度佛教史的視角</text>
+<rect x="725.5" y="44" width="204.5" height="50" rx="8" fill="#3E5C4E"/>
+<text x="827.8" y="74.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">追蹤台灣當代學術論文</text>
 </svg>
 </div>
   <h3>1　先建立唯識基本概念</h3>
@@ -264,20 +286,22 @@
   <p>台灣的唯識學研究，從戰後佛教思想傳承與印順法師的佛教史研究，逐步發展到大學佛學研究制度、原典考證與專題化的哲學分析。<b>它並非單純復興某一古代宗派</b>，而是持續探討印度瑜伽行派、玄奘系法相唯識與其他大乘思想之間的關係。</p>
   <p>若要掌握台灣唯識學研究的特色，可以先記住三條主線：</p>
   <div class="frame">
-<svg viewBox="0 0 940 141.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三條主線">
-<text x="40" y="26" font-size="11" fill="#685C45">三條主線</text>
-<rect x="40" y="44" width="270.667" height="77.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="175.333" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">思想史路線</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">印順法師對唯識學在</text>
-<text x="54" y="104.75" font-size="11.5" fill="#3A3020">印度佛教史中的定位。</text>
-<rect x="334.667" y="44" width="270.667" height="77.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">法相義理路線</text>
-<text x="348.667" y="87.75" font-size="11.5" fill="#5A241A">以玄奘系經論為核心，分析八識、</text>
-<text x="348.667" y="104.75" font-size="11.5" fill="#5A241A">三性、種子與轉依。</text>
-<rect x="629.333" y="44" width="270.667" height="77.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="764.667" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">現代學術路線</text>
-<text x="643.333" y="87.75" font-size="11.5" fill="#1C2538">透過梵文、文獻比較、概念分析及</text>
-<text x="643.333" y="104.75" font-size="11.5" fill="#1C2538">學術論文，重新研究唯識思想。</text>
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三條主線">
+<text x="12" y="26" font-size="13" fill="#685C45">三條主線</text>
+<rect x="9.9" y="44" width="289.6" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">思想史路線</text>
+<text x="154.7" y="119" font-size="13.5" fill="#3A3020" text-anchor="middle">印順法師對唯識學在印度佛教史中的定位。</text>
+<rect x="325.2" y="44" width="289.6" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法相義理路線</text>
+<text x="341.2" y="107.5" font-size="14" fill="#3A3020">以玄奘系經論為核心，分析八識、三性、</text>
+<text x="341.2" y="130.5" font-size="14" fill="#3A3020">種子與轉依。</text>
+<rect x="640.5" y="44" width="289.6" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">現代學術路線</text>
+<text x="656.5" y="107.5" font-size="14" fill="#3A3020">透過梵文、文獻比較、概念分析及學術論</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">文，重新研究唯識思想。</text>
 </svg>
 </div>
   <p class="chainline">三條路線交互參照，才能比較完整地理解台灣唯識學研究的歷史與現況。</p>

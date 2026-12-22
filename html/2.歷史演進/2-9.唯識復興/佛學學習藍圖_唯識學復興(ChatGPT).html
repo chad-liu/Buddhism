@@ -8,8 +8,8 @@
 :root{
   --bg:#f6f2e9; --ink:#29251f; --muted:#6f675d;
   --line:#9d907d; --panel:#fffdf8; --accent:#8b5e34;
-  --indian:#b56b45; --chinese:#6d7d5c; --modern:#657b9b;
-  --philosophy:#866b93; --study:#7b776e;
+  --indian:#96502e; --chinese:#4f6040; --modern:#465f82;
+  --philosophy:#6c4f7a; --study:#625b52;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
@@ -28,16 +28,19 @@ main{padding:18px 24px 36px}
 svg{width:100%;height:auto;display:block;background:linear-gradient(180deg,#faf7ef,#f3eee3);border:1px solid #d9d0c3;border-radius:16px;box-shadow:0 5px 22px #0000000c}
 svg text{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
 .node{cursor:pointer}
-.node rect,.node circle{stroke-width:1.6;transition:.15s}
-.node:hover rect,.node:hover circle{filter:brightness(1.04);stroke:#51473c;stroke-width:2.5}
+.node rect{fill:#fffdf8;stroke:var(--c);stroke-opacity:.55;stroke-width:1.4;transition:.15s}
+.node .bar{fill:var(--c)}
+.node.indian{--c:var(--indian)} .node.chinese{--c:var(--chinese)} .node.modern{--c:var(--modern)} .node.philosophy{--c:var(--philosophy)} .node.study{--c:var(--study)}
+.band{fill:#f0eadd} .tag{fill:#5b4c3b}
+.node:hover rect{stroke-opacity:1;stroke-width:2.6}
 .node text{pointer-events:none}
-.small{font-size:12px;fill:#625b52}
-.year{font-size:13px;font-weight:700;fill:#6f6252}
-.title{font-size:15px;font-weight:700}
-.detail{font-size:12px;fill:#6b6258}
+.small{font-size:14.5px;fill:#5d554c}
+.title{font-size:19px;font-weight:700;fill:var(--c)}
+.detail{font-size:15px;fill:#4d463d}
 .connector{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .connector.dashed{stroke-dasharray:6 5}
-.period{font-size:13px;font-weight:700;fill:#7a6e60;letter-spacing:.08em}
+.period{font-size:16px;fill:#f3eadb}
+.period.first{font-size:19px;font-weight:700;fill:#fffaf0;letter-spacing:.06em}
 #backdrop{position:fixed;inset:0;background:#241d1599;display:none;z-index:10}
 #modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 32px));max-height:82vh;overflow:auto;background:var(--panel);border-radius:18px;box-shadow:0 20px 70px #0008;display:none;z-index:11;padding:25px}
 #modal h2{margin:0 36px 5px 0;font-size:23px}
@@ -72,166 +75,187 @@ footer{text-align:center;color:#8a8177;font-size:12px;padding:12px 0 24px}
 </div>
 
 <div class="wrap">
-<svg id="map" viewBox="0 0 1500 930" role="img" aria-label="近現代佛學唯識復興學習藍圖">
-  <!-- period bands -->
-  <rect x="25" y="25" width="1450" height="100" rx="15" fill="#eee7da"/>
-  <rect x="25" y="140" width="1450" height="155" rx="15" fill="#f1ece2"/>
-  <rect x="25" y="310" width="1450" height="155" rx="15" fill="#eee9df"/>
-  <rect x="25" y="480" width="1450" height="155" rx="15" fill="#f0ebe2"/>
-  <rect x="25" y="650" width="1450" height="255" rx="15" fill="#ebe6dc"/>
-
-  <text x="48" y="55" class="period">古典源流｜唐代</text>
-  <text x="48" y="170" class="period">第一階段｜清末：文獻復興</text>
-  <text x="48" y="340" class="period">第二階段｜民初：唯識復興與學院化</text>
-  <text x="48" y="510" class="period">第三階段｜1920–1940：思想分流</text>
-  <text x="48" y="680" class="period">第四階段｜1949後至今：傳承、重估與全球學術化</text>
-
-  <!-- main connectors -->
-  <path class="connector" d="M210 92 C210 135 210 145 210 185"/>
-  <path class="connector" d="M340 222 C430 222 475 222 550 222"/>
-  <path class="connector" d="M690 222 C770 222 810 222 890 222"/>
-  <path class="connector" d="M1030 222 C1120 222 1160 222 1240 222"/>
-  <path class="connector" d="M1240 260 C1240 325 1240 350 1240 385"/>
-  <path class="connector" d="M890 260 C890 320 890 345 890 385"/>
-  <path class="connector" d="M550 260 C550 325 550 345 550 385"/>
-  <path class="connector" d="M550 460 C550 505 430 520 350 555"/>
-  <path class="connector" d="M690 460 C760 505 790 520 850 555"/>
-  <path class="connector" d="M890 460 C1000 510 1070 525 1130 555"/>
-  <path class="connector" d="M1240 460 C1240 520 1240 535 1240 555"/>
-  <path class="connector" d="M350 635 C350 690 350 705 350 745"/>
-  <path class="connector" d="M850 635 C850 690 850 705 850 745"/>
-  <path class="connector" d="M1130 635 C1130 690 1130 705 1130 745"/>
-  <path class="connector" d="M1240 635 C1240 690 1240 705 1240 745"/>
-  <path class="connector dashed" d="M350 805 C500 850 690 850 850 805"/>
-  <path class="connector dashed" d="M850 805 C950 850 1050 850 1130 805"/>
-
-  <!-- Classical -->
-  <g class="node" data-type="text" data-key="xuanzang" transform="translate(120,62)">
-    <rect width="180" height="60" rx="12" fill="#d9c1ad"/>
-    <text x="90" y="25" text-anchor="middle" class="title">玄奘</text>
-    <text x="90" y="46" text-anchor="middle" class="detail">602–664｜瑜伽行派漢傳化</text>
+<svg id="map" viewBox="0 0 1500 928" role="img" aria-label="近現代佛學唯識復興學習藍圖">
+  <rect x="25" y="25" width="1450" height="126" rx="14" class="band"/>
+  <path d="M213,25 H39 a14,14 0 0 0 -14,14 V137 a14,14 0 0 0 14,14 H213 Z" class="tag"/>
+  <text x="119" y="81" text-anchor="middle" class="period first">古典源流</text>
+  <text x="119" y="107" text-anchor="middle" class="period">唐代</text>
+  <rect x="25" y="191" width="1450" height="126" rx="14" class="band"/>
+  <path d="M213,191 H39 a14,14 0 0 0 -14,14 V303 a14,14 0 0 0 14,14 H213 Z" class="tag"/>
+  <text x="119" y="234" text-anchor="middle" class="period first">第一階段</text>
+  <text x="119" y="260" text-anchor="middle" class="period">清末：</text>
+  <text x="119" y="286" text-anchor="middle" class="period">文獻復興</text>
+  <rect x="25" y="357" width="1450" height="126" rx="14" class="band"/>
+  <path d="M213,357 H39 a14,14 0 0 0 -14,14 V469 a14,14 0 0 0 14,14 H213 Z" class="tag"/>
+  <text x="119" y="400" text-anchor="middle" class="period first">第二階段</text>
+  <text x="119" y="426" text-anchor="middle" class="period">民初：</text>
+  <text x="119" y="452" text-anchor="middle" class="period">唯識復興與學院化</text>
+  <rect x="25" y="523" width="1450" height="126" rx="14" class="band"/>
+  <path d="M213,523 H39 a14,14 0 0 0 -14,14 V635 a14,14 0 0 0 14,14 H213 Z" class="tag"/>
+  <text x="119" y="566" text-anchor="middle" class="period first">第三階段</text>
+  <text x="119" y="592" text-anchor="middle" class="period">1920–1940：</text>
+  <text x="119" y="618" text-anchor="middle" class="period">思想分流</text>
+  <rect x="25" y="689" width="1450" height="214" rx="14" class="band"/>
+  <path d="M213,689 H39 a14,14 0 0 0 -14,14 V889 a14,14 0 0 0 14,14 H213 Z" class="tag"/>
+  <text x="119" y="763" text-anchor="middle" class="period first">第四階段</text>
+  <text x="119" y="789" text-anchor="middle" class="period">1949後至今：</text>
+  <text x="119" y="815" text-anchor="middle" class="period">傳承、重估與</text>
+  <text x="119" y="841" text-anchor="middle" class="period">全球學術化</text>
+  <path class="connector" d="M480 88 H508"/>
+  <path class="connector" d="M339 135 V207"/>
+  <path class="connector" d="M428 254 H456"/>
+  <path class="connector" d="M634 254 H662"/>
+  <path class="connector" d="M840 254 H868"/>
+  <path class="connector" d="M1046 254 H1074"/>
+  <path class="connector" d="M1252 254 H1280"/>
+  <path class="connector" d="M751 301 V373"/>
+  <path class="connector" d="M957 301 V373"/>
+  <path class="connector" d="M1369 301 V373"/>
+  <path class="connector" d="M751 467 V493 Q751 503 741 503 H555 Q545 503 545 513 V539"/>
+  <path class="connector" d="M751 467 V539"/>
+  <path class="connector" d="M957 467 V539"/>
+  <path class="connector" d="M1369 467 V539"/>
+  <path class="connector" d="M545 633 V705"/>
+  <path class="connector" d="M751 633 V705"/>
+  <path class="connector" d="M957 633 V659 Q957 669 967 669 H1153 Q1163 669 1163 679 V705"/>
+  <path class="connector" d="M1369 633 V659 Q1369 669 1359 669 H1173 Q1163 669 1163 679 V705"/>
+  <path class="connector dashed" d="M634 752 H662"/>
+  <path class="connector dashed" d="M840 752 H1074"/>
+  <g class="node indian" data-type="text" data-key="xuanzang" transform="translate(250,41)">
+    <rect width="230" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="119" y="40" text-anchor="middle" class="title">玄奘</text>
+    <text x="119" y="66" text-anchor="middle" class="detail">602–664｜瑜伽行派漢傳化</text>
   </g>
-  <g class="node" data-type="text" data-key="kuiji" transform="translate(320,62)">
-    <rect width="180" height="60" rx="12" fill="#d9c1ad"/>
-    <text x="90" y="25" text-anchor="middle" class="title">窺基</text>
-    <text x="90" y="46" text-anchor="middle" class="detail">632–682｜法相宗系統化</text>
+  <g class="node indian" data-type="text" data-key="kuiji" transform="translate(508,41)">
+    <rect width="230" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="119" y="40" text-anchor="middle" class="title">窺基</text>
+    <text x="119" y="66" text-anchor="middle" class="detail">632–682｜法相宗系統化</text>
   </g>
-  <path class="connector" d="M300 92 L320 92"/>
-
-  <!-- Qing revival -->
-  <g class="node" data-type="person" data-key="yang" transform="translate(130,190)">
-    <rect width="160" height="70" rx="13" fill="#c8d2bf"/>
-    <text x="80" y="27" text-anchor="middle" class="title">楊仁山</text>
-    <text x="80" y="49" text-anchor="middle" class="detail">1837–1911</text>
-    <text x="80" y="64" text-anchor="middle" class="small">金陵刻經處</text>
+  <g class="node chinese" data-type="person" data-key="yang" transform="translate(250,207)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">楊仁山</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">1837–1911</text>
+    <text x="93" y="80" text-anchor="middle" class="small">金陵刻經處</text>
   </g>
-  <g class="node" data-type="person" data-key="zhang" transform="translate(400,190)">
-    <rect width="150" height="70" rx="13" fill="#d3c5d8"/>
-    <text x="75" y="27" text-anchor="middle" class="title">章太炎</text>
-    <text x="75" y="49" text-anchor="middle" class="detail">1869–1936</text>
-    <text x="75" y="64" text-anchor="middle" class="small">唯識與近代思想</text>
+  <g class="node philosophy" data-type="person" data-key="zhang" transform="translate(456,207)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">章太炎</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">1869–1936</text>
+    <text x="93" y="80" text-anchor="middle" class="small">唯識與近代思想</text>
   </g>
-  <g class="node" data-type="person" data-key="ouyang" transform="translate(550,190)">
-    <rect width="140" height="70" rx="13" fill="#aebed2"/>
-    <text x="70" y="27" text-anchor="middle" class="title">歐陽竟無</text>
-    <text x="70" y="49" text-anchor="middle" class="detail">1871–1943</text>
-    <text x="70" y="64" text-anchor="middle" class="small">唯識復興核心</text>
+  <g class="node modern" data-type="person" data-key="ouyang" transform="translate(662,207)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">歐陽竟無</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">1871–1943</text>
+    <text x="93" y="80" text-anchor="middle" class="small">唯識復興核心</text>
   </g>
-  <g class="node" data-type="person" data-key="han" transform="translate(890,190)">
-    <rect width="140" height="70" rx="13" fill="#aebed2"/>
-    <text x="70" y="27" text-anchor="middle" class="title">韓清淨</text>
-    <text x="70" y="49" text-anchor="middle" class="detail">1884–1949</text>
-    <text x="70" y="64" text-anchor="middle" class="small">三時學會</text>
+  <g class="node modern" data-type="person" data-key="han" transform="translate(868,207)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">韓清淨</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">1884–1949</text>
+    <text x="93" y="80" text-anchor="middle" class="small">三時學會</text>
   </g>
-  <g class="node" data-type="school" data-key="sanzhi" transform="translate(1030,190)">
-    <rect width="150" height="70" rx="13" fill="#b9c5d5"/>
-    <text x="75" y="27" text-anchor="middle" class="title">三時學會</text>
-    <text x="75" y="49" text-anchor="middle" class="detail">北京｜唯識研究</text>
-    <text x="75" y="64" text-anchor="middle" class="small">典籍與講學</text>
+  <g class="node modern" data-type="school" data-key="sanzhi" transform="translate(1074,207)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">三時學會</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">北京｜唯識研究</text>
+    <text x="93" y="80" text-anchor="middle" class="small">典籍與講學</text>
   </g>
-  <g class="node" data-type="school" data-key="neixue" transform="translate(1240,190)">
-    <rect width="160" height="70" rx="13" fill="#b9c5d5"/>
-    <text x="80" y="27" text-anchor="middle" class="title">支那內學院</text>
-    <text x="80" y="49" text-anchor="middle" class="detail">南京｜1922起</text>
-    <text x="80" y="64" text-anchor="middle" class="small">內學研究基地</text>
+  <g class="node modern" data-type="school" data-key="neixue" transform="translate(1280,207)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">支那內學院</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">南京｜1922起</text>
+    <text x="93" y="80" text-anchor="middle" class="small">內學研究基地</text>
   </g>
-
-  <!-- Academy nodes -->
-  <g class="node" data-type="school" data-key="wuchang" transform="translate(470,380)">
-    <rect width="160" height="80" rx="13" fill="#b9c5d5"/>
-    <text x="80" y="29" text-anchor="middle" class="title">武昌佛學院</text>
-    <text x="80" y="51" text-anchor="middle" class="detail">太虛｜1922</text>
-    <text x="80" y="68" text-anchor="middle" class="small">佛教教育改革</text>
+  <g class="node modern" data-type="school" data-key="wuchang" transform="translate(662,373)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">武昌佛學院</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">太虛｜1922</text>
+    <text x="93" y="80" text-anchor="middle" class="small">佛教教育改革</text>
   </g>
-  <g class="node" data-type="person" data-key="lucheng" transform="translate(810,380)">
-    <rect width="160" height="80" rx="13" fill="#aebed2"/>
-    <text x="80" y="29" text-anchor="middle" class="title">呂澂</text>
-    <text x="80" y="51" text-anchor="middle" class="detail">1896–1989</text>
-    <text x="80" y="68" text-anchor="middle" class="small">佛教文獻學</text>
+  <g class="node modern" data-type="person" data-key="lucheng" transform="translate(868,373)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">呂澂</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">1896–1989</text>
+    <text x="93" y="80" text-anchor="middle" class="small">佛教文獻學</text>
   </g>
-  <g class="node" data-type="person" data-key="meiguangxi" transform="translate(1160,380)">
-    <rect width="160" height="80" rx="13" fill="#aebed2"/>
-    <text x="80" y="29" text-anchor="middle" class="title">梅光羲</text>
-    <text x="80" y="51" text-anchor="middle" class="detail">1880–1947</text>
-    <text x="80" y="68" text-anchor="middle" class="small">唯識與佛學教育</text>
+  <g class="node modern" data-type="person" data-key="meiguangxi" transform="translate(1280,373)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">梅光羲</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">1880–1947</text>
+    <text x="93" y="80" text-anchor="middle" class="small">唯識與佛學教育</text>
   </g>
-
-  <!-- Thought split -->
-  <g class="node" data-type="thought" data-key="classical" transform="translate(270,555)">
-    <rect width="160" height="80" rx="13" fill="#d5c4ae"/>
-    <text x="80" y="27" text-anchor="middle" class="title">古典唯識</text>
-    <text x="80" y="49" text-anchor="middle" class="detail">八識｜三性｜三無性</text>
-    <text x="80" y="67" text-anchor="middle" class="small">玄奘—窺基系統</text>
+  <g class="node indian" data-type="thought" data-key="classical" transform="translate(456,539)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">古典唯識</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">八識｜三性｜三無性</text>
+    <text x="93" y="80" text-anchor="middle" class="small">玄奘—窺基系統</text>
   </g>
-  <g class="node" data-type="thought" data-key="taixu" transform="translate(770,555)">
-    <rect width="160" height="80" rx="13" fill="#c6d0c0"/>
-    <text x="80" y="27" text-anchor="middle" class="title">太虛思想</text>
-    <text x="80" y="49" text-anchor="middle" class="detail">佛教改革｜人間佛教</text>
-    <text x="80" y="67" text-anchor="middle" class="small">兼容多宗傳統</text>
+  <g class="node chinese" data-type="thought" data-key="taixu" transform="translate(662,539)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">太虛思想</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">佛教改革｜人間佛教</text>
+    <text x="93" y="80" text-anchor="middle" class="small">兼容多宗傳統</text>
   </g>
-  <g class="node" data-type="thought" data-key="newweishi" transform="translate(1050,555)">
-    <rect width="160" height="80" rx="13" fill="#d3c5d8"/>
-    <text x="80" y="27" text-anchor="middle" class="title">新唯識論</text>
-    <text x="80" y="49" text-anchor="middle" class="detail">熊十力｜哲學轉化</text>
-    <text x="80" y="67" text-anchor="middle" class="small">體用、本體論</text>
+  <g class="node philosophy" data-type="thought" data-key="newweishi" transform="translate(868,539)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">新唯識論</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">熊十力｜哲學轉化</text>
+    <text x="93" y="80" text-anchor="middle" class="small">體用、本體論</text>
   </g>
-  <g class="node" data-type="thought" data-key="yinshun" transform="translate(1160,555)">
-    <rect width="160" height="80" rx="13" fill="#c6d0c0"/>
-    <text x="80" y="27" text-anchor="middle" class="title">印順思想</text>
-    <text x="80" y="49" text-anchor="middle" class="detail">阿含｜中觀｜大乘史</text>
-    <text x="80" y="67" text-anchor="middle" class="small">重新定位唯識</text>
+  <g class="node chinese" data-type="thought" data-key="yinshun" transform="translate(1280,539)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">印順思想</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">阿含｜中觀｜大乘史</text>
+    <text x="93" y="80" text-anchor="middle" class="small">重新定位唯識</text>
   </g>
-
-  <!-- Contemporary -->
-  <g class="node" data-type="person" data-key="xiong" transform="translate(270,745)">
-    <rect width="160" height="80" rx="13" fill="#d3c5d8"/>
-    <text x="80" y="27" text-anchor="middle" class="title">熊十力</text>
-    <text x="80" y="49" text-anchor="middle" class="detail">1885–1968</text>
-    <text x="80" y="67" text-anchor="middle" class="small">《新唯識論》</text>
+  <g class="node philosophy" data-type="person" data-key="xiong" transform="translate(456,705)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">熊十力</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">1885–1968</text>
+    <text x="93" y="80" text-anchor="middle" class="small">《新唯識論》</text>
   </g>
-  <g class="node" data-type="person" data-key="yinshun2" transform="translate(770,745)">
-    <rect width="160" height="80" rx="13" fill="#c6d0c0"/>
-    <text x="80" y="27" text-anchor="middle" class="title">印順</text>
-    <text x="80" y="49" text-anchor="middle" class="detail">1906–2005</text>
-    <text x="80" y="67" text-anchor="middle" class="small">佛教思想史研究</text>
+  <g class="node chinese" data-type="person" data-key="yinshun2" transform="translate(662,705)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">印順</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">1906–2005</text>
+    <text x="93" y="80" text-anchor="middle" class="small">佛教思想史研究</text>
   </g>
-  <g class="node" data-type="thought" data-key="modernstudy" transform="translate(1050,745)">
-    <rect width="160" height="80" rx="13" fill="#b9c5d5"/>
-    <text x="80" y="27" text-anchor="middle" class="title">當代唯識研究</text>
-    <text x="80" y="49" text-anchor="middle" class="detail">梵｜藏｜漢文獻</text>
-    <text x="80" y="67" text-anchor="middle" class="small">佛教學／比較哲學</text>
+  <g class="node modern" data-type="thought" data-key="modernstudy" transform="translate(1074,705)">
+    <rect width="178" height="94" rx="8"/>
+    <path class="bar" d="M8,0 V94 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="93" y="33" text-anchor="middle" class="title">當代唯識研究</text>
+    <text x="93" y="58" text-anchor="middle" class="detail">梵｜藏｜漢文獻</text>
+    <text x="93" y="80" text-anchor="middle" class="small">佛教學／比較哲學</text>
   </g>
-
-  <!-- bottom concepts -->
-  <g class="node" data-type="thought" data-key="concepts" transform="translate(500,820)">
-    <rect width="350" height="58" rx="13" fill="#fffaf0" stroke="#b8aa97"/>
-    <text x="175" y="25" text-anchor="middle" class="title">核心概念：阿賴耶識・末那識・八識・三性・三無性</text>
-    <text x="175" y="45" text-anchor="middle" class="small">從認識論、心識論到解脫論</text>
+  <g class="node study" data-type="thought" data-key="concepts" transform="translate(250,817)">
+    <rect width="590" height="70" rx="8"/>
+    <path class="bar" d="M8,0 V70 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="299" y="30" text-anchor="middle" class="title">核心概念：阿賴耶識・末那識・八識・三性・三無性</text>
+    <text x="299" y="54" text-anchor="middle" class="small">從認識論、心識論到解脫論</text>
   </g>
-  <g class="node" data-type="thought" data-key="method" transform="translate(880,820)">
-    <rect width="330" height="58" rx="13" fill="#fffaf0" stroke="#b8aa97"/>
-    <text x="165" y="25" text-anchor="middle" class="title">研究方法轉型</text>
-    <text x="165" y="45" text-anchor="middle" class="small">宗派復興 → 文獻學 → 歷史研究 → 比較哲學</text>
+  <g class="node study" data-type="thought" data-key="method" transform="translate(868,817)">
+    <rect width="590" height="70" rx="8"/>
+    <path class="bar" d="M8,0 V70 H6 a6,6 0 0 1 -6,-6 V6 a6,6 0 0 1 6,-6 Z"/>
+    <text x="299" y="30" text-anchor="middle" class="title">研究方法轉型</text>
+    <text x="299" y="54" text-anchor="middle" class="small">宗派復興 → 文獻學 → 歷史研究 → 比較哲學</text>
   </g>
 </svg>
 </div>

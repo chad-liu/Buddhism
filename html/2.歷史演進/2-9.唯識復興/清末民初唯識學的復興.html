@@ -56,7 +56,23 @@
   .caveat{border-left:2px solid var(--rule);padding-left:14px;color:var(--muted);
     font-size:13.5px}
   .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
-  .tscroll table{margin:0}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;
+    border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;
+    vertical-align:middle}
+  .tscroll tr:first-child th{border-top:0;background:var(--gold);color:#FBF6EA;
+    font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th{width:1%;font-size:15.5px;
+    background:var(--tint,#F8F1E2);color:var(--c,var(--gold));
+    box-shadow:inset 5px 0 0 var(--c,var(--gold))}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  tr.c-red{--c:var(--cinnabar);--tint:#F7E9E1}
+  tr.c-ind{--c:var(--indigo);--tint:#EDEFF1}
+  tr.c-jade{--c:var(--jade);--tint:#EAF0E8}
+  @media (max-width:600px){
+    .tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll tr:not(:first-child) th{width:36%;white-space:normal;font-size:14.5px}
+  }
 </style>
 </head>
 <body>
@@ -77,20 +93,36 @@
 <section>
   <h2>一、為什麼清末民初會出現唯識學復興？</h2>
   <div class="frame">
-<svg viewBox="0 0 940 124.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一、為什麼清末民初會出現唯識學復興？">
-<text x="40" y="26" font-size="11" fill="#685C45">一、為什麼清末民初會出現唯識學復興？</text>
-<rect x="40" y="44" width="197" height="60.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="138.5" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">思想</text>
-<text x="54" y="87.75" font-size="11.5" fill="#1C2538">傳統佛教思想的重新整理</text>
-<rect x="261" y="44" width="197" height="60.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="359.5" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">文獻</text>
-<text x="275" y="87.75" font-size="11.5" fill="#3A3020">古籍、刻經與藏經整理</text>
-<rect x="482" y="44" width="197" height="60.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="580.5" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">時代</text>
-<text x="496" y="87.75" font-size="11.5" fill="#5A241A">西學傳入與近代思想競爭</text>
-<rect x="703" y="44" width="197" height="60.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="801.5" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">教育</text>
-<text x="717" y="87.75" font-size="11.5" fill="#1E3822">新式佛教教育與學術研究興起</text>
+<svg viewBox="0 0 940 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="唯識學復興的四項成因：思想、文獻、時代、教育">
+<text x="12" y="26" font-size="13" fill="#685C45">為什麼清末民初會出現唯識學復興？</text>
+<defs><marker id="cvArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#8A7A58"/></marker></defs>
+<rect x="10" y="44" width="221" height="112" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity=".35"/>
+<path d="M10,86 V52 a8,8 0 0 1 8,-8 H223 a8,8 0 0 1 8,8 V86 Z" fill="#2E3E62"/>
+<text x="120.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">思想</text>
+<text x="120.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">傳統佛教思想的</text>
+<text x="120.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">重新整理</text>
+<rect x="243" y="44" width="221" height="112" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity=".35"/>
+<path d="M243,86 V52 a8,8 0 0 1 8,-8 H456 a8,8 0 0 1 8,8 V86 Z" fill="#70581B"/>
+<text x="353.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">文獻</text>
+<text x="353.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">古籍、刻經</text>
+<text x="353.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">與藏經整理</text>
+<rect x="476" y="44" width="221" height="112" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity=".35"/>
+<path d="M476,86 V52 a8,8 0 0 1 8,-8 H689 a8,8 0 0 1 8,8 V86 Z" fill="#9C3A28"/>
+<text x="586.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">時代</text>
+<text x="586.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">西學傳入</text>
+<text x="586.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">與近代思想競爭</text>
+<rect x="709" y="44" width="221" height="112" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity=".35"/>
+<path d="M709,86 V52 a8,8 0 0 1 8,-8 H922 a8,8 0 0 1 8,8 V86 Z" fill="#3E5C4E"/>
+<text x="819.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">教育</text>
+<text x="819.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">新式佛教教育</text>
+<text x="819.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">與學術研究興起</text>
+<path d="M120.5,156 C120.5,182 470,172 470,194" fill="none" stroke="#8A7A58" stroke-width="1.6"/>
+<path d="M353.5,156 C353.5,182 470,172 470,194" fill="none" stroke="#8A7A58" stroke-width="1.6"/>
+<path d="M586.5,156 C586.5,182 470,172 470,194" fill="none" stroke="#8A7A58" stroke-width="1.6"/>
+<path d="M819.5,156 C819.5,182 470,172 470,194" fill="none" stroke="#8A7A58" stroke-width="1.6"/>
+<path d="M470,192 V207" fill="none" stroke="#8A7A58" stroke-width="1.6" marker-end="url(#cvArrow)"/>
+<rect x="320" y="210" width="300" height="46" rx="23" fill="#5A4F3A"/>
+<text x="470" y="239.5" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">清末民初唯識學復興</text>
 </svg>
 </div>
   <h3>思想｜1. 傳統佛教思想的重新整理</h3>
@@ -107,48 +139,93 @@
 <section>
   <h2>二、唯識學復興的歷史時間軸</h2>
   <div class="frame">
-<svg viewBox="0 0 940 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、唯識學復興的歷史時間軸">
-<text x="40" y="26" font-size="11" fill="#685C45">二、唯識學復興的歷史時間軸</text>
-<rect x="300" y="44" width="420" height="48" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="510" y="72.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">楊仁山創辦金陵刻經處</text>
-<text x="280" y="64" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">1866</text>
-<text x="280" y="80" font-size="10" fill="#685C45" text-anchor="end">清同治五年</text>
-<line x1="510" y1="92" x2="510" y2="112" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M506.5,106 L513.5,106 L510,112 Z" fill="#8A7A58"/>
-<rect x="300" y="112" width="420" height="48" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="510" y="140.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">玄奘、窺基一系典籍重新受到重視</text>
-<text x="280" y="132" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">19 世紀末</text>
-<text x="280" y="148" font-size="10" fill="#685C45" text-anchor="end">文獻回流</text>
-<line x1="510" y1="160" x2="510" y2="180" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M506.5,174 L513.5,174 L510,180 Z" fill="#8A7A58"/>
-<rect x="300" y="180" width="420" height="48" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="510" y="208.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">祇洹精舍創辦</text>
-<text x="280" y="200" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">1908</text>
-<text x="280" y="216" font-size="10" fill="#685C45" text-anchor="end">清末</text>
-<line x1="510" y1="228" x2="510" y2="248" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M506.5,242 L513.5,242 L510,248 Z" fill="#8A7A58"/>
-<rect x="300" y="248" width="420" height="48" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="510" y="276.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">歐陽竟無與唯識學講學興起</text>
-<text x="280" y="268" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">1910 年代</text>
-<text x="280" y="284" font-size="10" fill="#685C45" text-anchor="end">民初</text>
-<line x1="510" y1="296" x2="510" y2="316" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M506.5,310 L513.5,310 L510,316 Z" fill="#8A7A58"/>
-<rect x="300" y="316" width="420" height="48" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="510" y="344.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">支那內學院成立</text>
-<text x="280" y="336" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">1922</text>
-<text x="280" y="352" font-size="10" fill="#685C45" text-anchor="end">民國十一年</text>
-<line x1="510" y1="364" x2="510" y2="384" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M506.5,378 L513.5,378 L510,384 Z" fill="#8A7A58"/>
-<rect x="300" y="384" width="420" height="48" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="510" y="412.5" font-size="12" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">南北兩大唯識研究中心形成</text>
-<text x="280" y="404" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">1920–30 年代</text>
-<text x="280" y="420" font-size="10" fill="#685C45" text-anchor="end">研究深化</text>
-<line x1="510" y1="432" x2="510" y2="452" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M506.5,446 L513.5,446 L510,452 Z" fill="#8A7A58"/>
-<rect x="300" y="452" width="420" height="48" rx="3" fill="#F4ECDC" stroke="#CBB994"/>
-<text x="510" y="480.5" font-size="12" fill="#685C45" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">研究轉移，學術傳承延續</text>
-<text x="280" y="472" font-size="11.5" fill="#685C45" text-anchor="end" font-weight="600">1937 年以後</text>
-<text x="280" y="488" font-size="10" fill="#685C45" text-anchor="end">戰亂與延續</text>
+<svg viewBox="0 0 940 686" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="唯識學復興的歷史時間軸：從 1866 年金陵刻經處，到 1937 年以後研究轉移與傳承延續">
+<text x="12" y="26" font-size="13" fill="#685C45">唯識學復興的歷史時間軸（間距不依年份比例）</text>
+<circle cx="752" cy="21.5" r="7" fill="#685C45"/><text x="766" y="26" font-size="13" fill="#4A4030">單一年份</text>
+<circle cx="850" cy="21.5" r="6" fill="#FFFBF2" stroke="#685C45" stroke-width="3"/><text x="864" y="26" font-size="13" fill="#4A4030">一段時期</text>
+<rect x="10" y="44" width="920" height="230" rx="8" fill="#F8F1E2"/>
+<path d="M18,44 H150 V274 H18 a8,8 0 0 1 -8,-8 V52 a8,8 0 0 1 8,-8 Z" fill="#70581B" fill-opacity=".13"/>
+<rect x="10" y="52" width="4" height="214" rx="2" fill="#70581B"/>
+<text x="82" y="153" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="3">文獻</text>
+<text x="82" y="177" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="3">奠基</text>
+<rect x="10" y="286" width="920" height="156" rx="8" fill="#F7E9E1"/>
+<path d="M18,286 H150 V442 H18 a8,8 0 0 1 -8,-8 V294 a8,8 0 0 1 8,-8 Z" fill="#9C3A28" fill-opacity=".13"/>
+<rect x="10" y="294" width="4" height="140" rx="2" fill="#9C3A28"/>
+<text x="82" y="358" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="3">講學</text>
+<text x="82" y="382" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="3">興起</text>
+<rect x="10" y="454" width="920" height="126" rx="8" fill="#EDEFF1"/>
+<path d="M18,454 H150 V580 H18 a8,8 0 0 1 -8,-8 V462 a8,8 0 0 1 8,-8 Z" fill="#2E3E62" fill-opacity=".13"/>
+<rect x="10" y="462" width="4" height="110" rx="2" fill="#2E3E62"/>
+<text x="82" y="511" font-size="17" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="3">研究</text>
+<text x="82" y="535" font-size="17" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="3">深化</text>
+<rect x="10" y="592" width="920" height="82" rx="8" fill="#EFE8DA"/>
+<path d="M18,592 H150 V674 H18 a8,8 0 0 1 -8,-8 V600 a8,8 0 0 1 8,-8 Z" fill="#5A4F3A" fill-opacity=".13"/>
+<rect x="10" y="600" width="4" height="66" rx="2" fill="#5A4F3A"/>
+<text x="82" y="627" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="3">戰亂</text>
+<text x="82" y="651" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="3">與延續</text>
+<defs><marker id="tlArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#8A7A58"/></marker></defs>
+<path d="M338,54 V668" fill="none" stroke="#8A7A58" stroke-width="2.5" marker-end="url(#tlArrow)"/>
+<text x="312" y="84" font-size="24" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">1866</text>
+<text x="312" y="103" font-size="12.5" fill="#4A4030" text-anchor="end">清同治五年</text>
+<path d="M338,85 H372" stroke="#70581B" stroke-width="1.6"/>
+<circle cx="338" cy="85" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="372" y="54" width="544" height="62" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<path d="M377,54 H378 V116 H377 a5,5 0 0 1 -5,-5 V59 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="394" y="80" font-size="17" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">楊仁山創辦金陵刻經處</text>
+<text x="394" y="102" font-size="13" fill="#3A3020">搜集、刊刻與流通佛教經典，奠定重要的文獻基礎</text>
+<text x="312" y="158" font-size="17" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">19 世紀末</text>
+<text x="312" y="177" font-size="12.5" fill="#4A4030" text-anchor="end">文獻回流</text>
+<path d="M338,159 H372" stroke="#70581B" stroke-width="1.6"/>
+<circle cx="338" cy="159" r="8" fill="#FFFBF2" stroke="#70581B" stroke-width="3"/>
+<rect x="372" y="128" width="544" height="62" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<path d="M377,128 H378 V190 H377 a5,5 0 0 1 -5,-5 V133 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="394" y="154" font-size="17" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">玄奘、窺基一系典籍重新受到重視</text>
+<text x="394" y="176" font-size="13" fill="#3A3020">從日本搜求中國古代傳出的法相唯識典籍及唐代注疏</text>
+<text x="312" y="232" font-size="24" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">1908</text>
+<text x="312" y="251" font-size="12.5" fill="#4A4030" text-anchor="end">清末</text>
+<path d="M338,233 H372" stroke="#70581B" stroke-width="1.6"/>
+<circle cx="338" cy="233" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="372" y="202" width="544" height="62" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<path d="M377,202 H378 V264 H377 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="394" y="228" font-size="17" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">祇洹精舍創辦</text>
+<text x="394" y="250" font-size="13" fill="#3A3020">楊仁山以較接近近代教育的方式培養佛學人才</text>
+<text x="312" y="326" font-size="17" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">1910 年代</text>
+<text x="312" y="345" font-size="12.5" fill="#4A4030" text-anchor="end">民初</text>
+<path d="M338,327 H372" stroke="#9C3A28" stroke-width="1.6"/>
+<circle cx="338" cy="327" r="8" fill="#FFFBF2" stroke="#9C3A28" stroke-width="3"/>
+<rect x="372" y="296" width="544" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity=".45"/>
+<path d="M377,296 H378 V358 H377 a5,5 0 0 1 -5,-5 V301 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="394" y="322" font-size="17" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">歐陽竟無與唯識學講學興起</text>
+<text x="394" y="344" font-size="13" fill="#3A3020">承接楊仁山的事業，以講學、論辯與培養弟子形成研究傳統</text>
+<text x="312" y="400" font-size="24" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">1922</text>
+<text x="312" y="419" font-size="12.5" fill="#4A4030" text-anchor="end">民國十一年</text>
+<path d="M338,401 H372" stroke="#9C3A28" stroke-width="1.6"/>
+<circle cx="338" cy="401" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="372" y="370" width="544" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity=".45"/>
+<path d="M377,370 H378 V432 H377 a5,5 0 0 1 -5,-5 V375 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="394" y="396" font-size="17" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">支那內學院成立</text>
+<text x="394" y="418" font-size="13" fill="#3A3020">歐陽竟無創辦，重視經論研究、校勘、出版與專業教育</text>
+<text x="312" y="516" font-size="17" fill="#2E3E62" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">1920–30 年代</text>
+<text x="312" y="535" font-size="12.5" fill="#4A4030" text-anchor="end">研究深化</text>
+<path d="M338,517 H372" stroke="#2E3E62" stroke-width="1.6"/>
+<circle cx="338" cy="517" r="8" fill="#FFFBF2" stroke="#2E3E62" stroke-width="3"/>
+<rect x="372" y="464" width="544" height="106" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity=".45"/>
+<path d="M377,464 H378 V570 H377 a5,5 0 0 1 -5,-5 V469 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="394" y="490" font-size="17" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">南北兩大唯識研究中心形成</text>
+<rect x="394" y="504" width="242" height="54" rx="4" fill="#2E3E62" fill-opacity=".09"/><rect x="404" y="517" width="44" height="28" rx="14" fill="#2E3E62"/>
+<text x="426" y="536" font-size="13" fill="#FBF6EA" text-anchor="middle" font-weight="600">南京</text>
+<text x="460" y="527" font-size="15" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">支那內學院</text><text x="460" y="547" font-size="13" fill="#3A3020">歐陽竟無、呂澂</text>
+<rect x="652" y="504" width="242" height="54" rx="4" fill="#2E3E62" fill-opacity=".09"/><rect x="662" y="517" width="44" height="28" rx="14" fill="#2E3E62"/>
+<text x="684" y="536" font-size="13" fill="#FBF6EA" text-anchor="middle" font-weight="600">北平</text>
+<text x="718" y="527" font-size="15" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">三時學會</text><text x="718" y="547" font-size="13" fill="#3A3020">韓清淨</text>
+<text x="312" y="632" font-size="17" fill="#5A4F3A" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">1937 年以後</text>
+<text x="312" y="651" font-size="12.5" fill="#4A4030" text-anchor="end">戰亂與延續</text>
+<path d="M338,633 H372" stroke="#5A4F3A" stroke-width="1.6"/>
+<circle cx="338" cy="633" r="8" fill="#FFFBF2" stroke="#5A4F3A" stroke-width="3"/>
+<rect x="372" y="602" width="544" height="62" rx="5" fill="#FFFBF2" stroke="#5A4F3A" stroke-opacity=".45"/>
+<path d="M377,602 H378 V664 H377 a5,5 0 0 1 -5,-5 V607 a5,5 0 0 1 5,-5 Z" fill="#5A4F3A"/>
+<text x="394" y="628" font-size="17" fill="#5A4F3A" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">研究轉移，學術傳承延續</text>
+<text x="394" y="650" font-size="13" fill="#3A3020">內學院部分活動轉移至四川，由學者、弟子與著作延續研究</text>
 </svg>
 </div>
   <h3>1866　清同治五年｜楊仁山創辦金陵刻經處</h3>
@@ -170,23 +247,75 @@
 <section>
   <h2>三、唯識學復興的五位重要人物</h2>
   <div class="frame">
-<svg viewBox="0 0 940 415.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三、唯識學復興的五位重要人物">
-<text x="40" y="26" font-size="11" fill="#685C45">三、唯識學復興的五位重要人物</text>
-<rect x="40" y="44" width="860" height="59.125" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="66.375" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">楊仁山（1837–1911）——復興的奠基者</text>
-<text x="470" y="87.375" font-size="11" fill="#3A3020" text-anchor="middle">關鍵詞：金陵刻經處、典籍回流、佛教教育</text>
-<rect x="40" y="117.125" width="860" height="59.125" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="139.5" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">歐陽竟無（1871–1943）——唯識學復興的核心人物</text>
-<text x="470" y="160.5" font-size="11" fill="#5A241A" text-anchor="middle">關鍵詞：支那內學院、法相唯識、經論辨析</text>
-<rect x="40" y="190.25" width="860" height="59.125" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="212.625" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">呂澂（1896–1989）——近代佛教文獻與思想史研究的重要學者</text>
-<text x="470" y="233.625" font-size="11" fill="#5A241A" text-anchor="middle">關鍵詞：文獻考證、印度佛教、唯識思想史</text>
-<rect x="40" y="263.375" width="860" height="59.125" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="285.75" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">韓清淨（1884–1949）——北方唯識學研究代表</text>
-<text x="470" y="306.75" font-size="11" fill="#1C2538" text-anchor="middle">關鍵詞：三時學會、六經十一論、唐代注疏</text>
-<rect x="40" y="336.5" width="860" height="59.125" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="358.875" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">太虛大師（1890–1947）——佛教改革與唯識研究的另一條路線</text>
-<text x="470" y="379.875" font-size="11" fill="#1E3822" text-anchor="middle">關鍵詞：佛教改革、武昌佛學院、人生佛教</text>
+<svg viewBox="0 0 940 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="唯識學復興的五位重要人物及其生卒年對照">
+<text x="12" y="26" font-size="13" fill="#685C45">唯識學復興的五位重要人物</text>
+<rect x="10" y="64" width="920" height="68" rx="8" fill="#F8F1E2"/>
+<rect x="24" y="74" width="140" height="48" rx="24" fill="#70581B"/>
+<text x="94" y="95" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">楊仁山</text>
+<text x="94" y="112" font-size="12" fill="#FBF6EA" text-anchor="middle">1837–1911</text>
+<text x="184" y="91" font-size="16" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">復興的奠基者</text>
+<rect x="184" y="100" width="87" height="23" rx="11.5" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<text x="227.5" y="116" font-size="13" fill="#3A3020" text-anchor="middle">金陵刻經處</text>
+<rect x="279" y="100" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<text x="316" y="116" font-size="13" fill="#3A3020" text-anchor="middle">典籍回流</text>
+<rect x="361" y="100" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<text x="398" y="116" font-size="13" fill="#3A3020" text-anchor="middle">佛教教育</text>
+<rect x="10" y="142" width="920" height="68" rx="8" fill="#F7E9E1"/>
+<rect x="24" y="152" width="140" height="48" rx="24" fill="#9C3A28"/>
+<text x="94" y="173" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">歐陽竟無</text>
+<text x="94" y="190" font-size="12" fill="#FBF6EA" text-anchor="middle">1871–1943</text>
+<text x="184" y="169" font-size="16" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">唯識學復興的核心人物</text>
+<rect x="184" y="178" width="87" height="23" rx="11.5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity=".45"/>
+<text x="227.5" y="194" font-size="13" fill="#3A3020" text-anchor="middle">支那內學院</text>
+<rect x="279" y="178" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity=".45"/>
+<text x="316" y="194" font-size="13" fill="#3A3020" text-anchor="middle">法相唯識</text>
+<rect x="361" y="178" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity=".45"/>
+<text x="398" y="194" font-size="13" fill="#3A3020" text-anchor="middle">經論辨析</text>
+<rect x="10" y="220" width="920" height="68" rx="8" fill="#F7E9E1"/>
+<rect x="24" y="230" width="140" height="48" rx="24" fill="#9C3A28"/>
+<text x="94" y="251" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">呂澂</text>
+<text x="94" y="268" font-size="12" fill="#FBF6EA" text-anchor="middle">1896–1989</text>
+<text x="184" y="247" font-size="16" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">近代佛教文獻與思想史研究的重要學者</text>
+<rect x="184" y="256" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity=".45"/>
+<text x="221" y="272" font-size="13" fill="#3A3020" text-anchor="middle">文獻考證</text>
+<rect x="266" y="256" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity=".45"/>
+<text x="303" y="272" font-size="13" fill="#3A3020" text-anchor="middle">印度佛教</text>
+<rect x="348" y="256" width="87" height="23" rx="11.5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity=".45"/>
+<text x="391.5" y="272" font-size="13" fill="#3A3020" text-anchor="middle">唯識思想史</text>
+<rect x="10" y="298" width="920" height="68" rx="8" fill="#EDEFF1"/>
+<rect x="24" y="308" width="140" height="48" rx="24" fill="#2E3E62"/>
+<text x="94" y="329" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">韓清淨</text>
+<text x="94" y="346" font-size="12" fill="#FBF6EA" text-anchor="middle">1884–1949</text>
+<text x="184" y="325" font-size="16" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">北方唯識學研究代表</text>
+<rect x="184" y="334" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity=".45"/>
+<text x="221" y="350" font-size="13" fill="#3A3020" text-anchor="middle">三時學會</text>
+<rect x="266" y="334" width="87" height="23" rx="11.5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity=".45"/>
+<text x="309.5" y="350" font-size="13" fill="#3A3020" text-anchor="middle">六經十一論</text>
+<rect x="361" y="334" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity=".45"/>
+<text x="398" y="350" font-size="13" fill="#3A3020" text-anchor="middle">唐代注疏</text>
+<rect x="10" y="376" width="920" height="68" rx="8" fill="#EAF0E8"/>
+<rect x="24" y="386" width="140" height="48" rx="24" fill="#3E5C4E"/>
+<text x="94" y="407" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">太虛大師</text>
+<text x="94" y="424" font-size="12" fill="#FBF6EA" text-anchor="middle">1890–1947</text>
+<text x="184" y="403" font-size="16" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">佛教改革與唯識研究的另一條路線</text>
+<rect x="184" y="412" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity=".45"/>
+<text x="221" y="428" font-size="13" fill="#3A3020" text-anchor="middle">佛教改革</text>
+<rect x="266" y="412" width="87" height="23" rx="11.5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity=".45"/>
+<text x="309.5" y="428" font-size="13" fill="#3A3020" text-anchor="middle">武昌佛學院</text>
+<rect x="361" y="412" width="74" height="23" rx="11.5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity=".45"/>
+<text x="398" y="428" font-size="13" fill="#3A3020" text-anchor="middle">人生佛教</text>
+<path d="M667,60 V444" stroke="#8A7A58" stroke-opacity=".5" stroke-dasharray="3 4"/>
+<text x="667" y="54" font-size="12" fill="#685C45" text-anchor="middle">1850</text>
+<path d="M754.5,60 V444" stroke="#8A7A58" stroke-opacity=".5" stroke-dasharray="3 4"/>
+<text x="754.5" y="54" font-size="12" fill="#685C45" text-anchor="middle">1900</text>
+<path d="M842,60 V444" stroke="#8A7A58" stroke-opacity=".5" stroke-dasharray="3 4"/>
+<text x="842" y="54" font-size="12" fill="#685C45" text-anchor="middle">1950</text>
+<rect x="644.25" y="90" width="129.5" height="16" rx="8" fill="#70581B"/>
+<rect x="703.75" y="168" width="126" height="16" rx="8" fill="#9C3A28"/>
+<rect x="747.5" y="246" width="162.75" height="16" rx="8" fill="#9C3A28"/>
+<rect x="726.5" y="324" width="113.75" height="16" rx="8" fill="#2E3E62"/>
+<rect x="737" y="402" width="99.75" height="16" rx="8" fill="#3E5C4E"/>
+<text x="620" y="54" font-size="12" fill="#685C45" text-anchor="end">生卒年</text>
 </svg>
 </div>
   <h3>1. 楊仁山（1837–1911）——復興的奠基者</h3>
@@ -208,22 +337,38 @@
   <h2>四、唯識學復興的兩大研究中心</h2>
   <p>民國時期最具代表性的兩個唯識研究中心，是南京的支那內學院與北平的三時學會。兩者都以深入研究法相唯識經論為目標，但其組織規模、學術風格與思想重心有所不同。</p>
   <div class="frame">
-<svg viewBox="0 0 940 192.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四、唯識學復興的兩大研究中心">
-<text x="40" y="26" font-size="11" fill="#685C45">四、唯識學復興的兩大研究中心</text>
-<rect x="40" y="44" width="418" height="128.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="249" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">南方：支那內學院</text>
-<text x="54" y="87.75" font-size="11.5" fill="#5A241A">南京｜歐陽竟無、呂澂等人</text>
-<text x="54" y="104.75" font-size="11.5" fill="#5A241A">1922 年創辦，是近代佛教專業研究的重要機構。</text>
-<text x="54" y="121.75" font-size="11.5" fill="#5A241A">重視經論校勘、佛典出版、思想辨析與佛學教育。</text>
-<text x="54" y="138.75" font-size="11.5" fill="#5A241A">以法相唯識為重要研究中心，同時涉及般若、戒律、涅槃等領域。</text>
-<text x="54" y="155.75" font-size="11.5" fill="#5A241A">出版《內學》等刊物，並推動《藏要》等佛典整理工作。</text>
-<rect x="482" y="44" width="418" height="128.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="691" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">北方：三時學會</text>
-<text x="496" y="87.75" font-size="11.5" fill="#1C2538">北平｜韓清淨等人</text>
-<text x="496" y="104.75" font-size="11.5" fill="#1C2538">專注於法相唯識經論的講習、整理與校勘。</text>
-<text x="496" y="121.75" font-size="11.5" fill="#1C2538">重視玄奘所傳的六經十一論及唐代注疏。</text>
-<text x="496" y="138.75" font-size="11.5" fill="#1C2538">以持續的經論研讀和學術講習，培養唯識研究人才。</text>
-<text x="496" y="155.75" font-size="11.5" fill="#1C2538">與支那內學院共同維持民國時期唯識學的研究風氣。</text>
+<svg viewBox="0 0 940 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="唯識學復興的兩大研究中心：南京支那內學院與北平三時學會">
+<text x="12" y="26" font-size="13" fill="#685C45">唯識學復興的兩大研究中心</text>
+<rect x="10" y="44" width="454" height="206" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity=".35"/>
+<path d="M10,106 V52 a8,8 0 0 1 8,-8 H456 a8,8 0 0 1 8,8 V106 Z" fill="#9C3A28"/>
+<rect x="28" y="61" width="58" height="28" rx="14" fill="#FFFBF2"/>
+<text x="57" y="80" font-size="14" fill="#9C3A28" text-anchor="middle" font-weight="700">南方</text>
+<text x="102" y="71" font-size="19" fill="#FBF6EA" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">支那內學院</text>
+<text x="102" y="93" font-size="13" fill="#FBF6EA">南京｜歐陽竟無、呂澂等人</text>
+<circle cx="32" cy="131" r="3.5" fill="#9C3A28"/>
+<text x="44" y="136" font-size="13.5" fill="#3A3020">1922 年創辦，是近代佛教專業研究的重要機構。</text>
+<circle cx="32" cy="162" r="3.5" fill="#9C3A28"/>
+<text x="44" y="167" font-size="13.5" fill="#3A3020">重視經論校勘、佛典出版、思想辨析與佛學教育。</text>
+<circle cx="32" cy="193" r="3.5" fill="#9C3A28"/>
+<text x="44" y="198" font-size="13.5" fill="#3A3020">以法相唯識為重要研究中心，同時涉及般若、戒律、涅槃等領域。</text>
+<circle cx="32" cy="224" r="3.5" fill="#9C3A28"/>
+<text x="44" y="229" font-size="13.5" fill="#3A3020">出版《內學》等刊物，並推動《藏要》等佛典整理工作。</text>
+<rect x="476" y="44" width="454" height="206" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity=".35"/>
+<path d="M476,106 V52 a8,8 0 0 1 8,-8 H922 a8,8 0 0 1 8,8 V106 Z" fill="#2E3E62"/>
+<rect x="494" y="61" width="58" height="28" rx="14" fill="#FFFBF2"/>
+<text x="523" y="80" font-size="14" fill="#2E3E62" text-anchor="middle" font-weight="700">北方</text>
+<text x="568" y="71" font-size="19" fill="#FBF6EA" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">三時學會</text>
+<text x="568" y="93" font-size="13" fill="#FBF6EA">北平｜韓清淨等人</text>
+<circle cx="498" cy="131" r="3.5" fill="#2E3E62"/>
+<text x="510" y="136" font-size="13.5" fill="#3A3020">專注於法相唯識經論的講習、整理與校勘。</text>
+<circle cx="498" cy="162" r="3.5" fill="#2E3E62"/>
+<text x="510" y="167" font-size="13.5" fill="#3A3020">重視玄奘所傳的六經十一論及唐代注疏。</text>
+<circle cx="498" cy="193" r="3.5" fill="#2E3E62"/>
+<text x="510" y="198" font-size="13.5" fill="#3A3020">以持續的經論研讀和學術講習，培養唯識研究人才。</text>
+<circle cx="498" cy="224" r="3.5" fill="#2E3E62"/>
+<text x="510" y="229" font-size="13.5" fill="#3A3020">與支那內學院共同維持民國時期唯識學的研究風氣。</text>
+<rect x="10" y="262" width="920" height="40" rx="8" fill="#E9DEC8"/>
+<text x="470" y="287.5" font-size="16" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">共同目標：深入研究法相唯識經論</text>
 </svg>
 </div>
 </section>
@@ -238,9 +383,9 @@
   <table>
     <tr><th>心識</th><th>基本功能</th></tr>
     <tr><th>前五識</th><td>眼、耳、鼻、舌、身等感官認識</td></tr>
-    <tr><th>第六意識</th><td>思考、判斷、概念分析</td></tr>
-    <tr><th>第七末那識</th><td>持續執取自我，與我執密切相關</td></tr>
-    <tr><th>第八阿賴耶識</th><td>執持種子，說明業力、經驗與生命相續</td></tr>
+    <tr class="c-jade"><th>第六意識</th><td>思考、判斷、概念分析</td></tr>
+    <tr class="c-red"><th>第七末那識</th><td>持續執取自我，與我執密切相關</td></tr>
+    <tr class="c-ind"><th>第八阿賴耶識</th><td>執持種子，說明業力、經驗與生命相續</td></tr>
   </table>
   </div>
   <p>近代研究者透過重新整理《瑜伽師地論》《成唯識論》等文獻，探討心識如何形成經驗、執取如何產生，以及修行如何轉化心識。</p>
@@ -252,24 +397,29 @@
   <h3>3. 種子、熏習與業力</h3>
   <p>唯識學以「種子」與「熏習」解釋經驗、行為與心識習慣如何形成延續性的作用。</p>
   <div class="frame">
-<svg viewBox="0 0 940 158.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3. 種子、熏習與業力">
-<text x="40" y="26" font-size="11" fill="#685C45">3. 種子、熏習與業力</text>
-<rect x="40" y="44" width="197" height="94.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="138.5" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">種子</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">具有產生相應心理或</text>
-<text x="54" y="104.75" font-size="11.5" fill="#3A3020">經驗活動的潛在功能。</text>
-<rect x="261" y="44" width="197" height="94.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="359.5" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">熏習</text>
-<text x="275" y="87.75" font-size="11.5" fill="#5A241A">行為、認識與經驗對</text>
-<text x="275" y="104.75" font-size="11.5" fill="#5A241A">心識相續所留下的影響。</text>
-<rect x="482" y="44" width="197" height="94.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="580.5" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">業力</text>
-<text x="496" y="87.75" font-size="11.5" fill="#1C2538">有意志的行為及其因果作用。</text>
-<rect x="703" y="44" width="197" height="94.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="801.5" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">修行轉化</text>
-<text x="717" y="87.75" font-size="11.5" fill="#1E3822">透過戒、定、慧及相關</text>
-<text x="717" y="104.75" font-size="11.5" fill="#1E3822">修行，改變煩惱與錯誤</text>
-<text x="717" y="121.75" font-size="11.5" fill="#1E3822">認識的作用。</text>
+<svg viewBox="0 0 940 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="種子、熏習、業力與修行轉化">
+<text x="12" y="26" font-size="13" fill="#685C45">種子、熏習與業力</text>
+<rect x="10" y="44" width="221" height="138" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity=".35"/>
+<path d="M10,86 V52 a8,8 0 0 1 8,-8 H223 a8,8 0 0 1 8,8 V86 Z" fill="#70581B"/>
+<text x="120.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">種子</text>
+<text x="120.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">具有產生相應心理或</text>
+<text x="120.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">經驗活動的潛在功能。</text>
+<rect x="243" y="44" width="221" height="138" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity=".35"/>
+<path d="M243,86 V52 a8,8 0 0 1 8,-8 H456 a8,8 0 0 1 8,8 V86 Z" fill="#9C3A28"/>
+<text x="353.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">熏習</text>
+<text x="353.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">行為、認識與經驗對</text>
+<text x="353.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">心識相續所留下的影響。</text>
+<rect x="476" y="44" width="221" height="138" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity=".35"/>
+<path d="M476,86 V52 a8,8 0 0 1 8,-8 H689 a8,8 0 0 1 8,8 V86 Z" fill="#2E3E62"/>
+<text x="586.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">業力</text>
+<text x="586.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">有意志的行為</text>
+<text x="586.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">及其因果作用。</text>
+<rect x="709" y="44" width="221" height="138" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity=".35"/>
+<path d="M709,86 V52 a8,8 0 0 1 8,-8 H922 a8,8 0 0 1 8,8 V86 Z" fill="#3E5C4E"/>
+<text x="819.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">修行轉化</text>
+<text x="819.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">透過戒、定、慧及相關</text>
+<text x="819.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">修行，改變煩惱與錯誤</text>
+<text x="819.5" y="160" font-size="14" fill="#3A3020" text-anchor="middle">認識的作用。</text>
 </svg>
 </div>
   <p>這套理論使唯識學成為近代學者重新探討心識、因果與人格轉化的重要思想資源。</p>
@@ -308,27 +458,32 @@
   <h2>八、唯識學復興的歷史意義</h2>
   <p>可以從四個層面總結：</p>
   <div class="frame">
-<svg viewBox="0 0 940 158.625" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八、唯識學復興的歷史意義">
-<text x="40" y="26" font-size="11" fill="#685C45">八、唯識學復興的歷史意義</text>
-<rect x="40" y="44" width="197" height="94.625" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="138.5" y="67.75" font-size="13" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">文獻層面</text>
-<text x="54" y="87.75" font-size="11.5" fill="#3A3020">重新搜集、刊刻與整理</text>
-<text x="54" y="104.75" font-size="11.5" fill="#3A3020">古代唯識經論及唐代注疏。</text>
-<rect x="261" y="44" width="197" height="94.625" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="359.5" y="67.75" font-size="13" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">教育層面</text>
-<text x="275" y="87.75" font-size="11.5" fill="#5A241A">建立專門研究機構，培養</text>
-<text x="275" y="104.75" font-size="11.5" fill="#5A241A">具備經論研究能力的</text>
-<text x="275" y="121.75" font-size="11.5" fill="#5A241A">佛學人才。</text>
-<rect x="482" y="44" width="197" height="94.625" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="580.5" y="67.75" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">思想層面</text>
-<text x="496" y="87.75" font-size="11.5" fill="#1C2538">使心識、認識、因果與修行</text>
-<text x="496" y="104.75" font-size="11.5" fill="#1C2538">轉化等問題重新成為近代</text>
-<text x="496" y="121.75" font-size="11.5" fill="#1C2538">思想界的重要議題。</text>
-<rect x="703" y="44" width="197" height="94.625" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="801.5" y="67.75" font-size="13" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">學術層面</text>
-<text x="717" y="87.75" font-size="11.5" fill="#1E3822">推動佛教研究由傳統講學</text>
-<text x="717" y="104.75" font-size="11.5" fill="#1E3822">進一步走向版本考證、</text>
-<text x="717" y="121.75" font-size="11.5" fill="#1E3822">思想史研究與跨文化比較。</text>
+<svg viewBox="0 0 940 192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="唯識學復興的歷史意義：文獻、教育、思想、學術四個層面">
+<text x="12" y="26" font-size="13" fill="#685C45">唯識學復興的歷史意義</text>
+<rect x="10" y="44" width="221" height="138" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity=".35"/>
+<path d="M10,86 V52 a8,8 0 0 1 8,-8 H223 a8,8 0 0 1 8,8 V86 Z" fill="#70581B"/>
+<text x="120.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">文獻層面</text>
+<text x="120.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">重新搜集、刊刻與整理</text>
+<text x="120.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">古代唯識經論</text>
+<text x="120.5" y="160" font-size="14" fill="#3A3020" text-anchor="middle">及唐代注疏。</text>
+<rect x="243" y="44" width="221" height="138" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity=".35"/>
+<path d="M243,86 V52 a8,8 0 0 1 8,-8 H456 a8,8 0 0 1 8,8 V86 Z" fill="#9C3A28"/>
+<text x="353.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">教育層面</text>
+<text x="353.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">建立專門研究機構，</text>
+<text x="353.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">培養具備經論研究能力</text>
+<text x="353.5" y="160" font-size="14" fill="#3A3020" text-anchor="middle">的佛學人才。</text>
+<rect x="476" y="44" width="221" height="138" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity=".35"/>
+<path d="M476,86 V52 a8,8 0 0 1 8,-8 H689 a8,8 0 0 1 8,8 V86 Z" fill="#2E3E62"/>
+<text x="586.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">思想層面</text>
+<text x="586.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">使心識、認識、因果與</text>
+<text x="586.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">修行轉化等問題重新成為</text>
+<text x="586.5" y="160" font-size="14" fill="#3A3020" text-anchor="middle">近代思想界的重要議題。</text>
+<rect x="709" y="44" width="221" height="138" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity=".35"/>
+<path d="M709,86 V52 a8,8 0 0 1 8,-8 H922 a8,8 0 0 1 8,8 V86 Z" fill="#3E5C4E"/>
+<text x="819.5" y="71.5" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="2">學術層面</text>
+<text x="819.5" y="114" font-size="14" fill="#3A3020" text-anchor="middle">推動佛教研究由傳統講學</text>
+<text x="819.5" y="137" font-size="14" fill="#3A3020" text-anchor="middle">進一步走向版本考證、</text>
+<text x="819.5" y="160" font-size="14" fill="#3A3020" text-anchor="middle">思想史研究與跨文化比較。</text>
 </svg>
 </div>
   <p class="caveat">不過，<b>近代中國佛教的復興並不只有唯識學一條路線</b>。華嚴學的重新受到重視、太虛推動的佛教改革，以及後來的人間佛教等，同樣構成這段歷史的重要部分。</p>
@@ -337,64 +492,79 @@
 <section>
   <h2>九、建議的唯識學學習路線</h2>
   <div class="frame">
-<svg viewBox="0 0 940 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="九、建議的唯識學學習路線">
-<text x="40" y="26" font-size="11" fill="#685C45">九、建議的唯識學學習路線</text>
-<rect x="180" y="44" width="580" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="73.5" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第一階段：歷史背景</text>
-<line x1="470" y1="94" x2="470" y2="116" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,110 L473.5,110 L470,116 Z" fill="#8A7A58"/>
-<rect x="180" y="116" width="580" height="50" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="470" y="137" font-size="12.5" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第二階段：核心經論</text>
-<text x="470" y="154" font-size="9.5" fill="#3A3020" text-anchor="middle">《解深密經》《瑜伽師地論》《唯識三十頌》《成唯識論》</text>
-<line x1="470" y1="166" x2="470" y2="188" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,182 L473.5,182 L470,188 Z" fill="#8A7A58"/>
-<rect x="180" y="188" width="580" height="50" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="217.5" font-size="12.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第三階段：近代復興人物</text>
-<line x1="470" y1="238" x2="470" y2="260" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,254 L473.5,254 L470,260 Z" fill="#8A7A58"/>
-<rect x="180" y="260" width="580" height="50" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="470" y="281" font-size="12.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第四階段：近代佛教的不同方向</text>
-<text x="470" y="298" font-size="9.5" fill="#1C2538" text-anchor="middle">支那內學院、三時學會、太虛的佛教改革</text>
-<line x1="470" y1="310" x2="470" y2="332" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M466.5,326 L473.5,326 L470,332 Z" fill="#8A7A58"/>
-<rect x="180" y="332" width="580" height="50" rx="3" fill="#EAF0EA" stroke="#A8C4AC"/>
-<text x="470" y="353" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">第五階段：思想比較與現代研究</text>
-<text x="470" y="370" font-size="9.5" fill="#1E3822" text-anchor="middle">唯識與中觀、華嚴、如來藏，以及近代哲學的比較</text>
+<svg viewBox="0 0 940 404" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="建議的唯識學學習路線，共五個階段">
+<text x="12" y="26" font-size="13" fill="#685C45">建議的唯識學學習路線</text>
+<path d="M46,78 V363" stroke="#8A7A58" stroke-width="2.5"/>
+<circle cx="46" cy="75" r="21" fill="#70581B" stroke="#F4ECDC" stroke-width="4"/>
+<text x="46" y="81.5" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一</text>
+<rect x="84" y="44" width="846" height="62" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity=".35"/>
+<text x="104" y="68" font-size="12.5" fill="#685C45">第一階段</text>
+<text x="104" y="91" font-size="18" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">歷史背景</text>
+<text x="330" y="80" font-size="13.5" fill="#685C45">細部順序見下方分圖</text>
+<circle cx="46" cy="147" r="21" fill="#70581B" stroke="#F4ECDC" stroke-width="4"/>
+<text x="46" y="153.5" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">二</text>
+<rect x="84" y="116" width="846" height="62" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity=".35"/>
+<text x="104" y="140" font-size="12.5" fill="#685C45">第二階段</text>
+<text x="104" y="163" font-size="18" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">核心經論</text>
+<rect x="330" y="132" width="92" height="30" rx="15" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<text x="376" y="152" font-size="14" fill="#3A3020" text-anchor="middle">《解深密經》</text>
+<rect x="432" y="132" width="106" height="30" rx="15" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<text x="485" y="152" font-size="14" fill="#3A3020" text-anchor="middle">《瑜伽師地論》</text>
+<rect x="548" y="132" width="106" height="30" rx="15" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<text x="601" y="152" font-size="14" fill="#3A3020" text-anchor="middle">《唯識三十頌》</text>
+<rect x="664" y="132" width="92" height="30" rx="15" fill="#FFFBF2" stroke="#70581B" stroke-opacity=".45"/>
+<text x="710" y="152" font-size="14" fill="#3A3020" text-anchor="middle">《成唯識論》</text>
+<circle cx="46" cy="219" r="21" fill="#9C3A28" stroke="#F4ECDC" stroke-width="4"/>
+<text x="46" y="225.5" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三</text>
+<rect x="84" y="188" width="846" height="62" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity=".35"/>
+<text x="104" y="212" font-size="12.5" fill="#685C45">第三階段</text>
+<text x="104" y="235" font-size="18" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">近代復興人物</text>
+<text x="330" y="224" font-size="13.5" fill="#685C45">細部順序見下方分圖</text>
+<circle cx="46" cy="291" r="21" fill="#2E3E62" stroke="#F4ECDC" stroke-width="4"/>
+<text x="46" y="297.5" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">四</text>
+<rect x="84" y="260" width="846" height="62" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity=".35"/>
+<text x="104" y="284" font-size="12.5" fill="#685C45">第四階段</text>
+<text x="104" y="307" font-size="18" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">近代佛教的不同方向</text>
+<rect x="330" y="276" width="98" height="30" rx="15" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity=".45"/>
+<text x="379" y="296" font-size="14" fill="#3A3020" text-anchor="middle">支那內學院</text>
+<rect x="438" y="276" width="84" height="30" rx="15" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity=".45"/>
+<text x="480" y="296" font-size="14" fill="#3A3020" text-anchor="middle">三時學會</text>
+<rect x="532" y="276" width="126" height="30" rx="15" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity=".45"/>
+<text x="595" y="296" font-size="14" fill="#3A3020" text-anchor="middle">太虛的佛教改革</text>
+<circle cx="46" cy="363" r="21" fill="#3E5C4E" stroke="#F4ECDC" stroke-width="4"/>
+<text x="46" y="369.5" font-size="18" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五</text>
+<rect x="84" y="332" width="846" height="62" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity=".35"/>
+<text x="104" y="356" font-size="12.5" fill="#685C45">第五階段</text>
+<text x="104" y="379" font-size="18" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">思想比較與現代研究</text>
+<rect x="330" y="348" width="238" height="30" rx="15" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity=".45"/>
+<text x="449" y="368" font-size="14" fill="#3A3020" text-anchor="middle">唯識與中觀、華嚴、如來藏的比較</text>
+<rect x="578" y="348" width="168" height="30" rx="15" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity=".45"/>
+<text x="662" y="368" font-size="14" fill="#3A3020" text-anchor="middle">唯識與近代哲學的比較</text>
 </svg>
 </div>
   <p>第一階段與第三階段在原稿裡是用箭頭寫成的順序，各自拆成一條：</p>
   <div class="frame">
-<svg viewBox="0 0 940 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第一階段：歷史背景">
-<text x="40" y="26" font-size="11" fill="#685C45">第一階段：歷史背景</text>
-<rect x="40" y="54" width="197" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="138.5" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">印度瑜伽行派</text>
-<line x1="241" y1="77" x2="257" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M251,73.5 L251,80.5 L257,77 Z" fill="#8A7A58"/>
-<rect x="261" y="54" width="197" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="359.5" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">玄奘、窺基</text>
-<line x1="462" y1="77" x2="478" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M472,73.5 L472,80.5 L478,77 Z" fill="#8A7A58"/>
-<rect x="482" y="54" width="197" height="46" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="580.5" y="81.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">明清唯識學</text>
-<line x1="683" y1="77" x2="699" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M693,73.5 L693,80.5 L699,77 Z" fill="#8A7A58"/>
-<rect x="703" y="54" width="197" height="46" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="801.5" y="81.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">清末民初復興</text>
+<svg viewBox="0 0 940 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第一階段：歷史背景">
+<text x="12" y="26" font-size="13" fill="#685C45">第一階段：歷史背景</text>
+<path d="M10,44 H229 L249,70 L229,96 H10 Z" fill="#70581B"/>
+<text x="123.5" y="76" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">印度瑜伽行派</text>
+<path d="M237,44 H456 L476,70 L456,96 H237 L257,70 Z" fill="#70581B"/>
+<text x="360.5" y="76" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">玄奘、窺基</text>
+<path d="M464,44 H683 L703,70 L683,96 H464 L484,70 Z" fill="#9C3A28"/>
+<text x="587.5" y="76" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">明清唯識學</text>
+<path d="M691,44 H910 L930,70 L910,96 H691 L711,70 Z" fill="#9C3A28"/>
+<text x="814.5" y="76" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">清末民初復興</text>
 </svg>
 </div>
   <div class="frame">
-<svg viewBox="0 0 940 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第三階段：近代復興人物">
-<text x="40" y="26" font-size="11" fill="#685C45">第三階段：近代復興人物</text>
-<rect x="40" y="54" width="270.667" height="46" rx="3" fill="#F9F1E6" stroke="#DCC094"/>
-<text x="175.333" y="81.5" font-size="12" fill="#886120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">楊仁山</text>
-<line x1="314.667" y1="77" x2="330.667" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M324.667,73.5 L324.667,80.5 L330.667,77 Z" fill="#8A7A58"/>
-<rect x="334.667" y="54" width="270.667" height="46" rx="3" fill="#F5E4DC" stroke="#D5A088"/>
-<text x="470" y="81.5" font-size="12" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">歐陽竟無</text>
-<line x1="609.333" y1="77" x2="625.333" y2="77" stroke="#8A7A58" stroke-width="1.2"/>
-<path d="M619.333,73.5 L619.333,80.5 L625.333,77 Z" fill="#8A7A58"/>
-<rect x="629.333" y="54" width="270.667" height="46" rx="3" fill="#E4E9F1" stroke="#9FAEC8"/>
-<text x="764.667" y="81.5" font-size="12" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="600">呂澂、韓清淨</text>
+<svg viewBox="0 0 940 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第三階段：近代復興人物">
+<text x="12" y="26" font-size="13" fill="#685C45">第三階段：近代復興人物</text>
+<path d="M10,44 H304.667 L324.667,70 L304.667,96 H10 Z" fill="#70581B"/>
+<text x="161.333" y="76" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">楊仁山</text>
+<path d="M312.667,44 H607.333 L627.333,70 L607.333,96 H312.667 L332.667,70 Z" fill="#9C3A28"/>
+<text x="474" y="76" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">歐陽竟無</text>
+<path d="M615.333,44 H910 L930,70 L910,96 H615.333 L635.333,70 Z" fill="#2E3E62"/>
+<text x="776.667" y="76" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" letter-spacing="1">呂澂、韓清淨</text>
 </svg>
 </div>
   <p class="chainline"><b>一句話總結：</b>清末民初唯識學的復興，是以楊仁山的經典整理為基礎，以歐陽竟無及支那內學院、韓清淨及三時學會的研究為重要支柱，將玄奘系唯識學重新帶入近代中國的學術與思想舞台。</p>
