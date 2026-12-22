@@ -30,6 +30,29 @@ function subDirs(dir) {
     .sort(byNumber);
 }
 
+// 每頁的來源性質（顯示在網站的工具列與搜尋結果；五類的說明在 index.html 的 SRC）：
+//   原典 sutra、書籍 book、網路資源 web、AI 整理 ai、心得 note
+// 由上往下比對路徑，第一個符合的為準；都不符合就是 AI 整理。新增整本原書時，要在 book 那幾條補上路徑
+const SOURCES = [
+  ['sutra', /^html\/4\.佛學經典\/0\.佛經原典\//],
+  ['ai', /^html\/9\.心得筆記\/從網站看我的學佛方法與態度/],          // 由 AI 分析網站寫成
+  ['note', /^html\/9\.心得筆記\//],
+  ['book', /^html\/6\.書籍網路\/1\.印順\/\d+\.印順_[^/]+\.html$/],   // 佛法概論、唯識學探源
+  ['book', /^html\/6\.書籍網路\/1\.印順\/[^/]+\/\d+\./],            // 有編號的是原書章節，沒編號的是整理條目
+  ['book', /^html\/6\.書籍網路\/4\.劉紀璐_中國哲學導論\//],
+  ['book', /^html\/6\.書籍網路\/3\.聖嚴法師\/聖嚴_學佛三書\.html$/],
+  ['web', /^html\/6\.書籍網路\/30\.其他\/01\.傅佩榮_/],              // 臺大開放式課程
+  ['web', /^html\/6\.書籍網路\/16\.王利杰\//],
+  ['web', /^html\/2\.歷史演進\/2-2\.原始佛教\/印度佛教史地理圖略/],   // 莊春江網站的地圖與地名表
+  ['web', /^html\/6\.書籍網路\/21\.耿侃唯識\/駁斥耿侃/],              // 轉載網路文章
+];
+function sourceOf(rel, file) {
+  const rule = SOURCES.find((r) => r[1].test(rel));
+  if (rule) return rule[0];
+  // 影片整理的頁面開頭都有「影片來源：…」
+  return rel.startsWith('html/6.書籍網路/') && fs.readFileSync(file, 'utf8').includes('影片來源') ? 'web' : 'ai';
+}
+
 // 遞迴讀取一個資料夾：先列 HTML 檔，再列子資料夾（分組，可多層）；沒有檔案的資料夾略過
 function readDir(dir, relDir) {
   const files = fs.readdirSync(dir, { withFileTypes: true })
@@ -41,6 +64,7 @@ function readDir(dir, relDir) {
       n: name,
       p: relDir + '/' + name,
       s: fs.statSync(path.join(dir, name)).size,
+      k: sourceOf(relDir + '/' + name, path.join(dir, name)),
     }));
   for (const sub of subDirs(dir)) {
     const children = readDir(path.join(dir, sub), relDir + '/' + sub);
