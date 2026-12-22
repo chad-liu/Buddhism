@@ -3,148 +3,534 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="md2html">
 <title>《大乘百法明門論》</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
-    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+    --ground:#E2D8C4;--paper:#F4ECDC;--ink:#241E14;--muted:#685C45;
+    --gold:#70581B;--cinnabar:#9C3A28;--indigo:#2E3E62;--jade:#3E5C4E;
+    --rule:#CBB994;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--ground);color:var(--ink);
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-    line-height:1.8;-webkit-font-smoothing:antialiased}
+    line-height:1.75;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
-  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
-  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
-    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:40px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:14px;color:var(--gold);
+    letter-spacing:.5em;margin:0 0 10px}
   h1{font-family:"Noto Serif TC",serif;font-weight:700;
-    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
-  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
-  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
-  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
-    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
-  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
-  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
-  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
-  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
-  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
-  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
-  section{margin-bottom:52px;scroll-margin-top:16px}
-  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
-    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
-  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
-    margin:28px 0 10px;color:var(--cinnabar)}
-  p{margin:0 0 12px;font-size:15px}
-  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
-  li ul,li ol{margin:4px 0 6px}
-  li .lp{margin:4px 0 6px;font-size:15px}
-  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
-    margin:20px 0 8px;color:var(--gold)}
-  li{margin:3px 0}
-  strong{color:var(--ink-black);font-weight:600;
-    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
-  em{color:var(--muted)}
-  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
-  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
-  a.wl:hover{border-bottom-style:solid}
-  span.wl{border-bottom-color:transparent}
-  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
-    background:var(--paper);border:1px solid var(--rule)}
-  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
-  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
-    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
-    letter-spacing:.06em;white-space:nowrap}
-  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
-  tr:last-child td{border-bottom:0}
-  td:first-child{white-space:nowrap}
-  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    font-size:clamp(28px,5vw,40px);letter-spacing:.12em;margin:0 0 12px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:60ch}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:20px;
+    letter-spacing:.1em;margin:0 0 4px}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15.5px;
+    letter-spacing:.08em;margin:28px 0 6px;color:var(--gold)}
+  .sub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+  section{margin-bottom:56px}
+  p{margin:0 0 14px;font-size:14.5px}
+  .frame{background:var(--paper);border:1px solid var(--rule);padding:8px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+  .frame svg{display:block;min-width:900px;width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;
+    background:var(--paper)}
+  th,td{border:1px solid var(--rule);padding:9px 13px;text-align:left;
+    vertical-align:top}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;color:var(--gold);
+    background:#EFE4CE;white-space:nowrap}
+  blockquote{margin:0 0 16px;padding:16px 20px;background:var(--paper);
     border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
-    font-size:15px;letter-spacing:.03em}
-  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
-    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
-    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
-  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
-  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
-  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+    font-size:15px;letter-spacing:.04em}
+  .callout{background:var(--paper);border:1px solid var(--rule);padding:18px 20px;
+    margin-bottom:40px;font-size:14px}
+  .callout b{font-family:"Noto Serif TC",serif;letter-spacing:.04em}
+  .chainline{font-family:"Noto Serif TC",serif;font-size:15px;letter-spacing:.04em;
+    background:var(--paper);border:1px solid var(--rule);padding:14px 18px;
+    margin:0 0 16px;line-height:2}
+  ol,ul{margin:0 0 14px;padding-left:1.6em;font-size:14.5px}
+  li{margin-bottom:4px}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);
+    font-size:12.5px}
+  .caveat{border-left:2px solid var(--rule);padding-left:14px;color:var(--muted);
+    font-size:13.5px}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+  .src{color:var(--muted);font-size:12.5px}
+  a{color:var(--indigo)}
+  .eq{text-align:center;font-size:16px;color:var(--gold);letter-spacing:.04em;
+    font-family:'Noto Serif TC',serif;margin:16px 0}
+  dl.meta{margin:18px 0;border-top:1px solid var(--rule)}
+  dl.meta>div{display:flex;gap:16px;padding:9px 2px;
+    border-bottom:1px solid var(--rule)}
+  dl.meta dt{flex:0 0 92px;color:var(--gold);font-weight:600;font-size:13.5px;
+    margin:0}
+  dl.meta dd{margin:0;font-size:14.5px}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <p class="eyebrow">Mahāyāna Śatadharma · 世親</p>
-  <h1>《大乘百法明門論》</h1>
-  <p class="lede"></p>
-  <div class="tags"><span>百法明門論</span><span>世親</span><span>唯識</span><span>五位百法</span><span>心所法</span><span>無我</span></div>
+  <p class="eyebrow">Mahayana-satadharma-prakasamukha-sastra</p>
+  <h1>《大乘百法明門論》：用一百種法分析身心與世界</h1>
+  <p class="lede">《大乘百法明門論》，簡稱《百法明門論》，是漢傳唯識學的重要入門論典，傳統上歸於世親（Vasubandhu）造，玄奘譯。它的核心任務，是把佛教所分析的身心與現象，整理成一套有系統的分類架構，總計一百種「法」。</p>
 </header>
 
-<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">與其他唯識典籍的關係</a></li><li><a href="#s3">宗旨：破執著</a></li><li><a href="#s4">五大類（五位百法）</a></li><li><a href="#s5">知識蒸餾</a></li><li><a href="#s6">相關條目</a></li></ol></nav>
+<div class="callout">
+  <b>這部論追問什麼</b><br>
+  如果說《唯識二十論》主要追問「外境是否必須獨立於心識而存在」，那麼《百法明門論》則進一步追問：<b>我們所經驗的世界，可以分解成哪些基本的心理活動、心理因素、物質現象，以及其他存在與變化的條件？</b><br>
+  它<b>不是單純列出一百個名詞</b>，而是透過分類，幫助修學者辨識心識如何運作、煩惱如何生起，以及如何理解無我與空性。
+</div>
 
-<section id="s1"><h2>基本資料</h2>
-<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>作者</td><td><a class="wl" href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F2.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98%2F%E5%94%AF%E8%AD%98%2F03.%E4%B8%96%E8%A6%AA.html" target="_top">世親</a>（Vasubandhu）</td></tr><tr><td>漢譯</td><td><a class="wl" href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F3.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%2F%E6%B3%95%E7%9B%B8%E5%94%AF%E8%AD%98%E5%AE%97%2F01.%E7%8E%84%E5%A5%98(602~664).html" target="_top">玄奘</a>譯，唐貞觀年間</td></tr><tr><td>字數</td><td>原文幾百字，極短但信息密度極高</td></tr><tr><td>來源</td><td>壓縮自<a class="wl" href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F2.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98%2F%E5%94%AF%E8%AD%98%2F01.%E5%BD%8C%E5%8B%92.html" target="_top">彌勒</a>《瑜伽師地論》的 660 法</td></tr><tr><td>別稱</td><td>唯識學的「元素週期表」</td></tr></tbody></table></div>
+<section>
+  <h2>一、基本資料</h2>
+  <dl class="meta">
+    <div><dt>作者</dt><dd>世親（Vasubandhu，傳統歸屬）</dd></div>
+    <div><dt>譯者</dt><dd>玄奘</dd></div>
+    <div><dt>所屬</dt><dd>印度大乘瑜伽行派、漢傳法相唯識學</dd></div>
+    <div><dt>核心內容</dt><dd>將諸法歸納為五位百法</dd></div>
+    <div><dt>主要用途</dt><dd>建立唯識學的基本分類、理解心識與心理活動</dd></div>
+  </dl>
+  <p>《百法明門論》的篇幅不長，但它的分類系統與《成唯識論》密切相關。學習者通常會先以百法建立概念架構，再深入閱讀《成唯識論》及相關注疏。</p>
+  <p>其中最重要的分類原則是「五位百法」：心法 8 種、心所有法 51 種、色法 11 種、心不相應行法 24 種、無為法 6 種。</p>
+  <p class="eq">8 + 51 + 11 + 24 + 6 = 100</p>
+  <p class="caveat">這一百法是<b>唯識學的教義分類，不應直接理解成現代自然科學所說的一百種物質或一百個獨立實體</b>。</p>
 </section>
-<section id="s2"><h2>與其他唯識典籍的關係</h2>
-<div class="tbl"><table><thead><tr><th>典籍</th><th>比喻</th></tr></thead><tbody><tr><td><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F6.%E7%91%9C%E4%BC%BD%E8%A1%8C%E7%B3%BB%28%E5%94%AF%E8%AD%98%29%2F%E3%80%8A%E5%94%AF%E8%AD%98%E4%B8%89%E5%8D%81%E9%A0%8C%E3%80%8B.html" target="_top">唯識三十頌</a></td><td>憲法（告訴你意識系統如何運轉）</td></tr><tr><td><strong>《百法明門論》</strong></td><td>元素週期表（告訴你這個系統由哪些材料構成）</td></tr><tr><td><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F6.%E7%91%9C%E4%BC%BD%E8%A1%8C%E7%B3%BB%28%E5%94%AF%E8%AD%98%29%2F%E3%80%8A%E5%85%AB%E8%AD%98%E8%A6%8F%E7%9F%A9%E9%A0%8C%E3%80%8B.html" target="_top">八識規矩頌</a></td><td>臨床診斷手冊（告訴你你的意識此刻在幹什麼）</td></tr></tbody></table></div>
+
+<section>
+  <h2>二、五位百法：整體架構</h2>
+  <div class="frame">
+<svg viewBox="0 0 940 234.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五位百法整體架構">
+<text x="12" y="26" font-size="13" fill="#685C45">二、五位百法：整體架構</text>
+<path d="M470,102.6 L470,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,139.2 L475,130.2 L465,130.2 Z" fill="#8A7A58"/>
+<path d="M470,102.6 L470,111.7 Q470,120.9 460.9,120.9 L288.4,120.9 Q282.8,120.9 282.8,126.5 L282.8,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M282.8,139.2 L287.8,130.2 L277.8,130.2 Z" fill="#8A7A58"/>
+<path d="M470,102.6 L470,111.7 Q470,120.9 479.1,120.9 L651.6,120.9 Q657.2,120.9 657.2,126.5 L657.2,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M657.2,139.2 L662.2,130.2 L652.2,130.2 Z" fill="#8A7A58"/>
+<path d="M470,102.6 L470,111.7 Q470,120.9 460.9,120.9 L101.2,120.9 Q95.5,120.9 95.5,126.5 L95.5,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M95.5,139.2 L100.5,130.2 L90.5,130.2 Z" fill="#8A7A58"/>
+<path d="M470,102.6 L470,111.7 Q470,120.9 479.1,120.9 L838.9,120.9 Q844.5,120.9 844.5,126.5 L844.5,132.2" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M844.5,139.2 L849.5,130.2 L839.5,130.2 Z" fill="#8A7A58"/>
+<rect x="384.4" y="44" width="171.2" height="58.6" rx="8" fill="#5A4F3A"/>
+<text x="470" y="70" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一百法</text>
+<text x="470" y="89.2" font-size="13" fill="#FBF6EA" text-anchor="middle">分析一切法的五大類</text>
+<rect x="11" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M17,139.2 V222.9 H16 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="98.5" y="168" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一、心法</text>
+<text x="98.5" y="186.7" font-size="13" fill="#3A3020" text-anchor="middle">8 種</text>
+<text x="98.5" y="205.1" font-size="13" fill="#3A3020" text-anchor="middle">認知活動本身</text>
+<rect x="198.2" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M204.2,139.2 V222.9 H203.2 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="285.8" y="168.3" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">二、心所有法</text>
+<text x="285.8" y="187" font-size="13" fill="#3A3020" text-anchor="middle">51 種</text>
+<text x="285.8" y="205" font-size="12.5" fill="#3A3020" text-anchor="middle">伴隨心識而起的心理活動</text>
+<rect x="385.5" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M391.5,139.2 V222.9 H390.5 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="473" y="168" font-size="15" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三、色法</text>
+<text x="473" y="186.7" font-size="13" fill="#3A3020" text-anchor="middle">11 種</text>
+<text x="473" y="205.1" font-size="13" fill="#3A3020" text-anchor="middle">物質與感官對象</text>
+<rect x="572.7" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M578.7,139.2 V222.9 H577.7 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="660.2" y="168.7" font-size="15" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">四、心不相應行法</text>
+<text x="660.2" y="187.4" font-size="13" fill="#3A3020" text-anchor="middle">24 種</text>
+<text x="660.2" y="204.8" font-size="12" fill="#3A3020" text-anchor="middle">依其他法建立的關係與概念</text>
+<rect x="760" y="139.2" width="169.1" height="83.7" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M766,139.2 V222.9 H765 a5,5 0 0 1 -5,-5 V144.2 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="847.5" y="168" font-size="15" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五、無為法</text>
+<text x="847.5" y="186.7" font-size="13" fill="#3A3020" text-anchor="middle">6 種</text>
+<text x="847.5" y="205.1" font-size="13" fill="#3A3020" text-anchor="middle">不屬於生滅造作的法</text>
+</svg>
+</div>
+  <p class="caveat">這五類<b>並不是把世界分成五個互不相干的區域</b>，而是用不同的角度，分析經驗中的認知、心理因素、物質現象、抽象關係及無為法。</p>
 </section>
-<section id="s3"><h2>宗旨：破執著</h2>
-<p>開篇第一句：</p>
-<blockquote>「如世尊言，一切法無我。何等一切法？云何為無我？」</blockquote>
-<p>世親不是在做百科全書，而是在用分類法<strong>破執著</strong>：你以為有一個實心的「我」在體驗這個世界——世親把你的體驗拆成100個零件擺在你面前，問：「哪個是我？」</p>
+
+<section>
+  <h2>三、第一位：心法（8 種）</h2>
+  <p>心法指八種識，是唯識學理解認知活動的核心。</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>編號</th><th>心法</th><th>基本意義</th></tr>
+    <tr><th>1</th><td>眼識</td><td>依眼根而起的視覺認知</td></tr>
+    <tr><th>2</th><td>耳識</td><td>依耳根而起的聽覺認知</td></tr>
+    <tr><th>3</th><td>鼻識</td><td>依鼻根而起的嗅覺認知</td></tr>
+    <tr><th>4</th><td>舌識</td><td>依舌根而起的味覺認知</td></tr>
+    <tr><th>5</th><td>身識</td><td>依身根而起的觸覺認知</td></tr>
+    <tr><th>6</th><td>意識</td><td>思考、判斷、概念分別等活動</td></tr>
+    <tr><th>7</th><td>末那識</td><td>執著於「我」的深層心識活動</td></tr>
+    <tr><th>8</th><td>阿賴耶識</td><td>攝持種子、維繫生命相續的識</td></tr>
+  </table>
+  </div>
+
+  <h3>八識如何理解？</h3>
+  <p>以「看到一朵花」為例：</p>
+  <div class="frame">
+<svg viewBox="0 0 940 181" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八識如何理解？以「看到一朵花」為例">
+<text x="12" y="26" font-size="13" fill="#685C45">八識如何理解？以「看到一朵花」為例</text>
+<rect x="9.9" y="44" width="210.8" height="125" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H213.7 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="115.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">眼識</text>
+<text x="115.3" y="130.5" font-size="14" fill="#3A3020" text-anchor="middle">產生視覺認知。</text>
+<rect x="246.4" y="44" width="210.8" height="125" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M246.4,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="351.8" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">意識</text>
+<text x="262.4" y="119" font-size="14" fill="#3A3020">辨認它是花，聯想到名稱、</text>
+<text x="262.4" y="142" font-size="14" fill="#3A3020">用途與記憶。</text>
+<rect x="482.8" y="44" width="210.8" height="125" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H686.6 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="588.2" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">末那識</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">可能把經驗與「我喜歡」</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">「這是我的」等自我執著聯</text>
+<text x="498.8" y="153.5" font-size="14" fill="#3A3020">繫起來。</text>
+<rect x="719.3" y="44" width="210.8" height="125" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M719.3,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="824.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">阿賴耶識</text>
+<text x="735.3" y="107.5" font-size="14" fill="#3A3020">在唯識理論中，與過去熏習</text>
+<text x="735.3" y="130.5" font-size="14" fill="#3A3020">所形成的種子及經驗</text>
+<text x="735.3" y="153.5" font-size="14" fill="#3A3020">相續有關。</text>
+</svg>
+</div>
+  <p class="caveat">這<b>只是便於理解的示例</b>。實際的唯識理論對八識的生起條件、同時活動及彼此關係，有更精細的分析。</p>
 </section>
-<section id="s4"><h2>五大類（五位百法）</h2>
-<h3>第一類：心法（8個）</h3>
-<p>八識——眼識、耳識、鼻識、舌識、身識、意識、末那識、阿賴耶識。</p>
-<p>意識系統的主機，一切體驗的發生器。</p>
-<h3>第二類：心所法（51個）</h3>
-<p>與心相應的心理功能（進程）。</p>
-<p>CPU（心法）是中性的；跑在上面的進程有好有壞——有的是殺毒軟件（善心所），有的是惡意程序（煩惱心所）。</p>
-<p>51個心所再分為六組：</p>
-<div class="tbl"><table><thead><tr><th>組別</th><th>說明</th></tr></thead><tbody><tr><td>遍行心所（5）</td><td>每一個心念都有的基礎功能</td></tr><tr><td>別境心所（5）</td><td>只在特定情境出現</td></tr><tr><td>善心所（11）</td><td>信、精進、慚、愧等</td></tr><tr><td>根本煩惱（6）</td><td>貪、瞋、癡、慢、疑、惡見</td></tr><tr><td>隨煩惱（20）</td><td>忿、恨、覆、惱等</td></tr><tr><td>不定心所（4）</td><td>悔、眠、尋、伺</td></tr></tbody></table></div>
-<h3>第三類：色法（11個）</h3>
-<p>五根（感官器官）+ 五境（感官對象）+ 法處所攝色（無實體但意識可處理的，如夢境、想像）。</p>
-<p>唯識不否認色法存在，但強調你體驗到的色法全是心識變現的結果。</p>
-<h3>第四類：心不相應行法（24個）</h3>
-<p>既非物質也非心理活動的抽象結構：時間、空間、數字、速度、因果、名稱、生住異滅……</p>
-<p>你天天在用，但它們是意識處理信息時產生的<strong>抽象結構</strong>。</p>
-<h3>第五類：無為法（6個）</h3>
-<p>不生滅的法：涅槃、真如等。</p>
+
+<section>
+  <h2>四、第二位：心所有法（51 種）</h2>
+  <p>「心所有法」又稱心所，指與心識相應的心理活動或心理因素。例如，看見一朵花時，除了視覺認知，還可能產生注意、感受、喜愛、判斷及記憶。唯識學把這些心理因素進一步分類。</p>
+  <div class="frame">
+<svg viewBox="0 0 940 214.6" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="心所有法六組">
+<text x="12" y="26" font-size="13" fill="#685C45">四、第二位：心所有法（51 種）</text>
+<path d="M470,90.4 L470,102.8 Q470,114.8 458,114.8 L404.4,114.8 Q392.4,114.8 392.4,126.8 L392.4,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M392.4,151.4 L397.4,142.4 L387.4,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 482,114.8 L535.6,114.8 Q547.6,114.8 547.6,126.8 L547.6,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M547.6,151.4 L552.6,142.4 L542.6,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 458,114.8 L249.3,114.8 Q237.3,114.8 237.3,126.8 L237.3,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M237.3,151.4 L242.3,142.4 L232.3,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 482,114.8 L690.7,114.8 Q702.7,114.8 702.7,126.8 L702.7,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M702.7,151.4 L707.7,142.4 L697.7,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 458,114.8 L94.1,114.8 Q82.1,114.8 82.1,126.8 L82.1,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M82.1,151.4 L87.1,142.4 L77.1,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 482,114.8 L845.9,114.8 Q857.9,114.8 857.9,126.8 L857.9,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M857.9,151.4 L862.9,142.4 L852.9,142.4 Z" fill="#8A7A58"/>
+<rect x="363" y="44" width="214" height="46.4" rx="8" fill="#9C3A28"/>
+<text x="470" y="72.6" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第二位：心所有法（51 種）</text>
+<rect x="11" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M17,151.4 V202.6 H16 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="85.1" y="182.4" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五遍行（5 種）</text>
+<rect x="166.1" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M172.1,151.4 V202.6 H171.1 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="240.3" y="182.4" font-size="15" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五別境（5 種）</text>
+<rect x="321.3" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M327.3,151.4 V202.6 H326.3 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="395.4" y="181.5" font-size="12.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">十一善心所（11 種）</text>
+<rect x="476.4" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M482.4,151.4 V202.6 H481.4 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="550.6" y="181.7" font-size="13" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">六根本煩惱（6 種）</text>
+<rect x="631.6" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M637.6,151.4 V202.6 H636.6 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="705.7" y="181.3" font-size="12" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">二十隨煩惱（20 種）</text>
+<rect x="786.7" y="151.4" width="142.3" height="51.2" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M792.7,151.4 V202.6 H791.7 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="860.9" y="181.7" font-size="13" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">四不定心所（4 種）</text>
+</svg>
+</div>
+
+  <h3>1. 五遍行（5 種）</h3>
+  <p>遍行心所是心識活動中最基本的一組。</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>心所</th><th>意義</th><th>例子</th></tr>
+    <tr><th>作意</th><td>引導心識注意對象</td><td>注意到桌上的花</td></tr>
+    <tr><th>觸</th><td>根、境、識等條件和合而有的接觸作用</td><td>視覺認知與對象相接</td></tr>
+    <tr><th>受</th><td>對經驗的感受性</td><td>感到愉快、不愉快或中性</td></tr>
+    <tr><th>想</th><td>取相、辨認特徵</td><td>辨認花的顏色與形狀</td></tr>
+    <tr><th>思</th><td>推動心識造作與行動</td><td>決定靠近或摘下花</td></tr>
+  </table>
+  </div>
+
+  <h3>2. 五別境（5 種）</h3>
+  <p>這些心所與特定認知對象或心理條件有關。</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>心所</th><th>意義</th></tr>
+    <tr><th>欲</th><td>希求、想要</td></tr>
+    <tr><th>勝解</th><td>對所認知內容形成確定的理解或認可</td></tr>
+    <tr><th>念</th><td>記持、不忘失曾經經驗的內容</td></tr>
+    <tr><th>定</th><td>令心專注於所緣</td></tr>
+    <tr><th>慧</th><td>辨析、簡擇、理解</td></tr>
+  </table>
+  </div>
+
+  <h3>3. 十一善心所（11 種）</h3>
+  <p>這組心所與善的心理狀態及修行有關。</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>心所</th><th>意義</th></tr>
+    <tr><th>信</th><td>對實德能等生起清淨信受</td></tr>
+    <tr><th>精進</th><td>勇悍地努力修善斷惡</td></tr>
+    <tr><th>慚</th><td>依自身與正法等而羞恥於作惡</td></tr>
+    <tr><th>愧</th><td>顧及世間規範與他人評價而羞恥於作惡</td></tr>
+    <tr><th>無貪</th><td>不過度執取、不貪著</td></tr>
+    <tr><th>無瞋</th><td>不懷瞋恨、具有不害的心向</td></tr>
+    <tr><th>無癡</th><td>不愚昧，具有正確理解</td></tr>
+    <tr><th>輕安</th><td>身心調適、輕快安穩</td></tr>
+    <tr><th>不放逸</th><td>防止惡法生起，促進善法增長</td></tr>
+    <tr><th>行捨</th><td>心保持平衡，不過度躁動或偏執</td></tr>
+    <tr><th>不害</th><td>不損害眾生，具有悲憫精神</td></tr>
+  </table>
+  </div>
+
+  <h3>4. 六根本煩惱（6 種）</h3>
+  <p>根本煩惱是其他許多煩惱與不善心理活動的重要根源。</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>心所</th><th>意義</th></tr>
+    <tr><th>貪</th><td>貪著、渴求</td></tr>
+    <tr><th>瞋</th><td>憤怒、敵意</td></tr>
+    <tr><th>癡</th><td>無明、愚昧</td></tr>
+    <tr><th>慢</th><td>自高、比較而生的傲慢</td></tr>
+    <tr><th>疑</th><td>對真理、因果或正確道路產生疑惑</td></tr>
+    <tr><th>不正見</th><td>錯誤的見解</td></tr>
+  </table>
+  </div>
+  <p>「不正見」還可細分為五種：身見、邊見、邪見、見取見、戒禁取見。</p>
+
+  <h3>5. 二十隨煩惱（20 種）</h3>
+  <p>隨煩惱是伴隨或依附煩惱而起的心理活動。依傳統分類，可分為小、中、大三組。</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>分組</th><th>心所</th></tr>
+    <tr><th>小隨煩惱（10）</th><td>忿、恨、覆、惱、嫉、慳、誑、諂、害、憍</td></tr>
+    <tr><th>中隨煩惱（2）</th><td>無慚、無愧</td></tr>
+    <tr><th>大隨煩惱（8）</th><td>惛沈、掉舉、不信、懈怠、放逸、失念、散亂、不正知</td></tr>
+  </table>
+  </div>
+  <p>例如：</p>
+  <ul>
+    <li><b>忿</b>：遇到不如意的事，立即生起憤怒。</li>
+    <li><b>恨</b>：對過去的傷害長期懷怨。</li>
+    <li><b>嫉</b>：見到他人得到利益或成就而心生嫉妒。</li>
+    <li><b>慳</b>：對財物、知識或資源過度吝惜。</li>
+    <li><b>掉舉</b>：心躁動不安，難以安住。</li>
+    <li><b>散亂</b>：心識四處攀緣，不能專注。</li>
+    <li><b>失念</b>：忘失應當記持的對象或正念。</li>
+    <li><b>不正知</b>：對自己的身心活動或行為缺乏正確辨識。</li>
+  </ul>
+
+  <h3>6. 四不定心所（4 種）</h3>
+  <p class="caveat">這四種心所的性質，<b>須依其具體條件判斷，不能一概判定為善或惡</b>。</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>心所</th><th>意義</th></tr>
+    <tr><th>睡眠</th><td>心識活動與睡眠狀態相關</td></tr>
+    <tr><th>惡作</th><td>對已做或未做之事產生追悔</td></tr>
+    <tr><th>尋</th><td>對對象進行較粗略的思索、尋求</td></tr>
+    <tr><th>伺</th><td>對對象進行較細緻的觀察、推求</td></tr>
+  </table>
+  </div>
+  <p class="eq">5 + 5 + 11 + 6 + 20 + 4 = 51</p>
 </section>
-<section id="s5"><h2>知識蒸餾</h2>
-<p>世親做了一件現代大語言模型時代的人特別能理解的事情：把660個法<strong>壓縮成100個</strong>，去掉重複和次要的，保留結構上不可或缺的核心節點。壓縮了6.6倍，核心信息一個沒丟。</p>
+
+<section>
+  <h2>五、第三位：色法（11 種）</h2>
+  <p>色法指物質性或具有質礙、變礙特徵的法。百法分類中共有十一種。</p>
+  <div class="frame">
+<svg viewBox="0 0 940 226.8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="色法三分">
+<text x="12" y="26" font-size="13" fill="#685C45">五、第三位：色法（11 種）</text>
+<path d="M470,90.4 L470,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,151.4 L475,142.4 L465,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 482,114.8 L772.6,114.8 Q784.6,114.8 784.6,126.8 L784.6,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M784.6,151.4 L789.6,142.4 L779.6,142.4 Z" fill="#8A7A58"/>
+<path d="M470,90.4 L470,102.8 Q470,114.8 458,114.8 L167.4,114.8 Q155.4,114.8 155.4,126.8 L155.4,144.4" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M155.4,151.4 L160.4,142.4 L150.4,142.4 Z" fill="#8A7A58"/>
+<rect x="363" y="44" width="214" height="46.4" rx="8" fill="#70581B"/>
+<text x="470" y="72.6" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第三位：色法（11 種）</text>
+<rect x="9.9" y="151.4" width="291" height="63.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M15.9,151.4 V214.8 H14.9 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="158.4" y="179.8" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五根（5）</text>
+<text x="158.4" y="199" font-size="13" fill="#3A3020" text-anchor="middle">眼根、耳根、鼻根、舌根、身根</text>
+<rect x="324.5" y="151.4" width="291" height="63.4" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M330.5,151.4 V214.8 H329.5 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="473" y="179.8" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五境（5）</text>
+<text x="473" y="199" font-size="13" fill="#3A3020" text-anchor="middle">色境、聲境、香境、味境、觸境</text>
+<rect x="639.1" y="151.4" width="291" height="63.4" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M645.1,151.4 V214.8 H644.1 a5,5 0 0 1 -5,-5 V156.4 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="787.6" y="179.8" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法處所攝色（1）</text>
+<text x="787.6" y="199" font-size="13" fill="#3A3020" text-anchor="middle">歸於法處的色法</text>
+</svg>
+</div>
+  <div class="tscroll">
+  <table>
+    <tr><th>分類</th><th>內容</th></tr>
+    <tr><th>五根（5）</th><td>眼根、耳根、鼻根、舌根、身根</td></tr>
+    <tr><th>五境（5）</th><td>色境、聲境、香境、味境、觸境</td></tr>
+    <tr><th>法處所攝色（1）</th><td>歸於法處的色法</td></tr>
+  </table>
+  </div>
+
+  <h3>如何理解五根、五境？</h3>
+  <ul>
+    <li><b>五根</b>：感官認知所依的根。</li>
+    <li><b>五境</b>：感官所緣取的對象。</li>
+    <li><b>法處所攝色</b>：歸入法處的特殊色法，不能簡單等同於一般可見、可觸的物體。</li>
+  </ul>
+  <p class="caveat">要注意，唯識學中的「色法」<b>不能直接等同現代物理學所定義的物質</b>。它是佛教論典依自身的認知與存在分類所建立的概念。</p>
 </section>
-<section id="s6"><h2>相關條目</h2>
-<ul><li><a class="wl" href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F2.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98%2F%E5%94%AF%E8%AD%98%2F03.%E4%B8%96%E8%A6%AA.html" target="_top">世親</a> — 作者</li><li><a class="wl" href="/#f=html%2F2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2%2F2-4.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98%2F%E5%94%AF%E8%AD%98%E8%AB%96%E6%A6%82%E8%AB%96.html" target="_top">唯識論概論</a> — 八識與三性的整體說明</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F6.%E7%91%9C%E4%BC%BD%E8%A1%8C%E7%B3%BB%28%E5%94%AF%E8%AD%98%29%2F%E3%80%8A%E5%94%AF%E8%AD%98%E4%B8%89%E5%8D%81%E9%A0%8C%E3%80%8B.html" target="_top">唯識三十頌</a> — 同為世親著作</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F6.%E7%91%9C%E4%BC%BD%E8%A1%8C%E7%B3%BB%28%E5%94%AF%E8%AD%98%29%2F%E3%80%8A%E5%85%AB%E8%AD%98%E8%A6%8F%E7%9F%A9%E9%A0%8C%E3%80%8B.html" target="_top">八識規矩頌</a> — 唯識學臨床手冊</li><li><a class="wl" href="/#f=html%2F5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E%2F3.%E8%A7%80%E5%BF%B5%E6%80%9D%E6%83%B3%2F%E7%84%A1%E6%88%91.html" target="_top">無我</a> — 百法分析的終極目的</li><li><a class="wl" href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F2.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98%2F%E5%94%AF%E8%AD%98%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a> — 「六部核心經論：六個維度看同一件事」一節，本論在六部經論體系中的「分類維度」定位</li></ul>
+
+<section>
+  <h2>六、第四位：心不相應行法（24 種）</h2>
+  <p><b>這一類最容易令人困惑。</b>「心不相應行法」並不是心識本身，也不是一般意義上的物質，而是指依色、心等法的關係或變化而安立的法。以下列出傳統百法分類的二十四種：</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>編號</th><th>法</th><th>簡要說明</th></tr>
+    <tr><th>1</th><td>得</td><td>成就、獲得某種法的關係</td></tr>
+    <tr><th>2</th><td>命根</td><td>維持一期生命的條件</td></tr>
+    <tr><th>3</th><td>眾同分</td><td>同類眾生或事物的共同性</td></tr>
+    <tr><th>4</th><td>異生性</td><td>凡夫與聖者在修證上的區別</td></tr>
+    <tr><th>5</th><td>無想定</td><td>令某些心、心所活動止息的禪定</td></tr>
+    <tr><th>6</th><td>滅盡定</td><td>令受、想等心所活動止息的禪定</td></tr>
+    <tr><th>7</th><td>無想報</td><td>無想天的異熟果報</td></tr>
+    <tr><th>8</th><td>名身</td><td>名稱的集合</td></tr>
+    <tr><th>9</th><td>句身</td><td>句子的集合</td></tr>
+    <tr><th>10</th><td>文身</td><td>構成名句的文字單位</td></tr>
+    <tr><th>11</th><td>生</td><td>生起、出現</td></tr>
+    <tr><th>12</th><td>老</td><td>衰變、老化</td></tr>
+    <tr><th>13</th><td>住</td><td>暫時安住</td></tr>
+    <tr><th>14</th><td>無常</td><td>壞滅、變化</td></tr>
+    <tr><th>15</th><td>流轉</td><td>因果相續、流轉不息</td></tr>
+    <tr><th>16</th><td>定異</td><td>因果差別及其確定性</td></tr>
+    <tr><th>17</th><td>相應</td><td>諸法依條件相互關聯</td></tr>
+    <tr><th>18</th><td>勢速</td><td>迅速變化、運行</td></tr>
+    <tr><th>19</th><td>次第</td><td>前後次序</td></tr>
+    <tr><th>20</th><td>方</td><td>方位、空間方向</td></tr>
+    <tr><th>21</th><td>時</td><td>時間</td></tr>
+    <tr><th>22</th><td>數</td><td>數量、數目</td></tr>
+    <tr><th>23</th><td>和合性</td><td>諸法和合的關係</td></tr>
+    <tr><th>24</th><td>不和合性</td><td>諸法不和合的關係</td></tr>
+  </table>
+  </div>
+  <p class="caveat">這一類的學習關鍵是：唯識學把某些關係、秩序與變化特徵獨立分類，<b>但不因此就把它們視為不依條件而獨立存在的實體</b>。</p>
+  <p>例如，「時間」可以用來描述事件的先後與持續；「次第」用來描述排列順序。這些概念在百法中有其分類位置，但其存在方式與心法、色法並不相同。</p>
+</section>
+
+<section>
+  <h2>七、第五位：無為法（6 種）</h2>
+  <p>「無為」與「有為」相對。有為法是依因緣造作而生滅變化的法；無為法則不屬於這類生滅造作。傳統百法分類的六種無為法如下：</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>編號</th><th>無為法</th><th>基本意義</th></tr>
+    <tr><th>1</th><td>虛空無為</td><td>不受障礙的空間性之安立</td></tr>
+    <tr><th>2</th><td>擇滅無為</td><td>由智慧簡擇而證得的滅</td></tr>
+    <tr><th>3</th><td>非擇滅無為</td><td>不由智慧簡擇而成立的滅</td></tr>
+    <tr><th>4</th><td>不動滅無為</td><td>與特定禪定境界相關的滅</td></tr>
+    <tr><th>5</th><td>想受滅無為</td><td>與滅盡定所說的想、受止息相關</td></tr>
+    <tr><th>6</th><td>真如無為</td><td>諸法真實如是的理性</td></tr>
+  </table>
+  </div>
+  <p class="caveat"><b>不同注疏對個別無為法的解釋，可能在細節上有所不同。</b>尤其「真如」不是普通意義上的物質，<b>也不能直接理解為藏在萬物背後的一個永恆自我</b>。</p>
+  <p>在唯識學的脈絡中，無為法的分類涉及如何理解解脫、滅除煩惱，以及對諸法真實性的認識。</p>
+</section>
+
+<section>
+  <h2>八、百法與唯識修行有什麼關係？</h2>
+  <p>百法<b>不是只供背誦的名詞清單</b>。它的修學意義，在於幫助我們分析經驗與煩惱。例如，當一個人受到批評而憤怒，可以試著依百法的概念來觀察：</p>
+  <div class="frame">
+<svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八、百法與唯識修行有什麼關係？">
+<text x="12" y="26" font-size="13" fill="#685C45">八、百法與唯識修行有什麼關係？</text>
+<path d="M40,67 L40,313" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,320 L45,311 L35,311 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,229 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="229" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,283 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="283" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="73" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">心法</text>
+<text x="213" y="72" font-size="14" fill="#3A3020">意識正在理解對方說了什麼。</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">心所有法</text>
+<text x="213" y="126" font-size="14" fill="#3A3020">受、想、思等心理活動參與其中。</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="181" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">煩惱心所</text>
+<text x="213" y="180" font-size="14" fill="#3A3020">瞋、忿、恨或其他隨煩惱可能生起。</text>
+<rect x="70" y="206" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,206 V252 H75 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="235" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">因果與熏習</text>
+<text x="213" y="234" font-size="14" fill="#3A3020">反覆採取相同的反應方式，可能形成更強的習慣。</text>
+<rect x="70" y="260" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,260 V306 H75 a5,5 0 0 1 -5,-5 V265 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="289" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">修行方向</text>
+<text x="213" y="288" font-size="14" fill="#3A3020">藉由正確理解、正念與智慧，逐步減少煩惱的支配。</text>
+</svg>
+</div>
+  <p class="caveat">這<b>只是把唯識分類用於日常反省的示例，不是說每次生氣都必然同時具備所有上述心所</b>。</p>
+  <p>百法幫助修學者從「我就是生氣」的整體感受，轉而分析：哪些認知活動、感受、執取及煩惱正在發生？這種分析有助於減少把暫時的心理狀態認作固定不變的「我」。</p>
+</section>
+
+<section>
+  <h2>九、《百法明門論》與其他唯識經論的關係</h2>
+  <div class="frame">
+<svg viewBox="0 0 940 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="九、《百法明門論》與其他唯識經論的關係">
+<text x="12" y="26" font-size="13" fill="#685C45">九、《百法明門論》與其他唯識經論的關係</text>
+<path d="M309,75 L330,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M337,75 L328,80 L328,70 Z" fill="#8A7A58"/>
+<path d="M603,75 L624,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M631,75 L622,80 L622,70 Z" fill="#8A7A58"/>
+<path d="M764,106 L764,133" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M764,140 L769,131 L759,131 Z" fill="#8A7A58"/>
+<path d="M631,173 L610,173" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M603,173 L612,168 L612,178 Z" fill="#8A7A58"/>
+<rect x="46" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M52,44 V106 H51 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="179" y="71.7" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《大乘百法明門論》</text>
+<text x="179" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">入門</text>
+<rect x="340" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M346,44 V106 H345 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="473" y="71.7" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《唯識二十論》</text>
+<text x="473" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">入門後深化</text>
+<rect x="634" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M640,44 V106 H639 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="767" y="71.7" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《唯識三十頌》</text>
+<text x="767" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">建立系統</text>
+<rect x="634" y="142" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M640,142 V204 H639 a5,5 0 0 1 -5,-5 V147 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="767" y="169.7" font-size="16.5" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《成唯識論》</text>
+<text x="767" y="188.9" font-size="13" fill="#3A3020" text-anchor="middle">進階</text>
+<rect x="340" y="142" width="260" height="62" rx="8" fill="#3E5C4E"/>
+<text x="470" y="169.7" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《成唯識論述記》</text>
+<text x="470" y="188.9" font-size="13" fill="#FBF6EA" text-anchor="middle">進階研究</text>
+</svg>
+</div>
+  <div class="tscroll">
+  <table>
+    <tr><th>經論</th><th>核心功能</th><th>學習順序建議</th></tr>
+    <tr><th>《大乘百法明門論》</th><td>建立五位百法的分類架構</td><td>入門</td></tr>
+    <tr><th>《唯識二十論》</th><td>論證唯識、討論外境問題</td><td>入門後深化</td></tr>
+    <tr><th>《唯識三十頌》</th><td>概括八識、三性與轉依等核心教義</td><td>建立系統</td></tr>
+    <tr><th>《成唯識論》</th><td>詳細論述唯識宗的教義及論證</td><td>進階</td></tr>
+    <tr><th>《成唯識論述記》</th><td>窺基對《成唯識論》的重要注釋</td><td>進階研究</td></tr>
+  </table>
+  </div>
+  <p class="src">同資料夾已有的對應頁面：<a href="%E3%80%8A%E5%94%AF%E8%AD%98%E4%BA%8C%E5%8D%81%E8%AB%96%E3%80%8B.html">《唯識二十論》</a>、<a href="%E3%80%8A%E5%94%AF%E8%AD%98%E4%B8%89%E5%8D%81%E9%A0%8C%E3%80%8B%E5%AD%B8%E7%BF%92%E8%97%8D%E5%9C%96.html">《唯識三十頌》學習藍圖</a>、<a href="%E3%80%8A%E6%88%90%E5%94%AF%E8%AD%98%E8%AB%96%E3%80%8B.html">《成唯識論》</a>、<a href="%E3%80%8A%E6%88%90%E5%94%AF%E8%AD%98%E8%AB%96%E3%80%8B%E5%AD%B8%E7%BF%92%E8%97%8D%E5%9C%96.html">《成唯識論》學習藍圖</a>。</p>
+</section>
+
+<section>
+  <h2>十、總結</h2>
+  <p>《百法明門論》最值得掌握的，<b>不是單純記住一百個名詞</b>，而是理解它如何建立一套分析身心與現象的分類系統。</p>
+  <ul>
+    <li><b>心法八種</b>：認知活動的基本分類。</li>
+    <li><b>心所有法五十一種</b>：心理活動、善法與煩惱的細緻分析。</li>
+    <li><b>色法十一種</b>：物質性與感官對象。</li>
+    <li><b>心不相應行法二十四種</b>：關係、秩序、變化及其他安立的法。</li>
+    <li><b>無為法六種</b>：理解不屬於生滅造作的法。</li>
+  </ul>
+  <p>學習百法之後，便能更有系統地閱讀《唯識二十論》的外境辯論，以及《唯識三十頌》對八識、三性和轉依的論述。</p>
+  <p class="chainline"><b>一句話總結：</b>《百法明門論》提供唯識學的「分類工具」；《唯識二十論》提供唯識學的「論證方法」；《唯識三十頌》則提供唯識學的「核心理論綱要」。</p>
 </section>
 
 <footer>
-  <div>資料來源：</div>
-  <ul><li>意識的元素週期表 唯識百法明門論</li></ul>
-  <div>建立日期：2026-06-17 · 最後更新：2026-06-17</div>
+  本頁由《大乘百法明門論》.md 轉製，文字內容依原稿，六張結構式段落改繪為向量圖（原稿無圍欄區塊），十一張表格依原稿表格重排、共 80 列；原稿無圖片。相關主題另見同資料夾〈《唯識二十論》〉〈《唯識三十頌》學習藍圖〉〈《成唯識論》〉〈《唯識學》的「八識」學習藍圖〉，以及〈佛學經典／《俱舍論》學習藍圖〉。
 </footer>
 
 </div>
-<!-- pgTop -->
-<style>
-  #pgTop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
-    border:1px solid var(--rule);background:var(--paper);color:var(--cinnabar);font-size:20px;line-height:1;
-    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .2s}
-  #pgTop.show{opacity:.9;visibility:visible}
-  #pgTop:hover{opacity:1;border-color:var(--cinnabar)}
-</style>
-<button id="pgTop" title="回頁首" aria-label="回頁首">↑</button>
-<script>
-(function () {
-  let framed = false;
-  try { framed = window.top !== window && !!window.parent.document.getElementById('toTop'); } catch (e) {}
-  if (framed) return;
-  const b = document.getElementById('pgTop');
-  addEventListener('scroll', () => b.classList.toggle('show', scrollY > innerHeight / 2));
-  b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
-})();
-</script>
 </body>
 </html>

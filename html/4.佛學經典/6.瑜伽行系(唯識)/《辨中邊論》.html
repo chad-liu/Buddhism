@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《辨中邊論》</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#E2D8C4;--paper:#F4ECDC;--ink:#241E14;--muted:#685C45;
+    --gold:#70581B;--cinnabar:#9C3A28;--indigo:#2E3E62;--jade:#3E5C4E;
+    --rule:#CBB994;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:40px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:14px;color:var(--gold);
+    letter-spacing:.5em;margin:0 0 10px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(28px,5vw,40px);letter-spacing:.12em;margin:0 0 12px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:60ch}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:20px;
+    letter-spacing:.1em;margin:0 0 4px}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15.5px;
+    letter-spacing:.08em;margin:28px 0 6px;color:var(--gold)}
+  .sub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+  section{margin-bottom:56px}
+  p{margin:0 0 14px;font-size:14.5px}
+  .frame{background:var(--paper);border:1px solid var(--rule);padding:8px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+  .frame svg{display:block;min-width:900px;width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;
+    background:var(--paper)}
+  th,td{border:1px solid var(--rule);padding:9px 13px;text-align:left;
+    vertical-align:top}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;color:var(--gold);
+    background:#EFE4CE;white-space:nowrap}
+  blockquote{margin:0 0 16px;padding:16px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.04em}
+  .callout{background:var(--paper);border:1px solid var(--rule);padding:18px 20px;
+    margin-bottom:40px;font-size:14px}
+  .callout b{font-family:"Noto Serif TC",serif;letter-spacing:.04em}
+  .chainline{font-family:"Noto Serif TC",serif;font-size:15px;letter-spacing:.04em;
+    background:var(--paper);border:1px solid var(--rule);padding:14px 18px;
+    margin:0 0 16px;line-height:2}
+  ol,ul{margin:0 0 14px;padding-left:1.6em;font-size:14.5px}
+  li{margin-bottom:4px}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);
+    font-size:12.5px}
+  .caveat{border-left:2px solid var(--rule);padding-left:14px;color:var(--muted);
+    font-size:13.5px}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+  .src{color:var(--muted);font-size:12.5px}
+  a{color:var(--indigo)}
+  dl.meta{margin:18px 0;border-top:1px solid var(--rule)}
+  dl.meta>div{display:flex;gap:16px;padding:9px 2px;
+    border-bottom:1px solid var(--rule)}
+  dl.meta dt{flex:0 0 92px;color:var(--gold);font-weight:600;font-size:13.5px;
+    margin:0}
+  dl.meta dd{margin:0;font-size:14.5px}
+  blockquote.gatha{border-left:3px solid var(--gold);margin:20px 0;
+    padding:10px 0 10px 20px;font-family:'Noto Serif TC',serif;font-size:18px;
+    line-height:1.9;color:var(--gold);letter-spacing:.06em}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Madhyantavibhaga</p>
+  <h1>《辨中邊論》：如何理解空性，又避免落入兩邊？</h1>
+  <p class="lede">《辨中邊論》是印度大乘佛教瑜伽行派的重要論典，傳統上歸於彌勒（Maitreya）說、世親（Vasubandhu）造釋，玄奘譯。</p>
+</header>
+
+<div class="callout">
+  <b>它的核心問題</b><br>
+  如何辨別佛法中的正確中道，<b>既不執著於事物具有固定不變的自性，也不因為一切法皆空，就誤以為因果、修行與解脫都不存在</b>？<br>
+  這部論的特色，是以「虛妄分別」與「空」之間的關係為中心，系統整理大乘佛教的修行道路。它既探討諸法的真實性，也說明如何從錯誤認知走向智慧與解脫。<br>
+  《辨中邊論》尤其適合用來理解：<b>唯識學所說的「空」，究竟空掉什麼？又有什麼不能因此被否定？</b>
+</div>
+
+<section>
+  <h2>開場：它在唯識論典裡的位置</h2>
+  <p>若把前面讀過的幾部唯識論典放在一起：</p>
+  <div class="frame">
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="若把前面讀過的幾部唯識論典放在一起">
+<text x="12" y="26" font-size="13" fill="#685C45">若把前面讀過的幾部唯識論典放在一起</text>
+<rect x="9.9" y="44" width="210.8" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H213.7 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="115.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《百法明門論》</text>
+<text x="115.3" y="119" font-size="14" fill="#3A3020" text-anchor="middle">分類身心與一切法。</text>
+<rect x="246.4" y="44" width="210.8" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M246.4,82 V51 a7,7 0 0 1 7,-7 H450.2 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="351.8" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《唯識二十論》</text>
+<text x="262.4" y="107.5" font-size="14" fill="#3A3020">論證唯識，回應外境實有的</text>
+<text x="262.4" y="130.5" font-size="14" fill="#3A3020">質疑。</text>
+<rect x="482.8" y="44" width="210.8" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M482.8,82 V51 a7,7 0 0 1 7,-7 H686.6 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="588.2" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《辨中邊論》</text>
+<text x="498.8" y="107.5" font-size="14" fill="#3A3020">辨別中道、空性、虛妄分別</text>
+<text x="498.8" y="130.5" font-size="14" fill="#3A3020">與修行的關係。</text>
+<rect x="719.3" y="44" width="210.8" height="102" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M719.3,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="824.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《唯識三十頌》</text>
+<text x="824.7" y="119" font-size="14" fill="#3A3020" text-anchor="middle">濃縮唯識學的核心理論。</text>
+</svg>
+</div>
+  <p>《辨中邊論》尤其適合用來理解：<b>唯識學所說的「空」，究竟空掉什麼？又有什麼不能因此被否定？</b></p>
+</section>
+
+<section>
+  <h2>一、基本資料</h2>
+  <dl class="meta">
+    <div><dt>梵文名稱</dt><dd>Madhyāntavibhāga</dd></div>
+    <div><dt>論典傳承</dt><dd>彌勒說、世親造釋（傳統歸屬）</dd></div>
+    <div><dt>漢譯</dt><dd>玄奘譯《辯中邊論》</dd></div>
+    <div><dt>所屬傳統</dt><dd>瑜伽行派、唯識學</dd></div>
+    <div><dt>核心概念</dt><dd>中道、虛妄分別、空性、三性、三無性</dd></div>
+    <div><dt>主要功能</dt><dd>說明正確理解空性的方法，以及菩薩修行的理論架構</dd></div>
+  </dl>
+  <p class="caveat">這部論的思想與《中邊分別論》及其梵文、藏譯傳本的研究密切相關。閱讀時應注意，<b>傳統的作者歸屬、不同語言版本的文本關係，以及現代學術對瑜伽行派早期發展的重建，是彼此相關但不完全相同的研究問題</b>。</p>
+</section>
+
+<section>
+  <h2>二、全論最重要的偈頌</h2>
+  <p>《辨中邊論》最具代表性的思想，集中在一首談論「虛妄分別」與「空性」的偈頌：</p>
+  <blockquote class="gatha">虛妄分別有，於此二都無；<br>此中唯有空，於彼亦有此。</blockquote>
+  <p>這首偈頌可以說是理解全論的關鍵。</p>
+  <div class="frame">
+<svg viewBox="0 0 940 386" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、全論最重要的偈頌">
+<text x="12" y="26" font-size="13" fill="#685C45">二、全論最重要的偈頌</text>
+<rect x="10" y="44" width="920" height="82" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M16,44 V126 H15 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="32" y="69" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">「虛妄分別有」：經驗與認知活動並非全然不存在</text>
+<text x="32" y="91" font-size="14" fill="#3A3020">「虛妄分別」是指心識對經驗進行分別，並把主體、對象及其關係</text>
+<text x="32" y="113" font-size="14" fill="#3A3020">執著為具有獨立自性的存在。</text>
+<rect x="10" y="134" width="920" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M16,134 V194 H15 a5,5 0 0 1 -5,-5 V139 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="32" y="159" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">「於此二都無」：能取與所取的自性不可得</text>
+<text x="32" y="181" font-size="14" fill="#3A3020">這裡的「二」，主要指能取與所取：</text>
+<rect x="10" y="202" width="920" height="82" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M16,202 V284 H15 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="32" y="227" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">「此中唯有空」：空性不是什麼都沒有</text>
+<text x="32" y="249" font-size="14" fill="#3A3020">空掉的是被錯誤安立的自性，而不是把所有認知活動、</text>
+<text x="32" y="271" font-size="14" fill="#3A3020">因果關係與修行可能性全部否定。</text>
+<rect x="10" y="292" width="920" height="82" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M16,292 V374 H15 a5,5 0 0 1 -5,-5 V297 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="32" y="317" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">「於彼亦有此」：空性並不離開緣起的經驗</text>
+<text x="32" y="339" font-size="14" fill="#3A3020">空性不是在世界之外另有一個神祕的東西，</text>
+<text x="32" y="361" font-size="14" fill="#3A3020">而是指現象中所執著的主客二分自性不可得。</text>
+</svg>
+</div>
+
+  <h3>1. 「虛妄分別有」：經驗與認知活動並非全然不存在</h3>
+  <p>「虛妄分別」是指心識對經驗進行分別，並把主體、對象及其關係執著為具有獨立自性的存在。例如，看見一個人對自己不友善，心中可能立刻生起：</p>
+  <ul>
+    <li>「他一定看不起我。」</li>
+    <li>「他就是一個壞人。」</li>
+    <li>「我受到羞辱了。」</li>
+  </ul>
+  <p>這些念頭並非毫無因果條件，但我們對情境的解讀可能混入了投射、執著與錯誤推論。</p>
+  <p class="caveat">因此，「虛妄分別有」<b>並不是說一切認知都完全不存在</b>，而是承認分別活動確實發生，同時指出它可能以錯誤方式理解經驗。</p>
+
+  <h3>2. 「於此二都無」：能取與所取的自性不可得</h3>
+  <p>這裡的「二」，主要指能取與所取：</p>
+  <ul>
+    <li><b>能取</b>：被認為正在認知的主體。</li>
+    <li><b>所取</b>：被認為獨立存在、供主體認知的對象。</li>
+  </ul>
+  <p class="caveat">問題<b>不在於日常經驗中完全沒有主體與對象的區別</b>，而在於我們是否把這種區別當成兩個各自獨立、具有固定自性的實體。唯識學認為，這種主客二分的實體化，是理解錯誤的重要來源。</p>
+
+  <h3>3. 「此中唯有空」：空性不是什麼都沒有</h3>
+  <p><b>這句話尤其容易被誤解。</b>空性不是把所有現象一筆勾銷，而是指出：在虛妄分別之中，能取與所取的實體性並不存在。</p>
+  <p class="caveat">換言之，<b>空掉的是被錯誤安立的自性，而不是把所有認知活動、因果關係與修行可能性全部否定</b>。</p>
+
+  <h3>4. 「於彼亦有此」：空性並不離開緣起的經驗</h3>
+  <p>這句話進一步防止我們把「空」理解為藏在現象背後的另一個獨立實體。</p>
+  <p class="caveat"><b>空性不是在世界之外另有一個神祕的東西</b>，而是指現象中所執著的主客二分自性不可得。</p>
+  <p>因此，這首偈頌的整體思想可以整理成：虛妄分別不是完全不存在；但它所執著的主體與對象，並不具有它所想像的獨立自性。空性正是在這樣的關係中被理解。</p>
+  <p class="chainline">這也是《辨中邊論》辨別中道的核心：<b>既不把虛妄分別當成絕對真實，也不把空性理解成絕對的虛無。</b></p>
+</section>
+
+<section>
+  <h2>三、什麼是「中邊」？</h2>
+  <p>「中」是中道，「邊」是兩種偏失的立場。<b>不同佛教論典對兩邊的具體分析並不完全相同</b>，但在理解本論時，可以先掌握以下兩個方向。</p>
+  <div class="frame">
+<svg viewBox="0 0 940 248.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中道與兩邊">
+<text x="12" y="26" font-size="13" fill="#685C45">三、什麼是「中邊」？</text>
+<path d="M234.6,139.3 L234.6,151.7 Q234.6,163.7 246.6,163.7 L460.1,163.7 Q470,163.7 470,173.6 L470,183.5" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,190.5 L475,181.5 L465,181.5 Z" fill="#8A7A58"/>
+<path d="M705.4,139.3 L705.4,151.7 Q705.4,163.7 693.4,163.7 L479.9,163.7 Q470,163.7 470,173.6 L470,183.5" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M470,190.5 L475,181.5 L465,181.5 Z" fill="#8A7A58"/>
+<rect x="9.9" y="44" width="449.4" height="95.3" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H452.3 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="234.6" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">常邊</text>
+<text x="234.6" y="104.2" font-size="14" fill="#3A3020" text-anchor="middle">認為事物具有固定、獨立、不變的自性</text>
+<text x="234.6" y="127.2" font-size="14" fill="#3A3020" text-anchor="middle">觀察一切法依因緣而生，自性不可得</text>
+<rect x="480.7" y="44" width="449.4" height="95.3" rx="8" fill="#EDEFF1" stroke="#2E3E62" stroke-opacity="0.4"/>
+<path d="M480.7,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#2E3E62"/>
+<text x="705.4" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">斷邊</text>
+<text x="705.4" y="104.2" font-size="14" fill="#3A3020" text-anchor="middle">認為既然一切皆空，因果、修行與解脫也都不存在</text>
+<text x="705.4" y="127.2" font-size="14" fill="#3A3020" text-anchor="middle">空性不等於虛無，因緣作用仍須正確理解</text>
+<rect x="74.1" y="190.6" width="791.8" height="46.4" rx="8" fill="#3E5C4E"/>
+<text x="470" y="219.1" font-size="15" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">既不把虛妄分別當成絕對真實，也不把空性理解成絕對的虛無</text>
+</svg>
+</div>
+  <div class="tscroll">
+  <table>
+    <tr><th>偏失</th><th>主要問題</th><th>中道的提醒</th></tr>
+    <tr><th>常邊</th><td>認為事物具有固定、獨立、不變的自性</td><td>觀察一切法依因緣而生，自性不可得</td></tr>
+    <tr><th>斷邊</th><td>認為既然一切皆空，因果、修行與解脫也都不存在</td><td>空性不等於虛無，因緣作用仍須正確理解</td></tr>
+  </table>
+  </div>
+  <p>例如，一個人可能認為「我的個性永遠不會改變」，這是一種把自我固定化的傾向；另一個人則可能說「既然一切皆空，做什麼都沒有意義」，這又可能落入斷滅的理解。</p>
+  <p class="caveat">《辨中邊論》所要建立的中道，<b>不是把兩種極端各退一步</b>，而是透過智慧，辨明事物如何依條件而生，以及我們如何錯誤地賦予它們固定自性。</p>
+</section>
+
+<section>
+  <h2>四、全論七品：每一品在討論什麼？</h2>
+  <p>玄奘譯《辯中邊論》全論分為七品。<b>這七品並非互不相關的教義清單</b>，而是由辨明現象與障礙，逐步進入真實、修行、證果及大乘道路的整體架構。</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>品次</th><th>品名</th><th>核心內容</th></tr>
+    <tr><th>第一</th><td>辯相品</td><td>分析虛妄分別、空性與中道的基本關係</td></tr>
+    <tr><th>第二</th><td>辯障品</td><td>說明修行與認知上有哪些障礙</td></tr>
+    <tr><th>第三</th><td>辯真實品</td><td>探討真實、空性及對諸法的正確認識</td></tr>
+    <tr><th>第四</th><td>辯修對治品</td><td>說明如何以相應的修行對治各種障礙</td></tr>
+    <tr><th>第五</th><td>辯修分位品</td><td>分析修行歷程中的不同階位</td></tr>
+    <tr><th>第六</th><td>辯得果品</td><td>說明修行所證得的果位</td></tr>
+    <tr><th>第七</th><td>辯無上乘品</td><td>說明大乘的特質、修行及殊勝意義</td></tr>
+  </table>
+  </div>
+
+  <h3>七品之間的邏輯</h3>
+  <div class="frame">
+<svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七品之間的邏輯">
+<text x="12" y="26" font-size="13" fill="#685C45">七品之間的邏輯</text>
+<path d="M200,67 L200,313" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M200,320 L205,311 L195,311 Z" fill="#8A7A58"/>
+<path d="M200,67 H230" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="200" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="73" font-size="16" fill="#70581B" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">第一品</text>
+<path d="M200,121 H230" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="200" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="127" font-size="16" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">第二品</text>
+<path d="M200,175 H230" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="200" cy="175" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="181" font-size="16" fill="#9C3A28" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">第三品</text>
+<path d="M200,229 H230" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="200" cy="229" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="235" font-size="16" fill="#2E3E62" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">第四至五品</text>
+<path d="M200,283 H230" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="200" cy="283" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<text x="178" y="289" font-size="16" fill="#3E5C4E" text-anchor="end" font-family="'Noto Serif TC',serif" font-weight="700">第六至七品</text>
+<rect x="230" y="44" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M236,44 V90 H235 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="252" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">辨認現象</text>
+<text x="373" y="72" font-size="14" fill="#3A3020">什麼是虛妄分別？什麼是空性？</text>
+<rect x="230" y="98" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M236,98 V144 H235 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="252" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">找出障礙</text>
+<text x="373" y="126" font-size="14" fill="#3A3020">哪些煩惱與錯誤認知阻礙解脫？</text>
+<rect x="230" y="152" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M236,152 V198 H235 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="252" y="181" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">理解真實</text>
+<text x="373" y="180" font-size="14" fill="#3A3020">如何正確認識諸法與空性？</text>
+<rect x="230" y="206" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M236,206 V252 H235 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="252" y="235" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">實際修行</text>
+<text x="373" y="234" font-size="14" fill="#3A3020">如何對治障礙，以及修行如何進展？</text>
+<rect x="230" y="260" width="700" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M236,260 V306 H235 a5,5 0 0 1 -5,-5 V265 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="252" y="289" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">證果與大乘</text>
+<text x="373" y="288" font-size="14" fill="#3A3020">修行的成果為何？大乘的道路如何成立？</text>
+</svg>
+</div>
+  <p class="caveat">這個架構顯示，《辨中邊論》<b>並不是只討論「世界是否存在」的哲學論著</b>，而是把認知分析、空性理解與菩薩修行結合起來。</p>
+</section>
+
+<section>
+  <h2>五、三性與三無性：理解空性的另一把鑰匙</h2>
+  <p>《辨中邊論》與唯識學的三性思想密切相關。若已讀過<a href="%E3%80%8A%E5%A4%A7%E4%B9%98%E7%99%BE%E6%B3%95%E6%98%8E%E9%96%80%E8%AB%96%E3%80%8B.html">《大乘百法明門論》</a>與<a href="%E3%80%8A%E5%94%AF%E8%AD%98%E4%BA%8C%E5%8D%81%E8%AB%96%E3%80%8B.html">《唯識二十論》</a>，這一部分可以幫助你把不同論典的概念串聯起來。</p>
+
+  <h3>1. 三性</h3>
+  <div class="frame">
+<svg viewBox="0 0 940 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1. 三性">
+<text x="12" y="26" font-size="13" fill="#685C45">1. 三性</text>
+<rect x="9.9" y="44" width="289.6" height="79" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">遍計所執性</text>
+<text x="154.7" y="107.5" font-size="14" fill="#3A3020" text-anchor="middle">依虛妄分別而執著的自性</text>
+<rect x="325.2" y="44" width="289.6" height="79" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">依他起性</text>
+<text x="470" y="107.5" font-size="14" fill="#3A3020" text-anchor="middle">依因緣條件而生起的現象</text>
+<rect x="640.5" y="44" width="289.6" height="79" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">圓成實性</text>
+<text x="785.3" y="107.5" font-size="14" fill="#3A3020" text-anchor="middle">於依他起中，遠離遍計所執而顯的真實性</text>
+</svg>
+</div>
+  <div class="tscroll">
+  <table>
+    <tr><th>三性</th><th>基本意義</th><th>生活中的理解方式</th></tr>
+    <tr><th>遍計所執性</th><td>依虛妄分別而執著的自性</td><td>把自己的推測當成對方確定的動機</td></tr>
+    <tr><th>依他起性</th><td>依因緣條件而生起的現象</td><td>情緒、記憶、環境與判斷相互影響</td></tr>
+    <tr><th>圓成實性</th><td>於依他起中，遠離遍計所執而顯的真實性</td><td>如實理解經驗，不再執著主客二分具有固定自性</td></tr>
+  </table>
+  </div>
+  <p>例如，同事沒有回覆訊息：</p>
+  <ul>
+    <li><b>遍計所執性</b>：認定「他一定故意忽略我」。</li>
+    <li><b>依他起性</b>：觀察實際發生的條件，例如工作繁忙、訊息未讀、溝通習慣等。</li>
+    <li><b>圓成實性</b>：透過智慧，理解這些經驗依條件而生，不必將主體與對象執著為具有固定自性。</li>
+  </ul>
+  <p class="caveat">這是<b>為了方便理解而設計的生活例子，不能取代論典對三性的精確定義</b>。</p>
+
+  <h3>2. 三無性</h3>
+  <p>唯識學也以三無性說明三性與空性的關係：</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>三無性</th><th>所對應的理解</th><th>核心意義</th></tr>
+    <tr><th>相無性</th><td>遍計所執性</td><td>虛妄安立的自性不可得</td></tr>
+    <tr><th>生無性</th><td>依他起性</td><td>緣起法並非從自身獨立、自性而生</td></tr>
+    <tr><th>勝義無性</th><td>圓成實性</td><td>從勝義觀察，諸法皆無獨立自性</td></tr>
+  </table>
+  </div>
+  <p class="caveat">這張表是<b>入門性的對照</b>。不同論典對三無性的解釋及其與三性的對應方式，<b>還需要結合原文與注疏深入研究</b>。</p>
+  <p>最重要的是：<b>三性不是三個互不相干的世界</b>，而是幫助我們理解同一經驗中的錯誤執取、緣起性與真實性的三個面向。</p>
+</section>
+
+<section>
+  <h2>六、《辨中邊論》與其他唯識經論的比較</h2>
+  <div class="tscroll">
+  <table>
+    <tr><th>論典</th><th>核心問題</th><th>學習價值</th></tr>
+    <tr><th>《百法明門論》</th><td>一切法如何分類？</td><td>建立唯識學的概念詞彙</td></tr>
+    <tr><th>《唯識二十論》</th><td>外境是否必須獨立於識而存在？</td><td>理解唯識的辯論與論證</td></tr>
+    <tr><th>《辨中邊論》</th><td>如何辨明虛妄分別、空性與中道？</td><td>深入理解空性及修行</td></tr>
+    <tr><th>《唯識三十頌》</th><td>八識、三性與轉依如何構成整體理論？</td><td>掌握唯識的核心架構</td></tr>
+    <tr><th>《成唯識論》</th><td>如何系統論證與解釋唯識教義？</td><td>進入漢傳法相唯識的進階研究</td></tr>
+  </table>
+  </div>
+  <p class="src">同資料夾的對應頁面：<a href="%E3%80%8A%E5%A4%A7%E4%B9%98%E7%99%BE%E6%B3%95%E6%98%8E%E9%96%80%E8%AB%96%E3%80%8B.html">《大乘百法明門論》</a>、<a href="%E3%80%8A%E5%94%AF%E8%AD%98%E4%BA%8C%E5%8D%81%E8%AB%96%E3%80%8B.html">《唯識二十論》</a>、<a href="%E3%80%8A%E5%94%AF%E8%AD%98%E4%B8%89%E5%8D%81%E9%A0%8C%E3%80%8B%E5%AD%B8%E7%BF%92%E8%97%8D%E5%9C%96.html">《唯識三十頌》學習藍圖</a>、<a href="%E3%80%8A%E6%88%90%E5%94%AF%E8%AD%98%E8%AB%96%E3%80%8B.html">《成唯識論》</a>。</p>
+  <p class="caveat">特別值得注意的是，《辨中邊論》與中觀思想都重視避免常、斷兩邊，<b>但不能因此認為兩者的理論完全相同</b>。</p>
+  <p>中觀通常以緣起性空、破除自性執為論證核心；瑜伽行派則經常透過虛妄分別、三性、識的活動及修道結構來說明空性。兩者有重要的思想交會，也存在值得仔細比較的理論差異。<span class="src">（另見<a href="../4.般若與中觀系/《中論》學習藍圖.html">《中論》學習藍圖</a>與<a href="../4.般若與中觀系/《中論》與《成唯識論》的比較.html">《中論》與《成唯識論》的比較</a>）</span></p>
+</section>
+
+<section>
+  <h2>七、建議的研讀方法</h2>
+  <p>如果要把《辨中邊論》納入完整的唯識學學習計畫，可以採取以下順序：</p>
+  <div class="frame">
+<svg viewBox="0 0 940 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七、建議的研讀方法">
+<text x="12" y="26" font-size="13" fill="#685C45">七、建議的研讀方法</text>
+<path d="M40,67 L40,313" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,320 L45,311 L35,311 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,229 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="229" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,283 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="283" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">第一步：熟悉核心偈頌</text>
+<text x="467.9" y="72" font-size="14" fill="#3A3020">先掌握「虛妄分別有，於此二都無」的基本意義</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">第二步：研讀辯相品與辯真實品</text>
+<text x="467.9" y="126" font-size="14" fill="#3A3020">這兩品有助於理解本論的基本理論</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="181" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">第三步：對照《唯識二十論》</text>
+<text x="467.9" y="180" font-size="14" fill="#3A3020">比較兩部論典如何處理外境、認知、虛妄分別與空性。</text>
+<rect x="70" y="206" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,206 V252 H75 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="235" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">第四步：研讀辯障、辯修對治及修行分位</text>
+<text x="467.9" y="234" font-size="14" fill="#3A3020">把哲學概念與煩惱、修行方法及菩薩道的實踐聯繫起來。</text>
+<rect x="70" y="260" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,260 V306 H75 a5,5 0 0 1 -5,-5 V265 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="289" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">第五步：再讀《唯識三十頌》與《成唯識論》</text>
+<text x="467.9" y="288" font-size="14" fill="#3A3020">進一步理解三性、三無性、八識、轉依</text>
+</svg>
+</div>
+  <h3>第一步：熟悉核心偈頌</h3>
+  <p>先掌握「虛妄分別有，於此二都無」的基本意義，弄清楚虛妄分別、能取、所取與空性的關係。</p>
+  <h3>第二步：研讀辯相品與辯真實品</h3>
+  <p>這兩品有助於理解本論的基本理論，以及它如何說明中道與空性。</p>
+  <h3>第三步：對照《唯識二十論》</h3>
+  <p>比較兩部論典如何處理外境、認知、虛妄分別與空性。前者更集中於唯識論證，後者則把中道與修行架構連結得更廣。</p>
+  <h3>第四步：研讀辯障、辯修對治及修行分位</h3>
+  <p>把哲學概念與煩惱、修行方法及菩薩道的實踐聯繫起來。</p>
+  <h3>第五步：再讀《唯識三十頌》與《成唯識論》</h3>
+  <p>進一步理解三性、三無性、八識、轉依，以及漢傳唯識對印度瑜伽行派思想的系統化詮釋。</p>
+</section>
+
+<section>
+  <h2>八、總結</h2>
+  <div class="frame">
+<svg viewBox="0 0 940 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="《辨中邊論》的核心，可以歸納為三個層次">
+<text x="12" y="26" font-size="13" fill="#685C45">《辨中邊論》的核心，可以歸納為三個層次</text>
+<rect x="9.9" y="44" width="289.6" height="102" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.4"/>
+<path d="M9.9,82 V51 a7,7 0 0 1 7,-7 H292.5 a7,7 0 0 1 7,7 V82 Z" fill="#9C3A28"/>
+<text x="154.7" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">認知層次</text>
+<text x="25.9" y="107.5" font-size="14" fill="#3A3020">虛妄分別如何形成我們對主體與對</text>
+<text x="25.9" y="130.5" font-size="14" fill="#3A3020">象的執著？</text>
+<rect x="325.2" y="44" width="289.6" height="102" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.4"/>
+<path d="M325.2,82 V51 a7,7 0 0 1 7,-7 H607.8 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="470" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">真實層次</text>
+<text x="470" y="119" font-size="14" fill="#3A3020" text-anchor="middle">如何理解空性，避免把空性誤解為虛無？</text>
+<rect x="640.5" y="44" width="289.6" height="102" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.4"/>
+<path d="M640.5,82 V51 a7,7 0 0 1 7,-7 H923.1 a7,7 0 0 1 7,7 V82 Z" fill="#3E5C4E"/>
+<text x="785.3" y="68.9" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">修行層次</text>
+<text x="656.5" y="107.5" font-size="14" fill="#3A3020">如何透過對治、修道與智慧，逐步解除錯</text>
+<text x="656.5" y="130.5" font-size="14" fill="#3A3020">誤認知與煩惱？</text>
+</svg>
+</div>
+  <p class="chainline">它與《百法明門論》《唯識二十論》相互補充：<b>百法提供分類工具，二十論集中論證唯識，而《辨中邊論》則進一步說明如何從虛妄分別理解空性</b>，並把這種理解放進完整的修行道路。</p>
+</section>
+
+<footer>
+  本頁由《辨中邊論》.md 轉製，文字內容依原稿，七張結構式段落改繪為向量圖（原稿無圍欄區塊），五張表格依原稿表格重排、共 20 列；原稿無圖片。相關主題另見同資料夾〈《大乘百法明門論》〉〈《唯識二十論》〉〈《唯識三十頌》學習藍圖〉〈《成唯識論》〉，以及〈佛學經典／《中論》學習藍圖〉〈佛學經典／《中論》與《成唯識論》的比較〉。
+</footer>
+
+</div>
+</body>
+</html>

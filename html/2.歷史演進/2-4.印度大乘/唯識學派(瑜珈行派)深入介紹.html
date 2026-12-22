@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="md2html">
+<title>唯識學派（瑜伽行派）深入介紹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  a.ext{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  a.ext:hover{border-bottom-style:solid}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:6px 0 22px;align-items:start}
+  figure{margin:0;background:var(--paper);border:1px solid var(--rule)}
+  figure img{display:block;width:100%;height:auto;background:#E3E1D6}  /* 依原圖比例完整顯示，不裁切 */
+  figure.wide{margin:6px 0 22px}
+  figure.wide img{height:auto;object-fit:contain}
+  figcaption{font-size:12px;line-height:1.55;color:var(--muted);padding:7px 10px}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+
+  .tbl{border:1px solid #A89F7C;border-radius:8px;background:#F6F4EA}
+  .tbl table{border-collapse:separate;border-spacing:0}
+  .tbl th{background:var(--gold);color:#FBF6EA;font-size:14.5px;letter-spacing:.08em;padding:11px 16px;border-bottom:0}
+  .tbl td{padding:11px 16px;border-bottom:1px solid #D3CFB8}
+  .tbl tbody tr:nth-child(even) td{background:#ECE9DB}
+  .tbl td:first-child{font-family:"Noto Serif TC",serif;font-weight:600;color:#5A4C16;
+    box-shadow:inset 5px 0 0 var(--gold);padding-left:20px}
+  .tbl th:first-child{padding-left:20px}
+  @media (max-width:600px){ .tbl th,.tbl td{padding:9px 11px} .tbl th:first-child,.tbl td:first-child{padding-left:15px}
+    .tbl td{min-width:7em} .tbl td:first-child{min-width:5.5em} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Yogācāra · 萬法唯識</p>
+  <h1>唯識學派（瑜伽行派）深入介紹</h1>
+  <p class="lede"><strong>瑜伽行派</strong>是印度大乘佛教最重要的哲學體系之一，與龍樹所代表的中觀學派並列為印度大乘佛教兩大思想主流。它對中國佛教的法相唯識宗，以及西藏佛教的部分哲學傳統，都產生了深遠影響。</p>
+  <div class="tags"></div>
+</header>
+
+<nav class="toc"><b>目錄</b><ol><li><a href="#s1">一、瑜伽行派是什麼？</a></li><li><a href="#s2">二、瑜伽行派的重要人物</a></li><li><a href="#s3">三、瑜伽行派的核心思想：心識如何形成人的世界？</a></li><li><a href="#s4">四、三性說：人究竟如何誤解世界？</a></li><li><a href="#s5">五、三無性：唯識如何理解空性？</a></li><li><a href="#s6">六、唯識的修行目標：轉識成智</a></li><li><a href="#s7">七、五位修行：從凡夫到佛果</a></li><li><a href="#s8">八、瑜伽行派與龍樹中觀學派的比較</a></li><li><a href="#s9">九、瑜伽行派與如來藏思想的關係</a></li><li><a href="#s10">十、瑜伽行派如何傳入中國？</a></li><li><a href="#s11">十一、瑜伽行派與中國其他佛教宗派的關係</a></li><li><a href="#s12">十二、瑜伽行派的重要經典</a></li><li><a href="#s13">十三、瑜伽行派與現代哲學、心理學的比較</a></li><li><a href="#s14">十四、瑜伽行派最值得深入思考的五個哲學問題</a></li><li><a href="#s15">十五、總結：如何掌握瑜伽行派的思想架構？</a></li></ol></nav>
+
+
+<p>如果說龍樹中觀主要追問：</p>
+<blockquote>一切事物既然都是緣起的，為什麼不能說它們具有獨立、固定的自性？</blockquote>
+<p>那麼瑜伽行派更進一步追問：</p>
+<blockquote>人所經驗的世界究竟如何形成？心識如何認識外在世界？為什麼會產生主客對立、煩惱與執著？又如何透過修行改變心識，達到解脫？</blockquote>
+<p>瑜伽行派最重要的特色，是把佛教的緣起思想深入運用到<strong>心識分析、認識論、心理活動、業力相續與修行轉化</strong>之中。</p>
+<p>它不只是主張「世界是心創造的」，而是建立了一套相當完整的心識理論，試圖解釋人如何認識世界、如何被自己的認知結構束縛，以及如何超越這些束縛。</p>
+<section id="s1"><h2>一、瑜伽行派是什麼？</h2>
+<h3>1. 名稱與語源</h3>
+<p>瑜伽行派的梵文名稱是：</p>
+<ul><li><strong>Yogācāra</strong>：瑜伽行、瑜伽實踐者之行。</li><li><strong>Vijñaptimātra</strong>：唯識、唯表、唯識所現。</li><li><strong>Cittamātra</strong>：唯心。</li></ul>
+<p>這幾個名稱彼此相關，但不能完全視為同義詞。</p>
+<div class="tbl"><table><thead><tr><th>名稱</th><th>意義</th><th>思想重點</th></tr></thead><tbody><tr><td>瑜伽行派</td><td>修習瑜伽觀行的傳統</td><td>禪觀、修行與心識分析</td></tr><tr><td>唯識</td><td>唯有識的表現或認知活動</td><td>主客體如何由識顯現</td></tr><tr><td>唯心</td><td>唯心、心識的重要性</td><td>心識與經驗世界的關係</td></tr></tbody></table></div>
+<p>「瑜伽」在這裡不是現代流行的身體伸展運動，而是指透過禪定、觀察、智慧等方法，深入認識心識運作的修行。</p>
+<p>「行」則強調實踐，不只是理論研究。</p>
+<p>因此，瑜伽行派可以理解為：</p>
+<p><strong>透過禪觀與哲學分析，研究心識如何運作，並以轉化心識作為解脫道路的大乘佛教思想體系。</strong></p>
+<h3>2. 歷史背景</h3>
+<p>瑜伽行派大約在西元四至五世紀逐漸形成完整的哲學體系，但其思想來源更早，可以追溯到早期大乘經典及佛教禪觀傳統。</p>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/jRFPgEDQaDqFs6Skz3DMWWFyHA7N_4bvNSfD-9jsyL-rVEq63zwWfvOZyIpWZ3EnjAI55lNYZ6wlS5BZhoq7VDndNHnYzBI2yPTcRLfoXoYhmtjCVWDWK_U8qGvsUDUhT5EQHN5Inm0-zBJPdz2oJOh4e8vVHoxKLBeR4GT66vI?purpose=inline" alt="無著與世親，西藏，18世紀末至19世紀初" loading="lazy" referrerpolicy="no-referrer"><figcaption>無著與世親，西藏，18世紀末至19世紀初</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/I-eHfCBCC-HmNPg9X9XxxHeGmwA8GvkyVUZ29NdKWQAXf6x7Jd-J3rhtLCukfCuJFCQ5ZpIP9bMICIVU82cUaINSsHMlrjsAKozPgelMgZXHDhoTWlSC9d-3trDVniL301Y3rEeI-LE5nKV7zRC2AG2BGUhmZ2NCETs5lKOqlIMErS54WTsF2tAlbDZCd6aK?purpose=inline" alt="那爛陀寺遺址" loading="lazy" referrerpolicy="no-referrer"><figcaption>那爛陀寺遺址</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/p8Th2XHZ8NHGBgPCn7XFZn5ilvJr6l31ZwqU38RJS59pXdeRKkrITx6YEE1tAE3MoRtYC-kOEExPeECIyoCpMmYeciTn9-MUC3_J200Rl3qIdnyS6HXbEX1WT9ayusSZUrWexqZKTmia7m-LyDi2dB6U8W7pAs2HXvOElQ_-tic?purpose=inline" alt="《楞伽經》梵文寫本" loading="lazy" referrerpolicy="no-referrer"><figcaption>《楞伽經》梵文寫本</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/JEIYD94B9bgCZPlE35WS2rKBJIlG2lBwFynstWOpEPQgkQ2N2pYZoi-uCCc5IrxKDFQyk8o5lG-vOPuMr8Ha1Rn1BMNRyh3jH-yZUdN2-3pkT5eBMeMOBkOEa_Ip49lvJfLOvMx2l9VVC-Gzy_7IMMjnRciNRcgcixVP8Xo9nbs?purpose=inline" alt="無著與彌勒菩薩（藏傳繪畫）" loading="lazy" referrerpolicy="no-referrer"><figcaption>無著與彌勒菩薩（藏傳繪畫）</figcaption></figure></div>
+<p>它的發展大致可以分為幾個階段：</p>
+<div class="tbl"><table><thead><tr><th>時期</th><th>重要人物或經典</th><th>主要發展</th></tr></thead><tbody><tr><td>思想醞釀期</td><td>《解深密經》等</td><td>三性、阿賴耶識、唯識思想逐漸成熟</td></tr><tr><td>早期瑜伽行</td><td>無著、世親</td><td>建立完整的唯識哲學與修行體系</td></tr><tr><td>論理發展期</td><td>陳那、法稱</td><td>發展認識論、因明與量論</td></tr><tr><td>印度後期發展</td><td>護法、安慧、戒賢等</td><td>深化唯識解釋與論辯</td></tr><tr><td>東亞傳承</td><td>玄奘、窺基等</td><td>形成中國法相唯識學</td></tr><tr><td>西藏傳承</td><td>寂護、蓮華戒等論師及後續傳承</td><td>與中觀思想產生多種交會</td></tr></tbody></table></div>
+<p>需要特別注意：瑜伽行派並非一開始就以一套固定教義出現。它是由經典、禪觀傳統、論師思想逐步發展而成的學術與修行傳統。</p>
+</section>
+<section id="s2"><h2>二、瑜伽行派的重要人物</h2>
+<p>瑜伽行派的思想發展，主要與彌勒、無著、世親三位人物有關，後來又經過陳那、法稱等人的發展。</p>
+<h3>1. 彌勒（Maitreya）</h3>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/1HQ83nAKVAczUfmWHl6RrtXjce67KJYOO_6GuA9wbC9giNOg68TkKMJDUFq7_cskbQZzYFRtHsVfWh4wn_gCyIfwu1seeuOj6PBs0FPyCdLDHPlH2McueFQHk0UhT33uQ6AH7wlb-2PaZ-f3Mdg2qEIdERyDlAd65PoFl5hNMsg?purpose=inline" alt="犍陀羅彌勒菩薩像，2至3世紀" loading="lazy" referrerpolicy="no-referrer"><figcaption>犍陀羅彌勒菩薩像，2至3世紀</figcaption></figure></div>
+<p>彌勒菩薩傳統上被視為瑜伽行派的重要思想源頭。傳統文獻記載無著曾從彌勒菩薩受學，並將相關教法傳出。</p>
+<p>傳統歸於彌勒的著作包括：</p>
+<ul><li>《瑜伽師地論》</li><li>《大乘莊嚴經論》</li><li>《辨中邊論》</li><li>《辨法法性論》</li><li>《究竟一乘寶性論》（歸屬與傳承關係另有討論）</li></ul>
+<p>其中，《瑜伽師地論》是瑜伽行派極重要的百科全書式著作，涵蓋禪定、心識、菩薩道、戒律、智慧與解脫等內容。</p>
+<p>從現代學術研究來看，這些著作的作者與形成過程並非全部都能確定，傳統歸屬與歷史考證需要區分。</p>
+<h3>2. 無著（Asaṅga）</h3>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/w2rCM-5nPiPSK8V4cZeUGjn7iRviqMV2kAcfHyEUW4OJShk7PvwU2FGQiyC2Vf28dOJ6J48e-9yO5-QRSX3ufL3yySroPjfEBzG-H7djUa0PFZees6j2P41njmau_p7500ww_Hz9Bp6n7kAAqnfrLvsHRRTymzBmYdJKseb3Ghk?purpose=inline" alt="無著（藏傳唐卡）" loading="lazy" referrerpolicy="no-referrer"><figcaption>無著（藏傳唐卡）</figcaption></figure></div>
+<p>無著是約四至五世紀的重要佛教論師，將瑜伽行思想發展成具有系統性的哲學與修行體系。</p>
+<p>無著的重要貢獻包括：</p>
+<ul><li>系統整理阿賴耶識思想。</li><li>深入發展三性與三無性。</li><li>建立菩薩修行的階位。</li><li>說明心識、業力與輪迴的關係。</li><li>將唯識思想與菩薩道結合。</li></ul>
+<p>重要著作：</p>
+<ul><li>《攝大乘論》</li><li>《顯揚聖教論》</li><li>《大乘阿毘達磨集論》</li></ul>
+<p>其中《攝大乘論》尤其重要，可以說是理解早期瑜伽行派哲學的核心著作之一。</p>
+<h3>3. 世親（Vasubandhu）</h3>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/T4ILzLK12wk9CyP6WgBdlG34aVQoJPcww8XR4-CJGzowoS_uSKGRYTmAtKygDL8p9PxY4IVe9XUz3a_TZFyDSiMijxXWvdY5v-QCDQqMDIyxmyALdcw_QySJzSSz9mfCe3RDW-tpnLGiNyPvZ-ehJ0Y9zKiGKUYpPcBw5iE_2Hs?purpose=inline" alt="世親（藏傳繪畫）" loading="lazy" referrerpolicy="no-referrer"><figcaption>世親（藏傳繪畫）</figcaption></figure></div>
+<p>世親原本以部派佛教阿毘達磨學聞名，後來轉向大乘思想，對唯識理論作出極精密的哲學整理。</p>
+<p>世親的重要著作包括：</p>
+<ul><li>《唯識二十論》</li><li>《唯識三十頌》</li><li>《百法明門論》</li><li>《大乘五蘊論》</li><li>《俱舍論》（早期阿毘達磨著作）</li></ul>
+<p>其中《唯識三十頌》只有三十首偈頌，卻幾乎濃縮了唯識學的核心架構。</p>
+<p>後來印度論師護法、安慧等人對其作出不同解釋，玄奘所傳入的中國唯識學尤其重視護法一系的思想。</p>
+<h3>4. 陳那與法稱</h3>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/5jYL6qlcy-ahoIT0HfCC7AyXzGqSHeB37OZwu3mUb4OqG3LgEe62tBTZe1UTaf3zKXCDPlUatOvgc_nBHIaOa98uSPQQrOQMfraciDyE85rXMiEid6UbJX8rL8GQqDWWScxJ0iyOItv9Wx0UnJthhUbxcSHZj7YqLpIYemc3OmQ?purpose=inline" alt="陳那（藏傳唐卡）" loading="lazy" referrerpolicy="no-referrer"><figcaption>陳那（藏傳唐卡）</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/-dfVjPPPJVpyKCIgpMyC1ZzS3jH_xW_ToqRGyvTBbFfQMzpVOQg7BEuhOJ0iu8UNCZdV75HFtNufeT4WkrKdorz1Hpe0Xf8QwhvpIkXiKDkqSkRACDr8lX-6wOEHBF8dtCz9hciNVDlVFen72vP6sqYA1pOtowMu0VYevSnJ2zA?purpose=inline" alt="法稱（藏傳唐卡）" loading="lazy" referrerpolicy="no-referrer"><figcaption>法稱（藏傳唐卡）</figcaption></figure></div>
+<ul><li><strong>陳那</strong>：發展佛教認識論與因明學，探討正確知識如何成立。</li><li><strong>法稱</strong>：進一步發展現量、比量、因果關係及知識有效性的理論。</li></ul>
+<p>這兩位論師讓瑜伽行傳統不只研究心識，也發展出成熟的認識論與邏輯學。</p>
+</section>
+<section id="s3"><h2>三、瑜伽行派的核心思想：心識如何形成人的世界？</h2>
+<p>瑜伽行派最重要的思想，不是單純宣稱「一切都是心」，而是認為：</p>
+<p><strong>人所經驗到的世界，並不是未經心識作用、原封不動地呈現在眼前；人的經驗始終涉及心識的認知、分別、記憶、習氣與執取。</strong></p>
+<p>例如，同樣一場大雨：</p>
+<ul><li>農夫可能覺得是久旱逢甘霖。</li><li>旅行者可能覺得行程被破壞。</li><li>失去親人的人可能因雨聲而想起悲傷。</li><li>小孩可能覺得雨水很好玩。</li></ul>
+<p>雨本身是一個因緣所生的現象，但每個人所經驗到的意義、感受和反應，卻受到各自的記憶、情緒、期待及認知習慣影響。</p>
+<p>瑜伽行派關心的正是這個問題：<strong>人究竟是在認識世界，還是在不知不覺中，把自己的認知結構投射到世界上？</strong></p>
+<h3>1. 唯識思想：萬法唯識究竟是什麼意思？</h3>
+<p>「萬法唯識」是瑜伽行派最著名的思想。</p>
+<p>梵文 <em>Vijñaptimātra</em>，通常翻譯為「唯識」或「唯表」，其核心是說明人所經驗的對象，都是在識的活動中呈現的。</p>
+<p>這裡必須區分三個問題：</p>
+<div class="tbl"><table><thead><tr><th>問題</th><th>唯識思想所關心的內容</th></tr></thead><tbody><tr><td>人看見什麼？</td><td>人直接經驗到的是識所呈現的對象</td></tr><tr><td>對象如何出現？</td><td>認知活動與過去的種子、習氣及因緣有關</td></tr><tr><td>外在世界是否存在？</td><td>不同唯識論師對外境存在的解釋並不完全相同</td></tr></tbody></table></div>
+<p>因此，不能簡單將唯識理解成「只有我的個人意識存在」。</p>
+<p>唯識並不是說，人閉上眼睛，世界就消失了；也不是說每個人都能憑空創造自己想要的世界。</p>
+<p>它真正挑戰的是：人是否能夠不透過任何認知條件，直接掌握一個完全獨立於心識的世界？</p>
+<p>這個問題也使唯識與西方哲學的觀念論、現象學產生了可比較之處，但兩者並不相同。</p>
+<p>現代學術研究也指出，唯識究竟是強意義的觀念論，還是主要在分析經驗如何被認知建構，至今仍存在不同解釋。</p>
+<h3>2. 八識：人類心識的八個層次</h3>
+<p>瑜伽行派最有代表性的理論，就是<strong>八識說</strong>。</p>
+<p>早期佛教主要談六識，即眼、耳、鼻、舌、身、意六種識。瑜伽行派在此基礎上，進一步提出第七識末那識，以及第八識阿賴耶識。</p>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/I6BfLLmcMTl0WO1U5uOeC5o7wZscDBzvyDiVzx81RYy7gRGvyvm631laQYaxwy5_lk92uhH2sLGc5FGEvkDwb3uEygQDJ9mwSOwEBAqa_hEufqbm9Oo21PwXiHER5MQ_MykOq7bUXuEBH08KDYCK5wRWfu0d1QKuBvsIfngQxrk?purpose=inline" alt="八識示意圖：淺層的前六識與深層的第七、八識" loading="lazy" referrerpolicy="no-referrer"><figcaption>八識示意圖：淺層的前六識與深層的第七、八識</figcaption></figure></div>
+<div class="tbl"><table><thead><tr><th>識的種類</th><th>梵文</th><th>主要功能</th></tr></thead><tbody><tr><td>眼識</td><td>Cakṣurvijñāna</td><td>看見色彩、形狀</td></tr><tr><td>耳識</td><td>Śrotravijñāna</td><td>聽見聲音</td></tr><tr><td>鼻識</td><td>Ghrāṇavijñāna</td><td>辨別氣味</td></tr><tr><td>舌識</td><td>Jihvāvijñāna</td><td>感受味道</td></tr><tr><td>身識</td><td>Kāyavijñāna</td><td>感受觸覺</td></tr><tr><td>意識</td><td>Manovijñāna</td><td>思考、判斷、記憶、推理</td></tr><tr><td>末那識</td><td>Kliṣṭamanas</td><td>恆常執取自我</td></tr><tr><td>阿賴耶識</td><td>Ālayavijñāna</td><td>儲藏種子、維持業力相續</td></tr></tbody></table></div>
+<p>這八識並不是八個獨立的靈魂，也不是八個可以分開存在的心。</p>
+<p>它們是對心識不同功能與運作層次的分析。</p>
+<h4>（1）前五識：感官認識</h4>
+<p>前五識分別依靠眼、耳、鼻、舌、身等感官條件而生。</p>
+<p>例如：</p>
+<ul><li>眼睛接觸顏色、形狀，產生眼識。</li><li>耳朵接觸聲音，產生耳識。</li><li>舌頭接觸味道，產生舌識。</li></ul>
+<p>但感官識本身並不等於完整的理性判斷。</p>
+<p>例如看到一個紅色物體，是眼識的活動；進一步認出它是蘋果，並想到它很甜，則涉及意識及其他心理活動。</p>
+<h4>（2）第六識：意識</h4>
+<p>第六識是日常生活中最熟悉的認知活動。</p>
+<p>它負責：</p>
+<ul><li>思考與推理。</li><li>分析與比較。</li><li>記憶與想像。</li><li>判斷是非。</li><li>產生概念。</li><li>對感官資訊進行整理。</li></ul>
+<p>例如看到一個人，除了看見他的外貌，還可能立刻想到：</p>
+<p>「他是不是不喜歡我？」</p>
+<p>「他剛才為什麼沒有打招呼？」</p>
+<p>這些推論並不一定符合事實，但人往往會把自己的判斷當成真實。</p>
+<p>瑜伽行派認為，這正是心識產生分別與執著的重要途徑。</p>
+<h4>（3）第七識：末那識</h4>
+<p>末那識的梵文是 <em>Manas</em>，在唯識八識系統中稱為「染污末那識」。</p>
+<p>它最重要的功能是：</p>
+<p><strong>不斷把第八識執取為一個真實、持續、屬於自己的自我。</strong></p>
+<p>例如：</p>
+<ul><li>我的身體。</li><li>我的財產。</li><li>我的名聲。</li><li>我的知識。</li><li>我的成就。</li><li>我的立場。</li></ul>
+<p>人不只知道這些事物存在，還會不斷產生「這是我的」的感覺。</p>
+<p>末那識通常與四種根本煩惱相應：</p>
+<ol><li>我癡：不了解無我的真相。</li><li>我見：認為有一個真實不變的自我。</li><li>我慢：以自我為中心產生優越或比較心。</li><li>我愛：對自我產生深層執著。</li></ol>
+<p>這是唯識對「我執」所提出的細緻分析。</p>
+<p>第六識可以知道自己正在思考，但第七識卻可能在更深層的地方，不斷把經驗組織成「我」與「我的」。</p>
+<h4>（4）第八識：阿賴耶識</h4>
+<p><strong>阿賴耶識（Ālayavijñāna）</strong>又稱藏識、種子識，是瑜伽行派解釋業力相續、生命經驗與心理習氣的重要理論。</p>
+<p>「阿賴耶」具有藏、依附、執藏等語義。</p>
+<p>為什麼需要提出這個識？</p>
+<p>因為佛教面臨一個重要問題：</p>
+<p><strong>如果人沒有永恆不變的靈魂，那麼一個人今天的行為，為什麼會在未來產生相應的果報？</strong></p>
+<p>例如：</p>
+<ul><li>今天做了一件善事。</li><li>今天產生一個惡念。</li><li>今天學會一種技能。</li><li>今天形成一種強烈的情緒反應。</li></ul>
+<p>這些活動可能早已消失，但它們留下的影響卻可能持續存在。</p>
+<p>如果沒有一個永恆的靈魂，這些影響如何保存？</p>
+<p>瑜伽行派提出阿賴耶識，以「種子」與「熏習」解釋這個問題。</p>
+<h3>3. 種子與熏習：業力如何保存？</h3>
+<p>這是理解阿賴耶識最重要的一個環節。</p>
+<p>瑜伽行派認為，心識的活動會留下潛在影響，這種潛在能力稱為「種子」（Bīja）。</p>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/OWqUYipyOG0C_PYVXeOLGl-9s1BgW2voY9U3cn3V5gkWCOCN0DzpqAqBAnqSBJfyvhCIhBP2oHmKprV2aIc6dHrZ_Wd2xcJVCyVUhiCUu8Qcjd6Q8eCt6UxCwwIh9Z2M3rNoj012hsX2sWxKcRGk1dmk_9ikDpk11zbwx-G-gsU?purpose=inline" alt="種子成長的比喻，文字出自《百業經》" loading="lazy" referrerpolicy="no-referrer"><figcaption>種子成長的比喻，文字出自《百業經》</figcaption></figure></div>
+<p>可以用植物種子來比喻：</p>
+<p>一顆種子埋在土壤中，當下看不見樹木，但它具備未來生長的可能性。</p>
+<p>同樣地，一個人的行為、情緒、思想與認知活動，也會留下潛在的心理傾向。</p>
+<p>例如：</p>
+<p>一個人經常發脾氣：</p>
+<ol><li>一開始可能只是偶爾生氣。</li><li>經常生氣後，容易形成憤怒的心理習慣。</li><li>遇到相似情境時，更容易再次生氣。</li><li>反覆的生氣又加強原有習氣。</li></ol>
+<p>這就是「熏習」與「種子」相互作用的過程。</p>
+<div class="tbl"><table><thead><tr><th>名詞</th><th>意義</th></tr></thead><tbody><tr><td>種子</td><td>潛藏於識中的因果潛能</td></tr><tr><td>熏習</td><td>心識活動對識流留下影響</td></tr><tr><td>現行</td><td>種子遇到條件而發生作用</td></tr><tr><td>識流</td><td>心識前後相續的過程</td></tr><tr><td>異熟</td><td>業力成熟而產生相應果報</td></tr></tbody></table></div>
+<p>其基本循環可以表示為：</p>
+<ol><li><strong>種子潛藏於阿賴耶識</strong>：過去經驗與行為留下的潛在力量。</li><li><strong>因緣具足，種子現行</strong>：形成新的心理活動與行為。</li><li><strong>現行活動又熏習識流</strong>：新的經驗再次留下潛在影響，如此循環相續。</li></ol>
+<p>這套理論的重要性在於：它不需要假設有一個永遠不變的靈魂，卻能解釋業力如何跨越不同時間而延續。</p>
+<p>但是必須注意，阿賴耶識本身也不是永恆不變的本體。它仍然是因緣所生、剎那生滅的識流。</p>
+<p>它是解釋相續的理論，不是佛教偷偷建立的另一個「靈魂」。</p>
+<p>這一點也正是唯識與印度婆羅門哲學中「常住自我」思想的重要區別。</p>
+</section>
+<section id="s4"><h2>四、三性說：人究竟如何誤解世界？</h2>
+<p>如果八識說解釋心識如何運作，那麼「三性說」就是瑜伽行派解釋人如何認識錯誤、如何理解真實的重要哲學架構。</p>
+<p>三性是：</p>
+<ol><li>遍計所執性。</li><li>依他起性。</li><li>圓成實性。</li></ol>
+<p>梵文分別是：</p>
+<ul><li>Parikalpita-svabhāva</li><li>Paratantra-svabhāva</li><li>Pariniṣpanna-svabhāva</li></ul>
+<h3>1. 遍計所執性：自己建構出來的錯誤認知</h3>
+<p>「遍計」就是普遍地計度、分別、想像與執取。</p>
+<p>人經常把自己的概念、判斷與期待，當成客觀存在的真相。</p>
+<p>例如：</p>
+<p>一個人在路上遇到朋友，向他打招呼，但他沒有回應。</p>
+<p>這個人可能立刻想到：</p>
+<ul><li>他是不是討厭我？</li><li>他是不是故意不理我？</li><li>我們之間是不是發生了什麼問題？</li></ul>
+<p>可是，朋友可能只是沒有看到。</p>
+<p>所認定的「他討厭我」，可能只是自己建構出來的認知。</p>
+<p>這種把不存在的自性、主體與客體當成真實的執取，就是遍計所執性。</p>
+<h3>2. 依他起性：一切現象依因緣而生</h3>
+<p>依他起性是說，一切經驗都依賴不同條件而產生。</p>
+<p>例如上述事件：</p>
+<ul><li>朋友當時的身體狀況。</li><li>他正在思考的事情。</li><li>兩人之間的距離。</li><li>周圍環境的聲音。</li><li>自己的過去經驗。</li><li>自己當下的情緒。</li></ul>
+<p>這些因素共同形成所經驗到的事件。</p>
+<p>依他起性並不是虛無，而是指出現象沒有獨立自存的本質。</p>
+<h3>3. 圓成實性：認識到主客二分的錯誤</h3>
+<p>圓成實性是三性中最接近究竟真理的層次。</p>
+<p>它的核心在於：</p>
+<p><strong>依他起的經驗現象中，並不存在遍計所執所認定的那種獨立主體與獨立客體。</strong></p>
+<p>例如：</p>
+<p>人以為有一個完全獨立、固定的「我」，正在認識一個完全獨立、固定的「外在世界」。</p>
+<p>但深入觀察後，會發現：</p>
+<ul><li>所謂的我，是身心因緣的相續。</li><li>所謂的認識，是感官、意識與對象條件的共同作用。</li><li>所謂的外境經驗，並不是完全脫離認知條件而呈現。</li></ul>
+<p>當人不再把主體與客體的分別執著當成真實自性，便能理解圓成實性。</p>
+<h3>4. 三性之間的關係</h3>
+<ol><li><strong>遍計所執性（錯誤認知）</strong>：把主體、客體及各種概念認定為獨立、固定的實體。</li><li><strong>依他起性（因緣現象）</strong>：觀察因緣與認知活動，認識到一切經驗皆由條件相互依存而產生。</li><li><strong>圓成實性（真實理解）</strong>：透過般若智慧去除錯誤執取，體認依他起中遍計所執的主客二分自性本來不存在。</li></ol>
+<p>這裡有一個非常重要的哲學問題：</p>
+<p><strong>圓成實性並不是依他起性之外，另外存在的一個永恆世界。</strong></p>
+<p>它是依他起現象的真實性，也就是依他起中遍計所執永遠不能成立的真相。</p>
+<p>因此，三性不是三個不同的世界，而是對同一經驗現象的三種不同理解方式。</p>
+</section>
+<section id="s5"><h2>五、三無性：唯識如何理解空性？</h2>
+<p>瑜伽行派也提出「三無性」思想，這是理解唯識與中觀關係的重要關鍵。</p>
+<p>三無性分別是：</p>
+<div class="tbl"><table><thead><tr><th>三無性</th><th>對應三性</th><th>意義</th></tr></thead><tbody><tr><td>相無性</td><td>遍計所執性</td><td>虛妄分別所執取的自性不存在</td></tr><tr><td>生無性</td><td>依他起性</td><td>因緣所生之法沒有獨立自性</td></tr><tr><td>勝義無性</td><td>圓成實性</td><td>勝義並不是另一個具有自性的實體</td></tr></tbody></table></div>
+<p>這裡最容易產生誤解的是：</p>
+<p>既然圓成實性是真實性，為什麼又說它是無性？</p>
+<p>原因是瑜伽行派並不認為「真實」就代表具有一個獨立不變的本體。</p>
+<p>圓成實性是對虛妄主客二分的超越，而不是一個可以被抓住、被執取的永恆實體。</p>
+<p>這也說明瑜伽行派並非完全否定空性，而是以三性、三無性來解釋空性的不同層面。</p>
+<h3>三性與三無性的對照</h3>
+<div class="tbl"><table><thead><tr><th>三性</th><th>所要說明的問題</th><th>三無性</th></tr></thead><tbody><tr><td>遍計所執性</td><td>人錯誤地認定什麼是真實？</td><td>相無性</td></tr><tr><td>依他起性</td><td>經驗現象如何形成？</td><td>生無性</td></tr><tr><td>圓成實性</td><td>究竟真實應如何理解？</td><td>勝義無性</td></tr></tbody></table></div>
+</section>
+<section id="s6"><h2>六、唯識的修行目標：轉識成智</h2>
+<p>瑜伽行派不只是要人在理論上理解心識，而是要透過修行，真正改變心識的運作方式。</p>
+<p>它最重要的修行概念是：</p>
+<p><strong>轉依（Āśrayaparāvṛtti）——轉變生命與心識的根本所依。</strong></p>
+<p>也常以「轉識成智」來說明修行的成果。</p>
+<h3>1. 轉依是什麼？</h3>
+<p>人平常的心識受到無明、我執、法執及煩惱習氣影響。</p>
+<p>例如：</p>
+<ul><li>看到別人成功，就產生嫉妒。</li><li>聽到批評，就產生憤怒。</li><li>得到稱讚，就產生自滿。</li><li>面對無常，就產生恐懼。</li></ul>
+<p>這些反應並不是完全由當下事件決定，而與過去累積的種子及習氣有關。</p>
+<p>修行就是透過戒、定、慧，逐漸改變這些習氣，使心識不再以錯誤的方式認識世界。</p>
+<p>轉依不是把一個壞的靈魂換成好的靈魂，而是改變原本受煩惱支配的識流，使之不再產生輪迴與執著。</p>
+<h3>2. 四智：轉識成智的結果</h3>
+<p>唯識學常以四智說明佛果智慧。</p>
+<div class="tbl"><table><thead><tr><th>原來的識</th><th>轉化後的智慧</th><th>意義</th></tr></thead><tbody><tr><td>第八識阿賴耶識</td><td>大圓鏡智</td><td>如實照見諸法，無所偏執</td></tr><tr><td>第七識末那識</td><td>平等性智</td><td>超越自他差別的我執</td></tr><tr><td>第六識意識</td><td>妙觀察智</td><td>如實觀察諸法差別與特性</td></tr><tr><td>前五識</td><td>成所作智</td><td>以智慧完成利益眾生的事業</td></tr></tbody></table></div>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/YeMAslYDXw3TTV4W2H9vc-8vNmjEE_1sb4Y3if5J-_jERjI4v-qhdHM_pDiAbVE8x6QzZM47VTIz_Lm6y4QmFgrpboYUpUG6Itk4QCeZKBdupUKQIR3ytn74PhaqexCCBfSTQXPsGBgPJReJGWx-Nf5sd-iZ61L-uz2nR6w1qGo?purpose=inline" alt="五智如來曼荼羅：密教以五方佛表五智，其中四智與唯識的四智相通" loading="lazy" referrerpolicy="no-referrer"><figcaption>五智如來曼荼羅：密教以五方佛表五智，其中四智與唯識的四智相通</figcaption></figure></div>
+<p>這裡有一個細節：</p>
+<p>四智與八識的對應，是唯識修道論中對佛果轉化的系統化說明。不同論書在轉變的階段、識與智的關係上，還有更細緻的討論。</p>
+<p>尤其不能把「轉識成智」理解為佛陀仍然保有一個染污的阿賴耶識，只是將它改造成永恆的智慧本體。</p>
+</section>
+<section id="s7"><h2>七、五位修行：從凡夫到佛果</h2>
+<p>瑜伽行派的修行體系非常完整，玄奘所傳的唯識學尤其重視五位修行。</p>
+<p>五位分別是：</p>
+<ol><li>資糧位。</li><li>加行位。</li><li>通達位。</li><li>修習位。</li><li>究竟位。</li></ol>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/gnXwnqLfr_btf3drwfOWWaYJ1x_8-8u1mJ36L9tIBhGHvA48u4K-iXOnaiUlr66h9pHg-TSFKKJcz7UDQJqIuGwSJsx08__JCZVcOJjBbrBQcP_DiXWQdEyGvtvVHBaeOVcSQuTeWj6bd1dfUkWav2yIF92lppGkxePBEeOZKc8?purpose=inline" alt="藏傳修止圖：以馴象比喻禪定的九個階段，與五位是不同的次第" loading="lazy" referrerpolicy="no-referrer"><figcaption>藏傳修止圖：以馴象比喻禪定的九個階段，與五位是不同的次第</figcaption></figure></div>
+<div class="tbl"><table><thead><tr><th>修行階段</th><th>主要內容</th><th>修行重點</th></tr></thead><tbody><tr><td>資糧位</td><td>累積福德與智慧資糧</td><td>發菩提心、修六度</td></tr><tr><td>加行位</td><td>四尋思、四如實智等觀行</td><td>深入觀察能取與所取</td></tr><tr><td>通達位</td><td>見道，初步通達真如</td><td>親證諸法實相</td></tr><tr><td>修習位</td><td>逐步斷除更深層的障礙</td><td>長期修習菩薩行</td></tr><tr><td>究竟位</td><td>圓滿佛果</td><td>轉依究竟、福慧圓滿</td></tr></tbody></table></div>
+<p>其中，唯識特別強調「能取」與「所取」的問題。</p>
+<ul><li>能取：認識的主體。</li><li>所取：被認識的客體。</li></ul>
+<p>人一般認為有一個獨立的我在認識外在世界。</p>
+<p>但瑜伽行派認為，這種主客體對立的認知方式本身就受到無明影響。</p>
+<p>修行的重要目的之一，就是逐步消除對能取與所取的執著。</p>
+<h3>菩薩十地</h3>
+<p>進入大乘菩薩修行後，還有菩薩十地的階位：</p>
+<ol><li>歡喜地。</li><li>離垢地。</li><li>發光地。</li><li>焰慧地。</li><li>難勝地。</li><li>現前地。</li><li>遠行地。</li><li>不動地。</li><li>善慧地。</li><li>法雲地。</li></ol>
+<p>十地描述菩薩從初次證悟到智慧與慈悲逐步圓滿的修行歷程。</p>
+</section>
+<section id="s8"><h2>八、瑜伽行派與龍樹中觀學派的比較</h2>
+<p>這是研究印度大乘佛教時最重要的思想比較之一。</p>
+<p>兩者都接受大乘佛教的空性思想，也都以解脫為目標，但分析問題的方法不同。</p>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/scfh8iMuiHC0ZlXMjNnV8yeiGyeU8UfIDdbZfFjIPP2QPXEQfFr7L7sNswwwBvAdZGM0Es7TW11tsSsud1FGHHXgD2Pj15Jub6sOYlCVQEUxe-pwg43AKcPy1tjyE9cH5zB0vn4XdGMpFbgvQvSanvsVCWQjK0GnQ7KE_VLfU9o?purpose=inline" alt="龍樹像" loading="lazy" referrerpolicy="no-referrer"><figcaption>龍樹像</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/7TAP_NdRmc6rngreNnYsdFkOAUQ7XYwEVUeWy8DPWVwLhXX6ZamOajx0NM7rJudDr-uU8LltG1dSDtCSU_O1PeReIE_HA1BPpDQl5h8VInTVdOaYzrsg-6oVRnfA2KL82JC_W8FJn_Eomx5VdkBIxmljXRPiBkeZVODKmLorOog?purpose=inline" alt="無著、世親木雕像" loading="lazy" referrerpolicy="no-referrer"><figcaption>無著、世親木雕像</figcaption></figure></div>
+<h3>1. 核心思想比較</h3>
+<div class="tbl"><table><thead><tr><th>比較項目</th><th>龍樹中觀</th><th>瑜伽行派</th></tr></thead><tbody><tr><td>核心問題</td><td>一切法為何無自性？</td><td>經驗世界如何由識顯現？</td></tr><tr><td>核心思想</td><td>緣起性空</td><td>唯識、三性</td></tr><tr><td>世界觀</td><td>一切法皆無自性</td><td>一切經驗依識與因緣而成立</td></tr><tr><td>心識觀</td><td>心識同樣是緣起性空</td><td>詳細分析八識與心識轉化</td></tr><tr><td>空性觀</td><td>一切法空</td><td>以三性、三無性說明空</td></tr><tr><td>自我觀</td><td>五蘊無我</td><td>末那識執取阿賴耶識為我</td></tr><tr><td>解脫方法</td><td>般若智慧、破除自性執</td><td>觀察心識、破除二取、轉依</td></tr><tr><td>修行重點</td><td>中道、般若、菩薩道</td><td>瑜伽觀行、唯識觀、菩薩道</td></tr></tbody></table></div>
+<h3>2. 兩者最大的哲學差異：如何理解心識？</h3>
+<p>中觀認為：</p>
+<p>心識與外在事物一樣，都是因緣所生，因此沒有獨立自性。</p>
+<p>不能因為人透過心識認識世界，就認為心識比其他事物更真實。</p>
+<p>瑜伽行派則更深入分析：</p>
+<p>人對世界的認識，受到識的結構、種子、習氣與分別作用影響，因此必須研究心識如何形成錯誤認知。</p>
+<p>兩者並不是一方研究外在世界、一方研究內在世界那麼簡單。</p>
+<p>中觀也分析心識，唯識也討論外境與世界的存在問題。</p>
+<h3>3. 唯識是否違反中觀的空性？</h3>
+<p>這是印度佛教史上長期存在的哲學爭論。</p>
+<p>假設唯識說「一切都是識」，那麼是否只是把外在世界的自性，轉移到內在心識上？</p>
+<p>如果外在物質沒有自性，但心識卻有永恆不變的自性，那麼唯識豈不是建立了另一種實體論？</p>
+<p>中觀論師正是會從這個方向提出質疑。</p>
+<p>但成熟的瑜伽行派理論並不必然認為心識具有永恆自性。它的心識、阿賴耶識、種子與認知活動，也都受到因緣條件限制。</p>
+<p>因此，兩者的真正分歧，不能簡化為：</p>
+<ul><li>中觀：一切皆空。</li><li>唯識：只有心是真實的。</li></ul>
+<p>更精確地說，雙方對於認知、外境、心識及究竟真實應如何成立，有不同的理論主張。</p>
+<p>印度後期也出現試圖結合兩者的思想，例如寂護的瑜伽行中觀。</p>
+</section>
+<section id="s9"><h2>九、瑜伽行派與如來藏思想的關係</h2>
+<p>瑜伽行派與如來藏思想是印度大乘佛教中兩條重要的思想發展路線，後來產生交會，但不能把兩者視為完全相同的教義。</p>
+<div class="tbl"><table><thead><tr><th>比較項目</th><th>瑜伽行派</th><th>如來藏思想</th></tr></thead><tbody><tr><td>核心關懷</td><td>心識如何形成經驗與煩惱</td><td>眾生為何具有成佛可能性</td></tr><tr><td>重要概念</td><td>八識、阿賴耶識、三性</td><td>佛性、如來藏、法身</td></tr><tr><td>煩惱來源</td><td>無明、種子、我執、法執</td><td>客塵煩惱遮蔽清淨佛性</td></tr><tr><td>修行目標</td><td>轉依、轉識成智</td><td>去除客塵、顯發佛性</td></tr><tr><td>主要問題</td><td>認知如何被錯誤建構？</td><td>為什麼凡夫能成佛？</td></tr></tbody></table></div>
+<h3>1. 阿賴耶識與如來藏是否相同？</h3>
+<p>不相同。</p>
+<p>阿賴耶識主要用來說明：</p>
+<ul><li>業力如何相續。</li><li>種子如何保存。</li><li>心識如何形成。</li><li>輪迴如何持續。</li></ul>
+<p>如來藏主要用來說明：</p>
+<ul><li>眾生具有成佛的可能性。</li><li>煩惱不是眾生不可改變的本質。</li><li>佛的清淨法身與眾生之間的關係。</li></ul>
+<p>不過，部分大乘經典會將阿賴耶識、如來藏與真如放在相互關聯的架構中解釋。</p>
+<p>例如《楞伽經》便是唯識與如來藏思想交會的重要經典。</p>
+<p>但不能因此認定所有瑜伽行派論師都接受相同的如來藏本體論。</p>
+<h3>2. 佛性與阿賴耶識的根本差異</h3>
+<p>可以用一個問題來理解：</p>
+<p><strong>阿賴耶識解釋的是人為什麼還在輪迴；佛性思想關心的是人為什麼能夠成佛。</strong></p>
+<p>前者偏向心識與業力的因果分析，後者偏向成佛可能性與究竟清淨的問題。</p>
+<p>兩者可以在某些大乘思想體系中互相補充，但不能直接畫上等號。</p>
+</section>
+<section id="s10"><h2>十、瑜伽行派如何傳入中國？</h2>
+<p>瑜伽行派對中國佛教的影響非常深遠。</p>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/Lgd7SaqLLhMb9axBOHRx9IUDIO_-8H1v_FBx1nlY5ES9ReYp4-92HRupdfDAT0YpjliR7ROWgR1vEz8oAtYWMt3PNksWrK7_9NGTD-lhG3ewrD-SqU40ZZNefhza7ItjShSLYl_XMkiVaA5nam1SCYVBiID8mY_o2h6QTuKg4J0?purpose=inline" alt="西安大雁塔與玄奘像" loading="lazy" referrerpolicy="no-referrer"><figcaption>西安大雁塔與玄奘像</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/1sI1gw8aFCxRtWFLM3E0qbSwHz-WavtcFjuTE2azGP4L54Q2tSkHVbKUI6iNbb_PkG4_GQFshKUKKno-IPjfR39tmhKuSYKiTwLV9yhU-MaFPhMfQipPQIl82kYFrX5r2z6shYVUVGu9JizU2TcNWxvRrsflZ_tWezTqgth9ExA?purpose=inline" alt="西安大慈恩寺大雁塔" loading="lazy" referrerpolicy="no-referrer"><figcaption>西安大慈恩寺大雁塔</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/_4znzO8HtE2fbFkJtsEpe8C3kfnntImpAXvQYPWAxxcy_2n6Z0Zmq61QuDA-hCG7PJF1k0yObe0GsAwWgq_eI0VG84N84_qxEhx1-1KWZjVaIRSU2HoXkGWWuRg4xinr0JBLilWdObo3606ZlhFpW6lRvhjVTfQ63XyjjeKODOs?purpose=inline" alt="《成唯識論》古本" loading="lazy" referrerpolicy="no-referrer"><figcaption>《成唯識論》古本</figcaption></figure></div>
+<h3>1. 早期傳入：真諦</h3>
+<p>真諦在六世紀來到中國，翻譯《攝大乘論》等重要唯識文獻，對中國早期攝論學產生深遠影響。</p>
+<p>真諦所傳的唯識思想，與後來玄奘所建立的法相唯識學，在若干教義解釋上存在差異。</p>
+<p>尤其在阿賴耶識、真如及轉依等問題上，兩個傳統的詮釋並不完全相同。</p>
+<h3>2. 玄奘：中國唯識學的重要奠基者</h3>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/Ah4uBdKjZVoZSQJ1MdS5usp_ldFE2jbRmkuR3uX6-g0VBRdcdn1cbl04cPazKbM0b-6yrUu5RjtvukOYql7EG2AlyEH1AhmPK4dQ90cUO2zLA_iVJzUFUcqiujVHmoHb3QSXYjwGogFcqYDiVtJYBEDVqSLpZosHriWV2sPEUpA?purpose=inline" alt="玄奘三藏像" loading="lazy" referrerpolicy="no-referrer"><figcaption>玄奘三藏像</figcaption></figure></div>
+<p>玄奘是唐代高僧，赴印度求法，回國後翻譯大量佛教經論，使印度瑜伽行與唯識思想在中國得到系統傳承。</p>
+<p>玄奘的重要譯作包括：</p>
+<ul><li>《解深密經》</li><li>《瑜伽師地論》</li><li>《攝大乘論》</li><li>《唯識二十論》</li><li>《唯識三十論頌》</li><li>《大乘五蘊論》</li></ul>
+<p>其中最重要的代表性著作之一，是：</p>
+<p><strong>《成唯識論》</strong></p>
+<p>它並不是單純翻譯一部印度論書，而是以世親《唯識三十頌》為核心，參照多位印度論師的註釋傳統，經玄奘整理譯出。</p>
+<h3>3. 窺基與法相宗</h3>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/qvbcJFKslC8wfk8cldXlz2PwP7TRuTkqmJNSKntetSvKuVCEaiQzuUYgK5RRZIgjpglwC_PLyFD9I8nBFFxSMJ62zuw95jnOhMd8YgtHHKB7liF8Pt_RPzpAA4smfrdXy0XT0AIEDCIfRAlE8yuJUTIOU9Qq-siSk3JbYb1R_2I?purpose=inline" alt="慈恩大師窺基像" loading="lazy" referrerpolicy="no-referrer"><figcaption>慈恩大師窺基像</figcaption></figure></div>
+<p>窺基是玄奘的重要弟子，進一步建立中國法相唯識學的教義架構。</p>
+<p>中國後來形成的法相宗，主要研究：</p>
+<ul><li>八識。</li><li>百法。</li><li>三性與三無性。</li><li>五位百法。</li><li>五重唯識觀。</li><li>五位修行。</li><li>五性各別。</li></ul>
+<p>因此，研究中國唯識宗，不能只讀印度無著、世親的原始著作，也必須理解玄奘與窺基對印度論師思想的整理與詮釋。</p>
+</section>
+<section id="s11"><h2>十一、瑜伽行派與中國其他佛教宗派的關係</h2>
+<p>瑜伽行派傳入中國後，與中國佛教其他宗派產生了不同程度的交會。</p>
+<div class="tbl"><table><thead><tr><th>宗派</th><th>與唯識思想的關係</th></tr></thead><tbody><tr><td>天台宗</td><td>探討心、法、佛性與一念三千等問題</td></tr><tr><td>華嚴宗</td><td>以法界緣起、唯心思想重新建構世界觀</td></tr><tr><td>禪宗</td><td>重視心性與認知執著的超越，但不等於唯識宗</td></tr><tr><td>淨土宗</td><td>對心識、業力、念佛及往生問題有不同詮釋</td></tr><tr><td>三論宗</td><td>以中觀空性思想對唯識的法相分析提出批判</td></tr></tbody></table></div>
+<p>其中有一個很值得研究的問題：</p>
+<p><strong>為什麼中國佛教沒有讓唯識宗成為長期的主流宗派？</strong></p>
+<p>可能的因素包括：</p>
+<ol><li>唯識學理論精密，學習門檻較高。</li><li>玄奘、窺基一系的學術傳承相當重視經論研究。</li><li>唐代佛教政治與宗教環境的變動，影響宗派傳承。</li><li>禪宗、淨土等修行傳統具有不同的社會傳播條件。</li><li>中國佛教後來形成自己的思想整合方式，並不完全沿襲印度宗派分類。</li></ol>
+<p>但不能單純說唯識因為太難懂，所以自然衰落。中國唯識思想仍持續影響後世佛教研究，也在近代佛學復興中重新受到重視。</p>
+</section>
+<section id="s12"><h2>十二、瑜伽行派的重要經典</h2>
+<p>若要真正掌握瑜伽行派，建議按照由淺入深的順序閱讀。</p>
+<div class="gallery"><figure><img src="https://images.openai.com/static-rsc-4/yrUCkypMx05D5AKjwPxfO0duNddqUV6Df_7gdPyZxXGp19InTPDVH2h-UBSA84K8UIdT9KRiwwJUScgw8yAd_eda-iKumZxYg4PZJNic-mSUQrW0Z-deNnT9PvcSFuPYxxLQhqeT-jhB8-0VLCMHoa5QCRSlHJNVO485fTqtxZE?purpose=inline" alt="《解深密經》" loading="lazy" referrerpolicy="no-referrer"><figcaption>《解深密經》</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/A13fGZo4rgAO200chhMGXNtSkInpOKdL6QFTG26RphBQgIAwRptQFfvk8rjE1vg7Z4vEK1d_4GiO_K_Qeme_JLVWdPegepCaB69qzV3-6WDT-9Xhb1PQtJ9lCotLI6IxQILg-L1XBxjIaQUIREZz-lXYArAIpFyM9Ag51-nMr-o?purpose=inline" alt="《瑜伽師地論》（佛光山中國佛教經典寶藏）" loading="lazy" referrerpolicy="no-referrer"><figcaption>《瑜伽師地論》（佛光山中國佛教經典寶藏）</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/S2qq-US8GJMRutzsDu_Eu5suoXTeYTnR26xmYleFR_3kMN-VpRXBtYRM3VTrml8zQLY7kC3Ix6xMLc5Sbh19HHKzGSjn6pKQPlVlrxM9WmlCZ61V7EwhDqM02gxFHrWQuvPkWaMgDMsX7nIL5ZwhUMdqCYrr42XPUQAbC7DUGOY?purpose=inline" alt="《攝大乘論》（佛光山中國佛教經典寶藏）" loading="lazy" referrerpolicy="no-referrer"><figcaption>《攝大乘論》（佛光山中國佛教經典寶藏）</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/7aL1p9ogLs_v9x9eu88vUBy9BMzI6T76_qET6HdFIByGGRz_V9SoFmGufzLYn3xs8Iw5P2N8q1f9tebscK37zfMSp-0-it_o0rWTTeNNayAWUwNee2Z1JZ8tfZ3MQ53yls-MotstnwKOrMebj8Zp6sUFP0JQ2MD2z9ZUpTwwQmg?purpose=inline" alt="《成唯識論本頌》寫本，本頌即《唯識三十頌》" loading="lazy" referrerpolicy="no-referrer"><figcaption>《成唯識論本頌》寫本，本頌即《唯識三十頌》</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/EM4W6TDle9wvVIWV7S-WItORGsUBEU1zMHQyE4_beFrXoU0E5C7qS4ZpK9OpnA0DNxXxjkG2oMOvJ1Un9mBPd3i_Xm0Uu5pVNOj0qwV4FM2XoMqdayJuJPJBOCm6BZ_-63FbgUXf0Zr7ET0fhpO1LZCAuZSRHCXosjDJY6fM1MM?purpose=inline" alt="慈航法師《唯識三十頌》《唯識二十頌》《八識規矩頌》講話" loading="lazy" referrerpolicy="no-referrer"><figcaption>慈航法師《唯識三十頌》《唯識二十頌》《八識規矩頌》講話</figcaption></figure><figure><img src="https://images.openai.com/static-rsc-4/-Ti4BO-jaIFXc67pWe1XjX2pQ9MvsMzCzRLf2XARdJpFXdZxZ9stU0r7Sy0MhVou8EFKsd2w-HWRTn0O5EuJTzKHlBffwJzMKEBDOTaDnjuY3ZbS6mpzohtYlKzAVIN7H3oIuCIZs_niBp94uZ0cgXDohdD5khkDAELXMTy0Lbs?purpose=inline" alt="《成唯識論》" loading="lazy" referrerpolicy="no-referrer"><figcaption>《成唯識論》</figcaption></figure></div>
+<ol><li><strong>《解深密經》</strong>：瑜伽行派的重要經典，探討三性、三無性、阿賴耶識、唯識及三轉法輪等問題。建議優先閱讀。</li><li><strong>《瑜伽師地論》</strong>：體系龐大，涵蓋心識、禪定、菩薩道、修行階位與解脫論，是理解瑜伽行派最重要的論典之一。</li><li><strong>《攝大乘論》</strong>：無著的重要著作，深入說明阿賴耶識、種子、三性、唯識與菩薩修行。</li><li><strong>《唯識三十頌》</strong>：世親以三十首偈頌概括唯識學，篇幅短，思想密度極高。</li><li><strong>《唯識二十論》</strong>：專門處理外境是否存在、夢境與現實的差異，以及唯識主張所面臨的哲學質疑。</li><li><strong>《成唯識論》</strong>：中國法相唯識宗的重要根本論典，對八識、三性、心所、種子及轉識成智作出詳細分析。</li></ol>
+<h3>建議的閱讀順序</h3>
+<p>如果是從哲學研究角度進入，可以依以下順序：</p>
+<p>《解深密經》 → 《唯識三十頌》 → 《唯識二十論》 → 《攝大乘論》 → 《成唯識論》 → 《瑜伽師地論》。</p>
+<p>這個順序先建立基本概念，再進入論證與完整體系。</p>
+</section>
+<section id="s13"><h2>十三、瑜伽行派與現代哲學、心理學的比較</h2>
+<p>瑜伽行派最有趣的地方，是它對心識的分析，與現代哲學、心理學及認知科學有一些值得比較的地方。</p>
+<p>但必須強調：這些是思想比較，不代表古代佛教已經提出現代科學的理論。</p>
+<div class="tbl"><table><thead><tr><th>瑜伽行派概念</th><th>可比較的現代思想</th><th>相似之處</th></tr></thead><tbody><tr><td>八識</td><td>認知心理學</td><td>分析不同認知功能</td></tr><tr><td>阿賴耶識</td><td>潛在記憶、習慣系統</td><td>說明過去經驗如何影響現在</td></tr><tr><td>種子與熏習</td><td>學習、制約與神經可塑性</td><td>經驗會改變後續反應傾向</td></tr><tr><td>末那識</td><td>自我認知、自我偏誤</td><td>說明自我中心的認知模式</td></tr><tr><td>遍計所執性</td><td>認知偏誤、投射</td><td>人會把自己的解釋誤認為客觀事實</td></tr><tr><td>轉依</td><td>認知與行為模式的深層改變</td><td>透過持續練習改變原有反應</td></tr></tbody></table></div>
+<h3>1. 阿賴耶識與潛意識</h3>
+<p>阿賴耶識經常被拿來與佛洛伊德的潛意識比較。</p>
+<p>兩者確實都涉及不容易直接察覺的心理活動，但有根本差異：</p>
+<ul><li>佛洛伊德的潛意識涉及心理衝突、壓抑與欲望。</li><li>阿賴耶識主要是佛教用來解釋種子、業力、習氣與生命相續的理論。</li></ul>
+<p>因此，不能直接把阿賴耶識翻譯成現代心理學的潛意識。</p>
+<h3>2. 三性與認知偏誤</h3>
+<p>例如，一個人認為「大家都看不起我」。</p>
+<p>這個想法可能來自：</p>
+<ul><li>過去遭受批評的經驗。</li><li>對他人表情的過度解讀。</li><li>自我價值感不足。</li><li>對負面訊息的選擇性注意。</li></ul>
+<p>這與遍計所執性有值得比較之處：人可能將自己的認知解釋誤認為外在世界的客觀真相。</p>
+<h3>3. 轉依與心理改變</h3>
+<p>心理治療、認知行為治療及正念訓練，都涉及改變原有的思考和反應模式。</p>
+<p>瑜伽行派則把這個問題放在更深遠的解脫論架構中：不只是改善生活品質，而是要斷除無明、我執與輪迴的根本原因。</p>
+<p>因此，兩者可以互相啟發，但不能說佛教修行就是心理治療。</p>
+</section>
+<section id="s14"><h2>十四、瑜伽行派最值得深入思考的五個哲學問題</h2>
+<p>學習瑜伽行派，真正困難的不是記住八識、三性，而是理解它所提出的哲學問題。</p>
+<p>以下五個問題尤其重要：</p>
+<h3>問題一：如果萬法唯識，外在世界究竟存在嗎？</h3>
+<p>如果人所認識到的世界都是識所呈現的，那麼在沒有人認識它的時候，山川、河流、星球是否仍然存在？</p>
+<p>這是唯識與外境實在論之間的重要爭論。</p>
+<p>不同唯識論師對這個問題並沒有完全一致的答案。</p>
+<h3>問題二：阿賴耶識既然剎那生滅，如何保存業力？</h3>
+<p>如果阿賴耶識不是永恆不變的本體，那麼前一剎那的種子如何影響後一剎那？</p>
+<p>唯識的回答是透過識流相續、種子與熏習來解釋，而不是假設有一個不變的靈魂保存業力。</p>
+<p>但這仍涉及非常精密的因果哲學問題。</p>
+<h3>問題三：如果心識也是緣起的，為什麼特別強調唯識？</h3>
+<p>這是中觀對唯識可能提出的重要質疑。</p>
+<p>如果心識也是因緣所生，那麼為什麼不直接說心識與外境一樣，全部都是空？</p>
+<p>瑜伽行派的回答重點在於：研究心識不是要建立一個永恆心體，而是因為錯誤認知正是煩惱與輪迴的重要機制。</p>
+<h3>問題四：圓成實性與中觀空性是否相同？</h3>
+<p>這是非常值得研究的問題。</p>
+<p>兩者都在破除對自性的執著，但唯識以三性架構說明依他起中遍計所執的空，龍樹則以緣起性空破除一切法的自性執。</p>
+<p>究竟兩者是不同的理論表述，還是具有某些不可調和的哲學差異？這需要進一步閱讀雙方論書。</p>
+<h3>問題五：轉識成智後，阿賴耶識還存在嗎？</h3>
+<p>如果阿賴耶識是輪迴與業力相續的基礎，那麼成佛之後是否仍然有阿賴耶識？</p>
+<p>唯識學通常以轉依及四智說明染污識的轉化，不能把佛果理解為仍保留原來的染污阿賴耶識。</p>
+<p>這個問題也與佛性、如來藏及真如思想的關係密切。</p>
+</section>
+<section id="s15"><h2>十五、總結：如何掌握瑜伽行派的思想架構？</h2>
+<p>瑜伽行派可以用六個核心概念來掌握：</p>
+<ol><li><strong>唯識</strong>：人所經驗的世界，與心識的認知活動密不可分。</li><li><strong>八識</strong>：分析人類心識的八種功能，尤其重視末那識與阿賴耶識。</li><li><strong>阿賴耶識</strong>：解釋種子、熏習、業力與生命相續。</li><li><strong>三性與三無性</strong>：分析錯誤認知、因緣現象與究竟真實，並說明空性的意義。</li><li><strong>轉依與轉識成智</strong>：透過修行改變心識的根本運作，超越我執與法執。</li><li><strong>菩薩道</strong>：以智慧與慈悲為基礎，逐步完成從凡夫到佛果的修行。</li></ol>
+<h3>最後，用一句話區分三個重要的大乘思想</h3>
+<div class="tbl"><table><thead><tr><th>思想體系</th><th>最核心的哲學問題</th></tr></thead><tbody><tr><td>龍樹中觀</td><td>為什麼一切法都沒有獨立自性？</td></tr><tr><td>無著、世親瑜伽行派</td><td>心識如何建構經驗，又如何從錯誤認知中解脫？</td></tr><tr><td>如來藏思想</td><td>為什麼一切眾生都有成佛的可能性？</td></tr></tbody></table></div>
+<p>三者共同構成研究印度大乘佛教非常重要的思想脈絡，但它們並不是同一套理論的三種說法。</p>
+<h3>延伸閱讀資料</h3>
+<p>以下資料可作為進一步研究的起點：</p>
+<ol><li><a class="ext" href="https://plato.stanford.edu/entries/yogacara/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy：Yogācāra</a>——瑜伽行派的歷史、唯識、八識、三性與哲學爭論。</li><li><a class="ext" href="https://academic.oup.com/book/7337/chapter/152096995" target="_blank" rel="noopener">Jan Westerhoff：The Golden Age of Indian Buddhist Philosophy</a>——印度佛教哲學史及瑜伽行派的發展。</li><li><a class="ext" href="https://www.rep.routledge.com/articles/thematic/buddhism-yogacara-school-of/v-1/sections/historical-survey" target="_blank" rel="noopener">Dan Lusthaus：Buddhism, Yogācāra School of</a>——瑜伽行派的思想與歷史概述。</li><li><a class="ext" href="https://plato.stanford.edu/entries/mind-indian-buddhism/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy：Mind in Indian Buddhist Philosophy</a>——印度佛教心識哲學與認識論。</li></ol>
+<p><strong>最值得進一步深入的，是「阿賴耶識、三性、三無性與中觀空性」之間的關係。</strong>這幾個概念正好是瑜伽行派最有哲學深度、也最容易產生誤解的核心。</p>
+</section>
+
+
+
+</div>
+<!-- pgTop -->
+<style>
+  #pgTop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--rule);background:var(--paper);color:var(--cinnabar);font-size:20px;line-height:1;
+    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .2s}
+  #pgTop.show{opacity:.9;visibility:visible}
+  #pgTop:hover{opacity:1;border-color:var(--cinnabar)}
+</style>
+<button id="pgTop" title="回頁首" aria-label="回頁首">↑</button>
+<script>
+(function () {
+  let framed = false;
+  try { framed = window.top !== window && !!window.parent.document.getElementById('toTop'); } catch (e) {}
+  if (framed) return;
+  const b = document.getElementById('pgTop');
+  addEventListener('scroll', () => b.classList.toggle('show', scrollY > innerHeight / 2));
+  b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+})();
+</script>
+</body>
+</html>

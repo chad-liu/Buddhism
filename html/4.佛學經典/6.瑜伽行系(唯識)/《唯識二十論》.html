@@ -3,150 +3,322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="md2html">
 <title>《唯識二十論》</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
-    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+    --ground:#E2D8C4;--paper:#F4ECDC;--ink:#241E14;--muted:#685C45;
+    --gold:#70581B;--cinnabar:#9C3A28;--indigo:#2E3E62;--jade:#3E5C4E;
+    --rule:#CBB994;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--ground);color:var(--ink);
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-    line-height:1.8;-webkit-font-smoothing:antialiased}
+    line-height:1.75;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
-  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
-  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
-    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:40px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:14px;color:var(--gold);
+    letter-spacing:.5em;margin:0 0 10px}
   h1{font-family:"Noto Serif TC",serif;font-weight:700;
-    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
-  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
-  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
-  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
-    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
-  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
-  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
-  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
-  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
-  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
-  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
-  section{margin-bottom:52px;scroll-margin-top:16px}
-  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
-    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
-  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
-    margin:28px 0 10px;color:var(--cinnabar)}
-  p{margin:0 0 12px;font-size:15px}
-  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
-  li ul,li ol{margin:4px 0 6px}
-  li .lp{margin:4px 0 6px;font-size:15px}
-  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
-    margin:20px 0 8px;color:var(--gold)}
-  li{margin:3px 0}
-  strong{color:var(--ink-black);font-weight:600;
-    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
-  em{color:var(--muted)}
-  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
-  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
-  a.wl:hover{border-bottom-style:solid}
-  span.wl{border-bottom-color:transparent}
-  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
-    background:var(--paper);border:1px solid var(--rule)}
-  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
-  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
-    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
-    letter-spacing:.06em;white-space:nowrap}
-  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
-  tr:last-child td{border-bottom:0}
-  td:first-child{white-space:nowrap}
-  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    font-size:clamp(28px,5vw,40px);letter-spacing:.12em;margin:0 0 12px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:60ch}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:20px;
+    letter-spacing:.1em;margin:0 0 4px}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15.5px;
+    letter-spacing:.08em;margin:28px 0 6px;color:var(--gold)}
+  .sub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+  section{margin-bottom:56px}
+  p{margin:0 0 14px;font-size:14.5px}
+  .frame{background:var(--paper);border:1px solid var(--rule);padding:8px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+  .frame svg{display:block;min-width:900px;width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;
+    background:var(--paper)}
+  th,td{border:1px solid var(--rule);padding:9px 13px;text-align:left;
+    vertical-align:top}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;color:var(--gold);
+    background:#EFE4CE;white-space:nowrap}
+  blockquote{margin:0 0 16px;padding:16px 20px;background:var(--paper);
     border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
-    font-size:15px;letter-spacing:.03em}
-  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
-    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
-    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
-  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
-  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
-  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+    font-size:15px;letter-spacing:.04em}
+  .callout{background:var(--paper);border:1px solid var(--rule);padding:18px 20px;
+    margin-bottom:40px;font-size:14px}
+  .callout b{font-family:"Noto Serif TC",serif;letter-spacing:.04em}
+  .chainline{font-family:"Noto Serif TC",serif;font-size:15px;letter-spacing:.04em;
+    background:var(--paper);border:1px solid var(--rule);padding:14px 18px;
+    margin:0 0 16px;line-height:2}
+  ol,ul{margin:0 0 14px;padding-left:1.6em;font-size:14.5px}
+  li{margin-bottom:4px}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);
+    font-size:12.5px}
+  .caveat{border-left:2px solid var(--rule);padding-left:14px;color:var(--muted);
+    font-size:13.5px}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+  .src{color:var(--muted);font-size:12.5px}
+  a{color:var(--indigo)}
+  dl.meta{margin:18px 0;border-top:1px solid var(--rule)}
+  dl.meta>div{display:flex;gap:16px;padding:9px 2px;
+    border-bottom:1px solid var(--rule)}
+  dl.meta dt{flex:0 0 92px;color:var(--gold);font-weight:600;font-size:13.5px;
+    margin:0}
+  dl.meta dd{margin:0;font-size:14.5px}
+  blockquote{border-left:3px solid var(--rule);margin:18px 0;padding:2px 0 2px 18px;
+    color:var(--muted)}
+  .tscroll table{margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tscroll th,.tscroll td{border:0;border-top:1px solid #DDCFB2;padding:12px 18px;vertical-align:middle}
+  .tscroll tr:first-child th,.tscroll tr:first-child td{border-top:0}
+  .tscroll table:not(.kv) tr:first-child th{background:var(--gold);color:#FBF6EA;font-size:15px;letter-spacing:.1em}
+  .tscroll tr:not(:first-child) th,.tscroll .kv th{width:1%;font-size:15.5px;background:#F8F1E2;color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
+  .tscroll tr:nth-child(odd) td{background:#FBF5E8}
+  .tscroll table.wide{min-width:680px}
+  @media (max-width:600px){.tscroll th,.tscroll td{padding:10px 12px}
+    .tscroll table:not(.wide) th{white-space:normal;letter-spacing:.02em}
+    .tscroll table:not(.wide) tr:not(:first-child) th,.tscroll .kv th{width:1%;min-width:4.4em;white-space:normal;font-size:14.5px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <p class="eyebrow">Viṃśatikā</p>
-  <h1>《唯識二十論》</h1>
-  <p class="lede"></p>
-  <div class="tags"><span>唯識二十論</span><span>世親</span><span>破外境</span><span>缸中之腦</span><span>共業</span><span>不共業</span><span>唯識學</span></div>
+  <p class="eyebrow">Vimsatika-vijnaptimatratasiddhi</p>
+  <h1>《唯識二十論》：從「唯識無境」理解世界與心識</h1>
+  <p class="lede">《唯識二十論》，梵文名 Viṃśatikā-vijñaptimātratāsiddhi，是印度瑜伽行派重要論典，傳統上歸於世親（Vasubandhu）所作。</p>
 </header>
 
-<nav class="toc"><b>目錄</b><ol><li><a href="#s1">基本資料</a></li><li><a href="#s2">一、核心命題：外面的世界，從未被你觸及過</a></li><li><a href="#s3">一之一、七重詰難的兩個具體範例</a></li><li><a href="#s4">二、如何解釋世界的高度一致性：共業與不共業</a></li><li><a href="#s5">三、世界是假的，但因果是真的</a></li><li><a href="#s6">四、從自己編織的夢裡醒來：三步操作</a></li><li><a href="#s7">五、電影院比喻：終極收束</a></li><li><a href="#s8">相關條目</a></li></ol></nav>
+<div class="callout">
+  <b>這部論的核心問題</b><br>
+  如果我們所經驗的世界，是透過心識而呈現的，那麼我們是否真的需要假定，<b>在心識之外，存在著與經驗完全獨立的外在對象</b>？<br>
+  《唯識二十論》以一連串辯論回應這個問題，提出「唯識無境」的主張。<b>它不是單純說「世界都是幻想」</b>，而是深入分析夢境、地獄經驗、多人共同經驗、知覺錯誤及心識的因果作用，試圖說明：我們所認識的對象，<b>不必然證明</b>心識之外存在著與它相應的獨立實體。
+</div>
 
-<section id="s1"><h2>基本資料</h2>
-<div class="tbl"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>作者</td><td><a class="wl" href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F2.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98%2F%E5%94%AF%E8%AD%98%2F03.%E4%B8%96%E8%A6%AA.html" target="_top">世親</a>（Vasubandhu，約四至五世紀）</td></tr><tr><td>篇幅</td><td>僅二十個偈頌，是世親所有著作中最短、邏輯密度最高的一部</td></tr><tr><td>外號</td><td>「破外境第一刀」——專門用邏輯論證外部客觀世界不存在獨立於意識之外的實體</td></tr><tr><td>與《唯識三十頌》的關係</td><td>姊妹篇：三十頌構築完整的八識/三性理論體系，二十論則是一部純邏輯論證專著，只做一件事——駁倒「外境實有」的反對意見</td></tr><tr><td>知名度</td><td>遠不及《心經》《金剛經》，甚至不及同門《解深密經》，因全文皆邏輯推演，無敘事、無咒語、無禪意對話，門檻較高</td></tr></tbody></table></div>
-<blockquote><strong>一句話定位</strong>：《唯識二十論》不談慈悲、不談修行、不談信仰，只用邏輯把「外部世界獨立於我的意識而客觀存在」這個絕大多數人從未懷疑過的預設，逐條駁倒。</blockquote>
+<section>
+  <h2>一、基本資料</h2>
+  <dl class="meta">
+    <div><dt>論名</dt><dd>《唯識二十論》</dd></div>
+    <div><dt>作者</dt><dd>世親（Vasubandhu）</dd></div>
+    <div><dt>所屬</dt><dd>印度大乘佛教・瑜伽行派</dd></div>
+    <div><dt>漢譯</dt><dd>玄奘譯本為《唯識二十論》，另有其他漢譯傳本。</dd></div>
+    <div><dt>核心命題</dt><dd>唯識無境（vijñaptimātratā）</dd></div>
+    <div><dt>研究領域</dt><dd>認識論、心識哲學、外境問題、夢境與知覺、因果論。</dd></div>
+  </dl>
+  <p>《唯識二十論》與《唯識三十頌》同為理解世親唯識思想的重要著作，但<b>兩者的寫作目的有所不同</b>：</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>比較</th><th>《唯識二十論》</th><th>《唯識三十頌》</th></tr>
+    <tr><th>主要目的</th><td>論證唯識、回應外境實有的質疑</td><td>系統概括唯識的核心教義</td></tr>
+    <tr><th>論證方式</th><td>問答、辯難、反駁</td><td>偈頌濃縮教義，後由注疏展開</td></tr>
+    <tr><th>主要焦點</th><td>外境是否必須被假定為獨立實體</td><td>八識、三能變、三性等整體理論</td></tr>
+    <tr><th>閱讀重點</th><td>夢境、共同經驗、知覺與因果</td><td>心識結構、認知錯誤與解脫</td></tr>
+  </table>
+  </div>
 </section>
-<section id="s2"><h2>一、核心命題：外面的世界，從未被你觸及過</h2>
-<p>論主開篇即面對唯識學最大的詰難：如果沒有獨立於意識之外的客觀世界，為何我們共同看到同一個太陽、桌子今天摸是硬的明天摸還是硬的、每次回家都能找到同一扇門？如果一切是意識投影，世界不該像萬花筒一樣因人而異、瞬息萬變嗎？</p>
-<p>世親的回答只有兩個字：<strong>夢境</strong>。夢裡同樣有固定的空間（同一條路第二次還能找到）、固定的時間（考場的鐘一直往前走）、共同的經歷（一群人在夢裡同看一片海，沒人看到紫色沙灘）、真實的生理反應（被惡狗追會心跳加速，醒來滿身是汗）。夢裡的一切「規律性」「穩定性」「共同性」一應俱全，但夢醒後才發現，這一切從未發生在「外面」，全部在意識內部升起又消融。</p>
-<p>由此得出的推論：清醒與做夢的差別，並非「有無外部世界」的差別，而只是<strong>第六識有沒有斷電</strong>——做夢時前五識暫停數據採集，第六識仍在用阿賴耶識的種子渲染畫面；清醒時前五識開始採集數據，但採集來的數據依然要經第八識處理與投射。無論醒著或睡著，意識從未被真正「走出」過一步。</p>
+
+<section>
+  <h2>二、全論的核心架構</h2>
+  <p>《唯識二十論》的論證，可以整理成四個連續問題：</p>
+  <div class="frame">
+<svg viewBox="0 0 940 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二、全論的核心架構">
+<text x="12" y="26" font-size="13" fill="#685C45">二、全論的核心架構</text>
+<path d="M40,67 L40,259" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,266 L45,257 L35,257 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,229 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="229" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">問題一：外境真的存在嗎？</text>
+<text x="399.9" y="72" font-size="14" fill="#3A3020">我們看見物體，是否就能證明心外有獨立的物體？</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">問題二：沒有外境，經驗如何成立？</text>
+<text x="399.9" y="126" font-size="14" fill="#3A3020">夢境、地獄、多人共同經驗，能否由識的作用解釋？</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="181" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">問題三：沒有外境，因果如何成立？</text>
+<text x="399.9" y="180" font-size="14" fill="#3A3020">既然不承認獨立外境，為何仍有規律、苦樂與行為結果？</text>
+<rect x="70" y="206" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,206 V252 H75 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="235" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">問題四：唯識如何導向解脫？</text>
+<text x="399.9" y="234" font-size="14" fill="#3A3020">認識能取與所取的虛妄分別，如何改變我們對世界的執著？</text>
+</svg>
+</div>
+  <p class="caveat">這是一種<b>便於學習的概念整理，並非原論逐品逐段的章節劃分</b>。</p>
 </section>
-<section id="s3"><h2>一之一、七重詰難的兩個具體範例</h2>
-<p>《唯識二十論》以二十偈回應外界對唯識最尖銳的七重質疑，其中兩個問答尤其直白：</p>
-<ul><li><strong>若一切唯識，為何不同的人能看到同一座山？</strong> 世親答：你們看到的並非同一座山，而是各自的識在同一因緣下各自生成了一座山，看起來相同罷了——這與「共業」種子的作用機制相通（見下節）。</li><li><strong>為何夢中之火燒不死人，現實之火卻可以？</strong> 世親答：夢中識與醒時識運行的條件不同、強度各異，後果自然有別——並非「識外有一團真火」與「識內有一團假火」的區別，而是同一套「識所變現」的機制在不同強度下運作。</li></ul>
-<p>這兩個問答放到今日心靈哲學（如「感質」「多主體知覺一致性」等議題）中，仍是核心論題。</p>
+
+<section>
+  <h2>三、六個最重要的論證</h2>
+  <div class="frame">
+<svg viewBox="0 0 940 544" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三、六個最重要的論證">
+<text x="12" y="26" font-size="13" fill="#685C45">三、六個最重要的論證</text>
+<rect x="10" y="44" width="920" height="60" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M16,44 V104 H15 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="32" y="69" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">1. 夢境論證：經驗不必然證明外境實有</text>
+<text x="32" y="91" font-size="14" fill="#3A3020">經驗中出現對象，不等於已證明外境實有。</text>
+<rect x="10" y="112" width="920" height="82" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M16,112 V194 H15 a5,5 0 0 1 -5,-5 V117 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="32" y="137" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">2. 地獄論證：不同眾生如何經驗同一環境？</text>
+<text x="32" y="159" font-size="14" fill="#3A3020">即使不承認心外獨立的物質實體，</text>
+<text x="32" y="181" font-size="14" fill="#3A3020">眾生仍可能因相應的業力而產生相似的經驗。</text>
+<rect x="10" y="202" width="920" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M16,202 V262 H15 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="32" y="227" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">3. 多人共同經驗：唯識是否等於個人主觀唯心論？</text>
+<text x="32" y="249" font-size="14" fill="#3A3020">每個人的心識活動雖有差異，卻不代表所有經驗都彼此孤立。</text>
+<rect x="10" y="270" width="920" height="104" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M16,270 V374 H15 a5,5 0 0 1 -5,-5 V275 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="32" y="295" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">4. 微小與極遠的對象：知覺如何形成？</text>
+<text x="32" y="317" font-size="14" fill="#3A3020">我們實際經驗到什麼。</text>
+<text x="32" y="339" font-size="14" fill="#3A3020">我們根據經驗，推論外在世界必定以什麼方式存在。</text>
+<text x="32" y="361" font-size="14" fill="#3A3020">兩者並不是同一件事。</text>
+<rect x="10" y="382" width="920" height="60" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M16,382 V442 H15 a5,5 0 0 1 -5,-5 V387 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="32" y="407" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">5. 因果論證：沒有外境，為什麼仍有因果？</text>
+<text x="32" y="429" font-size="14" fill="#3A3020">否定外境獨立實有，不等於否定經驗的因果規律。</text>
+<rect x="10" y="450" width="920" height="82" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M16,450 V532 H15 a5,5 0 0 1 -5,-5 V455 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="32" y="475" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">6. 能取與所取：唯識最深層的問題</text>
+<text x="32" y="497" font-size="14" fill="#3A3020">「唯識無境」不只是關於外在物質的問題，</text>
+<text x="32" y="519" font-size="14" fill="#3A3020">也是關於我們如何建構「我」與「世界」的問題。</text>
+</svg>
+</div>
+
+  <h3>1. 夢境論證：經驗不必然證明外境實有</h3>
+  <p>我們在夢中可能看見山河、人物，甚至感受到恐懼、疼痛或歡喜。夢中的經驗具有某種真實感，但醒來後才發現，當時所見並不需要有與之相應的外在物體。唯識論者由此提出：</p>
+  <ul>
+    <li>經驗中出現對象，不等於已證明外境實有。</li>
+    <li>心識可以在沒有相應外在對象的情況下，呈現有對象的經驗。</li>
+    <li>因此，不能單憑「我看見某物」，就推論「心外必定存在一個與所見完全相應的實體」。</li>
+  </ul>
+  <p class="caveat">不過，<b>這個論證本身並不能直接證明所有清醒經驗都與夢相同</b>。它的作用是挑戰一個推論：有對象的經驗，不必然等於有獨立外境。</p>
+
+  <h3>2. 地獄論證：不同眾生如何經驗同一環境？</h3>
+  <p>論中借用地獄眾生的經驗，回應「如果沒有外境，為什麼不同眾生會經驗到相似的世界」這個難題。</p>
+  <p>傳統佛教描述地獄眾生可能共同經驗到獄卒、刑具及痛苦環境。唯識論者以業力及心識的因果關係解釋：即使不承認心外獨立的物質實體，眾生仍可能因相應的業力而產生相似的經驗。</p>
+  <p class="caveat">這裡要注意，論證<b>並不是說「每個人想像什麼，世界就立即變成什麼」</b>，而是主張經驗具有因果制約，並非由個人當下任意決定。</p>
+
+  <h3>3. 多人共同經驗：唯識是否等於個人主觀唯心論？</h3>
+  <p>如果世界只是識的呈現，那麼不同的人為什麼能看到相似的物體，甚至共同生活在同一個社會？這是唯識學面對的重要質疑。</p>
+  <p>唯識思想通常以業力、種子及眾生相續之間的因果關係，解釋經驗的規律性與共同性。每個人的心識活動雖有差異，卻不代表所有經驗都彼此孤立。</p>
+  <p>因此，不能將唯識簡化成：</p>
+  <blockquote>「世界只存在於我個人的腦海中，其他人與世界都是我幻想出來的。」</blockquote>
+  <p class="caveat">這種說法比較接近<b>個人主觀唯心論，並不能直接代表《唯識二十論》的完整立場</b>。</p>
+
+  <h3>4. 微小與極遠的對象：知覺如何形成？</h3>
+  <p>論中也討論微小、遙遠及不易直接辨識的對象，並質疑我們是否能單憑知覺的呈現方式，就推定外在對象具有某種獨立存在形式。這一類辯論的關鍵，是區分兩件事：</p>
+  <ul>
+    <li>我們實際經驗到什麼。</li>
+    <li>我們根據經驗，推論外在世界必定以什麼方式存在。</li>
+  </ul>
+  <p>兩者並不是同一件事。</p>
+  <p class="caveat">這與現代認識論有可比較之處：知覺是我們認識世界的重要途徑，但知覺內容與外界的關係，仍需要進一步論證。<b>這只是問題結構的比較，不表示世親已提出現代認知科學的理論。</b></p>
+
+  <h3>5. 因果論證：沒有外境，為什麼仍有因果？</h3>
+  <p>這是理解《唯識二十論》時不能忽略的部分。如果否定心外獨立的物質對象，是否就必須否定行為的後果？例如，火焰帶來灼痛、惡行帶來苦果、修行帶來認知轉變，這些現象如何解釋？</p>
+  <p>唯識論者的回答是：<b>否定外境獨立實有，不等於否定經驗的因果規律。</b>心識並不是毫無規律、隨意變化的幻覺。唯識學以種子、熏習、業力及識的相續等理論，說明經驗如何依條件生起。</p>
+  <p class="caveat">但要注意，《唯識二十論》<b>主要是在論證唯識立場，並非完整展開所有阿賴耶識及種子理論</b>。若要進一步理解種子如何保存、業力如何相續，就需要配合《唯識三十頌》《攝大乘論》等文獻。</p>
+
+  <h3>6. 能取與所取：唯識最深層的問題</h3>
+  <p>「能取」是認知中的主體面向，例如「我正在看」；「所取」是被認知的對象面向，例如「我正在看的花」。日常經驗很容易讓我們相信：</p>
+  <ol>
+    <li>有一個獨立不變的認知主體。</li>
+    <li>有一個完全獨立、以自身方式存在的對象。</li>
+    <li>主體透過認知，取得對象的真實樣貌。</li>
+  </ol>
+  <p>唯識學則要檢視這種主客二分是否被錯誤地實體化。</p>
+  <p class="caveat">這<b>並不是否定經驗中有認知活動</b>，而是質疑：我們是否把認知活動中呈現的主體與對象，誤認為兩個各自獨立、具有固定自性的實體？</p>
+  <p>從這個角度看，「唯識無境」不只是關於外在物質的問題，也是關於我們如何建構「我」與「世界」的問題。</p>
 </section>
-<section id="s4"><h2>二、如何解釋世界的高度一致性：共業與不共業</h2>
-<p>若一切是個人意識的投射，為何人類認知有如此高的一致性——所有人看到的月亮、彼此的臉都彼此印證？世親的回答是：意識從來不是純粹個人的。每個有情眾生的阿賴耶識中都存有無始以來累積的業力種子，這些種子按精密的因果規則運行，投射出各自的「世界」；而眾生之間的種子存在大量重疊部分（同樣投生人道、同樣活在同一時代），故各自世界高度相似、高度同步——如同多人同時登入同一款網路遊戲，每個人螢幕上的畫面都是自己客戶端獨立渲染的，但因執行的是同一套服務器代碼，所見高度一致。</p>
-<p>論中將這兩類種子明確區分：</p>
-<div class="tbl"><table><thead><tr><th>業力種類</th><th>投射內容</th></tr></thead><tbody><tr><td><strong>共業</strong></td><td>眾生共同的業力，投射出山河大地、日月星辰等「共有的世界背景」</td></tr><tr><td><strong>不共業</strong></td><td>個人獨有的業力，投射出各自不同的身體、家庭、命運遭遇等「獨有的個人劇本」</td></tr></tbody></table></div>
-<p>物理定律（蘋果為何往下掉、水的沸點為何是一百度）同樣是眾生反覆觀察、反覆確認、反覆執著某一現象，長期熏習而成的極其堅固的共業種子——當無數眾生持有相同種子，這些種子便顯化為一個彷彿客觀存在的物理宇宙。禪宗「看山是山，看山不是山，看山還是山」三階段，即可用此解讀：凡夫執著山的外在實有；修行者穿透表相、看見山是種子投射的光影信號；覺悟者超越「有山」「無山」的對立，山依舊是那光影信號，但不再被其所騙。</p>
+
+<section>
+  <h2>四、「唯識無境」究竟是什麼意思？</h2>
+  <p>這是閱讀本論最重要的概念辨析。</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>常見理解</th><th>是否恰當</th><th>說明</th></tr>
+    <tr><th>世界完全不存在</th><td>不恰當</td><td>唯識仍需解釋經驗、因果與修行</td></tr>
+    <tr><th>所有事情都是我想像出來的</th><td>不恰當</td><td>個人意志不能任意決定經驗的生起</td></tr>
+    <tr><th>我們經驗到的對象必定是外在實體的直接複製</th><td>本論會加以質疑</td><td>經驗的呈現不能直接證明外境的存在方式</td></tr>
+    <tr><th>認知對象是識所呈現的內容，不能僅憑其呈現就證成獨立外境</th><td>較接近本論的論證方向</td><td>需要結合全論的辯難與唯識理論理解</td></tr>
+  </table>
+  </div>
+  <p>「唯識」的梵文 vijñaptimātratā，常被譯解為「唯識」或「唯表象」。其中的「唯」<b>並不是簡單地說，除了個人意識以外什麼都沒有</b>，而是要檢驗：認知對象是否必須以心識之外獨立實體的方式存在，才能解釋我們的經驗。</p>
+  <p class="caveat">對這個問題，<b>不同唯識研究者仍可能提出不同的哲學詮釋</b>。因此，最好將《唯識二十論》的論證、世親其他著作的理論，以及後代法相唯識宗的解釋<b>分開處理</b>。</p>
 </section>
-<section id="s5"><h2>三、世界是假的，但因果是真的</h2>
-<p>若外境是識所投射，是否意味著可以為所欲為、反正一切都是幻覺？世親在論的後半部嚴厲駁斥這一「惡取空」的誤解——比執著「有」的人更危險。</p>
-<p>世界雖是識的投射，投射過程卻遵循極其嚴密的因果律，因果緣起本身就是阿賴耶識的核心運行機制：動一個惡念，便在阿賴耶識中存入一顆惡種子，未來因緣成熟即現行為生命中的災難；動一個善念，同樣種下未來的貴人與轉機。「<strong>唯識無盡，但因果不空</strong>」——逃得過旁人的眼睛，逃不過自己阿賴耶識裡的種子。</p>
-<p>論中一段精妙的破斥：若只有「識」而無「境」，佛所說的十善業道、因果報應豈非也成戲論？世親答：正因為只有「識」，因果才如此絕對精準——整個宇宙由「識」構成，每一個念頭都在為這個宇宙的原代碼寫入新的變量，不可能做了一件事卻不產生任何後果。</p>
-<p>由此可歸納一組看似矛盾、實則一體兩面的鐵律：<strong>世界是假的，但因果是真的；夢是假的，但你在夢裡流的汗是真的</strong>。以「被老闆冤枉」為例——老闆的冤枉，是阿賴耶識裡一顆舊種子（過去自己也曾冤枉過別人）成熟後的顯化，這是「識」的投射，是夢；但聽到冤枉後升起的憤怒，本身是一個新行為，會在阿賴耶識中存入新的嗔恨種子，將來必然現行為新的痛苦，這是因果，是真。識的投射即是因果的運行，因果的運行即是識的投射——現在的生活是過去心的投影，未來的生活是現在心的投影，唯一能改變的只有此刻的心。</p>
+
+<section>
+  <h2>五、《唯識二十論》與《唯識三十頌》的關係</h2>
+  <div class="frame">
+<svg viewBox="0 0 940 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五、《唯識二十論》與《唯識三十頌》的關係">
+<text x="12" y="26" font-size="13" fill="#685C45">五、《唯識二十論》與《唯識三十頌》的關係</text>
+<path d="M309,75 L330,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M337,75 L328,80 L328,70 Z" fill="#8A7A58"/>
+<path d="M603,75 L624,75" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M631,75 L622,80 L622,70 Z" fill="#8A7A58"/>
+<rect x="46" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M52,44 V106 H51 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="179" y="71.7" font-size="16.5" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">二十論</text>
+<text x="179" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">以辯論證成唯識</text>
+<rect x="340" y="44" width="260" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M346,44 V106 H345 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="473" y="71.7" font-size="16.5" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三十頌</text>
+<text x="473" y="90.9" font-size="13" fill="#3A3020" text-anchor="middle">以偈頌組織唯識理論</text>
+<rect x="634" y="44" width="260" height="62" rx="8" fill="#2E3E62"/>
+<text x="764" y="71.7" font-size="16.5" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成唯識論</text>
+<text x="764" y="90.9" font-size="13" fill="#FBF6EA" text-anchor="middle">展開系統性注釋與教義論證</text>
+</svg>
+</div>
+  <h3>二十論｜以辯論證成唯識</h3>
+  <p>從夢境、共同經驗及因果等問題出發，回應外境實有的質疑。適合先建立唯識的論證思路。</p>
+  <h3>三十頌｜以偈頌組織唯識理論</h3>
+  <p>系統概括三能變、八識、三性及轉依等思想，是建立唯識教義整體架構的重要入口。</p>
+  <h3>成唯識論｜展開系統性注釋與教義論證</h3>
+  <p>玄奘譯編、以護法等印度論師的解釋為重要依據，並由窺基《成唯識論述記》等注疏加以闡釋，形成漢傳法相唯識的重要理論體系。<span class="src">（同資料夾另有<a href="%E3%80%8A%E6%88%90%E5%94%AF%E8%AD%98%E8%AB%96%E3%80%8B.html">《成唯識論》</a>與<a href="%E3%80%8A%E5%94%AF%E8%AD%98%E4%B8%89%E5%8D%81%E9%A0%8C%E3%80%8B%E5%AD%B8%E7%BF%92%E8%97%8D%E5%9C%96.html">《唯識三十頌》學習藍圖</a>兩頁）</span></p>
 </section>
-<section id="s6"><h2>四、從自己編織的夢裡醒來：三步操作</h2>
-<p>既然無法碰觸「外面」那個從未真實存在過的世界，唯一能做的是回到種子本身：</p>
-<ol><li><strong>破執</strong>：在每一個引發痛苦、憤怒、恐懼的瞬間，提醒自己「這個傷害不是來自外面，是我阿賴耶識裡的舊種子在現行」——把自己從「受害者」的角色中拉出，開始與自己的種子對話，而非與一個外部的「NPC」糾纏</li><li><strong>轉依</strong>：把意識的指向，從執著外境轉向覺知內識——例如吃飯時，凡夫的吃法是第六識忙著評判飯菜好壞、第七識忙著計較划不划算，「轉依」的吃法則是把覺知完全放在咀嚼本身，讓評判系統暫時停擺，從「心隨境轉」轉為「境隨心轉」</li><li><strong>對治</strong>：被舊習慣拖走時不必自責，只需一次比一次更快地認出情緒的本質——這個覺察間隔逐漸拉長的過程稱「漸修」；若阿賴耶識中善根深厚者，可能在某一剎那頓悟世界從未離開過自己的識，這稱「頓悟」，頓悟之後仍需在舊種子的餘波中把新認知落實到生活細節，稱「後得修」</li></ol>
-</section>
-<section id="s7"><h2>五、電影院比喻：終極收束</h2>
-<p>論中思路可以一個現代比喻收束：你坐在電影院裡，銀幕上放映著逼真的電影——優美的風光、動人的愛情、令人窒息的背叛，你完全沉浸其中，跟著哭跟著笑，身體因緊張而僵硬。但你其實從未離開過自己的座位，整座影院、整塊銀幕、整部電影，都在你的意識中亮起。你走不進幕布去改變劇情，但可以起身走到放映機前，換掉膠片——換片的方式，就是回到阿賴耶識，種下新的種子。</p>
-<p>真正醒來的人不是變得冷漠，而是因為知道一切是夢，不再執著夢裡的得失，反而能更全然地投入：愛一個人不去控制，做一件事不問結果，面對困境不再內耗。這正是《唯識二十論》最終指向的一句話：<strong>外面，沒有人</strong>。</p>
-</section>
-<section id="s8"><h2>相關條目</h2>
-<ul><li><a class="wl" href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F2.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98%2F%E5%94%AF%E8%AD%98%2F03.%E4%B8%96%E8%A6%AA.html" target="_top">世親</a> — 作者，另著《唯識三十頌》</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F6.%E7%91%9C%E4%BC%BD%E8%A1%8C%E7%B3%BB%28%E5%94%AF%E8%AD%98%29%2F%E3%80%8A%E5%94%AF%E8%AD%98%E4%B8%89%E5%8D%81%E9%A0%8C%E3%80%8B.html" target="_top">唯識三十頌</a> — 姊妹篇，構築完整的八識/三性理論體系；《唯識二十論》是純邏輯論證的「前傳」</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F6.%E7%91%9C%E4%BC%BD%E8%A1%8C%E7%B3%BB%28%E5%94%AF%E8%AD%98%29%2F%E3%80%8A%E6%88%90%E5%94%AF%E8%AD%98%E8%AB%96%E3%80%8B.html" target="_top">成唯識論</a> — 十大論師對世親唯識體系的完整注疏糅譯</li><li><a class="wl" href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F2.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98%2F%E5%94%AF%E8%AD%98%2F%E5%94%AF%E8%AD%98%E5%AD%B8%E6%B4%BE.html" target="_top">唯識學派</a> — 唯識二十論所屬的思想傳統</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F6.%E7%91%9C%E4%BC%BD%E8%A1%8C%E7%B3%BB%28%E5%94%AF%E8%AD%98%29%2F%E3%80%8A%E8%A7%A3%E6%B7%B1%E5%AF%86%E7%B6%93%E3%80%8B.html" target="_top">解深密經</a> — 唯識學的根本經典依據</li><li><a class="wl" href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F5.%E5%A6%82%E4%BE%86%E8%97%8F%2F%E3%80%8A%E6%A5%9E%E4%BC%BD%E7%B6%93%E3%80%8B.html" target="_top">楞伽經</a> — 同樣以「破外境」為核心論證，兩者可交叉參照</li></ul>
+
+<section>
+  <h2>六、建議的閱讀順序</h2>
+  <p>如果你的目標是深入研究唯識學，而不只是了解概念，我建議按以下順序閱讀：</p>
+  <div class="frame">
+<svg viewBox="0 0 940 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六、建議的閱讀順序">
+<text x="12" y="26" font-size="13" fill="#685C45">六、建議的閱讀順序</text>
+<path d="M40,67 L40,259" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M40,266 L45,257 L35,257 Z" fill="#8A7A58"/>
+<path d="M40,67 H70" stroke="#70581B" stroke-width="1.8"/>
+<circle cx="40" cy="67" r="8" fill="#70581B" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,121 H70" stroke="#9C3A28" stroke-width="1.8"/>
+<circle cx="40" cy="121" r="8" fill="#9C3A28" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,175 H70" stroke="#2E3E62" stroke-width="1.8"/>
+<circle cx="40" cy="175" r="8" fill="#2E3E62" stroke="#FFFBF2" stroke-width="2"/>
+<path d="M40,229 H70" stroke="#3E5C4E" stroke-width="1.8"/>
+<circle cx="40" cy="229" r="8" fill="#3E5C4E" stroke="#FFFBF2" stroke-width="2"/>
+<rect x="70" y="44" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M76,44 V90 H75 a5,5 0 0 1 -5,-5 V49 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="92" y="73" font-size="16.5" fill="#70581B" font-family="'Noto Serif TC',serif" font-weight="700">先讀《唯識二十論》</text>
+<text x="281" y="72" font-size="14" fill="#3A3020">理解為什麼唯識學要質疑外境實有。</text>
+<rect x="70" y="98" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M76,98 V144 H75 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="92" y="127" font-size="16.5" fill="#9C3A28" font-family="'Noto Serif TC',serif" font-weight="700">再讀《唯識三十頌》</text>
+<text x="281" y="126" font-size="14" fill="#3A3020">掌握八識、三性、三能變與轉依。</text>
+<rect x="70" y="152" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity="0.5"/>
+<path d="M76,152 V198 H75 a5,5 0 0 1 -5,-5 V157 a5,5 0 0 1 5,-5 Z" fill="#2E3E62"/>
+<text x="92" y="181" font-size="16.5" fill="#2E3E62" font-family="'Noto Serif TC',serif" font-weight="700">接著讀《成唯識論》</text>
+<text x="281" y="180" font-size="14" fill="#3A3020">理解印度唯識思想如何經由玄奘及唐代注疏發展成較完整的理論體系。</text>
+<rect x="70" y="206" width="860" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M76,206 V252 H75 a5,5 0 0 1 -5,-5 V211 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="92" y="235" font-size="16.5" fill="#3E5C4E" font-family="'Noto Serif TC',serif" font-weight="700">最後進行專題比較</text>
+<text x="281" y="234" font-size="14" fill="#3A3020">將唯識與中觀、現象學及現代心靈哲學對照，分辨相似問題與不同答案。</text>
+</svg>
+</div>
+  <p class="chainline">最值得反覆思考的問題是：<b>我們究竟是先有一個完全獨立的世界，再由心識如實地複製它；還是我們所認識的世界，始終是透過心識的條件、結構與活動而呈現？</b></p>
+  <p>《唯識二十論》的價值，就在於它把這個問題轉化為一系列具體的哲學論證，<b>要求讀者不只接受結論，也必須檢視結論是如何成立的</b>。</p>
 </section>
 
 <footer>
-  <div>資料來源：</div>
-  <ul><li>唯識二十論_破外境第一刀</li><li>王利杰_龍樹留下一題，兩兄弟用一生作答</li></ul>
-  <div>建立日期：2026-08-24 · 最後更新：2026-09-08</div>
+  本頁由《唯識二十論》.md 轉製，文字內容依原稿，四張結構式段落改繪為向量圖（原稿無圍欄區塊），兩張表格依原稿表格重排；原稿的一張外部圖片連結未收入。相關主題另見同資料夾〈《唯識三十頌》學習藍圖〉〈《成唯識論》〉〈《成唯識論》學習藍圖〉〈唯識學派〉〈《唯識學》的「八識」學習藍圖〉。
 </footer>
 
 </div>
-<!-- pgTop -->
-<style>
-  #pgTop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
-    border:1px solid var(--rule);background:var(--paper);color:var(--cinnabar);font-size:20px;line-height:1;
-    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .2s}
-  #pgTop.show{opacity:.9;visibility:visible}
-  #pgTop:hover{opacity:1;border-color:var(--cinnabar)}
-</style>
-<button id="pgTop" title="回頁首" aria-label="回頁首">↑</button>
-<script>
-(function () {
-  let framed = false;
-  try { framed = window.top !== window && !!window.parent.document.getElementById('toTop'); } catch (e) {}
-  if (framed) return;
-  const b = document.getElementById('pgTop');
-  addEventListener('scroll', () => b.classList.toggle('show', scrollY > innerHeight / 2));
-  b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
-})();
-</script>
 </body>
 </html>
