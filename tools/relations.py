@@ -223,7 +223,7 @@ PAGE = r"""<!DOCTYPE html>
 <script>
 const NODES = __NODES__;
 const LINKS = __LINKS__;
-const COLORS = {'早期佛教':'#8A3226','印度：部派與大乘':'#B8621B','漢傳佛教':'#2E6688',
+const COLORS = {'原始佛教':'#8A3226','印度：部派與大乘':'#B8621B','漢傳佛教':'#2E6688',
   '南傳佛教':'#B08A16','藏傳佛教':'#7B2D5C','現代佛學':'#3D7A3A','宗派':'#5E5C50'};
 const SHORT = {'印度：部派與大乘':'印度'};
 const WS = [1, 2, 3, 5, 10];
