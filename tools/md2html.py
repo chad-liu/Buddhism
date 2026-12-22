@@ -483,6 +483,21 @@ CSS = """
   @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
 """
 
+# 強調樣式的表格（深金表頭、斑馬紋、首欄加重），只用在列出的資料夾，其他頁面維持原樣
+STYLED_TABLE_DIRS = ("2-4.印度大乘",)
+TABLE_CSS = """
+  .tbl{border:1px solid #A89F7C;border-radius:8px;background:#F6F4EA}
+  .tbl table{border-collapse:separate;border-spacing:0}
+  .tbl th{background:var(--gold);color:#FBF6EA;font-size:14.5px;letter-spacing:.08em;padding:11px 16px;border-bottom:0}
+  .tbl td{padding:11px 16px;border-bottom:1px solid #D3CFB8}
+  .tbl tbody tr:nth-child(even) td{background:#ECE9DB}
+  .tbl td:first-child{font-family:"Noto Serif TC",serif;font-weight:600;color:#5A4C16;
+    box-shadow:inset 5px 0 0 var(--gold);padding-left:20px}
+  .tbl th:first-child{padding-left:20px}
+  @media (max-width:600px){ .tbl th,.tbl td{padding:9px 11px} .tbl th:first-child,.tbl td:first-child{padding-left:15px}
+    .tbl td{min-width:7em} .tbl td:first-child{min-width:5.5em} }
+"""
+
 
 def build(src: str, dst: str, eyebrow: str = "") -> None:
     text = open(src, encoding="utf-8").read()
@@ -517,6 +532,8 @@ def build(src: str, dst: str, eyebrow: str = "") -> None:
     )
     footer = (f"<footer>\n  <div>資料來源：</div>\n  <ul>{sources}</ul>\n  <div>{dates}</div>\n</footer>"
               if sources or dates else "")
+    folder = os.path.basename(os.path.dirname(os.path.abspath(dst)))
+    css = CSS + (TABLE_CSS if folder in STYLED_TABLE_DIRS else "")
     page = f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -527,7 +544,7 @@ def build(src: str, dst: str, eyebrow: str = "") -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{css}</style>
 </head>
 <body>
 <div class="wrap">

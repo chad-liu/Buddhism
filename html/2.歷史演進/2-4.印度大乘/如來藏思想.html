@@ -70,6 +70,17 @@
   footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
   footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
   @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+
+  .tbl{border:1px solid #A89F7C;border-radius:8px;background:#F6F4EA}
+  .tbl table{border-collapse:separate;border-spacing:0}
+  .tbl th{background:var(--gold);color:#FBF6EA;font-size:14.5px;letter-spacing:.08em;padding:11px 16px;border-bottom:0}
+  .tbl td{padding:11px 16px;border-bottom:1px solid #D3CFB8}
+  .tbl tbody tr:nth-child(even) td{background:#ECE9DB}
+  .tbl td:first-child{font-family:"Noto Serif TC",serif;font-weight:600;color:#5A4C16;
+    box-shadow:inset 5px 0 0 var(--gold);padding-left:20px}
+  .tbl th:first-child{padding-left:20px}
+  @media (max-width:600px){ .tbl th,.tbl td{padding:9px 11px} .tbl th:first-child,.tbl td:first-child{padding-left:15px}
+    .tbl td{min-width:7em} .tbl td:first-child{min-width:5.5em} }
 </style>
 </head>
 <body>
@@ -102,14 +113,37 @@
 <p>當代學界將大乘經教分為四類：</p>
 <div class="tbl"><table><thead><tr><th>類別</th><th>代表經典</th><th>特徵</th></tr></thead><tbody><tr><td><strong>無相唯名教</strong></td><td>般若類（《金剛經》）</td><td>談空，「空」以「無相」為總稱</td></tr><tr><td><strong>佛性如來藏教</strong></td><td>《大涅槃經》《如來藏經》《勝鬘經》</td><td>以空示有，談法性真如實有；尚未與唯識打通</td></tr><tr><td><strong>純粹唯識教</strong>（有為依唯識）</td><td>《解深密經》《阿毗達磨大乘經》《佛地經》</td><td>三性說（依他起、遍計所執、圓成實）；整合空性與如來藏的唯識視野</td></tr><tr><td><strong>心性如來藏教</strong>（無為依唯識）</td><td>《楞伽經》《密嚴經》</td><td>如來藏思想與唯識觀融會貫通；晚期佛性如來藏教，又稱「真常唯心教」</td></tr></tbody></table></div>
 <h3>義理演進邏輯</h3>
-<pre class="flow">般若（談空）
-    ↓ 問題：頑空見（把空理解成什麼都沒有）
-佛性如來藏（以空示有，談真如實有）
-    ↓ 問題：容易墜入梵我見
-純粹唯識（三性說：整合空與真如）
-    ↓ 分流
-    ├→ 有為依唯識（純粹唯識教）
-    └→ 無為依唯識（心性如來藏教）</pre>
+<div style="overflow-x:auto;margin:6px 0 18px;padding:12px;background:#F4ECDC;border:1px solid var(--rule);border-radius:8px"><svg viewBox="0 0 700 420" style="display:block;width:100%;min-width:520px;max-width:760px;margin:0 auto;height:auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="般若、如來藏到唯識的思想演變">
+<rect x="170" y="10" width="360" height="60" rx="7" fill="#6D5A1E" stroke="#6D5A1E" stroke-opacity=".55"/>
+<text x="350" y="36" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">般若</text>
+<text x="350" y="57" font-size="14" fill="#FFFFFF" text-anchor="middle">（談空）</text>
+<path d="M350,70 V112" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M350,121 l-5,-9 h10 Z" fill="#8A7A58"/>
+<text x="366" y="100" font-size="14" fill="#8A3226">問題：頑空見（把空理解成什麼都沒有）</text>
+<rect x="170" y="122" width="360" height="60" rx="7" fill="#FFFBF2" stroke="#6D5A1E" stroke-opacity=".55"/>
+<rect x="170" y="122" width="6" height="60" fill="#6D5A1E"/>
+<text x="350" y="148" font-size="17" fill="#6D5A1E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛性如來藏</text>
+<text x="350" y="169" font-size="14" fill="#3A3020" text-anchor="middle">（以空示有，談真如實有）</text>
+<path d="M350,182 V224" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M350,233 l-5,-9 h10 Z" fill="#8A7A58"/>
+<text x="366" y="212" font-size="14" fill="#8A3226">問題：容易墜入梵我見</text>
+<rect x="170" y="234" width="360" height="60" rx="7" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity=".55"/>
+<rect x="170" y="234" width="6" height="60" fill="#2E3E62"/>
+<text x="350" y="260" font-size="17" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">純粹唯識</text>
+<text x="350" y="281" font-size="14" fill="#3A3020" text-anchor="middle">（三性說：整合空與真如）</text>
+<path d="M350,294 V322 M350,322 H190 Q180,322 180,332 V340 M350,322 H510 Q520,322 520,332 V340" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M180,349 l-5,-9 h10 Z" fill="#8A7A58"/>
+<path d="M520,349 l-5,-9 h10 Z" fill="#8A7A58"/>
+<text x="366" y="314" font-size="14" fill="#5E5C50">分流</text>
+<rect x="30" y="350" width="300" height="60" rx="7" fill="#FFFBF2" stroke="#2E3E62" stroke-opacity=".55"/>
+<rect x="30" y="350" width="6" height="60" fill="#2E3E62"/>
+<text x="180" y="376" font-size="17" fill="#2E3E62" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">有為依唯識</text>
+<text x="180" y="397" font-size="14" fill="#3A3020" text-anchor="middle">（純粹唯識教）</text>
+<rect x="370" y="350" width="300" height="60" rx="7" fill="#FFFBF2" stroke="#8A3226" stroke-opacity=".55"/>
+<rect x="370" y="350" width="6" height="60" fill="#8A3226"/>
+<text x="520" y="376" font-size="17" fill="#8A3226" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">無為依唯識</text>
+<text x="520" y="397" font-size="14" fill="#3A3020" text-anchor="middle">（心性如來藏教）</text>
+</svg></div>
 </section>
 <section id="s3"><h2>佛性如來藏 vs 心性如來藏的關鍵區別</h2>
 <div class="tbl"><table><thead><tr><th></th><th>佛性如來藏</th><th>心性如來藏</th></tr></thead><tbody><tr><td>定義</td><td>一切眾生皆有成佛的可能（潛能義）</td><td>本覺清淨心，與唯識觀打通</td></tr><tr><td>唯識觀</td><td><strong>沒有</strong></td><td><strong>有</strong></td></tr><tr><td>代表典籍</td><td>《大涅槃經》《如來藏經》《勝鬘經》</td><td>《楞伽經》《密嚴經》</td></tr><tr><td>時期</td><td>早期如來藏</td><td>晚期如來藏</td></tr></tbody></table></div>
