@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>佛學觀念入門：一支摔破的手機</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#22263D;--paper:#F7F7FB;--mist:#E4E7F2;--deep:#171C38;--teal:#3D4A8A;--ochre:#E3B04B;--rust:#A8435D;--soft:#5A5F78}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#F7F7FB;color:#22263D}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#5A5F78}
+section.dark{background:#171C38;color:#E6EFEC}
+section.dark::after{color:#AEB4D3}
+section.gold{background:#E3B04B;color:#22263D}
+section.gold::after{color:#22263D}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#A8435D}
+.dark .eye{color:#E3B04B}
+.gold .eye{color:#22263D}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#5A5F78}
+.dark .src{color:#AEB4D3}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FBFCFA;color:#22263D;border:2px solid #CDD1E3}
+.mist{background:#E4E7F2;color:#22263D}
+.teal{background:#3D4A8A;color:#F5FAF8}
+.deepb{background:#171C38;color:#E6EFEC}
+.ochre{background:#E3B04B;color:#22263D}
+.rust{background:#A8435D;color:#FFF6EF}
+.ghost{border:2px dashed #9398B5;color:#22263D}
+.ghostd{border:2px solid #6470A8;color:#E6EFEC}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#A8435D}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#3D4A8A}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#0E1226;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #CDD1E3}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #9398B5;border-radius:6px;background:#171C38;color:#E6EFEC;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#0E1226;color:#E6EFEC;font-size:20px;line-height:1.7;border-top:2px solid #E3B04B;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E3B04B}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M1180 250 L1330 380" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1330 380 L1420 170" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1330 380 L1250 560" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1250 560 L1350 740" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1350 740 L1160 850" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1350 740 L1480 930" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 170 L1560 370" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1560 370 L1720 210" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1560 370 L1780 520" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1780 520 L1590 700" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1590 700 L1700 850" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1590 700 L1480 930" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1330 380" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1560 370" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1590 700" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1350 740" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1180 250 L1420 170" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 170 L1720 210" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1720 210 L1780 520" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1780 520 L1700 850" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1700 850 L1480 930" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1480 930 L1160 850" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1160 850 L1250 560" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1250 560 L1180 250" stroke="#6470A8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="1290" y="230" width="330" height="620" rx="44" fill="#3D4A8A" opacity=".88"/><rect x="1312" y="276" width="286" height="510" rx="10" fill="#E4E7F2"/><circle cx="1455" cy="818" r="14" fill="#AEB4D3" opacity="1"/><path d="M1420 560 L1330 380 L1345 276" stroke="#171C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1560 370 L1598 340" stroke="#171C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1590 700 L1598 720" stroke="#171C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1350 740 L1340 786" stroke="#171C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1312 540" stroke="#171C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1470 430 L1455 276" stroke="#171C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1420 560 L1480 690 L1475 786" stroke="#171C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1330 380 L1470 430 L1560 370" stroke="#171C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1350 740 L1480 690 L1590 700" stroke="#171C38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1180" cy="250" r="13" fill="#E3B04B" opacity="1"/><circle cx="1250" cy="560" r="13" fill="#E3B04B" opacity="1"/><circle cx="1160" cy="850" r="13" fill="#E3B04B" opacity="1"/><circle cx="1420" cy="170" r="13" fill="#E3B04B" opacity="1"/><circle cx="1480" cy="930" r="13" fill="#E3B04B" opacity="1"/><circle cx="1720" cy="210" r="13" fill="#E3B04B" opacity="1"/><circle cx="1780" cy="520" r="13" fill="#E3B04B" opacity="1"/><circle cx="1700" cy="850" r="13" fill="#E3B04B" opacity="1"/><circle cx="1420" cy="560" r="13" fill="#E3B04B" opacity="1"/><circle cx="1560" cy="370" r="13" fill="#E3B04B" opacity="1"/><circle cx="1330" cy="380" r="13" fill="#E3B04B" opacity="1"/><circle cx="1590" cy="700" r="13" fill="#E3B04B" opacity="1"/><circle cx="1350" cy="740" r="13" fill="#E3B04B" opacity="1"/><circle cx="1420" cy="560" r="24" fill="#A8435D" opacity="1"/></svg>
+<p class="pin" style="left:128px;top:270px;width:900px;font-size:34px;font-weight:700;color:#E3B04B">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:330px;width:950px;font-size:104px">佛學觀念<br>入門</h1>
+<p class="pin big" style="left:128px;top:620px;width:950px;font-size:50px;color:#E4E7F2">一支摔破的手機</p>
+<aside>歡迎大家。佛學的名詞很多，緣起、無我、空、業、佛性，每個都聽過，卻很難說清楚。今天換個方法：從頭到尾只用一件小事來解釋，就是手機掉在地上，螢幕摔破了。每講一個觀念，就回到這支手機看一次。看到最後您會發現，這些觀念不是各自獨立的名詞，而是一張互相連著的網。</aside>
+</section>
+<section data-n="2" id="crash" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>手機掉下去的三秒鐘</h2>
+<table>
+<tr><th style="width:34%">您心裡冒出的話</th><th style="width:34%">藏在裡面的問題</th><th style="width:32%">佛學用來回答的觀念</th></tr>
+<tr><td>「怎麼會這樣！」</td><td>東西為什麼會壞？</td><td>無常、緣起</td></tr>
+<tr><td>「都是他撞到我」</td><td>責任該怎麼算？</td><td>因果、業</td></tr>
+<tr><td>「我怎麼這麼倒楣」</td><td>這個「我」是誰？</td><td>五蘊、無我</td></tr>
+<tr><td>「我每次都這樣」</td><td>習慣從哪裡來？</td><td>薰習、煩惱</td></tr>
+<tr><td>「他一定是故意的」</td><td>我看到的是事實嗎？</td><td>三自性、真如</td></tr>
+<tr><td>「這下全完了」</td><td>事情真的這麼絕對？</td><td>空、中道</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">一支摔破的手機，就是<b>一堂完整的佛學課</b>。</p></div>
+<p class="src">情境為本簡報自擬，後面各頁會一直回到這個例子。</p>
+<aside>請想像一下：在捷運上，有人擦身而過，您的手機掉到地上，螢幕裂了。那三秒鐘，心裡會冒出哪些話？怎麼會這樣、都是他害的、我真倒楣、我每次都這樣。這些話很平常，但是每一句後面都有一個很深的問題。佛學的觀念，就是兩千多年來對這些問題的回答。</aside>
+</section>
+<section data-n="3" id="traps" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>同一個詞，兩種意思</h2>
+<table>
+<tr><th style="width:14%">詞</th><th style="width:34%">平常的意思</th><th style="width:52%">佛學的意思</th></tr>
+<tr><td><b>空</b></td><td>什麼都沒有</td><td>有，但沒有固定不變的本質</td></tr>
+<tr><td><b>無我</b></td><td>委屈自己、沒有主見</td><td>找不到一個不變、能完全作主的「我」</td></tr>
+<tr><td><b>業</b></td><td>倒楣的報應</td><td>有意圖的行為，以及它留下的影響</td></tr>
+<tr><td><b>方便</b></td><td>省事、隨便</td><td>依對象的程度，選擇適合的教法</td></tr>
+<tr><td><b>煩惱</b></td><td>讓人心煩的事</td><td>擾亂內心的習慣，如貪心、憤怒</td></tr>
+<tr><td><b>無明</b></td><td>很少單獨使用</td><td>看不清事情真正的樣子</td></tr>
+</table>
+<div class="box mist c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">讀佛學最大的障礙，常常不是太難，而是<b>以為自己已經懂了</b>。</p></div>
+<p class="src">佛學的意思為簡要說明，後面會逐一展開。</p>
+<aside>先拆掉幾個陷阱。佛學的詞很多已經變成日常用語，意思卻跑掉了。說空，大家想到什麼都沒有；說業障，大家想到倒楣。其實空是說事物沒有固定不變的本質，業是說有意圖的行為。今天只要記得一件事：聽到熟悉的詞，先停一下，問問它在佛學裡是什麼意思。</aside>
+</section>
+<section data-n="4" id="map" lang="zh-Hant">
+<svg aria-label="四組觀念圍繞著苦的問題" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M728 385 L960 575" stroke="#9398B5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1192 385 L960 575" stroke="#9398B5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M728 765 L960 575" stroke="#9398B5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1192 765 L960 575" stroke="#9398B5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="960" cy="575" r="165" fill="#A8435D" opacity="1"/></svg>
+<p class="eye">開場</p>
+<h2>觀念地圖：四個問題，一個中心</h2>
+<div class="box white t" style="left:128px;top:240px;width:600px;height:290px"><h3>一　世界怎麼運作？</h3><p>法、無常、緣起、因果、業、<br>三法印、輪迴</p></div>
+<div class="box white t" style="left:1192px;top:240px;width:600px;height:290px"><h3>二　我是誰？</h3><p>五蘊、無我、八識、薰習、<br>煩惱、所知障</p></div>
+<div class="box white t" style="left:128px;top:620px;width:600px;height:290px"><h3>三　真相是什麼？</h3><p>空、中道、二諦、方便與究竟、<br>三自性、真如、佛性</p></div>
+<div class="box white t" style="left:1192px;top:620px;width:600px;height:290px"><h3>四　怎麼走？</h3><p>四聖諦、戒定慧、禪定、慈悲喜捨、<br>五乘、涅槃、三身</p></div>
+<p class="pin b" style="left:820px;top:520px;width:280px;text-align:center;color:#fff;font-size:38px;line-height:1.4">苦，<br>怎麼結束？</p>
+<p class="src">分組為本簡報的安排，方便初學者理解，並非經論原有的分類。</p>
+<aside>這是今天的地圖。中間是佛學唯一關心的問題：苦，怎麼結束？四個角落是四組觀念。先看世界怎麼運作，再看我是誰，接著看真相是什麼，最後看怎麼走。第五段會把它們全部連起來。中途如果迷路，回到中間這個圓就好。任何觀念，如果和減少痛苦沒有關係，就不是佛學的重點。</aside>
+</section>
+<section data-n="5" id="fa" lang="zh-Hant">
+<p class="eye">一　世界怎麼運作</p>
+<h2>「法」：最短、也最容易讀錯的字</h2>
+<div class="box white t" style="left:128px;top:250px;width:386px;height:230px"><h3>教導</h3><p>佛陀教的內容。<br>例：佛法、說法</p></div>
+<div class="box white t" style="left:554px;top:250px;width:386px;height:230px"><h3>道理</h3><p>事情本來的規律。<br>例：法性</p></div>
+<div class="box ochre t" style="left:980px;top:250px;width:386px;height:230px"><h3>事物</h3><p>包括想法在內的一切。<br>例：諸法空相</p></div>
+<div class="box white t" style="left:1406px;top:250px;width:386px;height:230px"><h3>心的對象</h3><p>意識所想到的東西。<br>例：色聲香味觸法</p></div>
+<div class="box teal" style="left:128px;top:530px;width:815px;height:350px"><h3>試著翻譯看看</h3><p>「諸法無我」不是說「各種佛法沒有我」，</p><p>而是說：<b>一切事物，都沒有固定不變的主體。</b></p><p>換一個字義，整句話就活了。</p></div>
+<div class="box mist" style="left:977px;top:530px;width:815px;height:350px"><h3>一個好用的小方法</h3><p>讀經看到「法」，先換成「事物」讀一遍。</p><p>讀得通，多半就是這個意思。</p><p>讀不通，再換成「教導」或「道理」。</p></div>
+<p class="src">「諸法空相」「色聲香味觸法」見玄奘譯《心經》。四義為常見的歸納，各論書分法不同。</p>
+<aside>開始之前，要先認識一個字：法。它在佛經裡出現的次數非常多，卻至少有四種意思。可以是佛陀的教導，可以是道理，也可以指世界上的一切事物，還可以指心裡想到的對象。像諸法無我這句話，很多人讀成各種佛法沒有我，其實是說一切事物都沒有固定的主體。用這頁的小方法，許多經文會突然變得好懂。</aside>
+</section>
+<section data-n="6" id="change" lang="zh-Hant">
+<svg aria-label="生住異滅的曲線" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M190 760 C330 760 330 380 520 370 L740 370 C930 380 930 760 1080 760" stroke="#3D4A8A" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 800 L1110 800" stroke="#9398B5" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="730" r="20" fill="#E3B04B" opacity="1"/><circle cx="520" cy="370" r="20" fill="#E3B04B" opacity="1"/><circle cx="925" cy="569" r="20" fill="#A8435D" opacity="1"/><circle cx="1040" cy="752" r="20" fill="#A8435D" opacity="1"/></svg>
+<p class="eye">一　世界怎麼運作</p>
+<h2>無常：每樣東西都有一條曲線</h2>
+<p class="pin " style="left:280px;top:650px;width:170px;text-align:center"><b>生</b><br>剛買回來</p>
+<p class="pin " style="left:545px;top:400px;width:170px;text-align:center"><b>住</b><br>用得順手</p>
+<p class="pin " style="left:955px;top:480px;width:170px;text-align:center"><b>異</b><br>越來越慢</p>
+<p class="pin " style="left:740px;top:655px;width:170px;text-align:center"><b>滅</b><br>開不了機</p>
+<p class="pin big" style="left:128px;top:820px;width:1000px;text-align:center;font-size:42px;color:#3D4A8A">「不久住法、速變易法。」</p>
+<div class="box white" style="left:1208px;top:250px;width:584px;height:200px"><h3>快的變化</h3><p>念頭一秒換一個。細胞時時都在更新，只是看不出來。</p></div>
+<div class="box white" style="left:1208px;top:470px;width:584px;height:200px"><h3>慢的變化</h3><p>關係、名聲、國家。慢到讓人以為它們不會變。</p></div>
+<div class="box rust" style="left:1208px;top:690px;width:584px;height:200px"><h3>無常也是好消息</h3><p>因為會變，傷口才會好，壞習慣才有可能改掉。</p></div>
+<p class="src">引文：《中阿含經》。生、住、異、滅稱為「四相」。</p>
+<aside>第一個觀念是無常。任何東西都有這樣一條曲線：出現、維持、改變、消失。手機從打開盒子的那一刻，就已經在變舊，摔破只是讓變化突然被看見。我們痛苦，常常不是因為東西壞了，而是因為心裡以為它不會壞。但無常也是好消息：因為會變，傷口才會癒合，壞習慣才改得掉，低潮也會過去。</aside>
+</section>
+<section data-n="7" id="cause" lang="zh-Hant">
+<svg aria-label="六個條件共同造成一個結果" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="cause-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M330 352 L545 462" fill="none" stroke="#22263D" stroke-width="6" marker-end="url(#cause-22263D)"/><path d="M648 352 L648 462" fill="none" stroke="#22263D" stroke-width="6" marker-end="url(#cause-22263D)"/><path d="M960 352 L750 462" fill="none" stroke="#22263D" stroke-width="6" marker-end="url(#cause-22263D)"/><path d="M330 743 L545 628" fill="none" stroke="#22263D" stroke-width="6" marker-end="url(#cause-22263D)"/><path d="M648 743 L648 628" fill="none" stroke="#22263D" stroke-width="6" marker-end="url(#cause-22263D)"/><path d="M960 743 L750 628" fill="none" stroke="#22263D" stroke-width="6" marker-end="url(#cause-22263D)"/></svg>
+<p class="eye">一　世界怎麼運作</p>
+<h2>緣起：找不到唯一的兇手</h2>
+<div class="box white c" style="left:128px;top:250px;width:330px;height:100px"><p class="b">我在趕時間</p></div>
+<div class="box white c" style="left:478px;top:250px;width:330px;height:100px"><p class="b">車廂很擠</p></div>
+<div class="box white c" style="left:828px;top:250px;width:330px;height:100px"><p class="b">旁邊的人轉身</p></div>
+<div class="box white c" style="left:128px;top:745px;width:330px;height:100px"><p class="b">沒裝保護殼</p></div>
+<div class="box white c" style="left:478px;top:745px;width:330px;height:100px"><p class="b">地板是磁磚</p></div>
+<div class="box white c" style="left:828px;top:745px;width:330px;height:100px"><p class="b">螢幕做得很薄</p></div>
+<div class="box rust c" style="left:478px;top:480px;width:330px;height:130px"><h3>螢幕破了</h3></div>
+<div class="box teal" style="left:1208px;top:250px;width:584px;height:250px"><p class="big" style="font-size:42px">「此有故彼有，<br>此生故彼生。」</p><p>有這些條件，才有這個結果。</p></div>
+<div class="box white" style="left:1208px;top:520px;width:584px;height:325px"><h3>因、緣、果</h3><p><b>因</b>：主要的條件</p><p><b>緣</b>：幫忙的條件</p><p><b>果</b>：條件湊齊後的結果</p><p>少一個條件，結果就會不同。</p></div>
+<p class="src">引文：《雜阿含經》。因與緣的區分為通俗說法，論書中另有更細的分類。</p>
+<aside>第二個觀念是緣起，也是整個佛學的核心。螢幕為什麼破？直覺的答案是他撞到我。但請看這張圖：我在趕時間、車廂很擠、沒裝保護殼、地板是磁磚，少了任何一個，結果都可能不同。所以沒有唯一的兇手。佛經用八個字說明：此有故彼有，此生故彼生。這不只是道理，也很實用，因為條件越多，可以動手改變的地方也越多。</aside>
+</section>
+<section data-n="8" id="views" lang="zh-Hant">
+<p class="eye">一　世界怎麼運作</p>
+<h2>同一件事，四種解釋</h2>
+<table>
+<tr><th style="width:34%">主張</th><th style="width:34%">怎麼看手機摔破</th><th style="width:32%">後果</th></tr>
+<tr><td><b>命中注定</b>（宿命造）</td><td>上輩子就決定好了</td><td>努力沒有意義</td></tr>
+<tr><td><b>神的安排</b>（尊祐造）</td><td>是神明要給我教訓</td><td>責任全部交出去</td></tr>
+<tr><td><b>純屬偶然</b>（無因無緣）</td><td>剛好運氣不好</td><td>學不到任何東西</td></tr>
+<tr><td><b>緣起</b></td><td>許多條件湊在一起</td><td>可以改變其中一個條件</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:660px;width:812px;height:230px"><h3>佛陀的反問</h3><p>如果一切早就注定，那麼一個人偷東西，也不能怪他了？這樣善惡就沒有意義。</p></div>
+<div class="box rust t" style="left:980px;top:660px;width:812px;height:230px"><h3>緣起的位置</h3><p>過去的條件影響現在，但沒有決定一切。現在做的事，也是一個條件。</p></div>
+<p class="src">前三種主張見《中阿含經・度經》。反問為白話改寫，非逐字引文。</p>
+<aside>佛陀的時代，對事情為什麼發生已經有好幾種說法。佛經記載了三種：全是前世注定、全是神的安排、全是偶然。佛陀都不同意，理由很實際：如果都是注定的，做壞事也不必負責，努力也沒有意義。很多人以為佛教相信宿命，其實佛陀正好反對宿命。緣起的說法是，過去有影響，但現在做的事也是條件，所以改變是可能的。</aside>
+</section>
+<section data-n="9" id="karma" lang="zh-Hant">
+<svg aria-label="從念頭到影響的四步" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="karma-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M518 385 L542 385" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#karma-22263D)"/><path d="M944 385 L968 385" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#karma-22263D)"/><path d="M1370 385 L1394 385" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#karma-22263D)"/></svg>
+<p class="eye">一　世界怎麼運作</p>
+<h2>業：關鍵在起心動念</h2>
+<div class="box ochre c" style="left:128px;top:250px;width:386px;height:270px"><h3>意</h3><p class="sm b">起心動念</p><p>「我要罵他」</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:270px"><h3>語</h3><p class="sm b">說出口</p><p>「你沒長眼睛啊！」</p></div>
+<div class="box white c" style="left:980px;top:250px;width:386px;height:270px"><h3>身</h3><p class="sm b">做出來</p><p>推對方一把</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:270px"><h3>留下影響</h3><p class="sm b">對外，也對內</p><p>對方受傷，<br>自己更容易生氣</p></div>
+<div class="box deepb" style="left:128px;top:560px;width:815px;height:330px"><p class="big" style="font-size:44px">「心為法本，心尊心使。」</p><p>念頭走在最前面。同樣是撞到人，不小心和故意，在佛學裡是兩件不同的事。</p></div>
+<div class="box white" style="left:977px;top:560px;width:815px;height:330px"><h3>所以「業」不是什麼？</h3><p>‧ 不是神明的處罰</p><p>‧ 不是「誰叫你上輩子做壞事」</p><p>‧ 不是改不了的命運</p><p>它是行為，今天也正在做新的。</p></div>
+<p class="src">引文：《增壹阿含經》。早期佛教以意圖說明業的核心，各部派的解釋不同。</p>
+<aside>業這個字，原本的意思就是行為。佛學特別看重行為背後的意圖。手機掉了，心裡先冒出一個念頭，然後可能罵出口，甚至動手。這就是意、語、身三種業。它留下的影響有兩種：對外，對方受傷；對內，自己下次更容易生氣。所以業不是神明的處罰，更不能拿來指責受苦的人。最重要的是，新的業，現在就正在做。</aside>
+</section>
+<section data-n="10" id="salt" lang="zh-Hant">
+<svg aria-label="一兩鹽放進一杯水和一條河" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="salt-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M250 400 L290 700 L510 700 L550 400 Z" fill="#E4E7F2" stroke="#3D4A8A" stroke-width="8"/><path d="M263 500 L290 696 L510 696 L537 500 Z" fill="#A8435D" opacity=".55"/><path d="M700 520 Q800 460 900 520 T1100 520 L1100 700 L700 700 Z" fill="#3D4A8A" opacity=".55"/><path d="M700 520 Q800 460 900 520 T1100 520" stroke="#3D4A8A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="378" y="330" width="44" height="44" rx="6" fill="#E3B04B"/><rect x="878" y="330" width="44" height="44" rx="6" fill="#E3B04B"/><path d="M400 385 L400 445" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#salt-22263D)"/><path d="M900 385 L900 445" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#salt-22263D)"/></svg>
+<p class="eye">一　世界怎麼運作</p>
+<h2>一兩鹽的故事：業會怎麼成熟？</h2>
+<p class="pin b" style="left:250px;top:250px;width:300px;text-align:center">一兩鹽</p>
+<p class="pin b" style="left:750px;top:250px;width:300px;text-align:center">一兩鹽</p>
+<p class="pin " style="left:200px;top:725px;width:400px;text-align:center"><b>一杯水</b><br>鹹到不能喝</p>
+<p class="pin " style="left:700px;top:725px;width:400px;text-align:center"><b>一條恆河</b><br>幾乎沒有差別</p>
+<div class="box white" style="left:1208px;top:240px;width:584px;height:180px"><h3>鹽</h3><p>過去做錯的事。放進去就拿不出來。</p></div>
+<div class="box white" style="left:1208px;top:440px;width:584px;height:180px"><h3>水</h3><p>現在的心量：慈悲、自制和智慧。</p></div>
+<div class="box ochre" style="left:1208px;top:640px;width:584px;height:180px"><h3>所以</h3><p>同樣的過失，放在不同的人身上，結果不同。</p></div>
+<p class="pin lg b" style="left:128px;top:850px;width:1664px;text-align:center;color:#3D4A8A">過去的鹽拿不走，但是水可以一直加。</p>
+<p class="src">《中阿含經・鹽喻經》。</p>
+<aside>做錯的事能不能補救？佛經有個很美的比喻。一兩鹽放進一杯水，鹹到不能喝；同樣一兩鹽放進恆河，幾乎沒有差別。鹽是過去做錯的事，水是現在的心量。鹽放進去就拿不出來了，但是水可以一直加。這個比喻否定了一報還一報的機械因果，也不是說做錯沒關係，而是說，現在怎麼活，會改變過去的分量。</aside>
+</section>
+<section data-n="11" id="seals" lang="zh-Hant">
+<svg aria-label="三個檢查章" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="302" y="245" width="180" height="180" rx="18" fill="none" stroke="#3D4A8A" stroke-width="12"/><rect x="870" y="245" width="180" height="180" rx="18" fill="none" stroke="#A8435D" stroke-width="12"/><rect x="1438" y="245" width="180" height="180" rx="18" fill="none" stroke="#7A5A12" stroke-width="12"/></svg>
+<p class="eye">一　世界怎麼運作</p>
+<h2>三法印：三個檢查章</h2>
+<p class="pin big" style="left:302px;top:298px;width:180px;text-align:center;color:#3D4A8A;font-size:58px">無常</p>
+<div class="box white c" style="left:128px;top:450px;width:528px;height:190px"><h3>諸行無常</h3><p>由條件組成的東西，都會改變。</p></div>
+<div class="box mist c" style="left:128px;top:665px;width:528px;height:175px"><p class="sm b">不合格的說法</p><p>「買了這個，保證永遠平安。」</p></div>
+<p class="pin big" style="left:870px;top:298px;width:180px;text-align:center;color:#A8435D;font-size:58px">無我</p>
+<div class="box white c" style="left:696px;top:450px;width:528px;height:190px"><h3>諸法無我</h3><p>一切事物，都沒有不變的主體。</p></div>
+<div class="box mist c" style="left:696px;top:665px;width:528px;height:175px"><p class="sm b">不合格的說法</p><p>「找到永恆不變的真我就好了。」</p></div>
+<p class="pin big" style="left:1438px;top:298px;width:180px;text-align:center;color:#7A5A12;font-size:58px">寂靜</p>
+<div class="box white c" style="left:1264px;top:450px;width:528px;height:190px"><h3>涅槃寂靜</h3><p>煩惱可以止息，苦可以結束。</p></div>
+<div class="box mist c" style="left:1264px;top:665px;width:528px;height:175px"><p class="sm b">不合格的說法</p><p>「人生就是苦，沒有辦法了。」</p></div>
+<p class="pin lg b" style="left:128px;top:860px;width:1664px;text-align:center">聽到任何「佛法」，都可以拿這三個章蓋蓋看。</p>
+<p class="src">《雜阿含經》作「一切行無常，一切法無我，涅槃寂滅」。「三法印」之名由後來論書確立。</p>
+<aside>市面上打著佛教名義的說法很多，怎麼分辨？傳統給了三個檢查章，叫三法印。第一，由條件組成的東西都會變。第二，一切事物都沒有不變的主體。第三，煩惱可以止息。如果有人說買了這個就永遠平安，過不了第一個章。說人生只能受苦，過不了第三個章。這三個章也是前面內容的總結：看清變化，看清沒有固定主體，苦就有機會結束。</aside>
+</section>
+<section data-n="12" id="wheel" lang="zh-Hant">
+<svg aria-label="六道的圓輪" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M430 580 L280 320 A300 300 0 0 1 580 320 Z" fill="#E3B04B" stroke="#F7F7FB" stroke-width="6"/><path d="M430 580 L580 320 A300 300 0 0 1 730 580 Z" fill="#3D4A8A" stroke="#F7F7FB" stroke-width="6"/><path d="M430 580 L730 580 A300 300 0 0 1 580 840 Z" fill="#A8435D" stroke="#F7F7FB" stroke-width="6"/><path d="M430 580 L580 840 A300 300 0 0 1 280 840 Z" fill="#6470A8" stroke="#F7F7FB" stroke-width="6"/><path d="M430 580 L280 840 A300 300 0 0 1 130 580 Z" fill="#8A6A1E" stroke="#F7F7FB" stroke-width="6"/><path d="M430 580 L130 580 A300 300 0 0 1 280 320 Z" fill="#22263D" stroke="#F7F7FB" stroke-width="6"/><circle cx="430" cy="580" r="88" fill="#F7F7FB" opacity="1"/></svg>
+<p class="eye">一　世界怎麼運作</p>
+<h2>輪迴：六種處境，也是六種心境</h2>
+<p class="pin b lg" style="left:360px;top:353px;width:140px;text-align:center;color:#22263D">天</p>
+<p class="pin b lg" style="left:533px;top:453px;width:140px;text-align:center;color:#fff">人</p>
+<p class="pin b lg" style="left:533px;top:653px;width:140px;text-align:center;color:#fff">阿修羅</p>
+<p class="pin b lg" style="left:360px;top:753px;width:140px;text-align:center;color:#fff">畜生</p>
+<p class="pin b lg" style="left:186px;top:653px;width:140px;text-align:center;color:#fff">餓鬼</p>
+<p class="pin b lg" style="left:186px;top:453px;width:140px;text-align:center;color:#fff">地獄</p>
+<p class="pin b" style="left:350px;top:532px;width:160px;text-align:center">貪瞋癡<br>推動</p>
+<table style="position:absolute;left:810px;top:235px;width:982px">
+<tr><th style="width:20%">六道</th><th style="width:40%">傳統的描述</th><th style="width:40%">當成心境來看</th></tr>
+<tr><td><b>天</b></td><td>福報大，壽命長</td><td>太舒服，忘了改變</td></tr>
+<tr><td><b>人</b></td><td>有苦也有樂</td><td>剛好適合學習</td></tr>
+<tr><td><b>阿修羅</b></td><td>有能力，好爭鬥</td><td>什麼都要比贏</td></tr>
+<tr><td><b>畜生</b></td><td>受本能支配</td><td>只照衝動反應</td></tr>
+<tr><td><b>餓鬼</b></td><td>永遠吃不飽</td><td>怎樣都覺得不夠</td></tr>
+<tr><td><b>地獄</b></td><td>承受極大的苦</td><td>被憤怒包圍</td></tr>
+</table>
+<p class="pin b" style="left:810px;top:818px;width:982px;color:#A8435D">手機掉了的那一分鐘，心可能已經走過三、四道。</p>
+<p class="src">心境讀法為現代常見詮釋，不等於傳統教義。部分早期傳承只說五道。</p>
+<aside>世界這一段的最後，談輪迴。傳統佛教認為，生命會隨著業力，在六種處境裡一再出生，推動它的是貪心、憤怒和看不清。現代人不一定相信來世，那麼也可以當成心境來讀：什麼都要比的時候，像阿修羅；怎樣都不夠的時候，像餓鬼；被憤怒包圍的時候，像地獄。兩種讀法可以並存，但要說清楚：心境的讀法是現代的詮釋，傳統是把六道當成真實的世界。</aside>
+</section>
+<section data-n="13" id="five" lang="zh-Hant">
+<svg aria-label="五蘊的五個環節" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="five-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M431 385 L457 385" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#five-22263D)"/><path d="M772 385 L798 385" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#five-22263D)"/><path d="M1113 385 L1139 385" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#five-22263D)"/><path d="M1454 385 L1480 385" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#five-22263D)"/></svg>
+<p class="eye">二　我是誰</p>
+<h2>五蘊：三秒鐘裡的五件事</h2>
+<div class="box white c" style="left:128px;top:250px;width:299px;height:270px"><h3>色</h3><p class="sm b">物質</p><p>手機、地板、啪的一聲</p></div>
+<div class="box white c" style="left:469px;top:250px;width:299px;height:270px"><h3>受</h3><p class="sm b">感受</p><p>心一沉，不舒服</p></div>
+<div class="box white c" style="left:810px;top:250px;width:299px;height:270px"><h3>想</h3><p class="sm b">辨認</p><p>「螢幕裂了」</p></div>
+<div class="box white c" style="left:1151px;top:250px;width:299px;height:270px"><h3>行</h3><p class="sm b">反應</p><p>想罵人、<br>想撿手機</p></div>
+<div class="box ochre c" style="left:1492px;top:250px;width:299px;height:270px"><h3>識</h3><p class="sm b">知道</p><p>整件事被察覺</p></div>
+<div class="box teal" style="left:128px;top:560px;width:815px;height:330px"><h3>「我」是一個合稱</h3><p>就像「樂團」是鼓手、吉他手和主唱的合稱。</p><p>五種活動一起運作，我們就叫它「我」。</p><p>拆開來看，沒有哪一個單獨是我。</p></div>
+<div class="box mist" style="left:977px;top:560px;width:815px;height:330px"><h3>為什麼要拆？</h3><p>沒拆開時：「我快氣死了。」</p><p>拆開之後：「有一個不舒服的感受，還有一個想罵人的衝動。」</p><p>看得清楚，就多了一點選擇的空間。</p></div>
+<p class="src">五蘊實際上同時運作，此處依序排列只是方便說明。樂團比喻為本簡報自擬。</p>
+<aside>第二段，我是誰？佛陀的方法是先拆開來看。手機掉下去的三秒鐘，其實發生了五件事。有聲音和畫面，這是色。心一沉，是受。認出螢幕裂了，是想。想罵人，是行。整件事被知道，是識。這五樣合起來叫五蘊，蘊就是一堆的意思。平常我們說我快氣死了，拆開以後就變成：有一個不舒服的感受，還有一個衝動。光是這樣看，火氣就小了一點。</aside>
+</section>
+<section data-n="14" id="noself" lang="zh-Hant">
+<p class="eye">二　我是誰</p>
+<h2>無我：兩個問題的測試</h2>
+<table>
+<tr><th style="width:30%">「我」是哪一個？</th><th style="width:35%">它不變嗎？</th><th style="width:35%">它完全聽我的嗎？</th></tr>
+<tr><td>身體</td><td>會長大、變老、生病</td><td>叫它別生病，辦不到</td></tr>
+<tr><td>感受</td><td>一天變好幾次</td><td>叫它別難過，辦不到</td></tr>
+<tr><td>想法</td><td>和十年前很不一樣</td><td>叫它別亂想，辦不到</td></tr>
+<tr><td>記憶</td><td>會遺忘，也會改寫</td><td>想忘的，偏偏忘不掉</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:650px;width:1000px;height:245px"><p class="big" style="font-size:42px">「若色是我者，不應於色病、苦生。」</p><p>如果身體真的是我，我應該可以命令它不要生病。</p></div>
+<div class="box rust" style="left:1168px;top:650px;width:624px;height:245px"><h3>無我否定的是什麼？</h3><p>不是否定您這個人，而是否定「不變、能完全作主」的那個我。</p></div>
+<p class="src">引文：《雜阿含經》。兩個標準即「常」與「主宰」。</p>
+<aside>無我是佛學最獨特、也最常被誤會的觀念。方法是一個一個測試。如果真的有一個我，它應該不變，而且能作主。身體會老會病，叫它別生病，辦不到。感受、想法、記憶也一樣，都在變，也不完全聽話。所以找來找去，找不到符合條件的那個我。請注意，這不是說您不存在。您坐在這裡聽，當然存在，只是存在的方式是一連串變化，而不是一個固定的核心。</aside>
+</section>
+<section data-n="15" id="river" lang="zh-Hant">
+<svg aria-label="三種對連續的看法" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M620 328 L1130 328" stroke="#9398B5" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M620 518 L860 518" stroke="#9398B5" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M850 490 L880 546 M880 490 L850 546" stroke="#A8435D" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M620 708 Q662 732 705 708 Q747 677 790 708 Q832 746 875 708 Q917 663 960 708 Q1002 760 1045 708 Q1087 649 1130 708" stroke="#3D4A8A" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">二　我是誰</p>
+<h2>沒有「我」，那誰在承受後果？</h2>
+<div class="box white c" style="left:128px;top:245px;width:440px;height:165px"><h3>有一個不變的靈魂</h3><p class="sm b">常見</p></div>
+<p class="pin " style="left:1190px;top:279px;width:602px;">照這樣說，<br>人就不可能真正改變。</p>
+<div class="box white c" style="left:128px;top:435px;width:440px;height:165px"><h3>死了就什麼都沒有</h3><p class="sm b">斷見</p></div>
+<p class="pin " style="left:1190px;top:469px;width:602px;">照這樣說，<br>行為就沒有後果。</p>
+<div class="box teal c" style="left:128px;top:625px;width:440px;height:165px"><h3>連續，但是一直在變</h3><p class="sm b">緣起</p></div>
+<p class="pin " style="left:1190px;top:659px;width:602px;">像一條河：水天天不同，<br>仍然叫淡水河。</p>
+<div class="box ochre c" style="left:128px;top:815px;width:1664px;height:95px"><p class="lg b">「有業報而無作者。」　有行為、有後果，中間沒有一個固定的主人。</p></div>
+<p class="src">引文：《雜阿含經》（第一義空經）。</p>
+<aside>聽到無我，大家馬上會問：那誰在承受後果？誰在輪迴？佛學排除了兩個答案。第一種，有不變的靈魂，那人就不可能改變。第二種，死了什麼都沒有，那做什麼都沒有差別。佛學的回答在中間：像一條河，每天流過的水都不同，卻一直連續，我們仍然叫它淡水河。五歲的您和現在的您，也是這樣的關係，不是同一個，也不是另一個人。</aside>
+</section>
+<section data-n="16" id="minds" lang="zh-Hant">
+<svg aria-label="八識的四個層次" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="minds-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M640 338 L640 386" fill="none" stroke="#22263D" stroke-width="6" marker-end="url(#minds-22263D)"/><path d="M640 736 L640 694" fill="none" stroke="#22263D" stroke-width="6" marker-end="url(#minds-22263D)"/><path d="M640 561 L640 519" fill="none" stroke="#22263D" stroke-width="6" marker-end="url(#minds-22263D)"/></svg>
+<p class="eye">二　我是誰</p>
+<h2>八識：心裡的四個部門</h2>
+<div class="box white c" style="left:128px;top:240px;width:192px;height:90px"><p class="b">眼識</p></div>
+<div class="box white c" style="left:336px;top:240px;width:192px;height:90px"><p class="b">耳識</p></div>
+<div class="box white c" style="left:544px;top:240px;width:192px;height:90px"><p class="b">鼻識</p></div>
+<div class="box white c" style="left:752px;top:240px;width:192px;height:90px"><p class="b">舌識</p></div>
+<div class="box white c" style="left:960px;top:240px;width:192px;height:90px"><p class="b">身識</p></div>
+<div class="box ochre c" style="left:128px;top:400px;width:1024px;height:105px"><p class="b lg">第六　意識：整理、判斷、說故事</p></div>
+<div class="box rust c" style="left:128px;top:575px;width:1024px;height:105px"><p class="b lg">第七　末那識：不停地說「這是我的」</p></div>
+<div class="box teal c" style="left:128px;top:750px;width:1024px;height:130px"><p class="b lg">第八　阿賴耶識：儲存所有經驗留下的種子</p></div>
+<div class="box white" style="left:1208px;top:240px;width:584px;height:265px"><h3>手機掉了的那一刻</h3><p>眼、耳接到畫面和聲音。</p><p>意識說：「他故意的。」</p><p>末那識說：「<b>我的</b>手機！」</p></div>
+<div class="box mist" style="left:1208px;top:525px;width:584px;height:355px"><h3>為什麼反應這麼快？</h3><p>因為倉庫裡已經有很多「被人欺負」的種子。</p><p>外面只來了一個小刺激，裡面湧上來的，卻是幾十年的存貨。</p></div>
+<p class="src">八識為唯識學派的分析，並非所有佛教傳統都採用。「部門」為本簡報的比喻。</p>
+<aside>後來的唯識學派把心分得更細，一共八個識，可以看成四個部門。最上面是五個接收窗口：眼耳鼻舌身。第六意識負責整理和判斷，也最會編故事。第七末那識很安靜，但一直在說這是我的。第八阿賴耶識像倉庫，存著過去所有經驗的種子。所以同樣被撞一下，有人笑笑就過去，有人氣一整天，差別常常不在外面的事，而在倉庫裡的存貨。</aside>
+</section>
+<section data-n="17" id="perfume" lang="zh-Hant">
+<svg aria-label="種子、現行、薰習的循環" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="perfume-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M725 310 Q880 380 880 540" fill="none" stroke="#22263D" stroke-width="7" marker-end="url(#perfume-22263D)"/><path d="M690 640 L490 640" fill="none" stroke="#22263D" stroke-width="7" marker-end="url(#perfume-22263D)"/><path d="M280 545 Q280 400 350 325" fill="none" stroke="#22263D" stroke-width="7" marker-end="url(#perfume-22263D)"/></svg>
+<p class="eye">二　我是誰</p>
+<h2>薰習：您身上有什麼味道？</h2>
+<div class="box white c" style="left:368px;top:240px;width:340px;height:120px"><h3>種子</h3><p>心裡的傾向</p></div>
+<div class="box ochre c" style="left:700px;top:560px;width:340px;height:120px"><h3>現行</h3><p>實際的反應</p></div>
+<div class="box rust c" style="left:128px;top:560px;width:340px;height:120px"><h3>薰習</h3><p>留下新的痕跡</p></div>
+<p class="pin b" style="left:430px;top:420px;width:220px;text-align:center;color:#3D4A8A">轉一圈，<br>就更順手一點</p>
+<p class="pin b" style="left:128px;top:730px;width:920px;font-size:36px;color:#3D4A8A;line-height:1.5">「如世間衣服實無於香，若人以香而熏習故，則有香氣。」</p>
+<p class="pin " style="left:128px;top:850px;width:920px;">衣服本來沒有香味，薰久了，就香了。</p>
+<div class="box white" style="left:1108px;top:240px;width:684px;height:310px"><h3>壞習慣是這樣來的</h3><p>第一次罵人，自己也嚇一跳。</p><p>第十次，順口就出來。</p><p>第一百次，變成「我就是這種個性」。</p></div>
+<div class="box teal" style="left:1108px;top:580px;width:684px;height:310px"><h3>好習慣也是這樣來的</h3><p>第一次深呼吸，覺得很刻意。</p><p>第一百次，它會自己出現。</p><p>「個性」只是薰了很久的味道。</p></div>
+<p class="src">引文：《大乘起信論》（真諦譯）。唯識學與《起信論》對「薰習」的解釋不同，此處只取共通的意思。</p>
+<aside>倉庫裡的種子怎麼來的？答案是薰習。衣服本來沒有香味，放在香爐旁邊久了，就有了香氣。我們每一次反應，都在替心薰上一點味道。種子冒出來變成反應，反應又留下新的種子，轉一圈就更順手一點。第一百次以後，我們就說，我就是這種個性。好消息是，好的味道也能這樣薰上去。這也是佛教重視每天做一點的原因。</aside>
+</section>
+<section data-n="18" id="roots" lang="zh-Hant">
+<p class="eye">二　我是誰</p>
+<h2>六種根本煩惱，和它們的解藥</h2>
+<table>
+<tr><th style="width:13%">煩惱</th><th style="width:25%">它在做什麼</th><th style="width:36%">手機摔破時的樣子</th><th style="width:26%">常見的對治</th></tr>
+<tr><td><b>貪</b></td><td>抓住喜歡的</td><td>「剛好買最貴的那支」</td><td>知足、布施</td></tr>
+<tr><td><b>瞋</b></td><td>推開討厭的</td><td>「你走路不看路嗎！」</td><td>慈心、忍耐</td></tr>
+<tr><td><b>癡</b></td><td>看不清事實</td><td>「全都是別人的錯」</td><td>觀察因緣</td></tr>
+<tr><td><b>慢</b></td><td>和人比高低</td><td>「換成我才不會撞到人」</td><td>謙虛、感謝</td></tr>
+<tr><td><b>疑</b></td><td>對善法猶豫不決</td><td>「反省有什麼用」</td><td>多聽、親自試</td></tr>
+<tr><td><b>惡見</b></td><td>緊抱錯誤的看法</td><td>「我天生就是倒楣命」</td><td>願意修正</td></tr>
+</table>
+<div class="box rust c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">煩惱不是罪，是<b>習慣</b>。先叫得出名字，它的力量就少了一半。</p></div>
+<p class="src">六種根本煩惱見《大乘百法明門論》等。對治方法各論所說不同，此為簡要整理。</p>
+<aside>把心裡的雜草分類，最根本的有六種：貪、瞋、癡、慢、疑、惡見。請看第三欄，同一支手機，可以引出六種不同的反應，每個人常犯的不一樣。請心裡選一個最像自己的。這裡要強調，煩惱不是罪，不必責怪自己。它是長期薰出來的習慣。先練習叫出它的名字，例如「喔，這是慢」，它就沒那麼容易牽著您走了。</aside>
+</section>
+<section data-n="19" id="veils" lang="zh-Hant">
+<svg aria-label="心與真相之間的兩層玻璃" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="veils-9398B5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9398B5" stroke="none"/></marker></defs><circle cx="260" cy="390" r="95" fill="#22263D" opacity="1"/><circle cx="260" cy="390" r="38" fill="#E3B04B" opacity="1"/><rect x="560" y="260" width="70" height="260" rx="8" fill="#A8435D" opacity=".8"/><rect x="1010" y="260" width="70" height="260" rx="8" fill="#AEB4D3" opacity=".55" stroke="#6470A8" stroke-width="4"/><path d="M375 390 L540 390" stroke="#9398B5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M650 390 L990 390" stroke="#9398B5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1100 390 L1370 390" fill="none" stroke="#9398B5" stroke-width="7" marker-end="url(#veils-9398B5)"/><circle cx="1560" cy="390" r="110" fill="#E3B04B" opacity="1"/></svg>
+<p class="eye">二　我是誰</p>
+<h2>兩層玻璃：煩惱障與所知障</h2>
+<p class="pin b" style="left:160px;top:500px;width:200px;text-align:center">我們的心</p>
+<p class="pin b" style="left:445px;top:535px;width:300px;text-align:center;color:#A8435D">煩惱障</p>
+<p class="pin b" style="left:895px;top:535px;width:300px;text-align:center;color:#3D4A8A">所知障</p>
+<p class="pin b lg" style="left:1410px;top:363px;width:300px;text-align:center">真相</p>
+<div class="box white t" style="left:128px;top:610px;width:528px;height:285px"><h3>煩惱障：有顏色的玻璃</h3><p>貪心、憤怒讓世界變色。比較容易發現，因為心會不舒服。</p></div>
+<div class="box white t" style="left:696px;top:610px;width:528px;height:285px"><h3>所知障：透明的玻璃</h3><p>總覺得有個「我」在這裡看，「世界」在那裡被看。因為太習慣，反而看不見。</p></div>
+<div class="box mist t" style="left:1264px;top:610px;width:528px;height:285px"><h3>誰能打破？</h3><p>大乘的說法：阿羅漢打破第一層，佛兩層都打破。</p></div>
+<p class="src">「二障」為大乘範疇，見《成唯識論》等；南傳佛教不用這個分類。玻璃為本簡報的比喻。</p>
+<aside>我是誰這一段的最後，談遮住真相的兩層玻璃。第一層有顏色，是煩惱障。生氣時看什麼都是紅的，比較容易察覺。第二層是透明的，叫所知障。它不是知識太多，而是一種根深柢固的習慣，總覺得有一個我在這裡，世界在外面。因為太平常，幾乎沒有人發現。要看穿第二層玻璃，就需要下一段的觀念：空。</aside>
+</section>
+<section data-n="20" id="empty" lang="zh-Hant">
+<svg aria-label="緣生、空、假名、中道" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="empty-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M518 562 L542 562" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#empty-22263D)"/><path d="M944 562 L968 562" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#empty-22263D)"/><path d="M1370 562 L1394 562" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#empty-22263D)"/></svg>
+<p class="eye">三　真相是什麼</p>
+<h2>空：一件事的四個名字</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:150px"><p class="big" style="font-size:44px">「眾因緣生法，我說即是無，亦為是假名，亦是中道義。」</p></div>
+<div class="box white c" style="left:128px;top:425px;width:386px;height:275px"><h3>緣生</h3><p class="sm b">眾因緣生法</p><p>手機由玻璃、晶片、設計和工人合成</p></div>
+<div class="box rust c" style="left:554px;top:425px;width:386px;height:275px"><h3>空</h3><p class="sm b">我說即是無</p><p>拆開來，找不到一個「手機本身」</p></div>
+<div class="box white c" style="left:980px;top:425px;width:386px;height:275px"><h3>假名</h3><p class="sm b">亦為是假名</p><p>但我們叫它手機，它也真的能用</p></div>
+<div class="box teal c" style="left:1406px;top:425px;width:386px;height:275px"><h3>中道</h3><p class="sm b">亦是中道義</p><p>不說它永遠真實，也不說它不存在</p></div>
+<div class="box white" style="left:128px;top:735px;width:815px;height:165px"><h3>空＝沒有「自性」</h3><p>自性：獨立、不變、不靠條件的本質。</p></div>
+<div class="box ochre" style="left:977px;top:735px;width:815px;height:165px"><h3>空不是洞，是彈性</h3><p>因為沒有固定的本質，才能修、能改、能重來。</p></div>
+<p class="src">引文：《中論》鳩摩羅什譯本，第二句後世多引作「我說即是空」。</p>
+<aside>第三段，真相是什麼？核心觀念是空。龍樹菩薩用四句話說明。手機由很多條件合成，拆開來找，找不到一個獨立的手機本身，這就叫空。但我們給它一個名字，它也真的能打電話，這叫假名。兩邊都看到，就是中道。所以空、緣起、假名、中道，是同一件事的四個名字。空不是一個洞，比較像彈性：因為沒有固定的本質，所以能修、能改、能重來。</aside>
+</section>
+<section data-n="21" id="heart" lang="zh-Hant">
+<p class="eye">三　真相是什麼</p>
+<h2>《心經》四句話，用手機讀一遍</h2>
+<table>
+<tr><th style="width:18%">原文</th><th style="width:43%">白話</th><th style="width:39%">放在手機上看</th></tr>
+<tr><td><b>色不異空</b></td><td>有形的東西，離不開「會變、靠條件」</td><td>這支手機，本來就會舊、會壞</td></tr>
+<tr><td><b>空不異色</b></td><td>「會變、靠條件」，也不在東西以外</td><td>不必丟掉手機，才能懂得空</td></tr>
+<tr><td><b>色即是空</b></td><td>東西當下就是空，不是壞了才空</td><td>新的時候，它就是空的</td></tr>
+<tr><td><b>空即是色</b></td><td>正因為是空，才有各種樣子</td><td>所以能設計、能製造、能修理</td></tr>
+</table>
+<div class="box rust t" style="left:128px;top:665px;width:812px;height:225px"><h3>這不是在說「都是假的」</h3><p>螢幕破了要修，手割到會痛。空不否定這些，只是說它們不必永遠這樣。</p></div>
+<div class="box white t" style="left:980px;top:665px;width:812px;height:225px"><h3>經文說它有什麼用？</h3><p>「照見五蘊皆空，度一切苦厄。」看清楚，苦就鬆開。</p></div>
+<p class="src">引文：玄奘譯《摩訶般若波羅蜜多心經》。白話為本簡報的簡要解讀。</p>
+<aside>很多人會背《心經》，卻卡在這四句。色，就是有形的東西；空，就是沒有固定本質、靠條件存在。前兩句說兩者分不開，後兩句說兩者根本是同一件事的兩面。最容易誤會的是第三句，以為手機壞了才叫空，其實它全新的時候就是空的。第四句更重要：正因為是空，才能做出各種東西。經文說看清楚這一點，就能度過苦難。</aside>
+</section>
+<section data-n="22" id="strings" lang="zh-Hant">
+<svg aria-label="三根鬆緊不同的琴弦" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M170 300 L1010 300" stroke="#A8435D" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170" cy="300" r="14" fill="#22263D" opacity="1"/><circle cx="1010" cy="300" r="14" fill="#22263D" opacity="1"/><path d="M170 415 Q590 490 1010 415" stroke="#9398B5" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170" cy="415" r="14" fill="#22263D" opacity="1"/><circle cx="1010" cy="415" r="14" fill="#22263D" opacity="1"/><path d="M170 530 Q310 475 450 530 T730 530 T1010 530" stroke="#3D4A8A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170" cy="530" r="14" fill="#22263D" opacity="1"/><circle cx="1010" cy="530" r="14" fill="#22263D" opacity="1"/></svg>
+<p class="eye">三　真相是什麼</p>
+<h2>中道：調一根琴弦</h2>
+<p class="pin b lg" style="left:1070px;top:272px;width:120px;color:#A8435D">太緊</p>
+<p class="pin " style="left:1210px;top:276px;width:582px;">「極大精進，令心調亂。」</p>
+<p class="pin b lg" style="left:1070px;top:387px;width:120px;color:#5A5F78">太鬆</p>
+<p class="pin " style="left:1210px;top:391px;width:582px;">「不極精進，令心懈怠。」</p>
+<p class="pin b lg" style="left:1070px;top:502px;width:120px;color:#3D4A8A">剛好</p>
+<p class="pin " style="left:1210px;top:506px;width:582px;">「不急不緩，適得其中。」</p>
+<table style="position:absolute;left:128px;top:572px;width:1664px">
+<tr><th style="width:20%">中道用在哪裡</th><th style="width:25%">一邊</th><th style="width:25%">另一邊</th><th style="width:30%">中間</th></tr>
+<tr><td>過日子</td><td>放縱享樂</td><td>折磨自己</td><td>適度，能長久</td></tr>
+<tr><td>看自己</td><td>靈魂永遠不變</td><td>死了什麼都沒有</td><td>連續而變化</td></tr>
+<tr><td>看事物</td><td>真的有，永遠有</td><td>全部都沒有</td><td>有，但靠條件</td></tr>
+</table>
+<p class="src">引文：《中阿含經・沙門二十億經》。</p>
+<aside>有一位比丘出家前很會彈琴，修行時太用力，累到想放棄。佛陀問他：弦太緊，聲音好聽嗎？不好聽。太鬆呢？也不好聽。不緊不鬆，剛剛好，才有好聲音。這就是中道。它不是各打五十大板，也不是和稀泥，而是避開兩個極端，找到真正行得通的地方。下面的表可以看到，中道不只用在修行，也用在看自己、看世界。</aside>
+</section>
+<section data-n="23" id="two" lang="zh-Hant">
+<p class="eye">三　真相是什麼</p>
+<h2>二諦：同一座城市的兩張地圖</h2>
+<div class="box white t" style="left:128px;top:240px;width:815px;height:330px"><h3>地圖一：世俗諦</h3><p>大家約定好、用得上的真實。</p><p>「這是我的手機。」</p><p>「修理費四千元，明天要付。」</p><p>沒有這張地圖，日子過不下去。</p></div>
+<div class="box rust t" style="left:977px;top:240px;width:815px;height:330px"><h3>地圖二：勝義諦</h3><p>仔細分析之後的真實。</p><p>「手機是條件的組合。」</p><p>「『我的』是一種約定。」</p><p>沒有這張地圖，執著放不下來。</p></div>
+<div class="box deepb c" style="left:128px;top:600px;width:1664px;height:110px"><p class="big" style="font-size:42px">「若不依俗諦，不得第一義。」</p></div>
+<div class="box mist" style="left:128px;top:740px;width:815px;height:155px"><h3>只看第一張</h3><p>把約定當成絕對，失去時特別痛苦。</p></div>
+<div class="box mist" style="left:977px;top:740px;width:815px;height:155px"><h3>只看第二張</h3><p>欠錢不還，還說「錢本來就是空的」。</p></div>
+<p class="src">引文：《中論・觀四諦品》，「第一義」即勝義諦。地圖與金額為自擬例子。</p>
+<aside>如果一切都是空，那帳單還要不要付？佛學用二諦來回答，就像同一座城市有兩張地圖。第一張是生活地圖：這是我的手機，修理要四千元。第二張是分析地圖：手機是條件的組合，我的只是一種約定。兩張都對，用途不同。龍樹還說，不靠第一張，就到不了第二張。所以真正懂空的人，帳單會準時付，而且付的時候心裡不苦。</aside>
+</section>
+<section data-n="24" id="raft" lang="zh-Hant">
+<svg aria-label="用船渡河的比喻" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="raft-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><rect x="128" y="250" width="1000" height="430" rx="6" fill="#C9D3EE"/><path d="M128 250 L330 250 Q290 460 330 680 L128 680 Z" fill="#8A7A55"/><path d="M1128 250 L926 250 Q966 460 926 680 L1128 680 Z" fill="#3D4A8A"/><path d="M360 330 q30 -20 60 0 t60 0 t60 0" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 440 q30 -20 60 0 t60 0 t60 0" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M420 550 q30 -20 60 0 t60 0 t60 0" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M530 470 L730 470 L710 515 L550 515 Z" fill="#A8435D"/><path d="M630 470 L630 360" stroke="#22263D" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M636 365 L700 440 L636 440 Z" fill="#F7F7FB"/><path d="M750 495 L880 495" fill="none" stroke="#22263D" stroke-width="7" marker-end="url(#raft-22263D)"/></svg>
+<p class="eye">三　真相是什麼</p>
+<h2>方便與究竟：過河的船</h2>
+<p class="pin b" style="left:140px;top:400px;width:160px;text-align:center;color:#fff">煩惱的<br>這一岸</p>
+<p class="pin b" style="left:960px;top:400px;width:160px;text-align:center;color:#fff">自在的<br>那一岸</p>
+<p class="pin b" style="left:128px;top:705px;width:1000px;font-size:36px;text-align:center;color:#3D4A8A;line-height:1.5">「汝等比丘，知我說法，如筏喻者，<br>法尚應捨，何況非法。」</p>
+<p class="pin " style="left:128px;top:840px;width:1000px;text-align:center">方便是船，究竟是岸。沒過河別丟船，過了河別背船。</p>
+<table style="position:absolute;left:1188px;top:235px;width:604px">
+<tr><th style="width:48%">讀經的四個依靠</th><th style="width:52%">白話</th></tr>
+<tr><td>依法不依人</td><td>看道理，不看名氣</td></tr>
+<tr><td>依義不依語</td><td>看意思，不摳字眼</td></tr>
+<tr><td>依智不依識</td><td>用智慧，不憑好惡</td></tr>
+<tr><td>依了義經</td><td>以說得最完整的為準</td></tr>
+</table>
+<div class="box ochre" style="left:1188px;top:690px;width:604px;height:205px"><h3>怎麼分辨方便與究竟？</h3><p>各宗的答案不同。都承認有層次，但哪一部最究竟，爭論了一千多年。</p></div>
+<p class="src">船喻見《金剛經》；四依見《維摩詰所說經》，表中語序依後世通行說法整理。</p>
+<aside>佛經為什麼有時候說法不一樣？因為有方便，也有究竟。方便是配合聽眾的程度，先說他聽得懂、用得上的；究竟是最完整的道理。《金剛經》把教法比喻成船：過了河，船就要放下，不必背著走。但也要提醒，還沒過河的人別急著丟船。右邊是傳統的讀經原則，尤其第一條，看道理不看名氣，到今天都很管用。</aside>
+</section>
+<section data-n="25" id="three" lang="zh-Hant">
+<svg aria-label="三自性的三個層次" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="three-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M660 390 L684 390" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#three-22263D)"/><path d="M1228 390 L1252 390" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#three-22263D)"/></svg>
+<p class="eye">三　真相是什麼</p>
+<h2>三自性：拆開「他故意撞我」</h2>
+<div class="box rust c" style="left:128px;top:250px;width:528px;height:280px"><h3>遍計所執</h3><p class="sm b">自己加上去的</p><p>「他故意撞我，<br>根本沒把我放在眼裡。」</p></div>
+<div class="box white c" style="left:696px;top:250px;width:528px;height:280px"><h3>依他起</h3><p class="sm b">條件真的發生的</p><p>車廂很擠、他趕著下車、<br>我單手拿著手機。</p></div>
+<div class="box teal c" style="left:1264px;top:250px;width:528px;height:280px"><h3>圓成實</h3><p class="sm b">看清之後的</p><p>在這些條件裡，<br>找不到那個「故意」。</p></div>
+<div class="box mist c" style="left:128px;top:570px;width:1664px;height:105px"><p class="lg b">「依他起自性，分別緣所生。」　事情由條件產生，故事由我們產生。</p></div>
+<div class="box white t" style="left:128px;top:710px;width:528px;height:185px"><h3>第一問</h3><p>我現在相信的，哪一部分是故事？</p></div>
+<div class="box white t" style="left:696px;top:710px;width:528px;height:185px"><h3>第二問</h3><p>實際上發生了什麼？攝影機會拍到什麼？</p></div>
+<div class="box ochre t" style="left:1264px;top:710px;width:528px;height:185px"><h3>第三問</h3><p>把故事拿掉，還剩下多少苦？</p></div>
+<p class="src">引文：《唯識三十頌》。攝影機的問法為現代應用，非經論原文。</p>
+<aside>唯識學派提供另一套工具，叫三自性。同一件事可以看成三層。第一層是我自己加上去的故事：他故意的。第二層是條件真的發生的部分：車廂很擠，他趕著下車。第三層，是看清之後的樣子：在這些條件裡，找不到那個故意。下面三個問題可以直接拿來用，特別是第二問：如果有攝影機，它會拍到什麼？攝影機拍不到的，多半是故事。</aside>
+</section>
+<section data-n="26" id="such" lang="zh-Hant">
+<svg aria-label="把加上去的層次逐一拿掉" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="such-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><rect x="128" y="250" width="960" height="88" rx="6" fill="#A8435D"/><rect x="198" y="355" width="820" height="88" rx="6" fill="#B9637A"/><rect x="268" y="460" width="680" height="88" rx="6" fill="#8E97C4"/><rect x="338" y="565" width="540" height="88" rx="6" fill="#6470A8"/><path d="M608 675 L608 715" fill="none" stroke="#22263D" stroke-width="7" marker-end="url(#such-22263D)"/><rect x="338" y="735" width="540" height="150" rx="10" fill="#E3B04B"/></svg>
+<p class="eye">三　真相是什麼</p>
+<h2>真如：把加上去的，一層一層拿掉</h2>
+<p class="pin b" style="left:128px;top:270px;width:960px;text-align:center;color:#fff">比較：「別人的都不會壞」</p>
+<p class="pin b" style="left:198px;top:375px;width:820px;text-align:center;color:#fff">故事：「他故意的」</p>
+<p class="pin b" style="left:268px;top:480px;width:680px;text-align:center">評價：「太慘了」</p>
+<p class="pin b" style="left:338px;top:585px;width:540px;text-align:center;color:#fff">名稱：「我的手機」</p>
+<p class="pin big" style="left:338px;top:755px;width:540px;text-align:center;font-size:44px">事情如其所是</p>
+<p class="pin " style="left:338px;top:820px;width:540px;text-align:center">玻璃上有幾道裂痕。</p>
+<div class="box white" style="left:1160px;top:250px;width:632px;height:190px"><h3>「真如」是什麼？</h3><p>事情本來的樣子。不是另一個世界，就在眼前。</p></div>
+<div class="box white" style="left:1160px;top:460px;width:632px;height:205px"><h3>為什麼看不到？</h3><p>我們加了太多層。通常看到的，是自己的比較、故事和評價。</p></div>
+<div class="box mist" style="left:1160px;top:685px;width:632px;height:200px"><h3>各宗的重點不同</h3><p>中觀：真如就是空性。<br>如來藏系：還有清淨功德的一面。</p></div>
+<p class="src">四層為本簡報的教學整理，非經論原有的分類。</p>
+<aside>真如這個詞聽起來很玄，字面的意思卻很樸素：真正就是如此。看這張圖，最上面是比較，再來是故事、評價，連我的手機這個名稱，也是加上去的。一層一層拿掉以後，剩下的是：玻璃上有幾道裂痕。就這樣。真如不是藏在遠方的另一個世界，而是眼前這件事沒有加料的樣子。至於真如能不能說成有功德的實在，各宗的看法不一樣。</aside>
+</section>
+<section data-n="27" id="nature" lang="zh-Hant">
+<svg aria-label="種子、金礦、雲後的太陽" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><ellipse cx="392" cy="370" rx="46" ry="34" fill="#8A6A1E"/><path d="M392 340 Q386 290 392 262" stroke="#3D7A55" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M392 285 Q447 240 467 270 Q432 305 392 285 Z" fill="#3D7A55"/><path d="M855 400 L880 300 L950 255 L1035 285 L1070 400 Z" fill="#9398B5"/><path d="M910 330 l22 -16 l20 18 l-16 22 z" fill="#E3B04B"/><path d="M970 310 l22 -16 l20 18 l-16 22 z" fill="#E3B04B"/><path d="M1000 365 l22 -16 l20 18 l-16 22 z" fill="#E3B04B"/><path d="M935 378 l22 -16 l20 18 l-16 22 z" fill="#E3B04B"/><circle cx="1538" cy="320" r="68" fill="#E3B04B" opacity="1"/><circle cx="1453" cy="375" r="40" fill="#AEB4D3" opacity="1"/><circle cx="1503" cy="360" r="50" fill="#AEB4D3" opacity="1"/><circle cx="1568" cy="370" r="46" fill="#AEB4D3" opacity="1"/><circle cx="1613" cy="382" r="34" fill="#AEB4D3" opacity="1"/></svg>
+<p class="eye">三　真相是什麼</p>
+<h2>佛性：三種比喻，三種意思</h2>
+<div class="box white c" style="left:128px;top:430px;width:528px;height:235px"><h3>一顆種子</h3><p class="b acc">可能性</p><p>有機會長大，但是需要水和陽光。佛性就是「能夠成佛」。</p></div>
+<div class="box white c" style="left:696px;top:430px;width:528px;height:235px"><h3>礦裡的金</h3><p class="b acc">根據</p><p>金子已經在裡面，<br>要經過提煉才能用。</p></div>
+<div class="box white c" style="left:1264px;top:430px;width:528px;height:235px"><h3>雲後的太陽</h3><p class="b acc">本來清淨</p><p>太陽一直都在，只是被雲遮住了。</p></div>
+<div class="box deepb c" style="left:128px;top:700px;width:1664px;height:190px"><p class="big" style="font-size:40px">「一切眾生雖在諸趣，煩惱身中有如來藏，常無染污。」</p><p>三個比喻的意思並不相同。越往右，越容易被誤會成「裡面藏著一個永恆的我」。</p></div>
+<p class="src">引文：《大方等如來藏經》。三層意思的區分為後人整理。</p>
+<aside>大乘佛教有個鼓舞人心的主張：每個人都能成佛，這就是佛性，也叫如來藏。但怎麼理解，有深淺的不同。第一種像種子，說的是可能性。第二種像礦裡的金，說的是已經有根據。第三種像雲後的太陽，說的是本來就清淨。這三種意思不一樣，越往右越有力量，也越容易被誤會成裡面藏著一個永恆不變的我。所以下一頁要問：這和空衝突嗎？</aside>
+</section>
+<section data-n="28" id="clash" lang="zh-Hant">
+<p class="eye">三　真相是什麼</p>
+<h2>「空」和「佛性」，互相矛盾嗎？</h2>
+<table>
+<tr><th style="width:14%">立場</th><th style="width:26%">最重視什麼</th><th style="width:32%">怎麼看佛性</th><th style="width:28%">擔心什麼</th></tr>
+<tr><td><b>中觀</b></td><td>一切都空，空也是空</td><td>因為是空，才可能成佛</td><td>把佛性當成實體</td></tr>
+<tr><td><b>唯識</b></td><td>心怎麼轉變</td><td>成佛要有清淨的種子</td><td>說得太簡單，忘了修行</td></tr>
+<tr><td><b>如來藏</b></td><td>清淨的本性</td><td>人人本來具足</td><td>只講空，讓人失去信心</td></tr>
+</table>
+<div class="box rust t" style="left:128px;top:590px;width:528px;height:300px"><h3>《楞伽經》的調解</h3><p>佛說如來藏，是為了接引害怕「無我」的人，不是要另外立一個我。</p></div>
+<div class="box white t" style="left:696px;top:590px;width:528px;height:300px"><h3>現代的批評</h3><p>二十世紀末，日本有學者主張如來藏思想不是佛教，引起很大爭論。</p></div>
+<div class="box ochre t" style="left:1264px;top:590px;width:528px;height:300px"><h3>一個實用的檢查</h3><p>這個說法，讓您更放得下，還是抓得更緊？</p></div>
+<p class="src">《楞伽經》說法為大意。唯識傳統另有「五種姓」說，認為不是人人都能成佛。日本的爭論指「批判佛教」。</p>
+<aside>一邊說沒有不變的本質，一邊說人人都有清淨的佛性，這不是矛盾嗎？這個問題吵了一千多年。中觀說，正因為是空，才可能改變成佛。唯識重視轉變的過程。如來藏系則怕只講空，會讓人失去信心。《楞伽經》的調解是，如來藏是為了安慰害怕無我的人。今天還是沒有定論。給大家一個實用的檢查：這個說法，讓您更放得下，還是抓得更緊？</aside>
+</section>
+<section data-n="29" id="frame" lang="zh-Hant">
+<svg aria-label="苦集滅道四格" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="frame-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M518 365 L542 365" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#frame-22263D)"/><path d="M944 365 L968 365" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#frame-22263D)"/><path d="M1370 365 L1394 365" fill="none" stroke="#22263D" stroke-width="5" marker-end="url(#frame-22263D)"/></svg>
+<p class="eye">四　怎麼走</p>
+<h2>四聖諦：放得下所有觀念的書架</h2>
+<div class="box white c" style="left:128px;top:240px;width:386px;height:250px"><h3>苦</h3><p class="sm b">看清現況</p><p>無常、五蘊、六道</p></div>
+<div class="box white c" style="left:554px;top:240px;width:386px;height:250px"><h3>集</h3><p class="sm b">找出原因</p><p>緣起、業、煩惱、薰習</p></div>
+<div class="box ochre c" style="left:980px;top:240px;width:386px;height:250px"><h3>滅</h3><p class="sm b">知道能好</p><p>空、真如、佛性、涅槃</p></div>
+<div class="box teal c" style="left:1406px;top:240px;width:386px;height:250px"><h3>道</h3><p class="sm b">動手去做</p><p>戒定慧、慈悲、六度</p></div>
+<table style="position:absolute;left:128px;top:480px;width:1664px">
+<tr><th style="width:14%">用在手機上</th><th style="width:86%"></th></tr>
+<tr><td>苦</td><td>螢幕破了，心裡很不舒服。先承認，不必假裝沒事。</td></tr>
+<tr><td>集</td><td>不舒服有一部分來自裂痕，更多來自心裡的故事。</td></tr>
+<tr><td>滅</td><td>故事停下來，不舒服就會變小。這是做得到的。</td></tr>
+<tr><td>道</td><td>先呼吸，再問對方有沒有受傷，然後去修手機。</td></tr>
+</table>
+<p class="src">各觀念的歸類為教學上的整理，有些觀念可以同時放在不同格。</p>
+<aside>第四段，怎麼走。前面講了二十幾個觀念，有點多，現在幫它們找一個書架。佛陀的第一堂課叫四聖諦：苦、集、滅、道。無常、五蘊，是看清現況。緣起、業、煩惱，是找出原因。空、佛性、涅槃，是告訴我們真的可以好起來。戒定慧和慈悲，是動手去做。以後再聽到新的佛學名詞，先問：它在哪一格？</aside>
+</section>
+<section data-n="30" id="train" lang="zh-Hant">
+<svg aria-label="戒定慧循環" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="train-22263D" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263D" stroke="none"/></marker></defs><path d="M838 340 Q960 400 960 540" fill="none" stroke="#22263D" stroke-width="8" marker-end="url(#train-22263D)"/><path d="M760 650 L540 650" fill="none" stroke="#22263D" stroke-width="8" marker-end="url(#train-22263D)"/><path d="M330 540 Q330 400 455 340" fill="none" stroke="#22263D" stroke-width="8" marker-end="url(#train-22263D)"/></svg>
+<p class="eye">四　怎麼走</p>
+<h2>戒、定、慧：一個會轉的輪子</h2>
+<div class="box white c" style="left:478px;top:240px;width:340px;height:175px"><h3>戒</h3><p>少製造麻煩</p></div>
+<div class="box ochre c" style="left:778px;top:560px;width:340px;height:175px"><h3>定</h3><p>心穩得下來</p></div>
+<div class="box teal c" style="left:178px;top:560px;width:340px;height:175px"><h3>慧</h3><p>看得清楚</p></div>
+<p class="pin b" style="left:498px;top:470px;width:300px;text-align:center;color:#3D4A8A">互相幫忙，<br>不是三個階段</p>
+<p class="pin " style="left:128px;top:790px;width:1040px;text-align:center;color:#5A5F78">「有三學。何等為三？謂增上戒學、增上意學、增上慧學。」</p>
+<div class="box white" style="left:1208px;top:240px;width:584px;height:200px"><h3>戒：平常就做</h3><p>走路不滑手機，手機裝保護殼。麻煩本來就少了一半。</p></div>
+<div class="box white" style="left:1208px;top:460px;width:584px;height:200px"><h3>定：當下能用</h3><p>手機掉了，先吸一口氣，罵人的話停在嘴邊。</p></div>
+<div class="box white" style="left:1208px;top:680px;width:584px;height:200px"><h3>慧：事後看懂</h3><p>看見那是許多條件湊成的，不必恨誰，也不必恨自己。</p></div>
+<p class="src">引文：《雜阿含經》，「增上意學」即定學。生活例子為自擬。</p>
+<aside>佛學的練習可以濃縮成三個字：戒、定、慧。戒是少製造麻煩，生活單純，心就容易安定。定是心穩得下來。心一穩，就看得清楚，這是慧。看清楚以後，自然不想再做傷人的事，又回到戒。所以它是一個輪子，不是三個階段。用手機來說：平常裝好保護殼是戒，掉下去先吸一口氣是定，看懂條件、不恨任何人，是慧。</aside>
+</section>
+<section data-n="31" id="calm" lang="zh-Hant">
+<svg aria-label="八個禪定階梯" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="570" width="194" height="120" rx="6" fill="#6470A8"/><rect x="338" y="528" width="194" height="162" rx="6" fill="#6470A8"/><rect x="548" y="486" width="194" height="204" rx="6" fill="#6470A8"/><rect x="758" y="444" width="194" height="246" rx="6" fill="#6470A8"/><rect x="968" y="402" width="194" height="288" rx="6" fill="#3D4A8A"/><rect x="1178" y="360" width="194" height="330" rx="6" fill="#3D4A8A"/><rect x="1388" y="318" width="194" height="372" rx="6" fill="#3D4A8A"/><rect x="1598" y="276" width="194" height="414" rx="6" fill="#3D4A8A"/></svg>
+<p class="eye">四　怎麼走</p>
+<h2>四禪八定：爬到山頂，還不是終點</h2>
+<p class="pin b" style="left:128px;top:588px;width:194px;text-align:center;color:#fff">初禪</p>
+<p class="pin sm" style="left:128px;top:700px;width:194px;text-align:center">離開欲望，<br>有喜有樂</p>
+<p class="pin b" style="left:338px;top:546px;width:194px;text-align:center;color:#fff">二禪</p>
+<p class="pin sm" style="left:338px;top:700px;width:194px;text-align:center">念頭停下，<br>喜樂更深</p>
+<p class="pin b" style="left:548px;top:504px;width:194px;text-align:center;color:#fff">三禪</p>
+<p class="pin sm" style="left:548px;top:700px;width:194px;text-align:center">激動退去，<br>安穩的樂</p>
+<p class="pin b" style="left:758px;top:462px;width:194px;text-align:center;color:#fff">四禪</p>
+<p class="pin sm" style="left:758px;top:700px;width:194px;text-align:center">不苦不樂，<br>非常清明</p>
+<p class="pin b" style="left:968px;top:420px;width:194px;text-align:center;color:#fff">空無<br>邊處</p>
+<p class="pin sm" style="left:968px;top:700px;width:194px;text-align:center">像沒有<br>邊的天空</p>
+<p class="pin b" style="left:1178px;top:378px;width:194px;text-align:center;color:#fff">識無<br>邊處</p>
+<p class="pin sm" style="left:1178px;top:700px;width:194px;text-align:center">心也沒有<br>邊界</p>
+<p class="pin b" style="left:1388px;top:336px;width:194px;text-align:center;color:#fff">無所<br>有處</p>
+<p class="pin sm" style="left:1388px;top:700px;width:194px;text-align:center">什麼都<br>不抓取</p>
+<p class="pin b" style="left:1598px;top:294px;width:194px;text-align:center;color:#fff">非想非<br>非想處</p>
+<p class="pin sm" style="left:1598px;top:700px;width:194px;text-align:center">極細微，<br>近乎無念</p>
+<p class="pin b lg" style="left:128px;top:250px;width:900px;color:#3D4A8A">前四階：四禪　　後四階：四空定</p>
+<p class="pin " style="left:128px;top:310px;width:800px;">心越來越專注、越來越安靜。</p>
+<div class="box rust c" style="left:128px;top:800px;width:1664px;height:105px"><p class="lg">佛陀學會了最高的兩階，卻離開了：<b>平靜會退去，看清楚才不會。</b></p></div>
+<p class="src">各階描述為簡化說法。佛陀向兩位老師學定一事見《中阿含經・羅摩經》等。</p>
+<aside>禪定不是腦袋放空，而是心越來越專注、越來越安靜。傳統把它分成八個階梯，前四階叫四禪，後四階叫四空定。有意思的是，佛陀出家後，跟兩位老師學到了最高的兩階，卻選擇離開。因為從定裡出來，煩惱還是會回來。平靜會退去，看清楚才不會。所以佛教重視定，但把它當成工具，真正的目標是智慧。初學者不必追求階梯，先練習注意呼吸就很好。</aside>
+</section>
+<section data-n="32" id="hearts" lang="zh-Hant">
+<p class="eye">四　怎麼走</p>
+<h2>慈悲喜捨：四種心，和它們的仿冒品</h2>
+<table>
+<tr><th style="width:10%">心</th><th style="width:20%">意思</th><th style="width:36%">對那位撞到您的人</th><th style="width:34%">容易混淆的仿冒品</th></tr>
+<tr><td><b>慈</b></td><td>願您快樂</td><td>「希望他平安趕上車。」</td><td>占有：你快樂，但要聽我的</td></tr>
+<tr><td><b>悲</b></td><td>願您離苦</td><td>「他剛才也嚇到了吧。」</td><td>可憐：我比你高一等</td></tr>
+<tr><td><b>喜</b></td><td>為您高興</td><td>「還好他沒有受傷。」</td><td>湊熱鬧：只是跟著興奮</td></tr>
+<tr><td><b>捨</b></td><td>平等、不偏心</td><td>「是熟人或陌生人，都一樣對待。」</td><td>冷漠：反正不關我的事</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:650px;width:1000px;height:245px"><p class="big" style="font-size:42px">「心與慈俱，遍滿一方成就遊。」</p><p>先對一個方向，再擴大到四面八方。慈悲可以練習，像鍛鍊肌肉。</p></div>
+<div class="box ochre" style="left:1168px;top:650px;width:624px;height:245px"><h3>沒有「捨」會怎樣？</h3><p>慈悲會變成偏心，或是把自己累垮。捨是讓愛走得久的那一個。</p></div>
+<p class="src">引文：《中阿含經》。「仿冒品」取自南傳《清淨道論》的「近敵」概念，文字為白話改寫。</p>
+<aside>智慧之外，還有另一隻腳，就是慈悲。完整的說法是慈悲喜捨，四種心。慈是願您快樂，悲是願您離苦，喜是為您高興，捨是平等不偏心。最值得看的是最右邊一欄，每一種心都有很像的仿冒品：占有很像慈，可憐很像悲，冷漠很像捨。分辨的方法是：那個念頭裡，有沒有一個很大的我。慈悲可以練習，先從一個人開始，再慢慢擴大。</aside>
+</section>
+<section data-n="33" id="vehicles" lang="zh-Hant">
+<p class="eye">四　怎麼走</p>
+<h2>五乘：同一條路上的五班車</h2>
+<div class="box white c" style="left:128px;top:460px;width:320px;height:190px"><h3>人乘</h3><p class="b acc">五戒</p><p>好好做人</p></div>
+<div class="box white c" style="left:464px;top:418px;width:320px;height:232px"><h3>天乘</h3><p class="b acc">十善</p><p>生到更好的地方</p></div>
+<div class="box white c" style="left:800px;top:376px;width:320px;height:274px"><h3>聲聞乘</h3><p class="b acc">四聖諦</p><p>聽佛說法而解脫</p></div>
+<div class="box white c" style="left:1136px;top:334px;width:320px;height:316px"><h3>緣覺乘</h3><p class="b acc">十二因緣</p><p>自己觀察而解脫</p></div>
+<div class="box teal c" style="left:1472px;top:292px;width:320px;height:358px"><h3>菩薩乘</h3><p class="b">六度</p><p>大家一起成佛</p></div>
+<p class="pin b lg" style="left:128px;top:250px;width:760px;color:#3D4A8A">乘，就是車子。</p>
+<p class="pin " style="left:128px;top:310px;width:560px;">路是同一條，每個人先坐到能到的站。</p>
+<div class="box deepb" style="left:128px;top:680px;width:815px;height:215px"><p class="big" style="font-size:40px">「唯有一乘法，無二亦無三。」</p><p>《法華經》說：分成幾種車是方便，終點都是成佛。</p></div>
+<div class="box mist" style="left:977px;top:680px;width:815px;height:215px"><h3>終點的名字：阿耨多羅三藐三菩提</h3><p>梵文音譯，意思是「無上正等正覺」：沒有更高、普遍平等、真正的覺悟。</p></div>
+<p class="src">引文：《妙法蓮華經・方便品》。五乘的說法為後人歸納，各宗對高低的看法不同。</p>
+<aside>每個人的需要不同，所以佛教準備了不同的車，叫五乘。有人只想好好做人，守五戒就很好。有人希望將來過得更好，修十善。有人想徹底解脫，走聲聞或緣覺。有人希望大家一起，那就是菩薩。《法華經》說，分成幾種車只是方便，最後都通往同一個終點，就是右下角這個很長的名字，意思是無上正等正覺。所以不必看輕別人坐的車。</aside>
+</section>
+<section data-n="34" id="nirvana" lang="zh-Hant">
+<p class="eye">四　怎麼走</p>
+<h2>涅槃：不是死亡，是火熄了</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:110px"><p class="big" style="font-size:42px">「貪欲永盡，瞋恚永盡，愚癡永盡，一切諸煩惱永盡，是名涅槃。」</p></div>
+<table style="position:absolute;left:128px;top:330px;width:1664px">
+<tr><th style="width:28%">四種涅槃</th><th style="width:40%">白話</th><th style="width:32%">什麼時候</th></tr>
+<tr><td><b>自性清淨涅槃</b></td><td>事物的本性，本來就寂靜</td><td>一直都是，只是沒看見</td></tr>
+<tr><td><b>有餘依涅槃</b></td><td>煩惱滅了，身體還在</td><td>活著的時候就可以</td></tr>
+<tr><td><b>無餘依涅槃</b></td><td>煩惱滅了，身體也結束</td><td>覺悟者過世之後</td></tr>
+<tr><td><b>無住處涅槃</b></td><td>不困在生死，也不躲進寂靜</td><td>繼續回來幫助眾生</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:768px;width:812px;height:150px"><h3>它不是</h3><p>不是死掉，不是天堂。熄掉的是煩惱，不是人。</p></div>
+<div class="box rust t" style="left:980px;top:768px;width:812px;height:150px"><h3>手機版的涅槃</h3><p>螢幕還是破的，但心裡那把火，已經不燒了。</p></div>
+<p class="src">引文：《雜阿含經》。四種涅槃見《成唯識論》。</p>
+<aside>所有的路，最後走到涅槃。很多人以為涅槃就是死掉，訃聞上也常常這樣用。但是佛經的定義非常清楚：貪欲、憤怒、愚癡永遠熄滅，就叫涅槃。所以它活著的時候就可以發生。後來的唯識學派分成四種，最特別的是第四種，不困在生死裡，也不躲進寂靜，繼續回來幫助別人，這是大乘的理想。用手機來說，螢幕還是破的，但是心裡那把火熄了。</aside>
+</section>
+<section data-n="35" id="bodies" lang="zh-Hant">
+<svg aria-label="月亮、月光與水中月" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="240" width="640" height="650" rx="6" fill="#171C38"/><circle cx="448" cy="350" r="75" fill="#E3B04B" opacity="1"/><path d="M378 440 L266 640" stroke="#E3B04B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M413 440 L357 640" stroke="#E3B04B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M448 440 L448 640" stroke="#E3B04B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M483 440 L539 640" stroke="#E3B04B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M518 440 L630 640" stroke="#E3B04B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 690 Q208 670 288 690 T448 690 T608 690 T768 690 L768 890 L128 890 Z" fill="#3D4A8A"/><ellipse cx="448" cy="760" rx="64" ry="21" fill="#E3B04B" opacity=".85"/><ellipse cx="230" cy="800" rx="34" ry="11" fill="#E3B04B" opacity=".85"/><ellipse cx="660" cy="810" rx="38" ry="12" fill="#E3B04B" opacity=".85"/><ellipse cx="350" cy="850" rx="24" ry="8" fill="#E3B04B" opacity=".85"/><ellipse cx="560" cy="855" rx="26" ry="8" fill="#E3B04B" opacity=".85"/></svg>
+<p class="eye">四　怎麼走</p>
+<h2>三身：月亮、月光、水中月</h2>
+<p class="pin b" style="left:560px;top:325px;width:190px;color:#E3B04B">月亮</p>
+<p class="pin b" style="left:600px;top:520px;width:150px;color:#E3B04B">月光</p>
+<p class="pin b" style="left:150px;top:705px;width:200px;color:#fff">水中月</p>
+<div class="box white" style="left:820px;top:240px;width:972px;height:150px"><h3>法身：月亮</h3><p>真理本身。沒有形狀，也不會隨著佛陀過世而消失。</p></div>
+<div class="box white" style="left:820px;top:410px;width:972px;height:150px"><h3>報身：月光</h3><p>長久修行的成果，圓滿的智慧與功德。</p></div>
+<div class="box white" style="left:820px;top:580px;width:972px;height:150px"><h3>化身：水中月</h3><p>為了幫助眾生而出現的樣子。歷史上的釋迦牟尼佛屬於這一種。</p></div>
+<div class="box mist" style="left:820px;top:750px;width:972px;height:140px"><p class="b">為什麼需要三身？</p><p>因為弟子們問：佛陀過世了，那佛還在不在？</p></div>
+<p class="src">三身的名稱與內容各經論不同，此為通行的說法。月亮為常見比喻，圖為示意。</p>
+<aside>佛陀過世以後，弟子們自然會問：佛還在嗎？三身是大乘對這個問題的回答，可以用月亮來想像。法身像月亮本身，代表真理，不生不滅。報身像月光，是長久修行的圓滿成果。化身像水中月，哪裡有水就在哪裡出現，歷史上的釋迦牟尼佛就屬於化身。所以拜佛，不只是紀念一位古人，也是提醒自己，真理還在，月亮還在天上。</aside>
+</section>
+<section data-n="36" id="years" lang="zh-Hant">
+<svg aria-label="佛學觀念出現的時間軸" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M128 575 L1792 575" stroke="#9398B5" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="266" cy="575" r="17" fill="#A8435D" opacity="1"/><path d="M266 500 L266 575" stroke="#A8435D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="544" cy="575" r="17" fill="#A8435D" opacity="1"/><path d="M544 575 L544 640" stroke="#A8435D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="822" cy="575" r="17" fill="#A8435D" opacity="1"/><path d="M822 500 L822 575" stroke="#A8435D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1100" cy="575" r="17" fill="#A8435D" opacity="1"/><path d="M1100 575 L1100 640" stroke="#A8435D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1378" cy="575" r="17" fill="#A8435D" opacity="1"/><path d="M1378 500 L1378 575" stroke="#A8435D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1656" cy="575" r="17" fill="#A8435D" opacity="1"/><path d="M1656 575 L1656 640" stroke="#A8435D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">五　連成一張網</p>
+<h2>觀念也有年紀：一千多年的接力</h2>
+<div class="box ochre c" style="left:128px;top:260px;width:410px;height:240px"><h3>佛陀</h3><p class="b acc">前五世紀</p><p>四聖諦、緣起、<br>無我、五蘊</p></div>
+<div class="box white c" style="left:339px;top:640px;width:410px;height:240px"><h3>部派佛教</h3><p class="b acc">前三世紀起</p><p>把心和事物，<br>分析得更細</p></div>
+<div class="box white c" style="left:617px;top:260px;width:410px;height:240px"><h3>般若經典</h3><p class="b acc">西元前後</p><p>空、六度、菩薩</p></div>
+<div class="box white c" style="left:895px;top:640px;width:410px;height:240px"><h3>龍樹</h3><p class="b acc">二、三世紀</p><p>中道、二諦、假名</p></div>
+<div class="box white c" style="left:1173px;top:260px;width:410px;height:240px"><h3>如來藏與唯識</h3><p class="b acc">三至五世紀</p><p>佛性、八識、三自性</p></div>
+<div class="box white c" style="left:1382px;top:640px;width:410px;height:240px"><h3>漢傳佛教</h3><p class="b acc">六世紀以後</p><p>一心、圓融、頓悟</p></div>
+<p class="src">年代為學界常見的概略說法。傳統上認為大乘經典同樣是佛陀所說，與歷史研究的看法不同。</p>
+<aside>最後一段，把觀念連起來。先看時間。這些觀念不是同一天出現的，而是一千多年的接力。最早是佛陀的四聖諦、緣起、無我。後來的學者做更細的分析。西元前後，般若經典談空。龍樹把空講得很有系統。接著是佛性和唯識。到了漢地，又發展出一心、圓融和頓悟。所以讀到不同的說法，先問它是哪個時期的回答，許多矛盾就會變得可以理解。</aside>
+</section>
+<section data-n="37" id="compare" lang="zh-Hant">
+<p class="eye">五　連成一張網</p>
+<h2>和現代知識放在一起看</h2>
+<table>
+<tr><th style="width:15%">佛學觀念</th><th style="width:41%">相近的現代說法</th><th style="width:44%">重要的差別</th></tr>
+<tr><td><b>無我</b></td><td>腦科學：找不到單一的「自我中樞」</td><td>科學描述現象，佛學是為了離苦</td></tr>
+<tr><td><b>薰習</b></td><td>心理學：習慣靠重複形成</td><td>佛學還談到跨越生死的影響</td></tr>
+<tr><td><b>緣起</b></td><td>系統思考：結果來自多重原因</td><td>佛學把觀察者的心，也算進條件裡</td></tr>
+<tr><td><b>三自性</b></td><td>認知治療：想法會影響情緒</td><td>治療修正想法，佛學連「我」也檢查</td></tr>
+<tr><td><b>禪定</b></td><td>正念練習：減輕壓力</td><td>減壓是副產品，不是終點</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:720px;width:812px;height:170px"><h3>可以對照</h3><p>熟悉的說法，能幫助我們走進陌生的觀念。</p></div>
+<div class="box rust t" style="left:980px;top:720px;width:812px;height:170px"><h3>不要畫等號</h3><p>說「佛學早就發現了量子力學」，對兩邊都不公平。</p></div>
+<p class="src">現代說法為概括描述，對照為本簡報整理，不代表兩者已被證明相同。</p>
+<aside>很多人喜歡說佛學很科學。可以對照，但是要小心。左邊的觀念，確實都能找到相近的現代說法，例如腦科學也找不到一個單一的自我中樞。但請看右邊，目的不一樣：科學要描述，治療要恢復功能，佛學要的是結束苦。所以對照可以當成橋，不要當成等號。像佛學早就發現量子力學這種話，對佛學、對科學都不公平。</aside>
+</section>
+<section data-n="38" id="myths" lang="zh-Hant">
+<p class="eye">五　連成一張網</p>
+<h2>六個常見的誤會</h2>
+<table>
+<tr><th style="width:42%">常聽到的說法</th><th style="width:58%">比較準確的說法</th></tr>
+<tr><td>一切皆空，所以做什麼都沒意義</td><td>因為是空，才可以改變，做什麼都有影響</td></tr>
+<tr><td>無我，就是要一直犧牲自己</td><td>自己也是眾生，照顧自己也算在內</td></tr>
+<tr><td>業，就是命中注定</td><td>業是行為，現在就能做新的</td></tr>
+<tr><td>隨緣，就是什麼都不做</td><td>盡力改善條件，對結果不強求</td></tr>
+<tr><td>放下，就是不在乎</td><td>可以在乎，只是不緊緊抓著</td></tr>
+<tr><td>人人有佛性，所以不用修行</td><td>有金礦，也要開採才有金子</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">一個觀念如果讓人變得<b>冷漠或絕望</b>，多半是理解錯了。</p></div>
+<p class="src">右欄為本簡報依前述內容所作的整理，不同宗派的說法會有出入。</p>
+<aside>整理六個常見的誤會。請特別注意第一個和第四個。空不是沒意義，剛好相反，因為沒有固定的本質，每個行動才真的有影響。隨緣也不是躺平，而是盡力把條件做好，結果來了就接受。最後給大家一個很簡單的檢查方法：如果一個佛學觀念讓您變得冷漠，或是絕望，多半是理解錯了，值得回頭再看一次。</aside>
+</section>
+<section data-n="39" id="again" lang="zh-Hant">
+<p class="eye">五　連成一張網</p>
+<h2>再摔一次：同一支手機，不同的三秒鐘</h2>
+<table>
+<tr><th style="width:14%">觀念</th><th style="width:32%">原來的反應</th><th style="width:54%">用觀念再看一次</th></tr>
+<tr><td><b>無常</b></td><td>「怎麼會壞！」</td><td>它本來就會壞，只是剛好是今天</td></tr>
+<tr><td><b>緣起</b></td><td>「都是他害的！」</td><td>好幾個條件湊在一起，下次裝個保護殼</td></tr>
+<tr><td><b>三自性</b></td><td>「他故意的！」</td><td>我沒看到「故意」，只看到車廂很擠</td></tr>
+<tr><td><b>無我</b></td><td>「我真倒楣！」</td><td>有一支手機壞了，如此而已</td></tr>
+<tr><td><b>空</b></td><td>「這下全完了！」</td><td>能修，能換，也能重新開始</td></tr>
+<tr><td><b>慈悲</b></td><td>「你要賠我！」</td><td>「你還好嗎？」先問完，再談賠償</td></tr>
+</table>
+<div class="box rust c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">手機還是破了。不同的是，<b>這三秒鐘沒有再多一個人受傷</b>。</p></div>
+<p class="src">對照為本簡報自擬，用來複習前面的觀念。</p>
+<aside>現在讓手機再掉一次，看看有什麼不同。無常：它本來就會壞。緣起：好幾個條件湊在一起。三自性：我沒看到故意。無我：有一支手機壞了，如此而已。空：能修能換。慈悲：先問對方還好嗎。注意最後一格，慈悲不代表不能談賠償，世俗諦的事還是要處理。手機一樣破了，差別是，沒有多一個人受傷，包括自己。</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<p class="eye">五　連成一張網</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　看條件</h3><p>來自緣起。生氣時，先數出三個條件，再決定要怪誰。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　看變化</h3><p>來自無常。難過時提醒自己：這個感受也會變。</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　看故事</h3><p>來自空和三自性。問一句：這是事實，還是我加上去的？</p></div>
+<p class="pin lg b" style="left:1190px;top:250px;width:602px;color:#E3B04B">還想往下走</p>
+<p class="pin " style="left:1190px;top:315px;width:602px;">入門：《心經》，二百六十字。</p>
+<p class="pin " style="left:1190px;top:385px;width:602px;">故事：《百喻經》，每篇都很短。</p>
+<p class="pin " style="left:1190px;top:455px;width:602px;">練習：每天三次，停下來呼吸。</p>
+<p class="pin b" style="left:1190px;top:545px;width:602px;color:#E3B04B;font-size:40px">「諸惡莫作，諸善奉行，<br>自淨其意，是諸佛教。」</p>
+<p class="pin sm" style="left:1190px;top:680px;width:602px;color:#AEB4D3">《增壹阿含經》</p>
+<p class="pin " style="left:128px;top:790px;width:1664px;color:#AEB4D3">開場的問題：苦，怎麼結束？</p>
+<p class="pin lg" style="left:128px;top:840px;width:1664px;color:#E3B04B">答案是：<b>看清楚的那一刻，它就開始鬆開了。</b></p>
+<aside>最後只帶走三件事。第一，看條件：生氣的時候，先數出三個條件。第二，看變化：難過的時候，提醒自己這個感受也會變。第三，看故事：問一句，這是事實，還是我加上去的？右邊這首偈，被稱為諸佛共同的教導：不做壞事，多做好事，清淨自己的心。所有深奧的觀念，最後都回到這裡。下次手機掉了，請記得先吸一口氣。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

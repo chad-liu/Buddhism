@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>佛陀與原始佛教：一個人如何面對苦</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#1B2E27;--paper:#F5F6EF;--mist:#E1EADB;--deep:#16332A;--teal:#2F6B4F;--ochre:#E5A834;--rust:#A63D2F;--soft:#4A5B50}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#F5F6EF;color:#1B2E27}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#4A5B50}
+section.dark{background:#16332A;color:#E6EFEC}
+section.dark::after{color:#AEC3B2}
+section.gold{background:#E5A834;color:#1B2E27}
+section.gold::after{color:#1B2E27}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#A63D2F}
+.dark .eye{color:#E5A834}
+.gold .eye{color:#1B2E27}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#4A5B50}
+.dark .src{color:#AEC3B2}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FBFCFA;color:#1B2E27;border:2px solid #C3CFBD}
+.mist{background:#E1EADB;color:#1B2E27}
+.teal{background:#2F6B4F;color:#F5FAF8}
+.deepb{background:#16332A;color:#E6EFEC}
+.ochre{background:#E5A834;color:#1B2E27}
+.rust{background:#A63D2F;color:#FFF6EF}
+.ghost{border:2px dashed #8A9C8C;color:#1B2E27}
+.ghostd{border:2px solid #5C8570;color:#E6EFEC}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#A63D2F}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#2F6B4F}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#0F241D;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #C3CFBD}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #8A9C8C;border-radius:6px;background:#16332A;color:#E6EFEC;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#0F241D;color:#E6EFEC;font-size:20px;line-height:1.7;border-top:2px solid #E5A834;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E5A834}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M1480 170 L1480 300" stroke="#4E8A6A" stroke-width="12" stroke-linecap="round"/><path d="M1480 300 C1530 215 1690 215 1735 350 C1785 510 1660 640 1570 720 C1515 770 1500 830 1482 960 C1460 830 1445 770 1390 720 C1300 640 1175 510 1225 350 C1270 215 1430 215 1480 300 Z" fill="#2F6B4F"/><path d="M1480 420 Q1570 400 1630 340" stroke="#4E8A6A" stroke-width="4" fill="none"/><path d="M1480 420 Q1390 400 1330 340" stroke="#4E8A6A" stroke-width="4" fill="none"/><path d="M1480 520 Q1570 500 1670 440" stroke="#4E8A6A" stroke-width="4" fill="none"/><path d="M1480 520 Q1390 500 1290 440" stroke="#4E8A6A" stroke-width="4" fill="none"/><path d="M1480 620 Q1570 600 1640 540" stroke="#4E8A6A" stroke-width="4" fill="none"/><path d="M1480 620 Q1390 600 1320 540" stroke="#4E8A6A" stroke-width="4" fill="none"/><path d="M1480 300 L1480 830" stroke="#4E8A6A" stroke-width="5"/></svg>
+<p class="pin" style="left:128px;top:270px;width:1000px;font-size:34px;font-weight:700;color:#E5A834">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:330px;width:1050px;font-size:104px">佛陀與<br>原始佛教</h1>
+<p class="pin big" style="left:128px;top:620px;width:1050px;color:#E1EADB">一個人如何面對苦</p>
+<aside>歡迎大家。今天要談的是佛教最早的樣子：兩千五百年前，一個人發現了什麼，又教了什麼。我們不預設任何信仰，也不需要佛學基礎。我會盡量把三件事分開講：歷史上比較可靠的、經典裡記載的，以及後來才加上去的傳說。</aside>
+</section>
+<section data-n="2" id="palace" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>一個什麼都有的人，為什麼離開？</h2>
+<div class="box deepb c" style="left:128px;top:250px;width:1664px;height:96px"><p class="lg">北印度，約兩千五百年前，一個二十九歲的貴族青年</p></div>
+<p class="pin lg b" style="left:128px;top:385px;width:800px;color:#2F6B4F">他擁有的</p>
+<p class="pin lg b acc" style="left:980px;top:385px;width:800px;">這些都擋不住的</p>
+<div class="box teal c" style="left:128px;top:440px;width:760px;height:78px"><p class="b">家世與地位</p></div>
+<div class="box rust c" style="left:980px;top:440px;width:812px;height:78px"><p class="b">變老</p></div>
+<div class="box teal c" style="left:128px;top:532px;width:760px;height:78px"><p class="b">財富與享受</p></div>
+<div class="box rust c" style="left:980px;top:532px;width:812px;height:78px"><p class="b">生病</p></div>
+<div class="box teal c" style="left:128px;top:624px;width:760px;height:78px"><p class="b">妻子與兒子</p></div>
+<div class="box rust c" style="left:980px;top:624px;width:812px;height:78px"><p class="b">死亡</p></div>
+<div class="box teal c" style="left:128px;top:716px;width:760px;height:78px"><p class="b">健康與才能</p></div>
+<div class="box rust c" style="left:980px;top:716px;width:812px;height:78px"><p class="b">和所愛的人分開</p></div>
+<p class="pin lg" style="left:128px;top:825px;width:1664px;">他的問題至今沒有過時：<b>如果這些遲早會發生，人要怎麼活，才不會一直被它折磨？</b></p>
+<p class="src">年齡依傳統說法；早期經典也記載他因思考老、病、死而出家。</p>
+<aside>請大家先想像一個人：家世好，有錢，結了婚，剛有孩子，身體健康。照理說什麼都不缺。可是他卡在一個問題上：這些東西沒有一樣擋得住老、病、死，和跟所愛的人分開。他後來離開了家。這個人就是悉達多，後來被稱為佛陀，意思是「覺醒的人」。他的問題其實也是我們的問題。</aside>
+</section>
+<section data-n="3" id="roadmap" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>五段路</h2>
+<div class="box teal c" style="left:128px;top:250px;width:110px;height:104px"><p class="lg b">一</p></div>
+<div class="box white" style="left:254px;top:250px;width:1538px;height:104px"><p class="lg"><b>時代</b>　什麼樣的社會，會出現這樣的人？</p></div>
+<div class="box teal c" style="left:128px;top:378px;width:110px;height:104px"><p class="lg b">二</p></div>
+<div class="box white" style="left:254px;top:378px;width:1538px;height:104px"><p class="lg"><b>一生</b>　他經歷了什麼，想通了什麼？</p></div>
+<div class="box teal c" style="left:128px;top:506px;width:110px;height:104px"><p class="lg b">三</p></div>
+<div class="box white" style="left:254px;top:506px;width:1538px;height:104px"><p class="lg"><b>教法</b>　他怎麼解釋苦，又怎麼處理苦？</p></div>
+<div class="box teal c" style="left:128px;top:634px;width:110px;height:104px"><p class="lg b">四</p></div>
+<div class="box white" style="left:254px;top:634px;width:1538px;height:104px"><p class="lg"><b>團體</b>　沒有文字的教法，怎麼傳到今天？</p></div>
+<div class="box teal c" style="left:128px;top:762px;width:110px;height:104px"><p class="lg b">五</p></div>
+<div class="box white" style="left:254px;top:762px;width:1538px;height:104px"><p class="lg"><b>回到自己</b>　我們可以帶走什麼？</p></div>
+<p class="src">「原始佛教」：學者對佛陀時代至部派分裂前的稱呼，起訖年代各家略有不同。</p>
+<aside>今天走五段路。先看時代，再看一生，接著是份量最重的教法，然後談這些教法怎麼傳下來，最後回到我們自己。「原始佛教」指的是佛陀在世，到他過世後大約一百年、僧團還沒有明顯分裂的時期。這個詞是近代學者使用的分期名稱。</aside>
+</section>
+<section data-n="4" id="axial" lang="zh-Hant">
+<svg aria-label="各人生卒年的橫條圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M658 290 L658 800" stroke="#C3CFBD" stroke-width="2"/><path d="M972 290 L972 800" stroke="#C3CFBD" stroke-width="2"/><path d="M1288 290 L1288 800" stroke="#C3CFBD" stroke-width="2"/><path d="M1602 290 L1602 800" stroke="#C3CFBD" stroke-width="2"/></svg>
+<p class="eye">一　時代</p>
+<h2>佛陀和誰活在同一個時代</h2>
+<p class="pin sm" style="left:587px;top:245px;width:140px;text-align:center">前 600</p>
+<p class="pin sm" style="left:902px;top:245px;width:140px;text-align:center">前 500</p>
+<p class="pin sm" style="left:1217px;top:245px;width:140px;text-align:center">前 400</p>
+<p class="pin sm" style="left:1532px;top:245px;width:140px;text-align:center">前 300</p>
+<p class="pin b" style="left:128px;top:310px;width:360px;font-size:30px">佛陀（南傳紀年）</p>
+<div class="pin" style="left:582px;top:305px;width:252px;height:54px;background:#E5A834;border-radius:6px"></div>
+<p class="pin sm" style="left:847px;top:312px;width:200px;">624–544</p>
+<p class="pin b" style="left:128px;top:381px;width:360px;font-size:30px">佛陀（常見舊說）</p>
+<div class="pin" style="left:774px;top:376px;width:252px;height:54px;background:#E5A834;border-radius:6px"></div>
+<p class="pin sm" style="left:1040px;top:383px;width:200px;">563–483</p>
+<p class="pin b" style="left:128px;top:452px;width:360px;font-size:30px">佛陀（近年常見估計）</p>
+<div class="pin" style="left:1036px;top:447px;width:252px;height:54px;background:#A63D2F;border-radius:6px"></div>
+<p class="pin sm" style="left:1301px;top:454px;width:200px;">480–400</p>
+<p class="pin b" style="left:128px;top:523px;width:360px;font-size:30px">孔子</p>
+<div class="pin" style="left:812px;top:518px;width:227px;height:54px;background:#2F6B4F;border-radius:6px"></div>
+<p class="pin sm" style="left:1052px;top:525px;width:200px;">551–479</p>
+<p class="pin b" style="left:128px;top:594px;width:360px;font-size:30px">蘇格拉底</p>
+<div class="pin" style="left:1067px;top:589px;width:224px;height:54px;background:#2F6B4F;border-radius:6px"></div>
+<p class="pin sm" style="left:1304px;top:596px;width:200px;">470–399</p>
+<p class="pin b" style="left:128px;top:665px;width:360px;font-size:30px">柏拉圖</p>
+<div class="pin" style="left:1202px;top:660px;width:252px;height:54px;background:#2F6B4F;border-radius:6px"></div>
+<p class="pin sm" style="left:1468px;top:667px;width:200px;">427–347</p>
+<p class="pin b" style="left:128px;top:736px;width:360px;font-size:30px">孟子</p>
+<div class="pin" style="left:1376px;top:731px;width:261px;height:54px;background:#2F6B4F;border-radius:6px"></div>
+<p class="pin sm" style="left:1651px;top:738px;width:200px;">372–289</p>
+<div class="box mist c" style="left:128px;top:820px;width:1664px;height:90px"><p>佛陀的年代仍有爭論，三種說法相差可達百餘年；但都落在<b>人類文明思想大爆發的時期</b>。</p></div>
+<p class="src">各人生卒年皆為約數。近年估計以前 480–400 年為代表，學界仍有不同意見。</p>
+<aside>這張圖把幾位大家熟悉的人放在一起。上面三條都是佛陀，因為他的年代到今天沒有定論：南傳佛教用的紀年最早，過去的教科書常用第二種，近年不少學者傾向更晚。不管哪一種，他都和孔子、蘇格拉底相距不遠。德國哲學家雅斯培把這段時期叫做軸心時代，好幾個文明幾乎同時開始追問：人該怎麼活？</aside>
+</section>
+<section data-n="5" id="change" lang="zh-Hant">
+<svg aria-label="五個變化由左至右相連" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="change-1B2E27" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1B2E27" stroke="none"/></marker></defs><path d="M428 360 L458 360" fill="none" stroke="#1B2E27" stroke-width="5" marker-end="url(#change-1B2E27)"/><path d="M770 360 L800 360" fill="none" stroke="#1B2E27" stroke-width="5" marker-end="url(#change-1B2E27)"/><path d="M1112 360 L1142 360" fill="none" stroke="#1B2E27" stroke-width="5" marker-end="url(#change-1B2E27)"/><path d="M1454 360 L1484 360" fill="none" stroke="#1B2E27" stroke-width="5" marker-end="url(#change-1B2E27)"/></svg>
+<p class="eye">一　時代</p>
+<h2>一個快速變動的社會</h2>
+<div class="box teal c" style="left:128px;top:260px;width:296px;height:200px"><h3>鐵器普及</h3><p>開墾恆河平原</p></div>
+<div class="box teal c" style="left:470px;top:260px;width:296px;height:200px"><h3>糧食有餘</h3><p>人口增加</p></div>
+<div class="box teal c" style="left:812px;top:260px;width:296px;height:200px"><h3>城市與貿易</h3><p>商人階層興起</p></div>
+<div class="box teal c" style="left:1154px;top:260px;width:296px;height:200px"><h3>大國兼併</h3><p>小國與部族消失</p></div>
+<div class="box rust c" style="left:1496px;top:260px;width:296px;height:200px"><h3>舊答案鬆動</h3><p>人們尋找新出路</p></div>
+<div class="box white t" style="left:128px;top:520px;width:528px;height:240px"><h3>對商人</h3><p>有錢，卻在舊階級裡地位不高。不看出身的教法，很吸引他們。</p></div>
+<div class="box white t" style="left:696px;top:520px;width:528px;height:240px"><h3>對武士貴族</h3><p>釋迦族這類小國，夾在大國之間，隨時可能被併吞。無常就在眼前。</p></div>
+<div class="box white t" style="left:1264px;top:520px;width:528px;height:240px"><h3>對一般人</h3><p>離開村落與親族的人變多了。舊的祭祀，回答不了新的不安。</p></div>
+<p class="pin lg" style="left:128px;top:810px;width:1664px;">佛陀出身的釋迦族，相傳就在他晚年被憍薩羅國攻滅。</p>
+<p class="src">因果鏈為概括示意；各地發展速度並不一致。</p>
+<aside>佛陀出現在劇烈變動的時代。鐵器普及，恆河平原被開墾，糧食多了，城市和商業興起，大國開始吞併小國。這對不同的人有不同的意義：商人有錢但地位不高，小國的貴族朝不保夕，離鄉的人失去了原本的依靠。佛陀後來的支持者裡，商人和國王特別多，和這個背景有關。</aside>
+</section>
+<section data-n="6" id="camps" lang="zh-Hant">
+<p class="eye">一　時代</p>
+<h2>當時的兩大陣營</h2>
+<table>
+<tr><th style="width:20%"></th><th style="width:40%">婆羅門傳統</th><th style="width:40%">沙門運動</th></tr>
+<tr><td>誰能解脫？</td><td>主要靠祭司階級引導</td><td>願意離家修行的人都可以嘗試</td></tr>
+<tr><td>靠什麼？</td><td>祭祀、吠陀經典、正確的儀式</td><td>禪修、苦行、思考與辯論</td></tr>
+<tr><td>社會階級</td><td>出身決定位置</td><td>多半不看重出身</td></tr>
+<tr><td>對「我」的看法</td><td>個人的我，與宇宙根本相通</td><td>各派不同：有靈魂、無靈魂都有人主張</td></tr>
+<tr><td>生活方式</td><td>成家、主持祭祀</td><td>出家、乞食、四處遊走</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:730px;width:1664px;height:165px"><p class="lg">佛陀屬於<b>沙門</b>這一邊。「沙門」的意思是努力修行的人。</p><p>他沿用當時共通的詞，例如業、輪迴、解脫，卻常常換上新的意思。</p></div>
+<p class="src">此表為大要；兩邊內部都有許多流派，也彼此影響。</p>
+<aside>當時的宗教大致分成兩邊。一邊是婆羅門傳統，祭司掌握經典和儀式。另一邊是沙門，他們離開家庭，到森林裡自己找答案。佛陀屬於沙門。要特別留意最後一句：業、輪迴、解脫這些詞，不是佛教發明的，是當時大家共用的。佛陀的特色在於換了內容。例如業，原本偏重儀式行為，他說重點是動機。</aside>
+</section>
+<section data-n="7" id="market" lang="zh-Hant">
+<p class="eye">一　時代</p>
+<h2>思想市場裡的六種答案</h2>
+<table>
+<tr><th style="width:22%">誰的主張</th><th style="width:26%">行為有後果嗎？</th><th style="width:30%">死後如何？</th><th style="width:22%">該怎麼做？</th></tr>
+<tr><td>奧義書的智者</td><td>有</td><td>真我不滅，可與宇宙根本合一</td><td>認識真我</td></tr>
+<tr><td>順命派（末伽梨）</td><td>沒有，一切注定</td><td>輪迴到期，自動解脫</td><td>等待</td></tr>
+<tr><td>順世派（阿耆多）</td><td>沒有</td><td>死了就什麼都沒有</td><td>把握眼前</td></tr>
+<tr><td>耆那教（大雄）</td><td>有，而且像塵垢黏住靈魂</td><td>靈魂輪迴，清除後解脫</td><td>嚴格苦行</td></tr>
+<tr><td>懷疑派（散惹耶）</td><td>不下判斷</td><td>不下判斷</td><td>不作主張</td></tr>
+<tr><td><b>佛陀</b></td><td><b>有，關鍵在動機</b></td><td><b>有延續，但沒有不變的靈魂</b></td><td><b>看清苦的條件，走中道</b></td></tr>
+</table>
+<div class="box ochre c" style="left:128px;top:790px;width:1664px;height:110px"><p class="lg">佛陀最獨特的一步：<b>承認行為有後果，同時否認有一個不變的「我」。</b></p></div>
+<p class="src">其他學派的主張多半由佛教經典轉述，未必完全公允。</p>
+<aside>這像一個思想市場，每一家都在回答同樣的問題。有人說一切注定，有人說死了就沒了，有人主張極端苦行，有人什麼都不肯定。看最後一行，佛陀的組合很特別：行為有後果，但是沒有一個不變的靈魂在承受。這在當時很難懂，在今天也不容易懂，後面會用幾頁來說明。</aside>
+</section>
+<section data-n="8" id="life" lang="zh-Hant">
+<p class="eye">二　一生</p>
+<h2>八十年的一生</h2>
+<div class="box mist c tight" style="left:128px;top:330px;width:599px;height:130px"><p class="b">貴族生活</p><p class="sm">29 年</p></div>
+<div class="box rust c tight" style="left:731px;top:330px;width:120px;height:130px"><p class="b">求道</p><p class="sm">6 年</p></div>
+<div class="box teal c tight" style="left:856px;top:330px;width:932px;height:130px"><p class="b">遊走說法</p><p class="sm">45 年</p></div>
+<p class="pin b" style="left:128px;top:275px;width:100px;text-align:left">0 歲</p>
+<p class="pin b" style="left:681px;top:275px;width:100px;text-align:center">29 歲</p>
+<p class="pin b" style="left:806px;top:275px;width:100px;text-align:center">35 歲</p>
+<p class="pin b" style="left:1692px;top:275px;width:100px;text-align:right">80 歲</p>
+<div class="box white t" style="left:128px;top:510px;width:320px;height:270px"><h3>出生</h3><p>藍毗尼，今尼泊爾南部。母親早逝，由姨母撫養。</p></div>
+<div class="box white t" style="left:464px;top:510px;width:320px;height:270px"><h3>離家</h3><p>二十九歲，兒子剛出生不久。</p></div>
+<div class="box white t" style="left:800px;top:510px;width:320px;height:270px"><h3>覺悟</h3><p>三十五歲，在菩提伽耶的樹下。</p></div>
+<div class="box white t" style="left:1136px;top:510px;width:320px;height:270px"><h3>說法</h3><p>第一次在鹿野苑，聽眾是五位舊友。</p></div>
+<div class="box white t" style="left:1472px;top:510px;width:320px;height:270px"><h3>過世</h3><p>八十歲，在拘尸那羅的娑羅樹下。</p></div>
+<p class="pin lg" style="left:128px;top:815px;width:1664px;">他一生超過一半的時間在路上，靠雙腳走遍恆河中游，<b>向各種人說話</b>。</p>
+<p class="src">年齡依傳統說法推算，並非可以精確查證的紀錄。</p>
+<aside>把八十年按比例畫出來，會看到一件有意思的事：我們熟悉的故事，像離開皇宮、菩提樹下覺悟，只占一小段。最長的是右邊這四十五年，他一直走路、乞食、和人談話。對象有國王、商人、農夫、妓女、殺人犯。原始佛教的內容，幾乎都來自這四十五年的對話。</aside>
+</section>
+<section data-n="9" id="gates" lang="zh-Hant">
+<p class="eye">二　一生</p>
+<h2>四門出遊：第一次看見死亡</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:270px"><p class="big">老人</p><p class="b">身體會衰敗</p><p>「我也會這樣嗎？」</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:270px"><p class="big">病人</p><p class="b">健康靠不住</p><p>「身分擋不住它。」</p></div>
+<div class="box white c" style="left:980px;top:250px;width:386px;height:270px"><p class="big">死者</p><p class="b">一切會結束</p><p>「所有人都一樣。」</p></div>
+<div class="box ochre c" style="left:1406px;top:250px;width:386px;height:270px"><p class="big">修行者</p><p class="b">有人在找答案</p><p>「也許有別的活法。」</p></div>
+<p class="pin lg b" style="left:128px;top:560px;width:1664px;">這個故事有幾層？</p>
+<div class="box teal t" style="left:128px;top:620px;width:528px;height:275px"><h3>早期經典</h3><p>佛陀自述：年輕時想到自己也會老、病、死，對青春與健康的驕傲就消失了。</p></div>
+<div class="box mist t" style="left:696px;top:620px;width:528px;height:275px"><h3>後來的佛傳</h3><p>發展成四次出城、四次相遇的完整情節，更容易記住，也更動人。</p></div>
+<div class="box mist t" style="left:1264px;top:620px;width:528px;height:275px"><h3>今天可以這樣讀</h3><p>細節未必是史實，卻說中了一個人<b>第一次意識到死亡</b>的感受。</p></div>
+<p class="src">佛陀自述見巴利《增支部》三集等；四次出遊的情節見於較晚的佛傳。</p>
+<aside>四門出遊大概是最有名的佛陀故事：四次出城，看到老人、病人、死者和修行者。早期經典裡沒有這麼完整的情節，但有一段佛陀的自述，說他年輕時想到自己也會老病死，那種青春的驕傲就消失了。後來的作者把這段內心轉折寫成故事。這是今天會反覆用到的讀法：先分清楚層次，再看它要說什麼。</aside>
+</section>
+<section data-n="10" id="strings" lang="zh-Hant">
+<svg aria-label="三條琴弦：斷掉的、鬆垂的、正在振動的" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="600" y="250" width="20" height="560" rx="6" fill="#1B2E27"/><rect x="1780" y="250" width="12" height="560" rx="6" fill="#1B2E27"/><path d="M620 340 L1130 340 M1240 340 L1780 340" stroke="#A63D2F" stroke-width="6"/><path d="M1130 340 L1165 312 M1240 340 L1205 368" stroke="#A63D2F" stroke-width="6" stroke-linecap="round"/><path d="M620 530 Q1200 640 1780 530" stroke="#8A9C8C" stroke-width="6" fill="none"/><path d="M620 720 L632 720 L643 721 L655 722 L666 723 L678 724 L690 726 L701 727 L713 728 L724 729 L736 730 L748 730 L759 730 L771 729 L782 727 L794 725 L806 722 L817 719 L829 715 L840 712 L852 708 L864 705 L875 702 L887 699 L898 697 L910 696 L922 696 L933 696 L945 698 L956 700 L968 704 L980 708 L991 713 L1003 718 L1014 724 L1026 729 L1038 735 L1049 740 L1061 744 L1072 748 L1084 751 L1096 752 L1107 753 L1119 752 L1130 750 L1142 747 L1154 743 L1165 738 L1177 732 L1188 726 L1200 720 L1212 714 L1223 708 L1235 702 L1246 697 L1258 693 L1270 690 L1281 688 L1293 687 L1304 688 L1316 689 L1328 692 L1339 696 L1351 700 L1362 705 L1374 711 L1386 716 L1397 722 L1409 727 L1420 732 L1432 736 L1444 740 L1455 742 L1467 744 L1478 744 L1490 744 L1502 743 L1513 741 L1525 738 L1536 735 L1548 732 L1560 728 L1571 725 L1583 721 L1594 718 L1606 715 L1618 713 L1629 711 L1641 710 L1652 710 L1664 710 L1676 711 L1687 712 L1699 713 L1710 714 L1722 716 L1734 717 L1745 718 L1757 719 L1768 720 L1780 720" stroke="#2F6B4F" stroke-width="7" fill="none"/></svg>
+<p class="eye">二　一生</p>
+<h2>走不通的路，和中道</h2>
+<p class="pin lg b acc" style="left:128px;top:300px;width:450px;">繃得太緊</p>
+<p class="pin " style="left:128px;top:350px;width:450px;">六年苦行，餓到瀕死，心並沒有因此更清明。</p>
+<p class="pin lg b" style="left:128px;top:482px;width:450px;color:#4A5B50">放得太鬆</p>
+<p class="pin " style="left:128px;top:535px;width:450px;">宮廷享樂，舒服，但問題還在。</p>
+<p class="pin lg b" style="left:128px;top:675px;width:450px;color:#2F6B4F">不緊不鬆</p>
+<p class="pin " style="left:128px;top:725px;width:450px;">中道：身體有力氣，心才清明。</p>
+<p class="pin " style="left:900px;top:395px;width:600px;text-align:center">斷了</p>
+<p class="pin " style="left:900px;top:600px;width:600px;text-align:center">不成聲</p>
+<p class="pin b" style="left:900px;top:775px;width:600px;text-align:center">有和音</p>
+<p class="pin lg" style="left:128px;top:850px;width:1664px;">他也學過當時最高深的禪定，但發現<b>出定之後，苦依然在那裡</b>。</p>
+<p class="src">琴弦之喻：《雜阿含經》254 經、《中阿含經》123 經，佛陀教導弟子二十億耳。</p>
+<aside>離家之後，他先跟兩位名師學禪定，很快學到頂點，但一離開那個狀態，問題還在。接著他苦行六年，差點餓死，也沒有用。最後他放棄極端，吃了東西，重新坐下來。後來他用琴弦的比喻教一位過度用功的弟子：太緊會斷，太鬆彈不出聲，不緊不鬆才有音樂。中道不是各取一半，而是找到真正有效的那個調法。</aside>
+</section>
+<section data-n="11" id="turn" lang="zh-Hant" class="gold">
+<p class="pin sm b" style="left:128px;top:72px;width:900px;">二　一生</p>
+<p class="pin " style="left:128px;top:230px;width:1664px;font-size:44px">大家都在問：</p>
+<p class="pin" style="left:128px;top:300px;width:1664px;font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:76px;font-weight:700;line-height:1.35">怎麼讓「我」得到解脫？</p>
+<p class="pin " style="left:128px;top:500px;width:1664px;font-size:44px">菩提樹下，他改問：</p>
+<p class="pin" style="left:128px;top:570px;width:1664px;font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:92px;font-weight:700;line-height:1.35">苦，是怎麼發生的？</p>
+<p class="pin " style="left:128px;top:780px;width:1500px;font-size:34px">問題從「誰」變成「怎麼發生」。能說清楚怎麼發生，就有機會讓它不再發生。</p>
+<p class="src">這是依《雜阿含經》緣起諸經所作的白話概括，並非經文原句。</p>
+<aside>菩提樹下到底發生了什麼？經典有不同的描述，但共同點很清楚：他換了一個問題。當時各家都在問，怎麼讓我得到解脫，前提是有一個我。他改問：苦是怎麼發生的？有什麼條件，它才會出現？這個轉換很大，問題從「誰」變成「怎麼發生」。接下來所有的教法，四聖諦、緣起、無我，都是從這個問題長出來的。這裡可以停一下。</aside>
+</section>
+<section data-n="12" id="map" lang="zh-Hant">
+<svg aria-label="恆河中游地圖，標示四大聖地與三座城市" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="240" width="1000" height="665" rx="10" fill="#E1EADB"/><path d="M128 690 L250 706 L366 747 L434 737 L525 679 L590 681 L707 648 L778 674 L993 715 L1095 738 L1128 742" fill="none" stroke="#7FAFC4" stroke-width="16" stroke-linejoin="round"/><circle cx="476" cy="339" r="22" fill="#A63D2F"/><circle cx="753" cy="837" r="22" fill="#A63D2F"/><circle cx="434" cy="715" r="22" fill="#A63D2F"/><circle cx="575" cy="470" r="22" fill="#A63D2F"/><circle cx="277" cy="330" r="9" fill="#1B2E27"/><circle cx="823" cy="778" r="9" fill="#1B2E27"/><circle cx="776" cy="605" r="9" fill="#1B2E27"/></svg>
+<p class="eye">二　一生</p>
+<h2>恆河中游：他走過的地方</h2>
+<p class="pin b" style="left:960px;top:748px;width:150px;color:#2B6480">恆河</p>
+<p class="pin b" style="left:456px;top:316px;width:40px;text-align:center;color:#FFF6EF;font-size:28px">1</p>
+<p class="pin b" style="left:504px;top:315px;width:200px;text-align:left">藍毗尼</p>
+<p class="pin b" style="left:733px;top:814px;width:40px;text-align:center;color:#FFF6EF;font-size:28px">2</p>
+<p class="pin b" style="left:525px;top:813px;width:200px;text-align:right">菩提伽耶</p>
+<p class="pin b" style="left:414px;top:692px;width:40px;text-align:center;color:#FFF6EF;font-size:28px">3</p>
+<p class="pin b" style="left:206px;top:657px;width:200px;text-align:right">鹿野苑</p>
+<p class="pin b" style="left:555px;top:447px;width:40px;text-align:center;color:#FFF6EF;font-size:28px">4</p>
+<p class="pin b" style="left:603px;top:446px;width:200px;text-align:left">拘尸那羅</p>
+<p class="pin " style="left:293px;top:306px;width:200px;text-align:left">舍衛城</p>
+<p class="pin " style="left:841px;top:754px;width:200px;text-align:left">王舍城</p>
+<p class="pin " style="left:794px;top:581px;width:200px;text-align:left">毘舍離</p>
+<div class="box white tight" style="left:1168px;top:240px;width:624px;height:110px"><div style="padding-left:18px"><p class="lg b">1　藍毗尼：出生</p><p>今尼泊爾南部</p></div></div>
+<div class="box white tight" style="left:1168px;top:364px;width:624px;height:110px"><div style="padding-left:18px"><p class="lg b">2　菩提伽耶：覺悟</p><p>今印度比哈爾邦</p></div></div>
+<div class="box white tight" style="left:1168px;top:488px;width:624px;height:110px"><div style="padding-left:18px"><p class="lg b">3　鹿野苑：第一次說法</p><p>靠近今瓦拉納西</p></div></div>
+<div class="box white tight" style="left:1168px;top:612px;width:624px;height:110px"><div style="padding-left:18px"><p class="lg b">4　拘尸那羅：過世</p><p>一個偏遠的小城</p></div></div>
+<div class="box teal" style="left:1168px;top:740px;width:624px;height:165px"><p>覺悟後，他走了兩百多公里，去找當初離開他的<b>五位同伴</b>。僧團從這五個人開始。</p></div>
+<p class="src">依經緯度標示的示意圖；恆河河道為簡化畫法。</p>
+<aside>這是佛陀活動的範圍，大約是恆河中游一帶。紅色的四個點，是後來佛教徒的四大聖地。覺悟之後，他沒有留在原地，而是走了兩百多公里，到鹿野苑去找以前一起苦行的五個同伴。那五個人原本因為他放棄苦行而看不起他，後來成了最早的弟子。黑點是他常住的城市，舍衛城和王舍城，都是當時的政治和商業中心。</aside>
+</section>
+<section data-n="13" id="doctor" lang="zh-Hant">
+<p class="eye">三　教法</p>
+<h2>四聖諦：像醫生一樣看苦</h2>
+<table>
+<tr><th style="width:22%">醫生問的</th><th style="width:18%">佛陀的說法</th><th style="width:36%">白話</th><th style="width:24%">我們要做的事</th></tr>
+<tr><td>得了什麼病？</td><td><b>苦</b></td><td>生活裡有揮之不去的不圓滿</td><td>看懂它</td></tr>
+<tr><td>病因是什麼？</td><td><b>集</b></td><td>渴望與抓取，讓苦不斷生起</td><td>放開它</td></tr>
+<tr><td>治得好嗎？</td><td><b>滅</b></td><td>條件消失，苦就停止</td><td>親自體驗它</td></tr>
+<tr><td>怎麼治療？</td><td><b>道</b></td><td>八個方面的生活訓練</td><td>練習它</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:700px;width:1664px;height:190px"><p class="lg">四聖諦是<b>四件要做的事</b>，不只是四個要相信的觀點。</p><p>佛陀說，自己是把這四件事都做完了，才說自己覺悟了。</p></div>
+<p class="src">《雜阿含經》389 經（大醫王）、379 經（初轉法輪：當知、當斷、當證、當修）。</p>
+<aside>這是整場的骨架。佛陀常自比醫生，而四聖諦的順序正好是看病的順序：症狀、病因、能不能好、怎麼治。最容易忽略的是最右邊那一欄：每一諦都配一個動作。苦要看懂，原因要放開，止息要親自體驗，方法要練習。只聽懂而不去做，就像把藥單背起來卻不吃藥。</aside>
+</section>
+<section data-n="14" id="dukkha" lang="zh-Hant">
+<svg aria-label="冰山圖：水面上是痛，水面下是會變與靠不住" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M128 440 L1010 440" stroke="#7FAFC4" stroke-width="6"/><path d="M480 440 L570 262 L640 330 L700 440 Z" fill="#FBFCFA" stroke="#8A9C8C" stroke-width="4"/><path d="M400 440 L780 440 L900 650 L310 650 Z" fill="#C6DCE2"/><path d="M310 650 L900 650 L800 850 L600 900 L390 840 Z" fill="#8FB6C2"/></svg>
+<p class="eye">三　教法</p>
+<h2>「苦」比痛更寬</h2>
+<p class="pin b" style="left:470px;top:378px;width:240px;text-align:center">痛</p>
+<p class="pin lg b" style="left:400px;top:520px;width:400px;text-align:center">會變</p>
+<p class="pin lg b" style="left:400px;top:730px;width:400px;text-align:center">靠不住</p>
+<div class="box white" style="left:1050px;top:250px;width:742px;height:190px"><h3>看得見的苦</h3><p>生病、受傷、失去、吵架。大家都同意這是苦。</p></div>
+<div class="box mist" style="left:1050px;top:462px;width:742px;height:190px"><h3>藏在快樂裡的苦</h3><p>快樂的事會變。越喜歡，越怕失去。</p></div>
+<div class="box mist" style="left:1050px;top:674px;width:742px;height:190px"><h3>最底層的不安</h3><p>身心靠無數條件撐著，沒有一刻完全由我們作主。</p></div>
+<p class="src">傳統稱為苦苦、壞苦、行苦。冰山是本簡報的比喻。</p>
+<aside>「苦」是翻譯，原文 dukkha 的範圍比疼痛寬得多，比較接近不圓滿、不穩當。它像冰山，露出水面的是疼痛和失去。水面下還有兩層：快樂本身會變；更深的是，我們的身心依靠無數條件，沒有一刻完全受控制。所以佛陀並沒有說人生只有痛苦。他承認有快樂，只是指出快樂靠不住。</aside>
+</section>
+<section data-n="15" id="arrows" lang="zh-Hant">
+<svg aria-label="兩列流程：上列有第二枝箭，下列沒有" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="arrows-1B2E27" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1B2E27" stroke="none"/></marker><marker id="arrows-8A9C8C" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A9C8C" stroke="none"/></marker><marker id="arrows-A63D2F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A63D2F" stroke="none"/></marker></defs><path d="M514 395 L610 395" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#arrows-1B2E27)"/><path d="M1066 395 L1162 395" fill="none" stroke="#A63D2F" stroke-width="6" marker-end="url(#arrows-A63D2F)"/><path d="M514 725 L610 725" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#arrows-1B2E27)"/><path d="M1066 725 L1162 725" fill="none" stroke="#8A9C8C" stroke-width="6" stroke-dasharray="14 12" marker-end="url(#arrows-8A9C8C)"/></svg>
+<p class="eye">三　教法</p>
+<h2>兩枝箭</h2>
+<p class="pin b acc" style="left:128px;top:240px;width:300px;">沒受過訓練的人</p>
+<p class="pin b" style="left:128px;top:570px;width:300px;color:#2F6B4F">受過訓練的人</p>
+<div class="box white c" style="left:128px;top:290px;width:380px;height:210px"><h3>事情發生</h3><p>扭傷、牙痛、生病</p></div>
+<div class="box ochre c" style="left:620px;top:290px;width:440px;height:210px"><h3>第一枝箭</h3><p>身體上的痛，躲不掉</p></div>
+<div class="box rust c" style="left:1172px;top:290px;width:620px;height:210px"><h3>第二枝箭</h3><p>「為什麼是我？」生氣、害怕、反覆回想</p></div>
+<div class="box white c" style="left:128px;top:620px;width:380px;height:210px"><h3>事情發生</h3><p>扭傷、牙痛、生病</p></div>
+<div class="box ochre c" style="left:620px;top:620px;width:440px;height:210px"><h3>第一枝箭</h3><p>身體上的痛，躲不掉</p></div>
+<div class="box ghost c" style="left:1172px;top:620px;width:620px;height:210px"><h3>沒有第二枝箭</h3><p>知道痛，心沒有再射出第二箭</p></div>
+<p class="pin lg" style="left:128px;top:855px;width:1664px;">佛陀沒有答應拿走第一枝箭。他處理的是<b>第二枝</b>。</p>
+<p class="src">《雜阿含經》470 經：「譬如士夫被一毒箭，不被第二毒箭。」</p>
+<aside>這可能是原始佛教最實用的一個比喻。有人問佛陀：一般人會痛，修行人也會痛，差別在哪裡？他說，一般人像中了兩枝箭：第一枝是身體的痛，第二枝是心裡的憤怒、恐懼、反覆回想。修行人只中第一枝。請大家回想最近一件不舒服的事，其中有多少是第一枝箭，又有多少是第二枝？</aside>
+</section>
+<section data-n="16" id="craving" lang="zh-Hant">
+<svg aria-label="渴望的循環圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="craving-A63D2F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A63D2F" stroke="none"/></marker></defs><path d="M699 381 A263 235 0 0 1 810 507" fill="none" stroke="#A63D2F" stroke-width="6" marker-end="url(#craving-A63D2F)"/><path d="M810 653 A263 235 0 0 1 699 779" fill="none" stroke="#A63D2F" stroke-width="6" marker-end="url(#craving-A63D2F)"/><path d="M421 779 A263 235 0 0 1 310 653" fill="none" stroke="#A63D2F" stroke-width="6" marker-end="url(#craving-A63D2F)"/><path d="M310 507 A263 235 0 0 1 421 381" fill="none" stroke="#A63D2F" stroke-width="6" marker-end="url(#craving-A63D2F)"/></svg>
+<p class="eye">三　教法</p>
+<h2>苦的原因：停不下來的渴望</h2>
+<div class="box rust c" style="left:435px;top:297px;width:250px;height:96px"><p class="b">想要</p></div>
+<div class="box white c" style="left:698px;top:532px;width:250px;height:96px"><p class="b">得到</p></div>
+<div class="box white c" style="left:435px;top:767px;width:250px;height:96px"><p class="b">滿足消退</p></div>
+<div class="box white c" style="left:171px;top:532px;width:250px;height:96px"><p class="b">覺得還不夠</p></div>
+<p class="pin lg b" style="left:410px;top:555px;width:300px;text-align:center">停不下來</p>
+<p class="pin lg b" style="left:1040px;top:250px;width:752px;">渴望有三種方向</p>
+<div class="box white" style="left:1040px;top:315px;width:752px;height:132px"><p class="b">想要更多</p><p>美食、掌聲、新東西、被喜歡的感覺。</p></div>
+<div class="box white" style="left:1040px;top:465px;width:752px;height:132px"><p class="b">想要一直是某個樣子</p><p>永遠年輕、永遠被需要、永遠是對的。</p></div>
+<div class="box white" style="left:1040px;top:615px;width:752px;height:132px"><p class="b">想要它消失</p><p>討厭的人、難受的情緒，甚至自己。</p></div>
+<div class="box mist" style="left:1040px;top:780px;width:752px;height:120px"><p>想喝水、想學習不是問題。問題在<b>非要不可</b>。</p></div>
+<p class="src">傳統稱為欲愛、有愛、無有愛。循環圖為本簡報的整理。</p>
+<aside>第二諦說，苦的原因是渴望。原文的意思是口渴，那種喝了又渴的感覺。左邊的循環大家都很熟悉：想要、得到、滿足消退、覺得不夠，然後再想要。右邊是三個方向，第三種常被忽略：想要某個東西消失，也是渴望。最後要澄清：佛陀並不反對一切願望。想學習、想幫助人都很好，關鍵在於有沒有「非要不可」。</aside>
+</section>
+<section data-n="17" id="reeds" lang="zh-Hant">
+<svg aria-label="三束蘆葦互相倚靠而站立" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M180 850 L820 850" stroke="#8A9C8C" stroke-width="6"/><path d="M250 850 L520 330 M750 850 L480 330 M500 850 L500 310" stroke="#2F6B4F" stroke-width="22" stroke-linecap="round"/><path d="M455 420 Q500 450 545 420" stroke="#E5A834" stroke-width="12" fill="none"/></svg>
+<p class="eye">三　教法</p>
+<h2>緣起：三束蘆葦</h2>
+<div class="box deepb c" style="left:900px;top:250px;width:892px;height:250px"><p class="big" style="font-size:48px">此有故彼有，此生故彼生</p><p class="big" style="font-size:48px">此無故彼無，此滅故彼滅</p></div>
+<p class="pin " style="left:900px;top:530px;width:892px;font-size:34px">有這個條件，才有那個結果；條件沒了，結果也沒了。</p>
+<div class="box white t" style="left:900px;top:670px;width:430px;height:220px"><h3>這表示</h3><p>沒有一件事獨自存在，也沒有一件事毫無原因。</p></div>
+<div class="box ochre t" style="left:1362px;top:670px;width:430px;height:220px"><h3>好消息是</h3><p>苦也靠條件。改變條件，苦就可以停。</p></div>
+<p class="src">引文：《雜阿含經》262 經等；三蘆之喻：《雜阿含經》288 經。</p>
+<aside>這是佛陀最核心的發現，叫做緣起。經典用蘆葦來說明：三束蘆葦互相靠著，所以站得住，抽掉一束，其他的也站不住。世界上的事都是這樣，靠彼此成為條件。這聽起來平常，但帶來很大的希望：如果苦是命中注定，或者是神的安排，我們就沒有辦法。如果苦是條件造成的，就可以從條件下手。</aside>
+</section>
+<section data-n="18" id="twelve" lang="zh-Hant">
+<svg aria-label="十二因緣排成一圈" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><ellipse cx="690" cy="575" rx="440" ry="275" fill="none" stroke="#C3CFBD" stroke-width="6"/></svg>
+<p class="eye">三　教法</p>
+<h2>十二因緣：苦的完整流程</h2>
+<div class="box teal c tight" style="left:593px;top:257px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">1 無明</p><p class="sm" style="line-height:1.3">看不清</p></div>
+<div class="box teal c tight" style="left:813px;top:293px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">2 行</p><p class="sm" style="line-height:1.3">慣性</p></div>
+<div class="box teal c tight" style="left:974px;top:394px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">3 識</p><p class="sm" style="line-height:1.3">覺知</p></div>
+<div class="box teal c tight" style="left:1033px;top:532px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">4 名色</p><p class="sm" style="line-height:1.3">心與身</p></div>
+<div class="box teal c tight" style="left:974px;top:669px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">5 六入</p><p class="sm" style="line-height:1.3">六種感官</p></div>
+<div class="box teal c tight" style="left:813px;top:770px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">6 觸</p><p class="sm" style="line-height:1.3">接觸</p></div>
+<div class="box rust c tight" style="left:593px;top:807px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">7 受</p><p class="sm" style="line-height:1.3">感覺</p></div>
+<div class="box rust c tight" style="left:373px;top:770px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">8 愛</p><p class="sm" style="line-height:1.3">渴望</p></div>
+<div class="box ochre c tight" style="left:211px;top:669px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">9 取</p><p class="sm" style="line-height:1.3">抓住</p></div>
+<div class="box ochre c tight" style="left:153px;top:532px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">10 有</p><p class="sm" style="line-height:1.3">成形</p></div>
+<div class="box ochre c tight" style="left:211px;top:394px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">11 生</p><p class="sm" style="line-height:1.3">出生</p></div>
+<div class="box ochre c tight" style="left:372px;top:293px;width:194px;height:86px"><p class="b" style="font-size:28px;line-height:1.3">12 老死</p><p class="sm" style="line-height:1.3">衰亡</p></div>
+<p class="pin lg b" style="left:470px;top:515px;width:440px;text-align:center">一環推著一環</p>
+<p class="pin " style="left:470px;top:570px;width:440px;text-align:center">順時針讀</p>
+<div class="box white t" style="left:1270px;top:250px;width:522px;height:200px"><h3>往前推</h3><p>看不清，於是有慣性，最後走到老死與憂苦。</p></div>
+<div class="box white t" style="left:1270px;top:470px;width:522px;height:200px"><h3>往回拆</h3><p>看清楚了，後面的環節就一個一個停下來。</p></div>
+<div class="box mist t" style="left:1270px;top:690px;width:522px;height:210px"><h3>有兩種讀法</h3><p>橫跨過去、現在、未來三世；或發生在當下的一念之間。</p></div>
+<p class="src">《雜阿含經》298 經等。早期經典裡也有較短的五支、十支等版本。</p>
+<aside>把緣起用在人生上，就是十二因緣。不必背下來，看懂它在說什麼就好：因為看不清，帶著慣性去認識世界，接觸產生感覺，感覺引發渴望，渴望變成抓取，最後走到生老病死。傳統多半把它理解成橫跨三世，也有人用它觀察當下的心，兩種讀法都有依據。請注意紅色的兩格，受和愛，下一頁會放大來看。</aside>
+</section>
+<section data-n="19" id="gap" lang="zh-Hant">
+<svg aria-label="五個環節，第二與第三之間有縫隙" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="gap-1B2E27" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1B2E27" stroke="none"/></marker><marker id="gap-E5A834" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E5A834" stroke="none"/></marker></defs><path d="M400 435 L434 435" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#gap-1B2E27)"/><path d="M1172 435 L1206 435" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#gap-1B2E27)"/><path d="M1484 435 L1518 435" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#gap-1B2E27)"/><path d="M804 270 L804 600" stroke="#E5A834" stroke-width="10" stroke-dasharray="18 14"/><path d="M804 700 L804 615" fill="none" stroke="#E5A834" stroke-width="8" marker-end="url(#gap-E5A834)"/></svg>
+<p class="eye">三　教法</p>
+<h2>感覺與渴望之間，有一個縫隙</h2>
+<div class="box teal c" style="left:128px;top:330px;width:268px;height:210px"><h3>接觸</h3><p>收到一則訊息</p></div>
+<div class="box teal c" style="left:440px;top:330px;width:268px;height:210px"><h3>感覺</h3><p>不舒服</p></div>
+<div class="box rust c" style="left:900px;top:330px;width:268px;height:210px"><h3>渴望</h3><p>想立刻回嗆</p></div>
+<div class="box rust c" style="left:1212px;top:330px;width:268px;height:210px"><h3>抓住</h3><p>「他瞧不起我」</p></div>
+<div class="box rust c" style="left:1524px;top:330px;width:268px;height:210px"><h3>成形</h3><p>又吵了一次</p></div>
+<p class="pin b acc" style="left:664px;top:215px;width:280px;text-align:center">縫隙在這裡</p>
+<div class="box ochre" style="left:128px;top:710px;width:810px;height:185px"><h3>在這裡停一下</h3><p>「有一個不舒服的感覺。」只是知道，先不跟著走。</p></div>
+<div class="box white" style="left:982px;top:710px;width:810px;height:185px"><h3>為什麼是這裡？</h3><p>感覺會自動出現，擋不住；之後的反應可以練習。</p></div>
+<p class="src">訊息的例子為本簡報自擬；「受滅則愛滅」見《雜阿含經》218 經等。</p>
+<aside>這是十二因緣最能派上用場的地方。收到一則讓人不舒服的訊息，不舒服的感覺會自動出現，這擋不住。但從不舒服到想回嗆，中間有一個很短的縫隙。平常它短到看不見，兩者像黏在一起。練習的作用，就是讓我們看見這個縫隙。看見了，後面的環節就不一定會發生。這也就是沒有射出第二枝箭。</aside>
+</section>
+<section data-n="20" id="heaps" lang="zh-Hant">
+<p class="eye">三　教法</p>
+<h2>五蘊：「我」由什麼組成？</h2>
+<table>
+<tr><th style="width:16%">五蘊</th><th style="width:36%">白話</th><th style="width:48%">聽到一句批評時</th></tr>
+<tr><td><b>色</b></td><td>身體與物質</td><td>耳朵接收聲音，臉發熱</td></tr>
+<tr><td><b>受</b></td><td>舒服、不舒服、都不是</td><td>不舒服</td></tr>
+<tr><td><b>想</b></td><td>辨認、貼標籤</td><td>「他在批評我」</td></tr>
+<tr><td><b>行</b></td><td>意志與反應</td><td>想反駁，準備開口</td></tr>
+<tr><td><b>識</b></td><td>覺知</td><td>知道這一切正在發生</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:740px;width:1664px;height:160px"><p class="lg">五項都在變，也沒有一項能完全聽我指揮。那麼，<b>「我」在哪裡？</b></p></div>
+<p class="src">五蘊的漢譯舊稱為「五陰」。生活例子為本簡報自擬。</p>
+<aside>接下來是最深、也最容易誤會的部分。佛陀把一個人拆成五組東西，叫做五蘊，蘊就是一堆、一組的意思。請看右欄：聽到一句批評，短短一秒裡五組東西都動了起來。我們通常會說「我很生氣」，但仔細看，有身體反應、有感覺、有標籤、有衝動、有覺知，卻找不到另外一個叫做「我」的東西在背後操控。</aside>
+</section>
+<section data-n="21" id="chariot" lang="zh-Hant">
+<svg aria-label="左邊是完整的車，右邊是拆開的輪、軸、車廂與轅" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="chariot-1B2E27" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1B2E27" stroke="none"/></marker></defs><circle cx="340" cy="470" r="95" fill="none" stroke="#2F6B4F" stroke-width="14"/><circle cx="340" cy="470" r="16" fill="#2F6B4F"/><path d="M340 470 L435 470" stroke="#2F6B4F" stroke-width="7"/><path d="M340 470 L407 537" stroke="#2F6B4F" stroke-width="7"/><path d="M340 470 L340 565" stroke="#2F6B4F" stroke-width="7"/><path d="M340 470 L273 537" stroke="#2F6B4F" stroke-width="7"/><path d="M340 470 L245 470" stroke="#2F6B4F" stroke-width="7"/><path d="M340 470 L273 403" stroke="#2F6B4F" stroke-width="7"/><path d="M340 470 L340 375" stroke="#2F6B4F" stroke-width="7"/><path d="M340 470 L407 403" stroke="#2F6B4F" stroke-width="7"/><path d="M220 370 L480 370 L450 270 L250 270 Z" fill="#E5A834"/><path d="M480 380 L700 420" stroke="#1B2E27" stroke-width="12" stroke-linecap="round"/><circle cx="1010" cy="460" r="80" fill="none" stroke="#2F6B4F" stroke-width="14"/><circle cx="1010" cy="460" r="16" fill="#2F6B4F"/><path d="M1010 460 L1090 460" stroke="#2F6B4F" stroke-width="7"/><path d="M1010 460 L1067 517" stroke="#2F6B4F" stroke-width="7"/><path d="M1010 460 L1010 540" stroke="#2F6B4F" stroke-width="7"/><path d="M1010 460 L953 517" stroke="#2F6B4F" stroke-width="7"/><path d="M1010 460 L930 460" stroke="#2F6B4F" stroke-width="7"/><path d="M1010 460 L953 403" stroke="#2F6B4F" stroke-width="7"/><path d="M1010 460 L1010 380" stroke="#2F6B4F" stroke-width="7"/><path d="M1010 460 L1067 403" stroke="#2F6B4F" stroke-width="7"/><path d="M1150 460 L1330 460" stroke="#1B2E27" stroke-width="12" stroke-linecap="round"/><path d="M1390 500 L1560 500 L1540 420 L1410 420 Z" fill="#E5A834"/><path d="M1620 430 L1780 490" stroke="#1B2E27" stroke-width="12" stroke-linecap="round"/><path d="M740 440 L870 440" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#chariot-1B2E27)"/></svg>
+<p class="eye">三　教法</p>
+<h2>無我：像一輛車</h2>
+<p class="pin b" style="left:128px;top:575px;width:640px;text-align:center">合起來，叫做「車」</p>
+<p class="pin b" style="left:900px;top:575px;width:892px;text-align:center">拆開來，哪一件是「車」？</p>
+<div class="box rust t" style="left:128px;top:645px;width:528px;height:250px"><h3>他否定的</h3><p>一個永遠不變、獨立存在、能完全作主的「我」。</p></div>
+<div class="box teal t" style="left:696px;top:645px;width:528px;height:250px"><h3>他沒有否定的</h3><p>平常說的你、我；人格、記憶，以及要負的責任。</p></div>
+<div class="box white t" style="left:1264px;top:645px;width:528px;height:250px"><h3>推論的步驟</h3><p>會變的，靠不住；靠不住的，不該抓著說「這是我」。</p></div>
+<p class="src">《雜阿含經》1202 經尸羅比丘尼偈：「如和合眾材，世名之為車。」推論步驟見 9 經。</p>
+<aside>一位比丘尼用車子來解釋無我。輪子、車軸、車廂合起來叫做車，拆開來，沒有一件是車。車是方便的稱呼，人也一樣。請特別注意中間那格：無我不是說你不存在，也不是說不必負責。它否定的是一個永遠不變、能完全作主的核心。放下這個假設，很多緊抓著的東西就可以鬆手，例如「我就是這種人」。</aside>
+</section>
+<section data-n="22" id="chain" lang="zh-Hant">
+<svg aria-label="四根蠟燭依序點燃" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="chain-A63D2F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A63D2F" stroke="none"/></marker></defs><rect x="276" y="450" width="48" height="70" rx="6" fill="#FBFCFA" stroke="#8A9C8C" stroke-width="4"/><path d="M300 364 C334 410 324 440 300 442 C276 440 266 410 300 364 Z" fill="#E5A834"/><rect x="696" y="390" width="48" height="130" rx="6" fill="#FBFCFA" stroke="#8A9C8C" stroke-width="4"/><path d="M720 304 C754 350 744 380 720 382 C696 380 686 350 720 304 Z" fill="#E5A834"/><rect x="1116" y="350" width="48" height="170" rx="6" fill="#FBFCFA" stroke="#8A9C8C" stroke-width="4"/><path d="M1140 264 C1174 310 1164 340 1140 342 C1116 340 1106 310 1140 264 Z" fill="#E5A834"/><rect x="1536" y="330" width="48" height="190" rx="6" fill="#FBFCFA" stroke="#8A9C8C" stroke-width="4"/><path d="M1560 244 C1594 290 1584 320 1560 322 C1536 320 1526 290 1560 244 Z" fill="#E5A834"/><path d="M360 440 L650 440" fill="none" stroke="#A63D2F" stroke-width="6" marker-end="url(#chain-A63D2F)"/><path d="M780 440 L1070 440" fill="none" stroke="#A63D2F" stroke-width="6" marker-end="url(#chain-A63D2F)"/><path d="M1200 440 L1490 440" fill="none" stroke="#A63D2F" stroke-width="6" marker-end="url(#chain-A63D2F)"/></svg>
+<p class="eye">三　教法</p>
+<h2>沒有「我」，那誰在輪迴？</h2>
+<p class="pin lg" style="left:128px;top:540px;width:1664px;text-align:center">一根蠟燭點燃下一根。火<b>不是同一團</b>，也<b>不是毫無關係</b>。</p>
+<div class="box ghost" style="left:128px;top:625px;width:528px;height:180px"><h3>同一個我，搬到下一世</h3><p>有不變的靈魂。佛陀不同意。</p></div>
+<div class="box ghost" style="left:696px;top:625px;width:528px;height:180px"><h3>死了就完全沒有</h3><p>行為不留後果。佛陀也不同意。</p></div>
+<div class="box teal" style="left:1264px;top:625px;width:528px;height:180px"><h3>條件的延續</h3><p>沒有搬家的人，但影響會傳下去。</p></div>
+<p class="pin " style="left:128px;top:838px;width:1664px;">「業」指有意的行為，重點在<b>動機</b>。它是影響後果的條件之一，並不是命中注定。</p>
+<p class="src">傳火之喻出自較晚的《彌蘭王問經》；離二邊說中道見《雜阿含經》300 經。</p>
+<aside>這是大家一定會問的問題，兩千年來佛教內部也一直在討論。常用的比喻是傳火：第一根蠟燭點燃第二根，火不是同一團，但也不能說沒有關係。佛陀避開兩端：一端是有個不變的靈魂搬家，一端是死了就一了百了。他說的是條件的延續。如果您對來世存疑，可以先觀察這一生：十年前的您和現在的您，不也是這樣嗎？</aside>
+</section>
+<section data-n="23" id="fires" lang="zh-Hant">
+<svg aria-label="三把火熄滅成輕煙" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="fires-1B2E27" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1B2E27" stroke="none"/></marker></defs><g transform="translate(240 400) scale(1.25)"><path d="M0 -120 C60 -50 70 20 0 50 C-70 20 -60 -50 0 -120 Z" fill="#A63D2F"/><path d="M0 -50 C28 -14 30 20 0 40 C-30 20 -28 -14 0 -50 Z" fill="#E5A834"/></g><g transform="translate(460 400) scale(1.25)"><path d="M0 -120 C60 -50 70 20 0 50 C-70 20 -60 -50 0 -120 Z" fill="#A63D2F"/><path d="M0 -50 C28 -14 30 20 0 40 C-30 20 -28 -14 0 -50 Z" fill="#E5A834"/></g><g transform="translate(680 400) scale(1.25)"><path d="M0 -120 C60 -50 70 20 0 50 C-70 20 -60 -50 0 -120 Z" fill="#A63D2F"/><path d="M0 -50 C28 -14 30 20 0 40 C-30 20 -28 -14 0 -50 Z" fill="#E5A834"/></g><path d="M800 400 L950 400" fill="none" stroke="#1B2E27" stroke-width="7" marker-end="url(#fires-1B2E27)"/><path d="M1070 460 C1030 420 1110 380 1070 330 C1040 300 1090 280 1070 255" stroke="#8A9C8C" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M1290 460 C1250 420 1330 380 1290 330 C1260 300 1310 280 1290 255" stroke="#8A9C8C" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M1510 460 C1470 420 1550 380 1510 330 C1480 300 1530 280 1510 255" stroke="#8A9C8C" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+<p class="eye">三　教法</p>
+<h2>涅槃：火熄了</h2>
+<p class="pin lg b" style="left:140px;top:480px;width:200px;text-align:center">貪</p>
+<p class="pin lg b" style="left:360px;top:480px;width:200px;text-align:center">瞋</p>
+<p class="pin lg b" style="left:580px;top:480px;width:200px;text-align:center">癡</p>
+<p class="pin lg b" style="left:970px;top:480px;width:640px;text-align:center">火熄了，清涼</p>
+<div class="box deepb c" style="left:128px;top:560px;width:1664px;height:96px"><p class="lg">「貪欲永盡，瞋恚永盡，愚癡永盡……是名涅槃。」</p></div>
+<div class="box white t" style="left:128px;top:680px;width:815px;height:215px"><h3>不是</h3><p>不是死亡，不是某個天國，也不是什麼感覺都沒有。佛陀三十五歲證得涅槃，之後又活了四十五年。</p></div>
+<div class="box teal t" style="left:977px;top:680px;width:815px;height:215px"><h3>是</h3><p>不再被貪、瞋、癡推著走。照樣走路、吃飯、會背痛，只是沒有第二枝箭。</p></div>
+<p class="src">《雜阿含經》490 經，舍利弗答閻浮車。早期經典也記載佛陀晚年背痛。</p>
+<aside>涅槃大概是被誤會最多的詞，日常用語常拿來指死亡。原文的意思是熄滅，熄的是三把火：貪、瞋、癡，也就是想抓住、想推開、看不清。經典裡的定義非常直接，就是這三樣完全止息。佛陀三十五歲就到達這個狀態，之後還工作了四十五年。至於覺悟者死後如何，他認為這個問題問錯了方向，後面會談到。</aside>
+</section>
+<section data-n="24" id="wheel" lang="zh-Hant">
+<svg aria-label="八正道的輪子，分三種顏色" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="500" cy="575" r="325" fill="#FBFCFA" stroke="#1B2E27" stroke-width="10"/><path d="M500.0 465.0 L500.0 257.0 A318 318 0 0 1 724.9 350.1 L577.8 497.2 A110 110 0 0 0 500.0 465.0 Z" fill="#E5A834" stroke="#F5F6EF" stroke-width="6"/><path d="M577.8 497.2 L724.9 350.1 A318 318 0 0 1 818.0 575.0 L610.0 575.0 A110 110 0 0 0 577.8 497.2 Z" fill="#E5A834" stroke="#F5F6EF" stroke-width="6"/><path d="M610.0 575.0 L818.0 575.0 A318 318 0 0 1 724.9 799.9 L577.8 652.8 A110 110 0 0 0 610.0 575.0 Z" fill="#2F6B4F" stroke="#F5F6EF" stroke-width="6"/><path d="M577.8 652.8 L724.9 799.9 A318 318 0 0 1 500.0 893.0 L500.0 685.0 A110 110 0 0 0 577.8 652.8 Z" fill="#2F6B4F" stroke="#F5F6EF" stroke-width="6"/><path d="M500.0 685.0 L500.0 893.0 A318 318 0 0 1 275.1 799.9 L422.2 652.8 A110 110 0 0 0 500.0 685.0 Z" fill="#2F6B4F" stroke="#F5F6EF" stroke-width="6"/><path d="M422.2 652.8 L275.1 799.9 A318 318 0 0 1 182.0 575.0 L390.0 575.0 A110 110 0 0 0 422.2 652.8 Z" fill="#A63D2F" stroke="#F5F6EF" stroke-width="6"/><path d="M390.0 575.0 L182.0 575.0 A318 318 0 0 1 275.1 350.1 L422.2 497.2 A110 110 0 0 0 390.0 575.0 Z" fill="#A63D2F" stroke="#F5F6EF" stroke-width="6"/><path d="M422.2 497.2 L275.1 350.1 A318 318 0 0 1 500.0 257.0 L500.0 465.0 A110 110 0 0 0 422.2 497.2 Z" fill="#A63D2F" stroke="#F5F6EF" stroke-width="6"/></svg>
+<p class="eye">三　教法</p>
+<h2>八正道：治療的方法</h2>
+<p class="pin b" style="left:504px;top:343px;width:160px;text-align:center;font-size:32px;color:#1B2E27">正見</p>
+<p class="pin b" style="left:625px;top:464px;width:160px;text-align:center;font-size:32px;color:#1B2E27">正思惟</p>
+<p class="pin b" style="left:625px;top:633px;width:160px;text-align:center;font-size:32px;color:#FFFFFF">正語</p>
+<p class="pin b" style="left:504px;top:754px;width:160px;text-align:center;font-size:32px;color:#FFFFFF">正業</p>
+<p class="pin b" style="left:335px;top:754px;width:160px;text-align:center;font-size:32px;color:#FFFFFF">正命</p>
+<p class="pin b" style="left:214px;top:633px;width:160px;text-align:center;font-size:32px;color:#FFFFFF">正精進</p>
+<p class="pin b" style="left:214px;top:464px;width:160px;text-align:center;font-size:32px;color:#FFFFFF">正念</p>
+<p class="pin b" style="left:335px;top:343px;width:160px;text-align:center;font-size:32px;color:#FFFFFF">正定</p>
+<p class="pin lg b" style="left:400px;top:548px;width:200px;text-align:center">中道</p>
+<div class="box ochre" style="left:920px;top:250px;width:872px;height:150px"><h3>智慧：看清楚</h3><p>正見、正思惟。先弄懂苦怎麼來，再決定要往哪裡去。</p></div>
+<div class="box teal" style="left:920px;top:418px;width:872px;height:150px"><h3>品德：不傷害</h3><p>正語、正業、正命。說話、行為、謀生方式都不害人。</p></div>
+<div class="box rust" style="left:920px;top:586px;width:872px;height:150px"><h3>專注：把心安穩下來</h3><p>正精進、正念、正定。覺察當下，心穩了，才看得深。</p></div>
+<div class="box white" style="left:920px;top:760px;width:872px;height:140px"><p>八項互相支撐，並不是八個台階。做了虧心事，坐下來也難專心。</p></div>
+<p class="src">三學分組為經典與傳統的通行分法；經文次序為先慧、後戒、再定。</p>
+<aside>第四諦是方法。八項可以分成三組：智慧、品德、專注，也就是常聽到的慧、戒、定。它們像輪子的八根輻條，要一起轉，不是做完第一項才做第二項。最後這句很實在：品德在這裡不是為了討好誰，而是有實際功用。今天騙了人，晚上坐下來，心很難平靜。這是原始佛教把倫理和禪修連在一起的方式。</aside>
+</section>
+<section data-n="25" id="mindful" lang="zh-Hant">
+<p class="eye">三　教法</p>
+<h2>四念處：把觀察練出來</h2>
+<table>
+<tr><th style="width:24%">觀察什麼</th><th style="width:42%">怎麼做</th><th style="width:34%">會慢慢發現</th></tr>
+<tr><td><b>身</b>　身體</td><td>知道正在吸氣、呼氣、走路、站著</td><td>身體一直在變</td></tr>
+<tr><td><b>受</b>　感覺</td><td>知道舒服、不舒服、都不是</td><td>感覺來了，也會走</td></tr>
+<tr><td><b>心</b>　心的狀態</td><td>知道現在有沒有生氣、分心</td><td>心情不等於我</td></tr>
+<tr><td><b>法</b>　心的規律</td><td>知道煩惱怎麼起、怎麼停</td><td>苦有條件，可以拆解</td></tr>
+</table>
+<div class="box ochre t" style="left:128px;top:690px;width:815px;height:205px"><h3>現在就試一分鐘</h3><p>注意三次呼吸。分心了，知道自己分心，再回來。這樣就算練習。</p></div>
+<div class="box white t" style="left:977px;top:690px;width:815px;height:205px"><h3>和現代「正念」的關係</h3><p>現代正念課程多半源自這裡，主要用來減壓；原本的目標是從苦的根源解脫。</p></div>
+<p class="src">《中阿含經》98〈念處經〉；巴利《中部》10 經。</p>
+<aside>前面說感覺和渴望之間有縫隙，這裡就是看見縫隙的練習。觀察的對象由粗到細：身體、感覺、心的狀態，最後是心運作的規律。方法都一樣：知道它，不急著改變它。我們可以現在試一分鐘，請大家注意三次呼吸。分心完全正常，發現自己分心的那一刻，就是正念。右下角說明它和現代正念課程的關係，源頭相同，目標的深淺不同。</aside>
+</section>
+<section data-n="26" id="silence" lang="zh-Hant">
+<p class="eye">三　教法</p>
+<h2>他為什麼拒絕回答？</h2>
+<p class="pin lg b" style="left:128px;top:240px;width:800px;">他不回答的問題</p>
+<div class="box ghost" style="left:128px;top:300px;width:800px;height:106px"><p><b>世界</b>　永恆嗎？有邊際嗎？</p></div>
+<div class="box ghost" style="left:128px;top:422px;width:800px;height:106px"><p><b>生命</b>　靈魂和身體是同一個，還是兩個？</p></div>
+<div class="box ghost" style="left:128px;top:544px;width:800px;height:106px"><p><b>覺悟者</b>　死後存在，還是不存在？</p></div>
+<div class="box rust" style="left:980px;top:240px;width:812px;height:426px"><h3>毒箭的比喻</h3><p>有人中了毒箭，醫生來了，他卻說：「先別拔！我要先知道是誰射的、他姓什麼、弓是什麼木頭做的。」</p><p class="lg b">答案還沒問完，人已經死了。</p></div>
+<div class="box teal" style="left:128px;top:695px;width:1664px;height:205px"><h3>木筏的比喻</h3><p>渡河要靠木筏，過了河，就不必扛著它走。佛陀說，連他的教法也是這樣：用來渡河，不是用來抓著不放。</p></div>
+<p class="src">毒箭：《中阿含經》221〈箭喻經〉；木筏：《中阿含經》200〈阿梨吒經〉。</p>
+<aside>有位弟子問佛陀：世界是不是永恆的？人死後如何？不回答我就不修行了。佛陀講了毒箭的比喻。他不是說這些問題很笨，而是說，它們不會讓苦減少，先拔箭要緊。下面木筏的比喻更特別：他把自己的教法也當成工具。這在宗教史上很少見。所以原始佛教有一種務實的性格：判斷一個說法，看它能不能減少苦。</aside>
+</section>
+<section data-n="27" id="sangha" lang="zh-Hant">
+<p class="eye">四　團體</p>
+<h2>一個不尋常的團體</h2>
+<div class="box teal c" style="left:128px;top:250px;width:386px;height:120px"><p class="lg"><b>比丘</b>　出家男性</p></div>
+<div class="box teal c" style="left:554px;top:250px;width:386px;height:120px"><p class="lg"><b>比丘尼</b>　出家女性</p></div>
+<div class="box ochre c" style="left:980px;top:250px;width:386px;height:120px"><p class="lg"><b>優婆塞</b>　在家男性</p></div>
+<div class="box ochre c" style="left:1406px;top:250px;width:386px;height:120px"><p class="lg"><b>優婆夷</b>　在家女性</p></div>
+<div class="box white t" style="left:128px;top:405px;width:528px;height:310px"><h3>不看出身</h3><p>理髮師優波離後來成為戒律的權威，貴族也要向他行禮。佛陀說，決定高低的是行為，不是血統。</p></div>
+<div class="box white t" style="left:696px;top:405px;width:528px;height:310px"><h3>一起商量</h3><p>重要的事由全體開會決定。規矩也不是一次訂好，而是出了問題才一條一條增加。</p></div>
+<div class="box white t" style="left:1264px;top:405px;width:528px;height:310px"><h3>女性可以出家</h3><p>他承認女性同樣能覺悟，在當時很突破。但比丘尼要多守一些規定，是否為佛陀所訂，學者看法不同。</p></div>
+<div class="box mist c" style="left:128px;top:755px;width:1664px;height:130px"><p>出家人靠在家人供養食物，在家人向出家人學習。<b>兩邊互相依靠</b>，這個團體才能延續。</p></div>
+<p class="src">「不以所生故……」見《雜阿含經》102 經；女性出家見《中阿含經》116〈瞿曇彌經〉。</p>
+<aside>佛陀留下的不只是教法，還有一個團體，叫做僧團。它有幾個在當時很不尋常的地方。不看出身，理髮師可以成為長老。集體開會決定事情。也接納女性出家，不過這件事要說得公平一點：經典記載佛陀起初沒有答應，是養母和阿難再三請求才同意，而且附帶了較嚴格的規定。那些規定是不是後來加的，學者到現在還有不同看法。</aside>
+</section>
+<section data-n="28" id="last" lang="zh-Hant">
+<svg aria-label="最後旅程的四個站" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 300 L1720 300" stroke="#8A9C8C" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/><circle cx="321" cy="300" r="20" fill="#2F6B4F"/><circle cx="747" cy="300" r="20" fill="#2F6B4F"/><circle cx="1173" cy="300" r="20" fill="#2F6B4F"/><circle cx="1599" cy="300" r="20" fill="#A63D2F"/></svg>
+<p class="eye">四　團體</p>
+<h2>最後一段路</h2>
+<div class="box white c" style="left:128px;top:340px;width:386px;height:210px"><h3>王舍城</h3><p>出發，和弟子談<br>團體如何不衰敗</p></div>
+<div class="box white c" style="left:554px;top:340px;width:386px;height:210px"><h3>毘舍離</h3><p>重病一場，告訴阿難：<br>靠自己，靠教法</p></div>
+<div class="box white c" style="left:980px;top:340px;width:386px;height:210px"><h3>波婆</h3><p>吃了鐵匠純陀<br>供養的一餐，病倒</p></div>
+<div class="box white c" style="left:1406px;top:340px;width:386px;height:210px"><h3>拘尸那羅</h3><p>在兩棵娑羅樹之間<br>躺下，過世</p></div>
+<div class="box deepb" style="left:128px;top:585px;width:1010px;height:310px"><p class="big" style="font-size:46px">「住於自洲，住於自依；</p><p class="big" style="font-size:46px">　住於法洲，住於法依。」</p><p>把自己當作島嶼，當作依靠；把教法當作島嶼，當作依靠。</p></div>
+<div class="box ochre" style="left:1172px;top:585px;width:620px;height:310px"><h3>他沒有指定接班人</h3><p>教法和戒律就是老師。他還特地請人轉告純陀不要自責，那一餐是很大的功德。</p></div>
+<p class="src">引文：《雜阿含經》36 經；最後旅程見《長阿含經》〈遊行經〉與巴利《大般涅槃經》。</p>
+<aside>佛陀八十歲那年，從王舍城一路往北走。途中他重病，阿難很擔心：老師走了，我們怎麼辦？他的回答是深色框裡這段話：把自己當作洪水中的島，把教法當作島。他沒有指定接班人。最後讓他病倒的一餐，是鐵匠純陀供養的。臨終前，他還惦記著純陀會自責，特地請阿難去安慰。這個細節，很能看出他是什麼樣的人。</aside>
+</section>
+<section data-n="29" id="oral" lang="zh-Hant">
+<svg aria-label="口傳到文字化的時間軸" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 340 L832 340" stroke="#E5A834" stroke-width="44"/><path d="M832 340 L1700 340" stroke="#2F6B4F" stroke-width="44"/><path d="M200 300 L200 400" stroke="#1B2E27" stroke-width="4"/><path d="M358 300 L358 400" stroke="#1B2E27" stroke-width="4"/><path d="M832 300 L832 400" stroke="#1B2E27" stroke-width="4"/><path d="M1574 300 L1574 400" stroke="#1B2E27" stroke-width="4"/></svg>
+<p class="eye">四　團體</p>
+<h2>四百年，只靠記憶</h2>
+<p class="pin b" style="left:200px;top:317px;width:631px;text-align:center;font-size:29px">約四百年只靠背誦</p>
+<p class="pin b" style="left:831px;top:317px;width:868px;text-align:center;font-size:29px;color:#fff">寫成文字</p>
+<p class="pin sm" style="left:128px;top:410px;width:260px;"><b>佛陀過世</b><br>弟子聚會，誦出教法</p>
+<p class="pin sm" style="left:397px;top:410px;width:260px;"><b>約一百年後</b><br>對戒律意見不同</p>
+<p class="pin sm" style="left:681px;top:410px;width:420px;"><b>前一世紀</b><br>巴利經典在斯里蘭卡寫下</p>
+<p class="pin sm" style="left:1363px;top:410px;width:420px;"><b>四、五世紀</b><br>《阿含經》譯成漢文</p>
+<p class="pin lg b" style="left:128px;top:585px;width:900px;">沒有文字，怎麼記得住？</p>
+<div class="box white t" style="left:128px;top:642px;width:528px;height:200px"><h3>大量重複</h3><p>同樣的句子一再出現，讀來囉嗦，卻很好背。</p></div>
+<div class="box white t" style="left:696px;top:642px;width:528px;height:200px"><h3>用數字整理</h3><p>四諦、五蘊、八正道，都是記憶的掛鉤。</p></div>
+<div class="box white t" style="left:1264px;top:642px;width:528px;height:200px"><h3>集體背誦</h3><p>許多人一起念，念錯了，旁邊的人會發現。</p></div>
+<p class="pin lg" style="left:128px;top:858px;width:1664px;">經典開頭的「如是我聞」，意思是：<b>我是這樣聽來的</b>。</p>
+<p class="src">年代為約數；第一次結集的細節，各部派記載不同，尚無同時代史料可以證實。</p>
+<aside>佛陀沒有寫下任何文字。教法靠弟子背誦，大約過了四百年才寫下來。這聽起來很不可靠，但他們有方法：大量重複、用數字整理、集體背誦。所以現在讀佛經覺得一直重複，那正是口傳留下的痕跡。當然，記憶會有變動，因此我們不能說經典裡的每一句都是佛陀的原話。那學者怎麼判斷呢？請看下一頁。</aside>
+</section>
+<section data-n="30" id="layers" lang="zh-Hant">
+<svg aria-label="兩個圓重疊：南傳與北傳的共同核心" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="430" cy="540" r="270" fill="#E5A834" fill-opacity="0.55"/><circle cx="740" cy="540" r="270" fill="#2F6B4F" fill-opacity="0.45"/></svg>
+<p class="eye">四　團體</p>
+<h2>怎麼知道哪些比較古老？</h2>
+<p class="pin b" style="left:178px;top:470px;width:270px;text-align:center">南傳<br>巴利聖典</p>
+<p class="pin b" style="left:725px;top:470px;width:270px;text-align:center">北傳<br>漢譯《阿含經》</p>
+<p class="pin lg b" style="left:475px;top:470px;width:220px;text-align:center">相同的<br>核心</p>
+<p class="pin lg b" style="left:1050px;top:245px;width:742px;">兩邊分開約兩千年，卻都有：</p>
+<div class="box teal" style="left:1050px;top:305px;width:742px;height:150px"><p class="lg b">四聖諦、八正道、緣起、<br>五蘊、無我、四念處</p></div>
+<p class="pin lg b" style="left:1050px;top:490px;width:742px;">可以相信到什麼程度？</p>
+<div class="box mist tight" style="left:1050px;top:550px;width:742px;height:106px"><div style="padding-left:16px"><p class="b">把握較高</p><p>確有其人；主要教法的骨架</p></div></div>
+<div class="box white tight" style="left:1050px;top:668px;width:742px;height:106px"><div style="padding-left:16px"><p class="b">看法不一</p><p>確切年代；禪定與智慧的先後；最早的用語</p></div></div>
+<div class="box white tight" style="left:1050px;top:786px;width:742px;height:106px"><div style="padding-left:16px"><p class="b">多半是後來的</p><p>出生走七步、完整的四門出遊等故事</p></div></div>
+<p class="src">共同不等於必然出自佛陀本人，只表示早於部派分流。分級為本簡報的概括。</p>
+<aside>學者用的方法是比對。南傳的巴利聖典和漢譯的《阿含經》，由不同的部派、不同的語言、不同的地區保存，分開了很久。兩邊都有的內容，很可能在分開之前就存在。比對的結果，核心教法高度一致。右下是大致的把握程度。我們今天談的內容，盡量放在最上面那一格。學者之間仍有比較樂觀和比較懷疑的不同立場。</aside>
+</section>
+<section data-n="31" id="after" lang="zh-Hant">
+<svg aria-label="原始佛教到部派佛教，再到三大傳統" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="after-1B2E27" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1B2E27" stroke="none"/></marker></defs><path d="M434 535 L510 535" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#after-1B2E27)"/><path d="M824 535 C870 535 870 337 920 337" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#after-1B2E27)"/><path d="M824 535 C870 535 870 542 920 542" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#after-1B2E27)"/><path d="M824 535 C870 535 870 747 920 747" fill="none" stroke="#1B2E27" stroke-width="6" marker-end="url(#after-1B2E27)"/></svg>
+<p class="eye">四　團體</p>
+<h2>後來的佛教，從這裡分出去</h2>
+<div class="box deepb c" style="left:128px;top:440px;width:300px;height:190px"><h3>原始佛教</h3><p>佛陀與弟子</p></div>
+<div class="box white c" style="left:520px;top:440px;width:300px;height:190px"><h3>部派佛教</h3><p>約二十個派別</p></div>
+<div class="box ochre" style="left:930px;top:245px;width:862px;height:185px"><h3>南傳佛教</h3><p>斯里蘭卡、泰國、緬甸。保存巴利聖典，重視禪修與解脫。</p></div>
+<div class="box teal" style="left:930px;top:450px;width:862px;height:185px"><h3>漢傳佛教</h3><p>中國、台灣、日本、韓國、越南。以大乘為主。</p></div>
+<div class="box rust" style="left:930px;top:655px;width:862px;height:185px"><h3>藏傳佛教</h3><p>西藏、蒙古。承接印度晚期的大乘與密教。</p></div>
+<p class="pin " style="left:128px;top:855px;width:1664px;">我們熟悉的觀音、阿彌陀佛、禪宗公案，都是<b>後來發展</b>出來的；四聖諦與緣起，則是各派共同的底。</p>
+<p class="src">此圖省略許多分支；大乘的起源仍在研究中，並非單一部派直接演變而來。</p>
+<aside>佛陀過世後，佛教逐漸分成許多部派，後來又發展出大乘和密教，傳到亞洲各地。台灣人熟悉的觀音菩薩、念阿彌陀佛、禪宗公案，都屬於後來的發展。這裡要說清楚：後來不等於不好或不正確，每個時代都在回應新的問題。但認識最早的樣子，可以幫助我們看懂後來的枝葉從哪裡長出來。</aside>
+</section>
+<section data-n="32" id="myths" lang="zh-Hant">
+<p class="eye">五　回到自己</p>
+<h2>幾個常見的誤會</h2>
+<table>
+<tr><th style="width:42%">常聽到的說法</th><th style="width:58%">早期經典的說法</th></tr>
+<tr><td>佛教很悲觀，說人生只有苦</td><td>說苦，是因為有辦法離苦；也談種種快樂</td></tr>
+<tr><td>佛陀是神，拜他會保佑我</td><td>他是人，自稱指路的人；路要自己走</td></tr>
+<tr><td>要斷絕所有慾望和感情</td><td>放下的是「非要不可」，慈悲反而要培養</td></tr>
+<tr><td>無我就是沒有我，做什麼都行</td><td>沒有不變的我，但行為仍有後果</td></tr>
+<tr><td>業就是命中注定</td><td>有意的行為會造成影響，現在就能改變</td></tr>
+<tr><td>不能懷疑，只能相信</td><td>鼓勵親自檢驗，看它是帶來傷害還是益處</td></tr>
+</table>
+<p class="src">檢驗之說：巴利《增支部》3.65；漢譯《中阿含經》16〈伽藍經〉的敘述略有不同。指路：《中阿含經》144 經。</p>
+<aside>回到自己之前，先整理幾個常見的誤會。左邊是一般印象，右邊是早期經典的說法。第二項要補充：早期經典裡也有天神和神通，佛陀的地位也很崇高，但他反覆強調自己是指路的人。最後一項出自一部有名的經，佛陀對一群困惑的村民說，不要只因為傳統或老師這樣說就接受，要看它帶來什麼結果。</aside>
+</section>
+<section data-n="33" id="recap" lang="zh-Hant" class="dark">
+<p class="eye">五　回到自己</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　看見兩枝箭</h3><p>痛是第一枝。後面那枝，可以不射。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　找到那個縫隙</h3><p>感覺出現之後，先知道，再決定。</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　問條件，少問誰的錯</h3><p>這件事靠什麼條件發生？能改哪一個？</p></div>
+<p class="pin lg b" style="left:1190px;top:250px;width:602px;color:#E5A834">還想往下走</p>
+<p class="pin " style="left:1190px;top:315px;width:602px;">讀經：《雜阿含經》選讀，從 470 經（兩枝箭）開始。</p>
+<p class="pin " style="left:1190px;top:435px;width:602px;">練習：每天十分鐘，觀察呼吸。</p>
+<p class="pin " style="left:1190px;top:515px;width:602px;">思考：最近一次難受，我抓著什麼不放？</p>
+<p class="pin " style="left:128px;top:790px;width:1664px;color:#AEC3B2">開場的問題：如果失去遲早會發生，人要怎麼活？</p>
+<p class="pin lg" style="left:128px;top:840px;width:1664px;color:#E5A834">他的回答是：<b>看清楚苦怎麼發生，它就有機會停下來。</b></p>
+<aside>最後帶走三件事。第一，分清兩枝箭。第二，在感覺和反應之間找到縫隙。第三，遇到事情，多問有什麼條件，少問是誰的錯。回到開場那位什麼都有的青年：老、病、死與分離，他一樣也沒有逃過，他八十歲時也會背痛、也過世了。改變的是，他不再被這些事折磨。這就是兩千五百年前那個人想告訴我們的事。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

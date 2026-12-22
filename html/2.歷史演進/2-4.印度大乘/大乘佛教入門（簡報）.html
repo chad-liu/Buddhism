@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大乘佛教入門：一輛坐得下所有人的車</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#22203A;--paper:#F8F6F4;--mist:#E6E6F3;--deep:#1E1B3A;--teal:#3D4E9E;--ochre:#E9B04A;--rust:#B23A5B;--soft:#55536E}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#F8F6F4;color:#22203A}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#55536E}
+section.dark{background:#1E1B3A;color:#E6EFEC}
+section.dark::after{color:#B9B6D6}
+section.gold{background:#E9B04A;color:#22203A}
+section.gold::after{color:#22203A}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#B23A5B}
+.dark .eye{color:#E9B04A}
+.gold .eye{color:#22203A}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#55536E}
+.dark .src{color:#B9B6D6}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FBFCFA;color:#22203A;border:2px solid #CBCADD}
+.mist{background:#E6E6F3;color:#22203A}
+.teal{background:#3D4E9E;color:#F5FAF8}
+.deepb{background:#1E1B3A;color:#E6EFEC}
+.ochre{background:#E9B04A;color:#22203A}
+.rust{background:#B23A5B;color:#FFF6EF}
+.ghost{border:2px dashed #9694AE;color:#22203A}
+.ghostd{border:2px solid #6F6CA8;color:#E6EFEC}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#B23A5B}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#3D4E9E}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#14122A;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #CBCADD}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #9694AE;border-radius:6px;background:#1E1B3A;color:#E6EFEC;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#14122A;color:#E6EFEC;font-size:20px;line-height:1.7;border-top:2px solid #E9B04A;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E9B04A}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path transform="translate(1440 760) rotate(-72) scale(1.0)" d="M0 0 C-120 -140 -90 -330 0 -430 C90 -330 120 -140 0 0 Z" fill="#7A3357"/><path transform="translate(1440 760) rotate(72) scale(1.0)" d="M0 0 C-120 -140 -90 -330 0 -430 C90 -330 120 -140 0 0 Z" fill="#7A3357"/><path transform="translate(1440 760) rotate(-48) scale(1.08)" d="M0 0 C-120 -140 -90 -330 0 -430 C90 -330 120 -140 0 0 Z" fill="#93395B"/><path transform="translate(1440 760) rotate(48) scale(1.08)" d="M0 0 C-120 -140 -90 -330 0 -430 C90 -330 120 -140 0 0 Z" fill="#93395B"/><path transform="translate(1440 760) rotate(-24) scale(1.14)" d="M0 0 C-120 -140 -90 -330 0 -430 C90 -330 120 -140 0 0 Z" fill="#B23A5B"/><path transform="translate(1440 760) rotate(24) scale(1.14)" d="M0 0 C-120 -140 -90 -330 0 -430 C90 -330 120 -140 0 0 Z" fill="#B23A5B"/><path transform="translate(1440 760) rotate(0) scale(1.2)" d="M0 0 C-120 -140 -90 -330 0 -430 C90 -330 120 -140 0 0 Z" fill="#D06A84"/><path d="M1080 800 Q1260 770 1440 800 T1800 800" stroke="#6F6CA8" stroke-width="6" fill="none"/><path d="M1160 850 Q1300 825 1440 850 T1720 850" stroke="#6F6CA8" stroke-width="5" fill="none"/></svg>
+<p class="pin" style="left:128px;top:270px;width:900px;font-size:34px;font-weight:700;color:#E9B04A">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:330px;width:900px;font-size:104px">大乘佛教<br>入門</h1>
+<p class="pin big" style="left:128px;top:620px;width:900px;font-size:50px;color:#E6E6F3">一輛坐得下所有人的車</p>
+<aside>歡迎大家。「大乘」兩個字，直接翻譯就是「大車」。今天要談的，是佛教史上一次很大的轉彎：從「我怎麼離苦」，走向「我們怎麼一起離苦」。不需要任何佛學基礎，也不預設信仰。封面是蓮花，為什麼大乘特別喜歡蓮花，講到《維摩詰經》時會說明。</aside>
+</section>
+<section data-n="2" id="shore" lang="zh-Hant">
+<svg aria-label="一人站在岸上，五人還在水中" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M128 640 L128 430 L560 430 Q650 440 700 640 Z" fill="#E6E6F3"/><circle cx="470" cy="330.8" r="32.0" fill="#3D4E9E"/><path d="M431.6 430 Q431.6 366.0 470 366.0 Q508.4 366.0 508.4 430 Z" fill="#3D4E9E"/><path d="M700 500 q45 -22 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t92 0" stroke="#7FAFC4" stroke-width="6" fill="none"/><path d="M700 570 q45 -22 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t92 0" stroke="#7FAFC4" stroke-width="6" fill="none"/><path d="M700 640 q45 -22 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t92 0" stroke="#7FAFC4" stroke-width="6" fill="none"/><circle cx="900" cy="431.8" r="22.0" fill="#B23A5B"/><path d="M873.6 500 Q873.6 456.0 900 456.0 Q926.4 456.0 926.4 500 Z" fill="#B23A5B"/><circle cx="1130" cy="491.8" r="22.0" fill="#B23A5B"/><path d="M1103.6 560 Q1103.6 516.0 1130 516.0 Q1156.4 516.0 1156.4 560 Z" fill="#B23A5B"/><circle cx="1350" cy="421.8" r="22.0" fill="#B23A5B"/><path d="M1323.6 490 Q1323.6 446.0 1350 446.0 Q1376.4 446.0 1376.4 490 Z" fill="#B23A5B"/><circle cx="1560" cy="501.8" r="22.0" fill="#B23A5B"/><path d="M1533.6 570 Q1533.6 526.0 1560 526.0 Q1586.4 526.0 1586.4 570 Z" fill="#B23A5B"/><circle cx="1720" cy="441.8" r="22.0" fill="#B23A5B"/><path d="M1693.6 510 Q1693.6 466.0 1720 466.0 Q1746.4 466.0 1746.4 510 Z" fill="#B23A5B"/></svg>
+<p class="eye">開場</p>
+<h2>您游上岸了，接下來呢？</h2>
+<p class="pin lg b" style="left:150px;top:560px;width:420px;text-align:center">安全了</p>
+<p class="pin lg b acc" style="left:900px;top:250px;width:860px;text-align:center">水裡還有很多人</p>
+<div class="box white" style="left:128px;top:690px;width:815px;height:190px"><h3>我可以離開</h3><p>我已經脫險，可以好好過日子。這完全正當。</p></div>
+<div class="box rust" style="left:977px;top:690px;width:815px;height:190px"><h3>我想回去</h3><p>學會怎麼救人，再回到水裡。大乘從這裡開始。</p></div>
+<p class="src">落水的情境為本簡報自擬的比喻。</p>
+<aside>請大家想像：您掉進急流，拚命游，終於上岸了。回頭一看，水裡還有很多人。這時有兩種選擇，兩種都不算錯。大乘佛教把第二種選擇當成人生的方向：學會怎麼救人，再回去。這樣的人叫做「菩薩」。今天所有的內容，包括空、佛性、淨土，都可以看成是在回答：要怎麼做到，又憑什麼做得到？</aside>
+</section>
+<section data-n="3" id="familiar" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>您可能早就認識大乘了</h2>
+<table>
+<tr><th style="width:40%">生活裡遇到的</th><th style="width:60%">它其實是</th></tr>
+<tr><td>廟裡的觀音</td><td>象徵慈悲的菩薩，出自《法華經》等</td></tr>
+<tr><td>「色即是空」</td><td>《心經》的一句話，講的是「空」</td></tr>
+<tr><td>「南無阿彌陀佛」</td><td>淨土信仰的念佛，出自淨土經典</td></tr>
+<tr><td>「放下屠刀，立地成佛」</td><td>人人都能成佛的觀念，後來變成俗語</td></tr>
+<tr><td>武俠片裡的少林寺、禪宗公案</td><td>在中國成形的大乘宗派</td></tr>
+<tr><td>念完經說「功德迴向」</td><td>把好處分給所有人，正是菩薩的精神</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">台灣人熟悉的佛教，絕大部分是<b>大乘佛教</b>。</p></div>
+<p class="src">俗語的來源與流變較複雜，表中只說明其觀念背景。</p>
+<aside>大乘聽起來遙遠，其實就在身邊。廟裡的觀音、《心經》、阿彌陀佛、禪宗，還有念完經說的迴向，都來自大乘。但是很多人用了一輩子這些詞，卻不知道它們怎麼來、彼此有什麼關係。今天的目標，就是把這些散落的拼圖拼成一張完整的圖。</aside>
+</section>
+<section data-n="4" id="roadmap" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>六段路</h2>
+<div class="box teal c" style="left:128px;top:240px;width:110px;height:94px"><p class="lg b">一</p></div>
+<div class="box white" style="left:254px;top:240px;width:1538px;height:94px"><p class="lg"><b>興起</b>　佛陀過世幾百年後，為什麼出現新的運動？</p></div>
+<div class="box rust c" style="left:128px;top:350px;width:110px;height:94px"><p class="lg b">二</p></div>
+<div class="box white" style="left:254px;top:350px;width:1538px;height:94px"><p class="lg"><b>菩薩</b>　新的理想人物是誰？要怎麼成為他？</p></div>
+<div class="box teal c" style="left:128px;top:460px;width:110px;height:94px"><p class="lg b">三</p></div>
+<div class="box white" style="left:254px;top:460px;width:1538px;height:94px"><p class="lg"><b>經典</b>　那麼多部經，各自在說什麼？</p></div>
+<div class="box teal c" style="left:128px;top:570px;width:110px;height:94px"><p class="lg b">四</p></div>
+<div class="box white" style="left:254px;top:570px;width:1538px;height:94px"><p class="lg"><b>思想</b>　空、唯識、佛性，三套想法怎麼回答問題？</p></div>
+<div class="box teal c" style="left:128px;top:680px;width:110px;height:94px"><p class="lg b">五</p></div>
+<div class="box white" style="left:254px;top:680px;width:1538px;height:94px"><p class="lg"><b>傳播</b>　它怎麼走到中國、日本、西藏，又變成什麼樣子？</p></div>
+<div class="box teal c" style="left:128px;top:790px;width:110px;height:94px"><p class="lg b">六</p></div>
+<div class="box white" style="left:254px;top:790px;width:1538px;height:94px"><p class="lg"><b>回到自己</b>　常見的誤會，以及可以帶走的事。</p></div>
+<aside>今天走六段路。第二段「菩薩」是核心，其他都圍繞著它。第三段會介紹幾部最有名的經，每一部用一個畫面來記。第四段比較燒腦，不過我會用桌子、水和蜂蜜來說明。如果中間有哪一頁聽不懂，沒有關係，記住前面那個落水的畫面就好。</aside>
+</section>
+<section data-n="5" id="line" lang="zh-Hant">
+<svg aria-label="印度佛教史時間軸" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="245" y="330" width="85" height="90" fill="#3D4E9E"/><rect x="334" y="330" width="264" height="90" fill="#6F6CA8"/><rect x="602" y="330" width="622" height="90" fill="#B23A5B"/><rect x="1228" y="330" width="488" height="90" fill="#E9B04A"/><path d="M423 420 L423 470" stroke="#22203A" stroke-width="4"/><path d="M736 420 L736 470" stroke="#22203A" stroke-width="4"/><path d="M1004 420 L1004 470" stroke="#22203A" stroke-width="4"/><path d="M1720 420 L1720 470" stroke="#22203A" stroke-width="4"/></svg>
+<p class="eye">一　興起</p>
+<h2>從佛陀到大乘，隔了幾百年</h2>
+<p class="pin b" style="left:334px;top:352px;width:268px;text-align:center;color:#fff">部派佛教</p>
+<p class="pin b" style="left:602px;top:352px;width:625px;text-align:center;color:#fff">大乘在印度的發展</p>
+<p class="pin b" style="left:1228px;top:352px;width:491px;text-align:center">密教興盛、逐漸衰亡</p>
+<p class="pin b" style="left:245px;top:275px;width:300px;color:#3D4E9E">佛陀與弟子</p>
+<p class="pin sm" style="left:283px;top:478px;width:280px;text-align:center">前三世紀<br>阿育王護持</p>
+<p class="pin sm" style="left:596px;top:478px;width:280px;text-align:center">一、二世紀<br>大乘經典出現</p>
+<p class="pin sm" style="left:864px;top:478px;width:280px;text-align:center">四、五世紀<br>唯識學、那爛陀</p>
+<p class="pin sm" style="left:1512px;top:478px;width:280px;text-align:center">約 1200 年<br>大寺院毀於戰火</p>
+<div class="box white t" style="left:128px;top:620px;width:528px;height:215px"><h3>前面留下的</h3><p>四聖諦、緣起、無我。大乘全部繼承，沒有丟掉。</p></div>
+<div class="box white t" style="left:696px;top:620px;width:528px;height:215px"><h3>中間的四百年</h3><p>僧團分成約二十派，對教法做了精細的分析。</p></div>
+<div class="box rust t" style="left:1264px;top:620px;width:528px;height:215px"><h3>新的問題</h3><p>佛陀不在了，我們只能做他的學生，還是能走他走過的路？</p></div>
+<p class="src">佛陀年代採近年常見估計；各時期界線為概略，實際上長期重疊。</p>
+<aside>先看時間。佛陀大約在西元前五世紀，大乘經典大約在西元前後才陸續出現，中間隔了四、五百年。這段時間大概等於明朝中葉到現在。大乘沒有丟掉原來的教法，四聖諦、緣起、無我全都保留。它是在這個基礎上問了一個新問題：我們只能當佛陀的學生，還是也能走他走過的路，最後像他一樣？</aside>
+</section>
+<section data-n="6" id="pressure" lang="zh-Hant">
+<svg aria-label="三股力量匯聚成一個願望" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="pressure-B23A5B" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B23A5B" stroke="none"/></marker></defs><path d="M392 545 L760 640" fill="none" stroke="#B23A5B" stroke-width="7" marker-end="url(#pressure-B23A5B)"/><path d="M960 545 L960 640" fill="none" stroke="#B23A5B" stroke-width="7" marker-end="url(#pressure-B23A5B)"/><path d="M1528 545 L1160 640" fill="none" stroke="#B23A5B" stroke-width="7" marker-end="url(#pressure-B23A5B)"/></svg>
+<p class="eye">一　興起</p>
+<h2>三股壓力</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:290px"><h3>目標的天花板</h3><p>最高目標是證得阿羅漢。但佛陀自己覺悟後，還教了四十五年。為什麼不學他？</p></div>
+<div class="box white t" style="left:696px;top:250px;width:528px;height:290px"><h3>專家化</h3><p>教理越來越細，要長期專業訓練才懂。一般人好像只能供養出家人。</p></div>
+<div class="box white t" style="left:1264px;top:250px;width:528px;height:290px"><h3>對佛陀的懷念</h3><p>佛塔崇拜與佛陀前世故事盛行。人們問：他是怎麼成為佛的？</p></div>
+<div class="box rust c" style="left:560px;top:660px;width:800px;height:110px"><p class="lg b">我也要走佛陀走過的那條路</p></div>
+<p class="pin lg" style="left:128px;top:800px;width:1664px;text-align:center">這三股力量沒有誰在指揮。它們累積到一定程度，新的運動就在不同地方，差不多同時出現。</p>
+<p class="src">三股壓力為後人的整理與解釋，並非當時文獻的自述。</p>
+<aside>為什麼會出現大乘？可以想成三股慢慢累積的壓力。第一，目標：大家發現，佛陀做的事比阿羅漢更多。第二，門檻：教理越來越像專門學問，一般人進不去。第三，情感：人們懷念佛陀，喜歡聽他的前世故事，那些故事裡，他一次又一次犧牲自己去幫助別人。三股壓力匯在一起，就變成一句話：我也要走那條路。</aside>
+</section>
+<section data-n="7" id="origins" lang="zh-Hant">
+<p class="eye">一　興起</p>
+<h2>到底是誰開始的？學者的偵探故事</h2>
+<table>
+<tr><th style="width:20%">學說</th><th style="width:42%">主張</th><th style="width:38%">目前看法</th></tr>
+<tr><td>大眾部發展說</td><td>從比較開放的「大眾部」演變而來</td><td>曾是主流，現在認為不夠完整</td></tr>
+<tr><td>佛塔信仰說</td><td>在家人圍繞佛塔形成團體</td><td>受到質疑：碑文顯示僧尼也大量參與</td></tr>
+<tr><td>森林修行說</td><td>林中苦修的出家人推動</td><td>有經文支持，但直接證據少</td></tr>
+<tr><td>經典運動說</td><td>先有新的經典，才有圍繞它的人</td><td>近年受重視</td></tr>
+<tr><td>多源匯流說</td><td>各地各自出現，後來匯成大河</td><td>目前較多學者接受</td></tr>
+</table>
+<div class="box mist c" style="left:128px;top:775px;width:1664px;height:125px"><p>我們看得到大乘已經存在，卻<b>看不到它誕生的那一刻</b>。這是佛教史上還沒解開的謎。</p></div>
+<p class="src">佛塔說由平川彰提出；森林說見 Schopen、Harrison 等；經典運動說近年由下田正弘等人推進。</p>
+<aside>大乘是誰創立的？答案是：不知道。這是佛教史上最有名的懸案之一。學者提出過很多說法，早期認為是某個部派，後來認為是在家信徒，再後來又發現碑文證據不支持。目前比較多人接受的是多源匯流：像地下水從不同的地方滲出來，最後匯成一條大河。學問的可貴之處，在於承認不知道。</aside>
+</section>
+<section data-n="8" id="silk" lang="zh-Hant">
+<svg aria-label="絲路傳播地圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="silk-3D4E9E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3D4E9E" stroke="none"/></marker><marker id="silk-B23A5B" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B23A5B" stroke="none"/></marker></defs><rect x="128" y="240" width="1040" height="665" rx="10" fill="#E6E6F3"/><path d="M577 618 L285 445" fill="none" stroke="#3D4E9E" stroke-width="7" marker-end="url(#silk-3D4E9E)"/><path d="M453 786 L577 618" fill="none" stroke="#3D4E9E" stroke-width="7" marker-end="url(#silk-3D4E9E)"/><path d="M285 445 L524 294 L772 326" fill="none" stroke="#B23A5B" stroke-width="7" marker-end="url(#silk-B23A5B)"/><path d="M285 445 L461 384 L772 326 L1070 439" fill="none" stroke="#B23A5B" stroke-width="7" marker-end="url(#silk-B23A5B)"/><circle cx="285" cy="445" r="13" fill="#22203A"/><circle cx="461" cy="384" r="13" fill="#22203A"/><circle cx="524" cy="294" r="13" fill="#22203A"/><circle cx="772" cy="326" r="13" fill="#22203A"/><circle cx="1070" cy="439" r="13" fill="#22203A"/><circle cx="577" cy="618" r="13" fill="#22203A"/><circle cx="453" cy="786" r="13" fill="#22203A"/></svg>
+<p class="eye">一　興起</p>
+<h2>絲路：大乘的高速公路</h2>
+<p class="pin b" style="left:225px;top:379px;width:170px;">犍陀羅</p>
+<p class="pin b" style="left:481px;top:400px;width:170px;">于闐</p>
+<p class="pin b" style="left:514px;top:312px;width:170px;">龜茲</p>
+<p class="pin b" style="left:732px;top:262px;width:170px;">敦煌</p>
+<p class="pin b" style="left:1010px;top:459px;width:170px;">長安</p>
+<p class="pin b" style="left:601px;top:610px;width:170px;">那爛陀</p>
+<p class="pin b" style="left:477px;top:762px;width:170px;">南印度</p>
+<div class="box white" style="left:1208px;top:240px;width:584px;height:205px"><h3>貴霜帝國</h3><p>一至三世紀，橫跨中亞與北印度。商路暢通，僧人跟著商隊走。</p></div>
+<div class="box white" style="left:1208px;top:470px;width:584px;height:205px"><h3>犍陀羅</h3><p>東西文化交會處，最早的佛像產地之一，也出土了很早的大乘寫本。</p></div>
+<div class="box rust" style="left:1208px;top:700px;width:584px;height:205px"><h3>往東走</h3><p>二世紀後半，洛陽已經有人把大乘經典譯成漢文。</p></div>
+<p class="src">依經緯度標示的示意圖，路線為簡化畫法。洛陽譯經指支婁迦讖譯《道行般若經》（179 年）。</p>
+<aside>大乘的興起，和一條路有關，就是絲路。當時的貴霜帝國橫跨中亞和北印度，商路通暢，僧人跟著商隊移動。犍陀羅在今天的巴基斯坦西北部，是東西文化交會的地方，也是最早製作佛像的地區之一。往東，經過龜茲、于闐、敦煌，來到長安和洛陽。西元 179 年，洛陽已經有大乘經典的漢譯本了，速度相當快。</aside>
+</section>
+<section data-n="9" id="books" lang="zh-Hant">
+<p class="eye">一　興起</p>
+<h2>一場由「書」帶動的運動</h2>
+<div class="box white t" style="left:128px;top:250px;width:815px;height:300px"><h3>以前：記在人的腦子裡</h3><p>老師背給學生聽。教法跟著人走，要進入僧團、拜師，才聽得到。</p></div>
+<div class="box rust t" style="left:977px;top:250px;width:815px;height:300px"><h3>現在：寫在樺樹皮和貝葉上</h3><p>一卷書可以抄、可以送、可以帶上路。素未謀面的人，也能讀到同一部經。</p></div>
+<p class="pin lg b" style="left:128px;top:585px;width:1664px;">所以，大乘不像「另立門戶」，更像一場讀書運動：</p>
+<div class="box mist t" style="left:128px;top:655px;width:528px;height:235px"><h3>沒有自己的戒律</h3><p>大乘僧人守的是各部派原有的戒律，沒有另立一套。</p></div>
+<div class="box mist t" style="left:696px;top:655px;width:528px;height:235px"><h3>沒有分開住</h3><p>中國取經僧看到，不同立場的僧人常住在同一座寺院。</p></div>
+<div class="box mist t" style="left:1264px;top:655px;width:528px;height:235px"><h3>名稱很晚才普及</h3><p>經典先出現，過了好幾百年，碑文才常見「大乘」的稱呼。</p></div>
+<p class="src">同住情形見法顯、玄奘、義淨等人的記錄；碑文現象為現代學者的歸納。</p>
+<aside>這是近年很有意思的觀點。早期佛教靠背誦，教法在人的腦子裡。大乘興起時，剛好書寫開始普及。書可以抄、可以送、可以跨越千里。所以大乘經常勸人抄經、讀經、送經，說功德很大，這是有時代背景的。另外要破除一個印象：大乘並不是一群人出走另立門戶。他們和其他僧人住在一起，守一樣的戒律，只是讀的書不同。</aside>
+</section>
+<section data-n="10" id="said" lang="zh-Hant">
+<p class="eye">一　興起</p>
+<h2>大乘經典是佛陀說的嗎？</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:330px"><h3>第一層　歷史</h3><p>大乘經典不見於早期各部派共傳的經藏，多數學者認為是後來陸續編成的。</p></div>
+<div class="box white t" style="left:696px;top:250px;width:528px;height:330px"><h3>第二層　當時的觀念</h3><p>在古印度，「佛說」常指「符合佛的教導」。修行人在禪定中領受的教法，也被視為佛說。</p></div>
+<div class="box teal t" style="left:1264px;top:250px;width:528px;height:330px"><h3>第三層　佛陀的標準</h3><p>別只看是誰說的。和已知的教法比對，看它是否減少貪、瞋、癡。</p></div>
+<div class="box deepb" style="left:128px;top:620px;width:1020px;height:275px"><p class="big" style="font-size:44px">「自作此經典，誑惑世間人。」</p><p>這是反對者罵大乘的話，而大乘的《法華經》自己把它寫了進去。可見爭論當時就很激烈。</p></div>
+<div class="box ochre" style="left:1188px;top:620px;width:604px;height:275px"><h3>印順法師的說法</h3><p>大乘經典並非佛陀親口所說，但仍然是佛法。</p></div>
+<p class="src">引文：《妙法蓮華經・勸持品》。佛陀的標準：巴利《增支部》4.180（四大教法）、3.65 等。</p>
+<aside>這個問題吵了兩千年，我們分三層看。歷史上，多數學者認為大乘經典是後來編成的。但「後來編成」不等於「偽造」，因為古代人對作者的觀念和今天不同。最重要的是第三層：佛陀自己留下的標準，不是看誰說的，而是看內容是否符合教法、能不能減少煩惱。各位可以保留自己的判斷。傳統信仰者多半相信是佛陀親說，這個立場也應該尊重。</aside>
+</section>
+<section data-n="11" id="turns" lang="zh-Hant">
+<p class="eye">二　菩薩</p>
+<h2>三個轉向</h2>
+<table>
+<tr><th style="width:18%"></th><th style="width:41%">原本的重點</th><th style="width:41%">大乘的重點</th></tr>
+<tr><td><b>目標</b></td><td>成為阿羅漢，止息自己的苦</td><td>成為佛，帶領所有人離苦</td></tr>
+<tr><td><b>動力</b></td><td>想離開輪迴</td><td>看見別人受苦，心裡放不下</td></tr>
+<tr><td><b>看世界</b></td><td>人沒有不變的「我」</td><td>一切事物都沒有不變的本質</td></tr>
+</table>
+<div class="box mist t" style="left:128px;top:610px;width:528px;height:240px"><h3>不是全新的</h3><p>早期經典就有慈悲，佛陀的前世也叫「菩薩」。</p></div>
+<div class="box mist t" style="left:696px;top:610px;width:528px;height:240px"><h3>改變的是位置</h3><p>慈悲從修行的一部分，變成修行的核心。</p></div>
+<div class="box rust t" style="left:1264px;top:610px;width:528px;height:240px"><h3>開放給所有人</h3><p>菩薩原本指佛陀的前身，現在每個人都可以當。</p></div>
+<p class="src">左欄為典型化的說法；早期佛教與部派內部也有不同的主張。</p>
+<aside>大乘和之前的佛教差在哪裡？可以整理成三個轉向：目標、動力，以及看世界的方式。但不要誤會成以前的佛教沒有慈悲，那不公平，早期經典就有慈心的修習。真正改變的是位置，慈悲從配角變成主角。還有一點很關鍵：「菩薩」這個詞，原本專指成佛以前的釋迦牟尼，大乘把這個身分開放給每一個人。</aside>
+</section>
+<section data-n="12" id="compare" lang="zh-Hant">
+<p class="eye">二　菩薩</p>
+<h2>阿羅漢、菩薩、佛</h2>
+<table>
+<tr><th style="width:16%"></th><th style="width:26%">阿羅漢</th><th style="width:32%">菩薩</th><th style="width:26%">佛</th></tr>
+<tr><td>是誰</td><td>止息煩惱的聖者</td><td>發願成佛、幫助眾生的人</td><td>圓滿覺悟的人</td></tr>
+<tr><td>比喻</td><td>照著地圖走出沙漠</td><td>學畫地圖，邊學邊帶人走</td><td>找到路，也畫出地圖</td></tr>
+<tr><td>還有煩惱嗎</td><td>沒有了</td><td>初學者有，逐漸減少</td><td>完全沒有</td></tr>
+<tr><td>何時離開輪迴</td><td>這一生結束後</td><td>願意一再回來</td><td>不受輪迴束縛</td></tr>
+</table>
+<div class="box ochre" style="left:128px;top:710px;width:1664px;height:180px"><h3>關於「小乘」這個詞</h3><p>它是大乘一方的說法，帶有貶意。今天的南傳佛教也不等於古代的「小乘」，所以本簡報不使用這個稱呼。</p></div>
+<p class="src">沙漠地圖為本簡報自擬的比喻；大乘內部對阿羅漢是否究竟，看法不一。</p>
+<aside>這三個詞常被混用。阿羅漢已經完全解脫，不是不及格。菩薩是還在路上的人，但他選的路比較長，因為目標是學會幫助所有人。佛則是自己找到路，又能把路教給別人。另外請注意下方：「小乘」這個詞帶有貶意，南傳佛教徒聽到會不舒服，所以現在的學術界和佛教界多半避免使用。</aside>
+</section>
+<section data-n="13" id="wings" lang="zh-Hant">
+<svg aria-label="一隻鳥，左翼慈悲，右翼智慧" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M960 420 C760 230 420 240 250 330 C420 340 520 400 600 470 C740 440 860 460 960 560 Z" fill="#B23A5B"/><path d="M960 420 C1160 230 1500 240 1670 330 C1500 340 1400 400 1320 470 C1180 440 1060 460 960 560 Z" fill="#3D4E9E"/><ellipse cx="960" cy="480" rx="52" ry="110" fill="#E9B04A"/><circle cx="960" cy="355" r="36" fill="#E9B04A"/></svg>
+<p class="eye">二　菩薩</p>
+<h2>菩提心：兩隻翅膀才能飛</h2>
+<p class="pin " style="left:480px;top:335px;width:340px;font-size:52px;font-weight:700;color:#fff;text-align:center">慈悲</p>
+<p class="pin " style="left:1100px;top:335px;width:340px;font-size:52px;font-weight:700;color:#fff;text-align:center">智慧</p>
+<div class="box white t" style="left:128px;top:625px;width:528px;height:260px"><h3>只有慈悲</h3><p>心腸好，卻看不清楚。容易累垮，或越幫越忙。</p></div>
+<div class="box ochre t" style="left:696px;top:625px;width:528px;height:260px"><h3>兩者一起</h3><p>發願：為了幫助所有眾生，我要成佛。這個決心叫<b>菩提心</b>。</p></div>
+<div class="box white t" style="left:1264px;top:625px;width:528px;height:260px"><h3>只有智慧</h3><p>看得透，卻冷冷的。知道一切會過去，就不想管了。</p></div>
+<p class="src">悲智雙運為大乘傳統的共同說法；翅膀是常見比喻。</p>
+<aside>成為菩薩的起點，是一個決心，叫做菩提心：為了幫助所有眾生，我要成佛。它有兩個部分，像鳥的兩隻翅膀。一邊是慈悲，一邊是智慧。只有慈悲，很多照顧者都有經驗，會把自己累垮。只有智慧，看得很透，卻會變得冷淡。兩邊都有，才飛得起來。後面講到的「空」，就是智慧這隻翅膀。</aside>
+</section>
+<section data-n="14" id="six" lang="zh-Hant">
+<p class="eye">二　菩薩</p>
+<h2>六度：菩薩的六項訓練</h2>
+<table>
+<tr><th style="width:16%">六度</th><th style="width:20%">對治</th><th style="width:64%">生活裡的樣子</th></tr>
+<tr><td><b>布施</b></td><td>捨不得</td><td>給錢、給時間、給知識，也給人安全感</td></tr>
+<tr><td><b>持戒</b></td><td>隨便傷人</td><td>說話算話，不占便宜</td></tr>
+<tr><td><b>忍辱</b></td><td>容易生氣</td><td>被誤會時，先不反擊</td></tr>
+<tr><td><b>精進</b></td><td>懶散</td><td>做對的事，今天也做一點</td></tr>
+<tr><td><b>禪定</b></td><td>散亂</td><td>專心陪一個人，不看手機</td></tr>
+<tr><td><b>般若</b></td><td>看不清</td><td>不把任何事物看成固定不變</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:795px;width:1664px;height:105px"><p class="lg">「度」是到對岸。前五項像腳，<b>般若智慧像眼睛</b>，沒有它會走錯方向。</p></div>
+<p class="src">生活例子為本簡報自擬。「五度如盲，般若如導」為傳統說法。</p>
+<aside>有了決心，要怎麼練？大乘提出六項訓練，叫六度，也叫六波羅蜜。請看右欄，每一項都可以在生活裡做。布施不只是給錢，給人安全感也是，經典稱為「無畏施」。最後一項般若是關鍵。傳統說，前五項沒有般若，就像盲人走路，走得很勤快，方向卻不對。下一頁就用布施當例子，看看加上般若有什麼不同。</aside>
+</section>
+<section data-n="15" id="give" lang="zh-Hant">
+<svg aria-label="給的人、收的人、給的東西構成三角形" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M560 330 L260 760 L860 760 Z" fill="#E6E6F3" stroke="#9694AE" stroke-width="5"/></svg>
+<p class="eye">二　菩薩</p>
+<h2>給了，就放下</h2>
+<div class="box teal c" style="left:410px;top:265px;width:300px;height:100px"><p class="b">給的人</p></div>
+<div class="box teal c" style="left:128px;top:705px;width:300px;height:100px"><p class="b">收的人</p></div>
+<div class="box teal c" style="left:690px;top:705px;width:300px;height:100px"><p class="b">給的東西</p></div>
+<p class="pin b" style="left:410px;top:535px;width:300px;text-align:center">都沒有固定<br>不變的本質</p>
+<div class="box white" style="left:1040px;top:250px;width:752px;height:160px"><h3>一般的給</h3><p>「我幫了你，你怎麼沒有感謝我？」</p></div>
+<div class="box rust" style="left:1040px;top:435px;width:752px;height:160px"><h3>菩薩的給</h3><p>給了就放下，不記帳，也不覺得自己高人一等。</p></div>
+<div class="box white" style="left:1040px;top:620px;width:752px;height:160px"><h3>為什麼做得到</h3><p>沒有固定不變的「我」和「你」，也就沒有誰欠誰。</p></div>
+<p class="pin b" style="left:1040px;top:820px;width:752px;color:#3D4E9E">「菩薩於法，應無所住，行於布施。」</p>
+<p class="src">引文：《金剛般若波羅蜜經》（鳩摩羅什譯）。</p>
+<aside>我們都有過這種經驗：幫了別人，對方沒有道謝，心裡就不舒服。原本是好事，結果變成苦。《金剛經》說，菩薩布施時不要抓著三件事：我是給的人、你是收的人、我給了什麼。傳統稱為「三輪體空」。這不是要人麻木，而是讓善意不附帶帳單。這就是般若和布施合作的樣子，也是空的智慧最實用的地方。</aside>
+</section>
+<section data-n="16" id="path" lang="zh-Hant">
+<svg aria-label="五個階段逐級上升" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="path-22203A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22203A" stroke="none"/></marker></defs><path d="M276 594 Q288 550 456 560" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#path-22203A)"/><path d="M618 509 Q630 465 798 475" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#path-22203A)"/><path d="M960 424 Q972 380 1140 390" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#path-22203A)"/><path d="M1302 339 Q1314 295 1482 305" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#path-22203A)"/></svg>
+<p class="eye">二　菩薩</p>
+<h2>一條很長很長的路</h2>
+<div class="box white c" style="left:128px;top:600px;width:296px;height:185px"><h3>發心</h3><p>立下成佛的願</p></div>
+<div class="box white c" style="left:470px;top:515px;width:296px;height:185px"><h3>打基礎</h3><p>修六度，累積<br>善行與智慧</p></div>
+<div class="box ochre c" style="left:812px;top:430px;width:296px;height:185px"><h3>第一次看見</h3><p>親自體驗到空，<br>進入「初地」</p></div>
+<div class="box teal c" style="left:1154px;top:345px;width:296px;height:185px"><h3>十地</h3><p>一層一層，能力<br>與慈悲越來越大</p></div>
+<div class="box rust c" style="left:1496px;top:260px;width:296px;height:185px"><h3>成佛</h3><p>智慧與慈悲<br>都圓滿</p></div>
+<div class="box mist t" style="left:1040px;top:630px;width:752px;height:250px"><h3>要多久？</h3><p>傳統說要「三大阿僧祇劫」，也就是長到數不清的時間。重點在於：既然這麼久，就不必急著算自己走到哪裡了。</p></div>
+<p class="pin " style="left:128px;top:830px;width:860px;">也有宗派主張，這一生就能成佛，例如禪宗與密教。</p>
+<p class="src">階位各經論分法不同（如五道、十地、五十二位），此圖為簡化。</p>
+<aside>菩薩道分成許多階段，這裡簡化成五步。中間最重要的轉折，是第一次親自體驗到空，叫做「初地」，之後還有十個層次。要多久呢？傳統的說法是三大阿僧祇劫，長到數不清。聽起來很嚇人，但反過來想，既然這麼長，就不用焦慮進度，專心做眼前這一件善事。後來也有宗派認為不必等那麼久，這是另一個大題目。</aside>
+</section>
+<section data-n="17" id="four" lang="zh-Hant">
+<p class="eye">二　菩薩</p>
+<h2>四大菩薩：把四種品質畫成人</h2>
+<table>
+<tr><th style="width:14%">菩薩</th><th style="width:14%">代表</th><th style="width:30%">常見造型</th><th style="width:42%">經典裡的樣子</th></tr>
+<tr><td><b>觀音</b></td><td>慈悲</td><td>淨瓶、楊柳；千手千眼</td><td>聽見求救的聲音，就去幫忙</td></tr>
+<tr><td><b>文殊</b></td><td>智慧</td><td>持劍、騎獅子</td><td>劍用來斬斷混亂的想法</td></tr>
+<tr><td><b>普賢</b></td><td>行動</td><td>騎六牙白象</td><td>願望要落實成行為</td></tr>
+<tr><td><b>地藏</b></td><td>願力</td><td>手持錫杖與寶珠</td><td>走進最苦的地方救人</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:690px;width:815px;height:205px"><h3>信仰的讀法</h3><p>他們是真實的菩薩，會回應人的祈求。許多人從中得到力量。</p></div>
+<div class="box white t" style="left:977px;top:690px;width:815px;height:205px"><h3>象徵的讀法</h3><p>他們是人人都能培養的品質。拜觀音，也提醒自己去聽別人的苦。</p></div>
+<p class="src">「四大菩薩」並列及其四大名山道場，是在中國成形的說法。</p>
+<aside>廟裡那麼多菩薩，怎麼認？先認這四位就夠了。觀音是慈悲，文殊是智慧，普賢是行動，地藏是願力。四個合起來，就是一個完整的菩薩：心軟、腦清楚、會動手、不放棄。下面兩種讀法，很多佛教徒同時採用，並不衝突。今天不替大家決定要信哪一種，但第二種讀法，沒有信仰的人也用得上。</aside>
+</section>
+<section data-n="18" id="family" lang="zh-Hant">
+<svg aria-label="七類大乘經典形成年代的橫條圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M500 290 L500 830" stroke="#CBCADD" stroke-width="2"/><path d="M655 290 L655 830" stroke="#CBCADD" stroke-width="2"/><path d="M810 290 L810 830" stroke="#CBCADD" stroke-width="2"/><path d="M965 290 L965 830" stroke="#CBCADD" stroke-width="2"/><path d="M1120 290 L1120 830" stroke="#CBCADD" stroke-width="2"/><path d="M1275 290 L1275 830" stroke="#CBCADD" stroke-width="2"/><path d="M1430 290 L1430 830" stroke="#CBCADD" stroke-width="2"/><path d="M1585 290 L1585 830" stroke="#CBCADD" stroke-width="2"/><path d="M1740 290 L1740 830" stroke="#CBCADD" stroke-width="2"/></svg>
+<p class="eye">三　經典</p>
+<h2>大乘經典的家族圖</h2>
+<p class="pin sm" style="left:410px;top:240px;width:180px;text-align:center">前 100</p>
+<p class="pin sm" style="left:720px;top:240px;width:180px;text-align:center">100 年</p>
+<p class="pin sm" style="left:1030px;top:240px;width:180px;text-align:center">300 年</p>
+<p class="pin sm" style="left:1340px;top:240px;width:180px;text-align:center">500 年</p>
+<p class="pin sm" style="left:1650px;top:240px;width:180px;text-align:center">700 年</p>
+<p class="pin b" style="left:128px;top:311px;width:340px;">般若經</p>
+<div class="pin" style="left:500px;top:305px;width:1085px;height:56px;background:#3D4E9E;border-radius:6px"></div>
+<p class="pin " style="left:1601px;top:311px;width:400px;"><span style="background:#F8F6F4;padding-right:8px">空</span></p>
+<p class="pin b" style="left:128px;top:386px;width:340px;">維摩詰經</p>
+<div class="pin" style="left:732px;top:380px;width:232px;height:56px;background:#3D4E9E;border-radius:6px"></div>
+<p class="pin " style="left:981px;top:386px;width:400px;"><span style="background:#F8F6F4;padding-right:8px">在家也能覺悟</span></p>
+<p class="pin b" style="left:128px;top:461px;width:340px;">法華經</p>
+<div class="pin" style="left:732px;top:455px;width:264px;height:56px;background:#B23A5B;border-radius:6px"></div>
+<p class="pin " style="left:1012px;top:461px;width:400px;"><span style="background:#F8F6F4;padding-right:8px">人人都能成佛</span></p>
+<p class="pin b" style="left:128px;top:536px;width:340px;">淨土經典</p>
+<div class="pin" style="left:732px;top:530px;width:388px;height:56px;background:#B23A5B;border-radius:6px"></div>
+<p class="pin " style="left:1136px;top:536px;width:400px;"><span style="background:#F8F6F4;padding-right:8px">佛的願力</span></p>
+<p class="pin b" style="left:128px;top:611px;width:340px;">華嚴經</p>
+<div class="pin" style="left:810px;top:605px;width:465px;height:56px;background:#E9B04A;border-radius:6px"></div>
+<p class="pin " style="left:1291px;top:611px;width:400px;"><span style="background:#F8F6F4;padding-right:8px">一切互相映照</span></p>
+<p class="pin b" style="left:128px;top:686px;width:340px;">如來藏經典</p>
+<div class="pin" style="left:965px;top:680px;width:388px;height:56px;background:#E9B04A;border-radius:6px"></div>
+<p class="pin " style="left:1368px;top:686px;width:400px;"><span style="background:#F8F6F4;padding-right:8px">本來就有佛性</span></p>
+<p class="pin b" style="left:128px;top:761px;width:340px;">唯識經典</p>
+<div class="pin" style="left:1120px;top:755px;width:232px;height:56px;background:#3D4E9E;border-radius:6px"></div>
+<p class="pin " style="left:1368px;top:761px;width:400px;"><span style="background:#F8F6F4;padding-right:8px">心如何造出世界</span></p>
+<p class="pin lg" style="left:128px;top:848px;width:1664px;">每一部經都像一條河，經過幾百年、許多人的手，<b>越流越寬</b>。</p>
+<p class="src">年代為學界的概略估計，各家差異不小；華嚴、般若兩類尤其經歷長期增編。</p>
+<aside>大乘經典不是一次出現的，也不是一個人寫的。這張圖是大概的形成時間，橫條的長度，表示它在幾百年裡不斷增補。右邊的短語，是各部經最重要的一句話，先有個印象就好。接下來我會一部一部介紹，每一部只給一個畫面。</aside>
+</section>
+<section data-n="19" id="grow" lang="zh-Hant">
+<p class="eye">三　經典</p>
+<h2>般若經：從一卷到六百卷</h2>
+<p class="pin b" style="left:128px;top:258px;width:360px;">《心經》</p>
+<div class="pin" style="left:480px;top:250px;width:5px;height:60px;background:#3D4E9E;border-radius:4px"></div>
+<p class="pin " style="left:521px;top:258px;width:300px;">1 卷，約 260 字</p>
+<p class="pin b" style="left:128px;top:340px;width:360px;">《金剛經》</p>
+<div class="pin" style="left:480px;top:332px;width:5px;height:60px;background:#3D4E9E;border-radius:4px"></div>
+<p class="pin " style="left:521px;top:340px;width:300px;">1 卷，約五千字</p>
+<p class="pin b" style="left:128px;top:422px;width:360px;">《小品般若經》</p>
+<div class="pin" style="left:480px;top:414px;width:19px;height:60px;background:#3D4E9E;border-radius:4px"></div>
+<p class="pin " style="left:539px;top:422px;width:300px;">10 卷</p>
+<p class="pin b" style="left:128px;top:504px;width:360px;">《大品般若經》</p>
+<div class="pin" style="left:480px;top:496px;width:51px;height:60px;background:#3D4E9E;border-radius:4px"></div>
+<p class="pin " style="left:571px;top:504px;width:300px;">27 卷</p>
+<p class="pin b" style="left:128px;top:586px;width:360px;">《大般若經》</p>
+<div class="pin" style="left:480px;top:578px;width:1140px;height:60px;background:#B23A5B;border-radius:4px"></div>
+<p class="pin " style="left:1300px;top:586px;width:300px;color:#fff;text-align:right;left:1290px">600 卷</p>
+<div class="box white t" style="left:128px;top:685px;width:815px;height:215px"><h3>為什麼越寫越長？</h3><p>同一個道理，換不同的對象反覆說明。最後又濃縮成《心經》《金剛經》這樣的精華。</p></div>
+<div class="box rust t" style="left:977px;top:685px;width:815px;height:215px"><h3>兩百六十字，說了什麼？</h3><p>只說一件事：沒有任何東西能獨立、固定、永遠存在。包括教你的這套道理。</p></div>
+<p class="src">卷數依漢譯本，大品依鳩摩羅什譯本通行分卷。《心經》字數依玄奘譯本；其成書過程學界仍有討論。</p>
+<aside>般若是智慧的意思。般若經是最早出現的大乘經典之一，它像樹一樣長大，最長的《大般若經》有六百卷，是玄奘翻譯的。反過來，《心經》只有兩百六十個字。不管長短，講的都是同一件事：空。這一頁先講到「沒有任何東西能獨立、固定、永遠存在」，後面思想的部分會好好拆解。</aside>
+</section>
+<section data-n="20" id="diamond" lang="zh-Hant">
+<svg aria-label="三步驟：標籤、看穿、再使用" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="diamond-22203A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22203A" stroke="none"/></marker></defs><path d="M545 420 L640 420" fill="none" stroke="#22203A" stroke-width="7" marker-end="url(#diamond-22203A)"/><path d="M1175 420 L1270 420" fill="none" stroke="#22203A" stroke-width="7" marker-end="url(#diamond-22203A)"/></svg>
+<p class="eye">三　經典</p>
+<h2>《金剛經》：看穿標籤的練習</h2>
+<div class="box white c" style="left:128px;top:290px;width:410px;height:260px"><h3>所謂「好學生」</h3><p>一個現成的標籤</p></div>
+<div class="box rust c" style="left:650px;top:290px;width:520px;height:260px"><h3>並不是固定的「好學生」</h3><p>他會變，也不只這一面；換個老師，評價就不同</p></div>
+<div class="box teal c" style="left:1280px;top:290px;width:512px;height:260px"><h3>所以叫做「好學生」</h3><p>知道是標籤，仍然可以用</p></div>
+<p class="pin b" style="left:128px;top:235px;width:1664px;color:#3D4E9E">《金剛經》最常用的句型：「莊嚴佛土者，即非莊嚴，是名莊嚴。」</p>
+<div class="box deepb" style="left:128px;top:600px;width:1000px;height:290px"><p class="big" style="font-size:52px">「應無所住而生其心。」</p><p>心不黏在任何東西上，但仍然活潑地作用。相傳六祖惠能就是聽到這句話而開悟。</p></div>
+<div class="box white t" style="left:1168px;top:600px;width:624px;height:290px"><h3>它在教什麼？</h3><p>先用標籤，再看穿標籤，最後靈活地用標籤。不是叫人什麼都不想。</p></div>
+<p class="src">引文：《金剛般若波羅蜜經》（鳩摩羅什譯）。好學生的例子為本簡報自擬；惠能事見《六祖壇經》。</p>
+<aside>《金剛經》讀起來像繞口令：某某，不是某某，所以叫某某。用一個例子就懂了。我們說一個孩子是「好學生」，這是標籤。仔細看，他有很多面，也一直在變，沒有一個固定的好學生在那裡。看懂之後，標籤還是可以用，只是不會被它綁住，對孩子、對自己都是。所以重點在最後一句：不黏著，但心仍然活著。</aside>
+</section>
+<section data-n="21" id="heart" lang="zh-Hant">
+<svg aria-label="起伏的海浪" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M235 412 Q380 302 525 412 T815 412 T1105 412 T1395 412 T1685 412" stroke="#7FAFC4" stroke-width="14" fill="none"/></svg>
+<p class="eye">三　經典</p>
+<h2>《心經》：一句話，最多誤會</h2>
+<p class="pin " style="left:128px;top:250px;width:1664px;font-family:'Noto Serif TC',serif;font-size:52px;font-weight:700;text-align:center;color:#3D4E9E">「色不異空，空不異色；色即是空，空即是色。」</p>
+<p class="pin lg b" style="left:300px;top:496px;width:560px;text-align:center">浪：看得見的形狀</p>
+<p class="pin lg b" style="left:1000px;top:496px;width:640px;text-align:center">水：沒有哪一道浪能離開它</p>
+<div class="box white t" style="left:128px;top:570px;width:528px;height:235px"><h3>色</h3><p>不是指美色，是一切有形的事物，包括身體。</p></div>
+<div class="box rust t" style="left:696px;top:570px;width:528px;height:235px"><h3>空</h3><p>不是「沒有」，是「沒有獨立不變的本質」。</p></div>
+<div class="box white t" style="left:1264px;top:570px;width:528px;height:235px"><h3>即是</h3><p>不是兩樣東西相加。事物本身，就是依條件而有的。</p></div>
+<p class="pin lg" style="left:128px;top:835px;width:1664px;text-align:center">所以浪來了可以好好看，浪走了，也沒有什麼真的失去。</p>
+<p class="src">引文：《般若波羅蜜多心經》（玄奘譯）。海浪是方便的比喻，不可把「空」當成萬物的原料。</p>
+<aside>《心經》最有名的一句，誤會也最多。色不是美色，是一切有形的東西。空也不是什麼都沒有。借用海浪來看：浪有形狀，有起有落，但沒有一道浪能離開水、離開風而獨立存在。說浪是空的，不是說沒有浪，而是說沒有一道「自己存在的浪」。這個比喻也有限制：空並不是另一種像水的東西，它只是在描述事物的情況。</aside>
+</section>
+<section data-n="22" id="house" lang="zh-Hant">
+<svg aria-label="失火的房子，三輛車，最後變成大白牛車" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="house-22203A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22203A" stroke="none"/></marker></defs><path d="M170 540 L170 390 L330 270 L490 390 L490 540 Z" fill="#E6E6F3" stroke="#22203A" stroke-width="8"/><path transform="translate(230 500) scale(1.2)" d="M0 -110 C50 -50 60 10 0 40 C-60 10 -50 -50 0 -110 Z" fill="#B23A5B"/><path transform="translate(330 480) scale(1.6)" d="M0 -110 C50 -50 60 10 0 40 C-60 10 -50 -50 0 -110 Z" fill="#B23A5B"/><path transform="translate(430 505) scale(1.1)" d="M0 -110 C50 -50 60 10 0 40 C-60 10 -50 -50 0 -110 Z" fill="#B23A5B"/><path transform="translate(330 500) scale(0.8)" d="M0 -110 C50 -50 60 10 0 40 C-60 10 -50 -50 0 -110 Z" fill="#E9B04A"/><path d="M530 420 L640 420" fill="none" stroke="#22203A" stroke-width="7" marker-end="url(#house-22203A)"/><path d="M1130 420 L1240 420" fill="none" stroke="#22203A" stroke-width="7" marker-end="url(#house-22203A)"/></svg>
+<p class="eye">三　經典</p>
+<h2>《法華經》：失火的房子</h2>
+<div class="box white c" style="left:660px;top:250px;width:450px;height:94px"><p class="b">羊車：聲聞的教法</p></div>
+<div class="box white c" style="left:660px;top:358px;width:450px;height:94px"><p class="b">鹿車：緣覺的教法</p></div>
+<div class="box white c" style="left:660px;top:466px;width:450px;height:94px"><p class="b">牛車：菩薩的教法</p></div>
+<div class="box ochre c" style="left:1260px;top:280px;width:532px;height:250px"><p class="big">大白牛車</p><p>每個孩子都得到同樣最好的車</p></div>
+<p class="pin b" style="left:128px;top:560px;width:404px;text-align:center">房子失火，孩子還在玩</p>
+<div class="box white t" style="left:128px;top:635px;width:812px;height:250px"><h3>故事在說什麼</h3><p>用孩子喜歡的玩具，先把他們引出來。各種教法都是好意的方便，最後的目的只有一個。</p></div>
+<div class="box rust t" style="left:980px;top:635px;width:812px;height:250px"><h3>所以叫「一乘」</h3><p>車看起來有三種，其實只有一種：大家都走向成佛，沒有人被留下。</p></div>
+<p class="src">《妙法蓮華經・譬喻品》。「一乘」：「十方佛土中，唯有一乘法，無二亦無三。」（〈方便品〉）</p>
+<aside>《法華經》最擅長說故事。有位父親發現房子失火，孩子們在裡面玩得忘我，怎麼喊都不出來。他說：外面有羊車、鹿車、牛車，快來選！孩子們衝了出來，父親給每個人一輛最好的大白牛車。這在說：佛陀講過許多不同的教法，是因為聽的人不同，但目的只有一個，讓每個人都成佛。這種靈活的教法叫「方便」。</aside>
+</section>
+<section data-n="23" id="parables" lang="zh-Hant">
+<p class="eye">三　經典</p>
+<h2>《法華經》的另外四個畫面</h2>
+<table>
+<tr><th style="width:20%">畫面</th><th style="width:52%">故事</th><th style="width:28%">想說的事</th></tr>
+<tr><td><b>流浪的兒子</b></td><td>富翁的兒子流落在外，忘了自己是誰，父親慢慢引他回家</td><td>我們低估了自己</td></tr>
+<tr><td><b>衣服裡的寶珠</b></td><td>朋友把寶珠縫在他衣服裡，他卻到處打零工過苦日子</td><td>你本來就有，只是不知道</td></tr>
+<tr><td><b>半路上的城</b></td><td>嚮導變出一座城，讓疲累的旅人休息，再繼續走</td><td>階段性的目標也有用</td></tr>
+<tr><td><b>不輕視人的比丘</b></td><td>他對每個人行禮：「我不敢輕於汝等，汝等皆當作佛。」</td><td>先相信對方能成佛</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:785px;width:1664px;height:115px"><p class="lg">四個故事都在說：<b>成佛不是少數人的事。</b></p></div>
+<p class="src">依序見《妙法蓮華經》〈信解品〉〈五百弟子受記品〉〈化城喻品〉〈常不輕菩薩品〉。</p>
+<aside>再看四個畫面，每個都很有畫面感。我特別推薦最後一個：有位比丘，見到人就行禮說，我不敢輕視你，因為你以後會成佛。別人覺得他莫名其妙，罵他、拿石頭丟他，他跑遠一點，繼續說。《法華經》說，這位比丘就是釋迦牟尼的前世。想想看，如果我們對討厭的人也這樣想，關係會有什麼變化？</aside>
+</section>
+<section data-n="24" id="vimala" lang="zh-Hant">
+<p class="eye">三　經典</p>
+<h2>《維摩詰經》：生病的居士</h2>
+<div class="box deepb" style="left:128px;top:250px;width:1040px;height:190px"><p class="big" style="font-size:46px">「以一切眾生病，是故我病。」</p><p>維摩詰是有家庭、有財產的商人。他生病了，文殊菩薩代表佛陀來探望。</p></div>
+<div class="box ochre" style="left:1208px;top:250px;width:584px;height:190px"><h3>主角不是出家人</h3><p>一位在家人，見地勝過許多大弟子。</p></div>
+<div class="box white t" style="left:128px;top:480px;width:528px;height:310px"><h3>什麼是「不二」？</h3><p>大家輪流解釋如何超越對立。輪到維摩詰，他一句話也沒說。文殊讚歎：這才是真的。</p></div>
+<div class="box rust t" style="left:696px;top:480px;width:528px;height:310px"><h3>蓮花為什麼重要？</h3><p>「高原陸地不生蓮華。」覺悟長在煩惱的泥巴裡，不在乾淨的山頂。</p></div>
+<div class="box white t" style="left:1264px;top:480px;width:528px;height:310px"><h3>淨土在哪裡？</h3><p>「隨其心淨，則佛土淨。」換一雙眼睛，這裡就不一樣。</p></div>
+<p class="pin lg" style="left:128px;top:825px;width:1664px;">它替忙碌的現代人回答了一個問題：不出家，也能修行嗎？可以。</p>
+<p class="src">《維摩詰所說經》（鳩摩羅什譯）〈文殊師利問疾品〉〈入不二法門品〉〈佛道品〉〈佛國品〉。</p>
+<aside>這部經的主角維摩詰，不是出家人，是有家庭、有事業的商人。他生病了，說：因為眾生病，所以我病。這就是菩薩的心情，像父母看到孩子生病。中間這句回答了封面的問題：蓮花不長在高原，只長在爛泥裡。煩惱不是修行的障礙，而是修行的土壤。所以在家、上班、帶孩子，都可以是道場。</aside>
+</section>
+<section data-n="25" id="net" lang="zh-Hant">
+<svg aria-label="由寶珠結成的網，每顆珠子映出其他珠子" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M190 300 L350 300" stroke="#9694AE" stroke-width="3"/><path d="M190 300 L270 475" stroke="#9694AE" stroke-width="3"/><path d="M350 300 L510 300" stroke="#9694AE" stroke-width="3"/><path d="M350 300 L270 475" stroke="#9694AE" stroke-width="3"/><path d="M350 300 L430 475" stroke="#9694AE" stroke-width="3"/><path d="M510 300 L670 300" stroke="#9694AE" stroke-width="3"/><path d="M510 300 L430 475" stroke="#9694AE" stroke-width="3"/><path d="M510 300 L590 475" stroke="#9694AE" stroke-width="3"/><path d="M670 300 L830 300" stroke="#9694AE" stroke-width="3"/><path d="M670 300 L590 475" stroke="#9694AE" stroke-width="3"/><path d="M670 300 L750 475" stroke="#9694AE" stroke-width="3"/><path d="M830 300 L990 300" stroke="#9694AE" stroke-width="3"/><path d="M830 300 L750 475" stroke="#9694AE" stroke-width="3"/><path d="M830 300 L910 475" stroke="#9694AE" stroke-width="3"/><path d="M990 300 L910 475" stroke="#9694AE" stroke-width="3"/><path d="M990 300 L1070 475" stroke="#9694AE" stroke-width="3"/><path d="M270 475 L430 475" stroke="#9694AE" stroke-width="3"/><path d="M270 475 L190 650" stroke="#9694AE" stroke-width="3"/><path d="M270 475 L350 650" stroke="#9694AE" stroke-width="3"/><path d="M430 475 L590 475" stroke="#9694AE" stroke-width="3"/><path d="M430 475 L350 650" stroke="#9694AE" stroke-width="3"/><path d="M430 475 L510 650" stroke="#9694AE" stroke-width="3"/><path d="M590 475 L750 475" stroke="#9694AE" stroke-width="3"/><path d="M590 475 L510 650" stroke="#9694AE" stroke-width="3"/><path d="M590 475 L670 650" stroke="#9694AE" stroke-width="3"/><path d="M750 475 L910 475" stroke="#9694AE" stroke-width="3"/><path d="M750 475 L670 650" stroke="#9694AE" stroke-width="3"/><path d="M750 475 L830 650" stroke="#9694AE" stroke-width="3"/><path d="M910 475 L1070 475" stroke="#9694AE" stroke-width="3"/><path d="M910 475 L830 650" stroke="#9694AE" stroke-width="3"/><path d="M910 475 L990 650" stroke="#9694AE" stroke-width="3"/><path d="M1070 475 L990 650" stroke="#9694AE" stroke-width="3"/><path d="M190 650 L350 650" stroke="#9694AE" stroke-width="3"/><path d="M190 650 L270 825" stroke="#9694AE" stroke-width="3"/><path d="M350 650 L510 650" stroke="#9694AE" stroke-width="3"/><path d="M350 650 L270 825" stroke="#9694AE" stroke-width="3"/><path d="M350 650 L430 825" stroke="#9694AE" stroke-width="3"/><path d="M510 650 L670 650" stroke="#9694AE" stroke-width="3"/><path d="M510 650 L430 825" stroke="#9694AE" stroke-width="3"/><path d="M510 650 L590 825" stroke="#9694AE" stroke-width="3"/><path d="M670 650 L830 650" stroke="#9694AE" stroke-width="3"/><path d="M670 650 L590 825" stroke="#9694AE" stroke-width="3"/><path d="M670 650 L750 825" stroke="#9694AE" stroke-width="3"/><path d="M830 650 L990 650" stroke="#9694AE" stroke-width="3"/><path d="M830 650 L750 825" stroke="#9694AE" stroke-width="3"/><path d="M830 650 L910 825" stroke="#9694AE" stroke-width="3"/><path d="M990 650 L910 825" stroke="#9694AE" stroke-width="3"/><path d="M990 650 L1070 825" stroke="#9694AE" stroke-width="3"/><path d="M270 825 L430 825" stroke="#9694AE" stroke-width="3"/><path d="M430 825 L590 825" stroke="#9694AE" stroke-width="3"/><path d="M590 825 L750 825" stroke="#9694AE" stroke-width="3"/><path d="M750 825 L910 825" stroke="#9694AE" stroke-width="3"/><path d="M910 825 L1070 825" stroke="#9694AE" stroke-width="3"/><circle cx="190" cy="300" r="34" fill="#3D4E9E"/><circle cx="209" cy="300" r="5" fill="#E9B04A"/><circle cx="200" cy="316" r="5" fill="#E9B04A"/><circle cx="180" cy="316" r="5" fill="#E9B04A"/><circle cx="171" cy="300" r="5" fill="#E9B04A"/><circle cx="180" cy="284" r="5" fill="#E9B04A"/><circle cx="200" cy="284" r="5" fill="#E9B04A"/><circle cx="350" cy="300" r="34" fill="#3D4E9E"/><circle cx="369" cy="300" r="5" fill="#E9B04A"/><circle cx="360" cy="316" r="5" fill="#E9B04A"/><circle cx="340" cy="316" r="5" fill="#E9B04A"/><circle cx="331" cy="300" r="5" fill="#E9B04A"/><circle cx="340" cy="284" r="5" fill="#E9B04A"/><circle cx="360" cy="284" r="5" fill="#E9B04A"/><circle cx="510" cy="300" r="34" fill="#3D4E9E"/><circle cx="529" cy="300" r="5" fill="#E9B04A"/><circle cx="520" cy="316" r="5" fill="#E9B04A"/><circle cx="500" cy="316" r="5" fill="#E9B04A"/><circle cx="491" cy="300" r="5" fill="#E9B04A"/><circle cx="500" cy="284" r="5" fill="#E9B04A"/><circle cx="520" cy="284" r="5" fill="#E9B04A"/><circle cx="670" cy="300" r="34" fill="#3D4E9E"/><circle cx="689" cy="300" r="5" fill="#E9B04A"/><circle cx="680" cy="316" r="5" fill="#E9B04A"/><circle cx="660" cy="316" r="5" fill="#E9B04A"/><circle cx="651" cy="300" r="5" fill="#E9B04A"/><circle cx="660" cy="284" r="5" fill="#E9B04A"/><circle cx="680" cy="284" r="5" fill="#E9B04A"/><circle cx="830" cy="300" r="34" fill="#3D4E9E"/><circle cx="849" cy="300" r="5" fill="#E9B04A"/><circle cx="840" cy="316" r="5" fill="#E9B04A"/><circle cx="820" cy="316" r="5" fill="#E9B04A"/><circle cx="811" cy="300" r="5" fill="#E9B04A"/><circle cx="820" cy="284" r="5" fill="#E9B04A"/><circle cx="840" cy="284" r="5" fill="#E9B04A"/><circle cx="990" cy="300" r="34" fill="#3D4E9E"/><circle cx="1009" cy="300" r="5" fill="#E9B04A"/><circle cx="1000" cy="316" r="5" fill="#E9B04A"/><circle cx="980" cy="316" r="5" fill="#E9B04A"/><circle cx="971" cy="300" r="5" fill="#E9B04A"/><circle cx="980" cy="284" r="5" fill="#E9B04A"/><circle cx="1000" cy="284" r="5" fill="#E9B04A"/><circle cx="270" cy="475" r="34" fill="#3D4E9E"/><circle cx="289" cy="475" r="5" fill="#E9B04A"/><circle cx="280" cy="491" r="5" fill="#E9B04A"/><circle cx="260" cy="491" r="5" fill="#E9B04A"/><circle cx="251" cy="475" r="5" fill="#E9B04A"/><circle cx="260" cy="459" r="5" fill="#E9B04A"/><circle cx="280" cy="459" r="5" fill="#E9B04A"/><circle cx="430" cy="475" r="34" fill="#3D4E9E"/><circle cx="449" cy="475" r="5" fill="#E9B04A"/><circle cx="440" cy="491" r="5" fill="#E9B04A"/><circle cx="420" cy="491" r="5" fill="#E9B04A"/><circle cx="411" cy="475" r="5" fill="#E9B04A"/><circle cx="420" cy="459" r="5" fill="#E9B04A"/><circle cx="440" cy="459" r="5" fill="#E9B04A"/><circle cx="590" cy="475" r="34" fill="#3D4E9E"/><circle cx="609" cy="475" r="5" fill="#E9B04A"/><circle cx="600" cy="491" r="5" fill="#E9B04A"/><circle cx="580" cy="491" r="5" fill="#E9B04A"/><circle cx="571" cy="475" r="5" fill="#E9B04A"/><circle cx="580" cy="459" r="5" fill="#E9B04A"/><circle cx="600" cy="459" r="5" fill="#E9B04A"/><circle cx="750" cy="475" r="34" fill="#3D4E9E"/><circle cx="769" cy="475" r="5" fill="#E9B04A"/><circle cx="760" cy="491" r="5" fill="#E9B04A"/><circle cx="740" cy="491" r="5" fill="#E9B04A"/><circle cx="731" cy="475" r="5" fill="#E9B04A"/><circle cx="740" cy="459" r="5" fill="#E9B04A"/><circle cx="760" cy="459" r="5" fill="#E9B04A"/><circle cx="910" cy="475" r="34" fill="#3D4E9E"/><circle cx="929" cy="475" r="5" fill="#E9B04A"/><circle cx="920" cy="491" r="5" fill="#E9B04A"/><circle cx="900" cy="491" r="5" fill="#E9B04A"/><circle cx="891" cy="475" r="5" fill="#E9B04A"/><circle cx="900" cy="459" r="5" fill="#E9B04A"/><circle cx="920" cy="459" r="5" fill="#E9B04A"/><circle cx="1070" cy="475" r="34" fill="#3D4E9E"/><circle cx="1089" cy="475" r="5" fill="#E9B04A"/><circle cx="1080" cy="491" r="5" fill="#E9B04A"/><circle cx="1060" cy="491" r="5" fill="#E9B04A"/><circle cx="1051" cy="475" r="5" fill="#E9B04A"/><circle cx="1060" cy="459" r="5" fill="#E9B04A"/><circle cx="1080" cy="459" r="5" fill="#E9B04A"/><circle cx="190" cy="650" r="34" fill="#3D4E9E"/><circle cx="209" cy="650" r="5" fill="#E9B04A"/><circle cx="200" cy="666" r="5" fill="#E9B04A"/><circle cx="180" cy="666" r="5" fill="#E9B04A"/><circle cx="171" cy="650" r="5" fill="#E9B04A"/><circle cx="180" cy="634" r="5" fill="#E9B04A"/><circle cx="200" cy="634" r="5" fill="#E9B04A"/><circle cx="350" cy="650" r="34" fill="#3D4E9E"/><circle cx="369" cy="650" r="5" fill="#E9B04A"/><circle cx="360" cy="666" r="5" fill="#E9B04A"/><circle cx="340" cy="666" r="5" fill="#E9B04A"/><circle cx="331" cy="650" r="5" fill="#E9B04A"/><circle cx="340" cy="634" r="5" fill="#E9B04A"/><circle cx="360" cy="634" r="5" fill="#E9B04A"/><circle cx="510" cy="650" r="34" fill="#3D4E9E"/><circle cx="529" cy="650" r="5" fill="#E9B04A"/><circle cx="520" cy="666" r="5" fill="#E9B04A"/><circle cx="500" cy="666" r="5" fill="#E9B04A"/><circle cx="491" cy="650" r="5" fill="#E9B04A"/><circle cx="500" cy="634" r="5" fill="#E9B04A"/><circle cx="520" cy="634" r="5" fill="#E9B04A"/><circle cx="670" cy="650" r="34" fill="#3D4E9E"/><circle cx="689" cy="650" r="5" fill="#E9B04A"/><circle cx="680" cy="666" r="5" fill="#E9B04A"/><circle cx="660" cy="666" r="5" fill="#E9B04A"/><circle cx="651" cy="650" r="5" fill="#E9B04A"/><circle cx="660" cy="634" r="5" fill="#E9B04A"/><circle cx="680" cy="634" r="5" fill="#E9B04A"/><circle cx="830" cy="650" r="34" fill="#3D4E9E"/><circle cx="849" cy="650" r="5" fill="#E9B04A"/><circle cx="840" cy="666" r="5" fill="#E9B04A"/><circle cx="820" cy="666" r="5" fill="#E9B04A"/><circle cx="811" cy="650" r="5" fill="#E9B04A"/><circle cx="820" cy="634" r="5" fill="#E9B04A"/><circle cx="840" cy="634" r="5" fill="#E9B04A"/><circle cx="990" cy="650" r="34" fill="#3D4E9E"/><circle cx="1009" cy="650" r="5" fill="#E9B04A"/><circle cx="1000" cy="666" r="5" fill="#E9B04A"/><circle cx="980" cy="666" r="5" fill="#E9B04A"/><circle cx="971" cy="650" r="5" fill="#E9B04A"/><circle cx="980" cy="634" r="5" fill="#E9B04A"/><circle cx="1000" cy="634" r="5" fill="#E9B04A"/><circle cx="270" cy="825" r="34" fill="#3D4E9E"/><circle cx="289" cy="825" r="5" fill="#E9B04A"/><circle cx="280" cy="841" r="5" fill="#E9B04A"/><circle cx="260" cy="841" r="5" fill="#E9B04A"/><circle cx="251" cy="825" r="5" fill="#E9B04A"/><circle cx="260" cy="809" r="5" fill="#E9B04A"/><circle cx="280" cy="809" r="5" fill="#E9B04A"/><circle cx="430" cy="825" r="34" fill="#3D4E9E"/><circle cx="449" cy="825" r="5" fill="#E9B04A"/><circle cx="440" cy="841" r="5" fill="#E9B04A"/><circle cx="420" cy="841" r="5" fill="#E9B04A"/><circle cx="411" cy="825" r="5" fill="#E9B04A"/><circle cx="420" cy="809" r="5" fill="#E9B04A"/><circle cx="440" cy="809" r="5" fill="#E9B04A"/><circle cx="590" cy="825" r="34" fill="#3D4E9E"/><circle cx="609" cy="825" r="5" fill="#E9B04A"/><circle cx="600" cy="841" r="5" fill="#E9B04A"/><circle cx="580" cy="841" r="5" fill="#E9B04A"/><circle cx="571" cy="825" r="5" fill="#E9B04A"/><circle cx="580" cy="809" r="5" fill="#E9B04A"/><circle cx="600" cy="809" r="5" fill="#E9B04A"/><circle cx="750" cy="825" r="34" fill="#3D4E9E"/><circle cx="769" cy="825" r="5" fill="#E9B04A"/><circle cx="760" cy="841" r="5" fill="#E9B04A"/><circle cx="740" cy="841" r="5" fill="#E9B04A"/><circle cx="731" cy="825" r="5" fill="#E9B04A"/><circle cx="740" cy="809" r="5" fill="#E9B04A"/><circle cx="760" cy="809" r="5" fill="#E9B04A"/><circle cx="910" cy="825" r="34" fill="#3D4E9E"/><circle cx="929" cy="825" r="5" fill="#E9B04A"/><circle cx="920" cy="841" r="5" fill="#E9B04A"/><circle cx="900" cy="841" r="5" fill="#E9B04A"/><circle cx="891" cy="825" r="5" fill="#E9B04A"/><circle cx="900" cy="809" r="5" fill="#E9B04A"/><circle cx="920" cy="809" r="5" fill="#E9B04A"/><circle cx="1070" cy="825" r="34" fill="#3D4E9E"/><circle cx="1089" cy="825" r="5" fill="#E9B04A"/><circle cx="1080" cy="841" r="5" fill="#E9B04A"/><circle cx="1060" cy="841" r="5" fill="#E9B04A"/><circle cx="1051" cy="825" r="5" fill="#E9B04A"/><circle cx="1060" cy="809" r="5" fill="#E9B04A"/><circle cx="1080" cy="809" r="5" fill="#E9B04A"/></svg>
+<p class="eye">三　經典</p>
+<h2>《華嚴經》：互相映照的網</h2>
+<div class="box deepb" style="left:1190px;top:240px;width:602px;height:200px"><h3>因陀羅網</h3><p>天神宮殿掛著一張大網，每個結上有顆寶珠，每顆都映出其他珠子。</p></div>
+<div class="box rust" style="left:1190px;top:467px;width:602px;height:200px"><h3>它在說什麼？</h3><p>一件事牽動所有事；所有事，也都在一件事裡。</p></div>
+<div class="box white" style="left:1190px;top:694px;width:602px;height:200px"><h3>一杯咖啡</h3><p>農夫、雨水、貨船、杯子、賣咖啡的人。少了哪一個，都沒有這一杯。</p></div>
+<p class="src">因陀羅網的意象見《華嚴經》，華嚴宗加以發揮。咖啡的例子為本簡報自擬。</p>
+<aside>《華嚴經》把緣起推到最大。它描述一張無邊的網，每個結上有顆寶珠，每顆珠子都映出其他所有珠子，而映像裡又有映像，沒有盡頭。這聽起來玄，看看一杯咖啡就懂了：種咖啡的農夫、那年的雨、運送的船、燒杯子的師傅，全都在這杯咖啡裡。唐代的法藏曾經用許多面鏡子和一尊佛像，向武則天說明這個道理。</aside>
+</section>
+<section data-n="26" id="pure" lang="zh-Hant">
+<svg aria-label="發願、成佛、邀請三個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="pure-22203A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22203A" stroke="none"/></marker></defs><path d="M660 365 L686 365" fill="none" stroke="#22203A" stroke-width="6" marker-end="url(#pure-22203A)"/><path d="M1228 365 L1254 365" fill="none" stroke="#22203A" stroke-width="6" marker-end="url(#pure-22203A)"/></svg>
+<p class="eye">三　經典</p>
+<h2>淨土經典：給走不動的人</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:235px"><h3>發願</h3><p>法藏比丘立下四十八個願，要建立一個人人都能安心修行的地方。</p></div>
+<div class="box white t" style="left:696px;top:250px;width:528px;height:235px"><h3>成佛</h3><p>他修行圓滿，成為阿彌陀佛，意思是無量光、無量壽。</p></div>
+<div class="box white t" style="left:1264px;top:250px;width:528px;height:235px"><h3>邀請</h3><p>願意的人，念他的名號，就能往生極樂世界，繼續修行到成佛。</p></div>
+<div class="box teal t" style="left:128px;top:525px;width:815px;height:215px"><h3>靠自己：自力</h3><p>禪修、讀經、持戒。像自己划船過河，要有體力。</p></div>
+<div class="box rust t" style="left:977px;top:525px;width:815px;height:215px"><h3>靠佛的願：他力</h3><p>相信、發願、念佛。像搭上別人的船，老人、病人、沒讀過書的人都能上。</p></div>
+<p class="pin lg" style="left:128px;top:775px;width:1664px;">極樂世界不是終點，比較像一所<b>學習環境最好的學校</b>。也有人把它理解為清淨的心。</p>
+<p class="src">《無量壽經》《觀無量壽經》《阿彌陀經》，合稱淨土三經。船與學校是比喻，類似說法見於傳統注疏。</p>
+<aside>前面的內容都不簡單，如果是老人、病人、不識字的人，怎麼辦？淨土經典給了答案。有位法藏比丘發了四十八個願，其中最重要的是第十八願：真心相信、願意來的人，念佛就能到。這是大乘慈悲最徹底的表現，不讓任何人因為能力不足而被留下。極樂世界不是享樂的終點，是繼續修行的地方。也有禪師主張，淨土就在清淨的心裡。</aside>
+</section>
+<section data-n="27" id="desk" lang="zh-Hant">
+<svg aria-label="一張桌子，拆成四類條件" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="desk-22203A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22203A" stroke="none"/></marker></defs><rect x="200" y="330" width="420" height="36" rx="6" fill="#E9B04A"/><path d="M235 366 L235 560 M585 366 L585 560" stroke="#22203A" stroke-width="22"/><path d="M680 440 L790 440" fill="none" stroke="#22203A" stroke-width="7" marker-end="url(#desk-22203A)"/></svg>
+<p class="eye">四　思想</p>
+<h2>「空」：從一張桌子開始</h2>
+<p class="pin lg b" style="left:200px;top:575px;width:420px;text-align:center">一張桌子</p>
+<div class="box white" style="left:840px;top:245px;width:952px;height:86px"><p><b>材料</b>　木頭、樹、雨水、陽光</p></div>
+<div class="box white" style="left:840px;top:343px;width:952px;height:86px"><p><b>人的工作</b>　伐木的人、木匠、搬運的人</p></div>
+<div class="box white" style="left:840px;top:441px;width:952px;height:86px"><p><b>用途</b>　坐在上面，它就成了椅子</p></div>
+<div class="box white" style="left:840px;top:539px;width:952px;height:86px"><p><b>名稱</b>　大家說好叫它「桌子」</p></div>
+<div class="box white t" style="left:128px;top:660px;width:528px;height:235px"><h3>空，不是</h3><p>不是沒有桌子，也不是說一切都沒有意義。</p></div>
+<div class="box teal t" style="left:696px;top:660px;width:528px;height:235px"><h3>空，是說</h3><p>找不到一個離開這些條件、自己存在的「桌子本身」。</p></div>
+<div class="box rust t" style="left:1264px;top:660px;width:528px;height:235px"><h3>好處是</h3><p>因為不固定，才能改變。人也一樣，沒有「天生就是這樣」。</p></div>
+<p class="src">「沒有獨立固定的本質」，佛學用語為「無自性」。桌子之例常見於中觀學的通俗解說。</p>
+<aside>大乘思想的第一個關鍵字：空。我們拆一張桌子來看。它靠木頭、木匠、用途，還有大家約定的名稱，才成為桌子。把這些都拿走，剩下一個「桌子本身」嗎？沒有。這就叫空。所以空不是沒有，桌子還是可以放茶杯。空的意思是沒有獨立、固定的本質。最重要的是右下：因為空，所以可以改變。如果本質固定，壞人永遠是壞人，生病也永遠好不了。</aside>
+</section>
+<section data-n="28" id="middle" lang="zh-Hant">
+<svg aria-label="天平，兩端是極端，中間是中道" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 570 L1720 570" stroke="#22203A" stroke-width="16"/><path d="M960 570 L900 650 L1020 650 Z" fill="#22203A"/><circle cx="960" cy="480" r="78" fill="#3D4E9E"/></svg>
+<p class="eye">四　思想</p>
+<h2>龍樹：緣起就是空</h2>
+<p class="pin lg b" style="left:860px;top:453px;width:200px;text-align:center;color:#fff">中道</p>
+<div class="box white c" style="left:200px;top:330px;width:480px;height:225px"><h3>一端：樣樣都固定</h3><p>以為事物、自己、別人<br>都有不變的本質</p></div>
+<div class="box white c" style="left:1240px;top:330px;width:480px;height:225px"><h3>另一端：什麼都沒有</h3><p>以為沒有因果，<br>做什麼都無所謂</p></div>
+<p class="pin lg b" style="left:128px;top:235px;width:1664px;text-align:center">龍樹（約二、三世紀）：用緣起說明空，走在兩端中間</p>
+<div class="box deepb" style="left:128px;top:690px;width:1000px;height:210px"><p class="big" style="font-size:46px">「眾因緣生法，我說即是空。」</p><p>凡是靠條件產生的，都沒有固定的本質。緣起和空，是同一件事的兩種說法。</p></div>
+<div class="box rust" style="left:1168px;top:690px;width:624px;height:210px"><h3>連「空」也不要抓住</h3><p>空是藥。病好了還一直吃藥，藥反而會變成新的病。</p></div>
+<p class="src">引文：《中論》〈觀四諦品〉；頌文多作「我說即是無」，青目釋文作「即是空」。捉蛇之喻同品。</p>
+<aside>把空講清楚的人，是印度的龍樹，被漢傳佛教尊為八宗共祖。他的想法其實很簡潔：佛陀說萬物靠條件產生，既然靠條件，就沒有自己獨立的本質，這就叫空。所以空不是新發明，而是把緣起推到底。他同時提醒，空有危險，理解錯了，就像抓蛇抓錯位置，會被咬。所以連空這個觀念，也不要當成一個東西抓住。</aside>
+</section>
+<section data-n="29" id="truths" lang="zh-Hant">
+<p class="eye">四　思想</p>
+<h2>二諦：同一張鈔票的兩種真實</h2>
+<div class="box mist c" style="left:128px;top:250px;width:1664px;height:150px"><h3>一般的真實（世俗諦）</h3><p>這是一千元鈔票，可以買東西。大家約定好，它就真的有用。</p></div>
+<div class="box deepb c" style="left:128px;top:440px;width:1664px;height:150px"><h3>究竟的真實（勝義諦）</h3><p>它是一張印了圖案的紙。離開約定，找不到「一千元」本身。</p></div>
+<div class="box white t" style="left:128px;top:635px;width:528px;height:215px"><h3>少了第一層</h3><p>說「錢是空的」就不付帳，那是胡鬧。因果、責任都算數。</p></div>
+<div class="box white t" style="left:696px;top:635px;width:528px;height:215px"><h3>少了第二層</h3><p>把錢、名聲、地位看成絕對，一失去就活不下去。</p></div>
+<div class="box rust t" style="left:1264px;top:635px;width:528px;height:215px"><h3>兩層一起看</h3><p>認真過日子，也知道這一切不必緊緊抓住。</p></div>
+<p class="pin b" style="left:128px;top:865px;width:1664px;text-align:center;color:#3D4E9E">《中論》：「若不依俗諦，不得第一義。」</p>
+<p class="src">引文：《中論》〈觀四諦品〉。鈔票之例為本簡報自擬。</p>
+<aside>既然一切皆空，那還要不要上班、還錢、守法？要。這裡需要「二諦」，也就是兩層真實。鈔票是很好的例子：它確實能買東西，這是一層真實；它只是一張大家約定有價值的紙，這也是真實。兩層同時成立。只看第一層，會被錢綁住；只看第二層，會變得不負責任。龍樹說，不靠日常的這一層，就沒辦法懂得深的那一層。</aside>
+</section>
+<section data-n="30" id="mind" lang="zh-Hant">
+<svg aria-label="同一片水，四種眾生看到四種樣子" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="mind-22203A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22203A" stroke="none"/></marker></defs><path d="M128 420 q52 -34 104 0 t104 0 t104 0 t104 0 L544 620 L128 620 Z" fill="#7FAFC4"/><path d="M560 500 C620 500 620 289 690 289" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#mind-22203A)"/><path d="M560 500 C620 500 620 391 690 391" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#mind-22203A)"/><path d="M560 500 C620 500 620 493 690 493" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#mind-22203A)"/><path d="M560 500 C620 500 620 595 690 595" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#mind-22203A)"/></svg>
+<p class="eye">四　思想</p>
+<h2>唯識：世界是心加工過的</h2>
+<p class="pin lg b" style="left:128px;top:500px;width:416px;text-align:center">同一片水</p>
+<div class="box white" style="left:700px;top:245px;width:560px;height:88px"><p><b>人</b>看到　可以喝的水</p></div>
+<div class="box white" style="left:700px;top:347px;width:560px;height:88px"><p><b>魚</b>看到　住的地方</p></div>
+<div class="box white" style="left:700px;top:449px;width:560px;height:88px"><p><b>天神</b>看到　晶亮的寶石</p></div>
+<div class="box white" style="left:700px;top:551px;width:560px;height:88px"><p><b>餓鬼</b>看到　膿血</p></div>
+<div class="box teal" style="left:1300px;top:245px;width:492px;height:394px"><h3>唯識的回答</h3><p>我們經驗到的世界，是心加工過的結果。每個人的心，累積了不同的習慣與經驗。</p></div>
+<div class="box white t" style="left:128px;top:680px;width:528px;height:215px"><h3>無著與世親</h3><p>約四、五世紀的兄弟，把這套心的學問整理成體系。</p></div>
+<div class="box white t" style="left:696px;top:680px;width:528px;height:215px"><h3>心的倉庫：阿賴耶識</h3><p>做過、想過的事都會留下種子，影響下一次怎麼看。</p></div>
+<div class="box rust t" style="left:1264px;top:680px;width:528px;height:215px"><h3>目的不是空談</h3><p>種子能換。改變心的習慣，世界就跟著不同。</p></div>
+<p class="src">「一水四見」出自唯識論書的傳統譬喻。對「外境是否存在」，唯識內部與學界解釋不一。</p>
+<aside>第二套思想叫唯識。龍樹說事物沒有固定本質，有人就追問：那我們為什麼看到這樣的世界？唯識的回答是，因為心。傳統的例子叫一水四見：同一片水，人看到飲料，魚看到家。現代的例子更多，同一則新聞，兩個人看到完全不同的事。唯識還提出一個像倉庫的深層心識，存放過去的習慣。網站上另有一份唯識學入門簡報，可以接著看。</aside>
+</section>
+<section data-n="31" id="seed" lang="zh-Hant">
+<p class="eye">四　思想</p>
+<h2>佛性：蜂蜜一直都在</h2>
+<table>
+<tr><th style="width:36%">《如來藏經》的比喻</th><th style="width:30%">外面蓋著的</th><th style="width:34%">裡面一直都在的</th></tr>
+<tr><td>枯萎的蓮花</td><td>凋謝發臭的花瓣</td><td>端坐其中的佛</td></tr>
+<tr><td>樹上的蜂蜜</td><td>成群的蜜蜂</td><td>純淨的蜜</td></tr>
+<tr><td>掉進髒地方的黃金</td><td>污穢</td><td>不會變質的真金</td></tr>
+<tr><td>窮人家地下的寶藏</td><td>泥土</td><td>沒人知道的財寶</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:630px;width:528px;height:250px"><h3>在說什麼</h3><p>煩惱像蜜蜂和泥土，可以清除。成佛的可能，本來就有。</p></div>
+<div class="box rust t" style="left:696px;top:630px;width:528px;height:250px"><h3>為什麼需要它</h3><p>聽到「一切皆空」會害怕的人，需要一句鼓勵：你沒有壞掉。</p></div>
+<div class="box white t" style="left:1264px;top:630px;width:528px;height:250px"><h3>它是「靈魂」嗎？</h3><p>經典有說明，它不是外道所說的「我」。但歷來爭論很多。</p></div>
+<p class="src">《大方等如來藏經》共九個比喻，此取四個。「非外道之我」見《楞伽經》。</p>
+<aside>第三套思想，叫如來藏，也就是佛性。它用了許多很美的比喻：蜂蜜一直在那裡，只是被蜜蜂圍著；黃金掉進髒水溝，過了很多年還是黃金。意思是每個人都有成佛的可能，煩惱只是外面蓋著的東西。這對後來的漢傳佛教影響極大，禪宗說見性成佛，就從這裡來。至於它和無我會不會矛盾，兩千年來一直有人在辯論。</aside>
+</section>
+<section data-n="32" id="three" lang="zh-Hant">
+<p class="eye">四　思想</p>
+<h2>三套思想，怎麼一起看？</h2>
+<table>
+<tr><th style="width:18%"></th><th style="width:26%">中觀（空）</th><th style="width:28%">唯識（心）</th><th style="width:28%">如來藏（佛性）</th></tr>
+<tr><td>回答的問題</td><td>事物有固定本質嗎？</td><td>為什麼看到這樣的世界？</td><td>我真的能成佛嗎？</td></tr>
+<tr><td>一句話</td><td>沒有，所以能改變</td><td>心加工出來的，心可以轉</td><td>能，本來就有潛力</td></tr>
+<tr><td>代表人物或經典</td><td>龍樹《中論》</td><td>無著、世親《唯識三十頌》</td><td>《如來藏經》《勝鬘經》</td></tr>
+<tr><td>容易的誤會</td><td>什麼都沒有</td><td>外面什麼都不存在</td><td>有個永恆的靈魂</td></tr>
+<tr><td>別人的質疑</td><td>會不會變成虛無？</td><td>心是不是又變成實體？</td><td>是不是偷偷放回了「我」？</td></tr>
+</table>
+<div class="box mist c" style="left:128px;top:745px;width:1664px;height:150px"><p class="lg">像看病：一個醫生幫你<b>放下執著</b>，一個教你<b>了解自己的心</b>，一個給你<b>信心</b>。</p><p>三套說法互相批評，也互相補充，沒有誰完全取代了誰。</p></div>
+<p class="src">三系分法採印順法師的架構（性空唯名、虛妄唯識、真常唯心），其他傳統另有分法。</p>
+<aside>把三套思想放在一起。中觀回答事物的本質，唯識回答經驗怎麼來，如來藏回答成佛的可能。它們確實有衝突，最後一列就是彼此的質疑，印度和西藏的論師為此辯論了一千多年。對初學者來說，可以先看它們各自在治什麼病：執著太重的，用空；想了解自己的，用唯識；沒有自信的，用佛性。</aside>
+</section>
+<section data-n="33" id="nalanda" lang="zh-Hant">
+<svg aria-label="那爛陀寺的時間軸" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M170 340 L1750 340" stroke="#CBCADD" stroke-width="16"/><path d="M226 340 L1657 340" stroke="#B23A5B" stroke-width="16"/><circle cx="225" cy="340" r="17" fill="#22203A"/><circle cx="610" cy="340" r="17" fill="#22203A"/><circle cx="1006" cy="340" r="17" fill="#22203A"/><circle cx="1657" cy="340" r="17" fill="#22203A"/></svg>
+<p class="eye">五　傳播</p>
+<h2>印度的高峰與消失</h2>
+<p class="pin " style="left:128px;top:375px;width:320px;text-align:left">五世紀<br>那爛陀寺創建</p>
+<p class="pin " style="left:450px;top:375px;width:320px;text-align:center">約 630 年代<br>玄奘在此求學</p>
+<p class="pin " style="left:846px;top:375px;width:320px;text-align:center">八、九世紀<br>密教興盛</p>
+<p class="pin " style="left:1497px;top:375px;width:320px;text-align:center">約 1200 年<br>寺院遭戰火摧毀</p>
+<p class="pin lg b" style="left:128px;top:262px;width:1100px;">那爛陀寺：存在約七百年的佛教大學</p>
+<div class="box white t" style="left:128px;top:505px;width:815px;height:385px"><h3>學些什麼？</h3><p>大乘各派、其他部派的教理、邏輯、文法、醫學都教。學生來自中國、朝鮮、西藏與東南亞。</p><p>玄奘記載，守門的人會先考問，答不出來就進不去。</p></div>
+<div class="box white t" style="left:977px;top:505px;width:815px;height:385px"><h3>佛教為什麼在印度衰落？</h3><p>‧ 依賴王室與大寺院，和村落的關係變弱</p><p>‧ 印度教復興，吸收了許多佛教的元素</p><p>‧ 失去資助，加上戰爭破壞</p><p>原因不只一個，過程長達好幾百年。</p></div>
+<p class="src">那爛陀約五世紀由笈多王朝建立。衰落原因為學界常見的歸納，各家比重不同。</p>
+<aside>大乘在印度的高峰，是那爛陀寺，它可以說是世界上最早的大型大學之一。玄奘就是去那裡留學。佛教後來卻在印度幾乎消失了。常聽到的說法是被戰爭消滅，這只是最後一擊。更早之前，佛教就因為集中在大寺院、依賴王室，而和一般人疏遠，許多元素也被印度教吸收。幸好在那之前，它已經走出印度了。</aside>
+</section>
+<section data-n="34" id="translate" lang="zh-Hant">
+<p class="eye">五　傳播</p>
+<h2>翻譯：把一個世界搬進另一種語言</h2>
+<table>
+<tr><th style="width:16%">譯者</th><th style="width:16%">年代</th><th style="width:28%">來歷</th><th style="width:40%">留下的影響</th></tr>
+<tr><td><b>支婁迦讖</b></td><td>二世紀</td><td>來自貴霜的大月氏人</td><td>最早把般若、淨土類經典譯成漢文</td></tr>
+<tr><td><b>鳩摩羅什</b></td><td>344–413</td><td>龜茲人，父親是印度人</td><td>《法華經》《金剛經》，流暢好讀</td></tr>
+<tr><td><b>真諦</b></td><td>499–569</td><td>印度人，經海路來華</td><td>在戰亂中翻譯唯識論書</td></tr>
+<tr><td><b>玄奘</b></td><td>602–664</td><td>中國人，西行約十七年</td><td>譯出一千三百多卷，力求精準</td></tr>
+</table>
+<div class="box rust t" style="left:128px;top:640px;width:528px;height:245px"><h3>我們天天在用</h3><p>世界、剎那、方便、因緣、煩惱，都因佛經翻譯而普及。</p></div>
+<div class="box white t" style="left:696px;top:640px;width:528px;height:245px"><h3>一開始借用道家的詞</h3><p>早期有人用「無」來說「空」，後來才慢慢分清楚。</p></div>
+<div class="box white t" style="left:1264px;top:640px;width:528px;height:245px"><h3>一場國家級的工程</h3><p>皇帝出資，幾百人分工：口譯、筆錄、潤稿、校對。</p></div>
+<p class="src">年代依通行說法，鳩摩羅什、玄奘生年有異說。部分詞語漢語原已有之，因譯經而有了新的意義。</p>
+<aside>大乘能在東亞生根，靠的是一場長達將近一千年的翻譯工程。先看這四位，特別是鳩摩羅什，我們今天讀的《金剛經》《法華經》，大多是他的譯本，一千六百年了還很好讀。玄奘去印度來回十七年，回來後翻譯了一千三百多卷。左下角很有意思：世界、剎那、方便這些詞，都和佛經有關。我們每天都在說佛教的語言。</aside>
+</section>
+<section data-n="35" id="schools" lang="zh-Hant">
+<p class="eye">五　傳播</p>
+<h2>中國的八個宗派，各選一條路</h2>
+<table>
+<tr><th style="width:20%">宗派</th><th style="width:30%">主要依據</th><th style="width:50%">一句話</th></tr>
+<tr><td><b>天台宗</b></td><td>《法華經》</td><td>把全部經典整理成一張地圖</td></tr>
+<tr><td><b>華嚴宗</b></td><td>《華嚴經》</td><td>一即一切，一切即一</td></tr>
+<tr><td><b>法相宗</b></td><td>唯識論典</td><td>玄奘所傳，分析心的結構</td></tr>
+<tr><td><b>三論宗</b></td><td>《中論》等</td><td>龍樹的空，在中國的傳承</td></tr>
+<tr><td><b>律宗、密宗</b></td><td>戒律；密教經典</td><td>重視戒律；重視儀式與持咒</td></tr>
+<tr><td><b>淨土宗</b></td><td>淨土三經</td><td>念佛，人人做得到</td></tr>
+<tr><td><b>禪宗</b></td><td>不立文字</td><td>直接看見自己的本性</td></tr>
+</table>
+<div class="box rust c" style="left:128px;top:850px;width:1664px;height:68px"><p class="lg">唐末動亂之後，最能持續的是<b>禪</b>與<b>淨土</b>：不必依賴大量經書與寺產。</p></div>
+<p class="src">「八宗」為後世的歸納。會昌滅佛：845 年前後。禪宗實際上也重視《金剛經》《楞伽經》等。</p>
+<aside>經典太多了，要從哪裡讀起？中國人的辦法是選一部或一類當中心，組織其他的經典，這就形成宗派。傳統說有八宗。天台和華嚴是理論的高峰，禪和淨土是實踐的代表。唐朝末年遭遇滅佛和戰亂，依靠經書和大寺院的宗派受到重創，禪和淨土比較能延續。後來兩者又合流，所以今天很多寺院既禪修，也念佛。</aside>
+</section>
+<section data-n="36" id="spread" lang="zh-Hant">
+<svg aria-label="大乘從印度傳往東亞與西藏的路線" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="spread-22203A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22203A" stroke="none"/></marker></defs><path d="M412 540 C480 540 480 385 550 385" fill="none" stroke="#22203A" stroke-width="6" marker-end="url(#spread-22203A)"/><path d="M412 570 C480 570 480 725 550 725" fill="none" stroke="#22203A" stroke-width="6" marker-end="url(#spread-22203A)"/><path d="M924 385 C1000 385 1000 310 1070 310" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#spread-22203A)"/><path d="M924 385 C1000 385 1000 457 1070 457" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#spread-22203A)"/><path d="M924 385 C1000 385 1000 604 1070 604" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#spread-22203A)"/><path d="M924 725 C1000 725 1000 751 1070 751" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#spread-22203A)"/></svg>
+<p class="eye">五　傳播</p>
+<h2>從印度走到整個東亞</h2>
+<div class="box deepb c" style="left:128px;top:470px;width:280px;height:170px"><h3>印度</h3><p>大乘的源頭</p></div>
+<div class="box rust c" style="left:560px;top:300px;width:360px;height:170px"><h3>中國</h3><p>一、二世紀起傳入</p></div>
+<div class="box teal c" style="left:560px;top:640px;width:360px;height:170px"><h3>西藏</h3><p>七世紀起傳入</p></div>
+<div class="box white" style="left:1080px;top:245px;width:712px;height:130px"><h3>韓國</h3><p>四世紀。元曉主張調和各派</p></div>
+<div class="box white" style="left:1080px;top:392px;width:712px;height:130px"><h3>日本</h3><p>六世紀。淨土、禪、日蓮各自成宗</p></div>
+<div class="box white" style="left:1080px;top:539px;width:712px;height:130px"><h3>越南</h3><p>約二、三世紀起。禪與淨土並行</p></div>
+<div class="box white" style="left:1080px;top:686px;width:712px;height:130px"><h3>蒙古、喜馬拉雅</h3><p>承接藏傳，重視辯經與密法</p></div>
+<p class="pin lg" style="left:128px;top:855px;width:1664px;text-align:center">同一部《法華經》，在不同的土地上，長出了<b>不同的花</b>。</p>
+<p class="src">傳入年代為概數。台灣的佛教主要來自閩南，1949 年後又有大陸各地僧人來台。</p>
+<aside>大乘有兩條主要的傳播路線。一條往東北，進入中國，再到韓國、日本，以及越南。越南很早就有海路傳入的佛教，後來又受中國影響。另一條往北，進入西藏，再到蒙古。西藏保留了印度晚期的學風，特別重視辯論和密教修持。所以大家看到日本和尚結婚、西藏喇嘛辯經、台灣寺院吃素，差異很大，但根源都在印度大乘。</aside>
+</section>
+<section data-n="37" id="guanyin" lang="zh-Hant">
+<svg aria-label="觀音形象的四個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="guanyin-22203A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22203A" stroke="none"/></marker></defs><path d="M518 395 L545 395" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#guanyin-22203A)"/><path d="M944 395 L971 395" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#guanyin-22203A)"/><path d="M1370 395 L1397 395" fill="none" stroke="#22203A" stroke-width="5" marker-end="url(#guanyin-22203A)"/></svg>
+<p class="eye">五　傳播</p>
+<h2>觀音的一千年變身</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:290px"><h3>印度</h3><p class="sm b">約二世紀起</p><p>年輕王子的樣貌，男性形象，手持蓮花</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:290px"><h3>中亞、敦煌</h3><p class="sm b">約五至十世紀</p><p>有的畫著鬍子，也出現千手千眼</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:290px"><h3>宋代以後</h3><p class="sm b">約十世紀起</p><p>白衣、送子、魚籃，多為女性形象</p></div>
+<div class="box rust c" style="left:1406px;top:250px;width:386px;height:290px"><h3>今天</h3><p class="sm b">台灣與東亞</p><p>像母親一樣的「觀音媽」</p></div>
+<div class="box deepb" style="left:128px;top:580px;width:1000px;height:320px"><p class="lg b">對方需要什麼身分，就現什麼身分</p><p>這是〈普門品〉的大意。經中一一列出三十三種身分：佛、出家人、在家人、官員、婦女、小孩，都可以。</p></div>
+<div class="box ochre" style="left:1168px;top:580px;width:624px;height:320px"><h3>這就是「方便」</h3><p>慈悲不變，樣子一直在變。大乘走到哪裡，就學會說那裡的話。</p></div>
+<p class="src">《妙法蓮華經・觀世音菩薩普門品》逐一列舉三十三種身分。</p>
+<aside>用一個例子看大乘怎麼適應新環境：觀音。在印度，觀音是男性形象，像一位年輕的王子。敦煌壁畫裡，有些觀音還畫著鬍子。到了宋代以後，漸漸以女性形象為主，今天更像媽媽。這是走樣嗎？《法華經》早就說了：對方需要什麼身分，觀音就用什麼身分出現。慈悲不變，形式可以變，這正是大乘的生命力。</aside>
+</section>
+<section data-n="38" id="modern" lang="zh-Hant">
+<p class="eye">五　傳播</p>
+<h2>走進現代：菩薩去哪裡上班？</h2>
+<table>
+<tr><th style="width:30%">人物或團體</th><th style="width:34%">主張</th><th style="width:36%">做的事</th></tr>
+<tr><td><b>太虛</b>（1890–1947）</td><td>人生佛教：先把人做好</td><td>改革僧教育，辦佛學院</td></tr>
+<tr><td><b>印順</b>（1906–2005）</td><td>人間佛教：在人間成佛</td><td>用現代方法研究佛教史</td></tr>
+<tr><td><b>一行禪師</b>（1926–2022）</td><td>入世佛教：正念就是行動</td><td>戰地救援、和平運動、正念教學</td></tr>
+<tr><td><b>台灣的佛教團體</b></td><td>把菩薩精神落實到社會</td><td>醫療、救災、教育、禪修、文化</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:635px;width:528px;height:220px"><h3>以前的問題</h3><p>佛教被看成只辦喪事、只管來世。</p></div>
+<div class="box rust t" style="left:696px;top:635px;width:528px;height:220px"><h3>現在的回答</h3><p>醫院、學校、災區、環保站，都是道場。</p></div>
+<div class="box white t" style="left:1264px;top:635px;width:528px;height:220px"><h3>還在討論的事</h3><p>走進社會做事時，怎麼保有修行的深度？</p></div>
+<p class="src">一行禪師為法號。各團體理念與做法不同，此處只列共同方向。</p>
+<aside>近代佛教被批評只替死人念經。太虛大師提出「人生佛教」，要先把人做好。印順法師接著提倡「人間佛教」。越戰期間，一行禪師帶著年輕人救助難民，稱為入世佛教。在台灣，許多團體投入醫療、救災和教育。這些都是菩薩精神的現代版。當然也有人提醒，做事之外，不能忘了修心，這個平衡至今還在討論。</aside>
+</section>
+<section data-n="39" id="myths" lang="zh-Hant">
+<p class="eye">六　回到自己</p>
+<h2>幾個常見的誤會</h2>
+<table>
+<tr><th style="width:42%">常聽到的說法</th><th style="width:58%">比較準確的說法</th></tr>
+<tr><td>空就是什麼都沒有</td><td>沒有固定不變的本質，所以能改變</td></tr>
+<tr><td>大乘比較高級，南傳比較低級</td><td>目標與重點不同，兩者都源自佛陀的教法</td></tr>
+<tr><td>菩薩就是有求必應的神</td><td>菩薩是發願幫助眾生的修行者，也是我們的榜樣</td></tr>
+<tr><td>慈悲就是什麼都答應</td><td>沒有智慧的慈悲，可能幫倒忙</td></tr>
+<tr><td>念佛只是求死後有好地方</td><td>目標是在好的環境裡繼續修行，最後回來幫助人</td></tr>
+<tr><td>有佛性，所以不必修行</td><td>蜂蜜在，蜜蜂也還在</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">簡單的檢查：這個理解，讓我的<b>執著變少，還是變多</b>？</p></div>
+<p class="src">右欄為本簡報依前述經論所作的整理；不同宗派的說法會有出入。</p>
+<aside>最後整理幾個誤會。第一個最重要，空不是虛無。第二個要特別小心，今天各傳統的佛教徒互相尊重，不需要比高下。第四個對現代人很實用：慈悲不等於有求必應，有時候說不，才是真的幫忙。第六個用我們前面的比喻，蜂蜜確實在那裡，但是蜜蜂沒有趕走，你還是吃不到。</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<p class="eye">六　回到自己</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　看穿標籤</h3><p>遇到討厭的人，想一想：他只有這一面嗎？</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　給了就放下</h3><p>今天做一件好事，不說出去，也不等對方道謝。</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　把別人放進願望裡</h3><p>許願時，多加一句：「也希望他們都好。」</p></div>
+<p class="pin lg b" style="left:1190px;top:250px;width:602px;color:#E9B04A">還想往下走</p>
+<p class="pin " style="left:1190px;top:315px;width:602px;">入門：《心經》，先讀一種白話註解。</p>
+<p class="pin " style="left:1190px;top:385px;width:602px;">故事：《法華經》〈譬喻品〉。</p>
+<p class="pin " style="left:1190px;top:455px;width:602px;">在家生活：《維摩詰經》。</p>
+<p class="pin b" style="left:1190px;top:545px;width:602px;color:#E9B04A">「譬如一燈，燃百千燈，<br>冥者皆明，明終不盡。」</p>
+<p class="pin sm" style="left:1190px;top:650px;width:602px;color:#B9B6D6">《維摩詰所說經》</p>
+<p class="pin " style="left:128px;top:790px;width:1664px;color:#B9B6D6">開場的問題：您游上岸了，接下來呢？</p>
+<p class="pin lg" style="left:128px;top:840px;width:1664px;color:#E9B04A">大乘的回答是：<b>學會游泳，然後回去，帶更多人上岸。</b></p>
+<aside>最後帶走三件事。第一，看穿標籤，這是空的智慧。第二，給了就放下，這是布施加上般若。第三，把別人放進自己的願望裡，這就是菩提心最小的版本。右邊這句話出自《維摩詰經》：一盞燈點亮千百盞燈，自己的光不會減少。回到開場，水裡還有很多人。我們不必馬上成為菩薩，今天先點亮一盞就好。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

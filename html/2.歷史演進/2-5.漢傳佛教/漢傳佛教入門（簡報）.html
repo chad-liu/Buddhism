@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漢傳佛教入門：一棵移植成活的大樹</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#2E2420;--paper:#FAF7F0;--mist:#F0E6D6;--deep:#2B1D18;--teal:#9C3D2E;--ochre:#DDA63A;--rust:#2F6673;--soft:#6B5B50}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FAF7F0;color:#2E2420}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#6B5B50}
+section.dark{background:#2B1D18;color:#E6EFEC}
+section.dark::after{color:#CDBBA6}
+section.gold{background:#DDA63A;color:#2E2420}
+section.gold::after{color:#2E2420}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#2F6673}
+.dark .eye{color:#DDA63A}
+.gold .eye{color:#2E2420}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#6B5B50}
+.dark .src{color:#CDBBA6}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FBFCFA;color:#2E2420;border:2px solid #DCCFBC}
+.mist{background:#F0E6D6;color:#2E2420}
+.teal{background:#9C3D2E;color:#F5FAF8}
+.deepb{background:#2B1D18;color:#E6EFEC}
+.ochre{background:#DDA63A;color:#2E2420}
+.rust{background:#2F6673;color:#FFF6EF}
+.ghost{border:2px dashed #A89684;color:#2E2420}
+.ghostd{border:2px solid #A07A5A;color:#E6EFEC}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#2F6673}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#9C3D2E}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#1C120E;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #DCCFBC}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #A89684;border-radius:6px;background:#2B1D18;color:#E6EFEC;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#1C120E;color:#E6EFEC;font-size:20px;line-height:1.7;border-top:2px solid #DDA63A;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #DDA63A}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M1370 800 Q1400 640 1360 470 L1440 470 Q1430 640 1470 800 Z" fill="#A07A5A"/><path d="M1390 560 Q1300 500 1220 430" stroke="#A07A5A" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M1430 540 Q1520 480 1610 400" stroke="#A07A5A" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M1400 480 L1400 330" stroke="#A07A5A" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M1385 790 Q1300 850 1190 860" stroke="#A07A5A" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M1420 795 Q1420 870 1400 930" stroke="#A07A5A" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M1455 790 Q1540 850 1660 860" stroke="#A07A5A" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M1400 800 Q1340 880 1280 920" stroke="#A07A5A" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M1445 800 Q1500 880 1560 920" stroke="#A07A5A" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="1200" cy="390" r="120" fill="#2F6673" opacity="1"/><circle cx="1620" cy="370" r="125" fill="#2F6673" opacity="1"/><circle cx="1400" cy="280" r="150" fill="#9C3D2E" opacity="1"/><circle cx="1300" cy="250" r="85" fill="#DDA63A" opacity="1"/><circle cx="1520" cy="250" r="90" fill="#DDA63A" opacity="1"/><circle cx="1130" cy="470" r="70" fill="#9C3D2E" opacity="1"/><circle cx="1700" cy="460" r="72" fill="#9C3D2E" opacity="1"/><circle cx="1290" cy="400" r="60" fill="#DDA63A" opacity="1"/><circle cx="1520" cy="390" r="58" fill="#2F6673" opacity="1"/><path d="M1060 800 L1780 800" stroke="#CDBBA6" stroke-width="5"/></svg>
+<p class="pin" style="left:128px;top:270px;width:900px;font-size:34px;font-weight:700;color:#DDA63A">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:330px;width:900px;font-size:104px">漢傳佛教<br>入門</h1>
+<p class="pin big" style="left:128px;top:620px;width:900px;font-size:50px;color:#F0E6D6">一棵移植成活的大樹</p>
+<aside>歡迎大家。漢傳佛教，就是用漢文經典、在漢字文化圈發展出來的佛教。台灣大部分的寺院都屬於這個傳統。今天我們把它想成一棵從印度移植過來的樹：它怎麼活下來、怎麼適應新的土壤，最後又長成了什麼樣子。不需要佛學基礎，也不預設信仰。</aside>
+</section>
+<section data-n="2" id="quiz" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>猜猜看：哪些是印度原本就有的？</h2>
+<table>
+<tr><th style="width:42%">您在寺院看到的</th><th style="width:58%">從哪裡來</th></tr>
+<tr><td>出家人剃髮、受戒、打坐</td><td><b>印度</b>：佛陀時代就有</td></tr>
+<tr><td>出家人都姓「釋」</td><td><b>漢地</b>：四世紀道安法師提倡</td></tr>
+<tr><td>出家人一律吃素</td><td><b>漢地</b>：六世紀梁武帝大力推行</td></tr>
+<tr><td>笑嘻嘻的大肚彌勒佛</td><td><b>漢地</b>：相傳是十世紀的布袋和尚</td></tr>
+<tr><td>敲木魚誦經</td><td><b>漢地</b>：在漢傳寺院發展出來</td></tr>
+<tr><td>農曆七月普度</td><td><b>融合</b>：佛教盂蘭盆，加上道教中元</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">我們以為的「佛教」，有一大半是<b>在漢地長出來的</b>。</p></div>
+<p class="src">吃素在印度部分大乘經典中已有提倡，但成為全體僧團的規範，主要是在漢地。</p>
+<aside>先玩個遊戲。這幾樣大家都看過，請猜猜哪些是印度原本就有的？答案可能讓您意外：剃髮、受戒、打坐是印度的，而姓釋、一律吃素、大肚彌勒、敲木魚，都是在漢地形成的。農曆七月普度，則是佛教和道教的混合。所以今天要問的是：佛教到了中國，到底改變了什麼，又保留了什麼？</aside>
+</section>
+<section data-n="3" id="soil" lang="zh-Hant">
+<svg aria-label="三道關卡" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="soil-9C3D2E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9C3D2E" stroke="none"/></marker></defs><path d="M392 630 L392 690" fill="none" stroke="#9C3D2E" stroke-width="7" marker-end="url(#soil-9C3D2E)"/><path d="M960 630 L960 690" fill="none" stroke="#9C3D2E" stroke-width="7" marker-end="url(#soil-9C3D2E)"/><path d="M1528 630 L1528 690" fill="none" stroke="#9C3D2E" stroke-width="7" marker-end="url(#soil-9C3D2E)"/></svg>
+<p class="eye">開場</p>
+<h2>移植要過三關</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:370px"><p class="b acc">第一關　語言</p><h3>印度的話，怎麼變成漢字？</h3><p>一邊是拼音、變化繁複，一邊是單音節的方塊字。連「空」都找不到對應的詞。</p></div>
+<div class="box white t" style="left:696px;top:250px;width:528px;height:370px"><p class="b acc">第二關　家庭</p><h3>出家，不就是不孝嗎？</h3><p>儒家重視傳宗接代、奉養父母。剃髮離家，正好踩在最痛的地方。</p></div>
+<div class="box white t" style="left:1264px;top:250px;width:528px;height:370px"><p class="b acc">第三關　皇權</p><h3>和尚要不要拜皇帝？</h3><p>在印度，國王會向僧人行禮。在中國，天下沒有人可以不拜皇帝。</p></div>
+<div class="box deepb c" style="left:128px;top:705px;width:1664px;height:180px"><p class="big" style="font-size:46px">一棵熱帶的樹，怎麼在新的土壤活下來？</p><p>它花了大約五百年適應，然後長出印度沒有的枝葉。</p></div>
+<p class="src">「五百年」指一世紀傳入，到六、七世紀本土宗派成形的概略時間。</p>
+<aside>把一棵熱帶的樹種到溫帶，不是挖個洞就好。佛教進入中國也有三關要過。第一關是語言，兩種語言完全不同。第二關是家庭，出家在當時看來就是不孝。第三關是皇權，中國的皇帝不能接受有人不向他低頭。今天的故事，可以說就是佛教怎麼一關一關過，過的時候又改變了自己什麼。</aside>
+</section>
+<section data-n="4" id="roadmap" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>六段路</h2>
+<div class="box teal c" style="left:128px;top:240px;width:110px;height:94px"><p class="lg b">一</p></div>
+<div class="box white" style="left:254px;top:240px;width:1538px;height:94px"><p class="lg"><b>傳入</b>　誰帶來的？當時的人怎麼看它？</p></div>
+<div class="box teal c" style="left:128px;top:350px;width:110px;height:94px"><p class="lg b">二</p></div>
+<div class="box white" style="left:254px;top:350px;width:1538px;height:94px"><p class="lg"><b>譯經</b>　一場接近一千年的翻譯工程</p></div>
+<div class="box rust c" style="left:128px;top:460px;width:110px;height:94px"><p class="lg b">三</p></div>
+<div class="box white" style="left:254px;top:460px;width:1538px;height:94px"><p class="lg"><b>宗派</b>　經典這麼多，怎麼整理？八個答案</p></div>
+<div class="box teal c" style="left:128px;top:570px;width:110px;height:94px"><p class="lg b">四</p></div>
+<div class="box white" style="left:254px;top:570px;width:1538px;height:94px"><p class="lg"><b>扎根</b>　滅佛、孝道、吃素、禪淨合流</p></div>
+<div class="box teal c" style="left:128px;top:680px;width:110px;height:94px"><p class="lg b">五</p></div>
+<div class="box white" style="left:254px;top:680px;width:1538px;height:94px"><p class="lg"><b>近現代</b>　從清末的谷底，到今天的台灣</p></div>
+<div class="box teal c" style="left:128px;top:790px;width:110px;height:94px"><p class="lg b">六</p></div>
+<div class="box white" style="left:254px;top:790px;width:1538px;height:94px"><p class="lg"><b>帶走的事</b>　常見誤會，以及三件可以用的事</p></div>
+<aside>今天走六段路。大致照著時間順序：先看怎麼傳進來，再看怎麼翻譯，接著是最精彩的宗派，然後是它怎麼在社會裡扎根，最後回到近代和今天的台灣。第三段比較深，會用畫面和例子來說明。哪一頁聽不懂，先放著沒關係，記住「移植的樹」這個畫面就好。</aside>
+</section>
+<section data-n="5" id="line" lang="zh-Hant">
+<svg aria-label="漢傳佛教兩千年時間軸" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="330" width="252" height="90" rx="6" fill="#A89684"/><rect x="384" y="330" width="209" height="90" rx="6" fill="#9C3D2E"/><rect x="597" y="330" width="259" height="90" rx="6" fill="#DDA63A"/><rect x="903" y="330" width="706" height="90" rx="6" fill="#2F6673"/><rect x="1614" y="330" width="146" height="90" rx="6" fill="#9C3D2E"/><path d="M180 420 L180 470" stroke="#2E2420" stroke-width="4"/><path d="M451 420 L451 470" stroke="#2E2420" stroke-width="4"/><path d="M649 420 L649 470" stroke="#2E2420" stroke-width="4"/><path d="M810 420 L810 470" stroke="#2E2420" stroke-width="4"/><path d="M1129 420 L1129 470" stroke="#2E2420" stroke-width="4"/><path d="M1635 420 L1635 470" stroke="#2E2420" stroke-width="4"/></svg>
+<p class="eye">一　傳入</p>
+<h2>兩千年，一張圖</h2>
+<p class="pin b" style="left:128px;top:350px;width:252px;text-align:center;color:#fff">傳入</p>
+<p class="pin b" style="left:384px;top:350px;width:209px;text-align:center;color:#fff">生根</p>
+<p class="pin b" style="left:597px;top:350px;width:259px;text-align:center">開花</p>
+<p class="pin b" style="left:903px;top:350px;width:706px;text-align:center;color:#fff">融入生活</p>
+<p class="pin b" style="left:1614px;top:350px;width:146px;text-align:center;color:#fff">革新</p>
+<p class="pin sm" style="left:128px;top:478px;width:170px;text-align:center">一世紀<br>最早的記載</p>
+<p class="pin sm" style="left:366px;top:478px;width:170px;text-align:center">401 年<br>羅什到長安</p>
+<p class="pin sm" style="left:564px;top:478px;width:170px;text-align:center">645 年<br>玄奘歸國</p>
+<p class="pin sm" style="left:725px;top:478px;width:170px;text-align:center">845 年<br>會昌滅佛</p>
+<p class="pin sm" style="left:1044px;top:478px;width:170px;text-align:center">宋元明清<br>禪淨合流</p>
+<p class="pin sm" style="left:1550px;top:478px;width:170px;text-align:center">1866 年<br>金陵刻經處</p>
+<div class="box white t" style="left:128px;top:610px;width:528px;height:235px"><h3>傳入到生根</h3><p>先被當成一種道術，戰亂中才真正深入人心。</p></div>
+<div class="box ochre t" style="left:696px;top:610px;width:528px;height:235px"><h3>隋唐開花</h3><p>本土宗派出現，思想不輸印度。</p></div>
+<div class="box white t" style="left:1264px;top:610px;width:528px;height:235px"><h3>融入生活</h3><p>理論少有突破，卻進入節日、飲食、文學和每個家庭。</p></div>
+<p class="src">各階段界線為概略，便於理解；五代十國略去不標。</p>
+<aside>先看整體。灰色是傳入期，佛教還很小，很多人以為它是一種道術。接著是南北朝，天下大亂，佛教真正生根。隋唐是開花期，天台、華嚴、禪、淨土都在這時成熟。宋代以後，理論上的創新變少了，但是它進入了日常生活。常有人說宋以後佛教衰落，換個角度看，也可以說它已經融入空氣裡了。</aside>
+</section>
+<section data-n="6" id="route" lang="zh-Hant">
+<svg aria-label="佛教傳入中國的陸路與海路" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="240" width="1040" height="665" rx="6" fill="#F0E6D6"/><path d="M513 560 L277 421 L471 301 L671 326 L906 416 L983 409" fill="none" stroke="#9C3D2E" stroke-width="7"/><path d="M277 421 L420 373 L671 326" fill="none" stroke="#9C3D2E" stroke-width="7"/><path d="M433 827 Q711 936 864 889 T988 591 Q1119 593 1081 452" fill="none" stroke="#2F6673" stroke-width="7" stroke-dasharray="16 12"/><path d="M513 560 L433 827" fill="none" stroke="#2F6673" stroke-width="7" stroke-dasharray="16 12"/><circle cx="277" cy="421" r="12" fill="#2E2420" opacity="1"/><circle cx="420" cy="373" r="12" fill="#2E2420" opacity="1"/><circle cx="471" cy="301" r="12" fill="#2E2420" opacity="1"/><circle cx="671" cy="326" r="12" fill="#2E2420" opacity="1"/><circle cx="906" cy="416" r="12" fill="#2E2420" opacity="1"/><circle cx="983" cy="409" r="12" fill="#2E2420" opacity="1"/><circle cx="1081" cy="452" r="12" fill="#2E2420" opacity="1"/><circle cx="988" cy="591" r="12" fill="#2E2420" opacity="1"/><circle cx="433" cy="827" r="12" fill="#2E2420" opacity="1"/><circle cx="513" cy="560" r="12" fill="#2E2420" opacity="1"/></svg>
+<p class="eye">一　傳入</p>
+<h2>兩條路：駱駝和帆船</h2>
+<p class="pin b" style="left:217px;top:359px;width:140px;">犍陀羅</p>
+<p class="pin b" style="left:436px;top:387px;width:140px;">于闐</p>
+<p class="pin b" style="left:451px;top:245px;width:140px;">龜茲</p>
+<p class="pin b" style="left:641px;top:266px;width:140px;">敦煌</p>
+<p class="pin b" style="left:846px;top:434px;width:140px;">長安</p>
+<p class="pin b" style="left:963px;top:349px;width:140px;">洛陽</p>
+<p class="pin b" style="left:1071px;top:392px;width:140px;">建康</p>
+<p class="pin b" style="left:892px;top:567px;width:140px;">廣州</p>
+<p class="pin b" style="left:303px;top:803px;width:140px;">獅子國</p>
+<p class="pin b" style="left:535px;top:536px;width:140px;">那爛陀</p>
+<div class="box teal" style="left:1208px;top:240px;width:584px;height:208px"><h3>陸路：沙漠裡的綠洲</h3><p>僧人跟著商隊，在綠洲之間移動。龜茲、于闐、敦煌都是佛教重鎮。</p></div>
+<div class="box rust" style="left:1208px;top:468px;width:584px;height:208px"><h3>海路：跟著季風走</h3><p>從斯里蘭卡、東南亞，到廣州和建康。法顯就是搭船回國的。</p></div>
+<div class="box white" style="left:1208px;top:696px;width:584px;height:208px"><h3>來的人是誰？</h3><p>早期譯經的多半不是印度人，而是安息、月氏、康居等地的中亞人。</p></div>
+<p class="src">依經緯度標示的示意圖，路線為簡化畫法。獅子國即今斯里蘭卡。</p>
+<aside>佛教沿著兩條路進來。陸路是絲綢之路，紅線，從犍陀羅經過龜茲或于闐，在敦煌會合，再到長安、洛陽。海路是藍色虛線，從斯里蘭卡經東南亞到廣州、建康，建康就是今天的南京。還有件事常被忽略：最早來翻譯佛經的，多半是中亞人，不是印度人。所以我們接到的佛教，已經先經過中亞這一站。</aside>
+</section>
+<section data-n="7" id="first" lang="zh-Hant">
+<p class="eye">一　傳入</p>
+<h2>傳說和史料，要分開看</h2>
+<table>
+<tr><th style="width:16%">時間</th><th style="width:48%">事件</th><th style="width:36%">性質</th></tr>
+<tr><td>前 2 年</td><td>大月氏使者口授《浮屠經》</td><td>史書注引，常被視為最早記載</td></tr>
+<tr><td>65 年</td><td>皇帝的弟弟楚王英，同時拜黃老和佛</td><td>史書記載，較可靠</td></tr>
+<tr><td>約 68 年</td><td>漢明帝夢見金人，派人取經，建白馬寺</td><td>流傳最廣，但傳說成分較多</td></tr>
+<tr><td>約 148 年</td><td>安世高到洛陽，開始翻譯佛經</td><td>最早有系統的譯經</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:650px;width:1000px;height:245px"><h3>當時的人怎麼看佛？</h3><p>一位會飛、會放光、長生不老的外國神仙。宮廷裡，佛和老子放在一起拜。</p></div>
+<div class="box ochre" style="left:1168px;top:650px;width:624px;height:245px"><h3>誤會也有用</h3><p>因為看起來像熟悉的東西，陌生的宗教才進得了門。</p></div>
+<p class="src">《三國志》裴注引《魏略》；《後漢書・楚王英傳》。白馬寺故事的早期文獻年代有爭議。</p>
+<aside>佛教什麼時候傳入中國？最有名的故事是漢明帝夢見金人，派人去取經，用白馬馱回來，所以蓋了白馬寺。這個故事很美，但傳說成分不少。比較可靠的是楚王英，史書說他同時拜黃老和佛。可見當時的人，把佛當成一位外國神仙。這是誤會，但也是佛教能進門的原因。</aside>
+</section>
+<section data-n="8" id="clash" lang="zh-Hant">
+<p class="eye">一　傳入</p>
+<h2>文化衝突：儒家的質疑，佛教的回答</h2>
+<table>
+<tr><th style="width:48%">當時的質疑</th><th style="width:52%">佛教的回答</th></tr>
+<tr><td>身體髮膚受之父母，怎麼可以剃頭？</td><td>真正的孝，是幫父母脫離痛苦</td></tr>
+<tr><td>不結婚、沒有後代，祖先誰來拜？</td><td>出家的功德，可以迴向歷代祖先</td></tr>
+<tr><td>為什麼不向皇帝下跪？</td><td>出家人不求世俗名位，用教化回報社會</td></tr>
+<tr><td>不耕田、不交稅，誰養你們？</td><td>後來禪宗的回答：自己種田</td></tr>
+<tr><td>外國人的宗教，為什麼要信？</td><td>道理不分國界；聖人不只生在中國</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:708px;width:812px;height:198px"><h3>慧遠寫了一本書</h3><p>《沙門不敬王者論》：出家人已經離開世俗的規則，所以不必跪拜。</p></div>
+<div class="box rust t" style="left:980px;top:708px;width:812px;height:198px"><h3>皇權最後贏了多少？</h3><p>東晉時爭取成功。後來，僧官和出家執照（度牒）都由朝廷掌管。</p></div>
+<p class="src">質疑與回答綜合自《牟子理惑論》《弘明集》等文獻的常見論點，為白話整理。</p>
+<aside>佛教面對的是一個已經很成熟的文明，質疑非常尖銳。剃頭不孝、沒有後代不孝、不拜皇帝不忠。佛教不是硬碰硬，而是重新解釋：我不是不孝，我是用更大的方式盡孝。東晉的慧遠更寫了一本書，主張出家人不必向皇帝跪拜，當時真的爭取成功了。不過時間一長，皇帝還是透過發執照、設僧官，把佛教管了起來。</aside>
+</section>
+<section data-n="9" id="geyi" lang="zh-Hant">
+<svg aria-label="格義的三個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="geyi-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M548 400 L620 400" fill="none" stroke="#2E2420" stroke-width="7" marker-end="url(#geyi-2E2420)"/><path d="M1108 400 L1180 400" fill="none" stroke="#2E2420" stroke-width="7" marker-end="url(#geyi-2E2420)"/></svg>
+<p class="eye">一　傳入</p>
+<h2>格義：借別人的話，說自己的事</h2>
+<div class="box white c" style="left:128px;top:260px;width:416px;height:280px"><h3>第一步：借用</h3><p>用老莊的「無」<br>來解釋佛教的「空」</p></div>
+<div class="box ochre c" style="left:636px;top:260px;width:416px;height:280px"><h3>第二步：發現不對</h3><p>「無」是萬物的源頭，<br>「空」是沒有固定本質</p></div>
+<div class="box rust c" style="left:1196px;top:260px;width:596px;height:280px"><h3>第三步：重新翻譯</h3><p>鳩摩羅什帶來精確的譯本，<br>弟子僧肇用漢文把「空」講清楚</p></div>
+<div class="box white t" style="left:128px;top:590px;width:815px;height:300px"><h3>這種方法叫「格義」</h3><p>用大家懂的概念，去解釋不懂的概念。就像第一次看到火車的人，叫它「鐵馬」。有用，但會誤導。</p></div>
+<div class="box mist t" style="left:977px;top:590px;width:815px;height:300px"><h3>為什麼剛好是這時候？</h3><p>魏晉的讀書人流行談「玄」，喜歡討論「有」和「無」。佛教的話題正好接得上，於是進入了上層社會。</p></div>
+<p class="src">「鐵馬」為本簡報自擬的比喻。「格義」的確切做法與範圍，學界有不同看法。</p>
+<aside>要怎麼對沒聽過佛教的人解釋空？當時的辦法是借用老子和莊子的詞，這叫格義。好處是一聽就懂，壞處是一聽就誤會。老莊的無，是萬物的源頭；佛教的空，是說事物沒有固定的本質，兩者並不相同。一直到五世紀初，鳩摩羅什帶來更精確的翻譯，才慢慢分清楚。其實我們今天說佛教就是心理學，也是一種現代的格義。</aside>
+</section>
+<section data-n="10" id="chaos" lang="zh-Hant">
+<p class="eye">一　傳入</p>
+<h2>亂世，是佛教生根的季節</h2>
+<div class="box deepb c" style="left:128px;top:250px;width:1664px;height:150px"><p class="big" style="font-size:44px">三一一年洛陽陷落，三一六年長安陷落，北方大亂一百多年。</p></div>
+<div class="box white t" style="left:128px;top:440px;width:528px;height:260px"><h3>老百姓需要安慰</h3><p>親人死於戰亂，儒家很少談死後。佛教說：生命不會這樣就結束，善惡也不會白費。</p></div>
+<div class="box white t" style="left:696px;top:440px;width:528px;height:260px"><h3>外族君主需要它</h3><p>他們也不是漢人，「外國的宗教」反而親切，還能團結各民族。</p></div>
+<div class="box white t" style="left:1264px;top:440px;width:528px;height:260px"><h3>讀書人需要它</h3><p>舊的價值崩塌了。佛教提出了新的問題：我是誰？為什麼會苦？</p></div>
+<div class="box teal" style="left:128px;top:740px;width:815px;height:160px"><h3>道安（312–385）</h3><p>「不依國主，則法事難立。」</p></div>
+<div class="box rust" style="left:977px;top:740px;width:815px;height:160px"><h3>慧遠（334–416）</h3><p>在廬山三十多年，和朝廷保持距離。</p></div>
+<p class="src">道安語見《高僧傳》卷五。三個需求為後人的歸納。</p>
+<aside>佛教進來三百年，一直不溫不火，真正生根是在大亂的時候。西晉滅亡以後，北方陷入一百多年的戰亂。老百姓需要安慰，外族君主需要一個不屬於漢人的宗教，讀書人需要新的答案。師徒兩人代表了兩種策略：道安認為，沒有君主支持，佛法很難立足；他的學生慧遠則住在廬山，和權力保持距離。這個兩難，到現在都還在。</aside>
+</section>
+<section data-n="11" id="volumes" lang="zh-Hant">
+<svg aria-label="五位譯師翻譯卷數長條圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="560" y="250" width="276" height="58" rx="6" fill="#9C3D2E"/><rect x="560" y="328" width="200" height="58" rx="6" fill="#9C3D2E"/><rect x="560" y="406" width="961" height="58" rx="6" fill="#2F6673"/><rect x="560" y="484" width="165" height="58" rx="6" fill="#9C3D2E"/><rect x="560" y="562" width="102" height="58" rx="6" fill="#9C3D2E"/></svg>
+<p class="eye">二　譯經</p>
+<h2>人類歷史上少見的翻譯工程</h2>
+<p class="pin b" style="left:128px;top:256px;width:420px;">鳩摩羅什（五世紀初）</p>
+<p class="pin " style="left:852px;top:256px;width:260px;">約 380 卷</p>
+<p class="pin b" style="left:128px;top:334px;width:420px;">真諦（六世紀）</p>
+<p class="pin " style="left:776px;top:334px;width:260px;">約 280 卷</p>
+<p class="pin b" style="left:128px;top:412px;width:420px;">玄奘（七世紀）</p>
+<p class="pin " style="left:1537px;top:412px;width:260px;">約 1,335 卷</p>
+<p class="pin b" style="left:128px;top:490px;width:420px;">義淨（七、八世紀）</p>
+<p class="pin " style="left:741px;top:490px;width:260px;">約 230 卷</p>
+<p class="pin b" style="left:128px;top:568px;width:420px;">不空（八世紀）</p>
+<p class="pin " style="left:678px;top:568px;width:260px;">約 140 卷</p>
+<div class="box white t" style="left:128px;top:665px;width:528px;height:230px"><h3>前後將近一千年</h3><p>從二世紀的安世高，到十一世紀的北宋譯經院。</p></div>
+<div class="box rust t" style="left:696px;top:665px;width:528px;height:230px"><h3>保存了失傳的書</h3><p>許多經典的印度原文早已不見，現在只剩漢文或藏文譯本。</p></div>
+<div class="box white t" style="left:1264px;top:665px;width:528px;height:230px"><h3>規模</h3><p>今天通行的《大正藏》，前五十五冊就收了兩千多部、約九千卷。</p></div>
+<p class="src">卷數依歷代經錄與通行說法，各家統計不同，只供比較規模。《大正藏》數字含漢地著述。</p>
+<aside>第二關是語言。漢傳佛教的譯經，從二世紀到十一世紀，將近一千年。這張圖是五位大譯師的翻譯量，玄奘一個人就超過一千三百卷，他回國後幾乎每天都在翻譯，直到過世前不久。這件事的意義不只在中國，因為印度佛教後來消失，很多原典失傳，漢文譯本成了全世界研究佛教的寶庫。</aside>
+</section>
+<section data-n="12" id="workshop" lang="zh-Hant">
+<svg aria-label="譯場的五個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="workshop-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M441 375 L455 375" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#workshop-2E2420)"/><path d="M779 375 L793 375" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#workshop-2E2420)"/><path d="M1117 375 L1131 375" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#workshop-2E2420)"/><path d="M1455 375 L1469 375" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#workshop-2E2420)"/></svg>
+<p class="eye">二　譯經</p>
+<h2>譯場：一千五百年前的翻譯團隊</h2>
+<div class="box rust c" style="left:128px;top:250px;width:312px;height:250px"><h3>譯主</h3><p>坐在中間，口誦原文、解釋意思</p></div>
+<div class="box white c" style="left:466px;top:250px;width:312px;height:250px"><h3>筆受</h3><p>把聽到的寫成漢字</p></div>
+<div class="box white c" style="left:804px;top:250px;width:312px;height:250px"><h3>證義</h3><p>檢查意思對不對</p></div>
+<div class="box white c" style="left:1142px;top:250px;width:312px;height:250px"><h3>綴文</h3><p>調整語序，變成通順的漢文</p></div>
+<div class="box white c" style="left:1480px;top:250px;width:312px;height:250px"><h3>潤文</h3><p>修飾文句，常由文官擔任</p></div>
+<div class="box white t" style="left:128px;top:545px;width:1000px;height:345px"><h3>用一句話試試看</h3><p>按原文的順序，直譯是：「<b>如是　我　聞</b>」。漢語會說「我聽到這樣」。</p><p>譯師保留了「如是我聞」這個有點怪的語序。久了，大家覺得經典就該這樣開頭。</p></div>
+<div class="box mist t" style="left:1168px;top:545px;width:624px;height:345px"><h3>譯場也是講堂</h3><p>鳩摩羅什的譯場，據說聽眾有數百到上千人。一邊翻譯，一邊講解，一邊辯論。</p></div>
+<p class="src">各朝譯場的職位名稱與分工不一，唐宋時多達九種以上，此處簡化為五步。</p>
+<aside>古人翻譯佛經，不是一個人關起門來查字典，而是團隊作業，叫做譯場。譯主口誦原文並解釋，有人筆錄，有人檢查意思，有人調整語序，最後還有文官潤稿。舉個例子，每部經開頭的如是我聞，照漢語習慣應該是我聽到這樣，譯師保留了印度的語序，久而久之，反而成了佛經的味道。</aside>
+</section>
+<section data-n="13" id="two" lang="zh-Hant">
+<p class="eye">二　譯經</p>
+<h2>同一個字，兩位大師的選擇</h2>
+<table>
+<tr><th style="width:28%">鳩摩羅什（344–413）</th><th style="width:28%">玄奘（602–664）</th><th style="width:44%">差別在哪裡</th></tr>
+<tr><td>觀世音</td><td>觀自在</td><td>聽見世間的聲音／觀照而自在</td></tr>
+<tr><td>眾生</td><td>有情</td><td>一切生命／有情感、有意識的生命</td></tr>
+<tr><td>五陰</td><td>五蘊</td><td>遮蔽的東西／堆積在一起的東西</td></tr>
+<tr><td>舍利弗</td><td>舍利子</td><td>音譯／音譯加意譯，「子」是兒子</td></tr>
+</table>
+<div class="box teal t" style="left:128px;top:640px;width:812px;height:250px"><h3>羅什：讓人讀得下去</h3><p>文字優美，會刪去重複。今天大家念的《金剛經》《法華經》，多半是他譯的。</p></div>
+<div class="box rust t" style="left:980px;top:640px;width:812px;height:250px"><h3>玄奘：讓人讀得準確</h3><p>忠於原文，術語統一。學者愛用，但一般人覺得難讀。唯一的例外是《心經》。</p></div>
+<p class="src">譯語對照取自兩人譯經的通行用語。玄奘主張「觀世音」為訛譯；學者認為兩詞可能源自不同的原文寫法。</p>
+<aside>鳩摩羅什和玄奘，是兩種翻譯哲學。看這張表，同一個菩薩，羅什譯觀世音，玄奘譯觀自在。我們兩個都在用。羅什重視好讀，玄奘重視準確，這也是今天翻譯還在爭論的問題。結果很有意思：一千多年來，民間選擇了羅什。只有《心經》，大家念的是玄奘的譯本。準確和流傳，往往不能兼得。</aside>
+</section>
+<section data-n="14" id="words" lang="zh-Hant">
+<p class="eye">二　譯經</p>
+<h2>佛教送給中文的禮物</h2>
+<div class="box teal c tight" style="left:128px;top:250px;width:190px;height:108px"><p class="lg b">世界</p></div>
+<div class="box white c tight" style="left:338px;top:250px;width:190px;height:108px"><p class="lg b">剎那</p></div>
+<div class="box mist c tight" style="left:548px;top:250px;width:190px;height:108px"><p class="lg b">方便</p></div>
+<div class="box teal c tight" style="left:758px;top:250px;width:190px;height:108px"><p class="lg b">因緣</p></div>
+<div class="box white c tight" style="left:968px;top:250px;width:190px;height:108px"><p class="lg b">煩惱</p></div>
+<div class="box mist c tight" style="left:1178px;top:250px;width:190px;height:108px"><p class="lg b">平等</p></div>
+<div class="box teal c tight" style="left:1388px;top:250px;width:190px;height:108px"><p class="lg b">覺悟</p></div>
+<div class="box white c tight" style="left:1598px;top:250px;width:190px;height:108px"><p class="lg b">境界</p></div>
+<div class="box mist c tight" style="left:128px;top:380px;width:190px;height:108px"><p class="lg b">導師</p></div>
+<div class="box teal c tight" style="left:338px;top:380px;width:190px;height:108px"><p class="lg b">實際</p></div>
+<div class="box white c tight" style="left:548px;top:380px;width:190px;height:108px"><p class="lg b">現在</p></div>
+<div class="box mist c tight" style="left:758px;top:380px;width:190px;height:108px"><p class="lg b">圓滿</p></div>
+<div class="box teal c tight" style="left:968px;top:380px;width:190px;height:108px"><p class="lg b">執著</p></div>
+<div class="box white c tight" style="left:1178px;top:380px;width:190px;height:108px"><p class="lg b">解脫</p></div>
+<div class="box mist c tight" style="left:1388px;top:380px;width:190px;height:108px"><p class="lg b">功德</p></div>
+<div class="box teal c tight" style="left:1598px;top:380px;width:190px;height:108px"><p class="lg b">一塵不染</p></div>
+<table style="position:absolute;left:128px;top:500px">
+<tr><th style="width:20%">詞</th><th style="width:46%">原本在佛經裡</th><th style="width:34%">今天的意思</th></tr>
+<tr><td><b>方便</b></td><td>配合對方程度的教導方法</td><td>容易、不麻煩</td></tr>
+<tr><td><b>剎那</b></td><td>極短的時間單位</td><td>一瞬間</td></tr>
+<tr><td><b>世界</b></td><td>時間（世）加空間（界）</td><td>全球、天下</td></tr>
+</table>
+<p class="pin lg b" style="left:128px;top:860px;width:1664px;">我們每天都在說佛教的語言，只是自己不知道。</p>
+<p class="src">部分詞語漢語原已存在，因佛經而普及或增加新義；「一塵不染」由佛典用語演變而來。</p>
+<aside>翻譯改變了佛教，也改變了中文。這些詞，有的是譯經時新造的，有的是舊詞被賦予新意義。請特別看方便，原本是指佛陀配合聽眾，用不同的方法教導，現在變成容易、不麻煩。世界，本來是時間加上空間。學者認為，漢語大量使用雙音節的詞，佛經翻譯也是重要的推手。</aside>
+</section>
+<section data-n="15" id="stone" lang="zh-Hant">
+<svg aria-label="故事的四個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="stone-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M528 385 L545 385" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#stone-2E2420)"/><path d="M954 385 L971 385" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#stone-2E2420)"/><path d="M1380 385 L1397 385" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#stone-2E2420)"/></svg>
+<p class="eye">三　宗派</p>
+<h2>竺道生：一個人對抗一部經</h2>
+<div class="box white t" style="left:128px;top:250px;width:386px;height:290px"><h3>經文說不行</h3><p>先傳來的《涅槃經》只有一部分，上面說：斷了善根的人不能成佛。</p></div>
+<div class="box rust t" style="left:554px;top:250px;width:386px;height:290px"><h3>他說不合理</h3><p>道生推論：佛教講慈悲平等，不可能把一種人永遠排除在外。</p></div>
+<div class="box white t" style="left:980px;top:250px;width:386px;height:290px"><h3>被趕出去</h3><p>僧團認為他違背經典，把他逐出京城。他到了蘇州虎丘。</p></div>
+<div class="box ochre t" style="left:1406px;top:250px;width:386px;height:290px"><h3>答案揭曉</h3><p>完整的譯本傳到南方，上面真的寫著：他們也能成佛。</p></div>
+<div class="box deepb" style="left:128px;top:585px;width:1000px;height:310px"><p class="big" style="font-size:52px">「一切眾生悉有佛性。」</p><p>每個人都有成佛的可能，沒有例外。這句話成為漢傳佛教共同的底色：天台、華嚴、禪，都站在這個基礎上。</p></div>
+<div class="box white" style="left:1168px;top:585px;width:624px;height:310px"><h3>頑石點頭</h3><p>相傳他在虎丘對石頭講經，石頭都點頭了。這是傳說，但成語流傳到今天。</p></div>
+<p class="src">引文：《大般涅槃經》（北涼曇無讖譯）。頑石點頭的故事文獻較晚出。</p>
+<aside>這個故事很精彩。五世紀初，先傳來的《涅槃經》不完整，上面說有一種斷了善根的人，永遠不能成佛。道生認為這不合理，和佛教的精神矛盾，結果被趕出京城。後來完整的譯本傳來，證明他是對的。人人都有佛性，從此成為漢傳佛教的底色。印度佛教對這點有不同意見，漢傳佛教卻幾乎全體接受，或許也因為儒家本來就說，人皆可以為堯舜。</aside>
+</section>
+<section data-n="16" id="south" lang="zh-Hant">
+<p class="eye">三　宗派</p>
+<h2>南方愛講理，北方愛打坐</h2>
+<table>
+<tr><th style="width:20%"></th><th style="width:40%">南朝</th><th style="width:40%">北朝</th></tr>
+<tr><td>風氣</td><td>講經、寫論、辯論</td><td>坐禪、修行、開鑿石窟</td></tr>
+<tr><td>支持者</td><td>貴族、讀書人</td><td>皇室、各族民眾</td></tr>
+<tr><td>和皇帝的關係</td><td>僧人地位較獨立</td><td>國家管理，起落劇烈</td></tr>
+<tr><td>留下的東西</td><td>經論註解、佛性論</td><td>雲岡、龍門石窟</td></tr>
+<tr><td>極端的例子</td><td>梁武帝多次捨身入寺，由大臣贖回</td><td>兩度滅佛：446 年、574 年</td></tr>
+</table>
+<div class="box rust c" style="left:128px;top:745px;width:1664px;height:150px"><p class="lg"><b>隋朝統一之後，問題來了：理論和修行，能不能合在一起？</b></p><p>第一個給出完整答案的，是天台宗的智顗。</p></div>
+<p class="src">「南義北禪」是相對的傾向，不是絕對的區分。梁武帝捨身次數，史書有三次、四次等說法。</p>
+<aside>南北朝時，中國分裂成南北，佛教也長成兩種性格。南方貴族喜歡辯論，理論發達。北方重視實修，打坐、造像、開鑿石窟。南方有梁武帝，好幾次跑去寺院當和尚，大臣只好花大錢把他贖回來。北方卻有兩次滅佛。隋朝統一之後，大家開始問，理論和修行能不能合在一起？這就是宗派出現的背景。</aside>
+</section>
+<section data-n="17" id="panjiao" lang="zh-Hant">
+<svg aria-label="天台五時的順序" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="panjiao-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M441 385 L455 385" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#panjiao-2E2420)"/><path d="M779 385 L793 385" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#panjiao-2E2420)"/><path d="M1117 385 L1131 385" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#panjiao-2E2420)"/><path d="M1455 385 L1469 385" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#panjiao-2E2420)"/></svg>
+<p class="eye">三　宗派</p>
+<h2>判教：替佛陀排課表</h2>
+<div class="box ochre c" style="left:128px;top:250px;width:312px;height:270px"><h3>華嚴時</h3><p class="b">21 天</p><p>太陽剛升起，只照到高山</p></div>
+<div class="box white c" style="left:466px;top:250px;width:312px;height:270px"><h3>鹿苑時</h3><p class="b">12 年</p><p>從四聖諦等<br>基礎開始教</p></div>
+<div class="box white c" style="left:804px;top:250px;width:312px;height:270px"><h3>方等時</h3><p class="b">8 年</p><p>引導大家走向大乘</p></div>
+<div class="box white c" style="left:1142px;top:250px;width:312px;height:270px"><h3>般若時</h3><p class="b">22 年</p><p>用「空」清除執著</p></div>
+<div class="box rust c" style="left:1480px;top:250px;width:312px;height:270px"><h3>法華涅槃時</h3><p class="b">8 年</p><p>說出真正的目的：都能成佛</p></div>
+<div class="box white t" style="left:128px;top:565px;width:815px;height:325px"><h3>要解決的問題</h3><p>各種經典同時湧進中國，內容互相矛盾：有的說空，有的說佛性。都是佛說的，為什麼不一樣？</p><p>答案：學生程度不同，老師教的就不同。</p></div>
+<div class="box mist t" style="left:977px;top:565px;width:815px;height:325px"><h3>今天怎麼看？</h3><p>從歷史看，這個順序不成立，經典是不同時代編成的。</p><p>但從教育看，它是一張很用心的課程地圖，也替自家重視的經典排了最高的位置。</p></div>
+<p class="src">五時說依天台宗通行說法，其定型與後代的整理有關。</p>
+<aside>印度的經典花了一千年慢慢形成，到中國卻一次全部湧進來，而且都說是佛陀講的。內容互相矛盾，怎麼辦？中國人發明了判教，就是替佛陀排課表。智顗的五時最有名：佛陀先講最深的華嚴，沒人聽懂，於是從基礎教起，最後才在《法華經》說出真正的目的。今天我們知道歷史不是這樣，但這是很了不起的整理功夫。</aside>
+</section>
+<section data-n="18" id="eight" lang="zh-Hant">
+<p class="eye">三　宗派</p>
+<h2>八個宗派，八個入口</h2>
+<div class="box teal c" style="left:128px;top:300px;width:386px;height:245px"><h3>天台宗</h3><p class="b">智顗</p><p>一念之中有三千世界</p></div>
+<div class="box teal c" style="left:554px;top:300px;width:386px;height:245px"><h3>華嚴宗</h3><p class="b">法藏</p><p>萬事萬物互相映照</p></div>
+<div class="box white c" style="left:980px;top:300px;width:386px;height:245px"><h3>三論宗</h3><p class="b">吉藏</p><p>用「空」破除一切執著</p></div>
+<div class="box white c" style="left:1406px;top:300px;width:386px;height:245px"><h3>法相宗</h3><p class="b">玄奘、窺基</p><p>世界由心識變現</p></div>
+<div class="box rust c" style="left:128px;top:570px;width:386px;height:245px"><h3>禪宗</h3><p class="b">惠能</p><p>直接看見自己的本性</p></div>
+<div class="box rust c" style="left:554px;top:570px;width:386px;height:245px"><h3>淨土宗</h3><p class="b">善導</p><p>念佛，往生極樂</p></div>
+<div class="box white c" style="left:980px;top:570px;width:386px;height:245px"><h3>律宗</h3><p class="b">道宣</p><p>以戒律為修行的根本</p></div>
+<div class="box white c" style="left:1406px;top:570px;width:386px;height:245px"><h3>密宗</h3><p class="b">善無畏、不空</p><p>持咒、手印、觀想</p></div>
+<p class="pin " style="left:128px;top:240px;width:1664px;">紅：中國人自創的理論體系　藍：流傳最廣的修行法門　白：和印度傳承關係較深</p>
+<div class="box mist c tight" style="left:128px;top:845px;width:1664px;height:62px"><p>「宗」不像西方的教派互相排斥，比較像學派。一個人可以學天台、也念佛。</p></div>
+<p class="src">「八宗」為後世歸納；各宗的代表人物不一定是名義上的初祖。</p>
+<aside>隋唐時代，出現了傳統所說的八大宗派。初學者先記顏色就好。紅色的天台和華嚴，是中國人自己建立的理論大廈。藍色的禪和淨土，是流傳最廣的修行方法。白色的四個，和印度的傳承關係比較深。還有一點很重要：漢傳佛教的宗，不像西方教派那樣壁壘分明，更像大學裡的科系，可以雙主修。</aside>
+</section>
+<section data-n="19" id="thousand" lang="zh-Hant">
+<p class="eye">三　宗派</p>
+<h2>天台：一個念頭裡的三千世界</h2>
+<div class="box white c" style="left:128px;top:250px;width:312px;height:320px"><p class="big acc" style="">10</p><h3>十法界</h3><p>從地獄到佛，十種生命狀態</p></div>
+<div class="box white c" style="left:466px;top:250px;width:312px;height:320px"><p class="big acc" style="">×10</p><h3>互相具有</h3><p>每一種狀態，都藏著其他九種</p></div>
+<div class="box white c" style="left:804px;top:250px;width:312px;height:320px"><p class="big acc" style="">×10</p><h3>十如是</h3><p>每種狀態，都有十個面向</p></div>
+<div class="box white c" style="left:1142px;top:250px;width:312px;height:320px"><p class="big acc" style="">×3</p><h3>三種世間</h3><p>身心、眾生、環境</p></div>
+<div class="box rust c" style="left:1480px;top:250px;width:312px;height:320px"><p class="big acc" style="color:#fff">3,000</p><h3>一念三千</h3><p>全部都在您此刻的念頭裡</p></div>
+<div class="box white t" style="left:128px;top:610px;width:815px;height:285px"><h3>用一天來看</h3><p>早上被插隊，氣得要命，是地獄。看到特價，什麼都想要，是餓鬼。扶了一位老人家，是菩薩。都是您。</p></div>
+<div class="box mist t" style="left:977px;top:610px;width:815px;height:285px"><h3>它想說的事</h3><p>再壞的人，心裡也有佛的可能；再好的人，也可能一念墮落。所以不要放棄別人，也不要高估自己。</p></div>
+<p class="src">《摩訶止觀》。十如是出自《法華經・方便品》。生活例子為本簡報自擬。</p>
+<aside>天台宗最有名的說法，叫一念三千。算法是十乘十乘十乘三。重點不在數字，在於它說：從地獄到佛，十種生命狀態，全都在您現在這一個念頭裡。想想您的一天，被插隊時生氣，那是地獄；什麼都想買，那是餓鬼；幫了別人，那是菩薩。這個思想很溫柔也很嚴格：不要放棄任何人，也不要高估自己。</aside>
+</section>
+<section data-n="20" id="truths" lang="zh-Hant">
+<svg aria-label="空、假、中三個圓互相重疊" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="470" cy="430" r="185" fill="#9C3D2E" opacity="0.85"/><circle cx="330" cy="665" r="185" fill="#DDA63A" opacity="0.85"/><circle cx="610" cy="665" r="185" fill="#2F6673" opacity="0.85"/></svg>
+<p class="eye">三　宗派</p>
+<h2>天台：同一件事，三面一起看</h2>
+<p class="pin big" style="left:370px;top:330px;width:200px;text-align:center;color:#fff">空</p>
+<p class="pin big" style="left:190px;top:680px;width:200px;text-align:center">假</p>
+<p class="pin big" style="left:550px;top:680px;width:200px;text-align:center;color:#fff">中</p>
+<p class="pin b" style="left:370px;top:560px;width:200px;text-align:center;color:#fff">一心</p>
+<div class="box teal" style="left:880px;top:250px;width:912px;height:180px"><h3>空：沒有固定的本質</h3><p>孩子不是天生的「壞孩子」，他一直在變。</p></div>
+<div class="box ochre" style="left:880px;top:455px;width:912px;height:180px"><h3>假：現象確實在那裡</h3><p>他今天真的打破了玻璃，這件事不能當作沒發生。</p></div>
+<div class="box rust" style="left:880px;top:660px;width:912px;height:180px"><h3>中：兩面同時看見</h3><p>要他負責，但不給他貼一輩子的標籤。</p></div>
+<p class="pin sm" style="left:880px;top:875px;width:912px;">「假」是暫時、有條件的意思，不是「騙人的」。</p>
+<p class="src">三諦說源自智顗對《中論》「因緣所生法」偈頌的詮釋。孩子的例子為本簡報自擬。</p>
+<aside>天台宗還有一個很實用的觀念，叫三諦圓融。任何一件事都可以從三面看。空，是沒有固定的本質。假，是現象確實存在，假是暫時的意思，不是騙人。中，是兩面同時看見。以教孩子為例：他打破玻璃是真的，要負責；但他不是天生的壞孩子。只看假，會貼標籤；只看空，會放任。能同時看見，就是中道。</aside>
+</section>
+<section data-n="21" id="lion" lang="zh-Hant">
+<svg aria-label="一隻金獅子的頭" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path transform="translate(370 440) rotate(0)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#DDA63A"/><path transform="translate(370 440) rotate(20)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#A07A5A"/><path transform="translate(370 440) rotate(40)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#DDA63A"/><path transform="translate(370 440) rotate(60)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#A07A5A"/><path transform="translate(370 440) rotate(80)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#DDA63A"/><path transform="translate(370 440) rotate(100)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#A07A5A"/><path transform="translate(370 440) rotate(120)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#DDA63A"/><path transform="translate(370 440) rotate(140)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#A07A5A"/><path transform="translate(370 440) rotate(160)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#DDA63A"/><path transform="translate(370 440) rotate(180)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#A07A5A"/><path transform="translate(370 440) rotate(200)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#DDA63A"/><path transform="translate(370 440) rotate(220)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#A07A5A"/><path transform="translate(370 440) rotate(240)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#DDA63A"/><path transform="translate(370 440) rotate(260)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#A07A5A"/><path transform="translate(370 440) rotate(280)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#DDA63A"/><path transform="translate(370 440) rotate(300)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#A07A5A"/><path transform="translate(370 440) rotate(320)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#DDA63A"/><path transform="translate(370 440) rotate(340)" d="M0 -95 C-52 -130 -40 -190 0 -205 C40 -190 52 -130 0 -95 Z" fill="#A07A5A"/><circle cx="370" cy="440" r="118" fill="#DDA63A" opacity="1"/><circle cx="328" cy="418" r="12" fill="#2E2420" opacity="1"/><circle cx="412" cy="418" r="12" fill="#2E2420" opacity="1"/><path d="M350 458 L390 458 L370 480 Z" fill="#2E2420"/><path d="M370 480 Q360 506 330 498 M370 480 Q380 506 410 498" stroke="#2E2420" stroke-width="6" fill="none"/></svg>
+<p class="eye">三　宗派</p>
+<h2>華嚴：法藏的金獅子</h2>
+<p class="pin lg b" style="left:128px;top:670px;width:484px;text-align:center">黃金做的獅子</p>
+<p class="pin " style="left:128px;top:725px;width:484px;text-align:center">金＝道理　獅子＝現象</p>
+<div class="box white" style="left:660px;top:245px;width:1132px;height:118px"><p class="lg b">事法界</p><p>只看到獅子：這是頭，這是尾巴，各不相同</p></div>
+<div class="box white" style="left:660px;top:380px;width:1132px;height:118px"><p class="lg b">理法界</p><p>只看到黃金：不管哪個部位，全都是金</p></div>
+<div class="box ochre" style="left:660px;top:515px;width:1132px;height:118px"><p class="lg b">理事無礙</p><p>獅子就是金，金就是獅子，兩者分不開</p></div>
+<div class="box rust" style="left:660px;top:650px;width:1132px;height:118px"><p class="lg b">事事無礙</p><p>每一根毛都是金，所以每一根毛都通向整隻獅子</p></div>
+<div class="box mist c" style="left:128px;top:805px;width:1664px;height:100px"><p>生活裡的例子：一個家庭裡，媽媽的心情變了，<b>全家的氣氛都變了</b>。沒有誰是單獨存在的。</p></div>
+<p class="src">法藏《華嚴金師子章》；四法界的定型見澄觀。家庭的例子為本簡報自擬。</p>
+<aside>相傳華嚴宗的法藏為武則天講解佛法，她聽不懂，法藏就指著宮殿裡的金獅子說明。獅子的形狀是現象，黃金是道理。第一層只看到形狀，第二層只看到黃金，第三層看到兩者分不開。第四層最特別：每一根毛都是金，所以每一根毛都通向整隻獅子，甚至其他所有的毛。這就是萬物互相關聯。用家庭來想就很好懂，一個人的心情變了，全家都受影響。</aside>
+</section>
+<section data-n="22" id="others" lang="zh-Hant">
+<p class="eye">三　宗派</p>
+<h2>另外四宗：留下了什麼？</h2>
+<table>
+<tr><th style="width:14%">宗派</th><th style="width:24%">重點</th><th style="width:32%">為什麼後來沒落？</th><th style="width:30%">今天還看得到的</th></tr>
+<tr><td><b>三論宗</b></td><td>龍樹的空</td><td>被天台、禪吸收</td><td>中觀研究</td></tr>
+<tr><td><b>法相宗</b></td><td>心識的分析</td><td>理論繁複，典籍在中國散失</td><td>近代唯識學復興</td></tr>
+<tr><td><b>律宗</b></td><td>戒律與僧團規範</td><td>融入各宗，成為共同基礎</td><td>出家受戒的制度</td></tr>
+<tr><td><b>密宗</b></td><td>咒語、手印、觀想</td><td>唐末後傳承中斷，傳到日本</td><td>大悲咒、放焰口等儀式</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:660px;width:1000px;height:235px"><h3>玄奘的故事</h3><p>他偷渡出關，走了約十七年，帶回六百五十七部經典。唐太宗親自為他寫序。但他最用心傳授的學問，幾代之後就少有人懂了。</p></div>
+<div class="box white" style="left:1168px;top:660px;width:624px;height:235px"><h3>一個啟示</h3><p>最精深的，不一定最能流傳。漢地最後選擇了簡單、直接、人人能做的法門。</p></div>
+<p class="src">帶回經典數依《大唐大慈恩寺三藏法師傳》，約 657 部。</p>
+<aside>另外四個宗派，後來大多沒落了，但是都沒有真正消失。律宗變成所有出家人共同的規範。密宗在中國中斷，傳到日本成為真言宗，不過大悲咒、放焰口，都還保留密教的成分。法相宗最可惜，玄奘偷渡出國，走了十七年，帶回大量經典，他創立的學問卻只興盛了幾代。這告訴我們，漢地的土壤，偏愛簡單直接的東西。</aside>
+</section>
+<section data-n="23" id="pure" lang="zh-Hant">
+<p class="eye">三　宗派</p>
+<h2>淨土：最平等的一條路</h2>
+<div class="box white t" style="left:128px;top:250px;width:815px;height:225px"><h3>難行道：靠自己走</h3><p>斷煩惱、修禪定、學經論。像在陸地上步行，要走很久，也容易半途放棄。</p></div>
+<div class="box rust t" style="left:977px;top:250px;width:815px;height:225px"><h3>易行道：搭船過去</h3><p>相信阿彌陀佛的願，念他的名號。像坐船，不論體力好壞都能到。</p></div>
+<div class="box white t" style="left:128px;top:510px;width:528px;height:240px"><h3>曇鸞（476–542）</h3><p>生了一場大病，想求長生不老，後來轉而尋求真正的「無量壽」。</p></div>
+<div class="box white t" style="left:696px;top:510px;width:528px;height:240px"><h3>道綽（562–645）</h3><p>少年出家就遇上滅佛。他相信在亂世裡，淨土是最可行的路。</p></div>
+<div class="box teal t" style="left:1264px;top:510px;width:528px;height:240px"><h3>善導（613–681）</h3><p>把念佛從寺院帶到長安街頭。不識字的人也能修行。</p></div>
+<div class="box mist c" style="left:128px;top:785px;width:1664px;height:115px"><p class="b">第十八願：「十方眾生至心信樂欲生我國，乃至十念，若不生者，不取正覺。」</p><p>連只念十聲的人都不放棄。這是漢傳佛教最平等的一面。</p></div>
+<p class="src">引文：《佛說無量壽經》，原文其後尚有「唯除五逆、誹謗正法」。陸路與水路之喻源自《十住毘婆沙論》。</p>
+<aside>前面的理論都很深，可是一個不識字、每天要下田的人怎麼辦？淨土宗的回答是念佛。關鍵在於阿彌陀佛的第十八願：真心相信、願意來的人，只要念十聲，都能往生。三位祖師各有故事，道綽剛出家就遇到滅佛，所以他特別能體會亂世的人需要什麼。善導則把念佛帶到長安街頭，成為真正屬於大眾的佛教。</aside>
+</section>
+<section data-n="24" id="poems" lang="zh-Hant">
+<p class="eye">三　宗派</p>
+<h2>禪宗：兩首詩的對決</h2>
+<div class="box white c" style="left:128px;top:250px;width:815px;height:390px"><p class="b acc">神秀</p><p style="font-family:'Noto Serif TC',serif;font-size:46px;font-weight:700;line-height:1.55">身是菩提樹　心如明鏡臺<br>時時勤拂拭　勿使惹塵埃</p><p>心像鏡子，要天天擦</p></div>
+<div class="box deepb c" style="left:977px;top:250px;width:815px;height:390px"><p class="b" style="color:#DDA63A">惠能</p><p style="font-family:'Noto Serif TC',serif;font-size:46px;font-weight:700;line-height:1.55">菩提本無樹　明鏡亦非臺<br>本來無一物　何處惹塵埃</p><p>本來就沒有一面固定的鏡子，灰塵要沾在哪裡？</p></div>
+<div class="box white t" style="left:128px;top:680px;width:528px;height:215px"><h3>漸：一步一步來</h3><p>煩惱很多，慢慢清理。像每天刷牙，不能停。</p></div>
+<div class="box rust t" style="left:696px;top:680px;width:528px;height:215px"><h3>頓：當下看清楚</h3><p>以為被繩子綁住，低頭一看，根本沒有繩子。</p></div>
+<div class="box ochre t" style="left:1264px;top:680px;width:528px;height:215px"><h3>真的只能選一個嗎？</h3><p>惠能自己說，法沒有頓漸，是人有快有慢。</p></div>
+<p class="src">《六祖大師法寶壇經》（通行的宗寶本）。繩子的比喻為本簡報自擬。</p>
+<aside>禪宗最有名的故事。五祖弘忍要選接班人，請弟子寫詩。大弟子神秀寫：心像鏡子，要時時擦拭。在廚房舂米、不識字的惠能聽了，請人代寫一首：本來就沒有一面固定的鏡子，灰塵要沾在哪裡？五祖把衣缽傳給了惠能。但請注意，惠能後來說，法本身沒有頓漸，是人的根器有快有慢。擦鏡子並沒有錯，只是別忘了，鏡子也不是一個固定的東西。</aside>
+</section>
+<section data-n="25" id="legend" lang="zh-Hant">
+<p class="eye">三　宗派</p>
+<h2>傳說背後：歷史學家怎麼看？</h2>
+<table>
+<tr><th style="width:44%">大家熟悉的故事</th><th style="width:56%">文獻告訴我們的</th></tr>
+<tr><td>達摩一葦渡江、斷臂求法、隻履西歸</td><td>多半是他過世一兩百年後，才陸續加上去的</td></tr>
+<tr><td>惠能的詩寫「本來無一物」</td><td>較早的敦煌本寫「佛性常清淨」</td></tr>
+<tr><td>惠能當下成為公認的六祖</td><td>神秀在當時地位更高，受武則天禮遇</td></tr>
+<tr><td>南宗自然勝出</td><td>惠能的弟子神會公開挑戰北宗，才改變局勢</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:650px;width:528px;height:240px"><h3>怎麼會知道？</h3><p>一九〇〇年，敦煌藏經洞打開，出土許多失傳的禪宗文獻。</p></div>
+<div class="box rust t" style="left:696px;top:650px;width:528px;height:240px"><h3>那故事是假的嗎？</h3><p>故事是後人寫的，但它要傳達的體驗，可以是真的。</p></div>
+<div class="box white t" style="left:1264px;top:650px;width:528px;height:240px"><h3>讀故事的方法</h3><p>先問「它想告訴我什麼」，再問「有沒有發生過」。</p></div>
+<p class="src">敦煌本《壇經》所載偈頌與通行本文字不同；神會滑臺論辯約在 732 年前後。</p>
+<aside>剛才的故事很動人，但歷史學家看到的不太一樣。敦煌出土的早期《壇經》，那首詩的第三句是佛性常清淨，不是本來無一物。神秀在當時的名聲也遠比惠能高。是惠能的弟子神會，後來公開挑戰北宗，才慢慢改變了局勢。那故事是不是假的？可以這樣想：故事是後人寫的，但是它指向的體驗，仍然可以是真的。</aside>
+</section>
+<section data-n="26" id="koan" lang="zh-Hant">
+<p class="eye">三　宗派</p>
+<h2>禪師為什麼不好好說話？</h2>
+<div class="box white" style="left:128px;top:250px;width:1040px;height:195px"><h3>風動，還是幡動？</h3><p>兩個和尚爭論。惠能說：「不是風動，不是旛動，仁者心動。」</p></div>
+<div class="box white" style="left:128px;top:470px;width:1040px;height:195px"><h3>喫茶去</h3><p>來過的、沒來過的，趙州都說：「喫茶去。」</p></div>
+<div class="box white" style="left:128px;top:690px;width:1040px;height:195px"><h3>洗你的碗</h3><p>新來的僧人請求教導。趙州問：「吃過粥了嗎？」「吃了。」「那去洗碗吧。」</p></div>
+<div class="box deepb" style="left:1208px;top:250px;width:584px;height:305px"><h3>公案是什麼？</h3><p>原意是官府的案例。禪師用這些對話，卡住你習慣性的思考，讓你直接去看自己的心。</p></div>
+<div class="box rust" style="left:1208px;top:585px;width:584px;height:300px"><h3>它不是猜謎</h3><p>沒有標準答案。重點是放下「我要找個厲害答案」的念頭，回到眼前。</p></div>
+<p class="src">風幡：《六祖大師法寶壇經》；喫茶去：《趙州錄》等；洗缽：《無門關》第七則，後兩則為白話改寫。</p>
+<aside>很多人覺得禪宗故意講些聽不懂的話。看這三個例子。兩個和尚爭論是風在動還是旗子在動，惠能說，是你們的心在動，忙著爭輸贏。趙州對誰都說去喝茶。有人求開示，他說，那去洗碗吧。這些都在做同一件事：讓你從腦袋裡的理論，回到當下。洗碗的時候，就好好洗碗，修行不在別的地方。</aside>
+</section>
+<section data-n="27" id="farm" lang="zh-Hant">
+<svg aria-label="從托缽到農禪的轉變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="farm-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M548 400 L610 400" fill="none" stroke="#2E2420" stroke-width="7" marker-end="url(#farm-2E2420)"/><path d="M1098 400 L1160 400" fill="none" stroke="#2E2420" stroke-width="7" marker-end="url(#farm-2E2420)"/></svg>
+<p class="eye">三　宗派</p>
+<h2>農禪：和尚開始種田</h2>
+<div class="box white c" style="left:128px;top:270px;width:416px;height:260px"><h3>印度的做法</h3><p>托缽乞食，<br>不可以自己種田</p></div>
+<div class="box ochre c" style="left:628px;top:270px;width:466px;height:260px"><h3>到了中國</h3><p>乞討被看不起，<br>寺院又常在深山裡</p></div>
+<div class="box teal c" style="left:1178px;top:270px;width:614px;height:260px"><h3>百丈懷海的改革</h3><p>全寺一起下田工作，<br>住持也不例外</p></div>
+<div class="box deepb" style="left:128px;top:570px;width:1000px;height:320px"><p class="big" style="font-size:52px">「一日不作，一日不食。」</p><p>相傳百丈年紀很大還堅持下田。弟子不忍心，把他的工具藏起來。他找不到工具，那天就不吃飯。</p></div>
+<div class="box white" style="left:1168px;top:570px;width:624px;height:320px"><h3>改變了什麼？</h3><p>寺院能養活自己，不必完全依賴貴族。挑水、砍柴、煮飯也成了修行，不再只有打坐才算。</p></div>
+<p class="src">百丈懷海（749–814，一說生於 720 年）。《百丈清規》原本已佚，其制訂過程學界有討論。</p>
+<aside>這是漢傳佛教很大的改變。在印度，出家人靠托缽，戒律不允許耕田，因為會傷害土裡的生命。到了中國，乞討被人看不起，深山裡也沒人可以托缽。百丈懷海重新設計了制度，全寺一起勞動。相傳弟子把他的工具藏起來，他那天就不吃飯。這件事有兩個影響：寺院可以養活自己，工作也變成了修行。下一段就會看到，這點救了禪宗。</aside>
+</section>
+<section data-n="28" id="purge" lang="zh-Hant">
+<svg aria-label="四次滅佛的時間軸" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 330 L1720 330" stroke="#A89684" stroke-width="14"/><circle cx="270" cy="330" r="17" fill="#9C3D2E" opacity="1"/><circle cx="618" cy="330" r="17" fill="#9C3D2E" opacity="1"/><circle cx="1353" cy="330" r="24" fill="#9C3D2E" opacity="1"/><circle cx="1652" cy="330" r="17" fill="#9C3D2E" opacity="1"/></svg>
+<p class="eye">四　扎根</p>
+<h2>三武一宗：四次滅佛</h2>
+<p class="pin b" style="left:130px;top:250px;width:280px;text-align:center">446 年</p>
+<p class="pin " style="left:130px;top:365px;width:280px;text-align:center">北魏太武帝</p>
+<p class="pin b" style="left:478px;top:250px;width:280px;text-align:center">574 年</p>
+<p class="pin " style="left:478px;top:365px;width:280px;text-align:center">北周武帝</p>
+<p class="pin b" style="left:1213px;top:250px;width:280px;text-align:center">845 年</p>
+<p class="pin " style="left:1213px;top:365px;width:280px;text-align:center">唐武宗</p>
+<p class="pin b" style="left:1512px;top:250px;width:280px;text-align:center">955 年</p>
+<p class="pin " style="left:1512px;top:365px;width:280px;text-align:center">後周世宗</p>
+<div class="box teal c" style="left:128px;top:440px;width:1664px;height:150px"><h3>會昌滅佛（845 年）詔書裡的數字</h3><p class="lg">拆寺院四千六百多所、小寺四萬多所，二十六萬多名僧尼還俗</p></div>
+<div class="box white t" style="left:128px;top:630px;width:528px;height:215px"><h3>錢</h3><p>寺院有土地、有人手，又不交稅。國庫空虛時，自然成為目標。</p></div>
+<div class="box white t" style="left:696px;top:630px;width:528px;height:215px"><h3>人</h3><p>出家人不當兵、不服勞役。寺院越大，朝廷可用的人越少。</p></div>
+<div class="box white t" style="left:1264px;top:630px;width:528px;height:215px"><h3>信仰</h3><p>皇帝偏好道教，加上排斥外來宗教。景教、祆教也一起遭殃。</p></div>
+<p class="pin lg b" style="left:128px;top:865px;width:1664px;">表面上是信仰之爭，底下常常是經濟問題。</p>
+<p class="src">數字依《舊唐書・武宗本紀》所載詔書口徑，實際執行程度各地不一。後周世宗以限制與整頓為主。</p>
+<aside>歷史上有四次由皇帝發動的大規模滅佛，稱為三武一宗。最嚴重的是唐武宗會昌年間，拆了四千六百多所寺院，二十六萬僧尼被迫還俗。為什麼？表面是道教和佛教的競爭，更深的原因是經濟：寺院擁有大量土地和人力，卻不必交稅。這也是一個提醒，宗教團體累積太多財富時，危機往往就跟著來了。</aside>
+</section>
+<section data-n="29" id="survive" lang="zh-Hant">
+<p class="eye">四　扎根</p>
+<h2>風暴過後，誰活了下來？</h2>
+<table>
+<tr><th style="width:20%"></th><th style="width:40%">受創很重的</th><th style="width:40%">撐過來的</th></tr>
+<tr><td>代表</td><td>天台、華嚴、法相、密宗</td><td>禪、淨土</td></tr>
+<tr><td>需要什麼</td><td>大量經書、大寺院、朝廷支持</td><td>一塊田，或一句佛號</td></tr>
+<tr><td>在哪裡</td><td>長安、洛陽等大城市</td><td>南方山林、民間家庭</td></tr>
+<tr><td>失去寺院之後</td><td>經書散失，傳承中斷</td><td>照樣可以修行</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:645px;width:1000px;height:245px"><h3>經書去哪裡找回來？</h3><p>天台宗的典籍在中國散失，十世紀時，吳越國王派人向高麗、日本尋求，才找了回來。送出去的種子，回頭救了母樹。</p></div>
+<div class="box ochre" style="left:1168px;top:645px;width:624px;height:245px"><h3>一個問題</h3><p>如果有一天，我們的組織、設備都沒了，還剩下什麼可以傳？</p></div>
+<p class="src">天台典籍復還事見宋代佛教史書，吳越王錢俶時期。各宗興衰另有其他因素，非僅滅佛所致。</p>
+<aside>滅佛之後，各宗派的命運很不同。依靠大寺院、大量經書的宗派，受創最重。禪宗在南方山裡，自己種田；淨土只要一句佛號，誰也拆不掉，所以存活下來。更動人的是，天台宗的典籍在中國散失了，後來是從高麗和日本找回來的。當年送出去的種子，回頭救了母樹。想想我們自己的團體，如果設備都沒了，還能傳下去的是什麼？</aside>
+</section>
+<section data-n="30" id="filial" lang="zh-Hant">
+<p class="eye">四　扎根</p>
+<h2>孝道：最難的一關怎麼過？</h2>
+<div class="box white t" style="left:128px;top:250px;width:1000px;height:250px"><h3>目連救母的故事</h3><p>目連用神通看見過世的母親，在餓鬼道受苦。他送飯過去，飯一到嘴邊就變成火。佛陀教他：在七月十五日供養眾僧，用大家的力量幫助母親。</p></div>
+<div class="box rust" style="left:1168px;top:250px;width:624px;height:250px"><h3>為什麼中國人這麼愛？</h3><p>主角既是出家人，又是孝子。最難的一關，就這樣過了。</p></div>
+<table style="position:absolute;left:128px;top:505px">
+<tr><th style="width:30%">農曆七月十五日</th><th style="width:36%">想幫助誰</th><th style="width:34%">做什麼</th></tr>
+<tr><td><b>佛教</b>：盂蘭盆</td><td>過世的父母、歷代祖先</td><td>供養僧人、誦經迴向</td></tr>
+<tr><td><b>道教</b>：中元節</td><td>等待赦罪的亡魂</td><td>地官赦罪、設醮</td></tr>
+<tr><td><b>民間</b>：普度</td><td>沒有人祭拜的「好兄弟」</td><td>準備供品，請他們吃一頓</td></tr>
+</table>
+<p class="pin lg b" style="left:128px;top:860px;width:1664px;">出家不是拋棄父母，而是用更大的範圍來盡孝。</p>
+<p class="src">《佛說盂蘭盆經》。早期佛教的碑文與經典中也有孝親內容，並非漢地獨有。</p>
+<aside>還記得開頭的第二關嗎？出家等於不孝。佛教用一個故事化解了它，就是目連救母。目連既是佛陀的大弟子，又是孝子，為了救母親想盡辦法。這個故事太受歡迎，後來變成戲曲，也變成農曆七月的習俗。今天的中元普度，混合了佛教、道教和民間信仰。普度好兄弟，是把孝心擴大到沒有人照顧的亡魂，這也是很溫柔的想法。</aside>
+</section>
+<section data-n="31" id="teachings" lang="zh-Hant">
+<p class="eye">四　扎根</p>
+<h2>儒、道、佛：從吵架到一家人</h2>
+<table>
+<tr><th style="width:20%"></th><th style="width:26%">儒家</th><th style="width:28%">道家與道教</th><th style="width:26%">佛教</th></tr>
+<tr><td>最關心的事</td><td>人與人的關係</td><td>人與自然的關係</td><td>人與自己的心</td></tr>
+<tr><td>問題在哪裡</td><td>秩序亂了</td><td>太多人為的造作</td><td>執著與無明</td></tr>
+<tr><td>理想的人</td><td>聖賢</td><td>真人、神仙</td><td>菩薩、佛</td></tr>
+<tr><td>常被比喻為</td><td>治理國家</td><td>調養身體</td><td>修養內心</td></tr>
+</table>
+<div class="box teal t" style="left:128px;top:650px;width:528px;height:245px"><h3>佛教影響了儒家</h3><p>宋明儒者談「心」和「性」，靜坐、語錄的形式，都看得到佛教的影子。</p></div>
+<div class="box ochre t" style="left:696px;top:650px;width:528px;height:245px"><h3>儒道影響了佛教</h3><p>孝道、祖師的家譜、自然的生活態度，都進入了禪宗。</p></div>
+<div class="box rust t" style="left:1264px;top:650px;width:528px;height:245px"><h3>一般人怎麼做？</h3><p>全都要。做人學儒家，養生學道家，遇到生死問佛教。</p></div>
+<p class="src">末列為常見說法，南宋孝宗〈原道辨〉已有類似主張。表格為簡化對照。</p>
+<aside>儒道佛三家，一開始吵得很兇，後來慢慢變成一家人。宋明的儒家學者大多批評佛教，但是他們談心、談性、靜坐，都受到佛教刺激。反過來，禪宗很重視祖師的傳承，像家譜一樣，這是很中國的做法。至於老百姓，向來是全都要。所以台灣的廟裡，常常前面拜媽祖，後面拜觀音，這不是搞混，而是一千多年融合的結果。</aside>
+</section>
+<section data-n="32" id="caves" lang="zh-Hant">
+<svg aria-label="佛像風格的四個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="caves-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M516 400 L545 400" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#caves-2E2420)"/><path d="M942 400 L971 400" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#caves-2E2420)"/><path d="M1368 400 L1397 400" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#caves-2E2420)"/></svg>
+<p class="eye">四　扎根</p>
+<h2>佛像的臉，慢慢變成漢人的臉</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:300px"><h3>早期</h3><p class="sm b">四、五世紀</p><p>高鼻深目，肩膀寬厚，帶著中亞和印度的風格</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:300px"><h3>北魏後期</h3><p class="sm b">六世紀初</p><p>清瘦、微笑，穿著漢人的寬袍大袖</p></div>
+<div class="box ochre c" style="left:980px;top:250px;width:386px;height:300px"><h3>唐代</h3><p class="sm b">七、八世紀</p><p>臉龐圓潤，神情安詳，像當時的貴族</p></div>
+<div class="box rust c" style="left:1406px;top:250px;width:386px;height:300px"><h3>宋代以後</h3><p class="sm b">十世紀起</p><p>坐姿輕鬆，親切自然，更像身邊的人</p></div>
+<div class="box white t" style="left:128px;top:590px;width:528px;height:250px"><h3>敦煌莫高窟</h3><p>從四世紀開鑿到十四世紀，現存七百多個洞窟，是一座千年的畫廊。</p></div>
+<div class="box white t" style="left:696px;top:590px;width:528px;height:250px"><h3>雲岡石窟</h3><p>五世紀開鑿。五尊大佛，相傳對應北魏的五位皇帝。</p></div>
+<div class="box white t" style="left:1264px;top:590px;width:528px;height:250px"><h3>龍門盧舍那大佛</h3><p>675 年完工，武則天捐了脂粉錢。相傳面容像她，但沒有確證。</p></div>
+<p class="pin lg b" style="left:128px;top:865px;width:1664px;">佛像的臉，一路變成了我們自己的樣子。</p>
+<p class="src">風格分期為概括，各地、各時期皆有例外。莫高窟現存 735 窟。</p>
+<aside>看佛像就能看到中國化的過程。早期的佛像高鼻深目，有中亞和印度的樣子。北魏後期，變得清瘦，穿上漢人的寬袍大袖。唐代圓潤豐滿，像當時的貴族。宋代以後更親切，像鄰居。敦煌莫高窟從四世紀一直開鑿到十四世紀，整整一千年，把這個變化全部保存下來。下次去博物館，可以試著看臉猜年代。</aside>
+</section>
+<section data-n="33" id="merge" lang="zh-Hant">
+<svg aria-label="禪淨合流的四個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="merge-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M516 395 L545 395" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#merge-2E2420)"/><path d="M942 395 L971 395" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#merge-2E2420)"/><path d="M1368 395 L1397 395" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#merge-2E2420)"/></svg>
+<p class="eye">四　扎根</p>
+<h2>禪淨合流：自力加他力</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:290px"><h3>一起做</h3><p class="sm b">宋初　永明延壽</p><p>打坐也念佛，兩種都修</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:290px"><h3>本來一樣</h3><p class="sm b">元代　中峰明本</p><p>「禪者淨土之禪，淨土者禪之淨土」</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:290px"><h3>歸向淨土</h3><p class="sm b">明末　蓮池、蕅益</p><p>認真念佛，<br>就是最好的禪</p></div>
+<div class="box rust c" style="left:1406px;top:250px;width:386px;height:290px"><h3>以淨土為主</h3><p class="sm b">清代以後　印光</p><p>老實念佛，做好本分</p></div>
+<div class="box white t" style="left:128px;top:580px;width:815px;height:310px"><h3>「念佛的是誰？」</h3><p>一邊念佛，一邊反問：念佛的這個人，到底是誰？</p><p>嘴上是淨土的方法，心裡是禪宗的問題。這是明清以來最流行的話頭。</p></div>
+<div class="box mist t" style="left:977px;top:580px;width:815px;height:310px"><h3>為什麼會合在一起？</h3><p>‧ 禪沒有依靠，容易走偏或放棄</p><p>‧ 淨土有依靠，但可能只剩嘴巴在念</p><p>‧ 兩者互補，所以今天多數寺院都是禪淨並行</p></div>
+<p class="src">中峰明本語見《天目中峰廣錄》。四階段為便於理解的概括，各期皆有例外。</p>
+<aside>宋代以後，最重要的變化是禪和淨土合在一起。禪靠自己，淨土靠阿彌陀佛的願力，看起來相反。但是禪沒有依靠，容易走偏；淨土有依靠，卻可能只剩嘴巴在念。兩個互補剛剛好。最有代表性的方法是參「念佛的是誰」，嘴上念佛，心裡追問。今天台灣多數寺院，早上打坐、晚上念佛，就是這樣來的。</aside>
+</section>
+<section data-n="34" id="temple" lang="zh-Hant">
+<svg aria-label="寺院的中軸線" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M128 400 L1792 400" stroke="#DDA63A" stroke-width="60" opacity=".35"/></svg>
+<p class="eye">四　扎根</p>
+<h2>看懂一座漢傳寺院</h2>
+<div class="box white c" style="left:128px;top:310px;width:260px;height:180px"><h3>山門</h3><p>進入清淨<br>的世界</p></div>
+<div class="box ochre c" style="left:428px;top:290px;width:300px;height:220px"><h3>天王殿</h3><p>大肚彌勒、四大天王、韋馱</p></div>
+<div class="box teal c" style="left:768px;top:260px;width:400px;height:280px"><h3>大雄寶殿</h3><p>主要供奉釋迦牟尼佛</p></div>
+<div class="box white c" style="left:1208px;top:310px;width:270px;height:180px"><h3>法堂</h3><p>講經說法的地方</p></div>
+<div class="box white c" style="left:1518px;top:310px;width:274px;height:180px"><h3>藏經樓</h3><p>保存經典</p></div>
+<p class="pin " style="left:128px;top:560px;width:1664px;text-align:center">沿著中軸線，一進一進往裡走，和皇宮、大宅院是同樣的格局。印度寺院則以佛塔為中心。</p>
+<div class="box white t" style="left:128px;top:640px;width:528px;height:245px"><h3>大肚彌勒</h3><p>進門第一位。提醒您：先笑一個，把心事放下。</p></div>
+<div class="box white t" style="left:696px;top:640px;width:528px;height:245px"><h3>韋馱菩薩</h3><p>背對大門、面向佛殿，是護法神。守護道場與修行人。</p></div>
+<div class="box white t" style="left:1264px;top:640px;width:528px;height:245px"><h3>鐘樓和鼓樓</h3><p>分列左右。早上先敲鐘，晚上先打鼓，所以叫「晨鐘暮鼓」。</p></div>
+<p class="src">此為宋元以後常見的格局，各寺院規模與配置不同，台灣許多寺院另有設計。</p>
+<aside>下次走進寺院，可以這樣看。漢傳寺院通常有一條中軸線，像皇宮一樣，一進一進往裡走。印度寺院原本以佛塔為中心，到了中國，變成以佛殿為中心。第一個遇到的是大肚彌勒，他笑著歡迎您。後面是韋馱菩薩，面向大殿守護。中間最大的是大雄寶殿，大雄是對佛陀的尊稱，意思是大英雄。</aside>
+</section>
+<section data-n="35" id="vegetarian" lang="zh-Hant">
+<svg aria-label="吃素觀念的三個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="vegetarian-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M658 395 L686 395" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#vegetarian-2E2420)"/><path d="M1226 395 L1254 395" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#vegetarian-2E2420)"/></svg>
+<p class="eye">四　扎根</p>
+<h2>吃素：漢傳佛教的招牌</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:290px"><h3>佛陀時代</h3><p>托缽時，人家給什麼就吃什麼。只有看見、聽見、懷疑是為自己殺的肉，不可以吃。</p></div>
+<div class="box ochre t" style="left:696px;top:250px;width:528px;height:290px"><h3>大乘經典</h3><p>《楞伽經》《涅槃經》等提倡不吃肉，理由是慈悲。</p></div>
+<div class="box teal t" style="left:1264px;top:250px;width:528px;height:290px"><h3>梁武帝</h3><p>六世紀初發表〈斷酒肉文〉，用皇帝的力量，要求僧人全部吃素。</p></div>
+<table style="position:absolute;left:128px;top:540px">
+<tr><th style="width:32%">今天的佛教徒吃素嗎？</th><th style="width:36%">出家人</th><th style="width:32%">在家人</th></tr>
+<tr><td>漢傳（台灣、中國、越南等）</td><td>吃素</td><td>鼓勵，不強迫；很多人初一十五吃素</td></tr>
+<tr><td>南傳（泰國、緬甸、斯里蘭卡）</td><td>多半隨緣受供，不一定吃素</td><td>個人選擇</td></tr>
+<tr><td>藏傳</td><td>高原難種菜，傳統上多吃肉；近年有人提倡吃素</td><td>個人選擇</td></tr>
+</table>
+<p class="src">「三淨肉」見各部律典。表中為一般情形，各地、各道場做法不同。</p>
+<aside>很多人以為所有佛教徒都吃素，其實這是漢傳佛教最明顯的特色。佛陀時代，出家人托缽，人家給什麼就吃什麼。大乘經典開始提倡不吃肉。真正讓所有漢地僧人都吃素的關鍵人物，是梁武帝，他用皇帝的權力推行。所以遇到南傳、藏傳的法師吃肉，不必覺得他們破戒，是傳統和環境不同。背後的慈悲精神，其實是相通的。</aside>
+</section>
+<section data-n="36" id="revive" lang="zh-Hant">
+<svg aria-label="近代佛教復興的傳承" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="revive-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M516 570 L545 570" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#revive-2E2420)"/><path d="M942 570 L971 570" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#revive-2E2420)"/><path d="M1368 570 L1397 570" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#revive-2E2420)"/></svg>
+<p class="eye">五　近現代</p>
+<h2>從谷底爬起來</h2>
+<div class="box white c" style="left:128px;top:420px;width:386px;height:300px"><h3>楊文會</h3><p class="sm b">1837–1911</p><p>在家居士。創辦刻經處，從日本找回佚失的重要經書</p></div>
+<div class="box ochre c" style="left:554px;top:420px;width:386px;height:300px"><h3>太虛</h3><p class="sm b">1890–1947</p><p>改革僧團、辦佛學院，提倡「人生佛教」</p></div>
+<div class="box teal c" style="left:980px;top:420px;width:386px;height:300px"><h3>印順</h3><p class="sm b">1906–2005</p><p>用現代方法研究佛教史，闡揚「人間佛教」</p></div>
+<div class="box rust c" style="left:1406px;top:420px;width:386px;height:300px"><h3>今天的台灣</h3><p class="sm b">1950 年代以後</p><p>人間佛教落實為醫院、學校、救災和禪修</p></div>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:150px"><h3>十九世紀的谷底</h3><p>太平天國摧毀江南大量寺院；許多僧人不識字，靠替人念經辦喪事維生；朝廷還想把廟產拿來辦學校。</p></div>
+<div class="box mist c" style="left:128px;top:755px;width:1664px;height:145px"><p class="lg b">把佛教從「死人的事」，拉回「活人的事」。</p><p>當時最重要的推手，有不少是在家人。</p></div>
+<p class="src">太平天國 1851–1864 年。楊文會與太虛有師生關係；太虛與印順為師生，兩人主張並不完全相同。</p>
+<aside>到了清朝末年，佛教跌到谷底。太平天國摧毀了江南的寺院和經書，很多僧人只能靠念經辦喪事過日子，朝廷還想沒收廟產辦學校。把它拉起來的，第一個關鍵人物是在家居士楊文會，他從日本找回失傳的經典重新印刷。接著太虛大師主張佛教要面對活人的問題，印順法師為它建立理論基礎，一路影響到今天的台灣。</aside>
+</section>
+<section data-n="37" id="taiwan" lang="zh-Hant">
+<svg aria-label="台灣佛教的四個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="taiwan-2E2420" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2E2420" stroke="none"/></marker></defs><path d="M516 338 L545 338" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#taiwan-2E2420)"/><path d="M942 338 L971 338" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#taiwan-2E2420)"/><path d="M1368 338 L1397 338" fill="none" stroke="#2E2420" stroke-width="5" marker-end="url(#taiwan-2E2420)"/></svg>
+<p class="eye">五　近現代</p>
+<h2>台灣：漢傳佛教的新一章</h2>
+<div class="box white c" style="left:128px;top:235px;width:386px;height:205px"><h3>明清時期</h3><p>閩南移民帶來觀音信仰和在家的「齋教」</p></div>
+<div class="box white c" style="left:554px;top:235px;width:386px;height:205px"><h3>日治時期</h3><p>1895–1945。日本各宗派傳入，也辦教育</p></div>
+<div class="box ochre c" style="left:980px;top:235px;width:386px;height:205px"><h3>戰後</h3><p>大陸僧人在 1949 年前後來台，重建傳戒制度</p></div>
+<div class="box rust c" style="left:1406px;top:235px;width:386px;height:205px"><h3>解嚴以後</h3><p>1987 年起，團體快速成長，走向世界</p></div>
+<table style="position:absolute;left:128px;top:455px">
+<tr><th style="width:28%">團體</th><th style="width:24%">創辦人</th><th style="width:48%">特色</th></tr>
+<tr><td>慈濟（1966 年）</td><td>證嚴法師</td><td>慈善、醫療、救災、環保</td></tr>
+<tr><td>佛光山（1967 年）</td><td>星雲法師</td><td>教育、文化、國際弘法</td></tr>
+<tr><td>法鼓山（1989 年）</td><td>聖嚴法師</td><td>禪修、學術、「心靈環保」</td></tr>
+<tr><td>中台山</td><td>惟覺法師</td><td>禪修，各地設立精舍</td></tr>
+</table>
+<p class="pin " style="left:128px;top:874px;width:1664px;">另一個特色：台灣的比丘尼人數多、教育程度高，在世界佛教界相當突出。</p>
+<p class="src">年代為創立年，各團體採計方式不同；中台禪寺主建築 2001 年落成。另有許多重要道場，未能一一列出。</p>
+<aside>台灣的佛教有好幾層。最早是閩南移民帶來的觀音信仰，還有在家人修行的齋教。日治時期，日本佛教進來，也把一些台灣僧人送去留學。戰後，大陸各省的法師來到台灣，重新建立傳戒制度。解嚴之後，各團體快速發展。大家熟悉的四大團體，路線各不相同。另外，台灣的比丘尼人數多、教育程度高，這在世界上相當特別。</aside>
+</section>
+<section data-n="38" id="abroad" lang="zh-Hant">
+<p class="eye">五　近現代</p>
+<h2>大樹的種子，飛到各地</h2>
+<table>
+<tr><th style="width:12%">地方</th><th style="width:14%">傳入</th><th style="width:40%">長成什麼樣子</th><th style="width:34%">漢傳的痕跡</th></tr>
+<tr><td><b>韓國</b></td><td>四世紀</td><td>以禪為主，曹溪宗最大，名字來自惠能的曹溪</td><td>漢文大藏經木刻版，保存在海印寺</td></tr>
+<tr><td><b>日本</b></td><td>六世紀</td><td>宗派分明：淨土真宗、日蓮、曹洞、臨濟等</td><td>天台、真言、禪，都由留學僧帶回</td></tr>
+<tr><td><b>越南</b></td><td>約二、三世紀</td><td>禪淨並行，也融合民間信仰</td><td>用漢越音誦經</td></tr>
+<tr><td><b>西方</b></td><td>十九世紀起</td><td>以禪修為主，重視心理與生活</td><td>鈴木大拙、一行禪師、宣化上人</td></tr>
+</table>
+<div class="box rust t" style="left:128px;top:690px;width:812px;height:205px"><h3>共同的語言</h3><p>東亞各國的僧人，過去可以用漢文筆談。漢文佛經，就是他們的「拉丁文」。</p></div>
+<div class="box white t" style="left:980px;top:690px;width:812px;height:205px"><h3>日本的一大不同</h3><p>明治以後，日本僧人多半可結婚；漢傳僧團維持獨身。</p></div>
+<p class="src">傳入年代為概數。1872 年明治政府頒布命令，允許僧人自行決定食肉、娶妻、蓄髮。</p>
+<aside>這棵樹的種子又飛到更遠的地方。韓國最大的宗派叫曹溪宗，曹溪就是惠能住的地方。日本的天台、真言、禪，都是留學僧從中國帶回去的。以前東亞各國的僧人，語言不通，卻可以用漢文筆談，就像歐洲的拉丁文。到了近代，漢傳的禪又經由日本、越南和華人法師傳到西方，成為今天很多人練習靜坐的起點。</aside>
+</section>
+<section data-n="39" id="myths" lang="zh-Hant">
+<p class="eye">六　帶走的事</p>
+<h2>幾個常見的誤會</h2>
+<table>
+<tr><th style="width:40%">常聽到的說法</th><th style="width:60%">比較準確的說法</th></tr>
+<tr><td>漢傳佛教是走了樣的佛教</td><td>有改變也有保留。四聖諦、緣起、戒律都還在</td></tr>
+<tr><td>禪宗不用讀經</td><td>惠能聽《金剛經》開悟；反對的是只讀不修</td></tr>
+<tr><td>念佛是老人和臨終的事</td><td>念佛是專注的練習，任何年紀都可以</td></tr>
+<tr><td>念經是念給過世的人聽</td><td>經典是說給活人聽的，也可以把功德迴向給亡者</td></tr>
+<tr><td>拜佛就是求保佑</td><td>禮佛是表達尊敬，也是練習放低自己</td></tr>
+<tr><td>宋朝以後佛教就衰亡了</td><td>理論創新少了，卻更深入日常生活</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">樹換了土壤，葉子會不一樣；要看的是<b>它還結不結果</b>。</p></div>
+<p class="src">右欄為本簡報依前述內容所作的整理，不同宗派的說法會有出入。</p>
+<aside>最後整理幾個常見的誤會。第一個最重要：漢傳佛教是不是走樣了？可以換個角度問，它還能不能減少人的煩惱、增加人的慈悲？如果可以，那它就還活著。第四個也常被誤解，佛經大多是佛陀對活人的教導，誦經給亡者之前，自己先聽懂，會更有意義。</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<p class="eye">六　帶走的事</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　洗碗的時候，就洗碗</h3><p>來自禪宗。每天選一件小事，專心做完它。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　心亂的時候，念一句</h3><p>來自淨土。一句佛號、一個深呼吸，都能把心拉回來。</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　一件事，看三面</h3><p>來自天台。它會變；它現在是真的；兩面都記得。</p></div>
+<p class="pin lg b" style="left:1190px;top:250px;width:602px;color:#DDA63A">還想往下走</p>
+<p class="pin " style="left:1190px;top:315px;width:602px;">故事：《六祖壇經》前兩品。</p>
+<p class="pin " style="left:1190px;top:385px;width:602px;">念誦：《阿彌陀經》，約二十分鐘。</p>
+<p class="pin " style="left:1190px;top:455px;width:602px;">散步：找一座寺院，沿著中軸線走。</p>
+<p class="pin b" style="left:1190px;top:545px;width:602px;color:#DDA63A;font-size:40px">「佛法在世間，<br>不離世間覺。」</p>
+<p class="pin sm" style="left:1190px;top:680px;width:602px;color:#CDBBA6">《六祖大師法寶壇經》</p>
+<p class="pin " style="left:128px;top:790px;width:1664px;color:#CDBBA6">開場的問題：一棵熱帶的樹，怎麼在新的土壤活下來？</p>
+<p class="pin lg" style="left:128px;top:840px;width:1664px;color:#DDA63A">答案是：<b>根不變，枝葉跟著土地長。</b></p>
+<aside>最後帶走三件事，都來自漢傳佛教自己長出來的枝葉。第一，洗碗的時候就洗碗，這是禪。第二，心亂的時候念一句，這是淨土。第三，一件事看三面，這是天台。右邊這句話出自《六祖壇經》：佛法就在世間，不必離開生活去找。回到開場的問題，一棵移植的樹怎麼活下來？根不變，枝葉跟著土地長。這棵樹現在也種在我們的土地上了。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
