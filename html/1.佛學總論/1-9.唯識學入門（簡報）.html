@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>唯識學入門：心如何造出我們的世界</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#12303A;--paper:#F1F4F2;--mist:#DFE9E7;--deep:#0F2A33;--teal:#1E6F78;--ochre:#E9AE3C;--rust:#B0431A;--soft:#3F5963}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#F1F4F2;color:#12303A}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#3F5963}
+section.dark{background:#0F2A33;color:#E6EFEC}
+section.dark::after{color:#A9C2C3}
+section.gold{background:#E9AE3C;color:#12303A}
+section.gold::after{color:#12303A}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#B0431A}
+.dark .eye{color:#E9AE3C}
+.gold .eye{color:#12303A}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#3F5963}
+.dark .src{color:#A9C2C3}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FBFCFA;color:#12303A;border:2px solid #B9CCCB}
+.mist{background:#DFE9E7;color:#12303A}
+.teal{background:#1E6F78;color:#F5FAF8}
+.deepb{background:#0F2A33;color:#E6EFEC}
+.ochre{background:#E9AE3C;color:#12303A}
+.rust{background:#B0431A;color:#FFF6EF}
+.ghost{border:2px dashed #7F9AA0;color:#12303A}
+.ghostd{border:2px solid #4F7480;color:#E6EFEC}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#B0431A}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#1E6F78}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#0A1D24;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #B9CCCB}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #7F9AA0;border-radius:6px;background:#0F2A33;color:#E6EFEC;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#0A1D24;color:#E6EFEC;font-size:20px;line-height:1.7;border-top:2px solid #E9AE3C;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E9AE3C}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M0 1080 L0 650 L40 660 L80 668 L120 674 L160 676 L200 674 L240 668 L280 660 L320 650 L360 640 L400 632 L440 626 L480 624 L520 626 L560 632 L600 640 L640 650 L680 660 L720 668 L760 674 L800 676 L840 674 L880 668 L920 660 L960 650 L1000 640 L1040 632 L1080 626 L1120 624 L1160 626 L1200 632 L1240 640 L1280 650 L1320 660 L1360 668 L1400 674 L1440 676 L1480 674 L1520 668 L1560 660 L1600 650 L1640 640 L1680 632 L1720 626 L1760 624 L1800 626 L1840 632 L1880 640 L1920 650 L1920 1080 Z" fill="#174450"/><path d="M0 1080 L0 765 L40 765 L80 763 L120 759 L160 754 L200 748 L240 742 L280 736 L320 731 L360 727 L400 725 L440 725 L480 727 L520 731 L560 736 L600 742 L640 748 L680 754 L720 759 L760 763 L800 765 L840 765 L880 763 L920 759 L960 754 L1000 748 L1040 742 L1080 736 L1120 731 L1160 727 L1200 725 L1240 725 L1280 727 L1320 731 L1360 736 L1400 742 L1440 748 L1480 754 L1520 759 L1560 763 L1600 765 L1640 765 L1680 763 L1720 759 L1760 754 L1800 748 L1840 742 L1880 736 L1920 731 L1920 1080 Z" fill="#1E6F78"/><path d="M0 1080 L0 857 L40 854 L80 851 L120 848 L160 845 L200 842 L240 839 L280 837 L320 836 L360 836 L400 836 L440 838 L480 839 L520 842 L560 845 L600 848 L640 851 L680 854 L720 857 L760 860 L800 862 L840 863 L880 864 L920 864 L960 863 L1000 861 L1040 859 L1080 856 L1120 853 L1160 850 L1200 847 L1240 844 L1280 841 L1320 839 L1360 837 L1400 836 L1440 836 L1480 837 L1520 838 L1560 840 L1600 843 L1640 846 L1680 849 L1720 852 L1760 855 L1800 858 L1840 861 L1880 863 L1920 864 L1920 1080 Z" fill="#12404B"/><path d="M0 1080 L0 955 L40 955 L80 956 L120 957 L160 958 L200 958 L240 958 L280 958 L320 958 L360 957 L400 957 L440 956 L480 955 L520 954 L560 953 L600 951 L640 950 L680 949 L720 948 L760 947 L800 945 L840 945 L880 944 L920 943 L960 942 L1000 942 L1040 942 L1080 942 L1120 942 L1160 943 L1200 943 L1240 944 L1280 945 L1320 946 L1360 947 L1400 949 L1440 950 L1480 951 L1520 952 L1560 953 L1600 955 L1640 955 L1680 956 L1720 957 L1760 958 L1800 958 L1840 958 L1880 958 L1920 958 L1920 1080 Z" fill="#091D24"/></svg>
+<p class="pin" style="left:128px;top:150px;width:1400px;font-size:34px;font-weight:700;color:#E9AE3C">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:215px;width:1664px">唯識學入門</h1>
+<p class="pin big" style="left:128px;top:385px;width:1664px;color:#DCE8E6">心如何造出我們的世界</p>
+<aside>歡迎大家。今天要介紹的是一門大約一千六百年前在印度成形的學問，叫做唯識學。它問的問題很現代：我們看到的世界，有多少是世界本身，有多少是自己的心加工出來的？今天不需要任何佛學基礎，也不需要有宗教信仰；每一個術語出現時，都會先用日常的話說明。</aside>
+</section>
+<section data-n="2" id="rain" lang="zh-Hant">
+<svg aria-label="一場雨分成四條線，連到四個人各自的經驗" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="rain-1E6F78" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E6F78" stroke="none"/></marker></defs><path d="M960 372 L960 420 L327 420 L327 468" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#rain-1E6F78)"/><path d="M960 372 L960 420 L749 420 L749 468" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#rain-1E6F78)"/><path d="M960 372 L960 420 L1171 420 L1171 468" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#rain-1E6F78)"/><path d="M960 372 L960 420 L1593 420 L1593 468" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#rain-1E6F78)"/></svg>
+<p class="eye">開場</p>
+<h2>同一場雨，四個人的世界</h2>
+<div class="box deepb c" style="left:660px;top:250px;width:600px;height:120px"><h3>下午三點，下了一場雨</h3></div>
+<div class="box white c" style="left:128px;top:480px;width:398px;height:250px"><h3>農夫</h3><p>「終於下了，稻子有救」</p><p class="b acc">歡喜</p></div>
+<div class="box white c" style="left:550px;top:480px;width:398px;height:250px"><h3>新娘</h3><p>「偏偏是今天」</p><p class="b acc">焦急</p></div>
+<div class="box white c" style="left:972px;top:480px;width:398px;height:250px"><h3>外送員</h3><p>「這一趟更危險」</p><p class="b acc">緊繃</p></div>
+<div class="box white c" style="left:1394px;top:480px;width:398px;height:250px"><h3>五歲小孩</h3><p>「可以去踩水坑！」</p><p class="b acc">興奮</p></div>
+<p class="pin lg" style="left:128px;top:775px;width:1664px;">雨只有一場，經驗卻有四份。每個人真正活在其中的，是<b>自己經驗到的那一份</b>。</p>
+<p class="pin " style="left:128px;top:835px;width:1664px;">差別從哪裡來？唯識學用一整套理論回答這個問題。</p>
+<aside>先請大家想像一個畫面：下午三點，下了一場雨。農夫鬆了一口氣，新娘急得快哭，外送員繃緊神經，小孩衝出去踩水。雨是同一場，可是四個人那個下午活在完全不同的世界裡。我們平常會說這是「看法不同」；唯識學會追問得更深：這些看法是誰造的？什麼時候造的？為什麼我們完全不覺得自己在造？</aside>
+</section>
+<section data-n="3" id="roadmap" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>五個問題，五段路</h2>
+<div class="box teal c" style="left:128px;top:250px;width:110px;height:104px"><p class="lg b">一</p></div>
+<div class="box white" style="left:254px;top:250px;width:1538px;height:104px"><p class="lg"><b>背景</b>　如果沒有不變的「我」，誰在承受行為的結果？</p></div>
+<div class="box teal c" style="left:128px;top:378px;width:110px;height:104px"><p class="lg b">二</p></div>
+<div class="box white" style="left:254px;top:378px;width:1538px;height:104px"><p class="lg"><b>唯識</b>　「一切唯識」究竟在說什麼，又沒說什麼？</p></div>
+<div class="box teal c" style="left:128px;top:506px;width:110px;height:104px"><p class="lg b">三</p></div>
+<div class="box white" style="left:254px;top:506px;width:1538px;height:104px"><p class="lg"><b>八識</b>　心有哪些層次？習慣和個性存在哪裡？</p></div>
+<div class="box teal c" style="left:128px;top:634px;width:110px;height:104px"><p class="lg b">四</p></div>
+<div class="box white" style="left:254px;top:634px;width:1538px;height:104px"><p class="lg"><b>三性</b>　怎麼分辨事實，和自己加上去的故事？</p></div>
+<div class="box teal c" style="left:128px;top:762px;width:110px;height:104px"><p class="lg b">五</p></div>
+<div class="box white" style="left:254px;top:762px;width:1538px;height:104px"><p class="lg"><b>轉變</b>　知道了這些，人可以怎麼改變？</p></div>
+<aside>今天會走五段路，每一段回答一個問題。第一段先補最少的佛教背景；第二段弄清楚「唯識」這兩個字；第三段是核心，把心拆成八個層次；第四段給大家一個最好用的工具，叫三性；最後談怎麼改變，以及這門學問怎麼傳到今天。中間如果某個名詞沒記住沒關係，抓住問題就好。</aside>
+</section>
+<section data-n="4" id="premises" lang="zh-Hant">
+<p class="eye">一　背景</p>
+<h2>佛教的三個基本前提</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:430px"><p class="big acc">無常</p><h3>一切都在變</h3><p>身體、情緒、關係、想法，沒有一樣停在原地。</p><p class="sm">例：十年前的你和今天的你</p></div>
+<div class="box white t" style="left:696px;top:250px;width:528px;height:430px"><p class="big acc">緣起</p><h3>一切都靠條件</h3><p>任何事物都由許多條件湊成；條件變了，它就跟著變。</p><p class="sm">例：一杯咖啡背後的水、豆、火、人</p></div>
+<div class="box white t" style="left:1264px;top:250px;width:528px;height:430px"><p class="big acc">無我</p><h3>找不到固定的主人</h3><p>身心裡找不到一個不變、獨立、能主宰一切的「我」。</p><p class="sm">例：你能命令自己今晚不作夢嗎？</p></div>
+<div class="box teal c" style="left:128px;top:720px;width:1664px;height:170px"><p class="lg">佛教認為，苦的根源在於：<b>把會變的當成不變，把湊成的當成獨立，把過程當成「我」。</b></p><p>唯識學接受這三個前提，再往下追問：這種誤認是怎麼發生的？</p></div>
+<aside>佛教的理論很多，今天只需要三個前提。無常：一切都在變。緣起：一切都靠條件。無我：找不到一個固定不變的主人。注意「無我」說的是沒有「不變、獨立、能主宰的我」，並沒有說你這個人不存在。唯識學完全接受這三點，它的特別之處，是要詳細解釋我們的心怎麼會一直看錯。</aside>
+</section>
+<section data-n="5" id="puzzle" lang="zh-Hant">
+<svg aria-label="昨天的行為指向明天的結果，中間是一個待解的問號" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="puzzle-B0431A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B0431A" stroke="none"/></marker></defs><path d="M592 420 L728 420" fill="none" stroke="#B0431A" stroke-width="6" marker-end="url(#puzzle-B0431A)"/><path d="M1192 420 L1328 420" fill="none" stroke="#B0431A" stroke-width="6" marker-end="url(#puzzle-B0431A)"/></svg>
+<p class="eye">一　背景</p>
+<h2>沒有「我」，誰在承受結果？</h2>
+<div class="box white c" style="left:128px;top:300px;width:452px;height:240px"><h3>過去的行為</h3><p>練琴、發脾氣、幫助人、說謊</p></div>
+<div class="box ochre c" style="left:740px;top:300px;width:440px;height:240px"><p class="big">？</p><p class="b">靠什麼保存、傳遞？</p></div>
+<div class="box white c" style="left:1340px;top:300px;width:452px;height:240px"><h3>後來的結果</h3><p>會彈琴、易怒、被信任、心虛</p></div>
+<div class="box mist t" style="left:128px;top:600px;width:532px;height:280px"><h3>回答一：有個不變的靈魂</h3><p>說得通，但違反「無我」。</p></div>
+<div class="box mist t" style="left:694px;top:600px;width:532px;height:280px"><h3>回答二：什麼都沒有</h3><p>守住「無我」，但行為與結果就斷了線。</p></div>
+<div class="box teal t" style="left:1260px;top:600px;width:532px;height:280px"><h3>唯識學的回答</h3><p>有一股不斷變化的深層心識之流，它承載影響，本身也時時在變。</p></div>
+<p class="src">註：跨越生死的因果屬於佛教教義；習慣與學習的層面，則不必預設輪迴也能理解。</p>
+<aside>無我帶來一個很難的問題。我們都知道過去的行為會影響後來：練琴會變熟，常發脾氣會變得更易怒。佛教還認為這種影響會跨越一生。那麼，如果沒有一個不變的我，這些影響存在哪裡？說有靈魂，就違反無我；說什麼都沒有，因果就斷了。早期佛教用五蘊和十二因緣說明相續，後來的部派又提出各種方案，唯識學的方案是：有一條一直在變的深層心識之流。跨世輪迴的部分是佛教的教義主張，聽眾可以保留自己的判斷。</aside>
+</section>
+<section data-n="6" id="timeline" lang="zh-Hant">
+<svg aria-label="佛教史時間軸，唯識學成形於約四至五世紀" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="timeline-12303A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#12303A" stroke="none"/></marker></defs><path d="M128 560 L1792 560" fill="none" stroke="#12303A" stroke-width="6" marker-end="url(#timeline-12303A)"/><circle cx="221" cy="560" r="11" fill="#1E6F78"/><path d="M221 545 L221 432" fill="none" stroke="#7F9AA0" stroke-width="3"/><circle cx="406" cy="560" r="11" fill="#1E6F78"/><path d="M406 575 L406 648" fill="none" stroke="#7F9AA0" stroke-width="3"/><circle cx="621" cy="560" r="11" fill="#1E6F78"/><path d="M621 545 L621 432" fill="none" stroke="#7F9AA0" stroke-width="3"/><circle cx="744" cy="560" r="16" fill="#B0431A"/><path d="M744 575 L744 648" fill="none" stroke="#7F9AA0" stroke-width="3"/><circle cx="895" cy="560" r="11" fill="#1E6F78"/><path d="M895 545 L895 432" fill="none" stroke="#7F9AA0" stroke-width="3"/><circle cx="1114" cy="560" r="11" fill="#1E6F78"/><path d="M1114 575 L1114 648" fill="none" stroke="#7F9AA0" stroke-width="3"/><circle cx="1668" cy="560" r="11" fill="#1E6F78"/><path d="M1668 545 L1668 432" fill="none" stroke="#7F9AA0" stroke-width="3"/></svg>
+<p class="eye">一　背景</p>
+<h2>唯識學出現在佛教史的哪裡</h2>
+<div class="box white c tight" style="left:128px;top:250px;width:260px;height:180px"><h3>佛陀</h3><p class="sm">約前 5 世紀</p><p class="sm">無常、緣起、無我</p></div>
+<div class="box white c tight" style="left:275px;top:650px;width:260px;height:180px"><h3>部派佛教</h3><p class="sm">前 3 世紀起</p><p class="sm">細密分析心理活動</p></div>
+<div class="box white c tight" style="left:491px;top:250px;width:260px;height:180px"><h3>龍樹</h3><p class="sm">約 2–3 世紀</p><p class="sm">中觀：一切皆空</p></div>
+<div class="box rust c tight" style="left:614px;top:650px;width:260px;height:180px"><h3>無著、世親</h3><p class="sm">約 4–5 世紀</p><p class="sm">唯識學成形</p></div>
+<div class="box white c tight" style="left:765px;top:250px;width:260px;height:180px"><h3>玄奘</h3><p class="sm">602–664</p><p class="sm">譯經，傳入唐朝</p></div>
+<div class="box white c tight" style="left:984px;top:650px;width:260px;height:180px"><h3>宋元明</h3><p class="sm">10–17 世紀</p><p class="sm">在中國漸趨沉寂</p></div>
+<div class="box white c tight" style="left:1532px;top:250px;width:260px;height:180px"><h3>近代復興</h3><p class="sm">1866 年起</p><p class="sm">典籍自日本回流</p></div>
+<p class="pin " style="left:128px;top:860px;width:1664px;">唯識學是印度佛教發展約九百年後的產物，也是大乘佛教的兩大思想主幹之一（另一支是中觀）。</p>
+<p class="src">年代按比例排列；印度人物的年代為學界推估，各家說法不同。</p>
+<aside>把時間拉開來看。佛陀大約在公元前五世紀。之後的部派佛教花了幾百年，把心理活動分析得非常細。大約二、三世紀，龍樹提出一切皆空。到了四、五世紀，無著和世親兄弟把前面這些成果整合成唯識學。七世紀玄奘把它完整帶進中國，但後來漸漸沉寂，直到清末才重新興起。印度人物的年代都是學界推估。</aside>
+</section>
+<section data-n="7" id="lineage" lang="zh-Hant">
+<svg aria-label="唯識學的師承與影響關係" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="lineage-1E6F78" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E6F78" stroke="none"/></marker></defs><path d="M432 370 L488 370" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#lineage-1E6F78)"/><path d="M792 370 L848 370" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#lineage-1E6F78)"/><path d="M1154 340 L1210 340 L1210 300 L1256 300" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#lineage-1E6F78)"/><path d="M1154 370 L1256 440" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#lineage-1E6F78)"/><path d="M1154 400 L1180 400 L1180 590 L1256 590" fill="none" stroke="#1E6F78" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#lineage-1E6F78)"/><path d="M1560 440 L1676 440 L1676 670 L1676 716" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#lineage-1E6F78)"/><path d="M1476 790 L1408 790" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#lineage-1E6F78)"/><path d="M646 482 L646 620 L298 620 L298 716" fill="none" stroke="#1E6F78" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#lineage-1E6F78)"/><path d="M1026 793 L918 793" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#lineage-1E6F78)"/></svg>
+<p class="eye">一　背景</p>
+<h2>從無著兄弟到玄奘</h2>
+<div class="box ghost c" style="left:128px;top:270px;width:304px;height:200px"><h3>彌勒</h3><p class="sm">傳說中的源頭；是人或菩薩，尚有爭論</p></div>
+<div class="box rust c" style="left:500px;top:270px;width:292px;height:200px"><h3>無著</h3><p class="sm">約 4–5 世紀<br>《攝大乘論》</p></div>
+<div class="box rust c" style="left:860px;top:270px;width:294px;height:200px"><h3>世親</h3><p class="sm">無著之弟<br>《三十頌》《二十論》</p></div>
+<div class="box white c" style="left:1268px;top:240px;width:524px;height:120px"><h3>陳那</h3><p class="sm">約 480–540　把邏輯與認識論系統化</p></div>
+<div class="box white c" style="left:1268px;top:380px;width:292px;height:120px"><h3>護法</h3><p class="sm">約 530–561</p></div>
+<div class="box white c" style="left:1268px;top:530px;width:340px;height:120px"><h3>安慧</h3><p class="sm">約 6 世紀　另一系註解</p></div>
+<div class="box white c" style="left:1488px;top:728px;width:304px;height:130px"><h3>戒賢</h3><p class="sm">那爛陀寺住持</p></div>
+<div class="box teal c" style="left:1036px;top:728px;width:360px;height:130px"><h3>玄奘</h3><p class="sm">602–664　譯《成唯識論》</p></div>
+<div class="box white c" style="left:128px;top:728px;width:340px;height:130px"><h3>真諦</h3><p class="sm">499–569　較早的漢譯</p></div>
+<div class="box white c" style="left:560px;top:728px;width:344px;height:130px"><h3>窺基</h3><p class="sm">632–682　玄奘弟子</p></div>
+<p class="src">實線：主要師承或影響；虛線：另外的支流。</p>
+<aside>人名不用背，看方向就好。無著和世親是兄弟，是真正的奠基者。世親晚年寫了《唯識三十頌》，只有六百個字，後來印度十位論師各自寫註解。其中護法這一系，經過戒賢傳給玄奘，玄奘再傳窺基，成為中國唯識學的主流。左邊真諦是更早來華的譯師，和玄奘的理解有些出入。安慧代表另一種解讀。今天主要依玄奘這一系來講。</aside>
+</section>
+<section data-n="8" id="word" lang="zh-Hant">
+<p class="eye">二　唯識的意思</p>
+<h2>「唯識」兩個字</h2>
+<div class="box teal c" style="left:128px;top:240px;width:812px;height:210px"><p class="big">識</p><p>vijñapti：心的呈現、顯現</p></div>
+<div class="box teal c" style="left:980px;top:240px;width:812px;height:210px"><p class="big">唯</p><p>mātra：只是、不離</p></div>
+<div class="box ochre c" style="left:128px;top:480px;width:1664px;height:110px"><p class="lg b">我們所經驗到的一切，都是心的呈現，離不開識。</p></div>
+<div class="box white t" style="left:128px;top:620px;width:812px;height:280px"><h3>常見的誤會</h3><p>・世界不存在，都是幻想<br>・心想事成，念力可以改變物質<br>・只有我的心是真的，別人都是假的</p></div>
+<div class="box white t" style="left:980px;top:620px;width:812px;height:280px"><h3>比較準確的理解</h3><p>・否定的是「離開心識、獨立實在」的外境<br>・心識本身也靠條件生起，同樣不能執著<br>・有許多眾生、許多心識，彼此影響</p></div>
+<p class="src">《成唯識論》卷二：「若執唯識真實有者，如執外境，亦是法執。」</p>
+<aside>唯識的「識」，梵文是 vijñapti，意思是心的呈現；「唯」是只是、不離。合起來是：我們經驗到的一切，都是心的呈現。請特別注意右下角。唯識否定的是「離開心識、獨立實在」的對象；它也不是說心最偉大。《成唯識論》直接說，如果把唯識執著成真實的東西，那也是一種執著。</aside>
+</section>
+<section data-n="9" id="pipeline" lang="zh-Hant">
+<svg aria-label="五個加工步驟由左至右，第八識由下方供應" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="pipeline-1E6F78" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E6F78" stroke="none"/></marker><marker id="pipeline-7F9AA0" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#7F9AA0" stroke="none"/></marker></defs><path d="M428 440 L458 440" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#pipeline-1E6F78)"/><path d="M770 440 L800 440" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#pipeline-1E6F78)"/><path d="M1112 440 L1142 440" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#pipeline-1E6F78)"/><path d="M1454 440 L1484 440" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#pipeline-1E6F78)"/><path d="M960 760 L960 606" fill="none" stroke="#7F9AA0" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#pipeline-7F9AA0)"/><path d="M1302 760 L1302 606" fill="none" stroke="#7F9AA0" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#pipeline-7F9AA0)"/><path d="M618 760 L618 606" fill="none" stroke="#7F9AA0" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#pipeline-7F9AA0)"/></svg>
+<p class="eye">二　唯識的意思</p>
+<h2>從「已讀不回」看心的加工</h2>
+<div class="box white c" style="left:128px;top:290px;width:296px;height:300px"><h3>條件</h3><p>手機螢幕：已讀，三小時沒回</p><p class="sm b">事件</p></div>
+<div class="box white c" style="left:470px;top:290px;width:296px;height:300px"><h3>感官</h3><p>眼睛看到兩個字和時間</p><p class="sm b">前五識</p></div>
+<div class="box white c" style="left:812px;top:290px;width:296px;height:300px"><h3>辨認</h3><p>「他看過了，但沒回」</p><p class="sm b">第六識</p></div>
+<div class="box ochre c" style="left:1154px;top:290px;width:296px;height:300px"><h3>染色</h3><p>「他不把<b>我</b>當一回事」</p><p class="sm b">第七識</p></div>
+<div class="box rust c" style="left:1496px;top:290px;width:296px;height:300px"><h3>結論</h3><p>「他就是這種人」</p><p class="sm b">我的世界</p></div>
+<div class="box deepb c" style="left:470px;top:772px;width:980px;height:116px"><p><b>第八識</b>：過去累積的經驗與習慣，從底下供應每一步的材料</p></div>
+<p class="src">示意圖：為了說明而排成先後；論書中八識是同時相依運作的。</p>
+<aside>來看一個大家都有的經驗：已讀不回。真正發生的只有螢幕上的兩個字和時間。接著眼睛看到、頭腦辨認，然後「我」跳進來：他不把我當一回事；最後得出結論：他就是這種人。整個過程不到一秒，而我們只感覺到最後的結論，以為那就是事實。下面這條深色的是過去累積的習慣，它一直在供應材料。後面會一個一個介紹這些「識」。這是為了好懂畫成的順序，論書裡，八識是同時互相配合的。</aside>
+</section>
+<section data-n="10" id="water" lang="zh-Hant">
+<svg aria-label="四種眾生從四個方向看同一條河" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="water-7F9AA0" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#7F9AA0" stroke="none"/></marker></defs><path d="M640 420 L720 500" fill="none" stroke="#7F9AA0" stroke-width="5" marker-end="url(#water-7F9AA0)"/><path d="M1280 420 L1200 500" fill="none" stroke="#7F9AA0" stroke-width="5" marker-end="url(#water-7F9AA0)"/><path d="M640 740 L720 670" fill="none" stroke="#7F9AA0" stroke-width="5" marker-end="url(#water-7F9AA0)"/><path d="M1280 740 L1200 670" fill="none" stroke="#7F9AA0" stroke-width="5" marker-end="url(#water-7F9AA0)"/><ellipse cx="960" cy="585" rx="250" ry="120" fill="#1E6F78"/></svg>
+<p class="eye">二　唯識的意思</p>
+<h2>一水四見</h2>
+<p class="pin big" style="left:760px;top:545px;width:400px;text-align:center;color:#F5FAF8">同一條河</p>
+<div class="box white c" style="left:128px;top:270px;width:512px;height:200px"><h3>天人</h3><p>看到晶瑩的寶地</p></div>
+<div class="box white c" style="left:1280px;top:270px;width:512px;height:200px"><h3>人</h3><p>看到可以喝的水</p></div>
+<div class="box white c" style="left:128px;top:680px;width:512px;height:200px"><h3>魚</h3><p>看到自己的家和通道</p></div>
+<div class="box white c" style="left:1280px;top:680px;width:512px;height:200px"><h3>餓鬼</h3><p>看到膿血與火焰</p></div>
+<p class="pin " style="left:660px;top:250px;width:600px;text-align:center">換成今天的話：蜜蜂看得到紫外線，蝙蝠靠回聲探路。</p>
+<p class="pin " style="left:660px;top:770px;width:600px;text-align:center">「水」這個樣子，是<b>某一類心識</b>和條件配合的結果。</p>
+<p class="src">唯識論書以「一處，鬼、人、天等所見各異」論證；現代動物的例子為本簡報補充的類比。</p>
+<aside>這是唯識學最有名的例子。同一條河，天人看到寶地，人看到水，魚看到自己的家，餓鬼看到膿血。你可以把天人、餓鬼當成佛教世界觀的內容，也可以當成思想實驗。現代的例子其實更直接：蜜蜂看得到我們看不到的紫外線。如果每一類生命看到的都不同，那麼「水本來就是我看到的這個樣子」，就很難成立。</aside>
+</section>
+<section data-n="11" id="objections" lang="zh-Hant">
+<p class="eye">二　唯識的意思</p>
+<h2>四個反對意見，世親的回答</h2>
+<table>
+<tr><th style="width:20%">如果外境不離心識……</th><th style="width:38%">反對者問</th><th style="width:42%">《唯識二十論》的回答</th></tr>
+<tr><td><b>地點</b></td><td>為什麼在這裡才看得到山，別處看不到？</td><td>夢裡沒有實物，也是在特定地點看到特定景象</td></tr>
+<tr><td><b>時間</b></td><td>為什麼有時看得到，有時看不到？</td><td>夢裡的景象同樣有時出現，有時不出現</td></tr>
+<tr><td><b>共識</b></td><td>為什麼大家看到的一樣？</td><td>相似的業，使同一類眾生有相似的所見</td></tr>
+<tr><td><b>作用</b></td><td>為什麼真飯會飽，夢裡的飯不會？</td><td>夢中雖無實物，身體仍會有真實反應</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:770px;width:1664px;height:120px"><p>那別人的心呢？世親認為<b>別人的心識是有的</b>，而且彼此互為條件、互相影響。唯識並不主張「只有我存在」。</p></div>
+<p class="src">依《唯識二十論》整理，用語已改寫為白話。</p>
+<aside>世親很清楚這個主張會被質疑，所以寫了《唯識二十論》，自己先列出反對意見再回答。四個問題：地點、時間、共識、作用。他主要用夢來回應。大家不一定要被說服，哲學上直到今天還在辯論；重點是，唯識學從一開始就是可以論辯的理論。最後一點很重要：世親承認別人的心識存在，而且會互相影響，所以唯識不是唯我論。</aside>
+</section>
+<section data-n="12" id="dream" lang="zh-Hant" class="gold">
+<p class="pin sm b" style="left:128px;top:72px;width:900px;color:#12303A">二　唯識的意思</p>
+<p class="pin" style="left:128px;top:290px;width:1664px;font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:96px;font-weight:700;line-height:1.4">未覺不能知<br>夢所見非有</p>
+<p class="pin " style="left:128px;top:620px;width:1400px;font-size:34px">還沒醒來的時候，沒辦法知道夢裡看到的不是真的。</p>
+<p class="pin " style="left:128px;top:720px;width:1400px;font-size:34px">世親用夢來提醒：我們對自己的加工毫無感覺，<br>正是因為還在加工裡面。</p>
+<p class="src">世親造，玄奘譯，《唯識二十論》</p>
+<aside>這是《唯識二十論》裡的兩句話。在夢裡，我們不會懷疑夢；要醒來才知道。世親說，日常的認識也像這樣：我們對自己的加工毫無感覺，正因為人就在裡面。他並不是說人生等於一場夢、什麼都不重要；他要說的是，有「醒過來」的可能。這裡可以停幾秒，讓大家想一想。</aside>
+</section>
+<section data-n="13" id="eight" lang="zh-Hant" class="dark">
+<svg aria-label="海的三層剖面，黃點代表種子" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="0" y="236" width="1920" height="230" fill="#1A4A55"/><rect x="0" y="466" width="1920" height="170" fill="#143C47"/><rect x="0" y="636" width="1920" height="272" fill="#0A2028"/><circle cx="801" cy="868" r="4" fill="#E9AE3C"/><circle cx="965" cy="891" r="4" fill="#E9AE3C"/><circle cx="652" cy="838" r="4" fill="#E9AE3C"/><circle cx="971" cy="867" r="4" fill="#E9AE3C"/><circle cx="787" cy="876" r="5" fill="#E9AE3C"/><circle cx="736" cy="843" r="5" fill="#E9AE3C"/><circle cx="779" cy="833" r="7" fill="#E9AE3C"/><circle cx="826" cy="864" r="4" fill="#E9AE3C"/><circle cx="728" cy="869" r="5" fill="#E9AE3C"/><circle cx="941" cy="841" r="7" fill="#E9AE3C"/><circle cx="905" cy="879" r="7" fill="#E9AE3C"/><circle cx="814" cy="852" r="4" fill="#E9AE3C"/><circle cx="1044" cy="865" r="4" fill="#E9AE3C"/><circle cx="1120" cy="868" r="4" fill="#E9AE3C"/><circle cx="858" cy="869" r="7" fill="#E9AE3C"/><circle cx="759" cy="882" r="5" fill="#E9AE3C"/><circle cx="855" cy="885" r="5" fill="#E9AE3C"/><circle cx="725" cy="859" r="5" fill="#E9AE3C"/><circle cx="825" cy="835" r="4" fill="#E9AE3C"/><circle cx="607" cy="889" r="7" fill="#E9AE3C"/><circle cx="847" cy="890" r="7" fill="#E9AE3C"/><circle cx="911" cy="848" r="7" fill="#E9AE3C"/><circle cx="760" cy="838" r="5" fill="#E9AE3C"/><circle cx="767" cy="886" r="5" fill="#E9AE3C"/><circle cx="748" cy="875" r="5" fill="#E9AE3C"/><circle cx="888" cy="855" r="5" fill="#E9AE3C"/><circle cx="663" cy="837" r="7" fill="#E9AE3C"/><circle cx="794" cy="865" r="7" fill="#E9AE3C"/><circle cx="803" cy="845" r="5" fill="#E9AE3C"/><circle cx="741" cy="867" r="5" fill="#E9AE3C"/><circle cx="586" cy="835" r="5" fill="#E9AE3C"/><circle cx="644" cy="866" r="7" fill="#E9AE3C"/><circle cx="894" cy="832" r="5" fill="#E9AE3C"/><circle cx="855" cy="871" r="4" fill="#E9AE3C"/></svg>
+<p class="eye">三　八識與種子</p>
+<h2>八識：一片海的剖面</h2>
+<p class="pin lg b" style="left:128px;top:285px;width:330px;">海面</p>
+<p class="pin sm" style="left:128px;top:342px;width:330px;">看得見、會中斷</p>
+<p class="pin lg b" style="left:128px;top:500px;width:330px;">水面下</p>
+<p class="pin sm" style="left:128px;top:557px;width:330px;">很難察覺、一直在動</p>
+<p class="pin lg b" style="left:128px;top:690px;width:330px;">深海</p>
+<p class="pin sm" style="left:128px;top:747px;width:330px;">從不間斷的底流</p>
+<div class="box mist c" style="left:500px;top:290px;width:86px;height:120px"><p class="lg b">眼</p></div>
+<div class="box mist c" style="left:598px;top:290px;width:86px;height:120px"><p class="lg b">耳</p></div>
+<div class="box mist c" style="left:696px;top:290px;width:86px;height:120px"><p class="lg b">鼻</p></div>
+<div class="box mist c" style="left:794px;top:290px;width:86px;height:120px"><p class="lg b">舌</p></div>
+<div class="box mist c" style="left:892px;top:290px;width:86px;height:120px"><p class="lg b">身</p></div>
+<div class="box ochre c" style="left:1000px;top:290px;width:190px;height:120px"><p class="lg b">意識</p><p class="sm">第六</p></div>
+<div class="box rust c" style="left:500px;top:496px;width:690px;height:110px"><p class="lg b">末那識　第七</p></div>
+<div class="box teal c" style="left:500px;top:666px;width:690px;height:140px"><p class="lg b">阿賴耶識　第八</p><p class="sm">含藏一切「種子」</p></div>
+<p class="pin " style="left:1240px;top:285px;width:552px;"><b>前五識</b>：看、聽、嗅、嚐、觸<br><b>第六識</b>：想、判斷、回憶、計畫</p>
+<p class="pin " style="left:1240px;top:505px;width:552px;">把深處的心流抓成「我」，<br>時時刻刻，連睡著也不停</p>
+<p class="pin " style="left:1240px;top:680px;width:552px;">保存經驗留下的影響，<br>也供應下一刻的經驗</p>
+<p class="src">《唯識三十頌》：「依止根本識，五識隨緣現……如波濤依水。」</p>
+<aside>這是今天最重要的一張圖。把心想像成一片海。海面是我們熟悉的：五種感官，加上會思考的意識。水面下是末那識，它只做一件事：把深處的心流抓成「我」。最深處是阿賴耶識，梵文 ālaya 是「藏」的意思，保存所有經驗留下的影響，稱為種子。論書裡的比喻是波浪依水而起：前面各識是波浪，阿賴耶識是水。八識是八種功能，不是八個小人，也不是大腦的八個部位。</aside>
+</section>
+<section data-n="14" id="awake" lang="zh-Hant">
+<p class="eye">三　八識與種子</p>
+<h2>意識停了，心還在嗎？</h2>
+<p class="pin b" style="left:470px;top:250px;width:254px;text-align:center;font-size:30px">清醒</p>
+<p class="pin b" style="left:736px;top:250px;width:254px;text-align:center;font-size:30px">作夢</p>
+<p class="pin b" style="left:1002px;top:250px;width:254px;text-align:center;font-size:30px">無夢熟睡</p>
+<p class="pin b" style="left:1268px;top:250px;width:254px;text-align:center;font-size:30px">昏迷</p>
+<p class="pin b" style="left:1534px;top:250px;width:254px;text-align:center;font-size:30px">滅盡定*</p>
+<p class="pin b" style="left:128px;top:335px;width:330px;font-size:30px">前五識</p>
+<div class="box teal c" style="left:470px;top:310px;width:254px;height:92px"><p class="b">運作中</p></div>
+<div class="box ghost c" style="left:736px;top:310px;width:1052px;height:92px"><p class="sm">停止</p></div>
+<p class="pin b" style="left:128px;top:447px;width:330px;font-size:30px">第六　意識</p>
+<div class="box ochre c" style="left:470px;top:422px;width:520px;height:92px"><p class="b">運作中</p></div>
+<div class="box ghost c" style="left:1002px;top:422px;width:786px;height:92px"><p class="sm">停止</p></div>
+<p class="pin b" style="left:128px;top:559px;width:330px;font-size:30px">第七　末那識</p>
+<div class="box rust c" style="left:470px;top:534px;width:1052px;height:92px"><p class="b">運作中</p></div>
+<div class="box ghost c" style="left:1534px;top:534px;width:254px;height:92px"><p class="sm">停止</p></div>
+<p class="pin b" style="left:128px;top:671px;width:330px;font-size:30px">第八　阿賴耶識</p>
+<div class="box deepb c" style="left:470px;top:646px;width:1318px;height:92px"><p class="b">從不間斷</p></div>
+<div class="box mist c" style="left:128px;top:780px;width:1664px;height:124px"><p>熟睡或昏迷時，意識整個停掉，醒來卻還是同一個人、記得同樣的事。<br><b>唯識學據此推論：意識底下，一定還有不中斷的心識。</b></p></div>
+<p class="src">*滅盡定：極深的禪定，此時執著自我的末那識暫停。本圖為簡化示意。</p>
+<aside>為什麼唯識學認為六個識不夠用？看這張圖。清醒時全部都在運作。作夢時感官大致休息，意識還在演戲。進入無夢的熟睡或昏迷，連意識都停了。可是醒來以後，你還是你，記憶和習慣都在。那麼中間是什麼維持著？唯識學的回答是第七和第八識。現代人會說是大腦在維持；唯識學是從心識的角度推論，兩者的問法不同。</aside>
+</section>
+<section data-n="15" id="manas" lang="zh-Hant">
+<svg aria-label="四種煩惱圍繞著中央的我" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M680 420 L752 470" fill="none" stroke="#7F9AA0" stroke-width="5"/><path d="M1240 420 L1168 470" fill="none" stroke="#7F9AA0" stroke-width="5"/><path d="M680 690 L752 640" fill="none" stroke="#7F9AA0" stroke-width="5"/><path d="M1240 690 L1168 640" fill="none" stroke="#7F9AA0" stroke-width="5"/></svg>
+<p class="eye">三　八識與種子</p>
+<h2>末那識：「我」的製造機</h2>
+<div class="box rust c" style="left:760px;top:455px;width:400px;height:200px"><p class="big">「我」</p><p>末那識抓出來的中心</p></div>
+<div class="box white c" style="left:128px;top:260px;width:552px;height:220px"><h3>我癡</h3><p>看不清「我」只是一個過程</p><p class="b acc">「我就是這樣的人」</p></div>
+<div class="box white c" style="left:1240px;top:260px;width:552px;height:220px"><h3>我見</h3><p>認定有一個固定的我</p><p class="b acc">「這才是真正的我」</p></div>
+<div class="box white c" style="left:128px;top:600px;width:552px;height:220px"><h3>我慢</h3><p>拿我跟別人比高低</p><p class="b acc">「我怎麼可能輸他」</p></div>
+<div class="box white c" style="left:1240px;top:600px;width:552px;height:220px"><h3>我愛</h3><p>緊緊抱住這個我</p><p class="b acc">「不准這樣說我」</p></div>
+<p class="pin " style="left:128px;top:860px;width:1664px;">末那識的特點是<b>「恆審思量」</b>：不間斷，而且一直在盤算。它不必出聲，就讓每件事都變成「跟我有關」。</p>
+<p class="src">《唯識三十頌》：「四煩惱常俱，謂我癡我見，並我慢我愛。」例句為本簡報所加。</p>
+<aside>第七識叫末那識。它盯著第八識這條一直變動的心流，把它認成一個固定的「我」。它有四個永遠跟在身邊的夥伴：我癡、我見、我慢、我愛。注意，它不一定是自大；自卑也是我慢的一種，因為同樣是拿我跟別人比。下次有人批評你，還沒想清楚就先不舒服，那個瞬間就很接近末那識在運作。</aside>
+</section>
+<section data-n="16" id="alaya" lang="zh-Hant">
+<p class="eye">三　八識與種子</p>
+<h2>阿賴耶識：會流動的倉庫</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:360px"><p class="big acc">能藏</p><h3>它收藏種子</h3><p>經驗留下的影響都由它保存。</p><p class="sm b">像土壤，保有各種種子</p></div>
+<div class="box white t" style="left:696px;top:250px;width:528px;height:360px"><p class="big acc">所藏</p><h3>它被經驗熏染</h3><p>前七識不斷在它身上留痕。</p><p class="sm b">像茶壺，泡久了有茶香</p></div>
+<div class="box white t" style="left:1264px;top:250px;width:528px;height:360px"><p class="big acc">執藏</p><h3>它被誤認為我</h3><p>末那識緊抓著它當成「我」。</p><p class="sm b">像河，被取了一個固定的名字</p></div>
+<div class="box deepb c" style="left:128px;top:650px;width:1664px;height:240px"><p class="big">恆轉如瀑流</p><p>遠看是一道固定的瀑布，近看沒有一滴水停留。<br>阿賴耶識<b>一直都在，也一直在變</b>：這就是它和「不變的靈魂」最大的分別。</p></div>
+<p class="src">《唯識三十頌》：「恆轉如瀑流。」土壤、茶壺、河為教學比喻。</p>
+<aside>阿賴耶的意思是藏。它有三層含義：能藏，它收藏種子；所藏，它接受經驗的熏染；執藏，它被末那識當成我。很多人把它想成一個倉庫，這只對了一半，因為倉庫是不動的。世親用的比喻是瀑布：恆轉如瀑流。恆，是不中斷；轉，是一直在變。請記住這個畫面，後面比較靈魂的時候會用到。</aside>
+</section>
+<section data-n="17" id="cycle" lang="zh-Hant">
+<svg aria-label="種子與現行互相產生的循環" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="cycle-1E6F78" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E6F78" stroke="none"/></marker><marker id="cycle-B0431A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B0431A" stroke="none"/></marker></defs><circle cx="640" cy="570" r="235" fill="#DFE9E7"/><path d="M470 395 Q640 235 803 388" fill="none" stroke="#B0431A" stroke-width="8" marker-end="url(#cycle-B0431A)"/><path d="M810 745 Q640 905 477 752" fill="none" stroke="#1E6F78" stroke-width="8" marker-end="url(#cycle-1E6F78)"/></svg>
+<p class="eye">三　八識與種子</p>
+<h2>種子與現行：心的循環</h2>
+<div class="box ochre c" style="left:210px;top:470px;width:340px;height:200px"><p class="big">種子</p><p>潛在的傾向</p></div>
+<div class="box teal c" style="left:730px;top:470px;width:340px;height:200px"><p class="big">現行</p><p>實際的念頭與行為</p></div>
+<p class="pin b acc" style="left:440px;top:248px;width:400px;text-align:center">遇到條件，冒出來</p>
+<p class="pin b" style="left:440px;top:868px;width:400px;text-align:center;color:#1E6F78">熏習：留下新痕跡</p>
+<p class="pin " style="left:570px;top:548px;width:140px;text-align:center">剎那<br>不停</p>
+<div class="box white t" style="left:1180px;top:250px;width:612px;height:190px"><h3>種子生現行</h3><p>過去累積的傾向，遇到合適的條件，就變成此刻的念頭、情緒、行為。</p></div>
+<div class="box white t" style="left:1180px;top:465px;width:612px;height:190px"><h3>現行熏種子</h3><p>此刻的念頭與行為，又像花香染進芝麻，改變之後的傾向。</p></div>
+<div class="box rust t" style="left:1180px;top:680px;width:612px;height:210px"><h3>關鍵推論</h3><p>過去影響現在，但現在也在寫未來。<b>每一次反應都是一次練習。</b></p></div>
+<p class="src">「種子生現行，現行熏種子」：後人對《成唯識論》學說的概括。</p>
+<aside>這是唯識學最有生產力的一個模型。左邊是種子，潛在的傾向；右邊是現行，實際發生的念頭和行為。種子遇到條件就變成現行，現行又回頭留下新的種子，這叫熏習。古人用做香油的比喻：芝麻和花放在一起久了，芝麻就有花香。這個模型同時解釋了兩件事：為什麼人會重蹈覆轍，以及為什麼人有可能改變。</aside>
+</section>
+<section data-n="18" id="seeds" lang="zh-Hant">
+<p class="eye">三　八識與種子</p>
+<h2>種子的六個條件</h2>
+<table>
+<tr><th style="width:18%">條件</th><th style="width:41%">白話</th><th style="width:41%">它排除了什麼想法</th></tr>
+<tr><td><b>剎那滅</b></td><td>每一刻都在生滅，不會固定</td><td>種子是永恆不變的東西</td></tr>
+<tr><td><b>果俱有</b></td><td>因和它引生的果同時存在</td><td>因消失很久後，果憑空出現</td></tr>
+<tr><td><b>恆隨轉</b></td><td>一類相續，不會半途中斷</td><td>會間斷的意識就能保存種子</td></tr>
+<tr><td><b>性決定</b></td><td>善的種子引生善，惡的引生惡</td><td>做壞事會直接長出善心</td></tr>
+<tr><td><b>待眾緣</b></td><td>要等條件湊齊才會發芽</td><td>有這個傾向，就注定會發作</td></tr>
+<tr><td><b>引自果</b></td><td>各自引生自己那一類的結果</td><td>一個原因可以生出所有東西</td></tr>
+</table>
+<div class="box ochre c" style="left:128px;top:786px;width:1664px;height:120px"><p class="lg"><b>「待眾緣」最實用：</b>傾向不等於命運，改變條件，就可能改變結果。</p></div>
+<p class="src">依《成唯識論》卷二「種子六義」整理。</p>
+<aside>種子很容易被想成一顆小東西，所以《成唯識論》列了六個條件來限定它。不用全部記，看右邊那一欄就好：每個條件都是在排除一種錯誤想法。對日常生活最有用的是第五條，待眾緣。你可能有易怒的傾向，但它需要條件才會發作：睡眠不足、肚子餓、某一種語氣。先調整條件，是很務實的做法。</aside>
+</section>
+<section data-n="19" id="criticism" lang="zh-Hant">
+<svg aria-label="兩條路線各由左至右四步" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="criticism-1E6F78" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E6F78" stroke="none"/></marker><marker id="criticism-B0431A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B0431A" stroke="none"/></marker></defs><path d="M517 520 L544 520" fill="none" stroke="#B0431A" stroke-width="5" marker-end="url(#criticism-B0431A)"/><path d="M943 520 L970 520" fill="none" stroke="#B0431A" stroke-width="5" marker-end="url(#criticism-B0431A)"/><path d="M1369 520 L1396 520" fill="none" stroke="#B0431A" stroke-width="5" marker-end="url(#criticism-B0431A)"/><path d="M517 775 L544 775" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#criticism-1E6F78)"/><path d="M943 775 L970 775" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#criticism-1E6F78)"/><path d="M1369 775 L1396 775" fill="none" stroke="#1E6F78" stroke-width="5" marker-end="url(#criticism-1E6F78)"/></svg>
+<p class="eye">三　八識與種子</p>
+<h2>被批評的三秒鐘</h2>
+<div class="box deepb c" style="left:128px;top:250px;width:1664px;height:96px"><p class="lg">會議上，有人說：<b>「你這個想法好像不太對。」</b></p></div>
+<p class="pin lg b acc" style="left:128px;top:385px;width:800px;">路線 A：照著舊種子走</p>
+<p class="pin lg b" style="left:128px;top:640px;width:800px;color:#1E6F78">路線 B：在中間停一下</p>
+<div class="box rust c" style="left:128px;top:440px;width:386px;height:160px"><h3>怒氣升起</h3><p>「他在針對我」</p></div>
+<div class="box rust c" style="left:554px;top:440px;width:386px;height:160px"><h3>反擊</h3><p>提高音量、翻舊帳</p></div>
+<div class="box rust c" style="left:980px;top:440px;width:386px;height:160px"><h3>留下種子</h3><p>更敏感、更易怒</p></div>
+<div class="box rust c" style="left:1406px;top:440px;width:386px;height:160px"><h3>下一次</h3><p>更快、更兇</p></div>
+<div class="box teal c" style="left:128px;top:695px;width:386px;height:160px"><h3>察覺身體</h3><p>「我的臉在發熱」</p></div>
+<div class="box teal c" style="left:554px;top:695px;width:386px;height:160px"><h3>分開事實</h3><p>他評論的是想法</p></div>
+<div class="box teal c" style="left:980px;top:695px;width:386px;height:160px"><h3>回應</h3><p>「哪裡不對？請說」</p></div>
+<div class="box teal c" style="left:1406px;top:695px;width:386px;height:160px"><h3>下一次</h3><p>多了一點空間</p></div>
+<p class="src">情境為教學示例。</p>
+<aside>把前面的理論放進一個具體場景。開會時有人說：你這個想法好像不太對。路線 A：末那識覺得我被攻擊，怒氣升起，反擊，然後留下更強的種子，下次更快發作。路線 B：先察覺身體的反應，把評論想法和攻擊我分開，再回應。路線 B 不是壓抑，也不必同意對方；它只是在種子和行為之間，多留了一點空間。做一次不會改變個性，做一百次會。</aside>
+</section>
+<section data-n="20" id="elements" lang="zh-Hant">
+<p class="eye">三　八識與種子</p>
+<h2>心的元素表：五十一種心理活動</h2>
+<p class="pin b" style="left:128px;top:266px;width:190px;font-size:30px">遍行</p>
+<div class="pin" style="left:330px;top:250px;width:170px;height:72px;background:#1E6F78;border-radius:4px"></div>
+<p class="pin b" style="left:516px;top:262px;width:70px;font-size:34px">5</p>
+<p class="pin " style="left:1100px;top:266px;width:692px;font-size:26px">任何時刻都在：注意、接觸、感受、取相、意志</p>
+<p class="pin b" style="left:128px;top:358px;width:190px;font-size:30px">別境</p>
+<div class="pin" style="left:330px;top:342px;width:170px;height:72px;background:#1E6F78;border-radius:4px"></div>
+<p class="pin b" style="left:516px;top:354px;width:70px;font-size:34px">5</p>
+<p class="pin " style="left:1100px;top:358px;width:692px;font-size:26px">特定情況才起：想要、確信、記住、專注、判斷</p>
+<p class="pin b" style="left:128px;top:450px;width:190px;font-size:30px">善</p>
+<div class="pin" style="left:330px;top:434px;width:374px;height:72px;background:#1E6F78;border-radius:4px"></div>
+<p class="pin b" style="left:720px;top:446px;width:70px;font-size:34px">11</p>
+<p class="pin " style="left:1100px;top:450px;width:692px;font-size:26px">信、慚、愧、不貪、不瞋、不害……</p>
+<p class="pin b" style="left:128px;top:542px;width:190px;font-size:30px">根本煩惱</p>
+<div class="pin" style="left:330px;top:526px;width:204px;height:72px;background:#B0431A;border-radius:4px"></div>
+<p class="pin b" style="left:550px;top:538px;width:70px;font-size:34px">6</p>
+<p class="pin " style="left:1100px;top:542px;width:692px;font-size:26px">貪、瞋、痴、慢、疑、錯誤見解</p>
+<p class="pin b" style="left:128px;top:634px;width:190px;font-size:30px">隨煩惱</p>
+<div class="pin" style="left:330px;top:618px;width:680px;height:72px;background:#B0431A;border-radius:4px"></div>
+<p class="pin b" style="left:1026px;top:630px;width:70px;font-size:34px">20</p>
+<p class="pin " style="left:1100px;top:634px;width:692px;font-size:26px">忿、恨、嫉妒、吝嗇、散亂、放逸……</p>
+<p class="pin b" style="left:128px;top:726px;width:190px;font-size:30px">不定</p>
+<div class="pin" style="left:330px;top:710px;width:136px;height:72px;background:#7F9AA0;border-radius:4px"></div>
+<p class="pin b" style="left:482px;top:722px;width:70px;font-size:34px">4</p>
+<p class="pin " style="left:1100px;top:726px;width:692px;font-size:26px">可好可壞：睡意、後悔、粗想、細想</p>
+<div class="box mist c" style="left:128px;top:820px;width:1664px;height:84px"><p>煩惱共 26 種，善心 11 種。<b>煩惱分得特別細，因為認得出來，才有辦法處理。</b></p></div>
+<p class="src">數量依《大乘百法明門論》：5＋5＋11＋6＋20＋4＝51。說明為白話簡述。</p>
+<aside>唯識學還替心理活動做了一張元素表，一共五十一種，叫心所。長條就是數量。每一刻都有的五種，特定情況才有的五種，善的十一種，煩惱二十六種。為什麼煩惱列這麼細？因為生氣、懷恨、惱怒、嫉妒，各自的處理方法不同。這很像現代心理學說的情緒辨識：能說出是哪一種情緒，比籠統說「我心情不好」更有幫助。</aside>
+</section>
+<section data-n="21" id="fourparts" lang="zh-Hant">
+<p class="eye">三　八識與種子</p>
+<h2>四分：看見一朵花時發生了什麼</h2>
+<div class="box t deepb" style="left:128px;top:250px;width:1000px;height:640px;padding:14px 24px"><p class="b">④ 證自證分：再確認「自證」</p></div>
+<div class="box t teal" style="left:168px;top:320px;width:920px;height:510px;padding:14px 24px"><p class="b">③ 自證分：知道自己正在看</p></div>
+<div class="box t ochre" style="left:208px;top:390px;width:840px;height:380px;padding:14px 24px"><p class="b">一次「看見花」</p></div>
+<div class="box white c" style="left:248px;top:480px;width:340px;height:250px"><h3>② 見分</h3><p>能看的一面</p></div>
+<div class="box white c" style="left:668px;top:480px;width:340px;height:250px"><h3>① 相分</h3><p>被看到的花的樣子</p></div>
+<p class="pin b" style="left:588px;top:585px;width:80px;text-align:center;color:#12303A">看</p>
+<div class="box white t" style="left:1180px;top:250px;width:612px;height:250px"><h3>用量布來想</h3><p>布是相分，尺是見分，<br>量出「三尺」是自證分，<br>核對有沒有量錯是證自證分。</p></div>
+<div class="box white t" style="left:1180px;top:520px;width:612px;height:370px"><h3>歷來的四種說法</h3><p>安慧：一分（只有自證）<br>難陀：二分（見、相）<br>陳那：三分（加上自證）<br>護法：四分（再加證自證）</p><p class="sm b acc">玄奘一系採用護法的四分說</p></div>
+<p class="src">四家之說依窺基以來的傳統歸納；量布之喻取自能量、所量、量果的說法。</p>
+<aside>這一頁比較深，聽個大概就好。唯識學說，看見一朵花，不是裡面的我看外面的花，而是一個識自己分成幾個面向：被看到的樣子，叫相分；能看的作用，叫見分；知道自己正在看，叫自證分；再確認這個知道，叫證自證分。重點是：「看的人」和「被看的東西」是同一個識的兩面。這個看法和一般直覺差很多，也是「唯識」最核心的論證。</aside>
+</section>
+<section data-n="22" id="snake" lang="zh-Hant">
+<svg aria-label="三格圖：蛇、繩、散開的麻線" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="240" width="528" height="210" rx="10" fill="#FBFCFA" stroke="#B9CCCB" stroke-width="2"/><path d="M222 345 L225 351 L229 357 L232 363 L236 368 L239 373 L242 378 L246 382 L249 386 L253 388 L256 391 L259 392 L263 393 L266 393 L270 392 L273 391 L276 388 L280 386 L283 382 L287 378 L290 373 L293 368 L297 363 L300 357 L304 351 L307 345 L310 339 L314 333 L317 327 L321 322 L324 317 L327 312 L331 308 L334 304 L338 302 L341 299 L344 298 L348 297 L351 297 L355 298 L358 299 L361 302 L365 304 L368 308 L372 312 L375 317 L378 322 L382 327 L385 333 L389 339 L392 345 L395 351 L399 357 L402 363 L406 368 L409 373 L412 378 L416 382 L419 386 L423 388 L426 391 L429 392 L433 393 L436 393 L440 392 L443 391 L446 388 L450 386 L453 382 L457 378 L460 373 L463 368 L467 363 L470 357 L474 351 L477 345 L480 339 L484 333 L487 327 L491 322 L494 317 L497 312 L501 308 L504 304 L508 302 L511 299 L514 298 L518 297 L521 297 L525 298 L528 299 L531 302 L535 304 L538 308 L542 312 L545 317 L548 322 L552 327 L555 333 L559 339 L562 345" fill="none" stroke="#B0431A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 345 L225 351 L229 357 L232 363 L236 368 L239 373 L242 378 L246 382 L249 386 L253 388 L256 391 L259 392 L263 393 L266 393 L270 392 L273 391 L276 388 L280 386 L283 382 L287 378 L290 373 L293 368 L297 363 L300 357 L304 351 L307 345 L310 339 L314 333 L317 327 L321 322 L324 317 L327 312 L331 308 L334 304 L338 302 L341 299 L344 298 L348 297 L351 297 L355 298 L358 299 L361 302 L365 304 L368 308 L372 312 L375 317 L378 322 L382 327 L385 333 L389 339 L392 345 L395 351 L399 357 L402 363 L406 368 L409 373 L412 378 L416 382 L419 386 L423 388 L426 391 L429 392 L433 393 L436 393 L440 392 L443 391 L446 388 L450 386 L453 382 L457 378 L460 373 L463 368 L467 363 L470 357 L474 351 L477 345 L480 339 L484 333 L487 327 L491 322 L494 317 L497 312 L501 308 L504 304 L508 302 L511 299 L514 298 L518 297 L521 297 L525 298 L528 299 L531 302 L535 304 L538 308 L542 312 L545 317 L548 322 L552 327 L555 333 L559 339 L562 345" fill="none" stroke="#E9AE3C" stroke-width="8" stroke-dasharray="4 26"/><ellipse cx="574" cy="341" rx="30" ry="21" fill="#B0431A"/><circle cx="582" cy="334" r="5" fill="#FFF6EF"/><path d="M602 343 L624 343 M624 343 L634 335 M624 343 L634 351" stroke="#B0431A" stroke-width="4" fill="none"/><rect x="696" y="240" width="528" height="210" rx="10" fill="#FBFCFA" stroke="#B9CCCB" stroke-width="2"/><path d="M790 345 L793 351 L797 357 L800 363 L804 368 L807 373 L810 378 L814 382 L817 386 L821 388 L824 391 L827 392 L831 393 L834 393 L838 392 L841 391 L844 388 L848 386 L851 382 L855 378 L858 373 L861 368 L865 363 L868 357 L872 351 L875 345 L878 339 L882 333 L885 327 L889 322 L892 317 L895 312 L899 308 L902 304 L906 302 L909 299 L912 298 L916 297 L919 297 L923 298 L926 299 L929 302 L933 304 L936 308 L940 312 L943 317 L946 322 L950 327 L953 333 L957 339 L960 345 L963 351 L967 357 L970 363 L974 368 L977 373 L980 378 L984 382 L987 386 L991 388 L994 391 L997 392 L1001 393 L1004 393 L1008 392 L1011 391 L1014 388 L1018 386 L1021 382 L1025 378 L1028 373 L1031 368 L1035 363 L1038 357 L1042 351 L1045 345 L1048 339 L1052 333 L1055 327 L1059 322 L1062 317 L1065 312 L1069 308 L1072 304 L1076 302 L1079 299 L1082 298 L1086 297 L1089 297 L1093 298 L1096 299 L1099 302 L1103 304 L1106 308 L1110 312 L1113 317 L1116 322 L1120 327 L1123 333 L1127 339 L1130 345" fill="none" stroke="#8A6A3A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M790 345 L793 351 L797 357 L800 363 L804 368 L807 373 L810 378 L814 382 L817 386 L821 388 L824 391 L827 392 L831 393 L834 393 L838 392 L841 391 L844 388 L848 386 L851 382 L855 378 L858 373 L861 368 L865 363 L868 357 L872 351 L875 345 L878 339 L882 333 L885 327 L889 322 L892 317 L895 312 L899 308 L902 304 L906 302 L909 299 L912 298 L916 297 L919 297 L923 298 L926 299 L929 302 L933 304 L936 308 L940 312 L943 317 L946 322 L950 327 L953 333 L957 339 L960 345 L963 351 L967 357 L970 363 L974 368 L977 373 L980 378 L984 382 L987 386 L991 388 L994 391 L997 392 L1001 393 L1004 393 L1008 392 L1011 391 L1014 388 L1018 386 L1021 382 L1025 378 L1028 373 L1031 368 L1035 363 L1038 357 L1042 351 L1045 345 L1048 339 L1052 333 L1055 327 L1059 322 L1062 317 L1065 312 L1069 308 L1072 304 L1076 302 L1079 299 L1082 298 L1086 297 L1089 297 L1093 298 L1096 299 L1099 302 L1103 304 L1106 308 L1110 312 L1113 317 L1116 322 L1120 327 L1123 333 L1127 339 L1130 345" fill="none" stroke="#D9BE8C" stroke-width="22" stroke-dasharray="10 8"/><rect x="1264" y="240" width="528" height="210" rx="10" fill="#FBFCFA" stroke="#B9CCCB" stroke-width="2"/><path d="M1348 267 Q1468 297 1528 291 T1708 267" fill="none" stroke="#A98A55" stroke-width="4"/><path d="M1348 280 Q1468 250 1528 300 T1708 280" fill="none" stroke="#C8AC78" stroke-width="4"/><path d="M1348 293 Q1468 323 1528 309 T1708 293" fill="none" stroke="#8A6A3A" stroke-width="4"/><path d="M1348 306 Q1468 276 1528 318 T1708 306" fill="none" stroke="#A98A55" stroke-width="4"/><path d="M1348 319 Q1468 349 1528 327 T1708 319" fill="none" stroke="#C8AC78" stroke-width="4"/><path d="M1348 332 Q1468 302 1528 336 T1708 332" fill="none" stroke="#8A6A3A" stroke-width="4"/><path d="M1348 345 Q1468 375 1528 345 T1708 345" fill="none" stroke="#A98A55" stroke-width="4"/><path d="M1348 358 Q1468 328 1528 354 T1708 358" fill="none" stroke="#C8AC78" stroke-width="4"/><path d="M1348 371 Q1468 401 1528 363 T1708 371" fill="none" stroke="#8A6A3A" stroke-width="4"/><path d="M1348 384 Q1468 354 1528 372 T1708 384" fill="none" stroke="#A98A55" stroke-width="4"/><path d="M1348 397 Q1468 427 1528 381 T1708 397" fill="none" stroke="#C8AC78" stroke-width="4"/><path d="M1348 410 Q1468 380 1528 390 T1708 410" fill="none" stroke="#8A6A3A" stroke-width="4"/><path d="M1348 423 Q1468 453 1528 399 T1708 423" fill="none" stroke="#A98A55" stroke-width="4"/></svg>
+<p class="eye">四　三性與比較</p>
+<h2>蛇、繩、麻：三種看法</h2>
+<div class="box rust c" style="left:128px;top:470px;width:528px;height:330px"><h3>以為是蛇</h3><p class="big" style="font-size:44px">遍計所執性</p><p>把想像加上去，信以為真</p><p class="sm">蛇從來不存在，害怕卻是真的</p></div>
+<div class="box teal c" style="left:696px;top:470px;width:528px;height:330px"><h3>看清是繩</h3><p class="big" style="font-size:44px">依他起性</p><p>由條件湊成、暫時如此的現象</p><p class="sm">繩子確實在那裡，但不固定</p></div>
+<div class="box deepb c" style="left:1264px;top:470px;width:528px;height:330px"><h3>知道是麻</h3><p class="big" style="font-size:44px">圓成實性</p><p>拿掉想像之後，如實的樣子</p><p class="sm">繩子的樣子，本來就只是麻</p></div>
+<p class="pin lg" style="left:128px;top:825px;width:1664px;text-align:center">三性說的是<b>同一件事的三種看法</b>，世界從頭到尾沒有換過。</p>
+<p class="src">蛇繩之喻見於《攝大乘論》一系的論書；「麻」只是比喻，不代表背後另有實體。</p>
+<aside>一個人走夜路，看到地上一條蛇，嚇得跳起來。拿燈一照，是一條繩子。再仔細看，繩子只是麻搓成的。唯識學用這個故事講三性。遍計所執：我加上去的想像，蛇從來不在，但害怕是真的。依他起：由條件形成的現象，像繩子。圓成實：拿掉想像之後，如實的樣子。最重要的是，三性是同一件事的三種看法，不是三個世界。麻的比喻也有限度，不要把圓成實想成藏在背後的某種材料。</aside>
+</section>
+<section data-n="23" id="message" lang="zh-Hant">
+<p class="eye">四　三性與比較</p>
+<h2>用三性拆開「已讀不回」</h2>
+<table>
+<tr><th style="width:15%"></th><th style="width:24%">這是什麼</th><th style="width:38%">在「已讀不回」裡</th><th style="width:23%">可以問自己</th></tr>
+<tr><td><b>遍計所執</b></td><td>我加上去的故事</td><td>「他討厭我」「他就是這種人」</td><td>我有證據嗎？</td></tr>
+<tr><td><b>依他起</b></td><td>條件湊成的事實</td><td>他在開會、手機沒電、不知怎麼回；<br>我今天也特別累</td><td>還有哪些條件？</td></tr>
+<tr><td><b>圓成實</b></td><td>放下執著後，如實看見</td><td>訊息就是還沒回；我正在不安</td><td>不加故事，現在是什麼？</td></tr>
+</table>
+<div class="box mist" style="left:128px;top:690px;width:1664px;height:205px"><h3>更深一層：三無性</h3><p>故事本來就沒有實體（相無性）；現象靠條件，不會自己生出來（生無性）；<br>連「如實」也不是另一個可以抓住的東西（勝義無性）。</p></div>
+<p class="src">日常應用是簡化的借用；論書中的圓成實性，指修行親證的真如。</p>
+<aside>回到開頭的已讀不回。第一層，他討厭我，這是我加上去的故事。第二層，看條件：他可能在開會，我今天也特別累，所以特別敏感。第三層，不加故事：訊息還沒回，而我正在不安。做到這裡，不安通常會小一點。這是借用到日常生活的簡化版；嚴格的圓成實，指的是修行者親證的真實，不只是冷靜下來。下面的三無性是提醒：連最後這一層，也不要抓成一個東西。</aside>
+</section>
+<section data-n="24" id="soul" lang="zh-Hant">
+<p class="eye">四　三性與比較</p>
+<h2>阿賴耶識是換了名字的靈魂嗎？</h2>
+<table>
+<tr><th style="width:24%">比較</th><th style="width:34%">常見的靈魂觀</th><th style="width:42%">阿賴耶識</th></tr>
+<tr><td>會變嗎？</td><td>本質不變</td><td>每一刻都在生滅變化</td></tr>
+<tr><td>能獨立存在嗎？</td><td>可以離開條件獨立存在</td><td>依條件而生，沒有獨立性</td></tr>
+<tr><td>是真正的我嗎？</td><td>是</td><td>不是；把它當成我，正是要破除的錯覺</td></tr>
+<tr><td>能延續影響嗎？</td><td>能</td><td>能，靠種子與熏習</td></tr>
+<tr><td>最後的目標</td><td>得救、永存或回歸</td><td>徹底轉化，不再執著</td></tr>
+</table>
+<div class="box mist t" style="left:128px;top:700px;width:812px;height:190px"><h3>質疑的一方</h3><p>功能這麼像，會不會是偷偷把「我」請回來？中觀學者與現代學界都問過。</p></div>
+<div class="box teal t" style="left:980px;top:700px;width:812px;height:190px"><h3>唯識學的一方</h3><p>河流一直是同一條河，卻沒有一滴水不變。延續不需要一個不變的東西。</p></div>
+<p class="src">《解深密經》：「我於凡愚不開演，恐彼分別執為我。」左欄為概括，各宗教的靈魂觀並不一致。</p>
+<aside>這是最常被問的問題。從功能看，兩者確實很像：都能延續影響。從本質看，差別很大：靈魂通常被認為不變、獨立，而且就是真正的我；阿賴耶識時時在變、依靠條件，而且明確說它不是我。佛陀在《解深密經》裡也說，這個道理很深，怕一般人把它執著成我，所以不輕易講。不過質疑也很有力，這個爭論在佛教內部一直都在。</aside>
+</section>
+<section data-n="25" id="psychology" lang="zh-Hant">
+<p class="eye">四　三性與比較</p>
+<h2>唯識學與現代心理學的對照</h2>
+<table>
+<tr><th style="width:20%">唯識學</th><th style="width:32%">相近的現代概念</th><th style="width:48%">不能畫上等號的原因</th></tr>
+<tr><td>前五識</td><td>感官知覺</td><td>唯識學談的是「識」，不是神經訊號</td></tr>
+<tr><td>第六意識</td><td>注意、思考、工作記憶</td><td>範圍更廣，作夢與禪定中的意識也算在內</td></tr>
+<tr><td>末那識</td><td>自我感、自我參照</td><td>它是要被轉化的根本執著，不是健康的自我</td></tr>
+<tr><td>阿賴耶識</td><td>內隱記憶、潛意識</td><td>還涉及業力與輪迴，科學並未證實</td></tr>
+<tr><td>種子與熏習</td><td>學習、習慣、神經可塑性</td><td>種子不是在大腦裡找得到的構造</td></tr>
+</table>
+<div class="box ochre c" style="left:128px;top:755px;width:1664px;height:140px"><p>兩者可以互相啟發，卻不能互相證明：<br><b>心理學靠實驗檢驗，唯識學靠禪修觀察與論證，目標是解脫。</b></p></div>
+<p class="src">對照僅供理解。</p>
+<aside>很多人聽到這裡會說，這不就是潛意識嗎？可以對照，但不能畫等號。比如末那識很像心理學講的自我感，可是心理學通常希望人有健康的自我，唯識學則認為這個執著最後要轉化。阿賴耶識很像內隱記憶，但它還包含業力與輪迴，這是科學沒有證實的。所以我們把心理學當成幫助理解的橋，不要說唯識學早就被科學證明了。</aside>
+</section>
+<section data-n="26" id="idealism" lang="zh-Hant">
+<p class="eye">四　三性與比較</p>
+<h2>唯識、中觀與西方唯心論</h2>
+<table>
+<tr><th style="width:19%"></th><th style="width:25%">柏克萊的唯心論</th><th style="width:24%">中觀（龍樹）</th><th style="width:32%">唯識（無著、世親）</th></tr>
+<tr><td>代表主張</td><td>存在就是被感知</td><td>一切都沒有獨立的本質</td><td>所經驗的一切，不離心識</td></tr>
+<tr><td>外在事物</td><td>是心中的觀念</td><td>依條件而有，不是實有</td><td>不承認有離識獨立的外境</td></tr>
+<tr><td>心是實在的嗎？</td><td>是，心靈是真實的實體</td><td>不是，心也是空</td><td>心識如幻，但作為過程不能說沒有</td></tr>
+<tr><td>靠什麼維持秩序？</td><td>上帝持續感知萬物</td><td>緣起</td><td>種子、共同的業與心識的互動</td></tr>
+<tr><td>最終目的</td><td>解釋世界、維護信仰</td><td>放下一切執著</td><td>轉化心識，得到解脫</td></tr>
+</table>
+<div class="box mist c" style="left:128px;top:755px;width:1664px;height:140px"><p>中觀與唯識的差別可以這樣記：<b>中觀專心拆除執著，唯識專心說明執著怎麼形成。</b><br>兩派有長期的辯論，也有人主張兩者可以會通。</p></div>
+<p class="src">各派內部仍有不同詮釋，此表取其大要。</p>
+<aside>學過哲學的朋友可能想到柏克萊：存在就是被感知。兩者都不承認獨立於心的物質，但柏克萊認為心靈是真實的實體，並且需要上帝維持秩序；唯識連心識也說是如幻的過程。至於佛教內部，中觀說一切皆空，連心識也空；唯識認為，總要有一個錯覺發生的過程，才談得上錯覺和覺醒。兩邊辯了一千多年，誰比較究竟，各宗派的判斷不同。</aside>
+</section>
+<section data-n="27" id="transform" lang="zh-Hant">
+<svg aria-label="四種識各自轉為一種智慧" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="transform-E9AE3C" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E9AE3C" stroke="none"/></marker></defs><path d="M780 346 L978 346" fill="none" stroke="#E9AE3C" stroke-width="10" marker-end="url(#transform-E9AE3C)"/><path d="M780 478 L978 478" fill="none" stroke="#E9AE3C" stroke-width="10" marker-end="url(#transform-E9AE3C)"/><path d="M780 610 L978 610" fill="none" stroke="#E9AE3C" stroke-width="10" marker-end="url(#transform-E9AE3C)"/><path d="M780 742 L978 742" fill="none" stroke="#E9AE3C" stroke-width="10" marker-end="url(#transform-E9AE3C)"/></svg>
+<p class="eye">五　轉變、流傳與爭論</p>
+<h2>轉識成智：八識轉為四種智慧</h2>
+<p class="pin b acc" style="left:128px;top:236px;width:640px;text-align:center;font-size:30px">轉變之前：識</p>
+<p class="pin b" style="left:1000px;top:236px;width:792px;text-align:center;font-size:30px;color:#1E6F78">轉變之後：智</p>
+<div class="box white c tight" style="left:128px;top:290px;width:640px;height:112px"><p class="lg"><b>前五識</b></p><p>看、聽、嗅、嚐、觸</p></div>
+<div class="box teal c tight" style="left:1000px;top:290px;width:792px;height:112px"><p class="lg"><b>成所作智</b></p><p>恰如其分地行動，幫助眾生</p></div>
+<div class="box white c tight" style="left:128px;top:422px;width:640px;height:112px"><p class="lg"><b>第六意識</b></p><p>分別、判斷</p></div>
+<div class="box teal c tight" style="left:1000px;top:422px;width:792px;height:112px"><p class="lg"><b>妙觀察智</b></p><p>看清每件事的差異與因緣</p></div>
+<div class="box white c tight" style="left:128px;top:554px;width:640px;height:112px"><p class="lg"><b>第七末那識</b></p><p>執著自我</p></div>
+<div class="box teal c tight" style="left:1000px;top:554px;width:792px;height:112px"><p class="lg"><b>平等性智</b></p><p>不再以我為中心，自他平等</p></div>
+<div class="box white c tight" style="left:128px;top:686px;width:640px;height:112px"><p class="lg"><b>第八阿賴耶識</b></p><p>含藏種子</p></div>
+<div class="box teal c tight" style="left:1000px;top:686px;width:792px;height:112px"><p class="lg"><b>大圓鏡智</b></p><p>像大鏡子，如實映現一切</p></div>
+<p class="pin lg" style="left:128px;top:836px;width:1664px;text-align:center">同樣是心的能力：混著執著時叫做「識」，執著淨除後叫做「智」。</p>
+<p class="src">傳統說法：「六七因中轉，五八果上圓。」</p>
+<aside>唯識學談了這麼多心的運作，目的是轉變，叫轉識成智。前五識轉成成所作智，第六識轉成妙觀察智，第七識轉成平等性智，第八識轉成大圓鏡智。這裡的轉，不是把心消滅，也不是換一顆新的心，而是同樣的能力不再混著執著。傳統上說，第六和第七識在修行途中就開始轉，前五識和第八識要到成佛才圓滿。</aside>
+</section>
+<section data-n="28" id="stages" lang="zh-Hant">
+<p class="eye">五　轉變、流傳與爭論</p>
+<h2>五個階段的修行地圖</h2>
+<div class="box mist t" style="left:128px;top:600px;width:320px;height:300px"><h3>1 資糧位</h3><p class="b">儲備</p><p>累積善行與知識</p><p class="sm">像備妥登山裝備</p></div>
+<div class="box mist t" style="left:464px;top:515px;width:320px;height:385px"><h3>2 加行位</h3><p class="b">加緊</p><p>密集練習觀察心識</p><p class="sm">像逼近山口</p></div>
+<div class="box ochre t" style="left:800px;top:430px;width:320px;height:470px"><h3>3 通達位</h3><p class="b">初見</p><p>首次直接看見真實</p><p class="sm">像雲開，看見山頂</p></div>
+<div class="box teal t" style="left:1136px;top:345px;width:320px;height:555px"><h3>4 修習位</h3><p class="b">深化</p><p>反覆清理深層習氣</p><p class="sm">像一步步走完稜線</p></div>
+<div class="box deepb t" style="left:1472px;top:260px;width:320px;height:640px"><h3>5 究竟位</h3><p class="b">圓滿</p><p>轉變完成，成佛</p><p class="sm">像登頂，並回頭帶路</p></div>
+<p class="pin lg" style="left:128px;top:240px;width:900px;">「看見」在第三步，後面還有很長的路：<br><b>想通了，不等於習慣就改了。</b></p>
+<p class="src">依《成唯識論》五位整理；登山為教學比喻。</p>
+<aside>唯識學把修行分成五個階段。資糧位是準備，加行位是加緊練習，通達位是第一次直接看見真實。值得注意的是，這個看見只是第三步，後面還有漫長的修習位，因為深層的習慣不會因為想通就消失。這點每個人都有體會：道理都懂，還是會發脾氣。傳統認為整個過程要經過極長的時間；對一般人來說，可以把它當成方向圖。</aside>
+</section>
+<section data-n="29" id="practice" lang="zh-Hant">
+<svg aria-label="四個步驟由左至右" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="practice-B0431A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B0431A" stroke="none"/></marker></defs><path d="M518 450 L544 450" fill="none" stroke="#B0431A" stroke-width="5" marker-end="url(#practice-B0431A)"/><path d="M944 450 L970 450" fill="none" stroke="#B0431A" stroke-width="5" marker-end="url(#practice-B0431A)"/><path d="M1370 450 L1396 450" fill="none" stroke="#B0431A" stroke-width="5" marker-end="url(#practice-B0431A)"/></svg>
+<p class="eye">五　轉變、流傳與爭論</p>
+<h2>四個日常練習</h2>
+<div class="box white t" style="left:128px;top:250px;width:386px;height:400px"><p class="big acc">停</p><h3>先暫停三次呼吸</h3><p>在種子與行為間留空隙</p><p class="b">察覺現行</p></div>
+<div class="box white t" style="left:554px;top:250px;width:386px;height:400px"><p class="big acc">標</p><h3>說出是哪一種情緒</h3><p>「這是嫉妒」比「我很煩」清楚</p><p class="b">辨認心所</p></div>
+<div class="box white t" style="left:980px;top:250px;width:386px;height:400px"><p class="big acc">拆</p><h3>把三件事分開寫</h3><p>事實、條件、故事各一欄，寫完再決定</p><p class="b">運用三性</p></div>
+<div class="box white t" style="left:1406px;top:250px;width:386px;height:400px"><p class="big acc">種</p><h3>養一個小反應</h3><p>重複做，比完美更重要</p><p class="b">熏習新種子</p></div>
+<div class="box teal t" style="left:128px;top:690px;width:1050px;height:205px"><h3>這星期可以試的小練習</h3><p>選一件小事，例如塞車、被插隊、訊息沒回。<br>每天睡前花三分鐘，把當天的一次反應拆成三欄。</p></div>
+<div class="box mist t" style="left:1210px;top:690px;width:582px;height:205px"><h3>適用範圍</h3><p>這是日常的自我觀察。長期痛苦或情緒失控時，請尋求專業協助。</p></div>
+<p class="src">四步驟為本簡報依唯識學觀念設計，並非經論原有的修法。</p>
+<aside>把理論變成可以做的事，四個字：停、標、拆、種。停，三次呼吸。標，說出是哪一種情緒，用的是五十一心所的精神。拆，用三性把事實、條件和故事分開。種，選一個小反應，重複做。建議這星期只選一件小事，比如塞車。這是把唯識學的觀念簡化成日常練習，不能取代正式的禪修指導，更不能取代心理或醫療上的協助。</aside>
+</section>
+<section data-n="30" id="revival" lang="zh-Hant">
+<svg aria-label="唯識學在中國的六個節點" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="revival-12303A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#12303A" stroke="none"/></marker></defs><path d="M128 420 L1792 420" fill="none" stroke="#12303A" stroke-width="6" marker-end="url(#revival-12303A)"/><circle cx="258" cy="420" r="14" fill="#1E6F78"/><circle cx="539" cy="420" r="14" fill="#1E6F78"/><circle cx="820" cy="420" r="14" fill="#1E6F78"/><circle cx="1101" cy="420" r="14" fill="#7F9AA0"/><circle cx="1382" cy="420" r="14" fill="#B0431A"/><circle cx="1663" cy="420" r="14" fill="#B0431A"/></svg>
+<p class="eye">五　轉變、流傳與爭論</p>
+<h2>從玄奘到近代：沉寂與復興</h2>
+<p class="pin big" style="left:128px;top:300px;width:260px;text-align:center;font-size:48px">627</p>
+<div class="box white c t" style="left:128px;top:460px;width:260px;height:220px"><h3>玄奘西行</h3><p class="sm">或說 629 年；到那爛陀寺求學</p></div>
+<p class="pin big" style="left:409px;top:300px;width:260px;text-align:center;font-size:48px">645</p>
+<div class="box white c t" style="left:409px;top:460px;width:260px;height:220px"><h3>返回長安</h3><p class="sm">帶回 657 部梵文經論</p></div>
+<p class="pin big" style="left:690px;top:300px;width:260px;text-align:center;font-size:48px">659</p>
+<div class="box white c t" style="left:690px;top:460px;width:260px;height:220px"><h3>《成唯識論》</h3><p class="sm">糅合十家註解，以護法為主</p></div>
+<p class="pin big" style="left:971px;top:300px;width:260px;text-align:center;font-size:48px">唐以後</p>
+<div class="box ghost c t" style="left:971px;top:460px;width:260px;height:220px"><h3>漸趨沉寂</h3><p class="sm">許多唐代註疏在中國失傳</p></div>
+<p class="pin big" style="left:1252px;top:300px;width:260px;text-align:center;font-size:48px">1866</p>
+<div class="box white c t" style="left:1252px;top:460px;width:260px;height:220px"><h3>金陵刻經處</h3><p class="sm">楊仁山創辦，後自日本取回典籍</p></div>
+<p class="pin big" style="left:1533px;top:300px;width:260px;text-align:center;font-size:48px">1922</p>
+<div class="box white c t" style="left:1533px;top:460px;width:260px;height:220px"><h3>支那內學院</h3><p class="sm">歐陽竟無創辦，成為研究重鎮</p></div>
+<div class="box mist t" style="left:128px;top:720px;width:812px;height:175px"><h3>為什麼沉寂？</h3><p>論書龐大、名相繁多，門檻高；禪宗與淨土宗則更容易入門。</p></div>
+<div class="box mist t" style="left:980px;top:720px;width:812px;height:175px"><h3>為什麼復興？</h3><p>面對西方科學與哲學，知識分子在唯識學裡看到嚴密的分析與論證。</p></div>
+<p class="src">節點間距不依年份比例。</p>
+<aside>最後看這門學問的命運。玄奘冒險西行，十七年後帶回六百五十七部經論；公元六五九年譯出《成唯識論》，成為中國唯識學的根本。可是它太難，傳了幾代就漸漸沉寂，許多註解在中國失傳，卻保存在日本。清末楊仁山從日本把這些典籍取回來，歐陽竟無等人接著研究。當時的知識分子覺得，這是傳統裡最能和西方科學、哲學對話的一門學問。</aside>
+</section>
+<section data-n="31" id="debates" lang="zh-Hant">
+<p class="eye">五　轉變、流傳與爭論</p>
+<h2>還沒有定論的問題</h2>
+<table>
+<tr><th style="width:22%">問題</th><th style="width:37%">一種看法</th><th style="width:41%">另一種看法</th></tr>
+<tr><td>外境究竟有沒有？</td><td>完全沒有離識的外境（存在的主張）</td><td>只是說我們無法離開識去認識（認識的主張）</td></tr>
+<tr><td>有幾個識？</td><td>八個（玄奘一系）</td><td>九個，另立清淨的「阿摩羅識」（真諦一系）</td></tr>
+<tr><td>種子從哪裡來？</td><td>本有與新熏兩種都有（護法）</td><td>全部由後天熏習而成（難陀等）</td></tr>
+<tr><td>每個人都能成佛嗎？</td><td>有些眾生沒有成佛的種子（玄奘一系）</td><td>一切眾生都能成佛（多數漢傳宗派）</td></tr>
+<tr><td>世親是一個人嗎？</td><td>同一人，先學部派、後入大乘</td><td>可能有兩位同名的論師</td></tr>
+</table>
+<div class="box ochre c" style="left:128px;top:780px;width:1664px;height:115px"><p class="lg">一門活的學問會留下爭論。<b>聽到「唯識學認為」時，可以多問一句：哪一家？</b></p></div>
+<aside>為了讓大家好懂，前面很多地方我都講得比較整齊，這一頁要誠實交代：有些問題至今沒有定論。外境到底是完全沒有，還是我們無法離開識去談它？現代學者意見不同。識是八個還是九個？真諦和玄奘不一樣。是不是每個人都能成佛？玄奘這一系的「五種姓」說法，在當時就引起很大爭論。所以以後聽到「唯識學認為」，可以多問一句，是哪一家的說法。</aside>
+</section>
+<section data-n="32" id="recap" lang="zh-Hant" class="dark">
+<p class="eye">總結</p>
+<h2>五個問題的回答</h2>
+<div class="box ghostd" style="left:128px;top:240px;width:640px;height:80px"><p class="b">沒有「我」，誰承受結果？</p></div>
+<div class="box teal" style="left:788px;top:240px;width:1004px;height:80px"><p class="lg">一條不斷變化的心識之流</p></div>
+<div class="box ghostd" style="left:128px;top:332px;width:640px;height:80px"><p class="b">「一切唯識」說什麼？</p></div>
+<div class="box teal" style="left:788px;top:332px;width:1004px;height:80px"><p class="lg">我們經驗到的一切，離不開心的呈現</p></div>
+<div class="box ghostd" style="left:128px;top:424px;width:640px;height:80px"><p class="b">習慣和個性在哪裡？</p></div>
+<div class="box teal" style="left:788px;top:424px;width:1004px;height:80px"><p class="lg">在種子裡，而且每次反應都在改寫它</p></div>
+<div class="box ghostd" style="left:128px;top:516px;width:640px;height:80px"><p class="b">怎麼分辨事實和故事？</p></div>
+<div class="box teal" style="left:788px;top:516px;width:1004px;height:80px"><p class="lg">看清哪些是條件，哪些是我加上去的</p></div>
+<div class="box ghostd" style="left:128px;top:608px;width:640px;height:80px"><p class="b">人可以怎麼改變？</p></div>
+<div class="box teal" style="left:788px;top:608px;width:1004px;height:80px"><p class="lg">改變條件，重複練習，讓識轉成智</p></div>
+<div class="box mist t" style="left:128px;top:715px;width:812px;height:185px"><h3>想繼續讀</h3><p>先讀：《唯識三十頌》，只有六百字<br>再讀：《唯識二十論》《解深密經》</p></div>
+<div class="box ochre t" style="left:980px;top:715px;width:812px;height:185px"><h3>回到那場雨</h3><p>下次下雨，可以問自己：<br><b>雨是什麼樣子？我又加上了什麼？</b></p></div>
+<p class="src">引文與數量依玄奘譯本；完整的名相解說，可參考《成唯識論》。</p>
+<aside>回到開頭的五個問題。沒有我，誰承受結果？一條不斷變化的心識之流。一切唯識說什麼？我們經驗到的一切，離不開心的呈現。習慣在哪裡？在種子裡，每次反應都在改寫它。怎麼分辨事實和故事？用三性。人怎麼改變？改變條件，重複練習。最後，下次下雨的時候，可以試著問自己：雨是什麼樣子？我又加上了什麼？謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
