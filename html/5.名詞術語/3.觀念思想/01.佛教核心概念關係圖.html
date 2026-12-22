@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>佛教核心概念關係圖</title>
+<meta name="claude:search" content="互動式佛教概念關係圖（concept map），呈現緣起、無自性、空性、般若、真如、如來藏、阿賴耶識等十一個概念如何相連。點選概念可標出相關連線並閱讀說明，也可依三條路線閱讀。藏紅花黃底、絳紅字，空性以空心圓表示。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0b02e,#2c0a12);--ink:light-dark(#3d0d16,#ffd98a);--panel:light-dark(#fff3cf,#451421);
+--base:light-dark(#fff3cf,#f3dfae);--mid:light-dark(#6e1427,#96243c);--yog:light-dark(#0e5560,#14707c);--tath:light-dark(#b72a17,#c23823);--com:light-dark(#d8900f,#c4851b);--dark:#3d0d16;--pale:#fff6e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;line-height:1.2;margin:0}
+main{max-width:1272px;margin:auto}section>div{max-width:1240px;margin:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<style>
+main{padding:28px 16px 40px}
+h1{font-size:clamp(32px,5vw,48px)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+button{font:inherit;font-weight:500;line-height:1.2;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:22px;background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#wrap{display:grid;gap:20px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:840px;height:auto}
+svg text{font-size:15px;fill:var(--ink)}
+.n{cursor:pointer;outline:none}.n .t{font:900 29px "Noto Serif TC","Songti TC","PMingLiU",serif}
+.n:focus-visible .s{stroke:var(--ink);stroke-width:5}
+.n,.e{transition:opacity .2s}.off{opacity:.16}
+.e path{fill:none;stroke:var(--ink);stroke-width:2}.on path{stroke-width:3.5}
+aside{background:var(--panel);padding:18px 20px;border-radius:12px;position:sticky;bottom:8px;max-height:32vh;overflow:auto;box-shadow:0 4px 18px #0004}
+aside h2{font-size:28px}aside p{margin:8px 0}aside i{font-size:15px}
+aside ul{margin:10px 0 0;padding:0;list-style:none}aside li{padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+aside li b{display:block}aside li u{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid var(--ink);margin-right:10px;vertical-align:-3px}
+@media(min-width:1100px){#wrap{grid-template-columns:minmax(0,1fr) 320px;align-items:start}aside{top:16px;bottom:auto;max-height:calc(100vh - 32px);box-shadow:none}}
+</style>
+<main>
+<h1>佛教核心概念關係圖</h1>
+<nav id="nav" aria-label="閱讀路線"></nav>
+<div id="wrap">
+<div class="scroll" id="sc"><svg id="g" viewBox="0 0 1060 880" role="group" aria-label="十一個佛教概念的關係圖"></svg></div>
+<aside id="info" aria-live="polite"></aside>
+</div>
+</main>
+<style>
+section{background:#6e1427;color:#fff3cf;padding:44px 16px 52px}
+section h2{font-size:30px;margin-bottom:22px}section h3{font-size:21px}
+section .c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px}
+section p{margin:8px 0 0}small{display:block;margin-top:32px;font-size:14px}
+</style>
+<section><div>
+<h2>各宗看法不同的三處</h2>
+<div class="c">
+<div><h3>如來藏與阿賴耶識</h3><p>《楞伽經》和《起信論》把兩者會通，玄奘一系的唯識則不這樣看，所以圖中用虛線。</p></div>
+<div><h3>空性與真如</h3><p>中觀認為真如就是空性；如來藏系強調真如另有「不空」的功德面。</p></div>
+<div><h3>如來藏、佛性與無我</h3><p>兩者是否違背無我，歷來有爭論。《楞伽經》的解釋是：如來藏是為接引畏懼無我的人而說的方便。</p></div>
+</div>
+<small>各概念標示的系別，是最主要的闡發脈絡，並非專屬該系。內容依通行教理整理，未逐條核對經論原文。</small>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i),L=150,M=530,R=910;
+const F={base:['共通佛法','--dark'],mid:['般若中觀','--pale'],yog:['唯識','--pale'],tath:['如來藏思想','--pale'],com:['各系通用','--dark']};
+// 名稱: [x, y, 系別, 圖上短句, 梵文, 說明]
+const N={
+無常:[L,130,'base','一切有為法，剎那生滅','anitya','凡是由條件造作而成的事物，都在剎那之間生滅變化，沒有一刻停住。'],
+緣起:[M,130,'base','此有故彼有，此生故彼生','pratītyasamutpāda','一切事物都依條件而生、依條件而滅。這是全圖的起點，無常、無我、無自性都可由此推出。'],
+無我:[R,130,'base','沒有恆常獨立的主宰','anātman','身心只是五蘊的和合，其中找不到一個恆常、獨立、能作主的「我」。'],
+無自性:[M,300,'mid','沒有自己成立的本質','niḥsvabhāva','自性指不依靠任何條件、自己成立的本質。事物既然依緣而有，就沒有這種本質。'],
+般若:[L,470,'mid','照見實相的智慧','prajñā','直接照見諸法實相的智慧，不同於一般的知識或聰明。'],
+空性:[M,470,'mid','','śūnyatā','諸法沒有自性，這個實相就叫空性。空不是什麼都沒有：正因為沒有固定的本質，因果與變化才可能成立。'],
+真如:[M,640,'com','諸法如實、不變異的樣貌','tathatā','諸法本來如此的真實樣貌。般若、唯識與如來藏各系都用這個詞，著重點不同。'],
+如來藏:[R,640,'tath','眾生本具的如來功德','tathāgatagarbha','眾生雖被煩惱纏覆，內在仍具足如來的功德，如同胎藏。'],
+輪迴:[L,810,'base','隨業流轉，生死相續','saṃsāra','眾生因無明與業力，在生死中不斷流轉。'],
+阿賴耶識:[M,810,'yog','第八識，含藏一切種子','ālayavijñāna','唯識學所立的第八識，儲存一切經驗與行為留下的種子。它本身也剎那生滅，並不是恆常的「我」。'],
+佛性:[R,810,'tath','眾生成佛的根據','buddhadhātu','眾生之所以能成佛的根據或可能性。']};
+// 起, 訖, 說明（| 換行）, 路徑, 文字x, 文字y, 對齊, 雙向, 虛線
+const E=[
+['緣起','無常','因緣生滅，|故無常','M430 130H254',342,102,'middle'],
+['緣起','無我','因緣和合，|故無我','M630 130H806',718,102,'middle'],
+['緣起','無自性','依緣而有，故無自性','M530 176V250',546,219,'start'],
+['無常','無自性','念念變異，無固定自性','M150 176V300H426',290,290,'middle'],
+['無自性','空性','無自性，即是空','M530 346V398',546,378,'start'],
+['無我','空性','由「人無我」推及|「法無我」','M910 176V470H604',896,330,'end'],
+['般若','空性','般若能觀，|空性所觀','M250 470H456',350,442,'middle'],
+['空性','真如','同指實相：空性重在破執，|真如重在顯實','M530 542V590',570,557,'start',1],
+['真如','如來藏','為煩惱所覆，|名如來藏','M630 640H806',718,612,'middle'],
+['如來藏','佛性','近義，|常互用','M910 690V760',926,720,'start',1],
+['般若','輪迴','證悟空性，|解脫輪迴','M150 516V760',166,632,'start'],
+['阿賴耶識','輪迴','持業種子，|相續受報','M430 810H254',342,782,'middle'],
+['阿賴耶識','真如','轉依：捨染得淨，|證得真如','M530 764V690',514,722,'end'],
+['如來藏','阿賴耶識','《楞伽經》《起信論》|會通','M808 690L634 762',546,707,'start',1,1],
+['緣起','輪迴','十二緣起，說明生死如何流轉','M530 84V50H22V810H46',276,40,'middle']];
+const P=[
+['全部'],
+['實相','諸法依緣而有，所以沒有自性，這就是空；從正面說，就是真如。無常與無我從兩側匯入，般若則是證悟空性的智慧。',[0,1,2,3,4,5,6,7]],
+['流轉與解脫','十二緣起說明生死如何流轉，阿賴耶識解釋業力如何相續，般若證悟空性而解脫。',[14,11,10,6]],
+['成佛的可能','真如被煩惱覆蓋時稱為如來藏，與佛性意義相近；唯識則以轉依來說明如何由染轉淨。',[8,9,12,13]]];
+const tx=(s,x,y,a)=>s.split('|').map((l,i)=>`<text x="${x}" y="${y+i*20}" text-anchor="${a}">${l}</text>`).join('');
+$('g').innerHTML='<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>'
++E.map(([,,s,d,x,y,a,b,h])=>`<g class="e"><path d="${d}" marker-end="url(#a)"${b?' marker-start="url(#a)"':''}${h?' stroke-dasharray="7 6"':''}/>${tx(s,x,y,a)}</g>`).join('')
++Object.entries(N).map(([k,[x,y,f,s]])=>{
+ const o=k=='空性',c=o?'--ink':F[f][1],st=`style="fill:var(${c})"`;
+ return `<g class="n" data-k="${k}" tabindex="0" role="button" aria-label="${k}">`+(o
+ ?`<circle class="s" cx="${x}" cy="${y}" r="66" style="fill:var(--bg);stroke:var(--ink);stroke-width:9"/><text class="t" x="${x}" y="${y}" text-anchor="middle" ${st}>${k}</text><text x="${x}" y="${y+23}" text-anchor="middle">諸法無自性</text><text x="${x}" y="${y+42}" text-anchor="middle">的實相</text>`
+ :`<rect class="s" x="${x-100}" y="${y-46}" width="200" height="92" rx="10" style="fill:var(--${f})"/><text class="t" x="${x}" y="${y+3}" text-anchor="middle" ${st}>${k}</text><text x="${x}" y="${y+30}" text-anchor="middle" ${st}>${s}</text>`)+'</g>'}).join('');
+$('nav').innerHTML=P.map((p,i)=>`<button id="p${i}">${p[0]}</button>`).join('');
+const es=[...document.querySelectorAll('.e')],ns=[...document.querySelectorAll('.n')];
+const li=i=>{const [a,b,s,,,,,t]=E[i];return `<li><b>${a} ${t?'↔':'→'} ${b}</b>${s.replace('|','')}</li>`};
+function show(ids,keep,html,p){
+ es.forEach((e,i)=>{e.classList.toggle('off',!!ids&&!ids.includes(i));e.classList.toggle('on',!!ids&&ids.includes(i))});
+ const k=new Set(keep);if(ids)ids.forEach(i=>{k.add(E[i][0]);k.add(E[i][1])});
+ ns.forEach(n=>n.classList.toggle('off',!!ids&&!k.has(n.dataset.k)));
+ P.forEach((_,i)=>$('p'+i).setAttribute('aria-pressed',i===p));
+ $('info').innerHTML=html;$('info').scrollTop=0}
+const path=i=>i?show(P[i][2],[],`<h2>${P[i][0]}</h2><p>${P[i][1]}</p><ul>${P[i][2].map(li).join('')}</ul>`,i)
+ :show(null,[],'<h2>從緣起開始讀</h2><p>點圖上任一概念，看它的意思和相關連線；或用上方按鈕，沿一條路線閱讀。</p><ul>'+Object.entries(F).map(([k,f])=>`<li><u style="background:var(--${k})"></u>${f[0]}</li>`).join('')+'</ul>',0);
+const pick=k=>{const n=N[k],ids=E.map((e,i)=>e[0]==k||e[1]==k?i:-1).filter(i=>i>=0);
+ show(ids,[k],`<h2>${k}</h2><i lang="sa">${n[4]}</i>・${F[n[2]][0]}<p>${n[5]}</p><ul>${ids.map(li).join('')}</ul>`,-1)};
+P.forEach((_,i)=>$('p'+i).onclick=()=>path(i));
+$('g').onclick=e=>{const n=e.target.closest('.n');n?pick(n.dataset.k):path(0)};
+$('g').onkeydown=e=>{const n=e.target.closest('.n');if(n&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(n.dataset.k)}};
+path(0);const sc=$('sc');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;
+}
+</script></body></html>
