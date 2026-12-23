@@ -18,6 +18,8 @@ python tools/relink.py        # 搬移／改名 html/ 檔案後，修正頁面�
 python -m http.server 8765    # 本機預覽（需 http，iframe 縮放與深色模式在 file:// 下無效）
 ```
 
+在 Claude 桌面版可用 `.claude/launch.json` 的 `buddhism` 設定開預覽；8765 被占用時會自動換埠，以工具回傳的埠號為準。
+
 轉檔工具（輸出到 `html/`，轉完要跑 `node build.js`）：
 
 ```powershell
@@ -28,9 +30,13 @@ python tools/cbeta_sutra.py <經號> <檔名> <眉標> [...]     # 從 CBETA 取
 
 各工具的完整參數寫在檔頭 docstring。沒有測試或 lint。
 
+`md/` 的子資料夾就是原稿來源（如 `md/心得感想/` → `html/9.心得筆記/`，眉標用「心得筆記」，與同資料夾既有頁面一致）。修改工具產生的頁面時，改原稿再重新轉檔，不要直接改 HTML，否則下次轉檔會被蓋掉。
+
 ## 部署
 
 Cloudflare Workers Builds 連著 GitHub：**push 到 `main` 就會自動部署**（建置指令 `node build.js`，約 1 分鐘上線）。`wrangler.jsonc` 把整個 repo 根目錄當成靜態資源，`.assetsignore` 排除 `build.js`、`tools`、`wrangler.jsonc` 等非網站檔案。不需要在本機 `wrangler deploy`。
+
+確認上線：用 `curl` 抓線上檔案並加 `?v=<亂數>` 避開快取，比對新內容是否出現。Cloudflare 會把 `/x.html` 轉址到 `/x`，抓內容頁要加 `-L`。
 
 依使用者全域規則：只有在使用者要求時才 commit／push。工作區常有其他 session 正在處理、尚未加入 git 的新頁面，commit 時只加入這次相關的檔案，不要 `git add -A`。
 
@@ -46,10 +52,16 @@ Cloudflare Workers Builds 連著 GitHub：**push 到 `main` 就會自動部署**
 
 **頁面來源有兩種：** 手工製作的 HTML，以及 `tools/` 產生的頁面（帶 `<meta name="generator" content="md2html">` 或 `sutra2html`）。`md2html` 會把 `[[名稱]]` 連到網站上同名的頁面（同名時優先連到產生出來的頁面）；`relink.py` 只修正產生頁面裡的連結。`md/` 是轉檔用的 Markdown 原稿，已被 `.gitignore` 排除，只留在本機。
 
+**左欄目錄的細節**（都在 `index.html`）：
+- 子分組的 `<ul>` 包在父分組 `<li>` 裡，左內距會累加，所以 `buildItem()` 設的是「相對父層」的縮排，改縮排時要以實際量到的位置為準。
+- 分類與分組預設全部收合，只記住使用者展開過的分類（localStorage `bd.fold`；所有 key 都以 `bd.` 開頭）。
+- 第一層用 `--accent2`（赭紅），第二層以下的分組用 `--lv2`（藍灰），淺色／深色模式各有一組值。
+
 **`player.html`**：從 file:// 直接開啟的頁面無法嵌入 YouTube（錯誤 153），所以頁面改嵌網站上的 `player.html?v=<影片ID>`，再由它嵌入 YouTube。
 
-## 版權內容：公開站與私人書庫
+## 版權內容
 
-- `html/A.書籍文獻/` 放的是整本有版權的書，`.gitignore` 預設忽略整個資料夾，只用 `!` 逐一放行自己寫的整理頁；`build.js` 也把這個分類排除在目錄外，並跳過所有被 gitignore 的檔案，讓書名不會出現在公開的 `index.html`。
-- 這些書改放私人書庫 `D:\Buddhism-Library`（不進 git，`node build.js` 從本 repo 複製書，再用本機 wrangler 部署到受 Cloudflare Access 保護的 `buddhism-library.liu-happy123.workers.dev`）。
+- `html/A.書籍文獻/` 放的是整本有版權的書，`.gitignore` 預設忽略整個資料夾，只用 `!` 逐一放行自己寫的整理頁；`build.js` 也把這個分類排除在目錄外，並跳過所有被 gitignore 的檔案，讓書名不會出現在公開的 `index.html`。這些書另外放在私人書庫（細節見本機的 `CLAUDE.local.md`）。
 - 新的全文書不要推到 GitHub 或公開網站；放在 `A.書籍文獻` 以外的整本書，先問使用者。
+- 例外：`html/6.書籍網路/聖嚴法師/聖嚴_學佛三書.html`（《學佛三書》全文閱讀器）是使用者在 2026-12-06 明確決定公開的，不要當成問題回報。
+- 這個檔案和 `README.md` 都公開在 GitHub 上，不要寫進私人書庫的網址或路徑。
