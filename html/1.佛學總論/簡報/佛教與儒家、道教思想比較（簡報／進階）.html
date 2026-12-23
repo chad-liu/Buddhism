@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三口井：佛教與儒家、道教思想比較</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#1E2B30;--paper:#FDFEFD;--mist:#EBF3F2;--deep:#12303A;--teal:#1F5F6B;--ochre:#EBB44A;--rust:#BF4E30;--soft:#56686C}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FDFEFD;color:#1E2B30}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#56686C}
+section.dark{background:#12303A;color:#F5FAF9}
+section.dark::after{color:#D3E3E3}
+section.gold{background:#EBB44A;color:#1E2B30}
+section.gold::after{color:#1E2B30}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:52px;line-height:1.25}
+h3{font-size:32px;line-height:1.35}
+p{margin:0;font-size:28px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#BF4E30}
+.dark .eye{color:#EBB44A}
+.gold .eye{color:#1E2B30}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#56686C}
+.dark .src{color:#D3E3E3}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FFFFFF;color:#1E2B30;border:2px solid #D8E4E3}
+.mist{background:#EBF3F2;color:#1E2B30}
+.teal{background:#1F5F6B;color:#F5FAF9}
+.deepb{background:#12303A;color:#F5FAF9}
+.ochre{background:#EBB44A;color:#1E2B30}
+.rust{background:#BF4E30;color:#FFF7F3}
+.ghost{border:2px dashed #BFCFCF;color:#1E2B30}
+.ghostd{border:2px solid #A9CACB;color:#F5FAF9}
+.sm{font-size:25px}
+.q{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;font-size:32px;line-height:1.55}
+.arg{padding-left:62px;text-indent:-62px}
+.arg b:first-child{display:inline-block;width:62px;text-indent:0;color:#BF4E30}
+.rust .arg b:first-child,.teal .arg b:first-child,.deepb .arg b:first-child{color:#EBB44A}
+.lg{font-size:33px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#BF4E30}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:12px 14px;color:#1F5F6B}
+td{text-align:left;padding:12px 14px}
+
+html,body{margin:0;height:100%;background:#0A1C22;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #D8E4E3}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #BFCFCF;border-radius:6px;background:#12303A;color:#F5FAF9;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#0A1C22;color:#F5FAF9;font-size:20px;line-height:1.7;border-top:2px solid #EBB44A;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #EBB44A}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="三口井：孩子、青蛙、老鼠" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1390" cy="520" r="400" fill="#1B404B" opacity="1"/><g transform="translate(1390 250) scale(0.95)"><path d="M-130 0 V150 Q0 200 130 150 V0 Z" fill="#BF4E30"/><path d="M-130 38 Q0 86 130 38" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 6 V48" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-35 18 V60" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M35 18 V60" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M100 6 V48" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-130 80 Q0 128 130 80" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-70 55 V97" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M0 62 V104" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M70 55 V97" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-130 122 Q0 170 130 122" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 90 V132" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-35 102 V144" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M35 102 V144" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M100 90 V132" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><ellipse rx="130" ry="40" fill="#BF4E30"/><ellipse rx="130" ry="40" fill="#FFFFFF" opacity=".25"/><ellipse rx="104" ry="28" fill="#0A1C22"/></g><g transform="translate(1200 570) scale(0.95)"><path d="M-130 0 V150 Q0 200 130 150 V0 Z" fill="#3C8996"/><path d="M-130 38 Q0 86 130 38" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 6 V48" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-35 18 V60" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M35 18 V60" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M100 6 V48" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-130 80 Q0 128 130 80" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-70 55 V97" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M0 62 V104" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M70 55 V97" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-130 122 Q0 170 130 122" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 90 V132" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-35 102 V144" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M35 102 V144" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M100 90 V132" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><ellipse rx="130" ry="40" fill="#3C8996"/><ellipse rx="130" ry="40" fill="#FFFFFF" opacity=".25"/><ellipse rx="104" ry="28" fill="#0A1C22"/></g><g transform="translate(1590 570) scale(0.95)"><path d="M-130 0 V150 Q0 200 130 150 V0 Z" fill="#EBB44A"/><path d="M-130 38 Q0 86 130 38" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 6 V48" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-35 18 V60" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M35 18 V60" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M100 6 V48" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-130 80 Q0 128 130 80" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-70 55 V97" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M0 62 V104" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M70 55 V97" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-130 122 Q0 170 130 122" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 90 V132" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-35 102 V144" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M35 102 V144" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M100 90 V132" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><ellipse rx="130" ry="40" fill="#EBB44A"/><ellipse rx="130" ry="40" fill="#FFFFFF" opacity=".25"/><ellipse rx="104" ry="28" fill="#0A1C22"/></g><text x="1390" y="235" text-anchor="middle" font-size="92" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🧒</text><text x="1200" y="585" text-anchor="middle" font-size="78" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🐸</text><text x="1590" y="555" text-anchor="middle" font-size="60" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🐀</text><text x="1390" y="470" text-anchor="middle" font-size="44" font-weight="700" fill="#F5FAF9" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">儒</text><text x="1200" y="790" text-anchor="middle" font-size="44" font-weight="700" fill="#F5FAF9" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">道</text><text x="1590" y="790" text-anchor="middle" font-size="44" font-weight="700" fill="#F5FAF9" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛</text></svg>
+<p class="pin b" style="left:128px;top:330px;width:900px;font-size:34px;color:#EBB44A">給有佛學基礎的哲學研究生</p>
+<h1 style="position:absolute;left:128px;top:395px;font-size:124px">三口井</h1><p class="pin big" style="left:128px;top:590px;width:950px;font-size:50px">佛教與儒家、道教思想比較</p>
+<p class="pin " style="left:128px;top:690px;width:900px;font-size:32px;color:#D3E3E3">同樣一口井，為什麼看見的事情不一樣？</p>
+<aside>各位好。今天比較佛教和儒家、道教。這種題目很容易變成名詞對照表，儒家講仁，道家講自然，佛教講空，講完大家也忘了。所以今天換個方法。三家的經典裡，剛好都有一口井。孟子的井邊有個孩子，莊子的井裡有隻青蛙，佛經的井裡掛著一個人。三口井，三個問題。我們從這裡開始。</aside>
+</section>
+<section data-n="2" id="wells" lang="zh-Hant">
+<svg aria-label="三口井，三個問題" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="528" height="300" rx="16" fill="#EBF3F2"/><rect x="696" y="215" width="528" height="300" rx="16" fill="#EBF3F2"/><rect x="1264" y="215" width="528" height="300" rx="16" fill="#EBF3F2"/><g transform="translate(392 345) scale(0.8)"><path d="M-130 0 V150 Q0 200 130 150 V0 Z" fill="#BF4E30"/><path d="M-130 38 Q0 86 130 38" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 6 V48" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-35 18 V60" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M35 18 V60" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M100 6 V48" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-130 80 Q0 128 130 80" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-70 55 V97" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M0 62 V104" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M70 55 V97" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-130 122 Q0 170 130 122" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 90 V132" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-35 102 V144" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M35 102 V144" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M100 90 V132" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><ellipse rx="130" ry="40" fill="#BF4E30"/><ellipse rx="130" ry="40" fill="#FFFFFF" opacity=".25"/><ellipse rx="104" ry="28" fill="#0A1C22"/></g><g transform="translate(960 345) scale(0.8)"><path d="M-130 0 V150 Q0 200 130 150 V0 Z" fill="#1F5F6B"/><path d="M-130 38 Q0 86 130 38" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 6 V48" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-35 18 V60" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M35 18 V60" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M100 6 V48" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-130 80 Q0 128 130 80" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-70 55 V97" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M0 62 V104" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M70 55 V97" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-130 122 Q0 170 130 122" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 90 V132" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-35 102 V144" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M35 102 V144" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M100 90 V132" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><ellipse rx="130" ry="40" fill="#1F5F6B"/><ellipse rx="130" ry="40" fill="#FFFFFF" opacity=".25"/><ellipse rx="104" ry="28" fill="#0A1C22"/></g><g transform="translate(1528 345) scale(0.8)"><path d="M-130 0 V150 Q0 200 130 150 V0 Z" fill="#EBB44A"/><path d="M-130 38 Q0 86 130 38" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 6 V48" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-35 18 V60" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M35 18 V60" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M100 6 V48" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-130 80 Q0 128 130 80" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-70 55 V97" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M0 62 V104" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M70 55 V97" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-130 122 Q0 170 130 122" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 90 V132" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-35 102 V144" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M35 102 V144" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M100 90 V132" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><ellipse rx="130" ry="40" fill="#EBB44A"/><ellipse rx="130" ry="40" fill="#FFFFFF" opacity=".25"/><ellipse rx="104" ry="28" fill="#0A1C22"/></g><text x="392" y="330" text-anchor="middle" font-size="88" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🧒</text><text x="960" y="358" text-anchor="middle" font-size="60" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🐸</text><text x="1528" y="335" text-anchor="middle" font-size="56" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🐀</text><path d="M1460 235 Q1500 280 1528 345" stroke="#8A6B4F" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">開場</p>
+<h2>三口井，三個問題</h2>
+<div class="box rust t" style="left:128px;top:535px;width:528px;height:350px"><h3>孟子：孩子快掉下去</h3><p class="q">「今人乍見孺子將入於井，皆有怵惕惻隱之心。」</p><p class="sm">《孟子．公孫丑上》</p><p>你站在<b>井邊</b>。問題是：你會怎麼反應？這說明你是什麼樣的人？</p></div>
+<div class="box teal t" style="left:696px;top:535px;width:528px;height:350px"><h3>莊子：青蛙住在井裡</h3><p class="q">「井鼃不可以語於海者，拘於虛也。」</p><p class="sm">《莊子．秋水》</p><p>你就在<b>井底</b>。問題是：你以為的全部，會不會只是一小圈天空？</p></div>
+<div class="box ochre t" style="left:1264px;top:535px;width:528px;height:350px"><h3>佛經：人已經掛在井裡</h3><p class="q">「有黑白二鼠，互齧樹根。」</p><p class="sm">義淨譯《佛說譬喻經》</p><p>你掛在<b>半空</b>。黑白二鼠是日夜。問題是：你為什麼還在舔那幾滴蜜？</p></div>
+<p class="src">鼃，同「蛙」；虛，同「墟」，住的地方。佛經的井在原文裡比喻「生死險岸」。</p>
+<aside>先看三口井。孟子說，忽然看見一個孩子快要掉進井裡，任何人心裡都會一緊。你站在井邊，問題是你會怎麼反應。莊子說，跟井裡的青蛙不能談海，因為牠被住的地方限制了。你就在井底，問題是你以為的全部是不是只是一小圈。佛經說，有個人被大象追，抓著樹根躲進井裡，黑白兩隻老鼠在咬樹根，下面有毒龍，他卻張嘴接蜂蜜。你掛在半空。注意位置不同，井邊，井底，井中間。位置不同，問題就不同。</aside>
+</section>
+<section data-n="3" id="thesis" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>主張：差別不在答案，在問題</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:190px"><h3>全場的主張</h3><p class="lg">三家最深的差別，不在答案，而在<b>把什麼當成問題</b>。問題換了，同一個字（空、心、性、自然）意思也變了。</p></div>
+<div class="box rust t" style="left:128px;top:425px;width:528px;height:240px"><h3>儒家的問題</h3><p>人和人的關係亂了，<b>怎樣恢復秩序？</b></p><p>所以重視：身分、責任、養成。</p></div>
+<div class="box teal t" style="left:696px;top:425px;width:528px;height:240px"><h3>道家／道教的問題</h3><p>人離開了本來的樣子，<b>怎樣才能回得去、活得久？</b></p><p>所以重視：放下造作、養護生命。</p></div>
+<div class="box ochre t" style="left:1264px;top:425px;width:528px;height:240px"><h3>佛教的問題</h3><p>一切都抓不住，人卻一直抓，<b>怎樣才能不再苦？</b></p><p>所以重視：看清因緣、斷除執著。</p></div>
+<div class="box white" style="left:128px;top:685px;width:812px;height:200px"><h3>這個主張會怎麼失敗？</h3><p>如果有一個論證，三家用<b>同樣的前提</b>推出相反的結論，那差別就不只在問題。第 15 頁會碰到。</p></div>
+<div class="box white" style="left:980px;top:685px;width:812px;height:200px"><h3>它不表示什麼？</h3><p>不表示三家「各說各話，都對」。問題也可以<b>問錯、問漏</b>。第五段會認真算這筆帳。</p></div>
+<p class="src">三個問題是為了比較而做的概括；每一家內部都有例外，見第 7 頁。</p>
+<aside>我先把主張講出來，大家可以一路挑戰它。我認為三家最深的差別，不在答案，而在把什麼當成問題。儒家看見關係亂了，要重新有秩序。道家看見人離開了本來的樣子，要回去，道教再加一句，要活得久。佛教看見一切都抓不住，人卻一直抓。問題換了，同一個字的意思就跟著換。這個主張可能失敗。如果三家用同樣的前提，推出相反結論，那就不只是問題不同。我們在第十五頁會碰到這種情況。</aside>
+</section>
+<section data-n="4" id="map" lang="zh-Hant">
+<svg aria-label="地圖：六段路" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="560" height="76" rx="10" fill="#3F5F9E"/><text x="408.0" y="263.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一　怎麼比較才公平？</text><rect x="712" y="215" width="830" height="76" rx="10" fill="#EBF3F2"/><text x="1127.0" y="263.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">陷阱、內部分歧、假朋友、裁判</text><rect x="1566" y="215" width="226" height="76" rx="10" fill="#FFFFFF" stroke="#A9CACB" stroke-width="3"/><text x="1679.0" y="262.72" text-anchor="middle" font-size="27" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 6–11 頁</text><rect x="128" y="307" width="560" height="76" rx="10" fill="#1F5F6B"/><text x="408.0" y="355.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二　世界從哪裡來？</text><rect x="712" y="307" width="830" height="76" rx="10" fill="#EBF3F2"/><text x="1127.0" y="355.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無、空、氣、理、因緣</text><rect x="1566" y="307" width="226" height="76" rx="10" fill="#FFFFFF" stroke="#A9CACB" stroke-width="3"/><text x="1679.0" y="354.72" text-anchor="middle" font-size="27" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 12–21 頁</text><rect x="128" y="399" width="560" height="76" rx="10" fill="#5B5AA0"/><text x="408.0" y="447.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三　人是什麼？</text><rect x="712" y="399" width="830" height="76" rx="10" fill="#EBF3F2"/><text x="1127.0" y="447.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">自我、人性、情感、死亡</text><rect x="1566" y="399" width="226" height="76" rx="10" fill="#FFFFFF" stroke="#A9CACB" stroke-width="3"/><text x="1679.0" y="446.72" text-anchor="middle" font-size="27" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 22–32 頁</text><rect x="128" y="491" width="560" height="76" rx="10" fill="#567A33"/><text x="408.0" y="539.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">四　怎麼修，怎麼知道？</text><rect x="712" y="491" width="830" height="76" rx="10" fill="#EBF3F2"/><text x="1127.0" y="539.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">靜坐、內丹、語言、辯論</text><rect x="1566" y="491" width="226" height="76" rx="10" fill="#FFFFFF" stroke="#A9CACB" stroke-width="3"/><text x="1679.0" y="538.72" text-anchor="middle" font-size="27" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 33–41 頁</text><rect x="128" y="583" width="560" height="76" rx="10" fill="#BF4E30"/><text x="408.0" y="631.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五　該怎麼活？</text><rect x="712" y="583" width="830" height="76" rx="10" fill="#EBF3F2"/><text x="1127.0" y="631.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">救人、差等、出家、政治、報應</text><rect x="1566" y="583" width="226" height="76" rx="10" fill="#FFFFFF" stroke="#A9CACB" stroke-width="3"/><text x="1679.0" y="630.72" text-anchor="middle" font-size="27" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 42–53 頁</text><rect x="128" y="675" width="560" height="76" rx="10" fill="#12303A"/><text x="408.0" y="723.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">六　互相看，往前走</text><rect x="712" y="675" width="830" height="76" rx="10" fill="#EBF3F2"/><text x="1127.0" y="723.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誤讀、合一、現代、總表</text><rect x="1566" y="675" width="226" height="76" rx="10" fill="#FFFFFF" stroke="#A9CACB" stroke-width="3"/><text x="1679.0" y="722.72" text-anchor="middle" font-size="27" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 54–60 頁</text></svg>
+<p class="eye">開場</p>
+<h2>地圖：六段路</h2>
+<div class="box teal" style="left:128px;top:785px;width:1664px;height:100px"><p class="lg">顏色固定：<b>紅＝儒家，青＝道家與道教，黃＝佛教</b>。每一頁先陳述三家，再指出誰有困難。</p></div>
+<aside>全場分六段。第一段談方法，怎麼比較才公平，這一段對研究生最重要，請不要跳過。第二段談世界，無、空、氣、理。第三段談人，自我、人性、死亡。第四段談修行與知識，靜坐、內丹、語言。第五段最長，談該怎麼活，救人、愛有差等、出家、報應。最後看三家怎麼互相誤讀，又怎麼合在一起。顏色全場固定，紅色是儒家，青色是道家和道教，黃色是佛教。</aside>
+</section>
+<section data-n="5" id="voices" lang="zh-Hant">
+<svg aria-label="誰代表三家說話？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="262" width="110" height="76" rx="10" fill="#BF4E30"/><text x="183.0" y="314.4" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">儒</text><path d="M262 300 H1792" stroke="#BFCFCF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="427" width="110" height="76" rx="10" fill="#1F5F6B"/><text x="183.0" y="479.4" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">道</text><path d="M262 465 H1792" stroke="#BFCFCF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="592" width="110" height="76" rx="10" fill="#EBB44A"/><text x="183.0" y="644.4" text-anchor="middle" font-size="40" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛</text><path d="M262 630 H1792" stroke="#BFCFCF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="324" cy="300" r="13" fill="#BF4E30" opacity="1"/><text x="324" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">孔子</text><circle cx="454" cy="300" r="13" fill="#BF4E30" opacity="1"/><text x="454" y="348" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">孟子</text><circle cx="534" cy="300" r="13" fill="#BF4E30" opacity="1"/><text x="534" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">荀子</text><circle cx="1248" cy="300" r="13" fill="#BF4E30" opacity="1"/><text x="1248" y="348" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">李翱</text><circle cx="1413" cy="300" r="13" fill="#BF4E30" opacity="1"/><text x="1413" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">張載</text><circle cx="1508" cy="300" r="13" fill="#BF4E30" opacity="1"/><text x="1508" y="348" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">朱熹</text><circle cx="1735" cy="300" r="13" fill="#BF4E30" opacity="1"/><text x="1735" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">王陽明</text><circle cx="391" cy="465" r="13" fill="#1F5F6B" opacity="1"/><text x="391" y="437" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">老子</text><circle cx="475" cy="465" r="13" fill="#1F5F6B" opacity="1"/><text x="475" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">莊子</text><circle cx="769" cy="465" r="13" fill="#1F5F6B" opacity="1"/><text x="769" y="437" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">太平經</text><circle cx="852" cy="465" r="13" fill="#1F5F6B" opacity="1"/><text x="852" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">王弼</text><circle cx="903" cy="465" r="13" fill="#1F5F6B" opacity="1"/><text x="903" y="437" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">郭象</text><circle cx="1133" cy="465" r="13" fill="#1F5F6B" opacity="1"/><text x="1133" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">成玄英</text><circle cx="1406" cy="465" r="13" fill="#1F5F6B" opacity="1"/><text x="1406" y="437" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">張伯端</text><circle cx="1497" cy="465" r="13" fill="#1F5F6B" opacity="1"/><text x="1497" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">王重陽</text><circle cx="384" cy="630" r="13" fill="#EBB44A" opacity="1"/><text x="384" y="602" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛陀</text><circle cx="825" cy="630" r="13" fill="#EBB44A" opacity="1"/><text x="825" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">龍樹</text><circle cx="948" cy="630" r="13" fill="#EBB44A" opacity="1"/><text x="948" y="602" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">慧遠</text><circle cx="1080" cy="630" r="13" fill="#EBB44A" opacity="1"/><text x="1080" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">智顗</text><circle cx="1252" cy="630" r="13" fill="#EBB44A" opacity="1"/><text x="1252" y="602" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">宗密</text><circle cx="1343" cy="630" r="13" fill="#EBB44A" opacity="1"/><text x="1343" y="678" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">延壽</text><circle cx="1413" cy="630" r="13" fill="#EBB44A" opacity="1"/><text x="1413" y="602" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">契嵩</text><text x="335" y="725" text-anchor="middle" font-size="24" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">前 500</text><path d="M335 690 V702" stroke="#8FA6A6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="685" y="725" text-anchor="middle" font-size="24" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">西元 1</text><path d="M685 690 V702" stroke="#8FA6A6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1035" y="725" text-anchor="middle" font-size="24" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">500</text><path d="M1035 690 V702" stroke="#8FA6A6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1385" y="725" text-anchor="middle" font-size="24" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1000</text><path d="M1385 690 V702" stroke="#8FA6A6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1735" y="725" text-anchor="middle" font-size="24" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1500</text><path d="M1735 690 V702" stroke="#8FA6A6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">開場</p>
+<h2>誰代表三家說話？</h2>
+<div class="box white" style="left:128px;top:755px;width:812px;height:130px"><p><b>先看重疊的地方</b>：王弼、郭象、慧遠之後，三家才真正在同一張桌子上說話。</p></div>
+<div class="box white" style="left:980px;top:755px;width:812px;height:130px"><p><b>也看錯開的地方</b>：拿孟子和龍樹比，是<b>我們</b>在安排對話，他們沒有互相讀過。</p></div>
+<p class="src">年代取約數。佛陀、老子的年代與《老子》成書時間，學界仍有爭議。</p>
+<aside>這張圖是今天會出場的人。上面紅線是儒家，中間青線是道家和道教，下面黃線是佛教。先看重疊的地方，魏晉以後，王弼、郭象、慧遠，三家開始在同一張桌子上說話，用同一套詞，互相讀。宋代以後更密集。再看錯開的地方。孟子和龍樹沒有讀過彼此，把他們放在一起，是我們在安排對話。這兩種比較都可以做，但是性質不同，前者有歷史證據，後者是哲學重建。</aside>
+</section>
+<section data-n="6" id="traps" lang="zh-Hant">
+<p class="eye">一　怎麼比較才公平？</p>
+<h2>四種最常見的比較錯誤</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:265px"><h3>一、拿最好的比最差的</h3><p>拿佛教的<b>經論</b>，比道教的<b>民間法術</b>；或拿孔子的理想，比寺院的腐敗。</p><p class="acc">→ <b>同一層對同一層</b>：經典對經典，習俗對習俗。</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:265px"><h3>二、把一段當成全部</h3><p>「儒家主張性善」：荀子不同意。「佛教主張空」：說一切有部不同意。</p><p class="acc">→ 寫清楚<b>是誰、在哪一本書</b>說的。</p></div>
+<div class="box white" style="left:128px;top:500px;width:812px;height:265px"><h3>三、看到同一個字就畫等號</h3><p>「無」和「空」都像沒有，所以一樣？「無我」和「忘我」也一樣？</p><p class="acc">→ 先問：這個字<b>用來反對什麼</b>？</p></div>
+<div class="box white" style="left:980px;top:500px;width:812px;height:265px"><h3>四、用一家的尺量三家</h3><p>問儒家「怎麼解脫？」它當然答不好。問佛教「怎麼治國？」也一樣。</p><p class="acc">→ 把<b>尺本身</b>也放進比較。</p></div>
+<div class="box deepb" style="left:128px;top:785px;width:1664px;height:100px"><p class="lg">一個好的比較，應該讓三家的人都說：<b>「對，這是我的意思。」</b>然後才開始吵。</p></div>
+<p class="src">四種錯誤為本簡報整理。</p>
+<aside>比較有四種常見的錯誤。第一，拿最好的比最差的，用佛教的經論去比道教的民間法術，當然贏。第二，把一段當成全部。說儒家主張性善，荀子會抗議。說佛教主張空，說一切有部會抗議。第三，看到同一個字就畫等號。第四最隱密，用一家的尺去量三家。問儒家怎麼解脫，它當然答不好，因為它沒有在問這個。好的比較有一個標準，三家的人聽了都說，對，這是我的意思，然後才開始吵。</aside>
+</section>
+<section data-n="7" id="inside" lang="zh-Hant">
+<p class="eye">一　怎麼比較才公平？</p>
+<h2>三家都不是一個人</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:19%">爭論的問題</th><th style="width:25%">儒家內部</th><th style="width:27%">道家／道教內部</th><th style="width:29%">佛教內部</th></tr>
+<tr><td>人性本來好嗎？</td><td>孟子說善，荀子說惡</td><td>郭象：各人有各人的性</td><td>唯識五種性，天台華嚴都成佛</td></tr>
+<tr><td>有沒有最終的根源？</td><td>張載說氣，朱熹說理</td><td>王弼說無，郭象說沒有</td><td>中觀說空，如來藏說真心</td></tr>
+<tr><td>身體重要嗎？</td><td>重要，受之父母</td><td>莊子可以忘，道教要煉</td><td>觀不淨，密教用它來修</td></tr>
+<tr><td>要不要管政治？</td><td>要</td><td>老子有一套，莊子躲開</td><td>方外，但也有轉輪王</td></tr>
+<tr><td>語言可靠嗎？</td><td>正名，要管好</td><td>得意忘言</td><td>因明要精確，禪宗要打破</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:625px;width:812px;height:260px"><h3>這張表的警告</h3><p>每一列，<b>內部的差距</b>往往不小於三家之間的差距。郭象反對「無能生有」，比起王弼，他更接近裴頠；如來藏又比中觀更像「有根源」的說法。</p></div>
+<div class="box white" style="left:980px;top:625px;width:812px;height:260px"><h3>那還能說「儒家」嗎？</h3><p>可以，但當成<b>爭論的圈子</b>，不是一套教條。圈子裡的人引用同一批經典，在乎同一批問題，然後吵個不停。</p></div>
+<p class="src">各格為代表說法的濃縮。裴頠《崇有論》批評「貴無」，見第 13 頁。</p>
+<aside>這張表請橫著看，也請直著看。人性本來好嗎？孟子說善，荀子說惡，這是儒家內部。唯識說有人成不了佛，天台說都可以，這是佛教內部。每一列，內部的差距，往往不小於三家之間的差距。郭象反對無能生有，他其實更接近裴頠，不是王弼。那還能說儒家兩個字嗎？可以，但是把它當成一個爭論的圈子，裡面的人讀同一批書，在乎同一批問題，然後吵個不停。這樣用，就安全了。</aside>
+</section>
+<section data-n="8" id="daojia" lang="zh-Hant">
+<svg aria-label="道家與道教：一件事，還是兩件事？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 330 H1720" stroke="#8FA6A6" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="290" cy="330" r="22" fill="#7FB3B8" opacity="1"/><text x="290" y="285" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《老子》</text><text x="290" y="392" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">治國與處世</text><circle cx="620" cy="330" r="22" fill="#5E979F" opacity="1"/><text x="620" y="285" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《莊子》</text><text x="620" y="392" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">精神自由</text><circle cx="950" cy="330" r="22" fill="#1F5F6B" opacity="1"/><text x="950" y="285" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">魏晉玄學</text><text x="950" y="392" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">註解與思辨</text><circle cx="1280" cy="330" r="22" fill="#2A6470" opacity="1"/><text x="1280" y="285" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">天師、上清、靈寶</text><text x="1280" y="392" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">戒律、經典、儀式</text><circle cx="1610" cy="330" r="22" fill="#12303A" opacity="1"/><text x="1610" y="285" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">內丹、全真</text><text x="1610" y="392" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">性命雙修</text></svg>
+<p class="eye">一　怎麼比較才公平？</p>
+<h2>道家與道教：一件事，還是兩件事？</h2>
+<div class="box white" style="left:128px;top:440px;width:528px;height:245px"><h3>一種看法：兩回事</h3><p>朱熹看後世道士，只是「方士之流」。哲學在前，宗教是後來的變質。</p></div>
+<div class="box white" style="left:696px;top:440px;width:528px;height:245px"><h3>另一種看法：一條河</h3><p>道教奉《老子》為經典，成玄英是道士，也是最好的《莊子》註家之一。</p></div>
+<div class="box teal" style="left:1264px;top:440px;width:528px;height:245px"><h3>本簡報的做法</h3><p>談哲學論證，用「道家」。談長生、內丹、戒律，用「道教」。<b>不把道教當成退步。</b></p></div>
+<div class="box mist" style="left:128px;top:705px;width:1664px;height:180px"><h3>為什麼這件事對佛教比較特別重要？</h3><p>和佛教爭奪經典、寺產、皇帝支持的，是<b>道教</b>；和佛教共用詞彙、互相啟發的，常常是<b>老莊與玄學</b>。只比老莊，會看不到真正的對手；只看道教，會低估思想的深度。</p></div>
+<p class="src">朱熹語見《朱子語類》卷 126；「道家」「道教」的區分在現代學界仍有爭論。</p>
+<aside>題目說佛教和道教，可是大家心裡想的常常是老莊。這兩個要分清楚，又不能切斷。一種看法，兩回事，朱熹就說後世的道士只是方士之流。另一種看法，一條河，道教把老子當經典，成玄英是道士，也是最好的莊子註家之一。我的做法是，談論證用道家，談長生、內丹、戒律用道教，但不把道教看成退步。這對佛教特別重要，因為跟佛教搶皇帝支持的是道教，跟佛教共用詞彙的是老莊。</aside>
+</section>
+<section data-n="9" id="words" lang="zh-Hant">
+<p class="eye">一　怎麼比較才公平？</p>
+<h2>六個「假朋友」：字一樣，意思不一樣</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:11%">同一個字</th><th style="width:20%">儒家</th><th style="width:22%">道家／道教</th><th style="width:25%">佛教</th><th style="width:22%">最容易誤會的是</th></tr>
+<tr><td><b>空／無</b></td><td>很少正面使用</td><td>萬物的根源或作用</td><td>沒有自性，不是沒有東西</td><td>把空讀成「無」</td></tr>
+<tr><td><b>性</b></td><td>人和禽獸的差別</td><td>天生如此，不該加工</td><td>佛性；或諸法的自性</td><td>把佛性讀成性善</td></tr>
+<tr><td><b>自然</b></td><td>很少當關鍵詞</td><td>自己如此，不是誰做的</td><td>常被當成「無因論」批評</td><td>把法爾讀成自然</td></tr>
+<tr><td><b>心</b></td><td>能判斷是非的主宰</td><td>要像鏡子，要放空</td><td>一念一念，沒有主人</td><td>把真心讀成本心</td></tr>
+<tr><td><b>道</b></td><td>人該走的路</td><td>天地萬物走的路</td><td>三十七道品；菩提的舊譯</td><td>以為只有一條</td></tr>
+<tr><td><b>命</b></td><td>天給的，要盡力再接受</td><td>可以靠修煉改變</td><td>業的結果，不是誰給的</td><td>把業讀成宿命</td></tr>
+</table>
+<div class="box ochre" style="left:128px;top:725px;width:812px;height:160px"><h3>為什麼特別多「假朋友」？</h3><p>佛經翻譯時，向道家和儒家<b>借了字</b>。字一樣，是因為借過，不是因為意思一樣。</p></div>
+<div class="box white" style="left:980px;top:725px;width:812px;height:160px"><h3>檢查方法</h3><p>把那個字換成它<b>反對的東西</b>。空反對自性；無反對有名有形；性善反對性惡。立刻就分開了。</p></div>
+<p class="src">各格取代表用法；佛教內部對「性」「心」的用法並不一致。</p>
+<aside>學外文的人知道什麼叫假朋友，拼法一樣，意思不同。三家之間有很多假朋友。空和無，最有名。空說的是沒有自性，不是沒有東西。性，儒家用來說人和禽獸的差別，佛教說佛性，又說諸法的自性，自性還是要被破掉的。自然，道家當成最高的好話，佛教論書裡常常當成無因論來批評。為什麼這麼多？因為佛經翻譯的時候，向道家儒家借了字。檢查的方法很簡單，問這個字拿來反對什麼。</aside>
+</section>
+<section data-n="10" id="layers" lang="zh-Hant">
+<svg aria-label="工具：一個思想，拆成四層" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="470" height="102" rx="10" fill="#12303A"/><text x="363.0" y="260.0" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第一層　問題</text><text x="363.0" y="296.4" text-anchor="middle" font-size="26" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">在擔心什麼？</text><rect x="128" y="335" width="470" height="102" rx="10" fill="#3F5F9E"/><text x="363.0" y="380.0" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第二層　前提</text><text x="363.0" y="416.4" text-anchor="middle" font-size="26" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">相信世界和人是怎樣的？</text><rect x="128" y="455" width="470" height="102" rx="10" fill="#5B5AA0"/><text x="363.0" y="500.0" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第三層　推論</text><text x="363.0" y="536.4" text-anchor="middle" font-size="26" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">怎麼從前提走到結論？</text><rect x="128" y="575" width="470" height="102" rx="10" fill="#567A33"/><text x="363.0" y="620.0" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第四層　實踐</text><text x="363.0" y="656.4" text-anchor="middle" font-size="26" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">所以要做什麼？</text><rect x="622" y="215" width="378" height="102" rx="10" fill="#F6DDD5"/><text x="811.0" y="276.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1018" y="215" width="378" height="102" rx="10" fill="#D5E5E4"/><text x="1207.0" y="276.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1414" y="215" width="378" height="102" rx="10" fill="#FBEBC8"/><text x="1603.0" y="276.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="622" y="335" width="378" height="102" rx="10" fill="#F6DDD5"/><text x="811.0" y="396.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1018" y="335" width="378" height="102" rx="10" fill="#D5E5E4"/><text x="1207.0" y="396.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1414" y="335" width="378" height="102" rx="10" fill="#FBEBC8"/><text x="1603.0" y="396.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="622" y="455" width="378" height="102" rx="10" fill="#F6DDD5"/><text x="811.0" y="516.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1018" y="455" width="378" height="102" rx="10" fill="#D5E5E4"/><text x="1207.0" y="516.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1414" y="455" width="378" height="102" rx="10" fill="#FBEBC8"/><text x="1603.0" y="516.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="622" y="575" width="378" height="102" rx="10" fill="#F6DDD5"/><text x="811.0" y="636.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1018" y="575" width="378" height="102" rx="10" fill="#D5E5E4"/><text x="1207.0" y="636.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1414" y="575" width="378" height="102" rx="10" fill="#FBEBC8"/><text x="1603.0" y="636.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text></svg>
+<p class="eye">一　怎麼比較才公平？</p>
+<h2>工具：一個思想，拆成四層</h2>
+<p class="pin " style="left:632px;top:243px;width:358px;text-align:center;font-size:28px">關係會不會壞</p>
+<p class="pin " style="left:1028px;top:243px;width:358px;text-align:center;font-size:28px">視角會不會太小</p>
+<p class="pin " style="left:1424px;top:243px;width:358px;text-align:center;font-size:28px">會不會一直抓下去</p>
+<p class="pin " style="left:632px;top:363px;width:358px;text-align:center;font-size:28px">人有四端，像四肢</p>
+<p class="pin " style="left:1028px;top:363px;width:358px;text-align:center;font-size:28px">人被成見和欲望框住</p>
+<p class="pin " style="left:1424px;top:363px;width:358px;text-align:center;font-size:28px">一切因緣生，沒有主人</p>
+<p class="pin " style="left:632px;top:483px;width:358px;text-align:center;font-size:28px">有端，就能擴充</p>
+<p class="pin " style="left:1028px;top:483px;width:358px;text-align:center;font-size:28px">越加工，越遠離</p>
+<p class="pin " style="left:1424px;top:483px;width:358px;text-align:center;font-size:28px">抓不住還抓，所以苦</p>
+<p class="pin " style="left:632px;top:603px;width:358px;text-align:center;font-size:28px">從家人開始，推出去</p>
+<p class="pin " style="left:1028px;top:603px;width:358px;text-align:center;font-size:28px">減少，放下，養護</p>
+<p class="pin " style="left:1424px;top:603px;width:358px;text-align:center;font-size:28px">看清楚，不執著，也幫人</p>
+<div class="box white" style="left:128px;top:715px;width:812px;height:170px"><h3>怎麼用？</h3><p>看到「三家都講慈愛」，先問<b>第幾層一樣</b>？通常是第四層像，第一、二層不像。</p></div>
+<div class="box rust" style="left:980px;top:715px;width:812px;height:170px"><h3>最有價值的是第三層</h3><p>問題可以不同，前提可以不同，但<b>推論好不好</b>，三家要接受同樣的檢查。</p></div>
+<aside>這是今天的主要工具，把一個思想拆成四層。第一層，它在擔心什麼。第二層，它相信世界和人是怎樣的。第三層，怎麼從前提走到結論。第四層，所以要做什麼。很多人說三家都勸人為善，那是第四層像。往上看，前提完全不同。最有價值的是第三層，因為問題可以不同，前提可以不同，但推論好不好，三家都要接受同樣的檢查。後面每一段，我都會用這四層來走。</aside>
+</section>
+<section data-n="11" id="judge" lang="zh-Hant">
+<p class="eye">一　怎麼比較才公平？</p>
+<h2>裁判也是球員</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:165px"><p class="q">「今窮其說，未必能窮得他，比至窮得，自家已化而為釋氏矣。」</p><p class="sm">程頤，《二程遺書》卷十五：想徹底弄懂佛教再批評，等弄懂了，你也變成佛教徒了。</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:395px;width:1664px">
+<tr><th style="width:26%">裁判</th><th style="width:20%">他自己站在哪裡</th><th style="width:54%">判決</th></tr>
+<tr><td>宗密《原人論》</td><td>佛教</td><td>儒道是「權」，佛教兼「權」與「實」</td></tr>
+<tr><td>朱熹</td><td>儒家</td><td>儒家實，佛教空；老子比較好一點</td></tr>
+<tr><td>張伯端《悟真篇》序</td><td>道教內丹</td><td>三教都講性命，只有丹道講得完整</td></tr>
+<tr><td>契嵩《輔教編》</td><td>佛教</td><td>儒家治世，佛教治出世，互相需要</td></tr>
+<tr><td>現代的比較哲學</td><td>大學</td><td>看起來中立，其實常用西方哲學的分類</td></tr>
+</table>
+<div class="box white" style="left:128px;top:785px;width:1664px;height:100px"><p class="lg">程頤的擔心有道理：<b>理解一個思想，會改變理解的人。</b>但不理解就批評，打中的只是自己想像的對手。</p></div>
+<p class="src">宗密「權實」說見《原人論》序；張伯端說見《悟真篇》序，大意。</p>
+<aside>程頤說了一句很老實的話。他說，想把佛教的學說徹底弄懂再來批評，恐怕還沒弄懂，等到弄懂了，自己已經變成佛教徒了。所以他主張只看行為，不看理論。歷史上的裁判，其實都是球員。宗密判佛教最高，朱熹判儒家最實，張伯端判內丹最完整。現代學者看起來中立，但是用的分類常常是西方的，存有論、倫理學、知識論。我們沒有辦法站在外面。能做的是，說清楚自己站在哪裡。我自己受的是佛學訓練，請大家替我扣分。</aside>
+</section>
+<section data-n="12" id="origin" lang="zh-Hant">
+<svg aria-label="三張「起源圖」：樹、泉水、圓圈" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="origin-1E2B30" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B30" stroke="none"/></marker></defs><rect x="128" y="215" width="528" height="480" rx="16" fill="#EBF3F2"/><rect x="696" y="215" width="528" height="480" rx="16" fill="#EBF3F2"/><rect x="1264" y="215" width="528" height="480" rx="16" fill="#EBF3F2"/><rect x="317.0" y="235" width="150" height="72" rx="10" fill="#BF4E30"/><text x="392.0" y="282.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">太極</text><path d="M392 309 V343" fill="none" stroke="#1E2B30" stroke-width="4" marker-end="url(#origin-1E2B30)"/><rect x="282.0" y="350" width="220" height="72" rx="10" fill="#BF4E30"/><text x="392.0" y="397.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">陰陽</text><path d="M392 424 V458" fill="none" stroke="#1E2B30" stroke-width="4" marker-end="url(#origin-1E2B30)"/><rect x="242.0" y="465" width="300" height="72" rx="10" fill="#BF4E30"/><text x="392.0" y="512.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五行</text><path d="M392 539 V573" fill="none" stroke="#1E2B30" stroke-width="4" marker-end="url(#origin-1E2B30)"/><rect x="192.0" y="580" width="400" height="72" rx="10" fill="#BF4E30"/><text x="392.0" y="627.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">萬物</text><rect x="885.0" y="235" width="150" height="72" rx="10" fill="#1F5F6B"/><text x="960.0" y="282.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">道</text><path d="M960 309 V343" fill="none" stroke="#1E2B30" stroke-width="4" marker-end="url(#origin-1E2B30)"/><rect x="850.0" y="350" width="220" height="72" rx="10" fill="#1F5F6B"/><text x="960.0" y="397.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一</text><path d="M960 424 V458" fill="none" stroke="#1E2B30" stroke-width="4" marker-end="url(#origin-1E2B30)"/><rect x="810.0" y="465" width="300" height="72" rx="10" fill="#1F5F6B"/><text x="960.0" y="512.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二、三</text><path d="M960 539 V573" fill="none" stroke="#1E2B30" stroke-width="4" marker-end="url(#origin-1E2B30)"/><rect x="760.0" y="580" width="400" height="72" rx="10" fill="#1F5F6B"/><text x="960.0" y="627.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">萬物</text><rect x="1476.0" y="264.0" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1528.0" y="299.0" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無明</text><rect x="1572.984566628258" y="295.5121959281337" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1624.984566628258" y="330.5121959281337" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">行</text><rect x="1632.9243251887003" y="378.0121959281337" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1684.9243251887003" y="413.0121959281337" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><rect x="1632.9243251887003" y="479.9878040718663" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1684.9243251887003" y="514.9878040718663" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">……</text><rect x="1572.984566628258" y="562.4878040718663" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1624.984566628258" y="597.4878040718663" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">受</text><rect x="1476.0" y="594.0" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1528.0" y="629.0" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">愛</text><rect x="1379.015433371742" y="562.4878040718663" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1431.015433371742" y="597.4878040718663" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">取</text><rect x="1319.0756748112997" y="479.9878040718663" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1371.0756748112997" y="514.9878040718663" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有</text><rect x="1319.0756748112997" y="378.0121959281337" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1371.0756748112997" y="413.0121959281337" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">生</text><rect x="1379.015433371742" y="295.5121959281337" width="104" height="52" rx="26" fill="#EBB44A"/><text x="1431.015433371742" y="330.5121959281337" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">老死</text><path d="M1458 455 A70 70 0 1 1 1528 525" fill="none" stroke="#1E2B30" stroke-width="5" marker-end="url(#origin-1E2B30)"/><text x="1528" y="465" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">循環</text></svg>
+<p class="eye">二　世界從哪裡來？</p>
+<h2>三張「起源圖」：樹、泉水、圓圈</h2>
+<div class="box rust" style="left:128px;top:715px;width:528px;height:175px"><h3>儒家：像一棵樹</h3><p>一個根源，<b>秩序</b>一層層長出來，人倫是最後開的花。</p></div>
+<div class="box teal" style="left:696px;top:715px;width:528px;height:175px"><h3>道家：像泉水</h3><p>越往源頭越清、越簡單。<b>走得越遠，越要回頭。</b></p></div>
+<div class="box ochre" style="left:1264px;top:715px;width:528px;height:175px"><h3>佛教：像一個圈</h3><p>找不到第一個點。不問<b>從哪裡開始</b>，問<b>怎麼停下來。</b></p></div>
+<p class="src">《太極圖說》；《老子》42 章；十二因緣（圖中「……」省略名色、六入、觸）。</p>
+<aside>把三家關於世界的說法畫成圖，一眼就看出不同。儒家，拿宋代的太極圖做代表，像一棵樹，一個根源，陰陽，五行，萬物，人倫是最後開的花。道家，道生一，一生二，像泉水，越往源頭越清，所以走得越遠越要回頭。佛教的十二因緣是一個圈，找不到第一個點。它不問從哪裡開始，它問怎麼停下來。這張圖已經決定了後面很多事。有根源的，修行是回去或長出來。沒有根源的，修行是停下來。</aside>
+</section>
+<section data-n="13" id="wu" lang="zh-Hant">
+<p class="eye">二　世界從哪裡來？</p>
+<h2>「無」能生出「有」嗎？中國人先吵了一架</h2>
+<div class="box teal t" style="left:128px;top:215px;width:528px;height:370px"><h3>王弼：以無為本</h3><p class="q">「天下之物，皆以有為生。有之所始，以無為本。」</p><p class="sm">《老子》40 章注</p><p>有形的東西各有限制，所以它們共同的根據，本身<b>不能是一個東西</b>。</p></div>
+<div class="box rust t" style="left:696px;top:215px;width:528px;height:370px"><h3>裴頠：無不能生</h3><p class="q">「夫至無者無以能生，故始生者自生也。」</p><p class="sm">《崇有論》</p><p>真的什麼都沒有，就什麼也做不了。<b>崇拜無，禮法會垮掉。</b></p></div>
+<div class="box teal t" style="left:1264px;top:215px;width:528px;height:370px"><h3>郭象：無就是無</h3><p class="q">「無既無矣，則不能生有。」</p><p class="sm">《莊子．齊物論》注</p><p>沒有造物主，也沒有「無」在後面。萬物<b>塊然自生</b>。</p></div>
+<div class="box white" style="left:128px;top:605px;width:812px;height:280px"><h3>把論證寫出來</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">前提一</b>有限的東西不能當全部的根據</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">前提二</b>一切「有」都是有限的</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">結論</b>全部的根據不是「有」，叫它「無」</p><p class="acc">裴頠攻擊的是「無＝<b>什麼都沒有</b>」。</p></div>
+<div class="box white" style="left:980px;top:605px;width:812px;height:280px"><h3>誰對？</h3><p>要看「無」是什麼。當<b>源頭</b>（先有無，後有物），裴頠說得對。當<b>根據</b>（沒有固定樣子，才能容納一切），王弼還站得住。這一場爭論，正好發生在佛教空義大量傳入的<b>前夕</b>。</p></div>
+<p class="src">裴頠、郭象原文見《晉書》卷 35、《莊子注》。論證的形式化為本簡報所加。</p>
+<aside>在佛教的空義被弄清楚以前，中國人自己先為無吵了一架。王弼說，有形的東西都有限制，所以全部東西共同的根據，本身不能是一個東西，叫它無。裴頠反對，真的什麼都沒有，就什麼也做不了，而且大家都崇拜無，禮法就垮了。郭象更徹底，無就是無，不能生有，也沒有造物主，萬物自己這樣冒出來。誰對？要看無是什麼。當源頭，裴頠對。當根據，王弼還站得住。這兩種讀法，等一下會害慘很多讀佛經的人。</aside>
+</section>
+<section data-n="14" id="empty" lang="zh-Hant">
+<p class="eye">二　世界從哪裡來？</p>
+<h2>空不是無：差一個字，差一個世界</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:38%">王弼的「無」</th><th style="width:42%">龍樹的「空」</th></tr>
+<tr><td>它是什麼？</td><td>萬物共同的根據</td><td>萬物<b>沒有</b>自性這件事</td></tr>
+<tr><td>它在哪裡？</td><td>在萬物「背後」或「之前」</td><td>就在每一件東西上，沒有背後</td></tr>
+<tr><td>它能生東西嗎？</td><td>能，萬物靠它成立</td><td>不能；是說東西<b>可以</b>靠因緣生</td></tr>
+<tr><td>它自己呢？</td><td>最根本，不再往下問</td><td>空也是空的，不能抓住</td></tr>
+<tr><td>反對的是誰？</td><td>只看得到名與形的人</td><td>相信東西有固定本質的人</td></tr>
+</table>
+<div class="box ochre" style="left:128px;top:625px;width:812px;height:260px"><p class="q">「眾因緣生法，我說即是無，亦為是假名，亦是中道義。」</p><p class="sm">鳩摩羅什譯《中論》觀四諦品</p><p>連羅什自己也把空譯成「無」。<b>混淆從譯本就開始了。</b></p></div>
+<div class="box white" style="left:980px;top:625px;width:812px;height:260px"><p class="q">「空是兼有無之名。道家說半截有，半截無……」</p><p class="sm">朱熹，《朱子語類》卷 126</p><p>朱熹<b>看出</b>了兩者不同：老子把有無切成兩段，佛教是有無一起說。但他接著把空解釋成<b>全部都沒有</b>，這就錯了。</p></div>
+<p class="src">龍樹原頌該字為「空性」（śūnyatā）；此處依《大正藏》30 冊羅什譯本。</p>
+<aside>現在可以說清楚了。王弼的無，是萬物共同的根據。龍樹的空，是萬物沒有自性這件事。無在萬物背後，空就在每一件東西上，沒有背後。無能生萬物，空不生任何東西，它是說，因為沒有固定的本質，所以東西可以靠因緣生起來。而且空自己也是空的。有趣的是，中論最有名的那一頌，羅什就譯成，我說即是無。混淆從譯本就開始了。朱熹看出兩家不同，這很厲害，可惜他接著把空解釋成全部都沒有。</aside>
+</section>
+<section data-n="15" id="duhua" lang="zh-Hant">
+<svg aria-label="同一個前提，相反的結論：獨化與緣起" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="duhua-1F5F6B" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F5F6B" stroke="none"/></marker><marker id="duhua-EBB44A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#EBB44A" stroke="none"/></marker></defs><rect x="560" y="215" width="800" height="90" rx="10" fill="#12303A"/><text x="960.0" y="271.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">共同前提：沒有造物主，「無」也不能生「有」</text><path d="M760 308 C700 345 560 330 534 375" fill="none" stroke="#1F5F6B" stroke-width="6" marker-end="url(#duhua-1F5F6B)"/><path d="M1160 308 C1220 345 1360 330 1386 375" fill="none" stroke="#EBB44A" stroke-width="6" marker-end="url(#duhua-EBB44A)"/><rect x="128" y="385" width="812" height="84" rx="10" fill="#1F5F6B"/><text x="534.0" y="438.16" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">郭象：所以，每一樣東西自己生自己</text><rect x="980" y="385" width="812" height="84" rx="10" fill="#EBB44A"/><text x="1386.0" y="438.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">龍樹：所以，沒有一樣東西能自己生</text></svg>
+<p class="eye">二　世界從哪裡來？</p>
+<h2>同一個前提，相反的結論：獨化與緣起</h2>
+<div class="box white" style="left:128px;top:490px;width:812px;height:215px"><p class="q">「造物者無主，而物各自造。」</p><p class="sm">郭象，《莊子．齊物論》注</p><p>往外找原因，永遠找不完。<b>停下來，接受它就是這樣。</b>結論叫「獨化」。</p></div>
+<div class="box white" style="left:980px;top:490px;width:812px;height:215px"><p class="q">「諸法不自生，亦不從他生，不共不無因。」</p><p class="sm">《中論》觀因緣品</p><p>自己、別人、一起、沒原因，<b>四種都不通</b>。結論叫「無生」。</p></div>
+<div class="box rust" style="left:128px;top:725px;width:812px;height:160px"><h3>龍樹可以問郭象</h3><p>「自生」和「沒有原因」差在哪裡？沒有原因，為什麼種瓜不會長出豆？</p></div>
+<div class="box white" style="left:980px;top:725px;width:812px;height:160px"><h3>郭象可以問龍樹</h3><p>你也不給最後的原因。<b>「因緣」說了一長串，不也是「就是這樣」嗎？</b></p></div>
+<p class="src">兩人沒有互相讀過，對話為本簡報假設。郭象的「自生」指沒有外在主宰，未必等於「自為原因」。</p>
+<aside>這是我最喜歡的一頁，也是對我主張的考驗。郭象和龍樹，前提幾乎一樣，沒有造物主，無也不能生有。可是結論相反。郭象說，所以每一樣東西自己生自己，叫獨化。龍樹說，所以沒有一樣東西能自己生，自己，別人，一起，沒原因，四種都不通。龍樹可以問郭象，自生和沒有原因差在哪裡？郭象也可以問龍樹，你說了一長串因緣，最後不也是就是這樣嗎？為什麼同樣的前提走到相反的地方？因為郭象要的是安心接受，龍樹要的是不再執著。問題還是不同。</aside>
+</section>
+<section data-n="16" id="zongmi" lang="zh-Hant">
+<p class="eye">二　世界從哪裡來？</p>
+<h2>宗密的四個反駁：打中了幾個？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:20%">宗密的反駁</th><th style="width:44%">論證</th><th style="width:36%">打得中嗎？（本簡報的判斷）</th></tr>
+<tr><td><b>一、反「大道生萬物」</b></td><td>道是常存的，那禍亂、愚笨也來自道，<b>就永遠除不掉</b>。何必再有老莊的教導？</td><td><b>強。</b>把「根源」同時當成「理想」的人，都要回答它。</td></tr>
+<tr><td><b>二、反「自然生」</b></td><td>不靠因緣，就應該什麼都能生什麼：<b>「石應生草，草或生人」</b>。</td><td><b>強。</b>但郭象會說，自然不是「隨便」。</td></tr>
+<tr><td><b>三、反「一氣所成」</b></td><td>天地之氣本來沒有知覺，人的<b>知覺從哪裡來？</b>草木也有氣，為什麼不知道？</td><td><b>最強。</b>今天叫作「意識的難題」。</td></tr>
+<tr><td><b>四、反「天命」</b></td><td>天給的命，為什麼<b>窮人多、富人少</b>？好人短命，壞人長壽，天公平嗎？</td><td><b>中等。</b>儒家可以說：天命本來就不保證公平。</td></tr>
+</table>
+<div class="box ochre" style="left:128px;top:725px;width:812px;height:160px"><h3>宗密自己的答案</h3><p>人的根源是<b>「一真靈性」</b>，因迷惑而變現身心與世界。氣也是心變出來的。</p></div>
+<div class="box rust" style="left:980px;top:725px;width:812px;height:160px"><h3>反過來問宗密</h3><p>真心本來清淨，<b>第一個迷惑從哪裡來？</b>這和他的第一個反駁，形狀一模一樣。</p></div>
+<p class="src">《原人論》斥迷執第一、會通本末第四（T45, no. 1886）；論證為白話濃縮。</p>
+<aside>唐代的宗密寫了原人論，正面批評儒道兩家，這是歷史上最認真的一次比較。四個反駁。第一，如果大道是一切的根源，壞事也來自道，永遠除不掉。第二，如果不靠因緣自然就生，石頭應該長出草，草應該生出人。第三，氣沒有知覺，人的知覺從哪裡來？這個最強，今天的哲學家叫它意識的難題。第四，天命為什麼這麼不公平。但是請注意，宗密自己主張一個清淨的真心。那第一個迷惑從哪裡來？這跟他用來打別人的第一個反駁，形狀一模一樣。</aside>
+</section>
+<section data-n="17" id="qi" lang="zh-Hant">
+<svg aria-label="張載：世界是氣，根本沒有「無」" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="qi-1E2B30" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B30" stroke="none"/></marker><marker id="qi-BF4E30" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#BF4E30" stroke="none"/></marker></defs><rect x="128" y="215" width="812" height="300" rx="16" fill="#EBF3F2"/><circle cx="300" cy="365" r="86" fill="#BF4E30" opacity="1"/><text x="300" y="377" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">太虛</text><circle cx="768" cy="365" r="86" fill="#12303A" opacity="1"/><text x="768" y="377" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">萬物</text><path d="M390 325 C470 270 600 270 676 322" fill="none" stroke="#BF4E30" stroke-width="7" marker-end="url(#qi-BF4E30)"/><path d="M676 408 C600 462 470 462 392 410" fill="none" stroke="#1E2B30" stroke-width="7" marker-end="url(#qi-1E2B30)"/><text x="534" y="272" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">氣聚集</text><text x="534" y="486" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">氣散開</text></svg>
+<p class="eye">二　世界從哪裡來？</p>
+<h2>張載：世界是氣，根本沒有「無」</h2>
+<div class="box rust" style="left:980px;top:215px;width:812px;height:300px"><p class="q">「知太虛即氣，則無無。」</p><p class="sm">張載，《正蒙．太和篇》</p><p>看起來空空的地方，其實充滿還沒聚集的氣。像冰和水：<b>冰融了，水沒有少。</b>所以根本沒有「無」這回事。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:535px;width:1664px">
+<tr><th style="width:20%">張載的兩面作戰</th><th style="width:36%">對方怎麼說（張載的理解）</th><th style="width:44%">他的批評</th></tr>
+<tr><td><b>對老子</b></td><td>虛能生氣，有生於無</td><td>虛無限，氣有限，本體和作用<b>斷成兩截</b></td></tr>
+<tr><td><b>對佛教</b></td><td>萬象只是太虛裡<b>看見的影子</b></td><td>形和性分家，把山河大地當成<b>眼睛有病</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:745px;width:1664px;height:140px"><h3>佛教怎麼回？</h3><p>唯識說境不離識，不等於說<b>沒有因果、可以隨便</b>。中觀會再問：這個「氣」，是不是又一個自性？</p></div>
+<p class="src">《正蒙》見《宋元學案》卷 17。「冰凝釋於水」為張載原來的比喻。</p>
+<aside>張載是北宋最認真回應佛老的人。他的招式很漂亮，看起來空空的太虛，其實是還沒聚集的氣。氣聚成萬物，散回太虛，像水和冰。所以根本沒有無這回事。這樣他可以兩面作戰。對老子說，虛能生氣，本體和作用就斷成兩截。對佛教說，你把萬象當成看見的影子，等於說山河大地都是眼睛有病。佛教怎麼回？境不離識，不等於沒有因果。中觀還會問，你這個氣，是不是又一個自性？</aside>
+</section>
+<section data-n="18" id="li" lang="zh-Hant">
+<svg aria-label="理：同一輪月亮，照出兩個世界" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="812" height="300" rx="16" fill="#EBF3F2"/><circle cx="534" cy="300" r="62" fill="#EBB44A" opacity="1"/><text x="534" y="312" text-anchor="middle" font-size="40" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">月</text><ellipse cx="220" cy="470" rx="66" ry="24" fill="#3F5F9E" opacity=".35"/><circle cx="220" cy="470" r="16" fill="#EBB44A" opacity="1"/><path d="M440 372 L220 440" stroke="#C9BD8E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="377" cy="470" rx="66" ry="24" fill="#3F5F9E" opacity=".35"/><circle cx="377" cy="470" r="16" fill="#EBB44A" opacity="1"/><path d="M487 372 L377 440" stroke="#C9BD8E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="534" cy="470" rx="66" ry="24" fill="#3F5F9E" opacity=".35"/><circle cx="534" cy="470" r="16" fill="#EBB44A" opacity="1"/><path d="M534 372 L534 440" stroke="#C9BD8E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="691" cy="470" rx="66" ry="24" fill="#3F5F9E" opacity=".35"/><circle cx="691" cy="470" r="16" fill="#EBB44A" opacity="1"/><path d="M581 372 L691 440" stroke="#C9BD8E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="848" cy="470" rx="66" ry="24" fill="#3F5F9E" opacity=".35"/><circle cx="848" cy="470" r="16" fill="#EBB44A" opacity="1"/><path d="M628 372 L848 440" stroke="#C9BD8E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">二　世界從哪裡來？</p>
+<h2>理：同一輪月亮，照出兩個世界</h2>
+<div class="box white" style="left:980px;top:215px;width:812px;height:300px"><h3>同一輪月亮，兩家都用</h3><p>永嘉玄覺：<b>「一月普現一切水」</b>。朱熹說太極在每一物，<b>「如月映萬川相似」</b>。比喻相同，連結構也相同：<b>一個整體，完整地在每一個裡面。</b></p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:535px;width:1664px">
+<tr><th style="width:22%"></th><th style="width:37%">華嚴的「理」</th><th style="width:41%">朱熹的「理」</th></tr>
+<tr><td>內容是什麼？</td><td>空性：沒有固定的自己</td><td>仁義禮智；船該走水，車該走陸</td></tr>
+<tr><td>認識它之後？</td><td>事與事不互相妨礙</td><td>知道每件事<b>該怎麼做</b></td></tr>
+<tr><td>可以推出規則嗎？</td><td>不能直接推出</td><td>能，而且這正是重點</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:800px;width:1664px;height:90px"><p>朱熹的判斷：<b>「佛說萬理俱空，吾儒說萬理俱實。」</b>　字相同，但一個是<b>「不固定」</b>，一個是<b>「應該」</b>。</p></div>
+<p class="src">《永嘉證道歌》（引自《宗鏡錄》）；《朱子語類》卷 94、卷 17。</p>
+<aside>一輪月亮照在一千條河裡，每條河都有完整的月亮。永嘉玄覺用這個比喻，朱熹也用。不只比喻相同，結構也相同，一個整體完整地在每一個裡面。所以很多人說朱熹偷了華嚴。但是看內容。華嚴的理是空性，沒有固定的自己。朱熹的理是仁義禮智，是船該走水，車該走陸。一個告訴你東西不固定，一個告訴你應該怎麼做。空性不能直接推出規則，天理可以。這就是朱熹說萬理俱空和萬理俱實的意思。</aside>
+</section>
+<section data-n="19" id="flux" lang="zh-Hant">
+<svg aria-label="同一條河：生生、變化、無常" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="flux-1F5F6B" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F5F6B" stroke="none"/></marker></defs><rect x="128" y="215" width="1664" height="170" rx="16" fill="#EBF3F2"/><path d="M160 300 C330 240 500 360 670 300 S1010 240 1180 300 S1520 360 1760 300" fill="none" stroke="#1F5F6B" stroke-width="12" marker-end="url(#flux-1F5F6B)"/><text x="960" y="365" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">同一條河</text></svg>
+<p class="eye">二　世界從哪裡來？</p>
+<h2>同一條河：生生、變化、無常</h2>
+<div class="box rust t" style="left:128px;top:405px;width:528px;height:320px"><h3>儒家：看見「生」</h3><p class="q">「逝者如斯夫！不舍晝夜。」「生生之謂易。」</p><p class="sm">《論語．子罕》；《易．繫辭上》</p><p>變化是<b>一直有新的來</b>。所以人也要不停努力。</p></div>
+<div class="box teal t" style="left:696px;top:405px;width:528px;height:320px"><h3>莊子：看見「化」</h3><p class="q">「臭腐復化為神奇，神奇復化為臭腐。」</p><p class="sm">《莊子．知北遊》</p><p>變化<b>沒有好壞</b>。所以跟著走，不要挑。</p></div>
+<div class="box ochre t" style="left:1264px;top:405px;width:528px;height:320px"><h3>佛教：看見「滅」</h3><p class="q">「諸行無常，是生滅法。」</p><p class="sm">《大般涅槃經》</p><p>變化是<b>留不住</b>。所以不要把安全感放在上面。</p></div>
+<div class="box white" style="left:128px;top:745px;width:1664px;height:140px"><h3>事實相同，態度不同</h3><p>三家都說「一切在變」。但從「在變」推不出「該高興」或「該難過」。<b>中間多出來的那一步，才是每一家真正的主張。</b></p></div>
+<aside>三家都站在同一條河邊。孔子說，流走的就像這樣，日夜不停。易經說生生，看見的是一直有新的來，所以人也要努力。莊子說，臭的會變成神奇的，神奇的又變成臭的，沒有好壞，跟著走就好。佛教說諸行無常，看見的是留不住，所以不要把安全感放在上面。事實相同，態度不同。請注意，從一切在變，推不出該高興，也推不出該難過。中間多出來的那一步，才是每一家真正的主張。寫論文的時候，請找那一步。</aside>
+</section>
+<section data-n="20" id="order" lang="zh-Hant">
+<svg aria-label="天地在乎人的善惡嗎？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 640 H1720" stroke="#8FA6A6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="688" text-anchor="start" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有道德，只是運作</text><text x="1720" y="688" text-anchor="end" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有道德，賞罰分明</text><path d="M290 345 V640" stroke="#C5D3D3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="290" cy="640" r="14" fill="#BF4E30" opacity="1"/><rect x="130" y="235" width="320" height="120" rx="12" fill="#BF4E30"/><text x="290.0" y="289.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">荀子的天</text><text x="290.0" y="324.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「天行有常」</text><path d="M560 545 V640" stroke="#C5D3D3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="560" cy="640" r="14" fill="#1F5F6B" opacity="1"/><rect x="400" y="435" width="320" height="120" rx="12" fill="#1F5F6B"/><text x="560.0" y="489.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《老子》5 章</text><text x="560.0" y="524.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「天地不仁」</text><path d="M860 345 V640" stroke="#C5D3D3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="860" cy="640" r="14" fill="#1F5F6B" opacity="1"/><rect x="700" y="235" width="320" height="120" rx="12" fill="#1F5F6B"/><text x="860.0" y="289.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《老子》79 章</text><text x="860.0" y="324.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「常與善人」</text><path d="M1130 545 V640" stroke="#C5D3D3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1130" cy="640" r="14" fill="#EBB44A" opacity="1"/><rect x="970" y="435" width="320" height="120" rx="12" fill="#EBB44A"/><text x="1130.0" y="489.0" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛教的業</text><text x="1130.0" y="524.45" text-anchor="middle" font-size="25" font-weight="500" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">規律，沒有審判者</text><path d="M1400 345 V640" stroke="#C5D3D3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1400" cy="640" r="14" fill="#1F5F6B" opacity="1"/><rect x="1240" y="235" width="320" height="120" rx="12" fill="#1F5F6B"/><text x="1400.0" y="289.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《太平經》</text><text x="1400.0" y="324.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">天記錄善惡</text><path d="M1640 545 V640" stroke="#C5D3D3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1640" cy="640" r="14" fill="#BF4E30" opacity="1"/><rect x="1450" y="435" width="320" height="120" rx="12" fill="#BF4E30"/><text x="1610.0" y="489.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《尚書》的天</text><text x="1610.0" y="524.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">賞善罰惡</text></svg>
+<p class="eye">二　世界從哪裡來？</p>
+<h2>天地在乎人的善惡嗎？</h2>
+<div class="box ochre" style="left:128px;top:725px;width:812px;height:160px"><h3>業的特別位置</h3><p>像物理一樣<b>不需要法官</b>，又像道德一樣<b>分善惡</b>。這是它最巧妙，也最難證明的地方。</p></div>
+<div class="box white" style="left:980px;top:725px;width:812px;height:160px"><h3>為什麼重要？</h3><p>越往左，<b>人要自己負責建立秩序</b>。越往右，越要解釋「好人為什麼受苦」（第 51 頁）。</p></div>
+<p class="src">各點位置為示意，不是測量。《尚書》指「天命有德」「天討有罪」一類說法。</p>
+<aside>這條線問一個問題，天地在乎人的善惡嗎？最左邊，荀子說天行有常，不因為堯好就存在，也不因為桀壞就消失。老子第五章，天地不仁。可是老子七十九章又說，天道常常幫助善人，同一本書就有兩個位置。右邊，太平經的天會記錄善惡，尚書的天賞善罰惡。佛教的業在中間，位置很特別，它像物理一樣不需要法官，又像道德一樣分善惡。這很巧妙，也最難證明。越往右，越要解釋好人為什麼受苦。</aside>
+</section>
+<section data-n="21" id="quad" lang="zh-Hant">
+<svg aria-label="小結：把每個人放進地圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M900 235 V800" stroke="#8FA6A6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 520 H1650" stroke="#8FA6A6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="900" y="222" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">世界真實</text><text x="900" y="835" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">世界如幻</text><text x="128" y="560" text-anchor="start" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有最終根源</text><text x="1690" y="560" text-anchor="end" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有最終根源</text><rect x="1270" y="275" width="260" height="62" rx="31" fill="#BF4E30"/><text x="1400.0" y="316.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">朱熹：理</text><rect x="1000" y="345" width="260" height="62" rx="31" fill="#BF4E30"/><text x="1130.0" y="386.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">張載：氣</text><rect x="1320" y="420" width="260" height="62" rx="31" fill="#1F5F6B"/><text x="1450.0" y="461.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">王弼：無</text><rect x="1000" y="440" width="260" height="62" rx="31" fill="#1F5F6B"/><text x="1130.0" y="481.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">道教：元氣</text><rect x="200" y="290" width="260" height="62" rx="31" fill="#1F5F6B"/><text x="330.0" y="331.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">郭象：獨化</text><rect x="490" y="355" width="260" height="62" rx="31" fill="#BF4E30"/><text x="620.0" y="396.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裴頠：崇有</text><rect x="220" y="430" width="260" height="62" rx="31" fill="#EBB44A"/><text x="350.0" y="471.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說一切有部</text><rect x="430" y="620" width="260" height="62" rx="31" fill="#EBB44A"/><text x="560.0" y="661.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中觀：空</text><rect x="170" y="730" width="260" height="62" rx="31" fill="#EBB44A"/><text x="300.0" y="771.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">唯識：識變</text><rect x="1270" y="640" width="260" height="62" rx="31" fill="#EBB44A"/><text x="1400.0" y="681.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">如來藏：真心</text><rect x="1000" y="730" width="260" height="62" rx="31" fill="#BF4E30"/><text x="1130.0" y="771.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">王陽明？良知</text></svg>
+<p class="eye">二　世界從哪裡來？</p>
+<h2>小結：把每個人放進地圖</h2>
+<div class="box mist c tight" style="left:128px;top:850px;width:1664px;height:60px"><p>三種顏色<b>散在四格裡</b>：學派的界線，不等於形上學的界線。哪一點放錯了？</p></div>
+<p class="src">位置是可以爭論的詮釋，不是定論。有部主張法體實有，但不承認造物主或單一根源。</p>
+<aside>第二段的小結。橫軸是有沒有最終根源，縱軸是世界真實還是如幻。請看顏色，三種顏色散在四個格子裡。郭象和說一切有部在同一格，都沒有最終根源，都說東西是真的。如來藏跟朱熹一樣在右邊，都有一個根源。所以，學派的界線不等於形上學的界線。王陽明我打了問號，因為他說心外無物，但是他絕不會同意世界如幻。請大家現在就挑一個你認為我放錯的，等一下討論。</aside>
+</section>
+<section data-n="22" id="self" lang="zh-Hant">
+<svg aria-label="「我」是什麼：圓心、鏡子、一串過程" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="self-1E2B30" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B30" stroke="none"/></marker></defs><rect x="128" y="215" width="528" height="310" rx="16" fill="#EBF3F2"/><rect x="696" y="215" width="528" height="310" rx="16" fill="#EBF3F2"/><rect x="1264" y="215" width="528" height="310" rx="16" fill="#EBF3F2"/><circle cx="392" cy="370" r="135" fill="#BF4E30" opacity="0.25"/><circle cx="392" cy="370" r="98" fill="#BF4E30" opacity="0.45"/><circle cx="392" cy="370" r="58" fill="#BF4E30" opacity="1"/><text x="392" y="382" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我</text><text x="392" y="300" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">家</text><text x="392" y="260" text-anchor="middle" font-size="26" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">天下</text><circle cx="960" cy="370" r="120" fill="#CFE0E1" opacity="1"/><circle cx="925" cy="335" r="42" fill="#FFFFFF" opacity="0.55"/><text x="960" y="385" text-anchor="middle" font-size="30" font-weight="700" fill="#1F5F6B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一面鏡子</text><rect x="1290" y="335" width="82" height="70" rx="35" fill="#EBB44A"/><text x="1331.0" y="381.52" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">色</text><path d="M1374 370 H1386" fill="none" stroke="#1E2B30" stroke-width="3" marker-end="url(#self-1E2B30)"/><rect x="1388" y="335" width="82" height="70" rx="35" fill="#EBB44A"/><text x="1429.0" y="381.52" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">受</text><path d="M1472 370 H1484" fill="none" stroke="#1E2B30" stroke-width="3" marker-end="url(#self-1E2B30)"/><rect x="1486" y="335" width="82" height="70" rx="35" fill="#EBB44A"/><text x="1527.0" y="381.52" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">想</text><path d="M1570 370 H1582" fill="none" stroke="#1E2B30" stroke-width="3" marker-end="url(#self-1E2B30)"/><rect x="1584" y="335" width="82" height="70" rx="35" fill="#EBB44A"/><text x="1625.0" y="381.52" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">行</text><path d="M1668 370 H1680" fill="none" stroke="#1E2B30" stroke-width="3" marker-end="url(#self-1E2B30)"/><rect x="1682" y="335" width="82" height="70" rx="35" fill="#EBB44A"/><text x="1723.0" y="381.52" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><text x="1528" y="455" text-anchor="middle" font-size="25" font-weight="500" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一段接一段，沒有串起來的人</text></svg>
+<p class="eye">三　人是什麼？</p>
+<h2>「我」是什麼：圓心、鏡子、一串過程</h2>
+<div class="box rust t" style="left:128px;top:545px;width:528px;height:220px"><h3>儒家：關係中的我</h3><p>我是誰的孩子、誰的朋友？<b>拿掉所有關係，就沒有「我」了。</b>我可以長大，大到包住天下。</p></div>
+<div class="box teal t" style="left:696px;top:545px;width:528px;height:220px"><h3>莊子：映照的我</h3><p>平常的「我」是<b>成見堆出來的</b>。放下以後，心像鏡子，來什麼照什麼，不留。</p></div>
+<div class="box ochre t" style="left:1264px;top:545px;width:528px;height:220px"><h3>佛教：過程的我</h3><p>只有五蘊前後相續。「我」是<b>貼上去的名字</b>。有名字、有作用，沒有主人。</p></div>
+<div class="box deepb" style="left:128px;top:785px;width:1664px;height:100px"><p>儒家的關係網和佛教的緣起<b>很像</b>。差別是：儒家把關係當成<b>要負責的角色</b>，佛教把關係當成<b>「沒有自性」的證據</b>。</p></div>
+<aside>進入第三段，人是什麼。先問我是什麼。儒家的我是圓心，一圈一圈往外，家，國，天下。拿掉所有關係，就沒有我了。莊子的我像一面鏡子，平常的我是成見堆出來的，放下以後，來什麼照什麼。佛教的我是一串過程，色受想行識前後相續，我是貼上去的名字。很多學者注意到，儒家的關係網和佛教的緣起很像，都沒有一個孤立的我。差別在於，儒家把關係當成要負責的角色，佛教把關係當成沒有自性的證據。</aside>
+</section>
+<section data-n="23" id="wusangwo" lang="zh-Hant">
+<p class="eye">三　人是什麼？</p>
+<h2>三種「沒有我」，三件不同的事</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:18%"></th><th style="width:25%">儒家「克己」</th><th style="width:27%">莊子「吾喪我」</th><th style="width:30%">佛教「無我」</th></tr>
+<tr><td>原文</td><td>「克己復禮為仁」</td><td>「今者吾喪我」</td><td>「苦即非我」（《雜阿含經》）</td></tr>
+<tr><td>拿掉什麼？</td><td>不合禮的私心</td><td>成見、比較、對立</td><td>「有一個主人」的錯覺</td></tr>
+<tr><td>剩下什麼？</td><td>一個<b>更完整的我</b></td><td>一個<b>更大的「吾」</b></td><td><b>沒有剩下誰</b>，只剩因緣</td></tr>
+<tr><td>是事實還是工夫？</td><td>工夫：要一直做</td><td>境界：做到才有</td><td><b>事實</b>：本來就這樣，修行是看見</td></tr>
+<tr><td>做到了會怎樣？</td><td>動作剛好合禮</td><td>萬物一起發聲，不分彼此</td><td>不再造業，但還會幫人</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:625px;width:812px;height:260px"><h3>莊子有沒有留一手？</h3><p>「<b>吾</b>喪<b>我</b>」：誰在說這句話？有人讀成兩個我，小我死了，大我活著。也有人讀成只是文字變化，不藏第二個我。<b>這兩種讀法，離佛教一遠一近。</b></p></div>
+<div class="box ochre" style="left:980px;top:625px;width:812px;height:260px"><h3>佛教自己也被追問</h3><p>如來藏說「我者即是如來藏義」。大乘《大般涅槃經》這樣講時，<b>離「更大的吾」只差一步</b>。所以差別要逐部經典看，不能只說「佛教無我」。</p></div>
+<p class="src">《大般涅槃經》語見卷 7（T12, no. 374）。「吾喪我」見《莊子．齊物論》。</p>
+<aside>克己，喪我，無我，看起來都是把我拿掉。但是請看這張表。儒家拿掉的是私心，剩下一個更完整的我。莊子拿掉的是成見，剩下一個更大的吾。佛教拿掉的是有一個主人的錯覺，沒有剩下誰。最重要的是第四列，前兩家是工夫或境界，做到才有。佛教的無我是事實，本來就這樣，修行只是看見。不過佛教也不能太得意，涅槃經說，我就是如來藏的意思，這時候離更大的吾只差一步。</aside>
+</section>
+<section data-n="24" id="nature" lang="zh-Hant">
+<p class="eye">三　人是什麼？</p>
+<h2>人性：六種說法，兩兩配對</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:12%">誰</th><th style="width:32%">怎麼說</th><th style="width:28%">好的部分從哪來？</th><th style="width:28%">壞的部分從哪來？</th></tr>
+<tr><td><b>孟子</b></td><td>「惻隱之心，仁之端也」</td><td>天生就有芽</td><td>沒有養，或被環境砍掉</td></tr>
+<tr><td><b>荀子</b></td><td>「人之性惡，其善者偽也」</td><td>聖人與老師教出來的</td><td>順著欲望走，不加管理</td></tr>
+<tr><td><b>郭象</b></td><td>各人有各人的性分</td><td>照自己的樣子就好</td><td>羨慕別人，想變成別人</td></tr>
+<tr><td><b>朱熹</b></td><td>本性是理，都善</td><td>理</td><td>氣有清有濁，擋住了</td></tr>
+<tr><td><b>唯識</b></td><td>藏識裡有好種子，也有壞種子</td><td>無漏種子，靠聽聞佛法長大</td><td>有漏種子，互相熏習</td></tr>
+<tr><td><b>如來藏</b></td><td>「一切眾生悉有佛性」</td><td>本來就清淨</td><td>外來的煩惱蓋住</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:725px;width:812px;height:160px"><h3>最常見的錯誤：佛性＝性善</h3><p>性善說的是<b>做好人的能力</b>；佛性說的是<b>成佛的可能</b>。好人不一定成佛。</p></div>
+<div class="box white" style="left:980px;top:725px;width:812px;height:160px"><h3>真正相近的配對</h3><p>朱熹↔如來藏（本來好，被蓋住）；荀子↔唯識（<b>要靠外來的教導改造</b>）。</p></div>
+<p class="src">荀子「偽」是人為的意思，不是虛偽。佛性與性善的歷史，另見〈佛教中國化（簡報／進階）〉。</p>
+<aside>人性這一題，教科書只講性善性惡，其實有很多種。看表，孟子說有芽，荀子說要教，郭象說各人有各人的樣子，朱熹說本性是理但被氣擋住，唯識說好種子壞種子都有，如來藏說本來清淨。最常見的錯誤是把佛性當成性善。性善說的是做好人的能力，佛性說的是成佛的可能，好人不一定成佛。真正相近的配對是跨學派的。朱熹和如來藏結構一樣，本來好，被蓋住。荀子和唯識比較像，都很重視外來的教導。</aside>
+</section>
+<section data-n="25" id="sprout" lang="zh-Hant">
+<svg aria-label="四種修養模型：種樹、弄直、擦鏡、找寶" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="386" height="250" rx="16" fill="#EBF3F2"/><text x="321" y="325" text-anchor="middle" font-size="88" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🌱</text><text x="321" y="385" text-anchor="middle" font-size="38" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">發展</text><text x="321" y="435" text-anchor="middle" font-size="28" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">把芽養大</text><rect x="554" y="215" width="386" height="250" rx="16" fill="#EBF3F2"/><text x="747" y="325" text-anchor="middle" font-size="88" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🪵</text><text x="747" y="385" text-anchor="middle" font-size="38" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">改造</text><text x="747" y="435" text-anchor="middle" font-size="28" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">把彎木弄直</text><rect x="980" y="215" width="386" height="250" rx="16" fill="#EBF3F2"/><text x="1173" y="325" text-anchor="middle" font-size="88" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🪞</text><text x="1173" y="385" text-anchor="middle" font-size="38" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">恢復</text><text x="1173" y="435" text-anchor="middle" font-size="28" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">擦掉灰塵</text><rect x="1406" y="215" width="386" height="250" rx="16" fill="#EBF3F2"/><text x="1599" y="325" text-anchor="middle" font-size="88" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">💎</text><text x="1599" y="385" text-anchor="middle" font-size="38" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">發現</text><text x="1599" y="435" text-anchor="middle" font-size="28" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看見口袋裡的寶</text></svg>
+<p class="eye">三　人是什麼？</p>
+<h2>四種修養模型：種樹、弄直、擦鏡、找寶</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:490px;width:1664px">
+<tr><th style="width:16%"></th><th style="width:21%">發展</th><th style="width:21%">改造</th><th style="width:21%">恢復</th><th style="width:21%">發現</th></tr>
+<tr><td>儒家</td><td>孟子</td><td>荀子</td><td>朱熹</td><td>王陽明</td></tr>
+<tr><td>佛教</td><td>種子、五道次第</td><td>唯識的轉依</td><td>如來藏、北宗禪</td><td>南宗禪</td></tr>
+<tr><td>道家／道教</td><td>太平道、積善成仙</td><td>內丹：煉精化氣</td><td>《老子》「復歸」</td><td>《莊子》「坐忘」？</td></tr>
+<tr><td>時間</td><td>慢</td><td>慢，要老師</td><td>慢，減法</td><td>快，一下子</td></tr>
+<tr><td>最大的危險</td><td>芽本來就小，怎麼辦？</td><td>老師是誰教的？</td><td>灰塵從哪來？</td><td>看見了，為什麼還做錯？</td></tr>
+</table>
+<p class="src">模型參考 P. J. Ivanhoe, Confucian Moral Self Cultivation；延伸到佛、道兩欄是本簡報的嘗試。</p>
+<aside>研究儒家的學者艾文賀整理過幾種修養模型，我把它擴大到三家。發展，像把芽養大，孟子。改造，像把彎的木頭弄直，荀子。恢復，像擦掉鏡子上的灰塵，朱熹。發現，寶貝就在口袋裡，看見就好，王陽明。佛教也剛好四種都有。唯識是改造，如來藏是恢復，南宗禪是發現。這張表最有用的是最後一列，每一種模型都有自己的危險。擦鏡子的人要回答灰塵從哪裡來，找到寶的人要回答，為什麼看見了還會做錯。</aside>
+</section>
+<section data-n="26" id="evil" lang="zh-Hant">
+<svg aria-label="惡從哪裡來？每一家都有的痛處" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="evil-1E2B30" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B30" stroke="none"/></marker></defs><rect x="128" y="215" width="430" height="100" rx="10" fill="#BF4E30"/><text x="343.0" y="276.16" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">如果本來是善的</text><path d="M564 265 H616" fill="none" stroke="#1E2B30" stroke-width="5" marker-end="url(#evil-1E2B30)"/><rect x="628" y="215" width="430" height="100" rx="10" fill="#FFFFFF" stroke="#BF4E30" stroke-width="3"/><text x="843.0" y="276.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">惡從哪裡來？</text><rect x="128" y="337" width="430" height="100" rx="10" fill="#12303A"/><text x="343.0" y="398.16" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">如果本來是惡的</text><path d="M564 387 H616" fill="none" stroke="#1E2B30" stroke-width="5" marker-end="url(#evil-1E2B30)"/><rect x="628" y="337" width="430" height="100" rx="10" fill="#FFFFFF" stroke="#12303A" stroke-width="3"/><text x="843.0" y="398.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">善從哪裡來？</text><rect x="128" y="459" width="430" height="100" rx="10" fill="#1F5F6B"/><text x="343.0" y="520.16" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">如果本來就是道</text><path d="M564 509 H616" fill="none" stroke="#1E2B30" stroke-width="5" marker-end="url(#evil-1E2B30)"/><rect x="628" y="459" width="430" height="100" rx="10" fill="#FFFFFF" stroke="#1F5F6B" stroke-width="3"/><text x="843.0" y="520.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">怎麼會離開道？</text><rect x="128" y="581" width="430" height="100" rx="10" fill="#EBB44A"/><text x="343.0" y="642.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">如果本來清淨</text><path d="M564 631 H616" fill="none" stroke="#1E2B30" stroke-width="5" marker-end="url(#evil-1E2B30)"/><rect x="628" y="581" width="430" height="100" rx="10" fill="#FFFFFF" stroke="#EBB44A" stroke-width="3"/><text x="843.0" y="642.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第一個無明從哪來？</text></svg>
+<p class="eye">三　人是什麼？</p>
+<h2>惡從哪裡來？每一家都有的痛處</h2>
+<p class="pin " style="left:1090px;top:243px;width:702px;font-size:28px">朱熹：是<b>氣</b>太濁。但氣也由理而來，理為什麼管不住氣？</p>
+<p class="pin " style="left:1090px;top:365px;width:702px;font-size:28px">荀子：聖人累積努力做出禮義。但<b>第一個聖人</b>是誰教的？</p>
+<p class="pin " style="left:1090px;top:487px;width:702px;font-size:28px">老子：有了欲望。但道生萬物，欲望不也是道生的？</p>
+<p class="pin " style="left:1090px;top:609px;width:702px;font-size:28px">《起信論》一系：無始就有。這是<b>回答，還是拒絕回答？</b></p>
+<div class="box deepb" style="left:128px;top:720px;width:812px;height:165px"><h3>同一個難題的四種樣子</h3><p>只要說「<b>本來</b>是 A」，就欠大家一個「非 A 從哪裡來」。</p></div>
+<div class="box white" style="left:980px;top:720px;width:812px;height:165px"><h3>早期佛教的辦法</h3><p>不說「本來」。只說<b>現在有苦，苦有條件，條件可以拿掉</b>。箭先拔出來。</p></div>
+<p class="src">「欠一個說明」的整理為本簡報所加；天台「性具」說試圖直接承認本性也含惡，是另一條出路。</p>
+<aside>這一頁是全場最公平的一頁，因為大家都有麻煩。如果人性本來是善的，惡從哪裡來？朱熹說是氣太濁，那理為什麼管不住氣？如果本來是惡的，善從哪裡來？第一個聖人是誰教的？如果一切都從道來，怎麼會離開道？如果本來清淨，第一個無明從哪裡來？你會發現這是同一個難題的四種樣子。只要你說本來是什麼，就欠大家一個相反的東西從哪裡來。早期佛教的辦法很聰明，不說本來，只說現在有苦，苦有條件。</aside>
+</section>
+<section data-n="27" id="dream" lang="zh-Hant">
+<svg aria-label="蝴蝶夢不是「如夢幻」" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="dream-1E2B30" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B30" stroke="none"/></marker></defs><rect x="128" y="215" width="528" height="220" rx="16" fill="#EBF3F2"/><text x="300" y="355" text-anchor="middle" font-size="100" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🦋</text><text x="480" y="360" text-anchor="middle" font-size="100" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🧔</text><path d="M350 290 C375 262 410 262 432 290" fill="none" stroke="#1E2B30" stroke-width="4" marker-end="url(#dream-1E2B30)"/><path d="M432 385 C410 412 375 412 350 385" fill="none" stroke="#1E2B30" stroke-width="4" marker-end="url(#dream-1E2B30)"/><rect x="696" y="215" width="528" height="220" rx="16" fill="#EBF3F2"/><text x="960" y="365" text-anchor="middle" font-size="120" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🫧</text><rect x="1264" y="215" width="528" height="220" rx="16" fill="#EBF3F2"/><text x="1528" y="365" text-anchor="middle" font-size="110" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🌅</text></svg>
+<p class="eye">三　人是什麼？</p>
+<h2>蝴蝶夢不是「如夢幻」</h2>
+<div class="box teal t" style="left:128px;top:455px;width:528px;height:285px"><h3>莊子：蝴蝶與莊周</h3><p class="q">「不知周之夢為胡蝶與？胡蝶之夢為周與？」</p><p class="sm">《莊子．齊物論》</p><p>重點是<b>兩邊都可以</b>。這叫「物化」。</p></div>
+<div class="box ochre t" style="left:696px;top:455px;width:528px;height:285px"><h3>《金剛經》：像夢、像泡泡</h3><p class="q">「一切有為法，如夢幻泡影。」</p><p class="sm">鳩摩羅什譯《金剛經》</p><p>重點是<b>別當真</b>，所以放手。</p></div>
+<div class="box rust t" style="left:1264px;top:455px;width:528px;height:285px"><h3>儒家：該醒來做事了</h3><p class="q">「不復夢見周公！」</p><p class="sm">《論語．述而》</p><p>夢是<b>心願</b>。做不成，孔子很難過。</p></div>
+<div class="box white" style="left:128px;top:755px;width:1664px;height:130px"><h3>關鍵差別：有沒有「醒」</h3><p>佛教的夢是<b>要醒的</b>，「佛」就是醒來的人。莊子既說過「大覺」，又問：你怎麼知道你醒了？<b>他不急著出去。</b></p></div>
+<p class="src">莊子「且有大覺而後知此其大夢也」，也見〈齊物論〉。</p>
+<aside>莊周夢見蝴蝶，金剛經說一切像夢，常常被放在一起。但是方向相反。莊子的重點是，兩邊都可以，當蝴蝶的時候就好好當蝴蝶，這叫物化。金剛經的重點是別當真，所以放手。儒家的夢不一樣，孔子說好久沒有夢見周公了，夢是心願，做不成他很難過。關鍵差別在有沒有醒。佛這個字就是醒來的人，佛教的夢是要醒的。莊子也說過大覺，但是他馬上又問，你怎麼知道你醒了？他不急著出去。</aside>
+</section>
+<section data-n="28" id="qing" lang="zh-Hant">
+<svg aria-label="聖人會不會難過？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M190 300 H1730" stroke="#8FA6A6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="190" y="348" text-anchor="start" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有情緒</text><text x="1730" y="348" text-anchor="end" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">情緒照常發生</text><rect x="165" y="205" width="330" height="72" rx="10" fill="#1F5F6B"/><text x="330.0" y="251.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="330" cy="300" r="14" fill="#1F5F6B" opacity="1"/><text x="330" y="250" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">何晏</text><rect x="525" y="205" width="330" height="72" rx="10" fill="#1F5F6B"/><text x="690.0" y="251.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="690" cy="300" r="14" fill="#1F5F6B" opacity="1"/><text x="690" y="250" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">莊子</text><rect x="885" y="205" width="330" height="72" rx="10" fill="#EBB44A"/><text x="1050.0" y="251.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="1050" cy="300" r="14" fill="#EBB44A" opacity="1"/><text x="1050" y="250" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">阿羅漢</text><rect x="1255" y="205" width="330" height="72" rx="10" fill="#BF4E30"/><text x="1420.0" y="251.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="1420" cy="300" r="14" fill="#BF4E30" opacity="1"/><text x="1420" y="250" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">王弼、程顥</text></svg>
+<p class="eye">三　人是什麼？</p>
+<h2>聖人會不會難過？</h2>
+<div class="box rust t" style="left:128px;top:375px;width:528px;height:320px"><h3>程顥：看事情，不看我</h3><p class="q">「聖人之喜，以物之當喜；聖人之怒，以物之當怒。」</p><p class="sm">《定性書》</p><p>該氣就氣。<b>不是沒有情緒，是情緒對。</b></p></div>
+<div class="box teal t" style="left:696px;top:375px;width:528px;height:320px"><h3>莊子：先哭，再想通</h3><p class="q">「察其始而本無生。」</p><p class="sm">《莊子．至樂》</p><p>太太死了，他起初也難過，後來想到氣的聚散，<b>就敲盆唱歌</b>。</p></div>
+<div class="box ochre t" style="left:1264px;top:375px;width:528px;height:320px"><h3>佛教：看見它來，看見它走</h3><p>身體的痛是第一支箭，氣和怕是第二支。<b>第一支擋不住，第二支可以不射。</b>菩薩還多一樣：因為慈悲，別人的痛他也在乎。</p></div>
+<div class="box white" style="left:128px;top:715px;width:812px;height:170px"><h3>程顥有多像佛教？</h3><p>「情順萬物而無情」，非常像禪。但他要的是<b>判斷正確</b>，佛教要的是<b>不再執著</b>。</p></div>
+<div class="box rust" style="left:980px;top:715px;width:812px;height:170px"><h3>一個檢查問題</h3><p>看到不公平的事，<b>聖人該不該生氣？</b>儒家說該。佛教說：可以行動，不需要氣。</p></div>
+<p class="src">兩支箭見《雜阿含經》470 經。何晏、王弼之爭見《三國志．鍾會傳》裴注引何劭〈王弼傳〉。</p>
+<aside>聖人會不會有情緒？魏晉人就在吵。何晏說聖人沒有喜怒哀樂。王弼說不對，聖人也有五情，只是不被拖著走。莊子的太太死了，他一開始也難過，後來想到生命是氣的聚散，就敲盆子唱歌。程顥說，聖人的生氣，是因為那件事真的該氣。佛教用兩支箭來說，身體的痛是第一支，氣和怕是第二支，第二支可以不射。最後一個檢查問題，看到不公平的事，聖人該不該生氣？儒家說該。佛教說，可以行動，不需要氣。你選哪一個？</aside>
+</section>
+<section data-n="29" id="spirit" lang="zh-Hant">
+<p class="eye">三　人是什麼？</p>
+<h2>刀與火：精神會不會死？</h2>
+<div class="box rust" style="left:128px;top:215px;width:812px;height:300px"><h3>范縝：刀和鋒利</h3><p class="q">「形存則神存，形謝則神滅也。」</p><p class="sm">《神滅論》，《弘明集》卷 9</p><p>精神是身體的<b>作用</b>，像鋒利是刀的作用。<b>沒有刀，哪來的鋒利？</b>所以沒有輪迴。</p></div>
+<div class="box ochre" style="left:980px;top:215px;width:812px;height:300px"><h3>慧遠：火和木柴</h3><p class="q">「火之傳異薪，猶神之傳異形。」</p><p class="sm">《沙門不敬王者論》之五</p><p>木柴燒完，<b>火已經傳到下一根</b>。所以身體壞了，精神還在。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:535px;width:1664px">
+<tr><th style="width:18%">問題</th><th style="width:41%">范縝那一邊</th><th style="width:41%">佛教那一邊</th></tr>
+<tr><td>比喻打中什麼？</td><td>身心不能分開</td><td>身心不是同一件事</td></tr>
+<tr><td>比喻漏掉什麼？</td><td>人死那一刻，為什麼有的念頭影響後來？</td><td>火要靠木柴相接；人死後，靠什麼相接？</td></tr>
+<tr><td>代價</td><td>祖先祭祀變成<b>只是教化</b></td><td>聽起來像有一個<b>不死的靈魂</b></td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:805px;width:1664px;height:85px"><p>歷史的諷刺：本來講<b>「無我」</b>的佛教，在中國為了保衛輪迴，變成<b>「有神」</b>的一方。</p></div>
+<p class="src">慧遠（334–416）早於范縝（約 450–510），兩人沒有當面辯論；此處依論點並排。</p>
+<aside>南朝有一場大辯論。范縝說，精神是身體的作用，就像鋒利是刀的作用，沒有刀，哪來的鋒利？所以沒有輪迴。佛教這邊，更早的慧遠用火和木柴，木柴燒完了，火已經傳到下一根。兩個比喻都很好，但是都漏了東西。火要靠木柴碰到木柴才能傳，人死後靠什麼相接？范縝的代價是，祭祀祖先就只剩教化的作用。最諷刺的是，本來講無我的佛教，為了保衛輪迴，在中國變成主張有神的一方。部派佛教早就想過這個問題，可是中國人當時不太熟。</aside>
+</section>
+<section data-n="30" id="death" lang="zh-Hant">
+<p class="eye">三　人是什麼？</p>
+<h2>死：任務完成、換個樣子、失敗，還是重來？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:13%">死了以後</th><th style="width:31%">說法</th><th style="width:27%">死亡是什麼？</th><th style="width:29%">所以現在要</th></tr>
+<tr><td><b>孔子</b></td><td>「未知生，焉知死？」</td><td>不急著回答的問題</td><td>先把活人照顧好</td></tr>
+<tr><td><b>張載</b></td><td>「存，吾順事；沒，吾寧也。」</td><td>任務完成，可以休息</td><td>把今天的責任做完</td></tr>
+<tr><td><b>莊子</b></td><td>「聚則為生，散則為死」</td><td>換一個樣子</td><td>不用怕，也不用躲</td></tr>
+<tr><td><b>道教</b></td><td>「不死之道，曷為無之？」</td><td><b>可以避免的失敗</b></td><td>養氣、服藥、積善、煉丹</td></tr>
+<tr><td><b>佛教</b></td><td>生死不斷，直到看破</td><td><b>一再重來</b>，這才可怕</td><td>斷掉再來的原因</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:625px;width:812px;height:260px"><h3>恐懼的內容不同</h3><p>道教怕的是<b>死</b>，佛教怕的是<b>死了又生</b>。同樣說「了生死」，一個想留下來，一個想不再被推著走。所以佛教看長生，只是<b>把問題延後</b>。</p></div>
+<div class="box rust" style="left:980px;top:625px;width:812px;height:260px"><h3>宋儒的批評</h3><p class="q">「老氏貪生，釋氏畏死。」</p><p class="sm">歐陽脩語，《朱子語類》卷 126 引</p><p>儒家說：兩家都<b>太在意自己的死</b>。氣聚就生，氣散就死，順著它就好。這是很強的反問。</p></div>
+<p class="src">葛洪語見《抱朴子．論仙》；張載語見〈西銘〉（沒，同「歿」）。</p>
+<aside>死了以後怎麼樣？孔子說，生都還沒弄懂，怎麼談死。張載說，活著就做事，死了就休息。莊子說，氣聚就是生，散了就是死，換個樣子而已。道教說，不死的方法，怎麼會沒有？死是可以避免的失敗。佛教最特別，它怕的不是死，是死了又生。所以同樣說了生死，道教想留下來，佛教想不再被推著走。宋儒的批評很有力，歐陽脩說，老氏貪生，釋氏畏死，兩家都太在意自己的死。這個反問，第四十七頁會再回來。</aside>
+</section>
+<section data-n="31" id="body" lang="zh-Hant">
+<svg aria-label="身體：借來的、爐子，還是船？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><text x="392" y="650" text-anchor="middle" font-size="90" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">👨‍👩‍👧</text><text x="960" y="650" text-anchor="middle" font-size="90" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">⚱️</text><text x="1528" y="650" text-anchor="middle" font-size="90" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🛶</text></svg>
+<p class="eye">三　人是什麼？</p>
+<h2>身體：借來的、爐子，還是船？</h2>
+<div class="box rust t" style="left:128px;top:215px;width:528px;height:330px"><h3>儒家：借來的，要還</h3><p class="q">「身體髮膚，受之父母，不敢毀傷。」</p><p class="sm">《孝經》，《理惑論》引</p><p>身體是<b>關係的證據</b>。照顧身體就是孝。剃頭、不生孩子，就成了問題。</p></div>
+<div class="box teal t" style="left:696px;top:215px;width:528px;height:330px"><h3>道教：煉丹的爐子</h3><p class="q">「我命在我，不屬天地。」</p><p class="sm">《西昇經》</p><p>精、氣、神都在身體裡。<b>沒有身體，就沒有材料</b>可以修。身體是小宇宙。</p></div>
+<div class="box ochre t" style="left:1264px;top:215px;width:528px;height:330px"><h3>佛教：渡河的船</h3><p>早期修「不淨觀」，看見身體會老、會爛，<b>不要迷上它</b>。但也說「人身難得」：要靠它才能修行。過了河，船就放下。</p></div>
+<div class="box white" style="left:128px;top:705px;width:812px;height:180px"><h3>老子也有「佛教式」的句子</h3><p>「吾所以有大患者，為吾有身。」佛教徒最愛引這句。但他接著要你<b>「貴身」</b>。</p></div>
+<div class="box white" style="left:980px;top:705px;width:812px;height:180px"><h3>後來互相靠近</h3><p>密宗也說<b>身體就是道場</b>，修氣脈。禪宗也養生。所以「佛教輕視身體」只對一部分。</p></div>
+<p class="src">《老子》13 章「貴以身為天下」的解釋，歷來有不同意見。</p>
+<aside>身體是什麼？儒家說是借來的，父母給的，要好好還回去，所以佛教剃頭、不生孩子就成了大問題。道教說是煉丹的爐子，精氣神都在裡面，沒有身體就沒有材料。佛教說是渡河的船，早期教人看身體會老會爛，不要迷上它，但是也說人身難得，要靠它才能修行。老子有一句，我最大的麻煩就是有身體，佛教徒最愛引，但是老子接著說要貴身。後來密宗也說身體就是道場，所以說佛教輕視身體，只對一部分。</aside>
+</section>
+<section data-n="32" id="resp" lang="zh-Hant">
+<svg aria-label="命，能不能改？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 330 H1720" stroke="#8FA6A6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="378" text-anchor="start" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">命定好了，接受</text><text x="1720" y="378" text-anchor="end" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">命在自己手上，改變</text><path d="M400 300 V330" stroke="#8FA6A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="235" y="210" width="330" height="96" rx="12" fill="#BF4E30"/><text x="400.0" y="252.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">孔子</text><text x="400.0" y="287.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「死生有命」</text><circle cx="400" cy="330" r="13" fill="#BF4E30" opacity="1"/><path d="M760 300 V330" stroke="#8FA6A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="595" y="210" width="330" height="96" rx="12" fill="#BF4E30"/><text x="760.0" y="252.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">孟子</text><text x="760.0" y="287.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">盡力之後，才叫命</text><circle cx="760" cy="330" r="13" fill="#BF4E30" opacity="1"/><path d="M1130 300 V330" stroke="#8FA6A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="965" y="210" width="330" height="96" rx="12" fill="#EBB44A"/><text x="1130.0" y="252.0" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛教</text><text x="1130.0" y="287.45" text-anchor="middle" font-size="25" font-weight="500" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">過去定一半，現在定一半</text><circle cx="1130" cy="330" r="13" fill="#EBB44A" opacity="1"/><path d="M1500 300 V330" stroke="#8FA6A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="1335" y="210" width="330" height="96" rx="12" fill="#1F5F6B"/><text x="1500.0" y="252.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">道教</text><text x="1500.0" y="287.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「我命在我」</text><circle cx="1500" cy="330" r="13" fill="#1F5F6B" opacity="1"/></svg>
+<p class="eye">三　人是什麼？</p>
+<h2>命，能不能改？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:405px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:26%">儒家</th><th style="width:26%">道教</th><th style="width:28%">佛教</th></tr>
+<tr><td>「命」從哪裡來？</td><td>天，不解釋為什麼</td><td>稟氣、司命的神、祖先</td><td>自己過去的行為</td></tr>
+<tr><td>能改的是什麼？</td><td>德行，不是壽命</td><td><b>壽命也能改</b></td><td>現在的反應；果報可以變輕</td></tr>
+<tr><td>不能改的是什麼？</td><td>生死、富貴</td><td>沒有積善，仙藥也沒用</td><td>已經成熟的業</td></tr>
+<tr><td>最怕變成什麼？</td><td>認命</td><td>走火入魔、買長生藥</td><td><b>怪受害者</b>：「你前世做了什麼？」</td></tr>
+</table>
+<div class="box white" style="left:128px;top:745px;width:1664px;height:140px"><h3>最容易誤解的一條</h3><p>業不是命。早期佛教明白反對「<b>一切都是過去造的</b>」。如果全都定好了，修行就沒有意義。這一點，佛教和孟子站在同一邊。</p></div>
+<p class="src">反對「一切皆宿作因」，見《中阿含．度經》等。圖中「一半」是方便說法，不是比例。</p>
+<aside>最後問命。這條線左邊是接受，右邊是改變。孔子說死生有命，孟子說盡力之後才可以叫命，道教最大膽，我命在我，不屬天地。佛教在中間，過去定一部分，現在定一部分。看表最後一列，每一家都有最怕變成的樣子。儒家怕變成認命，道教怕走火入魔，佛教怕變成怪受害者，你前世做了什麼。所以要特別說清楚，業不是命。早期佛教明白反對一切都是過去造的，因為那樣修行就沒有意義。</aside>
+</section>
+<section data-n="33" id="ladders" lang="zh-Hant">
+<svg aria-label="三座樓梯，通到三個地方" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="560" width="250" height="56" rx="10" fill="#BF4E30"/><text x="253.0" y="598.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">格物致知</text><rect x="184" y="491" width="250" height="56" rx="10" fill="#BF4E30"/><text x="309.0" y="529.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誠意正心</text><rect x="239" y="422" width="250" height="56" rx="10" fill="#BF4E30"/><text x="364.0" y="460.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">修身</text><rect x="295" y="353" width="250" height="56" rx="10" fill="#BF4E30"/><text x="420.0" y="391.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">齊家</text><rect x="350" y="284" width="250" height="56" rx="10" fill="#BF4E30"/><text x="475.0" y="322.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">治國</text><rect x="406" y="215" width="250" height="56" rx="10" fill="#BF4E30"/><text x="531.0" y="253.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">平天下</text><rect x="696" y="560" width="250" height="56" rx="10" fill="#1F5F6B"/><text x="821.0" y="598.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">築基</text><rect x="766" y="474" width="250" height="56" rx="10" fill="#1F5F6B"/><text x="891.0" y="512.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">煉精化氣</text><rect x="835" y="388" width="250" height="56" rx="10" fill="#1F5F6B"/><text x="960.0" y="426.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">煉氣化神</text><rect x="904" y="301" width="250" height="56" rx="10" fill="#1F5F6B"/><text x="1029.0" y="339.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">煉神還虛</text><rect x="974" y="215" width="250" height="56" rx="10" fill="#1F5F6B"/><text x="1099.0" y="253.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">與道合一</text><rect x="1264" y="560" width="250" height="56" rx="10" fill="#EBB44A"/><text x="1389.0" y="598.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">資糧位</text><rect x="1334" y="474" width="250" height="56" rx="10" fill="#EBB44A"/><text x="1459.0" y="512.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">加行位</text><rect x="1403" y="388" width="250" height="56" rx="10" fill="#EBB44A"/><text x="1528.0" y="426.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">通達位</text><rect x="1472" y="301" width="250" height="56" rx="10" fill="#EBB44A"/><text x="1597.0" y="339.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">修習位</text><rect x="1542" y="215" width="250" height="56" rx="10" fill="#EBB44A"/><text x="1667.0" y="253.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">究竟位</text></svg>
+<p class="eye">四　怎麼修，怎麼知道？</p>
+<h2>三座樓梯，通到三個地方</h2>
+<div class="box rust t" style="left:128px;top:640px;width:528px;height:215px"><h3>儒家：越走越多人</h3><p>從自己走到<b>天下</b>。最後一階是大家都好。<b>沒有「離開」這一階。</b></p></div>
+<div class="box teal t" style="left:696px;top:640px;width:528px;height:215px"><h3>道教：越走越細</h3><p>從身體走到<b>虛空</b>。順著生就是人，<b>逆著走就成仙</b>。</p></div>
+<div class="box ochre t" style="left:1264px;top:640px;width:528px;height:215px"><h3>佛教：先見，再修完</h3><p>第三階先<b>看見</b>真相，後面長長的路是<b>把習慣改掉</b>。</p></div>
+<p class="src">《大學》八條目；內丹四階據通行說法；五位見《成唯識論》卷 9。</p>
+<aside>第四段，怎麼修。三家都有樓梯。儒家的大學，格物致知，誠意正心，修身，齊家，治國，平天下。注意，越走越多人，最後一階是大家都好，沒有離開這一階。道教內丹，煉精化氣，煉氣化神，煉神還虛，越走越細，跟平常生孩子的方向相反，所以說順則生人，逆則成仙。佛教唯識的五位，第三階就先看見真相，後面很長的路是把習慣改掉。同樣是樓梯，如果只看怎麼爬，很像。看通到哪裡，完全不同。</aside>
+</section>
+<section data-n="34" id="sit" lang="zh-Hant">
+<p class="eye">四　怎麼修，怎麼知道？</p>
+<h2>都在靜坐，做的是同一件事嗎？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:17%"></th><th style="width:28%">儒家的靜坐</th><th style="width:26%">道家／道教</th><th style="width:29%">佛教止觀</th></tr>
+<tr><td>代表</td><td>程門「靜坐」、朱熹</td><td>心齋、坐忘、守一</td><td>天台止觀、禪</td></tr>
+<tr><td>心放在哪裡？</td><td>喜怒哀樂<b>還沒發出來</b>的時候</td><td><b>氣</b>；最後什麼都不放</td><td>先放一處，再用來<b>觀察</b></td></tr>
+<tr><td>靜下來之後？</td><td>收拾好心，<b>去做事、去讀書</b></td><td>與道合一</td><td>看見無常、無我</td></tr>
+<tr><td>多久？</td><td>補讀書之不足，不是主菜</td><td>養神，日常也可以</td><td>主菜，要專門訓練</td></tr>
+<tr><td>它怕什麼？</td><td>怕變成<b>禪</b></td><td>怕分心、耗氣</td><td>怕只有定，沒有<b>慧</b></td></tr>
+</table>
+<div class="box rust" style="left:128px;top:625px;width:812px;height:260px"><h3>朱熹的警覺</h3><p>他年輕時學過禪，後來強調<b>「敬」勝過「靜」</b>。靜只在坐著的時候，敬在做事時也在。禪者喊「主人翁惺惺著」，他說：<b>字一樣，工夫不一樣。</b></p></div>
+<div class="box white" style="left:980px;top:625px;width:812px;height:260px"><h3>研究時要分開三件事</h3><p>一、<b>姿勢</b>（可能互相學）；二、<b>心的操作</b>（部分相同）；三、<b>解釋</b>（完全不同）。「三教同源」的說法常常只看到第一項。</p></div>
+<p class="src">「惺惺」一段見《朱子語類》卷 126。</p>
+<aside>三家都有人靜坐。看起來一樣，坐著，閉眼，不說話。但是心放在哪裡不同。儒家看喜怒哀樂還沒有發出來的那個時候，靜下來之後要去做事、去讀書。道家從氣開始，最後什麼都不放。佛教先把心放在一處，然後用這個穩定的心去觀察無常無我。朱熹年輕時學過禪，後來非常警覺，他說敬比靜重要。研究的時候請分開三件事，姿勢，心的操作，和解釋。很多人說三教同源，只看到第一件。</aside>
+</section>
+<section data-n="35" id="zuowang" lang="zh-Hant">
+<svg aria-label="《坐忘論》：道士的修心七步" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="330" width="224" height="104" rx="10" fill="#1F5F6B"/><text x="240.0" y="376.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">信敬</text><text x="240.0" y="414.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">先相信</text><rect x="368" y="312" width="224" height="104" rx="10" fill="#1F5F6B"/><text x="480.0" y="358.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">斷緣</text><text x="480.0" y="396.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">少應酬</text><rect x="608" y="294" width="224" height="104" rx="10" fill="#1F5F6B"/><text x="720.0" y="340.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">收心</text><text x="720.0" y="378.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">心收回來</text><rect x="848" y="276" width="224" height="104" rx="10" fill="#1F5F6B"/><text x="960.0" y="322.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">簡事</text><text x="960.0" y="360.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">生活簡單</text><rect x="1088" y="258" width="224" height="104" rx="10" fill="#1F5F6B"/><text x="1200.0" y="304.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">真觀</text><text x="1200.0" y="342.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看清得失</text><rect x="1328" y="240" width="224" height="104" rx="10" fill="#1F5F6B"/><text x="1440.0" y="286.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">泰定</text><text x="1440.0" y="324.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">心如死灰</text><rect x="1568" y="222" width="224" height="104" rx="10" fill="#12303A"/><text x="1680.0" y="268.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">得道</text><text x="1680.0" y="306.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">身心同道</text></svg>
+<p class="eye">四　怎麼修，怎麼知道？</p>
+<h2>《坐忘論》：道士的修心七步</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:465px;width:1664px">
+<tr><th style="width:34%">《坐忘論》</th><th style="width:34%">天台《小止觀》一系</th><th style="width:32%">怎麼看</th></tr>
+<tr><td>斷緣、簡事</td><td>二十五方便：息諸緣務、衣食具足</td><td><b>幾乎相同</b>的準備工作</td></tr>
+<tr><td>「息亂而不滅照，守靜而不著空」</td><td>止和觀要平衡，不沉也不浮</td><td><b>用詞帶佛教味</b></td></tr>
+<tr><td>得道：「身與道同」</td><td>看見空、假、中</td><td><b>不同</b>：道教要連身體一起轉化</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:745px;width:812px;height:140px"><h3>司馬承禎（647–735）</h3><p>上清派道士，住<b>天台山</b>。旁邊就是天台宗。</p></div>
+<div class="box white" style="left:980px;top:745px;width:812px;height:140px"><h3>這算抄襲嗎？</h3><p>比較像<b>借工具</b>：訓練心的步驟可以共用，目的地各自決定。</p></div>
+<p class="src">《坐忘論》作者與版本，學界有不同意見。「二十五方便」為天台止觀的準備工夫。</p>
+<aside>來看一個最好的實例。唐代道士司馬承禎寫的坐忘論，有七個步驟，信敬，斷緣，收心，簡事，真觀，泰定，得道。他住在天台山，旁邊就是天台宗。所以準備工作幾乎相同，減少應酬，生活簡單。用詞也帶著佛教味，息亂而不滅照，守靜而不著空。但是最後一步不同，得道的時候身和道同，連身體都要一起轉化。天台宗不會這樣說。這算抄襲嗎？我覺得比較像借工具。訓練心的步驟可以共用，目的地各自決定。</aside>
+</section>
+<section data-n="36" id="neidan" lang="zh-Hant">
+<p class="eye">四　怎麼修，怎麼知道？</p>
+<h2>「只修性，不修命」：內丹怎麼批評佛教</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:190px"><p class="q">「只修性，不修命，此是修行第一病。只修祖性不修丹，萬劫陰靈難入聖。」</p><p class="sm">題呂洞賓〈敲爻歌〉</p></div>
+<div class="box teal" style="left:128px;top:425px;width:812px;height:235px"><h3>道教的論證</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">性</b>心的本來面目，要靠悟</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">命</b>身體的精氣，要靠煉</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">所以</b>佛教只管前者，<b>只做了一半</b></p></div>
+<div class="box ochre" style="left:980px;top:425px;width:812px;height:235px"><h3>佛教可能的回答</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">一</b>身體是因緣合成的，<b>煉得再久還是會壞</b></p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">二</b>想留住身體，正是要放下的那個執著</p></div>
+<div class="box white" style="left:128px;top:680px;width:812px;height:205px"><h3>公平的補充</h3><p>同一首歌也罵只修命的人：<b>「壽同天地一愚夫」</b>。活得跟天地一樣久，還是一個笨蛋。內丹沒有說長壽就夠了。</p></div>
+<div class="box rust" style="left:980px;top:680px;width:812px;height:205px"><h3>真正的分歧點</h3><p><b>解脫需不需要身體參加？</b>這個問題佛教內部也有：密宗就說需要。所以不是佛道之爭，是「心」和「身」之爭。</p></div>
+<p class="src">〈敲爻歌〉託名呂洞賓，實際寫作年代不確定。</p>
+<aside>道教也批評佛教，最有名的一句是，只修性，不修命，此是修行第一病。性是心的本來面目，要靠悟。命是身體的精氣，要靠煉。佛教只管心，只做了一半。佛教可以回答，身體是因緣合成的，煉得再久還是會壞，想留住身體，正是要放下的那個執著。公平一點，同一首歌也罵只修命的人，活得跟天地一樣久，還是一個笨蛋。真正的分歧是，解脫需不需要身體參加？密宗說需要。所以這不只是佛道之爭。</aside>
+</section>
+<section data-n="37" id="four" lang="zh-Hant">
+<p class="eye">四　怎麼修，怎麼知道？</p>
+<h2>無善無惡：王陽明是不是禪？</h2>
+<div class="box rust" style="left:128px;top:215px;width:1664px;height:165px"><p class="q">「無善無惡是心之體，有善有惡是意之動，知善知惡是良知，為善去惡是格物。」</p><p class="sm">王陽明「四句教」，《傳習錄》卷下</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:400px;width:1664px">
+<tr><th style="width:24%"></th><th style="width:38%">《壇經》「不思善，不思惡」</th><th style="width:38%">王陽明「無善無惡」</th></tr>
+<tr><td>在哪一刻說的？</td><td>惠明追來搶衣，心裡很急的時候</td><td>晚年，學生為這四句吵起來的時候</td></tr>
+<tr><td>「無」掉什麼？</td><td>正在分別的念頭</td><td>不執著「我在做好事」的念頭</td></tr>
+<tr><td>接下來呢？</td><td>看見本來面目</td><td><b>還有三句：分辨善惡、為善去惡</b></td></tr>
+<tr><td>會不會變成不管善惡？</td><td>戒律在外面守著</td><td>良知在裡面守著</td></tr>
+</table>
+<div class="box white" style="left:128px;top:755px;width:812px;height:130px"><p><b>王陽明自己畫的線</b>：釋氏「盡絕事物」，不能治天下。</p></div>
+<div class="box white" style="left:980px;top:755px;width:812px;height:130px"><p><b>後人的擔心</b>：只留第一句，丟掉後三句，就真的變成禪了。</p></div>
+<p class="src">「釋氏卻要盡絕事物」「不可以治天下」，見《傳習錄》卷下。四句教的爭論稱為「天泉證道」。</p>
+<aside>王陽明的四句教，第一句就嚇人，無善無惡是心之體。這跟壇經的不思善不思惡，很像。所以從明代開始就有人說陽明是禪。請看後面三句，知善知惡是良知，為善去惡是格物，他沒有停在第一句。無掉的東西也不同，壇經要停下正在分別的念頭，陽明要放下我在做好事的那個得意。他自己畫過線，佛教斷絕事物，所以不能治天下。後人的擔心也有道理，只留第一句，丟掉後三句，就真的變成禪了。</aside>
+</section>
+<section data-n="38" id="lang" lang="zh-Hant">
+<svg aria-label="魚簍、手指、名分：語言靠得住嗎？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 330 H1720" stroke="#8FA6A6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="378" text-anchor="start" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">語言可以管好</text><text x="1720" y="378" text-anchor="end" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">語言到不了</text><rect x="205" y="205" width="330" height="100" rx="12" fill="#BF4E30"/><text x="370.0" y="249.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">荀子、孔子</text><text x="370.0" y="284.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">名要正，話要準</text><circle cx="370" cy="330" r="13" fill="#BF4E30" opacity="1"/><rect x="555" y="205" width="330" height="100" rx="12" fill="#EBB44A"/><text x="720.0" y="249.0" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">因明、唯識</text><text x="720.0" y="284.45" text-anchor="middle" font-size="25" font-weight="500" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">分清楚，但知道是假名</text><circle cx="720" cy="330" r="13" fill="#EBB44A" opacity="1"/><rect x="895" y="205" width="330" height="100" rx="12" fill="#1F5F6B"/><text x="1060.0" y="249.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">王弼、中觀</text><text x="1060.0" y="284.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">用完就放下</text><circle cx="1060" cy="330" r="13" fill="#1F5F6B" opacity="1"/><rect x="1335" y="205" width="330" height="100" rx="12" fill="#1F5F6B"/><text x="1500.0" y="249.0" text-anchor="middle" font-size="31" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">莊子、禪宗</text><text x="1500.0" y="284.45" text-anchor="middle" font-size="25" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">故意說怪話</text><circle cx="1500" cy="330" r="13" fill="#1F5F6B" opacity="1"/></svg>
+<p class="eye">四　怎麼修，怎麼知道？</p>
+<h2>魚簍、手指、名分：語言靠得住嗎？</h2>
+<div class="box rust t" style="left:128px;top:405px;width:528px;height:290px"><h3>儒家：名不正就會亂</h3><p>「君君、臣臣」：名字帶著<b>責任</b>。語言壞了，社會就壞了。但孔子也說過：<b>「天何言哉？」</b></p></div>
+<div class="box teal t" style="left:696px;top:405px;width:528px;height:290px"><h3>莊子：魚簍</h3><p class="q">「言者所以在意，得意而忘言。」</p><p class="sm">《莊子．外物》</p><p>抓到魚就忘了魚簍。語言是<b>工具</b>。</p></div>
+<div class="box ochre t" style="left:1264px;top:405px;width:528px;height:290px"><h3>佛教：手指</h3><p class="q">「如人以指指月……惑者視指而不視月。」</p><p class="sm">《大智度論》卷 9</p><p>看手指，就看不到月亮。</p></div>
+<div class="box white" style="left:128px;top:715px;width:812px;height:170px"><h3>魚簍和手指一樣嗎？</h3><p>魚抓得到，拿在手上。月亮<b>抓不到，只能自己看</b>。佛教的比喻多了一層。</p></div>
+<div class="box ochre" style="left:980px;top:715px;width:812px;height:170px"><h3>龍樹的獨門</h3><p>如果一切是空，<b>「一切是空」這句話也是空</b>。他說沒關係：假的話，也可以有真的用處。</p></div>
+<p class="src">龍樹對「空的話也是空」的回答，見《迴諍論》。</p>
+<aside>語言靠得住嗎？左邊是儒家，名要正，因為君君臣臣，名字帶著責任，語言壞了社會就壞了。中間是因明，要分清楚。再往右是王弼和中觀，用完就放下。最右邊是莊子和禪宗，故意說怪話。莊子的魚簍，抓到魚就忘了魚簍。佛教的手指，指著月亮，笨的人只看手指。這兩個比喻一樣嗎？魚抓得到，拿在手上。月亮抓不到，只能自己看。佛教的比喻多了一層，老師給不了你答案。</aside>
+</section>
+<section data-n="39" id="debate" lang="zh-Hant">
+<p class="eye">四　怎麼修，怎麼知道？</p>
+<h2>辯論能不能找到真理？</h2>
+<div class="box teal t" style="left:128px;top:215px;width:528px;height:330px"><h3>莊子：辯論沒有贏家</h3><p class="q">「既使我與若辯矣……」</p><p class="sm">《莊子．齊物論》</p><p>你贏了，你就對嗎？找裁判，他若同意你，就偏你；同意我，就偏我。<b>沒有人站在外面。</b></p></div>
+<div class="box rust t" style="left:696px;top:215px;width:528px;height:330px"><h3>孟子：我不得不辯</h3><p class="q">「予豈好辯哉？予不得已也。」</p><p class="sm">《孟子．滕文公下》</p><p>壞的說法會<b>害人</b>。辯論是責任，不是遊戲。真理的證據在<b>人心共同的反應</b>。</p></div>
+<div class="box ochre t" style="left:1264px;top:215px;width:528px;height:330px"><h3>因明：先說好規則</h3><p>雙方先<b>同意</b>某些事實，再用三支：主張、理由、例子。裁判是<b>規則</b>。</p><p>陳那、玄奘：可以分出輸贏。</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:565px;width:1664px">
+<tr><th style="width:12%"></th><th style="width:27%">莊子問因明</th><th style="width:30%">因明答莊子</th><th style="width:31%">莊子再問</th></tr>
+<tr><td>對話</td><td>規則是誰定的？</td><td>你我現在<b>都同意</b>的</td><td>都同意，就是對的嗎？</td></tr>
+<tr><td>追到底</td><td>定規則的人又由誰來判？</td><td>「共許」只能贏這一場</td><td>所以才需要<b>現量</b>：直接看見</td></tr>
+</table>
+<div class="box white" style="left:128px;top:775px;width:1664px;height:110px"><p>中觀站在中間：<b>不建立自己的主張，只指出你的主張自己打架。</b>它用因明的規則，得到莊子會喜歡的結果。</p></div>
+<p class="src">表中對話為本簡報假設。中觀是否「沒有主張」，清辨與月稱的意見不同。</p>
+<aside>莊子有一個著名的難題。我跟你辯論，你贏了，你就對嗎？找個裁判，他如果同意你，就偏你，同意我，就偏我。沒有人站在外面。孟子不同意，我哪裡喜歡辯論，我不得已，因為壞的說法會害人。印度的因明有另一個辦法，先說好規則，雙方先同意某些事實，裁判不是人，是規則。莊子可以再問，規則是誰定的？都同意就是對的嗎？中觀很巧妙，它不建立自己的主張，只指出你的主張自己打架。用因明的規則，得到莊子會喜歡的結果。</aside>
+</section>
+<section data-n="40" id="minus" lang="zh-Hant">
+<svg aria-label="加法與減法：修行是多一點，還是少一點？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="812" height="250" rx="16" fill="#EBF3F2"/><rect x="980" y="215" width="812" height="250" rx="16" fill="#EBF3F2"/><rect x="200" y="415" width="96" height="30" rx="6" fill="#BF4E30"/><rect x="1052" y="265" width="96" height="180" rx="6" fill="#1F5F6B"/><rect x="312" y="385" width="96" height="60" rx="6" fill="#BF4E30"/><rect x="1164" y="295" width="96" height="150" rx="6" fill="#1F5F6B"/><rect x="424" y="355" width="96" height="90" rx="6" fill="#BF4E30"/><rect x="1276" y="325" width="96" height="120" rx="6" fill="#1F5F6B"/><rect x="536" y="325" width="96" height="120" rx="6" fill="#BF4E30"/><rect x="1388" y="355" width="96" height="90" rx="6" fill="#1F5F6B"/><rect x="648" y="295" width="96" height="150" rx="6" fill="#BF4E30"/><rect x="1500" y="385" width="96" height="60" rx="6" fill="#1F5F6B"/><rect x="760" y="265" width="96" height="180" rx="6" fill="#BF4E30"/><rect x="1612" y="415" width="96" height="30" rx="6" fill="#1F5F6B"/><text x="330" y="262" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">每天多一點</text><text x="1620" y="262" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">每天少一點</text></svg>
+<p class="eye">四　怎麼修，怎麼知道？</p>
+<h2>加法與減法：修行是多一點，還是少一點？</h2>
+<div class="box rust" style="left:128px;top:485px;width:812px;height:190px"><h3>加法：荀子、朱熹、唯識</h3><p>讀書、守禮、聽聞、熏習。好習慣<b>一點一點堆起來</b>。危險：東西太多，忘了為什麼。</p></div>
+<div class="box teal" style="left:980px;top:485px;width:812px;height:190px"><h3>減法：老子、莊子、禪宗</h3><p>「為學日益，為道日損。」（《老子》48 章）危險：<b>還沒有的東西，怎麼減？</b></p></div>
+<div class="box ochre" style="left:128px;top:695px;width:1664px;height:190px"><h3>佛教其實兩個都用</h3><p>先加後減：聽經、思考、修習，是加；放下「我懂了」，是減。《金剛經》說法像木筏，<b>要先上船，才談得上下船</b>。只讀禪宗語錄就急著減，是跳過了前半段。</p></div>
+<aside>修行是加還是減？荀子和朱熹是加法，讀書，守禮，一點一點堆起來。唯識的聽聞熏習也是加法。老子是減法，為學日益，為道日損。禪宗也愛減法。加法的危險是東西太多，忘了為什麼。減法的危險是，還沒有的東西怎麼減？佛教其實兩個都用。先聽經、思考、修習，這是加。然後放下我懂了，這是減。金剛經說法像木筏，要先上船，才談得上下船。很多人只讀禪宗語錄，急著減，跳過了前半段。</aside>
+</section>
+<section data-n="41" id="sage" lang="zh-Hant">
+<svg aria-label="最後變成什麼人？聖人、神仙、佛" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><text x="392" y="310" text-anchor="middle" font-size="96" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">👑</text><text x="960" y="310" text-anchor="middle" font-size="96" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🏔️</text><text x="1528" y="310" text-anchor="middle" font-size="96" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🪷</text></svg>
+<p class="eye">四　怎麼修，怎麼知道？</p>
+<h2>最後變成什麼人？聖人、神仙、佛</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:345px;width:1664px">
+<tr><th style="width:17%"></th><th style="width:25%">儒家的聖人</th><th style="width:29%">道教的神仙、真人</th><th style="width:29%">佛</th></tr>
+<tr><td>像誰？</td><td>堯、舜、孔子</td><td>老君、莊子的神人、呂洞賓</td><td>釋迦牟尼</td></tr>
+<tr><td>超過常人的是？</td><td><b>德行</b></td><td>壽命、自由、<b>能力</b></td><td><b>智慧</b>與慈悲</td></tr>
+<tr><td>人人都可以？</td><td>「人皆可以為堯舜」</td><td>理論上可以，要有緣分和功夫</td><td>如來藏說可以；唯識說不一定</td></tr>
+<tr><td>完成以後？</td><td>留在人間，<b>做一輩子</b></td><td>升天，或逍遙人間</td><td>涅槃，或<b>不住涅槃</b>回來幫人</td></tr>
+<tr><td>會不會犯錯？</td><td>孔子承認自己會</td><td>傳說中會被貶下凡</td><td>煩惱斷盡，不會</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:760px;width:1664px;height:125px"><p>最明顯的差別在「完成以後」：<b>聖人沒有退休，神仙可以離開，佛可以離開卻選擇不離開。</b>大乘的菩薩，是佛教最靠近儒家的地方。</p></div>
+<p class="src">「神人」見《莊子．逍遙遊》。最後一句的因果判斷為本簡報的推測。</p>
+<aside>修到最後變成什麼人？儒家的聖人，超過常人的是德行。道教的神仙，超過常人的是壽命和自由。佛，超過常人的是智慧和慈悲。人人都可以嗎？儒家說可以，如來藏說可以，唯識說不一定。最明顯的差別在完成以後。聖人沒有退休，孔子做到老。神仙可以離開。佛可以離開，大乘卻說他選擇不離開。所以我認為，大乘的菩薩，是佛教最靠近儒家的地方，這也是大乘在中國特別受歡迎的原因之一。</aside>
+</section>
+<section data-n="42" id="why" lang="zh-Hant">
+<svg aria-label="回到井邊：同一隻手，三種理由" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><g transform="translate(960 250) scale(0.55)"><path d="M-130 0 V150 Q0 200 130 150 V0 Z" fill="#BF4E30"/><path d="M-130 38 Q0 86 130 38" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 6 V48" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-35 18 V60" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M35 18 V60" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M100 6 V48" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-130 80 Q0 128 130 80" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-70 55 V97" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M0 62 V104" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M70 55 V97" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-130 122 Q0 170 130 122" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 90 V132" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M-35 102 V144" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M35 102 V144" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><path d="M100 90 V132" stroke="#FFFFFF" stroke-width="4" opacity=".6"/><ellipse rx="130" ry="40" fill="#BF4E30"/><ellipse rx="130" ry="40" fill="#FFFFFF" opacity=".25"/><ellipse rx="104" ry="28" fill="#0A1C22"/></g><text x="960" y="235" text-anchor="middle" font-size="60" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🧒</text></svg>
+<p class="eye">五　該怎麼活？</p>
+<h2>回到井邊：同一隻手，三種理由</h2>
+<p class="pin b" style="left:128px;top:225px;width:680px;font-size:36px">孩子快掉下去了。三個人都伸手。</p>
+<p class="pin b" style="left:1120px;top:225px;width:680px;font-size:36px">問的不是「救不救」，是「為什麼」。</p>
+<div class="box rust" style="left:128px;top:370px;width:528px;height:345px"><h3>儒家</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">一</b>看到孩子，心會痛</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">二</b>這個痛不是為了名聲，也不是為了認識他父母</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">三</b>所以那是<b>人的本性</b></p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">四</b>違背本性，就不像人</p></div>
+<div class="box teal" style="left:696px;top:370px;width:528px;height:345px"><h3>莊子</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">一</b>孩子要掉下去</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">二</b>身體自己動了</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">三</b>想到「我在行善」，<b>已經慢一步</b></p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">四</b>最好大家<b>不必</b>互相救</p></div>
+<div class="box ochre" style="left:1264px;top:370px;width:528px;height:345px"><h3>佛教</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">一</b>痛就是痛，不必分「誰的」</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">二</b>「我」和「他」的界線是假名</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">三</b>所以痛就該拿掉，<b>不分是誰的</b></p></div>
+<div class="box white" style="left:128px;top:735px;width:812px;height:150px"><p><b>儒家的弱點</b>：「有這種感覺」推得出「應該這樣做」嗎？</p></div>
+<div class="box white" style="left:980px;top:735px;width:812px;height:150px"><p><b>佛教的弱點</b>：如果沒有「誰」，那麼<b>是誰</b>該去拿掉這個痛？</p></div>
+<p class="src">佛教論證改寫自寂天《入菩薩行論》第八品。莊子欄依「相忘於江湖」推論，原書沒有討論這個例子。</p>
+<aside>第五段，回到井邊。孩子快掉下去了，三個人都伸手。我們問的不是救不救，是為什麼。儒家說，看到孩子，心會痛，這個痛不是為了名聲，所以是人的本性，違背它就不像人。莊子說，身體自己動了，想到我在行善，已經慢一步，最好是大家不必互相救。佛教說，痛就是痛，沒有誰的比較重要，我和他的界線是假名，所以不分是誰的都該拿掉。儒家的弱點是，有這種感覺推得出應該嗎？佛教的弱點是，沒有誰，那誰該去做？</aside>
+</section>
+<section data-n="43" id="love" lang="zh-Hant">
+<svg aria-label="愛，可不可以有遠近？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="528" height="290" rx="16" fill="#EBF3F2"/><rect x="696" y="215" width="528" height="290" rx="16" fill="#EBF3F2"/><rect x="1264" y="215" width="528" height="290" rx="16" fill="#EBF3F2"/><circle cx="392" cy="360" r="130" fill="#BF4E30" opacity="0.18"/><circle cx="392" cy="360" r="98" fill="#BF4E30" opacity="0.35"/><circle cx="392" cy="360" r="66" fill="#BF4E30" opacity="0.55"/><circle cx="392" cy="360" r="36" fill="#BF4E30" opacity="1"/><text x="392" y="369" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">親人</text><text x="392" y="318" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">朋友</text><text x="392" y="287" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">人民</text><text x="392" y="255" text-anchor="middle" font-size="25" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">萬物</text><circle cx="750" cy="262" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1318" cy="262" r="20" fill="#EBB44A" opacity="1"/><circle cx="834" cy="262" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1402" cy="262" r="20" fill="#EBB44A" opacity="1"/><circle cx="918" cy="262" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1486" cy="262" r="20" fill="#EBB44A" opacity="1"/><circle cx="1002" cy="262" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1570" cy="262" r="20" fill="#EBB44A" opacity="1"/><circle cx="1086" cy="262" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1654" cy="262" r="20" fill="#EBB44A" opacity="1"/><circle cx="1170" cy="262" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1738" cy="262" r="20" fill="#EBB44A" opacity="1"/><circle cx="750" cy="327" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1318" cy="327" r="20" fill="#EBB44A" opacity="1"/><circle cx="834" cy="327" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1402" cy="327" r="20" fill="#EBB44A" opacity="1"/><circle cx="918" cy="327" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1486" cy="327" r="20" fill="#EBB44A" opacity="1"/><circle cx="1002" cy="327" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1570" cy="327" r="20" fill="#EBB44A" opacity="1"/><circle cx="1086" cy="327" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1654" cy="327" r="20" fill="#EBB44A" opacity="1"/><circle cx="1170" cy="327" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1738" cy="327" r="20" fill="#EBB44A" opacity="1"/><circle cx="750" cy="392" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1318" cy="392" r="20" fill="#EBB44A" opacity="1"/><circle cx="834" cy="392" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1402" cy="392" r="20" fill="#EBB44A" opacity="1"/><circle cx="918" cy="392" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1486" cy="392" r="20" fill="#EBB44A" opacity="1"/><circle cx="1002" cy="392" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1570" cy="392" r="20" fill="#EBB44A" opacity="1"/><circle cx="1086" cy="392" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1654" cy="392" r="20" fill="#EBB44A" opacity="1"/><circle cx="1170" cy="392" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1738" cy="392" r="20" fill="#EBB44A" opacity="1"/><circle cx="750" cy="457" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1318" cy="457" r="20" fill="#EBB44A" opacity="1"/><circle cx="834" cy="457" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1402" cy="457" r="20" fill="#EBB44A" opacity="1"/><circle cx="918" cy="457" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1486" cy="457" r="20" fill="#EBB44A" opacity="1"/><circle cx="1002" cy="457" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1570" cy="457" r="20" fill="#EBB44A" opacity="1"/><circle cx="1086" cy="457" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1654" cy="457" r="20" fill="#EBB44A" opacity="1"/><circle cx="1170" cy="457" r="20" fill="#1F5F6B" opacity="0.75"/><circle cx="1738" cy="457" r="20" fill="#EBB44A" opacity="1"/></svg>
+<p class="eye">五　該怎麼活？</p>
+<h2>愛，可不可以有遠近？</h2>
+<div class="box rust t" style="left:128px;top:520px;width:528px;height:290px"><h3>儒家：水波</h3><p class="q">「親親而仁民，仁民而愛物。」</p><p class="sm">《孟子．盡心上》</p><p>愛從近處開始，<b>越遠越淡</b>。</p></div>
+<div class="box teal t" style="left:696px;top:520px;width:528px;height:290px"><h3>老子：不偏心</h3><p class="q">「天地不仁，以萬物為芻狗。」</p><p class="sm">《老子》5 章</p><p>天地不特別愛誰，<b>也不特別害誰</b>。</p></div>
+<div class="box ochre t" style="left:1264px;top:520px;width:528px;height:290px"><h3>佛教：無緣慈</h3><p class="q">「一者眾生緣，二者法緣，三者無緣。」</p><p class="sm">《大智度論》卷 20 引《無盡意菩薩問》</p><p>最高的慈<b>不挑對象</b>。</p></div>
+<div class="box mist c tight" style="left:128px;top:825px;width:1664px;height:60px"><p>老子和佛教都「平等」：一個因為<b>不介入</b>，一個因為<b>全部介入</b>。</p></div>
+<p class="src">佛教也重視父母恩，並以「把眾生都看成母親」來推廣，見後面幾頁。</p>
+<aside>愛可以有遠近嗎？儒家說可以，而且應該，像丟石頭的水波，從親人開始，越遠越淡，但是推得出去。老子說，天地不仁，不特別愛誰，也不特別害誰。佛教說，慈有三種，最高的叫無緣慈，不挑對象。注意，無緣不是沒有緣分，是不靠任何對象當條件。老子和佛教都平等，但是一個因為不介入，一個因為全部介入。儒家會問佛教，你對所有人都一樣，那你的媽媽不會難過嗎？下一頁就是這個問題。</aside>
+</section>
+<section data-n="44" id="tiger" lang="zh-Hant">
+<svg aria-label="餵老虎，還是先養父母？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="528" height="190" rx="16" fill="#EBF3F2"/><text x="250" y="330" text-anchor="middle" font-size="120" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🐅</text><text x="440" y="330" text-anchor="middle" font-size="100" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🧘</text></svg>
+<p class="eye">五　該怎麼活？</p>
+<h2>餵老虎，還是先養父母？</h2>
+<div class="box rust" style="left:696px;top:215px;width:1096px;height:190px"><p class="q">「父母棄而不養，而遇虎之飢餓，則捨身以食之，此何義理耶！」</p><p class="sm">朱熹，《朱子語類》卷 126</p></div>
+<div class="box white" style="left:128px;top:425px;width:812px;height:235px"><h3>朱熹的論證</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">一</b>責任有<b>先後</b>：先親後疏</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">二</b>養虎不養親，是把先後弄反</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">三</b>弄反的愛，不是更大的愛，是<b>錯的愛</b></p></div>
+<div class="box ochre" style="left:980px;top:425px;width:812px;height:235px"><h3>佛教可以怎麼答？</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">一</b>捨身是菩薩的<b>極端範例</b>，不是給人的規定</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">二</b>戒經也要求供養父母</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">三</b>輪迴裡，老虎也<b>當過你的母親</b></p></div>
+<div class="box rust" style="left:128px;top:680px;width:812px;height:205px"><h3>儒家還可以追問</h3><p>如果每個眾生都當過我母親，那「母親」就<b>沒有特別的意思</b>了。用來推廣孝的理由，同時也拆掉了孝。</p></div>
+<div class="box white" style="left:980px;top:680px;width:812px;height:205px"><h3>我的判斷</h3><p>朱熹打中的是<b>順序</b>，不是<b>範圍</b>。大乘可以接受「從近處開始練習」，只是不接受<b>「近的比較值得」</b>。</p></div>
+<p class="src">捨身飼虎見《金光明經》等。「一切男子是我父，一切女人是我母」見《梵網經》。</p>
+<aside>薩埵太子看見母虎快餓死，把自己的身體給牠吃。朱熹罵得很兇，父母丟著不養，遇到老虎餓了卻捨身去餵，這是什麼道理？他的論證很清楚，責任有先後，弄反的愛不是更大的愛，是錯的愛。佛教可以回答，那是極端的範例，戒經也要人供養父母，而且老虎也當過你的母親。儒家還可以追問，每個眾生都當過我母親，那母親就沒有特別的意思了。我的判斷是，朱熹打中的是順序，不是範圍。</aside>
+</section>
+<section data-n="45" id="sheep" lang="zh-Hant">
+<svg aria-label="爸爸偷了羊：親情與誠實" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="528" height="180" rx="16" fill="#EBF3F2"/><text x="392" y="330" text-anchor="middle" font-size="120" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🐑</text></svg>
+<p class="eye">五　該怎麼活？</p>
+<h2>爸爸偷了羊：親情與誠實</h2>
+<div class="box rust" style="left:696px;top:215px;width:1096px;height:180px"><p class="q">「父為子隱，子為父隱，直在其中矣。」</p><p class="sm">《論語．子路》：爸爸偷了羊，兒子該不該去作證？</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:415px;width:1664px">
+<tr><th style="width:17%"></th><th style="width:26%">孔子</th><th style="width:29%">佛教的戒律</th><th style="width:28%">莊子可能會說</th></tr>
+<tr><td>兒子該怎麼做？</td><td>不去告發</td><td>不能說謊；可以<b>不說</b></td><td>把「直」當招牌，就已經不直了</td></tr>
+<tr><td>為什麼？</td><td>親情是正直的<b>來源</b></td><td>說謊會傷自己的心，也害別人</td><td>規矩越多，假的越多</td></tr>
+<tr><td>羊的主人呢？</td><td>沒有說！</td><td>偷盜有果報，應勸父親還</td><td>沒有說！</td></tr>
+<tr><td>更難的版本</td><td>父親<b>殺人</b>：舜背著他逃走</td><td>為救人可以破戒嗎？<b>大乘說可以</b></td><td>——</td></tr>
+</table>
+<div class="box white" style="left:128px;top:765px;width:1664px;height:120px"><p>儒家的「隱」是<b>不說</b>，不是<b>說假話</b>，所以和不妄語戒不一定衝突。真正的衝突是：<b>關係能不能改變是非？</b></p></div>
+<p class="src">舜的例子見《孟子．盡心上》。佛教與莊子兩欄為依原則推論，非原典直接回答此例。大乘的「開遮」有嚴格條件。</p>
+<aside>爸爸偷了羊，兒子該不該去作證？葉公說我們這裡的人會去作證。孔子說，我們那裡不一樣，父親替兒子隱，兒子替父親隱，正直就在裡面。佛教的戒律說不能說謊，但是可以不說。注意，隱是不說，不是說假話，所以跟不妄語戒不一定衝突。真正的衝突是，關係能不能改變是非？還有一件事，孔子和莊子都沒有提到羊的主人，佛教反而比較會提到，因為偷盜有果報。孟子有更難的版本，舜的父親殺了人，舜背著他逃走。</aside>
+</section>
+<section data-n="46" id="action" lang="zh-Hant">
+<p class="eye">五　該怎麼活？</p>
+<h2>無為、無住、該做就做</h2>
+<div class="box rust t" style="left:128px;top:215px;width:528px;height:300px"><h3>儒家：該做，就做</h3><p class="q">「非所以內交於孺子之父母也。」</p><p class="sm">《孟子．公孫丑上》</p><p>不為了好處，但心裡<b>有「應該」</b>。</p></div>
+<div class="box teal t" style="left:696px;top:215px;width:528px;height:300px"><h3>道家：順著，不勉強</h3><p class="q">「道常無為而無不為。」</p><p class="sm">《老子》37 章</p><p>不是不做，是<b>不硬做</b>。像庖丁切牛，找空隙走。</p></div>
+<div class="box ochre t" style="left:1264px;top:215px;width:528px;height:300px"><h3>佛教：做了，不抓住</h3><p class="q">「於法應無所住，行於布施。」</p><p class="sm">《金剛經》</p><p>給的人、收的人、東西，<b>三樣都不抓</b>。</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:535px;width:1664px">
+<tr><th style="width:31%">一個好行為裡</th><th style="width:23%">儒家</th><th style="width:23%">道家</th><th style="width:23%">佛教</th></tr>
+<tr><td>要不要有<b>目標</b>？</td><td>要：仁義</td><td>少一點比較好</td><td>要：度眾生</td></tr>
+<tr><td>要不要覺得<b>應該</b>？</td><td><b>要</b></td><td>不要，一想就假了</td><td>開始要，最後不要</td></tr>
+<tr><td>要不要覺得<b>是我在做</b>？</td><td>要，這是責任</td><td>忘了更好</td><td><b>不可以</b></td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:800px;width:1664px;height:85px"><p>無為和無住很像，差在<b>檢查哪裡</b>：無為檢查<b>「我有沒有用力過頭」</b>，無住檢查<b>「我有沒有抓住不放」</b>。</p></div>
+<aside>怎麼做一件好事？儒家說該做就做，不為了好處，但是心裡有應該。道家說無為，不是不做，是不硬做，像庖丁切牛，順著空隙走。佛教說無住，給的人，收的人，東西，三樣都不抓。無為和無住常常被當成一樣。差別在檢查哪裡。無為檢查我有沒有用力過頭，無住檢查我有沒有抓住不放。一個人可以很用力，但是不執著，菩薩就是這樣。也可以很放鬆，但是心裡很執著。</aside>
+</section>
+<section data-n="47" id="selfish" lang="zh-Hant">
+<p class="eye">五　該怎麼活？</p>
+<h2>「你們佛教徒很自私」</h2>
+<div class="box rust" style="left:128px;top:215px;width:812px;height:235px"><h3>程朱的指控</h3><p class="q">「佗本是個自私獨善。」</p><p class="sm">《二程遺書》卷 2</p><p>怕生死、想解脫，<b>說到底是為了自己</b>。</p></div>
+<div class="box rust" style="left:980px;top:215px;width:812px;height:235px"><h3>王陽明的指控（更狠）</h3><p>「佛怕父子累，卻逃了父子……」<b>說不執著，其實最執著</b>：如果真的放得下，何必逃？</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:470px;width:1664px">
+<tr><th style="width:43%">佛教的回答</th><th style="width:57%">打得中嗎？</th></tr>
+<tr><td>「沒有我，哪來自私？」</td><td><b>不夠。</b>理論上沒有我，動機上還是可能為自己。</td></tr>
+<tr><td>「大乘不求自己解脫」</td><td><b>有力</b>，但等於承認這個批評對某些修行人成立。</td></tr>
+<tr><td>「離開是為了訓練，像醫生去念醫學院」</td><td><b>有力。</b>但要證明真的會<b>回來</b>。</td></tr>
+<tr><td>「你們先親後疏，不也是一種自私？」</td><td><b>反擊有力。</b>宋儒要說明：偏愛家人為什麼不算私。</td></tr>
+</table>
+<div class="box white" style="left:128px;top:795px;width:1664px;height:90px"><p>這場爭論的核心：<b>自私是指「結果對我好」，還是指「以我為中心」？</b>兩邊常常各用一個意思。</p></div>
+<p class="src">朱熹對「自私」指控的分析，參考 Justin Tiwald 的論文（收於 Makeham 編, 2018）。</p>
+<aside>宋明儒者對佛教最重的批評，不是不孝，是自私。二程的語錄說佛只是自私獨善。王陽明更狠，佛教怕父子的累，就逃了父子，說不執著，其實最執著，如果真的放得下，何必逃？佛教怎麼答？說沒有我哪來自私，不夠，因為動機還是可能為自己。說大乘不求自己解脫，有力，但等於承認對某些人成立。說離開是為了訓練，有力，但要真的回來。反過來問，先親後疏不也是自私嗎？這個反擊也有力。核心是，自私到底是什麼意思。</aside>
+</section>
+<section data-n="48" id="chujia" lang="zh-Hant">
+<svg aria-label="出家：一場關於「孝」的辯論" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="chujia-BF4E30" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#BF4E30" stroke="none"/></marker><marker id="chujia-EBB44A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#EBB44A" stroke="none"/></marker></defs><rect x="690" y="205" width="540" height="76" rx="10" fill="#12303A"/><text x="960.0" y="255.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">該不該出家？</text><path d="M690 243 H534 V300" fill="none" stroke="#BF4E30" stroke-width="5" marker-end="url(#chujia-BF4E30)"/><path d="M1230 243 H1386 V300" fill="none" stroke="#EBB44A" stroke-width="5" marker-end="url(#chujia-EBB44A)"/></svg>
+<p class="eye">五　該怎麼活？</p>
+<h2>出家：一場關於「孝」的辯論</h2>
+<div class="box rust" style="left:128px;top:310px;width:812px;height:255px"><h3>反對：儒家</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">一</b>身體頭髮是父母給的，不能傷</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">二</b>沒有孩子，祖先就沒人祭</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">三</b>人人都出家，社會就沒了</p></div>
+<div class="box ochre" style="left:980px;top:310px;width:812px;height:255px"><h3>贊成：佛教</h3><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">一</b>泰伯剪髮紋身，孔子也稱讚他</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">二</b>讓父母<b>解脫</b>，是更大的孝</p><p class="arg" style="padding-left:100px;text-indent:-100px"><b style="width:100px">三</b>不是人人都要出家</p></div>
+<div class="box teal" style="left:128px;top:585px;width:812px;height:175px"><h3>道教站在哪裡？</h3><p>天師道的道士<b>可以結婚</b>；全真道<b>出家</b>，學了佛教的制度。道教兩種都有。</p></div>
+<div class="box white" style="left:980px;top:585px;width:812px;height:175px"><h3>第三點最有趣</h3><p>「如果人人都這樣做」，是一個<b>普遍化測試</b>。但它也會反對「人人當醫生」。</p></div>
+<div class="box deepb" style="left:128px;top:780px;width:1664px;height:105px"><p>真正的分歧：孝是<b>「照父母的意思」</b>，還是<b>「為父母的好」</b>？而誰有資格說什麼是「好」？</p></div>
+<p class="src">泰伯的例子見《理惑論》。歷史經過見〈佛教中國化（簡報／進階）〉。</p>
+<aside>出家的爭論，歷史我們在佛教中國化那份講過，這裡看論證。反對的理由，身體頭髮是父母給的，沒有孩子祖先就沒人祭，人人都出家社會就沒了。佛教逐一回答。泰伯剪頭髮，孔子也稱讚他。讓父母解脫是更大的孝。第三，不是人人都要出家。第三點最有趣，它是一個普遍化測試，如果人人都這樣做會怎樣。但是這個測試也會反對人人當醫生。真正的分歧是，孝是照父母的意思，還是為父母的好？誰有資格說什麼是好？</aside>
+</section>
+<section data-n="49" id="mourn" lang="zh-Hant">
+<svg aria-label="怎麼送別？守喪、唱歌、念經" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><text x="392" y="300" text-anchor="middle" font-size="96" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🕯️</text><text x="960" y="300" text-anchor="middle" font-size="96" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🥁</text><text x="1528" y="300" text-anchor="middle" font-size="96" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🔥</text></svg>
+<p class="eye">五　該怎麼活？</p>
+<h2>怎麼送別？守喪、唱歌、念經</h2>
+<div class="box rust t" style="left:128px;top:335px;width:528px;height:345px"><h3>儒家：守三年</h3><p class="q">「子生三年，然後免於父母之懷。」</p><p class="sm">《論語．陽貨》</p><p>小時候抱你三年，現在還他三年。<b>悲傷需要形式</b>，不然會太多或太少。</p></div>
+<div class="box teal t" style="left:696px;top:335px;width:528px;height:345px"><h3>莊子：敲盆唱歌</h3><p>不是不愛太太。他先哭，後來想到：<b>她只是回到大房間裡睡著了。</b></p><p>後來的道教卻發展出盛大的<b>度亡科儀</b>。</p></div>
+<div class="box ochre t" style="left:1264px;top:335px;width:528px;height:345px"><h3>佛教：念經送行</h3><p>人死不是結束，還<b>可以幫他</b>：誦經、布施、迴向。僧人火葬，提醒大家無常。</p><p>四十九天，剛好填進儒家的喪期。</p></div>
+<div class="box white" style="left:128px;top:700px;width:812px;height:185px"><h3>形式怎麼合在一起？</h3><p>一場臺灣的喪禮：<b>孝服</b>是儒家，<b>做七</b>是佛教，<b>科儀</b>常是道教。理論上矛盾，實際上分工。</p></div>
+<div class="box rust" style="left:980px;top:700px;width:812px;height:185px"><h3>哲學問題</h3><p>喪禮是為了<b>死人</b>，還是為了<b>活人</b>？荀子說為活人。佛教說兩個都是。莊子說：都不必。</p></div>
+<p class="src">莊子「偃然寢於巨室」見〈至樂〉。做七與儒家喪期結合，見《佛祖統紀》。各地喪俗不同。</p>
+<aside>怎麼送別死去的人？儒家守喪三年，孔子的理由很簡單，小時候父母抱你三年，現在還他三年。悲傷需要形式。莊子敲盆唱歌，不是不愛太太，他先哭，後來想到她只是回到大房間裡睡著了。佛教說，人死不是結束，還可以幫他，誦經、布施、迴向。今天一場臺灣的喪禮，孝服是儒家，做七是佛教，科儀常常是道教。理論上互相矛盾，實際上分工合作。哲學的問題是，喪禮是為了死人，還是為了活人？</aside>
+</section>
+<section data-n="50" id="rule" lang="zh-Hant">
+<p class="eye">五　該怎麼活？</p>
+<h2>國家：父母、影子，還是推選出來的？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:19%"></th><th style="width:23%">儒家</th><th style="width:27%">道家／道教</th><th style="width:31%">佛教</th></tr>
+<tr><td>為什麼要有國家？</td><td>教人成為好人</td><td>老子：<b>管得越少越好</b></td><td>《長阿含》：大家推選一個人來管</td></tr>
+<tr><td>好的統治者像？</td><td>父母</td><td><b>大家只知道有他</b></td><td>轉輪王：用正法，不用武力</td></tr>
+<tr><td>修行人和國家？</td><td>應該出來做官</td><td>躲開；或當國師</td><td>「方外之賓」，但會互相幫忙</td></tr>
+<tr><td>對壞國王？</td><td>孟子：可以換掉</td><td>自己會垮</td><td>有果報；忍耐，或離開</td></tr>
+<tr><td>弱點</td><td>好人不一定會治國</td><td>怎麼處理壞人？</td><td>缺少一套<b>制度理論</b></td></tr>
+</table>
+<div class="box rust" style="left:128px;top:625px;width:812px;height:260px"><h3>王陽明的批評</h3><p>佛教「不可以治天下」。這句話<b>大致對</b>，但佛教可以反問：<b>一套思想一定要能治天下，才算好嗎？</b>醫院不能治國，還是需要醫院。</p></div>
+<div class="box ochre" style="left:980px;top:625px;width:812px;height:260px"><h3>宋孝宗的分工</h3><p class="q">「以佛修心，以道養生，以儒治世。」</p><p class="sm">《佛祖統紀》引</p><p>很好記，也很政治：<b>誰在分工？皇帝。</b>三家都不會承認自己只管三分之一。</p></div>
+<p class="src">推選國王的故事見《長阿含．小緣經》。「太上，下知有之」見《老子》17 章。</p>
+<aside>國家是什麼？儒家說，統治者像父母，要教人成為好人。老子說管得越少越好，最好的統治者，大家只知道有他這個人。佛教的長阿含經有一個很特別的故事，因為有人偷東西，大家就推選一個人來管，這有點像社會契約。王陽明說佛教不可以治天下，大致對，佛教缺少一套制度理論。但是可以反問，一套思想一定要能治天下才算好嗎？醫院不能治國，還是需要醫院。宋孝宗的分工很好記，但是別忘了，誰在分工？皇帝。</aside>
+</section>
+<section data-n="51" id="justice" lang="zh-Hant">
+<p class="eye">五　該怎麼活？</p>
+<h2>好人為什麼受苦？五個答案和五種代價</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:190px"><p class="q">「儻所謂天道，是邪？非邪？」</p><p class="sm">司馬遷，《史記．伯夷列傳》：好人伯夷餓死，盜蹠卻長壽。老天到底公不公平？</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:425px;width:1664px">
+<tr><th style="width:16%">誰來回答</th><th style="width:48%">怎麼說</th><th style="width:36%">代價</th></tr>
+<tr><td><b>孔孟</b></td><td>好壞和運氣是兩回事。<b>不要為了好報才做好人</b></td><td>承認世界不公平</td></tr>
+<tr><td><b>《太平經》</b></td><td>祖先欠的債，後代在還（<b>承負</b>）</td><td>無辜的人替別人受罰</td></tr>
+<tr><td><b>佛教</b></td><td>自己前世的因，這世或以後才熟（<b>三報</b>）</td><td>看不見，也查不到；可能怪受害者</td></tr>
+<tr><td><b>郭象</b></td><td>遇到就是遇到，沒有原因，<b>也沒有錯</b></td><td>安慰不了人</td></tr>
+<tr><td><b>現代人</b></td><td>壞事會發生。能修的修，能幫的幫</td><td>沒有人保證最後會公平</td></tr>
+</table>
+<div class="box mist c" style="left:128px;top:810px;width:1664px;height:75px"><p><b>解釋得越完整，越容易傷到受苦的人。</b>　同意嗎？</p></div>
+<p class="src">慧遠〈三報論〉收於《弘明集》卷 5；郭象說為《莊子注》論「命」「遇」的大意。</p>
+<aside>司馬遷寫伯夷列傳，寫到一半停下來問，好人伯夷餓死了，壞人盜蹠長命百歲，所謂的天道，到底是對，還是不對？這是中國史書裡最動人的一個問題。孔孟回答，好壞和運氣是兩回事。太平經說，是祖先欠的債。佛教說，是自己前世的因，慧遠寫了三報論來解釋。郭象說，遇到就是遇到。每個答案都有代價。我留一句話給大家討論，解釋得越完整，越容易傷到受苦的人。你同意嗎？</aside>
+</section>
+<section data-n="52" id="chengfu" lang="zh-Hant">
+<svg aria-label="承負與業：誰來還債？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="chengfu-1E2B30" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B30" stroke="none"/></marker></defs><rect x="128" y="215" width="812" height="280" rx="16" fill="#EBF3F2"/><rect x="980" y="215" width="812" height="280" rx="16" fill="#EBF3F2"/><rect x="175" y="248" width="150" height="64" rx="32" fill="#1F5F6B"/><text x="250.0" y="290.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">祖父</text><path d="M328 286 L378 324" fill="none" stroke="#1E2B30" stroke-width="5" marker-end="url(#chengfu-1E2B30)"/><rect x="375" y="328" width="150" height="64" rx="32" fill="#1F5F6B"/><text x="450.0" y="370.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">父親</text><path d="M528 366 L578 404" fill="none" stroke="#1E2B30" stroke-width="5" marker-end="url(#chengfu-1E2B30)"/><rect x="575" y="408" width="150" height="64" rx="32" fill="#1F5F6B"/><text x="650.0" y="450.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我</text><text x="730" y="290" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一家人，往下傳</text><text x="1386" y="480" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">同一條相續，自己接自己</text><rect x="1060" y="315" width="170" height="68" rx="34" fill="#EBB44A"/><text x="1145.0" y="359.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">前世</text><path d="M1236 349 H1290" fill="none" stroke="#1E2B30" stroke-width="5" marker-end="url(#chengfu-1E2B30)"/><rect x="1300" y="315" width="170" height="68" rx="34" fill="#EBB44A"/><text x="1385.0" y="359.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">今生</text><path d="M1476 349 H1530" fill="none" stroke="#1E2B30" stroke-width="5" marker-end="url(#chengfu-1E2B30)"/><rect x="1540" y="315" width="170" height="68" rx="34" fill="#EBB44A"/><text x="1625.0" y="359.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">來世</text></svg>
+<p class="eye">五　該怎麼活？</p>
+<h2>承負與業：誰來還債？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:510px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:41%">道教的承負</th><th style="width:39%">佛教的業</th></tr>
+<tr><td>誰做，誰受？</td><td>祖先做，<b>後代受</b>；也包括社會、君王</td><td>自己做，<b>自己受</b></td></tr>
+<tr><td>單位是什麼？</td><td><b>家族</b></td><td><b>個人的相續</b>（沒有不變的「我」）</td></tr>
+<tr><td>怎麼解除？</td><td>懺悔、行善、守道誡</td><td>修行、懺悔、斷煩惱</td></tr>
+<tr><td>今天像什麼？</td><td>氣候、國債、家族創傷</td><td>習慣、性格、成癮</td></tr>
+</table>
+<div class="box mist c tight" style="left:128px;top:835px;width:1664px;height:58px"><p>後來中國人<b>兩個都信</b>：「祖上積德」與「前世欠你」，常常出自同一張嘴。</p></div>
+<p class="src">承負的定義見《太平經合校》「解師策書訣」。現代的類比為本簡報所加。</p>
+<aside>承負是太平經的想法，祖先做錯一點點，自己不知道，累積起來，讓後代無辜受罰。所以做好事的人得到壞結果，是在承擔祖先的過錯。佛教的業是自己做自己受。單位不同，一個是家族，一個是個人的相續。很多人覺得承負落伍，我倒覺得今天很有用。氣候變遷，國債，家族創傷，都是上一代做，下一代受。業比較像習慣、性格、成癮。中國人後來兩個都信，祖上積德，前世欠你，常常是同一個人說的。</aside>
+</section>
+<section data-n="53" id="animals" lang="zh-Hant">
+<svg aria-label="動物：不忍、齊物、不殺" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><text x="392" y="310" text-anchor="middle" font-size="100" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🐂</text><text x="960" y="310" text-anchor="middle" font-size="100" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🐟</text><text x="1528" y="310" text-anchor="middle" font-size="100" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🐘</text></svg>
+<p class="eye">五　該怎麼活？</p>
+<h2>動物：不忍、齊物、不殺</h2>
+<div class="box rust t" style="left:128px;top:340px;width:528px;height:325px"><h3>儒家：不忍，但還是吃</h3><p class="q">「見其生，不忍見其死……是以君子遠庖廚也。」</p><p class="sm">《孟子．梁惠王上》</p><p>保護的是<b>我的不忍之心</b>。心硬了，對人也會硬。</p></div>
+<div class="box teal t" style="left:696px;top:340px;width:528px;height:325px"><h3>道家：魚自己快樂</h3><p class="q">「以道觀之，物無貴賤。」</p><p class="sm">《莊子．秋水》</p><p>人不比牛馬高貴。但也<b>沒有說不能吃</b>。後來的道教有戒殺與齋戒。</p></div>
+<div class="box ochre t" style="left:1264px;top:340px;width:528px;height:325px"><h3>佛教：牠也怕痛</h3><p>會苦、會怕，就在<b>慈悲的範圍</b>裡。所以第一條戒就是不殺生。漢傳佛教進一步<b>吃素</b>。</p></div>
+<div class="box white" style="left:128px;top:685px;width:812px;height:200px"><h3>孟子的羊和牛</h3><p>齊宣王看見牛發抖，就換成羊。孟子說這是仁術。<b>但羊也會發抖，只是你沒看見。</b></p></div>
+<div class="box rust" style="left:980px;top:685px;width:812px;height:200px"><h3>王陽明擴大了範圍</h3><p>看見鳥獸哀鳴、草木折斷、<b>瓦石毀壞</b>，心都會動。因為本來是<b>一體</b>。但他仍有先後厚薄。</p></div>
+<p class="src">王陽明語見〈大學問〉。「第一條戒」指五戒之首。</p>
+<aside>動物呢？儒家不忍，但還是吃，所以君子離廚房遠一點。保護的是我的不忍之心，心硬了對人也會硬。莊子說從道來看，物沒有貴賤，但是也沒說不能吃。佛教最直接，會苦會怕就在慈悲的範圍裡，第一條戒就是不殺生。齊宣王看見牛發抖，就說換成羊吧。孟子說這是仁術。可是羊也會發抖，只是你沒看見。王陽明把範圍擴大到瓦石，因為本來是一體，但他還是有先後厚薄。</aside>
+</section>
+<section data-n="54" id="misread" lang="zh-Hant">
+<p class="eye">六　互相看，往前走</p>
+<h2>互相誤讀，讀出了新東西</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:16%">誰誤讀誰</th><th style="width:40%">誤讀成</th><th style="width:44%">其實是</th></tr>
+<tr><td>儒 → 佛</td><td>空就是什麼都沒有</td><td>沒有固定不變的本質</td></tr>
+<tr><td>儒 → 道</td><td>無為就是不做事</td><td>不勉強、不硬做</td></tr>
+<tr><td>佛 → 道</td><td>自然就是沒有原因</td><td>沒有外在的主宰在指揮</td></tr>
+<tr><td>佛 → 儒</td><td>儒家只管這一世，是初級班</td><td>在日常裡就有<b>天道</b>，不必出世</td></tr>
+<tr><td>道 → 佛</td><td>佛是老子變的（化胡說）</td><td>來自印度的獨立傳統</td></tr>
+<tr><td>佛 → 佛</td><td>真心是本來清淨的「我」</td><td>早期佛教正是要避免這種說法</td></tr>
+</table>
+<div class="box white" style="left:128px;top:690px;width:812px;height:195px"><h3>誤讀不只是錯誤</h3><p>宋儒把空讀成虛無，<b>才會努力建立「實理」</b>。沒有這個誤讀，可能就沒有理學。</p></div>
+<div class="box deepb" style="left:980px;top:690px;width:812px;height:195px"><h3>寫論文時</h3><p>分開兩個問題：他<b>讀對了嗎</b>？他用這個誤讀<b>做出了什麼</b>？</p></div>
+<p class="src">「沒有這個誤讀，可能就沒有理學」是反事實推測，不是歷史結論。</p>
+<aside>最後一段。先看互相誤讀。儒家把空讀成什麼都沒有，把無為讀成不做事。佛教把自然讀成沒有原因，把儒家看成初級班。道教說佛是老子變的。最後一列是佛教誤讀自己。但是誤讀不只是錯誤。宋儒把空讀成虛無，才會努力建立實理。沒有這個誤讀，可能就沒有理學。所以寫論文的時候，請分開兩個問題，他讀對了嗎？他用這個誤讀做出了什麼？第二個問題常常更有趣。</aside>
+</section>
+<section data-n="55" id="zhuxi" lang="zh-Hant">
+<p class="eye">六　互相看，往前走</p>
+<h2>替朱熹的佛教批評打分數</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:42%">朱熹說</th><th style="width:14%">對嗎？</th><th style="width:44%">理由</th></tr>
+<tr><td>老子的無和佛教的空<b>不一樣</b></td><td>✅ 對</td><td>一個分兩截，一個有無一起說</td></tr>
+<tr><td>佛教的空是「全無」</td><td>❌ 錯</td><td>中觀明說：空才能讓一切成立</td></tr>
+<tr><td>佛教「作用是性」，拿刀殺人也是性嗎？</td><td>⚠️ 一半</td><td>打中<b>洪州禪</b>的某些說法，打不中唯識、天台</td></tr>
+<tr><td>佛經多半是中國文人抄老子列子寫的</td><td>❌ 大致錯</td><td>有梵文、巴利文、藏文本；但<b>偽經確實有</b></td></tr>
+<tr><td>佛教不講「理」，所以做事沒有標準</td><td>⚠️ 一半</td><td>有戒律、有因果；但確實不從空推出規範</td></tr>
+<tr><td>禪病：只守住一點光明，不去讀書窮理</td><td>✅ 有力</td><td>很多禪師自己也這樣批評</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:705px;width:1664px;height:180px"><h3>評語：很好的觀察者，很差的翻譯者</h3><p>他看得出<b>結構</b>（分兩截、少了規範），卻用自己的字典解釋<b>內容</b>（空＝沒有）。他讀的多是禪宗語錄，不是中觀論書。<b>批評的對象，是他見過的佛教。</b></p></div>
+<p class="src">各條見《朱子語類》卷 126。評分是本簡報的判斷，歡迎反駁。</p>
+<aside>來打分數。朱熹說老子的無和佛教的空不一樣，對。說佛教的空是全無，錯。說作用是性有問題，拿刀殺人也是性嗎，這打中洪州禪的某些說法，打不中唯識。說佛經是中國文人抄老子列子寫的，大致錯，可是偽經確實有。說佛教做事沒有標準，一半，有戒律，但是確實不從空推出規範。說禪病，很有力，禪師自己也這樣講。評語是，很好的觀察者，很差的翻譯者。他批評的對象，是他見過的佛教。</aside>
+</section>
+<section data-n="56" id="unity" lang="zh-Hant">
+<svg aria-label="「三教合一」其實有四種" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="386" height="270" rx="16" fill="#EBF3F2"/><text x="321" y="262" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一、分工</text><text x="321" y="465" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">各管一塊</text><text x="213" y="385" text-anchor="middle" font-size="72" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🧠</text><text x="321" y="385" text-anchor="middle" font-size="72" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🫀</text><text x="429" y="385" text-anchor="middle" font-size="72" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🏛️</text><rect x="554" y="215" width="386" height="270" rx="16" fill="#EBF3F2"/><text x="747" y="262" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二、分級</text><text x="747" y="465" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一級比一級高</text><rect x="980" y="215" width="386" height="270" rx="16" fill="#EBF3F2"/><text x="1173" y="262" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三、同源</text><text x="1173" y="465" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">本來是一家</text><rect x="1406" y="215" width="386" height="270" rx="16" fill="#EBF3F2"/><text x="1599" y="262" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">四、工具箱</text><text x="1599" y="465" text-anchor="middle" font-size="27" font-weight="500" fill="#56686C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">需要什麼拿什麼</text><text x="1491" y="385" text-anchor="middle" font-size="72" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">📿</text><text x="1599" y="385" text-anchor="middle" font-size="72" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">☯️</text><text x="1707" y="385" text-anchor="middle" font-size="72" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">📜</text><rect x="687" y="280" width="120" height="46" rx="10" fill="#EBB44A"/><text x="747.0" y="313.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B30" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛</text><rect x="642" y="330" width="210" height="46" rx="10" fill="#1F5F6B"/><text x="747.0" y="363.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">道</text><rect x="597" y="380" width="300" height="46" rx="10" fill="#BF4E30"/><text x="747.0" y="413.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">儒</text><circle cx="1173" cy="410" r="20" fill="#12303A" opacity="1"/><path d="M1173 410 L1060 320" stroke="#BF4E30" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1173 410 L1173 320" stroke="#1F5F6B" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1173 410 L1286 320" stroke="#EBB44A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1060" cy="312" r="34" fill="#BF4E30" opacity="1"/><circle cx="1173" cy="312" r="34" fill="#1F5F6B" opacity="1"/><circle cx="1286" cy="312" r="34" fill="#EBB44A" opacity="1"/></svg>
+<p class="eye">六　互相看，往前走</p>
+<h2>「三教合一」其實有四種</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:505px;width:1664px">
+<tr><th style="width:8%">代表</th><th style="width:23%">宋孝宗、契嵩</th><th style="width:23%">宗密、張伯端</th><th style="width:23%">王重陽、林兆恩</th><th style="width:23%">一般人、民間信仰</th></tr>
+<tr><td>優點</td><td>大家都有位子</td><td>說得出為什麼不同</td><td>少吵架</td><td>好用</td></tr>
+<tr><td>問題</td><td>誰來分工？</td><td>自己永遠是<b>第一名</b></td><td>把<b>不同</b>說不見了</td><td>沒有人在乎矛盾</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:735px;width:1664px;height:150px"><p class="q">「儒門釋戶道相通，三教從來一祖風。悟徹便令知出入，曉明應許覺寬洪。」</p><p class="sm">王重陽〈孫公問三教〉。後兩句常被漏掉：想通了，就會<b>知道有出入</b>，也就能寬大。</p></div>
+<p class="src">詩收於《重陽全真集》。四種分法為本簡報整理。</p>
+<aside>大家常說三教合一，其實至少有四種。第一種，分工，各管一塊，問題是誰來分。第二種，分級，宗密把佛教放最高，張伯端把內丹放最高，說得出為什麼不同，可是自己永遠是第一名。第三種，同源，少吵架，可是把不同說不見了。第四種，工具箱，需要什麼拿什麼，好用，但沒有人在乎矛盾。王重陽常被當成同源派，三教從來一祖風。可是後面還有兩句，想通了就會知道有出入，也就能寬大。這比口號深多了。</aside>
+</section>
+<section data-n="57" id="mou" lang="zh-Hant">
+<p class="eye">六　互相看，往前走</p>
+<h2>現代的裁判：牟宗三、唐君毅、印順</h2>
+<div class="box rust t" style="left:128px;top:215px;width:528px;height:240px"><h3>儒家</h3><p>道德心真的能<b>創造</b>出價值與行動。</p><p>牟氏稱「縱貫縱講」。</p></div>
+<div class="box teal t" style="left:696px;top:215px;width:528px;height:240px"><h3>道家</h3><p>不創造，只是<b>讓開</b>，東西自己長好。</p><p>「縱貫橫講」。</p></div>
+<div class="box ochre t" style="left:1264px;top:215px;width:528px;height:240px"><h3>佛教</h3><p>不創造，但一念心裡<b>保住一切法</b>，一個也不丟。</p><p>「縱貫橫講」；天台是<b>圓教</b>。</p></div>
+<div class="box white" style="left:128px;top:475px;width:812px;height:200px"><h3>牟宗三（1909–1995）的貢獻</h3><p>他認真讀完天台、華嚴、唯識，寫成《佛性與般若》。<b>很少有儒家學者把佛教讀得這麼細。</b></p></div>
+<div class="box white" style="left:980px;top:475px;width:812px;height:200px"><h3>被批評的地方</h3><p>用<b>「存有論」</b>問佛教，佛教可能根本不想回答。而最後，<b>儒家還是站在最圓滿的位置</b>。</p></div>
+<div class="box rust" style="left:128px;top:695px;width:812px;height:190px"><h3>唐君毅：心靈九境</h3><p>佛教「我法二空」是第八境，儒家「天德流行」是第九境。<b>也是分級</b>，但非常尊重。</p></div>
+<div class="box ochre" style="left:980px;top:695px;width:812px;height:190px"><h3>印順的反方向</h3><p>批評中國佛教太靠近<b>「真常唯心」</b>。新儒家最欣賞的部分，正是他最擔心的部分。</p></div>
+<p class="src">牟氏「縱貫縱講／橫講」見《現象與物自身》《中國哲學十九講》；唐氏見《生命存在與心靈境界》。</p>
+<aside>到了二十世紀，新的裁判上場。牟宗三認真讀完天台、華嚴、唯識，寫了佛性與般若。他說儒家的心能創造，道家不創造只是讓開，佛教不創造，但在一念心裡保住一切法。他認為天台是圓教。被批評的地方，一是用存有論問佛教，佛教可能不想回答，二是最後儒家還是第一名。唐君毅也是，佛教第八境，儒家第九境。有趣的是印順，他批評中國佛教太靠近真常唯心。新儒家最欣賞的部分，正是他最擔心的部分。</aside>
+</section>
+<section data-n="58" id="matrix" lang="zh-Hant">
+<p class="eye">六　互相看，往前走</p>
+<h2>一張總表</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:205px;width:1664px">
+<tr><th style="width:19%"></th><th style="width:26%">儒家</th><th style="width:28%">道家／道教</th><th style="width:27%">佛教</th></tr>
+<tr><td>一、擔心什麼</td><td>關係亂了</td><td>離開本來的樣子、早死</td><td>一直抓，一直苦</td></tr>
+<tr><td>二、世界</td><td>真的，而且一直在生</td><td>真的，自己變化</td><td>因緣生，沒有自性</td></tr>
+<tr><td>三、我</td><td>關係裡的角色</td><td>鏡子；或精氣神</td><td>五蘊相續，沒有主人</td></tr>
+<tr><td>四、方法</td><td>學習、守禮、擴充</td><td>放下；或煉養</td><td>戒、定、慧</td></tr>
+<tr><td>五、愛</td><td>從近到遠</td><td>不偏心，不干涉</td><td>不挑對象</td></tr>
+<tr><td>六、死</td><td>做完就休息</td><td>化掉；或不死</td><td>斷掉一再重來</td></tr>
+<tr><td>七、完成</td><td>聖人，留在人間</td><td>真人、神仙</td><td>佛、菩薩</td></tr>
+<tr><td>八、最強的一點</td><td>說清楚<b>責任</b></td><td>看穿<b>勉強與虛偽</b></td><td>分析<b>執著怎麼發生</b></td></tr>
+<tr><td>九、最弱的一點</td><td>容易變成<b>壓迫</b></td><td>壞人來了<b>怎麼辦</b></td><td>社會制度<b>說得少</b></td></tr>
+</table>
+<p class="src">總表為濃縮，每一格都有例外；請搭配第 7 頁「三家都不是一個人」一起看。</p>
+<aside>這是全場的總表，前面說的都在這裡。橫著看，是三家的差別。直著看，是一家自己怎麼連起來。請注意直的方向。儒家擔心關係亂，所以我是關係裡的角色，所以方法是學禮，所以愛從近到遠，所以完成以後留在人間，前後一貫。佛教也是這樣，擔心一直抓，所以分析我，所以戒定慧。最後兩列是我的評價，最強和最弱。你可以不同意，但請說出是哪一家的哪一層。</aside>
+</section>
+<section data-n="59" id="research" lang="zh-Hant">
+<p class="eye">六　互相看，往前走</p>
+<h2>六個還可以研究的題目</h2>
+<div class="box ochre" style="left:128px;top:215px;width:528px;height:225px"><h3>郭象與龍樹</h3><p>「自生」在兩人書裡是同一個概念嗎？支遁、僧肇怎麼處理？</p></div>
+<div class="box rust" style="left:696px;top:215px;width:528px;height:225px"><h3>荀子與唯識</h3><p>都說要靠外來教導改造人。這算「教育哲學」的共同模型嗎？</p></div>
+<div class="box teal" style="left:1264px;top:215px;width:528px;height:225px"><h3>重玄與中觀</h3><p>成玄英「非有非無」用了四句。只是借詞，還是真的論證？</p></div>
+<div class="box teal" style="left:128px;top:460px;width:528px;height:225px"><h3>承負與共業</h3><p>集體的債怎麼算？能談氣候正義嗎？</p></div>
+<div class="box rust" style="left:696px;top:460px;width:528px;height:225px"><h3>「自私」的概念史</h3><p>從二程到王陽明，這個指控的意思變了幾次？</p></div>
+<div class="box white" style="left:1264px;top:460px;width:528px;height:225px"><h3>女性與三教</h3><p>女冠、比丘尼、節婦：三家給女性什麼不同的路？</p></div>
+<div class="box white" style="left:128px;top:710px;width:1664px;height:175px"><h3>可以先讀</h3><p>P. Gregory《Inquiry into the Origin of Humanity》（宗密英譯與研究）；B. Ziporyn《The Penumbra Unbound》（郭象）；J. Makeham 編《The Buddhist Roots of Zhu Xi's Philosophical Thought》；牟宗三《佛性與般若》。</p></div>
+<aside>給研究生六個題目。郭象和龍樹的自生，是不是同一個概念。荀子和唯識，都說要靠外來教導改造人。成玄英的重玄用了中觀的四句，是借詞還是真的論證。承負和共業，能不能談氣候正義。自私這個指控，從二程到王陽明，意思變了幾次。女性在三家裡有什麼不同的路，這一點我今天沒有講到，是這份簡報的缺口。書單在下面，四本，前三本是英文。宗密那本最適合當入門，因為他自己就在做比較。</aside>
+</section>
+<section data-n="60" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="井邊伸出的三雙手" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1390" cy="520" r="400" fill="#1B404B" opacity="1"/><g transform="translate(1390 420) scale(1.7)"><path d="M-130 0 V150 Q0 200 130 150 V0 Z" fill="#3C8996"/><path d="M-130 38 Q0 86 130 38" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 6 V48" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-35 18 V60" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M35 18 V60" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M100 6 V48" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-130 80 Q0 128 130 80" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-70 55 V97" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M0 62 V104" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M70 55 V97" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-130 122 Q0 170 130 122" stroke="#F5FAF9" stroke-width="4" fill="none" opacity=".6"/><path d="M-100 90 V132" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M-35 102 V144" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M35 102 V144" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><path d="M100 90 V132" stroke="#F5FAF9" stroke-width="4" opacity=".6"/><ellipse rx="130" ry="40" fill="#3C8996"/><ellipse rx="130" ry="40" fill="#FFFFFF" opacity=".25"/><ellipse rx="104" ry="28" fill="#0A1C22"/></g><text x="1390" y="385" text-anchor="middle" font-size="150" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🧒</text><text x="1104" y="324" text-anchor="middle" font-size="92" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🤲</text><circle cx="1104" cy="362" r="12" fill="#BF4E30" opacity="1"/><text x="1390" y="208" text-anchor="middle" font-size="92" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🤲</text><circle cx="1390" cy="246" r="12" fill="#8FC1C6" opacity="1"/><text x="1676" y="324" text-anchor="middle" font-size="92" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">🤲</text><circle cx="1676" cy="362" r="12" fill="#EBB44A" opacity="1"/></svg>
+<h1 style="position:absolute;left:128px;top:205px;font-size:88px">先把手伸出去</h1><p class="pin " style="left:128px;top:350px;width:920px;font-size:36px">儒家提醒：<b>那是你的責任。</b></p>
+<p class="pin " style="left:128px;top:420px;width:920px;font-size:36px">道家提醒：<b>別一直想著你在做好事。</b></p>
+<p class="pin " style="left:128px;top:490px;width:920px;font-size:36px">佛教提醒：<b>別抓住「我」，也別抓住「救了」。</b></p>
+<p class="pin " style="left:128px;top:585px;width:820px;font-size:32px;color:#EBB44A;line-height:1.5">「不知春秋，不能涉世；<br>不精老莊，不能忘世；<br>不參禪，不能出世。」</p>
+<p class="pin " style="left:128px;top:740px;width:900px;font-size:26px;color:#A9CACB">憨山德清，《夢遊集．學要》</p>
+<p class="pin b" style="left:128px;top:815px;width:900px;font-size:32px">討論：三個提醒裡，你最缺哪一個？</p>
+<aside>最後回到井邊。孩子快掉下去了，先把手伸出去。然後儒家提醒你，那是你的責任。道家提醒你，別一直想著你在做好事。佛教提醒你，別抓住我，也別抓住救了。明代的憨山德清說，不知春秋，不能涉世，不精老莊，不能忘世，不參禪，不能出世。他是和尚，可是他註了老子、莊子、大學、中庸。他沒有說三家一樣，他說三樣都需要。最後的討論，這三個提醒裡，你最缺哪一個？謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
