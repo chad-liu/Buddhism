@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>嫁接：佛教中國化</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#2B2230;--paper:#FEFDFE;--mist:#F4EEF5;--deep:#2C1633;--teal:#63376E;--ochre:#E6B450;--rust:#B4472F;--soft:#675A6C}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FEFDFE;color:#2B2230}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#675A6C}
+section.dark{background:#2C1633;color:#FAF6FA}
+section.dark::after{color:#E6DAE8}
+section.gold{background:#E6B450;color:#2B2230}
+section.gold::after{color:#2B2230}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:52px;line-height:1.25}
+h3{font-size:32px;line-height:1.35}
+p{margin:0;font-size:28px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#B4472F}
+.dark .eye{color:#E6B450}
+.gold .eye{color:#2B2230}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#675A6C}
+.dark .src{color:#E6DAE8}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FFFFFF;color:#2B2230;border:2px solid #E6DCE8}
+.mist{background:#F4EEF5;color:#2B2230}
+.teal{background:#63376E;color:#FAF6FA}
+.deepb{background:#2C1633;color:#FAF6FA}
+.ochre{background:#E6B450;color:#2B2230}
+.rust{background:#B4472F;color:#FFF7F3}
+.ghost{border:2px dashed #CFC3D2;color:#2B2230}
+.ghostd{border:2px solid #CDB4D3;color:#FAF6FA}
+.sm{font-size:25px}
+.q{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;font-size:32px;line-height:1.55}
+.arg{padding-left:62px;text-indent:-62px}
+.arg b:first-child{display:inline-block;width:62px;text-indent:0;color:#B4472F}
+.rust .arg b:first-child,.teal .arg b:first-child,.deepb .arg b:first-child{color:#E6B450}
+.lg{font-size:33px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#B4472F}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:12px 14px;color:#63376E}
+td{text-align:left;padding:12px 14px}
+
+html,body{margin:0;height:100%;background:#170A1C;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #E6DCE8}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #CFC3D2;border-radius:6px;background:#2C1633;color:#FAF6FA;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#170A1C;color:#FAF6FA;font-size:20px;line-height:1.7;border-top:2px solid #E6B450;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E6B450}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="嫁接的樹：砧木與接穗" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1430" cy="500" r="330" fill="#3A1E44" opacity="1"/><path d="M1430 900 C1425 800 1432 720 1430 640" stroke="#8A6B4F" stroke-width="64" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1430 650 C1420 560 1400 500 1330 420" stroke="#8A6B4F" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1430 650 C1446 560 1475 490 1550 400" stroke="#B98A5E" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="1388" y="610" width="84" height="66" rx="10" fill="#E6B450"/><path d="M1388 632 H1472 M1388 654 H1472" stroke="#9A6E1E" stroke-width="4"/><path d="M1430 900 C1390 920 1340 925 1290 945" stroke="#8A6B4F" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1430 900 C1470 920 1520 925 1570 945" stroke="#8A6B4F" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(1290 380) rotate(-40) scale(1.25)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#7FA35A"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1350 360) rotate(10) scale(1.25)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#7FA35A"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1255 440) rotate(-80) scale(1.25)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#7FA35A"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1380 420) rotate(40) scale(1.25)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#7FA35A"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1590 360) rotate(40) scale(1.25)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#E6B450"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1530 340) rotate(-10) scale(1.25)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#E6B450"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1625 425) rotate(80) scale(1.25)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#E6B450"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1500 400) rotate(-40) scale(1.25)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#E6B450"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><circle cx="1570" cy="470" r="26" fill="#B4472F" opacity="1"/><circle cx="1530" cy="500" r="22" fill="#B4472F" opacity="1"/><text x="1290" y="280" text-anchor="middle" font-size="28" font-weight="500" fill="#E6DAE8" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">砧木：漢地</text><text x="1590" y="262" text-anchor="middle" font-size="28" font-weight="500" fill="#E6DAE8" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">接穗：佛教</text></svg>
+<p class="pin" style="left:128px;top:250px;width:820px;font-size:32px;font-weight:700;color:#E6B450">給有佛學基礎的哲學研究生</p>
+<h1 class="pin" style="left:128px;top:320px;width:900px;font-size:150px">嫁接</h1>
+<p class="pin big" style="left:128px;top:550px;width:860px;font-size:46px;color:#F4EEF5">佛教中國化：概念、案例與評價</p>
+<p class="pin" style="left:128px;top:650px;width:860px;font-size:32px;color:#E6DAE8">接上去的枝，結出來的果，算誰的？</p>
+<aside>各位好。今天談佛教中國化。這四個字大家很熟，可是很少人問，它到底是什麼意思。封面是一棵嫁接的樹。底下的砧木是漢地原有的文化，接上去的枝條是佛教。果樹農都知道，嫁接以後，枝條還保有自己的品種，可是水和養分來自別人的根。那麼結出來的果，算誰的？今天的做法，不是再講一次佛教怎麼適應中國，而是把每一個常見的例子拿來檢查：它真的是中國化嗎？證據是什麼？</aside>
+</section>
+<section data-n="2" id="puzzle" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>一個考題：佛教講孝，算不算中國化？</h2>
+<div class="box rust" style="left:128px;top:215px;width:812px;height:235px"><h3>看起來很中國</h3><p class="q">「孝名為戒，亦名制止。」</p><p class="sm">《梵網經》卷下。多數學者認為此經在漢地編成</p></div>
+<div class="box teal" style="left:980px;top:215px;width:812px;height:235px"><h3>印度其實也有</h3><p>印度的佛教銘文裡，<b>僧人</b>也常為父母做功德（Schopen 1984）。《中阿含經》裡，舍利弗也談「孝養父母」。</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:480px;width:1664px">
+<tr><th style="width:56%">推論</th><th style="width:44%">問題出在哪裡？</th></tr>
+<tr><td>中國人重視孝，佛經講孝，所以是中國化</td><td>沒有查<b>印度有沒有</b></td></tr>
+<tr><td>印度也有，所以不是中國化</td><td>沒有看<b>份量和位置</b>有沒有改變</td></tr>
+<tr><td>把孝說成「戒」，這一步印度找得到嗎？</td><td><b>這才是要回答的問題</b></td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:770px;width:1664px;height:115px"><p class="lg">只問「有沒有」，得不到答案。要問：<b>同一個東西，在新的地方做什麼工作？</b></p></div>
+<p class="src">Schopen, “Filial Piety and the Monk”, T’oung Pao 70（1984），大意。</p>
+<aside>先做一個考題。佛教講孝，算不算中國化？左邊，梵網經說，孝名為戒。這部經，多數學者認為是在漢地編成的。所以很多人說，這就是中國化。可是看右邊。一九八四年，Schopen 研究印度的佛教銘文，發現出資的人裡面有很多是僧人，而且寫明是為了父母。阿含經也談孝養父母。所以印度本來就有。那是不是就不算中國化了？也不對。因為把孝說成戒本身，這一步很特別。只問有沒有，得不到答案，要問它在新的地方做什麼工作。</aside>
+</section>
+<section data-n="3" id="four" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>「化」了什麼？四種不同的意思</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:225px"><h3>一　換了語言</h3><p>梵語、中亞語言變成漢文。<br>例：nirvāṇa 早期譯成「無為」。</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:225px"><h3>二　換了說法</h3><p>用對方聽得懂的例子和理由。<br>例：用泰伯斷髮，為僧人剃髮辯護。</p></div>
+<div class="box white" style="left:128px;top:460px;width:812px;height:225px"><h3>三　換了結構</h3><p>概念之間的關係重新安排。<br>例：「一心」同時含攝真如與生滅。</p></div>
+<div class="box white" style="left:980px;top:460px;width:812px;height:225px"><h3>四　換了身分</h3><p>當地人認為它就是自己的傳統。<br>例：祖師的家鄉從印度變成漢地。</p></div>
+<div class="box teal" style="left:128px;top:725px;width:1664px;height:160px"><p class="lg">四件事可以<b>分開發生</b>。語言全換了，結構可以沒變；說法很印度，結構可能已經變了。</p><p>說「佛教中國化了」，要先說是哪一種。</p></div>
+<p class="src">四分法為本簡報所加。</p>
+<aside>中國化這三個字，至少混了四個意思。第一，換了語言。第二，換了說法，用對方聽得懂的例子。這兩種，任何傳教都會發生。第三，換了結構，概念和概念之間的關係重新安排，這就是哲學上的改變。第四，換了身分，當地人覺得這就是我們自己的傳統。重點是，四件事可以分開發生。玄奘譯的唯識，語言全換了，結構盡量不變。反過來，有些文章滿篇印度名相，結構卻已經是新的。所以聽到有人說佛教中國化了，請先問他，是哪一種？</aside>
+</section>
+<section data-n="4" id="map" lang="zh-Hant">
+<svg aria-label="地圖：六段路" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="220" width="360" height="76" rx="10" fill="#63376E"/><text x="308.0" y="268.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一　概念</text><rect x="512" y="220" width="1010" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="1017.0" y="268.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">這個詞從哪裡來？預設了什麼？</text><rect x="1546" y="220" width="246" height="76" rx="10" fill="#FFFFFF" stroke="#CDB4D3" stroke-width="3"/><text x="1669.0" y="267.72" text-anchor="middle" font-size="27" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 6–13 頁</text><rect x="128" y="312" width="360" height="76" rx="10" fill="#1F7A85"/><text x="308.0" y="360.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二　語言</text><rect x="512" y="312" width="1010" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="1017.0" y="360.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">翻譯換了字，也換了問題嗎？</text><rect x="1546" y="312" width="246" height="76" rx="10" fill="#FFFFFF" stroke="#CDB4D3" stroke-width="3"/><text x="1669.0" y="359.72" text-anchor="middle" font-size="27" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 14–23 頁</text><rect x="128" y="404" width="360" height="76" rx="10" fill="#B4472F"/><text x="308.0" y="452.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三　倫理與政治</text><rect x="512" y="404" width="1010" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="1017.0" y="452.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">孝、君臣、夷夏、靈魂</text><rect x="1546" y="404" width="246" height="76" rx="10" fill="#FFFFFF" stroke="#CDB4D3" stroke-width="3"/><text x="1669.0" y="451.72" text-anchor="middle" font-size="27" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 24–33 頁</text><rect x="128" y="496" width="360" height="76" rx="10" fill="#8A6A14"/><text x="308.0" y="544.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">四　義理</text><rect x="512" y="496" width="1010" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="1017.0" y="544.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛性、一心、體用、理事、頓悟</text><rect x="1546" y="496" width="246" height="76" rx="10" fill="#FFFFFF" stroke="#CDB4D3" stroke-width="3"/><text x="1669.0" y="543.72" text-anchor="middle" font-size="27" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 34–46 頁</text><rect x="128" y="588" width="360" height="76" rx="10" fill="#567A33"/><text x="308.0" y="636.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五　修行與生活</text><rect x="512" y="588" width="1010" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="1017.0" y="636.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">禪、農作、素食、觀音、塔</text><rect x="1546" y="588" width="246" height="76" rx="10" fill="#FFFFFF" stroke="#CDB4D3" stroke-width="3"/><text x="1669.0" y="635.72" text-anchor="middle" font-size="27" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 47–53 頁</text><rect x="128" y="680" width="360" height="76" rx="10" fill="#2C1633"/><text x="308.0" y="728.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">六　評價</text><rect x="512" y="680" width="1010" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="1017.0" y="728.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誰化了誰？好還是不好？</text><rect x="1546" y="680" width="246" height="76" rx="10" fill="#FFFFFF" stroke="#CDB4D3" stroke-width="3"/><text x="1669.0" y="727.72" text-anchor="middle" font-size="27" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 54–60 頁</text></svg>
+<p class="eye">開場</p>
+<h2>地圖：六段路</h2>
+<div class="box teal" style="left:128px;top:790px;width:1664px;height:95px"><p class="lg">一條線貫穿六段：<b>每個案例都先查印度，再看中國，最後才評級。</b></p></div>
+<p class="src">判教、佛教史與各宗派的細節，另見本站專題簡報。</p>
+<aside>今天分六段。第一段，中國化是什麼概念，它從哪裡來，預設了什麼。這一段比較抽象，但是後面全靠它。第二段看語言，翻譯換了字，是不是也換了問題。第三段看倫理與政治，孝道、君臣、夷夏，還有靈魂。這是佛教最難通過的關。第四段看義理，佛性、一心、體用、理事、頓悟，份量最重。第五段看修行與生活。最後一段談評價，誰化了誰，這樣好不好。每個案例都先查印度，再看中國，最後才評級。</aside>
+</section>
+<section data-n="5" id="scale" lang="zh-Hant">
+<svg aria-label="工具：一個定義，四級評等" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="470" width="392" height="100" rx="10" fill="#3F5F9E"/><text x="324.0" y="532.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><text x="324" y="612" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">相對於來源，沒有實質改變</text><text x="324" y="650" text-anchor="middle" font-size="26" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">例：眾生皆有佛性</text><rect x="552" y="436" width="392" height="134" rx="10" fill="#1F7A85"/><text x="748.0" y="515.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><text x="748" y="612" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">成分都在，但份量、位置改變</text><text x="748" y="650" text-anchor="middle" font-size="26" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">例：孝道、素食</text><rect x="976" y="402" width="392" height="168" rx="10" fill="#8A6A14"/><text x="1172.0" y="498.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><text x="1172" y="612" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">成分之間的關係改變</text><text x="1172" y="650" text-anchor="middle" font-size="26" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">例：一心二門</text><rect x="1400" y="368" width="392" height="202" rx="10" fill="#B4472F"/><text x="1596.0" y="481.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text><text x="1596" y="612" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">來源裡找不到對應</text><text x="1596" y="650" text-anchor="middle" font-size="26" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">例：語錄、僧官</text></svg>
+<p class="eye">開場</p>
+<h2>工具：一個定義，四級評等</h2>
+<div class="box white" style="left:128px;top:215px;width:1664px;height:130px"><p class="lg"><b>工作定義</b>：X 是中國化的，如果相對於<b>來源 S</b>，X 有<b>改變 D</b>，而且用<b>中國的資源 R</b> 來解釋 D，比其他解釋都好。</p></div>
+<div class="box mist" style="left:128px;top:690px;width:812px;height:195px"><h3>三個空格都要填</h3><p>只寫 X 和 R，是<b>聯想</b>。沒有 S，不知道有沒有變；沒有比較，不知道是不是 R 造成的。</p></div>
+<div class="box rust" style="left:980px;top:690px;width:812px;height:195px"><h3>「其他解釋」有哪些？</h3><p>印度自己的發展、中亞的影響、翻譯錯誤、制度壓力，或者<b>別的地方也會這樣變</b>。</p></div>
+<p class="src">定義與評等為本簡報所加；後面各頁右上角的評級，都是可以爭論的主張。</p>
+<aside>這是今天的工具。工作定義是，X 是中國化的，如果相對於來源 S，它有改變 D，而且用中國的資源 R 來解釋，比其他解釋都好。三個空格都要填。很多文章只寫 X 和 R，說這個很像莊子，所以是中國化，那只是聯想。有了改變，再分四級。印度已有，重點移動，結構改變，中國新創。右上角會出現這個評級，請把它當成我的主張，不是定論。歡迎你在每一頁反駁。</aside>
+</section>
+<section data-n="6" id="theories" lang="zh-Hant">
+<svg aria-label="一個詞的歷史：六種說法" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 330 H1720" stroke="#CFC3D2" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="264" cy="330" r="16" fill="#B4472F" opacity="1"/><text x="264" y="290" text-anchor="middle" font-size="32" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1937</text><text x="264" y="385" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">胡適</text><circle cx="542" cy="330" r="16" fill="#1F7A85" opacity="1"/><text x="542" y="290" text-anchor="middle" font-size="32" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1938</text><text x="542" y="385" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">湯用彤</text><circle cx="820" cy="330" r="16" fill="#63376E" opacity="1"/><text x="820" y="290" text-anchor="middle" font-size="32" font-weight="700" fill="#63376E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1959</text><text x="820" y="385" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">許理和</text><circle cx="1098" cy="330" r="16" fill="#8A6A14" opacity="1"/><text x="1098" y="290" text-anchor="middle" font-size="32" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1973</text><text x="1098" y="385" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">陳觀勝</text><circle cx="1376" cy="330" r="16" fill="#567A33" opacity="1"/><text x="1376" y="290" text-anchor="middle" font-size="32" font-weight="700" fill="#567A33" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1991</text><text x="1376" y="385" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">格里高瑞</text><circle cx="1654" cy="330" r="16" fill="#2C1633" opacity="1"/><text x="1654" y="290" text-anchor="middle" font-size="32" font-weight="700" fill="#2C1633" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2002</text><text x="1654" y="385" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">夏富</text></svg>
+<p class="eye">一　「中國化」是什麼概念？</p>
+<h2>一個詞的歷史：六種說法</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:420px;width:1664px">
+<tr><th style="width:18%">學者</th><th style="width:27%">著作</th><th style="width:38%">主張</th><th style="width:17%">焦點</th></tr>
+<tr><td>胡適</td><td>〈中國的印度化〉</td><td>中國被印度思想<b>支配</b>，要慢慢擺脫</td><td>文化借用</td></tr>
+<tr><td>湯用彤</td><td>《漢魏兩晉南北朝佛教史》</td><td>外來思想先<b>衝突</b>，再<b>調和</b></td><td>思想與考證</td></tr>
+<tr><td>許理和 Zürcher</td><td>《佛教征服中國》</td><td>從<b>士人社會</b>看佛教怎麼進入</td><td>社會史</td></tr>
+<tr><td>陳觀勝 Ch’en</td><td>《佛教的中國轉化》</td><td>在倫理、政治、經濟、文學上<b>適應</b></td><td>生活層面</td></tr>
+<tr><td>格里高瑞 Gregory</td><td>《宗密與佛教的中國化》</td><td>到了某一點，<b>既是佛教，也是中國的</b></td><td>義理</td></tr>
+<tr><td>夏富 Sharf</td><td>《走進中國佛教》</td><td>「兩個傳統相遇」的模型<b>有問題</b></td><td>方法論</td></tr>
+</table>
+<p class="src">各書主張為大意；書名中譯為本簡報所加。胡適文收於哈佛三百週年論文集。</p>
+<aside>第一段，先看這個詞的歷史。一九三七年，胡適在哈佛三百週年的論文集裡，寫的題目是中國的印度化。請注意方向，是中國被印度化。第二年，湯用彤的佛教史出版，重視衝突與調和。一九五九年，許理和用了征服這個詞，帶一點反諷。一九七三年，陳觀勝倒過來，談佛教的中國轉化。一九九一年，格里高瑞研究宗密，說到了某一點，它既真正是佛教，又明顯是中國的。二〇〇二年，夏富說，這整個模型都有問題。</aside>
+</section>
+<section data-n="7" id="metaphors" lang="zh-Hant">
+<svg aria-label="四個隱喻，四個盲點" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="metaphors-B4472F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B4472F" stroke="none"/></marker><marker id="metaphors-CFC3D2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#CFC3D2" stroke="none"/></marker><marker id="metaphors-E6B450" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E6B450" stroke="none"/></marker></defs><rect x="128" y="215" width="392" height="180" rx="16" fill="#F4EEF5"/><path d="M188 290 H368" fill="none" stroke="#B4472F" stroke-width="9" marker-end="url(#metaphors-B4472F)"/><rect x="404" y="250" width="60" height="80" rx="6" fill="#CFC3D2"/><text x="324" y="378" text-anchor="middle" font-size="30" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">征服</text><rect x="552" y="215" width="392" height="180" rx="16" fill="#F4EEF5"/><rect x="782" y="250" width="100" height="80" rx="6" fill="#CFC3D2"/><rect x="782" y="250" width="100" height="55" rx="6" fill="#8A6A14"/><path d="M612 290 H748" fill="none" stroke="#E6B450" stroke-width="9" marker-end="url(#metaphors-E6B450)"/><text x="748" y="378" text-anchor="middle" font-size="30" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度化</text><rect x="976" y="215" width="392" height="180" rx="16" fill="#F4EEF5"/><rect x="1036" y="250" width="80" height="80" rx="6" fill="#63376E"/><path d="M1136 290 H1198" fill="none" stroke="#CFC3D2" stroke-width="7" marker-end="url(#metaphors-CFC3D2)"/><circle cx="1272" cy="290" r="42" fill="#63376E" opacity="1"/><text x="1172" y="378" text-anchor="middle" font-size="30" font-weight="700" fill="#63376E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國化</text><rect x="1400" y="215" width="392" height="180" rx="16" fill="#F4EEF5"/><circle cx="1520" cy="285" r="42" fill="#1F7A85" opacity="1"/><circle cx="1672" cy="285" r="42" fill="#B4472F" opacity="1"/><path d="M1572 272 H1612" fill="none" stroke="#CFC3D2" stroke-width="6" marker-end="url(#metaphors-CFC3D2)"/><path d="M1620 298 H1580" fill="none" stroke="#CFC3D2" stroke-width="6" marker-end="url(#metaphors-CFC3D2)"/><text x="1596" y="378" text-anchor="middle" font-size="30" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">對話</text></svg>
+<p class="eye">一　「中國化」是什麼概念？</p>
+<h2>四個隱喻，四個盲點</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:420px;width:1664px">
+<tr><th style="width:16%">隱喻</th><th style="width:18%">誰在動？</th><th style="width:18%">誰被改變？</th><th style="width:48%">看不見的東西</th></tr>
+<tr><td>征服</td><td>佛教</td><td>中國</td><td>中國人<b>主動選擇</b>了什麼</td></tr>
+<tr><td>印度化</td><td>印度</td><td>中國</td><td>中國怎麼<b>改造</b>印度的東西</td></tr>
+<tr><td>中國化</td><td>中國</td><td>佛教</td><td>佛教怎麼<b>改變中國</b></td></tr>
+<tr><td>對話</td><td>兩邊</td><td>兩邊</td><td>其實沒有兩個<b>固定的說話者</b></td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:765px;width:1664px;height:120px"><p class="lg">每個隱喻都先決定了<b>誰是主詞</b>。主詞決定你會去找什麼證據。</p></div>
+<p class="src">隱喻的分析為本簡報整理。</p>
+<aside>把這些說法變成圖。征服，佛教是動的一方，中國是被佔領的一方，看不見中國人主動選擇了什麼。印度化，看不見中國怎麼改造。中國化，剛好倒過來，佛教被改變，看不見佛教怎麼改變中國。對話，聽起來最公平，可是它預設有兩個固定的說話者，一個叫印度佛教，一個叫中國文化，而歷史上找不到這兩個人。重點是，每個隱喻先決定了主詞，主詞會決定你去找什麼證據。所以看論文的時候，先圈出主詞。</aside>
+</section>
+<section data-n="8" id="sharf" lang="zh-Hant">
+<p class="eye">一　「中國化」是什麼概念？</p>
+<h2>夏富的批評：印度佛教從來沒有到場？</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:290px"><h3>夏富的批評（重構）</h3><p class="arg"><b>P1</b>「對話」需要兩個各自獨立的對象。</p><p class="arg"><b>P2</b>漢地的僧人，多半只透過<b>漢譯</b>認識佛教。</p><p class="arg"><b>P3</b>漢譯本身，已經是用漢文思考的結果。</p><p class="arg"><b>C</b>所以「印度佛教」沒有直接到場。</p></div>
+<div class="box teal" style="left:980px;top:215px;width:812px;height:290px"><h3>一個比方</h3><p>你讀的《罪與罰》是中文版，讀書會裡沒有人懂俄文。</p><p>你們的讀書會，是在跟俄國文學對話，還是在跟<b>中文裡的俄國文學</b>對話？</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:530px;width:1664px">
+<tr><th style="width:52%">可以怎麼反駁？</th><th style="width:48%">評估</th></tr>
+<tr><td>有人懂梵文：道安問譯者，玄奘留學，外國僧人不斷來</td><td>有力。但人數很少，影響集中在<b>譯場</b></td></tr>
+<tr><td>新譯本會推翻舊理解，可見來源有<b>約束力</b></td><td>有力。例：鳩摩羅什的新譯，讓「格義」失去支持</td></tr>
+<tr><td>照這樣說，任何翻譯過的思想都沒有相遇</td><td>這是<b>歸謬</b>。夏富可以接受：對，都要重新描述</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:795px;width:1664px;height:90px"><p>修正版：不是「兩方對話」，而是<b>漢文世界內部，一直有新文本進來修正舊理解</b>。</p></div>
+<p class="src">Sharf, Coming to Terms with Chinese Buddhism（2002）導論，大意；論證形式與反駁為本簡報重構。</p>
+<aside>夏富的批評值得重建成論證。前提一，對話需要兩個獨立的對象。前提二，漢地的僧人多半不懂梵文，只透過漢譯認識佛教。前提三，漢譯本身就是用漢文思考的結果。結論，印度佛教沒有直接到場。比方說，讀書會讀中文版的罪與罰，沒有人懂俄文。可以怎麼反駁？第一，有人懂。第二，更重要，新譯本會推翻舊理解，羅什的新譯一出來，格義就站不住了，可見來源有約束力。我建議的修正版是，漢文世界內部，一直有新文本進來修正舊理解。</aside>
+</section>
+<section data-n="9" id="essence" lang="zh-Hant">
+<p class="eye">一　「中國化」是什麼概念？</p>
+<h2>沒有「純粹的佛教」，還能談中國化嗎？</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:330px"><h3>反對「中國化」這個概念</h3><p class="arg"><b>P1</b>說「化」，要先有一個<b>還沒化</b>的版本。</p><p class="arg"><b>P2</b>傳來的佛教，早已經過犍陀羅、中亞。</p><p class="arg"><b>P3</b>往前推，每一站都已經是在地的版本。</p><p class="arg"><b>C</b>沒有純粹的原版，「中國化」是空話。</p></div>
+<div class="box rust" style="left:980px;top:215px;width:812px;height:330px"><h3>這個論證證明太多</h3><p>沒有純粹的拉丁語，法語還是<b>從</b>拉丁語變來的。</p><p>沒有原版，不代表沒有<b>變化</b>。只要能指出兩個時間點，就能談變化。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:570px;width:1664px">
+<tr><th style="width:20%">兩種本質主義</th><th style="width:46%">說法</th><th style="width:34%">毛病</th></tr>
+<tr><td>佛教本質主義</td><td>真佛教是固定的，變了就是<b>墮落</b></td><td>誰決定哪一刻是真的？</td></tr>
+<tr><td>中國本質主義</td><td>中國心靈是固定的，什麼都會被它<b>同化</b></td><td>「中國」本身也在變，佛教就是原因之一</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:790px;width:1664px;height:95px"><p>出路：把「中國化」當成<b>關係詞</b>。不說 X 是中國的，只說 X <b>比 S 更</b>依賴漢地的資源。</p></div>
+<p class="src">論證與回應為本簡報的重構。</p>
+<aside>更徹底的反對是這樣。說化，要先有一個還沒化的版本。可是傳來的佛教早就經過犍陀羅和中亞，往前推，每一站都是在地的版本。所以沒有原版，中國化是空話。這個論證，學佛的人聽起來很熟，它就是無自性的論證。但是它證明太多。沒有純粹的拉丁語，法語還是從拉丁語變來的。沒有原版，不代表沒有變化。所以出路是把中國化當成關係詞。不說這個東西是中國的，只說它比某個來源更依賴漢地的資源。這其實也很佛教，緣起的說法。</aside>
+</section>
+<section data-n="10" id="theseus" lang="zh-Hant">
+<p class="eye">一　「中國化」是什麼概念？</p>
+<h2>變到什麼程度，就不再是佛教？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:20%">判準</th><th style="width:25%">什麼時候還是「同一個」？</th><th style="width:30%">以禪宗來測</th><th style="width:25%">以玄奘唯識來測</th></tr>
+<tr><td><b>材料</b>：文本</td><td>讀同一批經論</td><td>漸漸改讀<b>語錄</b>：弱</td><td>強</td></tr>
+<tr><td><b>形式</b>：教義結構</td><td>核心命題的關係不變</td><td>有爭議</td><td>強</td></tr>
+<tr><td><b>歷史</b>：傳承</td><td>一代一代傳下來</td><td>自己主張最強，但<b>早期譜系是後來編的</b></td><td>中斷過，近代靠日本找回典籍</td></tr>
+<tr><td><b>功能</b>：止苦</td><td>仍然以解脫為目標</td><td>強</td><td>強，但很少人能實踐</td></tr>
+</table>
+<div class="box white" style="left:128px;top:590px;width:812px;height:295px"><h3>忒修斯之船的教訓</h3><p>四個判準會給出<b>不同的答案</b>。</p><p>所以「禪還是不是佛教？」不是事實問題，要先選判準。選哪一個，<b>反映你重視什麼</b>。</p></div>
+<div class="box teal" style="left:980px;top:590px;width:812px;height:295px"><h3>佛教自己的判準</h3><p>諸行無常、諸法無我、涅槃寂靜：合乎<b>法印</b>就是佛法。</p><p>這是形式判準。優點：不看出身。缺點：<b>怎麼解釋「無我」</b>，本身就在爭。</p></div>
+<p class="src">評估為本簡報的看法。法印的項目，各經論說法不完全相同。</p>
+<aside>哲學系的同學一定想到忒修斯之船。船板一塊一塊換掉，還是同一艘船嗎？佛教的同一性，至少有四個判準。材料，讀不讀同一批經論。形式，教義結構變不變。歷史，傳承有沒有斷。功能，是不是還以解脫為目標。用禪宗和玄奘的唯識來測，答案不一樣。禪宗最強調傳承，可是早期的譜系是後來編的。玄奘的唯識結構最忠實，可是傳承中斷過，近代還要靠日本找回典籍。所以，禪還是不是佛教，不是事實問題，要先選判準。</aside>
+</section>
+<section data-n="11" id="india" lang="zh-Hant">
+<svg aria-label="來源不是一個「印度」" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M288 330 H1632" stroke="#B4472F" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="128" y="272" text-anchor="start" font-size="28" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">陸路</text><rect x="128" y="290" width="320" height="80" rx="10" fill="#B4472F" stroke="#B4472F" stroke-width="3"/><text x="288.0" y="340.44" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度本土</text><rect x="464" y="290" width="320" height="80" rx="10" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="624.0" y="340.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">犍陀羅</text><rect x="800" y="290" width="320" height="80" rx="10" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="960.0" y="340.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">于闐・龜茲</text><rect x="1136" y="290" width="320" height="80" rx="10" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="1296.0" y="340.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">敦煌</text><rect x="1472" y="290" width="320" height="80" rx="10" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="1632.0" y="340.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">長安・洛陽</text><path d="M288 470 H1296" stroke="#1F7A85" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="128" y="412" text-anchor="start" font-size="28" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">海路</text><rect x="128" y="430" width="320" height="80" rx="10" fill="#1F7A85" stroke="#1F7A85" stroke-width="3"/><text x="288.0" y="480.44" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">南印・師子國</text><rect x="464" y="430" width="320" height="80" rx="10" fill="#FFFFFF" stroke="#1F7A85" stroke-width="3"/><text x="624.0" y="480.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">東南亞</text><rect x="800" y="430" width="320" height="80" rx="10" fill="#FFFFFF" stroke="#1F7A85" stroke-width="3"/><text x="960.0" y="480.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">交州・廣州</text><rect x="1136" y="430" width="320" height="80" rx="10" fill="#FFFFFF" stroke="#1F7A85" stroke-width="3"/><text x="1296.0" y="480.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">建康</text></svg>
+<p class="eye">一　「中國化」是什麼概念？</p>
+<h2>來源不是一個「印度」</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:520px;width:1664px">
+<tr><th style="width:17%">譯師</th><th style="width:30%">背景</th><th style="width:23%">到達</th><th style="width:30%">代表譯經</th></tr>
+<tr><td>安世高</td><td><b>安息</b>（伊朗語地區）</td><td>2 世紀，洛陽</td><td>《安般守意經》等禪數經典</td></tr>
+<tr><td>支婁迦讖</td><td><b>月氏</b></td><td>2 世紀，洛陽</td><td>《道行般若經》</td></tr>
+<tr><td>竺法護</td><td>祖籍月氏，<b>生在敦煌</b></td><td>3–4 世紀，長安</td><td>《正法華經》</td></tr>
+<tr><td>鳩摩羅什</td><td>父親天竺人，生在<b>龜茲</b></td><td>401 年，長安</td><td>《中論》《妙法蓮華經》</td></tr>
+<tr><td>求那跋陀羅</td><td><b>中天竺</b>，由海路來</td><td>435 年，廣州</td><td>《勝鬘經》《楞伽經》</td></tr>
+</table>
+<p class="src">路線為示意，不按比例。年代與背景依《高僧傳》《出三藏記集》及通行說法。</p>
+<aside>定義裡的來源 S，不是一塊。佛教走兩條路進來，陸路經過犍陀羅、于闐、龜茲、敦煌。海路經過東南亞，到交州、廣州，再到建康。看譯師的背景。安世高來自安息，支婁迦讖是月氏人，竺法護生在敦煌，鳩摩羅什生在龜茲，父親才是印度人。早期來到中國的佛教，很多先經過中亞人的手。所以說印度佛教被中國化，中間少了一大段。有些改變，在到達長安以前就已經發生。</aside>
+</section>
+<section data-n="12" id="china" lang="zh-Hant">
+<p class="eye">一　「中國化」是什麼概念？</p>
+<h2>接受的一方，也不是一個「中國」</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:18%"></th><th style="width:43%">北方</th><th style="width:39%">南方</th></tr>
+<tr><td>政權</td><td>多由<b>非漢族</b>建立：後趙、前秦、後秦、北魏</td><td>東晉、宋、齊、梁、陳</td></tr>
+<tr><td>誰支持佛教？</td><td>君主；需要神異、祈福、安定人心</td><td>士族；喜歡清談、義理</td></tr>
+<tr><td>僧人與國家</td><td>僧官制度，國家管得緊</td><td>沙門可以爭「不敬王者」</td></tr>
+<tr><td>偏好</td><td>禪定、戒律、造像</td><td>般若、涅槃、頓悟的討論</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:555px;width:812px;height:330px"><h3>一個反直覺的事實</h3><p>後趙的石虎說，自己生在邊地，佛是戎神，<b>正好應該奉祀</b>。</p><p>在北方，佛教「是外來的」不是缺點，而是<b>被選上的理由</b>。</p></div>
+<div class="box white" style="left:980px;top:555px;width:812px;height:330px"><h3>對「中國化」的影響</h3><p>把佛教帶進漢地社會深處的，有一大部分是<b>非漢族的君主</b>。</p><p>所以 R「中國的資源」要寫清楚：是士人的玄學，是胡人王朝的政治，還是村莊的祭祖？</p></div>
+<p class="src">石虎的話見《高僧傳》卷九佛圖澄傳，大意。南北的對比是大趨勢，例外很多。</p>
+<aside>來源不是一塊，接受的一方也不是。南北朝的時候，北方的政權多半是非漢族建立的，君主支持佛教，重視禪定、戒律、造像，國家管得緊。南方是漢人士族的天下，喜歡清談義理。有一個反直覺的事實。後趙的時候，有大臣反對佛教，說佛是外國的神。石虎回答，我生在邊地，佛是戎神，正好應該奉祀。外來，不是缺點，反而是被選上的理由。所以說中國的資源，要寫清楚，是士人的玄學，胡人王朝的政治，還是村莊的祭祖。</aside>
+</section>
+<section data-n="13" id="policy" lang="zh-Hant">
+<p class="eye">一　「中國化」是什麼概念？</p>
+<h2>同一個詞，兩種用法</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:18%"></th><th style="width:41%">學術上的「中國化」</th><th style="width:41%">政策上的「中國化」</th></tr>
+<tr><td>文法</td><td><b>描述</b>：過去發生了什麼</td><td><b>要求</b>：未來應該怎麼做</td></tr>
+<tr><td>誰是主詞？</td><td>僧人、譯者、信徒、君主，很多人</td><td>國家與宗教團體</td></tr>
+<tr><td>時間</td><td>主要指漢代到宋代，沒有截止點</td><td>2015 年起成為中國大陸的宗教政策用語</td></tr>
+<tr><td>怎麼算成功？</td><td>不談成功，只談怎麼變</td><td>是否符合政策的目標</td></tr>
+<tr><td>怎麼檢驗？</td><td>文本、銘文、考古</td><td>行政上的評估</td></tr>
+</table>
+<div class="box white" style="left:128px;top:640px;width:812px;height:245px"><h3>為什麼要分清楚？</h3><p>從「<b>歷史上</b>佛教變了」，推不出「它<b>應該</b>往某個方向變」。這是休謨說的，從「是」推到「應該」。</p></div>
+<div class="box deepb" style="left:980px;top:640px;width:812px;height:245px"><h3>讀論文的時候</h3><p>看到「中國化」，先查<b>出版年份</b>和<b>文章性質</b>。同一個詞，可能在做兩件不同的事。本簡報只用第一種意思。</p></div>
+<p class="src">政策部分依 2015 年中央統戰工作會議、2016 年全國宗教工作會議的公開報導，大意。</p>
+<aside>這一頁提醒一個用詞的問題。學術上的中國化，是描述過去發生了什麼。二〇一五年起，宗教中國化也是中國大陸的宗教政策用語，二〇一六年的全國宗教工作會議再次提出。它是一種要求，談未來應該怎麼做。兩種用法文法不同，一個是描述，一個是規範。我不在這裡評論政策，只提醒邏輯。從歷史上佛教變了，推不出它應該往某個方向變。這是休謨的老問題。各位讀論文的時候，先看年份和文章性質。今天只用第一種意思。</aside>
+</section>
+<section data-n="14" id="chain" lang="zh-Hant">
+<svg aria-label="一句經文，經過幾個人的手？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="chain-2B2230" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2B2230" stroke="none"/></marker></defs><path d="M432 310 L456 310" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#chain-2B2230)"/><path d="M772 310 L796 310" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#chain-2B2230)"/><path d="M1113 310 L1137 310" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#chain-2B2230)"/><path d="M1454 310 L1478 310" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#chain-2B2230)"/></svg>
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>一句經文，經過幾個人的手？</h2>
+<div class="box teal c" style="left:128px;top:215px;width:300px;height:190px"><h3>誦出</h3><p>外國僧人<br>背誦或讀本子</p></div>
+<div class="box ochre c" style="left:468px;top:215px;width:300px;height:190px"><h3>傳語</h3><p>懂兩種語言的人<br>口頭翻譯</p></div>
+<div class="box rust c" style="left:809px;top:215px;width:300px;height:190px"><h3>筆受</h3><p>漢人寫成漢文</p></div>
+<div class="box mist c" style="left:1150px;top:215px;width:300px;height:190px"><h3>潤文</h3><p>改成通順的文章</p></div>
+<div class="box mist c" style="left:1491px;top:215px;width:300px;height:190px"><h3>講解</h3><p>讀者聽講、作註</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:430px;width:1664px">
+<tr><th style="width:42%">道安的「五失本」</th><th style="width:14%">改了什麼？</th><th style="width:44%">哲學上有沒有損失？</th></tr>
+<tr><td>一　語序倒過來，改成漢語順序</td><td>句法</td><td>可能：<b>修飾關係</b>變得不清楚</td></tr>
+<tr><td>二　原文樸實，漢人喜歡文采</td><td>風格</td><td>小</td></tr>
+<tr><td>三　反覆的詠嘆，刪掉</td><td>重複</td><td>可能：重複是<b>口誦與禪修</b>的方法</td></tr>
+<tr><td>四　文中的解說，刪掉</td><td>註解</td><td>大：讀者看不到<b>原有的解釋</b></td></tr>
+<tr><td>五　換話題前的重述，刪掉</td><td>結構</td><td>可能：<b>論證的步驟</b>被省略</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:820px;width:1664px;height:65px"><p>每一站都有漢人參與。中國化不是譯完才開始，<b>翻譯過程本身就是第一步</b>。</p></div>
+<p class="src">五失本見《出三藏記集》卷八〈摩訶鉢羅若波羅蜜經抄序〉，表中為大意；第三欄為本簡報所加。</p>
+<aside>第二段，語言。先看一句經文怎麼變成漢文。外國僧人背誦，懂兩種語言的人口頭翻譯，漢人寫下來，有人潤飾，再有人講解。每一站都可能改變意思。道安說，譯胡為秦，有五失本。語序倒過來，改成漢語順序。加上文采。刪掉反覆的詠嘆。刪掉文中的解說。刪掉換話題前的重述。通常把這個當成翻譯史來講，我們問哲學問題，論證有沒有損失？第四條最大，刪掉解說，讀者就看不到原來的解釋，只好自己解釋。那個空白，就是中國化的入口。</aside>
+</section>
+<section data-n="15" id="earlywords" lang="zh-Hant">
+<svg aria-label="借來的字：五個早期譯語；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>借來的字：五個早期譯語</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:17%">印度概念</th><th style="width:15%">早期譯語</th><th style="width:23%">漢語讀者會想到</th><th style="width:15%">後來的譯語</th><th style="width:30%">留下的影響</th></tr>
+<tr><td>nirvāṇa</td><td><b>無為</b></td><td>《老子》的不強作</td><td>涅槃</td><td>「無為法」仍用來譯 asaṃskṛta</td></tr>
+<tr><td>bodhi</td><td><b>道</b></td><td>《老子》的道、道路</td><td>菩提、覺</td><td>「成道」「學道」一直用到今天</td></tr>
+<tr><td>tathatā</td><td><b>本無</b></td><td>王弼的「以無為本」</td><td>如、真如</td><td>引出「本無」各家（下兩頁）</td></tr>
+<tr><td>ātman（無我）</td><td><b>非身</b></td><td>身體、自身</td><td>無我</td><td>讓人以為只是否定<b>身體</b></td></tr>
+<tr><td>vijñāna 等</td><td><b>神、識神</b></td><td>祭祀的鬼神、精神</td><td>識</td><td>讓「神不滅」聽起來像佛教</td></tr>
+</table>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>哪一種影響比較深？</h3><p>換掉的譯語，影響<b>短</b>。</p><p>沒有換掉的，影響<b>長</b>。「道」字一直留著，直到禪宗還在問「如何是道」。</p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>小心一種誤解</h3><p>用道家的<b>字</b>，不等於有道家的<b>意思</b>。物理學用「力」，並不相信古人的力。</p><p>要看<b>推論</b>：這個字帶進來哪些新的結論？</p></div>
+<p class="src">譯語對應為一般情況，各譯師用字不一。</p>
+<aside>早期的譯者，用了很多現成的字。涅槃譯成無為，菩提譯成道，真如譯成本無，無我譯成非身，識譯成神。每個字都帶著原來的聯想。有的後來換掉了，影響比較短。有的沒有換掉，影響就很長。道這個字，到了禪宗，還在問如何是道。可是要小心，用道家的字，不等於有道家的意思。物理學用力這個字，不代表相信古人的力。判斷的方法是看推論，這個字有沒有帶進新的結論。非身就有，它讓人以為否定的只是身體，那麼神，好像可以留下來。</aside>
+</section>
+<section data-n="16" id="benwu" lang="zh-Hant">
+<svg aria-label="「本無」：一個譯語怎麼變成一種哲學；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="960" height="380" rx="16" fill="#F4EEF5"/><text x="522" y="340.6" text-anchor="end" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">道行般若經　179 年</text><rect x="540" y="300" width="418" height="58" rx="4" fill="#B4472F"/><text x="972.25" y="340.6" text-anchor="start" font-size="27" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">23.9</text><text x="522" y="432.6" text-anchor="end" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">羅什譯小品　卷 1–2</text><rect x="540" y="392" width="26" height="58" rx="4" fill="#1F7A85"/><text x="580.25" y="432.6" text-anchor="start" font-size="27" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1.5</text><text x="522" y="524.6" text-anchor="end" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">羅什譯大品　卷 1–3</text><rect x="540" y="484" width="4" height="58" rx="4" fill="#1F7A85"/><text x="558" y="524.6" text-anchor="start" font-size="27" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">0.0</text><text x="608" y="262" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「本無」每一萬字出現幾次？</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>「本無」：一個譯語怎麼變成一種哲學</h2>
+<div class="box white" style="left:1128px;top:215px;width:664px;height:380px"><h3>兩種「無」</h3><p><b>佛經的本無</b>：tathatā，一切法本來如此。講的是<b>樣子</b>。</p><p><b>王弼的無</b>：萬物都靠「無」成立。講<b>源頭</b>。</p><p>字一樣，問題不一樣。</p></div>
+<div class="box deepb" style="left:128px;top:625px;width:812px;height:260px"><p class="q">「怛薩阿竭亦復本無，一本無無有異。」</p><p class="sm">《道行般若經》〈本無品〉</p><p>意思是：如來也是「如」，同一個「如」，沒有兩樣。</p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>一個自然的誤讀</h3><p>不知道原文的讀者，會讀成「萬物<b>本來是無</b>」或「萬物<b>以無為本</b>」。</p><p>於是描述變成了<b>宇宙論</b>。這是結構的改變，不只是換字。</p></div>
+<p class="src">字頻由本簡報依 CBETA 電子佛典計算；羅什譯本只算到括號內的卷數，不是全書。</p>
+<aside>看一個具體的例子。真如，最早譯成本無。我用電子佛典算了一下。支婁迦讖的道行般若經，每一萬字出現二十四次本無，還有一品就叫本無品。到了鳩摩羅什，同類的經典，前幾卷裡幾乎沒有了，改譯成如。差別很大。本無原來的意思是，一切法本來就是這樣，講的是樣子。可是漢地的讀者，心裡有王弼的以無為本，會讀成萬物以無作為根本。描述變成了宇宙論。這就是結構改變。好在後來有新的譯本，把它修正回來。</aside>
+</section>
+<section data-n="17" id="geyi" lang="zh-Hant">
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>格義：一個被放大的名詞</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:190px"><p class="q">「以經中事數，擬配外書，為生解之例，謂之格義。」</p><p class="sm">《高僧傳》卷四〈竺法雅傳〉</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:430px;width:1664px">
+<tr><th style="width:18%"></th><th style="width:36%">通行的說法</th><th style="width:46%">梅維恆（Mair）的修正</th></tr>
+<tr><td>格義是什麼？</td><td>用老莊的<b>概念</b>，配對佛教的概念</td><td>用外書的例子，解釋佛經的<b>名數</b>（五陰、十二入）</td></tr>
+<tr><td>「格」的意思</td><td>配對</td><td>古書中沒有「配對」這個意思</td></tr>
+<tr><td>使用範圍</td><td>早期佛教的普遍方法</td><td><b>一小群人</b>、時間很短的教學法</td></tr>
+<tr><td>為什麼有名？</td><td>歷史事實</td><td>二十世紀學者把它<b>放大</b>了</td></tr>
+</table>
+<div class="box white" style="left:128px;top:770px;width:812px;height:115px"><p>道安：<b>「先舊格義，於理多違。」</b><br>當時的人就已經放棄它。</p></div>
+<div class="box rust" style="left:980px;top:770px;width:812px;height:115px"><p>教訓：「中國化」的研究史裡，也有<b>後人造出來的事實</b>。</p></div>
+<p class="src">Mair, “What is Geyi, After All?”, China Report 48（2012），大意。道安語見《高僧傳》卷五。</p>
+<aside>談中國化，一定會提到格義。通行的說法是，早期的人用老莊的概念配對佛教的概念，比如用無配空。可是請看原文。以經中事數，擬配外書。事數，是五陰、十二入這種有數字的名相。二〇一二年，梅維恆寫文章說，格這個字，古書中沒有配對的意思。格義只是竺法雅這一小群人的教學法，用來解釋一大堆名數，時間很短。它後來變得這麼有名，是二十世紀的學者放大的。他的字義解釋還有討論空間，但是提醒很重要，研究史裡，也有後人造出來的事實。</aside>
+</section>
+<section data-n="18" id="houses" lang="zh-Hant">
+<svg aria-label="六家七宗：答案是佛教的，問題是玄學的；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>六家七宗：答案是佛教的，問題是玄學的</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:17%">僧肇點名的三家</th><th style="width:30%">主張</th><th style="width:17%">得</th><th style="width:20%">失</th><th style="width:16%">漢地的資源</th></tr>
+<tr><td><b>心無</b></td><td>不要對外物起心，但外物未必沒有</td><td>「得在於神靜」</td><td>「失在於物虛」</td><td>《莊子》的虛心</td></tr>
+<tr><td><b>即色</b></td><td>色不是自己成為色，所以雖是色而非色</td><td>知道色不自己成立</td><td>沒有說到<b>色本身就是空</b></td><td>郭象的討論方式</td></tr>
+<tr><td><b>本無</b></td><td>偏重「無」，有也無，無也無</td><td>否定得徹底</td><td>把「無」<b>當成東西</b></td><td>王弼的「無」</td></tr>
+</table>
+<div class="box white" style="left:128px;top:585px;width:812px;height:300px"><h3>三家共同的問題</h3><p>他們都在問：<b>萬物的根本是有，還是無？</b></p><p>這是玄學的問題，不是般若經的問題。般若經問的是：你執著的那個東西，<b>找得到嗎</b>？</p></div>
+<div class="box teal" style="left:980px;top:585px;width:812px;height:300px"><h3>一條判斷的原則</h3><p>看中國化，不要只比<b>答案</b>，要比<b>問題</b>。</p><p>答案像佛經，而問題是玄學的：結構已經改變。<br>答案用莊子的話，而問題是佛經的：只是換了說法。</p></div>
+<p class="src">三家見僧肇〈不真空論〉，得失為大意；「漢地的資源」一欄為學界常見的推測。</p>
+<aside>東晉的時候，對空有各種解釋，後來稱為六家七宗。僧肇在不真空論裡點名批評三家。心無，不要對外物起心，但是外物未必沒有。僧肇說，得在於神靜，失在於物虛。即色，知道色不是自己成為色，可是沒有說到色本身就是空。本無，偏重無，好像真的有一個無。三家的答案不同，可是問題一樣，萬物的根本是有，還是無。這是玄學的問題。所以我建議一條原則，看中國化，不要只比答案，要比問題。</aside>
+</section>
+<section data-n="19" id="sengzhao" lang="zh-Hant">
+<svg aria-label="僧肇：用莊子的話，說龍樹的理；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>僧肇：用莊子的話，說龍樹的理</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:150px"><p class="q">「即萬物之自虛，豈待宰割以求通哉？」</p><p class="sm">僧肇《肇論・不真空論》</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:390px;width:1664px">
+<tr><th style="width:16%"></th><th style="width:30%">語言</th><th style="width:26%">問題</th><th style="width:28%">論證</th></tr>
+<tr><td>僧肇的來源</td><td>「宰割」「物我同根，是非一氣」：<b>莊子</b></td><td>空是不是「沒有」？：<b>中觀</b></td><td>不是有，也不是無，因為是緣起：<b>《中論》</b></td></tr>
+<tr><td>比較：本無家</td><td>「無」：老子、王弼</td><td>有和無哪個是根本？：玄學</td><td>無在萬物之先：玄學</td></tr>
+</table>
+<div class="box white" style="left:128px;top:655px;width:528px;height:230px"><h3>說他中國化</h3><p>滿篇莊子的句子；結尾說「<b>觸事而真</b>」，肯定眼前的事物。</p></div>
+<div class="box white" style="left:696px;top:655px;width:528px;height:230px"><h3>說他沒有</h3><p>問題和論證都來自羅什譯的<b>龍樹</b>。他剛好用這些來批評玄學化的解釋。</p></div>
+<div class="box teal" style="left:1264px;top:655px;width:528px;height:230px"><h3>我的評級</h3><p>語言很漢，<b>結構很印度</b>。移動的是重點：從「破」移向「當下就是」。</p></div>
+<p class="src">引文見〈不真空論〉；評級為本簡報的看法，也有學者認為玄學成分更重。</p>
+<aside>僧肇剛好是反過來的例子。即萬物之自虛，豈待宰割以求通哉。萬物自己就是空的，不需要把它切開才看見。宰割，讓人想到莊子的庖丁。物我同根，是非一氣，也是莊子的句型。所以很多人說他用老莊解釋佛教。但是請看問題和論證。他問的是空是不是沒有，這是中觀的問題。他的論證，不是有也不是無，因為是緣起，這是中論的論證。而且他用這些來批評玄學化的解釋。所以我評為重點移動，語言很漢，結構很印度，只是重點從破，移向當下就是。</aside>
+</section>
+<section data-n="20" id="bufan" lang="zh-Hant">
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>故意不翻：玄奘的五種不翻</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:28%">玄奘的「五不翻」</th><th style="width:34%">例子</th><th style="width:38%">理由</th></tr>
+<tr><td>一　祕密</td><td>陀羅尼</td><td>翻了就失去作用</td></tr>
+<tr><td>二　一詞多義</td><td>薄伽梵，有六個意思</td><td>選一個，就丟掉五個</td></tr>
+<tr><td>三　此地沒有</td><td>閻浮樹</td><td>沒有東西可以對應</td></tr>
+<tr><td>四　順著古例</td><td>阿耨菩提</td><td>可以翻，但是<b>大家已經習慣</b></td></tr>
+<tr><td>五　生起敬意</td><td>般若</td><td>「智慧」顯得<b>太輕</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:610px;width:812px;height:275px"><h3>這是「反中國化」嗎？</h3><p>是。五條理由都在說：<b>保留陌生感</b>，別讓讀者太快以為懂了。</p><p>第二條最哲學：翻譯會<b>強迫你決定</b>原文沒有決定的事。</p></div>
+<div class="box rust" style="left:980px;top:610px;width:812px;height:275px"><h3>可是結果很諷刺</h3><p>「般若」「涅槃」「菩提」用久了，變成漢語自己的詞，<b>不查字典也以為懂</b>。</p><p>陌生感會過期。音譯只能延後中國化，不能阻止它。</p></div>
+<p class="src">五不翻見《翻譯名義集》（宋・法雲），是後人轉述玄奘，不是玄奘自己的文章。</p>
+<aside>有沒有人反抗中國化？有。後來的書記載，玄奘有五種不翻。咒語不翻。一詞多義不翻，薄伽梵有六個意思，選一個就丟掉五個。此地沒有的東西不翻。順著古例不翻。最後一種最有意思，般若不翻成智慧，因為智慧聽起來太輕了。五條理由，其實是同一個策略，保留陌生感，不要讓讀者太快以為懂了。可是結果很諷刺，般若、涅槃、菩提，用久了，變成漢語自己的詞，大家不查字典也以為懂。陌生感會過期。</aside>
+</section>
+<section data-n="21" id="laozi" lang="zh-Hant">
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>把《老子》翻成梵文：「道」是什麼？</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:250px"><h3>道士成英等人</h3><p>「道」要翻成<b>菩提</b>（bodhi，覺悟）。</p><p>理由：「佛陀言覺，菩提言道。」從古以來，漢文佛經就是<b>用「道」翻菩提</b>的。</p></div>
+<div class="box teal" style="left:980px;top:215px;width:812px;height:250px"><h3>玄奘</h3><p>「道」要翻成<b>末伽</b>（mārga，道路）。</p><p>理由：「菩提言覺，末伽言道。」古譯錯了，習慣不是理由。</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:490px;width:1664px">
+<tr><th style="width:40%">這場爭論真正在爭什麼？</th><th style="width:30%">道士</th><th style="width:30%">玄奘</th></tr>
+<tr><td>詞義由什麼決定？</td><td>漢文裡<b>實際的用法</b></td><td><b>梵文原義</b></td></tr>
+<tr><td>佛、道的關係</td><td>終極目標<b>可以相通</b></td><td>「其致天殊」，不能混在一起</td></tr>
+<tr><td>古譯的地位</td><td>已經是傳統，有效力</td><td>錯了就要改</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:765px;width:1664px;height:120px"><p>四百年前，佛教借「道」來翻菩提；現在道士拿著這筆舊帳，要求<b>反過來兌現</b>。借來的字，會有人來要利息。</p></div>
+<p class="src">《集古今佛道論衡》卷丙、《續高僧傳》卷四。譯本是否流傳，記載不一，今已不存。</p>
+<aside>這是我最喜歡的一個案例。唐太宗命令玄奘，把老子翻成梵文。第一個字就吵起來了。道士成英等人說，道要翻成菩提，因為從古以來，漢文佛經就用道來翻菩提。玄奘說不行，菩提是覺，末伽才是道，道路的道。爭的是什麼？詞義由什麼決定。道士認為由漢文裡實際的用法決定，玄奘認為由梵文原義決定。這是很現代的語言哲學問題。更有意思的是，佛教早年借了道這個字，四百年後，道士拿著舊帳要求兌現。</aside>
+</section>
+<section data-n="22" id="words" lang="zh-Hant">
+<svg aria-label="五個漢字，打開五個新問題；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>五個漢字，打開五個新問題</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:10%">漢字</th><th style="width:31%">用來翻譯</th><th style="width:28%">漢字多出來的意思</th><th style="width:31%">打開了什麼新問題？</th></tr>
+<tr><td><b>性</b></td><td>dhātu、prakṛti、svabhāva、gotra</td><td>人性，善惡，天生</td><td>佛性＝人性？可以談<b>善惡</b></td></tr>
+<tr><td><b>理</b></td><td>yukti、nyāya、tattva 等</td><td>紋理，條理，合理</td><td>「理」可以跟<b>「事」相對</b></td></tr>
+<tr><td><b>心</b></td><td>citta、hṛdaya、manas</td><td>心臟，也是思想與道德的主人</td><td>「一心」可以當<b>萬法的根源</b></td></tr>
+<tr><td><b>體</b></td><td>svabhāva、dravya 等</td><td>身體，部分與整體</td><td>「體」可以跟<b>「用」相對</b></td></tr>
+<tr><td><b>空</b></td><td>śūnya</td><td>天空，沒有東西</td><td>容易想成<b>「什麼都沒有」</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:620px;width:1006px;height:265px"><h3>兩個機制</h3><p><b>合併</b>：好幾個梵文詞，變成同一個漢字，於是可以互相推論。例如自性、種性、佛性，都有「性」。</p><p><b>配對</b>：漢字有現成的對偶，於是產生新的成對概念。例如理／事、體／用。</p></div>
+<div class="box teal" style="left:1174px;top:620px;width:618px;height:265px"><h3>這是哲學的入口</h3><p>合併會製造<b>歧義</b>，配對會製造<b>結構</b>。</p><p>中國佛教的許多創見，就長在這兩個地方。</p></div>
+<p class="src">對應的梵文為常見例子，不同譯師、不同經論，用字不一。</p>
+<aside>這一頁是語言段的核心。五個漢字，每個都翻譯好幾個梵文詞，又帶著自己多出來的意思。這裡有兩個機制。第一個叫合併。自性、種性、佛性，梵文是不同的詞，漢文都有性字，讀者就可以把它們連在一起推論。空宗說諸法無自性，如來藏說眾生有佛性，兩個性，是同一個性嗎？梵文裡不太會有這個問題。第二個叫配對。漢字有現成的對偶，理和事，體和用。後面第四段會看到，中國佛教的創見，就長在這兩個地方。</aside>
+</section>
+<section data-n="23" id="sanzhuan" lang="zh-Hant">
+<svg aria-label="三種斷句，讀出三諦；評級：中國新創" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="420" width="528" height="64" rx="10" fill="#1F7A85"/><text x="392.0" y="463.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一轉</text><rect x="696" y="420" width="528" height="64" rx="10" fill="#8A6A14"/><text x="960.0" y="463.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二轉</text><rect x="1264" y="420" width="528" height="64" rx="10" fill="#63376E"/><text x="1528.0" y="463.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三轉</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#B4472F" stroke="#B4472F" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">二　語言：換了字，也換了問題嗎？</p>
+<h2>三種斷句，讀出三諦</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:175px"><p class="q">「如是相，如是性，如是體，如是力……」</p><p class="sm">《法華經・方便品》鳩摩羅什譯</p><p>現存梵本這裡只有五項，內容也不一樣。</p></div>
+<div class="box mist" style="left:128px;top:484px;width:528px;height:190px"><p class="q">是相<u>如</u>、是性<u>如</u></p><p>斷在「如」後面</p><p><b>空：全部一樣，都是如</b></p></div>
+<div class="box mist" style="left:696px;top:484px;width:528px;height:190px"><p class="q"><u>如是相</u>、如是性</p><p>照一般讀法</p><p><b>假：各有各的相貌</b></p></div>
+<div class="box mist" style="left:1264px;top:484px;width:528px;height:190px"><p class="q">相<u>如是</u>、性如是</p><p>斷在「是」後面</p><p><b>中：就是如此</b></p></div>
+<div class="box white" style="left:128px;top:705px;width:812px;height:180px"><h3>只有漢文做得到</h3><p>換一個斷句，意思就變。梵文有<b>格變化</b>，不能這樣玩。</p></div>
+<div class="box rust" style="left:980px;top:705px;width:812px;height:180px"><h3>算誤讀嗎？</h3><p>智顗說「依義讀文」：先有<b>三諦</b>的道理，再用它讀經。他知道自己在做什麼。</p></div>
+<p class="src">智顗《法華玄義》卷二上。十如是的梵本問題，學界多認為與羅什的翻譯有關。</p>
+<aside>語言段的最後，看一個只有漢文做得到的例子。法華經方便品，如是相，如是性，如是體。智顗說，可以有三種讀法。第一，是相如，是性如，停在如，全部一樣，都是如，這是空。第二，如是相，如是性，各有各的相貌，這是假。第三，相如是，性如是，就是這樣，這是中。同樣幾個字，換一個斷句，讀出空假中三諦。梵文有格變化，不能這樣玩。更有意思的是，現存的梵本，這裡只有五項，內容也不同。他說這是依義讀文，先有道理，再用它來讀經。</aside>
+</section>
+<section data-n="24" id="objections" lang="zh-Hant">
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>五個反對意見，五種回答</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:26%">反對的理由</th><th style="width:16%">背後的價值</th><th style="width:36%">《牟子理惑論》怎麼回答？</th><th style="width:22%">回答的方法</th></tr>
+<tr><td>剃頭，傷害父母給的身體</td><td><b>孝</b>：身體</td><td>泰伯也斷髮文身，孔子仍然稱讚他</td><td>用<b>對方的經典</b></td></tr>
+<tr><td>不結婚，沒有後代</td><td><b>孝</b>：祭祀</td><td>「妻子財物，世之餘也」</td><td>重排<b>價值的高低</b></td></tr>
+<tr><td>人死了還會再生，沒有證據</td><td><b>現世</b></td><td>魂神不滅，只有身體會朽爛</td><td>借用<b>漢地的魂魄觀</b></td></tr>
+<tr><td>用外國的方法改變中國</td><td><b>夷夏</b></td><td>孔子也想住到九夷；中國不一定在天地的中央</td><td>拆掉<b>中心</b>的概念</td></tr>
+<tr><td>佛經沒有寫在五經裡</td><td><b>經典權威</b></td><td>書不必都是孔子說的；藥能治病就好</td><td>用<b>功能</b>代替出身</td></tr>
+</table>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>注意第三個回答</h3><p>要說輪迴，就得說「魂神不滅」。可是佛教自己說<b>無我</b>。</p><p>為了通過這一關，付出的代價在<b>另一關</b>才出現（第 33 頁）。</p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>護教文章的規則</h3><p>要讓對方聽懂，就得站上<b>對方的前提</b>。</p><p>說理愈成功，自己愈像對方。這是中國化的<b>發動機</b>，不是陰謀，也不是墮落。</p></div>
+<p class="src">《弘明集》卷一。成書年代有爭議，從 2 世紀末到 5 世紀都有人主張。</p>
+<aside>第三段，倫理與政治。牟子理惑論是很早的護教文章，用問答寫成。反對的理由有五個，剃頭傷身體，沒有後代，死後再生沒證據，用外國的方法改變中國，五經裡沒寫。請看右邊的方法。用對方的經典，重排價值的高低，借用漢地的魂魄觀，拆掉中心的概念，用功能代替出身。每一招都很聰明。可是要讓對方聽懂，就得站上對方的前提。說理愈成功，自己愈像對方。所以我說，辯護就是中國化的發動機。第三個回答的代價，待會兒就會看到。</aside>
+</section>
+<section data-n="25" id="hair" lang="zh-Hant">
+<svg aria-label="剃頭的論證：用孔子打敗孔子；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>剃頭的論證：用孔子打敗孔子</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:330px"><h3>反對者的論證</h3><p class="arg"><b>P1</b>《孝經》：身體髮膚，<b>不敢毀傷</b>。</p><p class="arg"><b>P2</b>剃頭就是毀傷。</p><p class="arg"><b>C</b>剃頭就是不孝。</p><p>形式有效。要反對，只能攻擊前提。</p></div>
+<div class="box teal" style="left:980px;top:215px;width:812px;height:330px"><h3>牟子的反論證</h3><p class="arg"><b>P1</b>泰伯斷髮文身，孔子稱他<b>至德</b>。</p><p class="arg"><b>P2</b>父親溺水，兒子把他<b>倒過來</b>救活。</p><p class="arg"><b>C</b>所以「不敢毀傷」有<b>例外</b>。</p><p>用的是儒家自己的<b>經與權</b>。</p></div>
+<div class="box deepb" style="left:128px;top:570px;width:1664px;height:110px"><p class="q">「苟有大德，不拘於小。」　《弘明集》卷一《牟子理惑論》</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:690px;width:1664px">
+<tr><th style="width:50%">他做到了什麼？</th><th style="width:50%">他沒有做到什麼？</th></tr>
+<tr><td>證明剃頭<b>可以</b>不違反孝</td><td>證明出家<b>比</b>在家更孝</td></tr>
+<tr><td>不需要對方接受任何佛教前提</td><td>說明佛教<b>自己</b>為什麼要剃頭：捨離、無執</td></tr>
+</table>
+<p class="src">《弘明集》卷一，論證形式為本簡報重構。溺水的例子，原文為齊人父子渡江。</p>
+<aside>把剃頭的爭論寫成論證。孝經說，身體髮膚，不敢毀傷。剃頭是毀傷，所以剃頭不孝。形式有效，只能攻擊前提。牟子舉兩個例子。泰伯為了讓位，跑到吳越，斷髮文身，孔子卻稱讚他至德。還有，父親溺水，兒子把他倒過來吐水，平常這是大不敬，可是救了命。所以不敢毀傷有例外，這是儒家自己的經與權。他很聰明，不需要對方接受任何佛教的前提。可是代價是，佛教自己為什麼要剃頭，捨離、無執，這些理由反而不見了。</aside>
+</section>
+<section data-n="26" id="xiao" lang="zh-Hant">
+<svg aria-label="孝：印度有，中國把它放到中央；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="1000" height="470" rx="16" fill="#F4EEF5"/><text x="628" y="262" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「孝」每一萬字出現幾次？</text><text x="477" y="320.8" text-anchor="end" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《中阿含經》</text><rect x="495" y="290" width="4" height="44" rx="4" fill="#1F7A85"/><text x="513" y="320.8" text-anchor="start" font-size="26" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">0.3</text><text x="477" y="382.8" text-anchor="end" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《增壹阿含經》</text><rect x="495" y="352" width="4" height="44" rx="4" fill="#1F7A85"/><text x="513" y="382.8" text-anchor="start" font-size="26" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">0.7</text><text x="477" y="444.8" text-anchor="end" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《弘明集》</text><rect x="495" y="414" width="37" height="44" rx="4" fill="#8A6A14"/><text x="545.5217391304348" y="444.8" text-anchor="start" font-size="26" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8.4</text><text x="477" y="506.8" text-anchor="end" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《梵網經》卷下</text><rect x="495" y="476" width="77" height="44" rx="4" fill="#B4472F"/><text x="585.5217391304348" y="506.8" text-anchor="start" font-size="26" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">17.6</text><text x="477" y="568.8" text-anchor="end" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《父母恩重經》</text><rect x="495" y="538" width="268" height="44" rx="4" fill="#B4472F"/><text x="777.2608695652174" y="568.8" text-anchor="start" font-size="26" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">61.7</text><text x="477" y="630.8" text-anchor="end" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">契嵩《孝論》所在卷</text><rect x="495" y="600" width="492" height="44" rx="4" fill="#B4472F"/><text x="1000.7391304347825" y="630.8" text-anchor="start" font-size="26" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">113.1</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>孝：印度有，中國把它放到中央</h2>
+<div class="box teal" style="left:1168px;top:215px;width:624px;height:220px"><h3>印度有沒有？有</h3><p>經文：<b>報父母恩</b>，要引導他們學佛。</p><p>銘文：僧尼為父母造像。</p></div>
+<div class="box rust" style="left:1168px;top:455px;width:624px;height:230px"><h3>改變了什麼？</h3><p>印度：孝是<b>許多善行之一</b>。</p><p>漢地：孝成為<b>專門的文類</b>，有經、有論、有節日、有圖畫。</p></div>
+<div class="box white" style="left:128px;top:710px;width:812px;height:175px"><h3>讀圖要小心</h3><p>文類不同，不能直接比較。圖只說明<b>份量</b>，不證明原因。</p></div>
+<div class="box deepb" style="left:980px;top:710px;width:812px;height:175px"><h3>結論：重點移動</h3><p>舊說「孝是中國佛教的特色」要修正成：<b>印度有孝，中國把它放到中央</b>。</p></div>
+<p class="src">字頻由本簡報依 CBETA 計算，含少數非倫理意義的用例。印度銘文見 Schopen 1984。</p>
+<aside>回到一開始的考題。我算了孝字在幾部經論裡，每一萬字出現幾次。中阿含零點三，增壹阿含零點七。弘明集八點四。梵網經卷下十七點六。父母恩重經六十一點七。契嵩孝論所在的那一卷，一百一十三點一。請小心讀，文類不同，專門談孝的書當然多。但是重點就在這裡，印度的經典裡，孝是許多善行之一，沒有這種專門談孝的文類。漢地有經、有論、有節日。所以評級是重點移動。印度有孝，中國把它放到中央。</aside>
+</section>
+<section data-n="27" id="yulan" lang="zh-Hant">
+<svg aria-label="盂蘭盆：把祭祖接到僧團上；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="yulan-B4472F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B4472F" stroke="none"/></marker><marker id="yulan-E6B450" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E6B450" stroke="none"/></marker></defs><circle cx="300" cy="285" r="35" fill="#63376E" opacity="1"/><path d="M236 437 Q300 217 364 437 Z" fill="#63376E"/><circle cx="960" cy="285" r="35" fill="#8A6A14" opacity="1"/><path d="M896 437 Q960 217 1024 437 Z" fill="#8A6A14"/><circle cx="1620" cy="285" r="35" fill="#B4472F" opacity="1"/><path d="M1556 437 Q1620 217 1684 437 Z" fill="#B4472F"/><path d="M420 305 H790" fill="none" stroke="#E6B450" stroke-width="9" marker-end="url(#yulan-E6B450)"/><path d="M1090 305 H1460" fill="none" stroke="#B4472F" stroke-width="9" marker-end="url(#yulan-B4472F)"/><text x="300" y="485" text-anchor="middle" font-size="32" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">子孫</text><text x="960" y="485" text-anchor="middle" font-size="32" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">僧眾（安居結束）</text><text x="1620" y="485" text-anchor="middle" font-size="32" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">現在父母、七世父母</text><text x="605" y="280" text-anchor="middle" font-size="28" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">供養食物</text><text x="1275" y="280" text-anchor="middle" font-size="28" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">功德轉給他們</text><path d="M1560 525 C1300 595 620 595 370 530" stroke="#CDB4D3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="960" y="567" text-anchor="middle" font-size="27" font-weight="700" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">家族平安</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>盂蘭盆：把祭祖接到僧團上</h2>
+<table style="position:absolute;margin:0;font-size:25px;left:128px;top:592px;width:1664px">
+<tr><th style="width:34%">要素</th><th style="width:33%">印度</th><th style="width:33%">漢地</th></tr>
+<tr><td>安居結束那天供養僧眾</td><td>有：<b>自恣日</b></td><td>有</td></tr>
+<tr><td>把功德轉給死去的親人</td><td>有</td><td>有</td></tr>
+<tr><td>對象是「<b>七世父母</b>」</td><td>少數銘文、經典有類似說法</td><td><b>主角</b>：剛好對應祭祖</td></tr>
+<tr><td>全民節日、朝廷辦理</td><td><b>沒有找到</b></td><td>有：七月十五</td></tr>
+</table>
+<p class="src">《佛說盂蘭盆經》，是否譯自印度有爭議。Teiser, The Ghost Festival in Medieval China（1988），大意。</p>
+<aside>盂蘭盆是孝道最成功的制度。經文說，目連的母親生在餓鬼道，目連神通第一，送飯給她，飯卻變成火炭。佛陀說，靠你一個人不行，要在七月十五日，僧眾安居結束那天，供養僧眾，七世父母就能得救。請看圖，原來祭祖是子孫直接供養祖先。現在中間插進了僧團。子孫供養僧眾，僧眾的功德轉給祖先，祖先保佑家族。僧團不再是家庭的敵人，變成家庭不可少的一站。單獨看，每個要素印度大多有，組合起來的位置是新的。</aside>
+</section>
+<section data-n="28" id="qisong" lang="zh-Hant">
+<svg aria-label="契嵩：孝不只相容，而且是戒的根據；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>契嵩：孝不只相容，而且是戒的根據</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:140px"><p class="q">「夫孝也者，大戒之所先也。戒也者，眾善之所以生也。」</p><p class="sm">契嵩（1007–1072）《輔教編・孝論》</p></div>
+<div class="box white" style="left:128px;top:380px;width:812px;height:300px"><h3>契嵩的論證（重構）</h3><p class="arg"><b>P1</b>一切善從<b>戒</b>生出來。</p><p class="arg"><b>P2</b>戒以<b>孝</b>為先：孝名為戒。</p><p class="arg"><b>P3</b>佛教的孝，及於<b>一切眾生</b>和來生。</p><p class="arg"><b>C</b>佛教比儒家更完全地實現了孝。</p></div>
+<div class="box rust" style="left:980px;top:380px;width:812px;height:300px"><h3>結構改變在哪裡？</h3><p>牟子：剃頭<b>不違反</b>孝。（防守）</p><p>契嵩：孝是戒的<b>根據</b>。（基礎）</p><p>從「可以相容」到「本來就是地基」，中間隔了大約八百年。</p></div>
+<div class="box white" style="left:128px;top:705px;width:812px;height:180px"><h3>可以質疑的地方</h3><p>P1 的「先」是<b>時間上</b>先，還是<b>道理上</b>先？孝如果是根據，沒有父母的人怎麼受戒？</p></div>
+<div class="box teal" style="left:980px;top:705px;width:812px;height:180px"><h3>為什麼在宋代？</h3><p>歐陽修等人排佛，儒學復興。契嵩要說服的是<b>讀書人</b>，書也獻給了仁宗。</p></div>
+<p class="src">《鐔津文集》卷三。論證形式為本簡報重構。與牟子的間隔，依《理惑論》成書年代的不同說法而異。</p>
+<aside>到了北宋，契嵩又往前走一步。夫孝也者，大戒之所先也。重構一下，一切善從戒生出來，戒以孝為先，佛教的孝又及於一切眾生和來生，所以佛教比儒家更完全地實現了孝。請和牟子比較。牟子說，剃頭不違反孝，這是防守。契嵩說，孝是戒的根據，這是基礎。在印度，持戒的根據是止息煩惱、導向解脫。現在根據換了，這就是結構改變。同一個題目，前後八百年，評級不同。所以說佛教的孝道，要說是哪一個時代的。</aside>
+</section>
+<section data-n="29" id="king" lang="zh-Hant">
+<svg aria-label="方外：用莊子保護印度的規矩；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>方外：用莊子保護印度的規矩</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:136px"><p class="q">「求宗不由於順化。」　「不順化以求宗。」</p><p class="sm">慧遠《沙門不敬王者論・出家》（404 年）</p></div>
+<div class="box white" style="left:128px;top:365px;width:812px;height:278px"><h3>慧遠的論證（重構）</h3><p class="arg"><b>P1</b>跪拜，是回報君主<b>養育</b>的恩。</p><p class="arg"><b>P2</b>在家人順著生命的變化，<b>受這份恩</b>。</p><p class="arg"><b>P3</b>出家人要離開變化，<b>不求這份恩</b>。</p><p class="arg"><b>C</b>所以出家人不必跪拜。</p></div>
+<div class="box teal" style="left:980px;top:365px;width:812px;height:278px"><h3>用了誰的概念？</h3><p>「<b>方外</b>之賓」出自《莊子》。</p><p>「<b>化</b>」「<b>宗</b>」「<b>體極</b>」是玄學的用語。</p><p>要保護的卻是印度的原則：<b>出家人不拜在家人</b>。</p></div>
+<table style="position:absolute;margin:0;font-size:25px;left:128px;top:648px;width:1664px">
+<tr><th style="width:22%">後來怎麼了？</th><th style="width:40%">爭論</th><th style="width:38%">結果</th></tr>
+<tr><td>東晉</td><td>桓玄要求跪拜</td><td>沒有執行</td></tr>
+<tr><td>唐高宗（662）</td><td>命令僧道拜君主和父母</td><td>大臣討論後，<b>改為只拜父母</b>，後來也停止</td></tr>
+<tr><td>宋以後</td><td>僧人上書自稱「臣」</td><td>制度上已經<b>屬於國家</b></td></tr>
+</table>
+<p class="src">《弘明集》卷五；662 年事見《集沙門不應拜俗等事》，大意。論證形式為本簡報重構。</p>
+<aside>見了皇帝要不要跪？印度的規矩，出家人不拜在家人。慧遠怎麼辯護？跪拜，是回報君主養育的恩。在家人順著生命的變化，受這份恩。出家人要離開變化，不求這份恩。所以不必跪。請看他的用詞，方外之賓出自莊子，化、宗、體極，是玄學的話。用中國的概念，保護印度的規矩。這是一個很漂亮的例子，說明中國化不一定是退讓，也可以是防禦。可惜在制度上，這條線後來守不住。到了宋代，僧人上書給皇帝，自己稱臣。</aside>
+</section>
+<section data-n="30" id="office" lang="zh-Hant">
+<svg aria-label="最深的改變不在經論，在戶籍；評級：中國新創" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="office-2B2230" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2B2230" stroke="none"/></marker></defs><path d="M432 300 L456 300" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#office-2B2230)"/><path d="M772 300 L796 300" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#office-2B2230)"/><path d="M1113 300 L1137 300" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#office-2B2230)"/><path d="M1454 300 L1478 300" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#office-2B2230)"/><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#B4472F" stroke="#B4472F" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>最深的改變不在經論，在戶籍</h2>
+<div class="box mist c" style="left:128px;top:215px;width:300px;height:170px"><h3>後秦　約 405</h3><p>僧䂮任<b>僧正</b></p></div>
+<div class="box mist c" style="left:468px;top:215px;width:300px;height:170px"><h3>北魏</h3><p>道人統、<b>沙門統</b></p></div>
+<div class="box ochre c" style="left:809px;top:215px;width:300px;height:170px"><h3>唐</h3><p>祠部發<b>度牒</b></p></div>
+<div class="box rust c" style="left:1150px;top:215px;width:300px;height:170px"><h3>宋</h3><p>朝廷指派<b>住持</b></p></div>
+<div class="box deepb c" style="left:1491px;top:215px;width:300px;height:170px"><h3>元明清</h3><p>專設<b>衙門</b></p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:415px;width:1664px">
+<tr><th style="width:24%"></th><th style="width:34%">律典裡的僧團</th><th style="width:42%">漢地的僧團</th></tr>
+<tr><td>誰決定誰能出家？</td><td>僧團開會表決（<b>羯磨</b>）</td><td>僧團受戒，但要有<b>國家發的證件</b></td></tr>
+<tr><td>誰處罰僧人？</td><td>僧團自己</td><td>重罪由<b>國法</b>處理，輕罪由僧官</td></tr>
+<tr><td>誰選領導人？</td><td>依戒臘，沒有單一領袖</td><td>大寺住持由<b>官方指派</b></td></tr>
+<tr><td>君主的角色</td><td>護持者</td><td>護持者，也是<b>管理者</b></td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:745px;width:812px;height:140px"><p class="q">「不依國主，則法事難立。」</p><p class="sm">道安，見《高僧傳》卷五</p></div>
+<div class="box white" style="left:980px;top:745px;width:812px;height:140px"><p>僧官和度牒，在印度的律典裡<b>找不到對應</b>。影響最深的中國化，可能不在經論，而在<b>戶籍</b>。</p></div>
+<p class="src">《大宋僧史略》卷中：「此土立僧官，秦䂮為始也。」各代制度為大意；印度實際情形也不一定完全照律典。</p>
+<aside>研究思想的人容易忽略制度。看這條線。後秦設僧正，書上說，此土立僧官，秦䂮為始。北魏有沙門統，唐代由祠部發度牒，宋代由朝廷指派大寺的住持。和律典比較，誰能出家，本來僧團開會決定，現在要有國家發的證件。誰處罰，誰選領導人，都變了。君主從護持者變成管理者。僧官和度牒，在印度的律典裡找不到對應，所以評為新創。這也提醒我們，影響最深的中國化，可能不在經論，而在戶籍。</aside>
+</section>
+<section data-n="31" id="yixia" lang="zh-Hant">
+<svg aria-label="夷夏之辨：相同就多餘，不同就外來；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>夷夏之辨：相同就多餘，不同就外來</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:150px"><p class="q">「佛者，夷狄之一法耳。」</p><p class="sm">韓愈〈論佛骨表〉（819），見《佛祖歷代通載》卷十五</p></div>
+<div class="box teal" style="left:980px;top:215px;width:812px;height:150px"><p class="q">「周孔即佛，佛即周孔，蓋外內名之耳。」</p><p class="sm">孫綽〈喻道論〉，《弘明集》卷三</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:390px;width:1664px">
+<tr><th style="width:24%">論證</th><th style="width:43%">怎麼說</th><th style="width:33%">哲學上的毛病</th></tr>
+<tr><td>顧歡：<b>風俗不同</b></td><td>中國人性善，夷人性惡，所以教法不能混用</td><td>前提是<b>種族的人性論</b></td></tr>
+<tr><td>韓愈：<b>出身不對</b></td><td>先王的時代沒有佛，所以不該有</td><td><b>起源謬誤</b>：來源不能決定真假</td></tr>
+<tr><td>孫綽：<b>名異實同</b></td><td>佛與周孔，只是內外的不同名稱</td><td>如果一樣，<b>為什麼還需要佛教？</b></td></tr>
+<tr><td>謝鎮之等：<b>人性普遍</b></td><td>人同屬天地人「三才」，哪裡分夷夏？</td><td>要說明<b>為什麼風俗還是不同</b></td></tr>
+</table>
+<div class="box rust" style="left:128px;top:730px;width:1664px;height:155px"><h3>一個兩難</h3><p>說佛教和儒家<b>不同</b>，就是外來的；說<b>相同</b>，就是多餘的。後來的三教會通，都在這個兩難裡找出路：<b>目標相通，深淺不同</b>。</p></div>
+<p class="src">顧歡、謝鎮之之說見《南齊書》《弘明集》卷六，大意。</p>
+<aside>南朝的時候，道士顧歡寫夷夏論，說中國人性善，夷人性惡，教法不能混用。唐代韓愈說，佛者夷狄之一法耳。這兩個論證都有毛病，前一個靠種族的人性論，後一個是起源謬誤，來源不能決定真假。佛教這邊，孫綽說，周孔即佛，佛即周孔，只是內外的名稱不同。聽起來很好，可是如果一樣，為什麼還需要佛教？這就是兩難。說不同，就是外來的，說相同，就是多餘的。後來三教會通的理論，都是在找第三條路，目標相通，深淺不同。</aside>
+</section>
+<section data-n="32" id="karma" lang="zh-Hant">
+<svg aria-label="誰受報？家族，還是個人？；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="karma-63376E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#63376E" stroke="none"/></marker><marker id="karma-B4472F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B4472F" stroke="none"/></marker></defs><rect x="128" y="215" width="812" height="300" rx="16" fill="#F4EEF5"/><rect x="980" y="215" width="812" height="300" rx="16" fill="#F4EEF5"/><text x="534" y="258" text-anchor="middle" font-size="30" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《易傳》：家族的報應</text><text x="1386" y="258" text-anchor="middle" font-size="30" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛教：個人的報應</text><circle cx="250" cy="370" r="40" fill="#B4472F" opacity="1"/><text x="250" y="450" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">祖父</text><path d="M302 370 H468" fill="none" stroke="#B4472F" stroke-width="6" marker-end="url(#karma-B4472F)"/><circle cx="534" cy="370" r="40" fill="#B4472F" opacity="0.65"/><text x="534" y="450" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">父親</text><path d="M586 370 H752" fill="none" stroke="#B4472F" stroke-width="6" marker-end="url(#karma-B4472F)"/><circle cx="818" cy="370" r="40" fill="#B4472F" opacity="0.35"/><text x="818" y="450" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">自己</text><circle cx="1102" cy="370" r="40" fill="#1F7A85" opacity="1"/><text x="1102" y="450" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">前生</text><path d="M1154 370 H1320" fill="none" stroke="#63376E" stroke-width="6" marker-end="url(#karma-63376E)"/><circle cx="1386" cy="370" r="40" fill="#1F7A85" opacity="1"/><text x="1386" y="450" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">今生</text><path d="M1438 370 H1604" fill="none" stroke="#63376E" stroke-width="6" marker-end="url(#karma-63376E)"/><circle cx="1670" cy="370" r="40" fill="#1F7A85" opacity="1"/><text x="1670" y="450" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">來生</text><text x="534" y="496" text-anchor="middle" font-size="27" font-weight="500" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「積善餘慶，積惡餘殃」</text><text x="1386" y="496" text-anchor="middle" font-size="27" font-weight="500" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「受之無主，必由於心」</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>誰受報？家族，還是個人？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:535px;width:1664px">
+<tr><th style="width:34%">難題</th><th style="width:33%">家族報應</th><th style="width:33%">個人報應</th></tr>
+<tr><td>好人短命，壞人享福</td><td>「餘慶」會落在子孫身上</td><td>慧遠：有<b>現報、生報、後報</b></td></tr>
+<tr><td>孩子為什麼受父親的罪？</td><td><b>沒辦法回答</b></td><td>各人受各人的</td></tr>
+<tr><td>我能為死去的父母做什麼？</td><td>祭祀</td><td>嚴格說，<b>什麼也不能做</b></td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:800px;width:1664px;height:85px"><p>漢地的解法：兩個都要。業是自己的，但功德可以<b>回向</b>給祖先。</p></div>
+<p class="src">引文見《弘明集》卷十一、卷五〈三報論〉。回向在印度也有，漢地把它用在祖先身上。</p>
+<aside>報應的觀念，中國本來就有。易傳說，積善餘慶，積惡餘殃，報應落在家族上。佛教說，報應落在個人的前生、今生、來生。佛教有優勢，好人短命怎麼解釋？慧遠寫三報論，說有現報、生報、後報。孩子為什麼要受父親的罪，家族報應答不出來，個人報應可以。可是佛教有一個弱點，如果各人受各人的，我能為死去的父母做什麼？嚴格說，什麼也不能做。漢地的解法是兩個都要，業是自己的，功德卻可以回向。理論上有張力，生活上很好用。</aside>
+</section>
+<section data-n="33" id="soul" lang="zh-Hant">
+<svg aria-label="為了說輪迴，佛教證明了靈魂？；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">三　倫理與政治：最難通過的關</p>
+<h2>為了說輪迴，佛教證明了靈魂？</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:140px"><p class="q">「火之傳於薪，猶神之傳於形。」</p><p class="sm">慧遠《沙門不敬王者論・形盡神不滅》</p></div>
+<div class="box white" style="left:128px;top:380px;width:812px;height:300px"><h3>怎麼走到這一步？</h3><p class="arg"><b>一</b>要說報應，就要說<b>來生</b>。</p><p class="arg"><b>二</b>對手問：身體沒了，<b>誰</b>去受報？</p><p class="arg"><b>三</b>漢語裡現成的答案是「<b>神</b>」。</p><p class="arg"><b>四</b>於是佛教徒開始證明「神不滅」。</p></div>
+<div class="box rust" style="left:980px;top:380px;width:812px;height:300px"><h3>可是無我呢？</h3><p>印度的佛教徒，用<b>相續</b>回答：像火焰一根接一根，沒有「同一把」火。</p><p>慧遠的比喻看起來一樣，重點卻反過來：薪換了，<b>火還是火</b>。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:700px;width:1664px">
+<tr><th style="width:40%">同一個比喻</th><th style="width:32%">強調</th><th style="width:28%">結論</th></tr>
+<tr><td>《那先比丘經》：燈火整夜燃燒</td><td>前後的火<b>不一也不異</b></td><td>不需要自我</td></tr>
+<tr><td>慧遠：火傳到不同的薪</td><td>火<b>傳過去</b>了</td><td>有一個神不滅</td></tr>
+</table>
+<p class="src">慧遠的「神」是否等於自我，學界有不同解釋；也有人把它理解成法身或佛性。</p>
+<aside>這就是牟子留下的那筆帳。要說報應，就要說來生。對手問，身體沒了，誰去受報？漢語裡現成的答案是神。於是佛教徒開始證明神不滅。慧遠說，火之傳於薪，猶神之傳於形。薪換了，火傳過去。奇怪的是，印度也用火的比喻，那先比丘經說，燈火整夜燃燒，前後的火，不一也不異，用來說明不需要自我。同一個比喻，結論相反。這是結構改變。它是漢地的創見嗎？比較公平的說法是，辯論的壓力，加上神這個字，一起推出來的。</aside>
+</section>
+<section data-n="34" id="shift" lang="zh-Hant">
+<svg aria-label="四個重心的移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="shift-CFC3D2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#CFC3D2" stroke="none"/></marker></defs><text x="228" y="336" text-anchor="middle" font-size="32" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">談什麼</text><rect x="340" y="280" width="600" height="90" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="640.0" y="335.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">諸法是空的，沒有自性</text><path d="M960 325 H1012" fill="none" stroke="#CFC3D2" stroke-width="8" marker-end="url(#shift-CFC3D2)"/><rect x="1040" y="280" width="752" height="90" rx="10" fill="#63376E"/><text x="1416.0" y="335.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">眾生本來具有覺悟的可能</text><text x="228" y="446" text-anchor="middle" font-size="32" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">怎麼談</text><rect x="340" y="390" width="600" height="90" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="640.0" y="445.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">分析：拆開來，逐項檢查</text><path d="M960 435 H1012" fill="none" stroke="#CFC3D2" stroke-width="8" marker-end="url(#shift-CFC3D2)"/><rect x="1040" y="390" width="752" height="90" rx="10" fill="#1F7A85"/><text x="1416.0" y="445.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">圓融：放回去，互相含攝</text><text x="228" y="556" text-anchor="middle" font-size="32" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">在哪裡</text><rect x="340" y="500" width="600" height="90" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="640.0" y="555.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">離開輪迴，到彼岸</text><path d="M960 545 H1012" fill="none" stroke="#CFC3D2" stroke-width="8" marker-end="url(#shift-CFC3D2)"/><rect x="1040" y="500" width="752" height="90" rx="10" fill="#567A33"/><text x="1416.0" y="555.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">就在日常生活裡</text><text x="228" y="666" text-anchor="middle" font-size="32" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">多久</text><rect x="340" y="610" width="600" height="90" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="640.0" y="665.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三大阿僧祇劫，一步一步</text><path d="M960 655 H1012" fill="none" stroke="#CFC3D2" stroke-width="8" marker-end="url(#shift-CFC3D2)"/><rect x="1040" y="610" width="752" height="90" rx="10" fill="#B4472F"/><text x="1416.0" y="665.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">當下，一念之間</text><text x="640" y="256" text-anchor="middle" font-size="28" font-weight="700" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度論書裡常見的重點</text><text x="1416" y="256" text-anchor="middle" font-size="28" font-weight="700" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">漢地宗派裡常見的重點</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>四個重心的移動</h2>
+<div class="box white" style="left:128px;top:735px;width:812px;height:150px"><h3>不是有和沒有</h3><p>右邊的四項，<b>印度都有經典依據</b>。漢地選了它們，放到中央。</p></div>
+<div class="box rust" style="left:980px;top:735px;width:812px;height:150px"><h3>所以問題變成</h3><p>印度的選單上有很多道菜，<b>為什麼漢地總是點這幾道？</b></p></div>
+<p class="src">四項為概括，反例很多：玄奘一系重分析，淨土重來世。</p>
+<aside>第四段，義理。先看大趨勢。談什麼，從諸法空，移到眾生本來有覺悟的可能。怎麼談，從分析，拆開來檢查，移到圓融，放回去互相含攝。在哪裡，從離開輪迴，移到日常生活。多久，從三大阿僧祇劫，移到當下一念。請注意，右邊四項，印度都有經典依據。所以不是有和沒有的問題，是選擇的問題。印度的選單上有很多道菜，為什麼漢地總是點這幾道？接下來十二頁，都在回答這個問題。</aside>
+</section>
+<section data-n="35" id="foxing" lang="zh-Hant">
+<svg aria-label="佛性：印度的少數派，漢地的主流；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>佛性：印度的少數派，漢地的主流</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:26%">主張</th><th style="width:28%">印度的依據</th><th style="width:22%">在印度的地位</th><th style="width:24%">在漢地的地位</th></tr>
+<tr><td>一切眾生都有佛性</td><td>《大般涅槃經》《如來藏經》</td><td><b>許多學派之一</b></td><td><b>主流</b></td></tr>
+<tr><td>斷善根的人也能成佛</td><td>《涅槃經》後半部</td><td>有爭議</td><td>道生首先提出，後來<b>成為共識</b></td></tr>
+<tr><td>有人永遠不能成佛</td><td>瑜伽行派的<b>種性說</b></td><td>重要學派的正式主張</td><td>玄奘、窺基；<b>後來邊緣化</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:500px;width:812px;height:385px"><h3>道生的故事，該怎麼讀？</h3><p>六卷《泥洹經》說一闡提不能成佛。道生說：「<b>阿闡提人，皆得成佛。</b>」被趕出僧團。</p><p>後來大本《涅槃經》譯出，果然說可以。</p><p>他不是憑空創造，而是從<b>整部經的道理</b>，推出了經文還沒有說的話。</p></div>
+<div class="box teal" style="left:980px;top:500px;width:812px;height:385px"><h3>為什麼漢地選這一道？</h3><p>三個候選的解釋：</p><p class="arg"><b>甲</b>孟子說<b>人皆可以為堯舜</b>，早就習慣這樣想。</p><p class="arg"><b>乙</b>大本《涅槃經》<b>剛好</b>在這個時候譯出。</p><p class="arg"><b>丙</b>開放的教義，<b>傳教比較容易</b>。</p><p>甲最流行，但是很難排除乙和丙。</p></div>
+<p class="src">道生事見《高僧傳》卷七。三個解釋的並列為本簡報所加。</p>
+<aside>佛性是最常被說成中國化的例子。先查印度，涅槃經、如來藏經都說眾生有佛性，所以印度已有。可是在印度，它只是許多說法之一。瑜伽行派主張五種種性，有的人永遠不能成佛。到了漢地，佛性成為主流，玄奘帶回來的種性說，反而被邊緣化。為什麼？最流行的解釋是孟子，人皆可以為堯舜。可是還有兩個候選，涅槃經剛好這時候譯出，或者開放的教義傳教比較容易。按照我們的定義，要比較各種解釋，不能只挑最像的那一個。</aside>
+</section>
+<section data-n="36" id="qixin" lang="zh-Hant">
+<svg aria-label="《起信論》：一心開二門；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="qixin-CFC3D2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#CFC3D2" stroke="none"/></marker></defs><rect x="760" y="225" width="400" height="90" rx="10" fill="#2C1633"/><text x="960.0" y="284.4" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一心</text><path d="M860 320 L520 400" fill="none" stroke="#CFC3D2" stroke-width="7" marker-end="url(#qixin-CFC3D2)"/><path d="M1060 320 L1400 400" fill="none" stroke="#CFC3D2" stroke-width="7" marker-end="url(#qixin-CFC3D2)"/><rect x="228" y="410" width="600" height="90" rx="10" fill="#1F7A85"/><text x="528.0" y="466.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">心真如門：不生不滅</text><rect x="1092" y="410" width="600" height="90" rx="10" fill="#B4472F"/><text x="1392.0" y="466.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">心生滅門：有生有滅</text><rect x="1092" y="540" width="280" height="76" rx="10" fill="#E6B450"/><text x="1232.0" y="589.52" text-anchor="middle" font-size="32" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">覺</text><rect x="1412" y="540" width="280" height="76" rx="10" fill="#CFC3D2"/><text x="1552.0" y="589.52" text-anchor="middle" font-size="32" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不覺</text><path d="M1240 505 V530" fill="none" stroke="#CFC3D2" stroke-width="5" marker-end="url(#qixin-CFC3D2)"/><path d="M1550 505 V530" fill="none" stroke="#CFC3D2" stroke-width="5" marker-end="url(#qixin-CFC3D2)"/><rect x="1092" y="650" width="600" height="70" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="1392.0" y="695.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">始覺 → 回到本覺</text><path d="M1230 620 V642" fill="none" stroke="#CFC3D2" stroke-width="5" marker-end="url(#qixin-CFC3D2)"/><rect x="228" y="540" width="600" height="180" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="528.0" y="640.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><text x="528" y="598" text-anchor="middle" font-size="30" font-weight="700" fill="#63376E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">水的比喻</text><text x="528" y="642" text-anchor="middle" font-size="28" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">水性是濕，不會變；</text><text x="528" y="684" text-anchor="middle" font-size="28" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">風吹起浪，浪有生滅。</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>《起信論》：一心開二門</h2>
+<div class="box deepb" style="left:128px;top:745px;width:812px;height:140px"><p class="q">「依一心法，有二種門。」</p><p class="sm">《大乘起信論》</p></div>
+<div class="box rust" style="left:980px;top:745px;width:812px;height:140px"><p>新的地方：真如和生滅，<b>同屬一心</b>。唯識學派說，真如是理，不會生起什麼；這裡的真如卻<b>參與</b>了迷與悟。</p></div>
+<p class="src">圖為簡化。與唯識學派的對照，依玄奘一系的說法。</p>
+<aside>大乘起信論，可能是影響漢傳佛教最深的一部論。它的骨架很簡單，依一心法，有二種門。一門是真如，不生不滅。一門是生滅，有生有滅。生滅門裡有覺，有不覺。修行，叫始覺，就是回到本來的覺，本覺。用水來比喻，水性是濕，不會變，風吹起浪，浪有生滅。新的地方在哪裡？唯識學派說，真如是道理，不會生起什麼。這裡的真如卻和生滅同屬一心，參與了迷與悟。這個改變，是結構上的。那麼，它是印度來的，還是漢地寫的？</aside>
+</section>
+<section data-n="37" id="author" lang="zh-Hant">
+<svg aria-label="《起信論》是誰寫的？" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 320 H1720" stroke="#CFC3D2" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="290" cy="320" r="17" fill="#675A6C" opacity="1"/><text x="290" y="282" text-anchor="middle" font-size="29" font-weight="700" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">594</text><text x="290" y="372" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《法經錄》</text><text x="290" y="410" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">列入「疑惑」</text><circle cx="625" cy="320" r="17" fill="#B4472F" opacity="1"/><text x="625" y="282" text-anchor="middle" font-size="29" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1910–20 年代</text><text x="625" y="372" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">望月信亨</text><text x="625" y="410" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">主張漢地撰述</text><circle cx="960" cy="320" r="17" fill="#8A6A14" opacity="1"/><text x="960" y="282" text-anchor="middle" font-size="29" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1922 起</text><text x="960" y="372" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">梁啟超、歐陽竟無、</text><text x="960" y="410" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">章太炎、太虛論戰</text><circle cx="1295" cy="320" r="17" fill="#1F7A85" opacity="1"/><text x="1295" y="282" text-anchor="middle" font-size="29" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">戰後</text><text x="1295" y="372" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">柏木弘雄、竹村牧男</text><text x="1295" y="410" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">比對北朝地論文獻</text><circle cx="1630" cy="320" r="17" fill="#63376E" opacity="1"/><text x="1630" y="282" text-anchor="middle" font-size="29" font-weight="700" fill="#63376E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2017</text><text x="1630" y="372" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">大竹晉：北朝人</text><text x="1630" y="410" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">用漢文文獻拼成</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>《起信論》是誰寫的？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:435px;width:1664px">
+<tr><th style="width:28%">如果它是……</th><th style="width:36%">印度撰述</th><th style="width:36%">漢地撰述</th></tr>
+<tr><td>教理上的權威</td><td>馬鳴造，有祖師背書</td><td>失去<b>作者</b>的權威</td></tr>
+<tr><td>歷史上的意義</td><td>印度如來藏思想的<b>綜合</b></td><td>漢地最有<b>原創性</b>的佛教論書</td></tr>
+<tr><td>一心二門對不對？</td><td><b>沒有影響</b></td><td><b>沒有影響</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:715px;width:812px;height:170px"><h3>目前的狀況</h3><p>多數學者傾向<b>六世紀中國北方</b>成書，細節仍在討論。作者沒有定論。</p></div>
+<div class="box deepb" style="left:980px;top:715px;width:812px;height:170px"><h3>哲學的提醒</h3><p>「誰寫的」和「對不對」是兩個問題。發現它是漢地寫的，既不是<b>貶低</b>，也不是<b>證明</b>。</p></div>
+<p class="src">《法經錄》即《眾經目錄》。大竹晋『大乗起信論成立問題の研究』（2017），大意。</p>
+<aside>傳統說，起信論是馬鳴造，真諦譯。可是隋代的經錄，已經把它放在疑惑那一類。二十世紀初，望月信亨主張是漢地寫的。梁啟超、歐陽竟無、章太炎、太虛都捲入論戰。戰後的學者比對北朝地論學派的文獻。二〇一七年，大竹晉出書，主張它是北朝人用漢文佛典拼成的。目前多數學者傾向六世紀的中國北方。如果是這樣，它就是漢地最有原創性的佛教論書。請注意表格最後一列，一心二門對不對，和誰寫的沒有關係。</aside>
+</section>
+<section data-n="38" id="benjue" lang="zh-Hant">
+<svg aria-label="性寂與性覺：1943 年的一場通信；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>性寂與性覺：1943 年的一場通信</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:285px"><h3>呂澂：性寂</h3><p>印度說「心性本淨」，是說心的本性和煩惱<b>不相應</b>。</p><p>本淨是<b>道理</b>，不是已經有一個覺悟在裡面。修行是<b>革新</b>：把心徹底轉變。</p></div>
+<div class="box teal" style="left:980px;top:215px;width:812px;height:285px"><h3>熊十力（與《起信論》）：性覺</h3><p>本性不只是寂靜，也是<b>覺</b>。</p><p>修行是<b>返本</b>：把本來有的，恢復過來。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:520px;width:1664px">
+<tr><th style="width:24%">用中毒來想</th><th style="width:38%">性寂</th><th style="width:38%">性覺</th></tr>
+<tr><td>現在的狀況</td><td>身體裡沒有健康，只有<b>可以健康的道理</b></td><td>身體<b>本來就健康</b>，只是被遮住</td></tr>
+<tr><td>要做什麼？</td><td>吃新的藥，換掉體質</td><td>把毒排掉就好</td></tr>
+<tr><td>危險</td><td>怎麼從完全沒有，生出覺悟？</td><td>既然本來覺悟，<b>為什麼還要修？</b></td></tr>
+<tr><td>社會後果（呂澂的批評）</td><td>要求改變現狀</td><td>容易<b>安於現狀</b></td></tr>
+</table>
+<div class="box mist tight" style="left:128px;top:840px;width:1664px;height:50px"><p class="sm">呂澂認為，「覺」來自<b>誤譯與誤解</b>；批評者說，誤解也可以是創造。</p></div>
+<p class="src">通信後刊於《中國哲學》第 11 輯（1984）。引述為大意，中毒的比喻為本簡報所加。</p>
+<aside>一九四三年，呂澂和熊十力通信，辯論佛學根本問題。呂澂說，印度講心性本淨，意思是心的本性和煩惱不相應，那是一個道理，叫性寂。中國從起信論以來，說本性就是覺，叫性覺。他認為這是錯的。差別在哪裡？用身體來想。性寂是，身體有可以健康的道理，但是要吃新的藥。性覺是，身體本來健康，把毒排掉就好。一個是革新，一個是返本。呂澂還有社會批評，說本來就好的人，容易安於現狀。各位可以想想，教義和社會態度，真的有這麼直接的關係嗎？</aside>
+</section>
+<section data-n="39" id="mencius" lang="zh-Hant">
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>佛性是孟子的性善嗎？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:40%">孟子：性善</th><th style="width:40%">佛性（漢地常見的理解）</th></tr>
+<tr><td>有的是什麼？</td><td>惻隱、羞惡、辭讓、是非的<b>端</b></td><td>覺悟的<b>可能</b>，或本來的覺悟</td></tr>
+<tr><td>範圍</td><td>人；用來區別<b>人和禽獸</b></td><td><b>一切眾生</b>，禽獸也有</td></tr>
+<tr><td>為什麼會做壞事？</td><td>沒有好好培養，環境不好</td><td>無明<b>遮蓋</b>了它</td></tr>
+<tr><td>怎麼做？</td><td><b>擴充</b>：像火剛點燃，泉水剛湧出</td><td><b>去除</b>遮蓋，或直接看見</td></tr>
+<tr><td>最後是什麼？</td><td>成聖人，治理天下</td><td>成佛，度眾生</td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:812px;height:235px"><h3>支持「孟子的影響」</h3><p>兩邊都說<b>人人可以</b>，也都說<b>向內找</b>。漢地的讀者，熟悉孟子的說法。</p></div>
+<div class="box rust" style="left:980px;top:650px;width:812px;height:235px"><h3>一個時間上的麻煩</h3><p>五世紀佛性流行的時候，《孟子》<b>還不是</b>必讀的經典，地位遠不如後來。影響也可能<b>倒過來</b>：佛性論讓宋人重新發現孟子。</p></div>
+<p class="src">《孟子》在北宋以後才列入經部，南宋朱熹編入四書。倒過來的影響是一種可能的解釋，不是定論。</p>
+<aside>很多書說，佛性流行，是因為孟子的性善論。我們來檢查。相同的地方，兩邊都說人人可以，都要向內找。不同的地方更多。孟子的性用來區別人和禽獸，佛性卻禽獸也有。孟子的工夫是擴充，像火剛點燃，佛性的工夫是去除遮蓋。還有一個時間上的麻煩。五世紀佛性流行的時候，孟子還不是必讀的經典，它升到四書的地位，是宋代的事。所以影響可能倒過來，是佛性論讓宋朝人重新發現了孟子。只看相似，不看時間，就會把因果弄反。</aside>
+</section>
+<section data-n="40" id="sanqian" lang="zh-Hant">
+<svg aria-label="一念三千：舊零件，新機器；評級：中國新創" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="308" height="220" rx="16" fill="#F4EEF5"/><text x="282" y="290" text-anchor="middle" font-size="52" font-weight="700" fill="#63376E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">10</text><text x="282" y="345" text-anchor="middle" font-size="31" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">十法界</text><text x="282" y="395" text-anchor="middle" font-size="25" font-weight="500" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">地獄到佛</text><rect x="467" y="215" width="308" height="220" rx="16" fill="#F4EEF5"/><text x="621" y="290" text-anchor="middle" font-size="52" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">× 10</text><text x="621" y="345" text-anchor="middle" font-size="31" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">十界互具</text><text x="621" y="395" text-anchor="middle" font-size="25" font-weight="500" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">每一界含十界</text><rect x="806" y="215" width="308" height="220" rx="16" fill="#F4EEF5"/><text x="960" y="290" text-anchor="middle" font-size="52" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">× 10</text><text x="960" y="345" text-anchor="middle" font-size="31" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">十如是</text><text x="960" y="395" text-anchor="middle" font-size="25" font-weight="500" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">相、性、體、力……</text><rect x="1145" y="215" width="308" height="220" rx="16" fill="#F4EEF5"/><text x="1299" y="290" text-anchor="middle" font-size="52" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">× 3</text><text x="1299" y="345" text-anchor="middle" font-size="31" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三種世間</text><text x="1299" y="395" text-anchor="middle" font-size="25" font-weight="500" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五陰、眾生、國土</text><rect x="1484" y="215" width="308" height="220" rx="16" fill="#F4EEF5"/><text x="1638" y="290" text-anchor="middle" font-size="52" font-weight="700" fill="#2C1633" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">= 3000</text><text x="1638" y="345" text-anchor="middle" font-size="31" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一念三千</text><text x="1638" y="395" text-anchor="middle" font-size="25" font-weight="500" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">就在這一個念頭</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#B4472F" stroke="#B4472F" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>一念三千：舊零件，新機器</h2>
+<div class="box deepb" style="left:128px;top:460px;width:1664px;height:140px"><p class="q">「此三千在一念心。若無心而已，介爾有心，即具三千。」</p><p class="sm">智顗《摩訶止觀》卷五上</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:615px;width:812px">
+<tr><th style="width:45%">零件</th><th style="width:55%">來源</th></tr>
+<tr><td>十法界</td><td>《華嚴經》等</td></tr>
+<tr><td>十如是</td><td>羅什譯《法華經》</td></tr>
+<tr><td>三種世間</td><td>《大智度論》</td></tr>
+</table>
+<div class="box rust" style="left:980px;top:620px;width:812px;height:265px"><h3>零件都有來源，機器是新的</h3><p>「<b>十界互具</b>」和把它們<b>乘起來</b>放進一念，印度找不到對應。</p><p>哲學上的結果：佛界也含地獄，地獄也含佛界。<b>沒有純粹的好人或壞人</b>。</p></div>
+<p class="src">十法界與三種世間的來源依天台傳統的說法。</p>
+<aside>天台的一念三千，是新創的最好例子。十法界，從地獄到佛。每一界又含十界，叫十界互具，得到一百。每一界有十如是，得到一千。再乘三種世間，得到三千。此三千在一念心，介爾有心，即具三千。只要有一點點念頭，三千就全部在裡面。十法界、十如是、三種世間，零件都有來源。但是十界互具，還有把它們乘起來放進一念，印度找不到對應。哲學上的結果很深，佛界也含地獄，地獄也含佛界，沒有純粹的好人或壞人。</aside>
+</section>
+<section data-n="41" id="misread" lang="zh-Hant">
+<svg aria-label="誤讀什麼時候變成創造？；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>誤讀什麼時候變成創造？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:20%">例子</th><th style="width:31%">原文大意</th><th style="width:26%">漢地的讀法</th><th style="width:23%">結果</th></tr>
+<tr><td>《中論》三是偈</td><td>因緣所生法是空，也是假名，<b>這就是中道</b></td><td>空、假、中是<b>三個</b>真理</td><td>天台的<b>三諦</b></td></tr>
+<tr><td>《法華經》十如是</td><td>羅列事物的特性</td><td>三種斷句</td><td>三諦；一念三千的<b>乘數</b></td></tr>
+<tr><td>心性本淨</td><td>心的本性不被煩惱染污</td><td>心本來就是<b>覺</b></td><td>起信論的<b>本覺</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:520px;width:528px;height:365px"><h3>什麼時候算「錯」？</h3><p>硬說經文就是這個意思，其實不是。</p><p>判準：<b>忠於作者</b>。</p></div>
+<div class="box white" style="left:696px;top:520px;width:528px;height:365px"><h3>什麼時候算「創造」？</h3><p>得到的理論內部一致，回答了新的問題，後人可以繼續發展。</p><p>判準：<b>理論的成果</b>。</p></div>
+<div class="box teal" style="left:1264px;top:520px;width:528px;height:365px"><h3>兩個可以同時成立</h3><p>作為<b>翻譯</b>是錯的，作為<b>哲學</b>是好的。</p><p>亞里斯多德讀柏拉圖、海德格讀前蘇格拉底哲學家，也常常如此。</p></div>
+<p class="src">三是偈的討論，另見本站《中觀學派的哲學論證》。西方例子為一般性的說法。</p>
+<aside>中國佛教有許多重要的理論，看起來是從誤讀開始的。中論三是偈，原文大意是，因緣所生法是空，也是假名，這就是中道。漢地讀成空、假、中三個真理。如果拿梵文來看，這是錯的。可是三諦是一套很好的理論。所以我們要用兩個判準。忠不忠於作者，是翻譯的判準。理論有沒有成果，是哲學的判準。兩個可以同時成立，作為翻譯是錯的，作為哲學是好的。西方哲學史也常常如此。只要不把兩個判準混在一起，就不必為誤讀臉紅。</aside>
+</section>
+<section data-n="42" id="tiyong" lang="zh-Hant">
+<svg aria-label="體用：一對解決很多問題的概念；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="700" height="360" rx="16" fill="#F4EEF5"/><g transform="translate(0 0) scale(0.001 0.001)"><path d="M-150 0 C-150 95 -80 140 0 140 C80 140 150 95 150 0 Z" fill="#5A4636"/><rect x="-162" y="-16" width="324" height="28" rx="14" fill="#8A6B4F"/><path d="M-112 36 C-104 74 -78 100 -46 112" stroke="#F4EEF5" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/></g><g transform="translate(478 420) scale(1.15)"><path d="M0 -150 C70 -70 85 -10 55 40 C35 80 -35 80 -55 40 C-85 -10 -40 -40 0 -150 Z" fill="#B4472F"/><path d="M0 -60 C35 -20 40 15 22 42 C10 60 -14 60 -24 42 C-40 10 -20 -10 0 -60 Z" fill="#E6B450"/></g><text x="478" y="540" text-anchor="middle" font-size="26" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">燈和光：燈是光的體，光是燈的用</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>體用：一對解決很多問題的概念</h2>
+<div class="box deepb" style="left:868px;top:215px;width:924px;height:170px"><p class="q">「定是慧體，慧是定用。」</p><p class="sm">《六祖壇經》</p></div>
+<div class="box white" style="left:868px;top:405px;width:924px;height:170px"><h3>體用不是因果</h3><p>因在先，果在後；體用<b>同時</b>。因和果是兩件事；體用是<b>一件事的兩面</b>。</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:590px;width:1664px">
+<tr><th style="width:18%">用在哪裡？</th><th style="width:16%">體</th><th style="width:18%">用</th><th style="width:48%">解決了什麼問題？</th></tr>
+<tr><td>僧肇</td><td>寂</td><td>照</td><td>聖人不動心，怎麼還能認識？</td></tr>
+<tr><td>《起信論》</td><td>真如</td><td>不思議業</td><td>不變的真如，怎麼度眾生？</td></tr>
+<tr><td>《壇經》</td><td>定</td><td>慧</td><td>先修定還是先修慧？<b>都不是</b></td></tr>
+</table>
+<div class="box mist tight" style="left:128px;top:845px;width:1664px;height:48px"><p class="sm">來源有爭議：王弼注《老子》已經並用體、用；也有人說，是佛教讓它成為固定的一對。</p></div>
+<p class="src">僧肇一列依〈般若無知論〉大意。</p>
+<aside>體用，是中國佛教最常用的一對概念。壇經說，定是慧體，慧是定用。像燈和光，有燈就有光。它不是因果，因果有先後，是兩件事，體用同時，是一件事的兩面。為什麼這麼好用？看表。聖人不動心，怎麼還能認識？寂是體，照是用。不變的真如，怎麼度眾生？真如是體，度眾生是用。先修定還是先修慧？都不是，一體。凡是遇到不變的東西怎麼和變化的東西發生關係，就可以用它。但是要小心，它是解決了問題，還是只給問題取了一個名字？</aside>
+</section>
+<section data-n="43" id="lishi" lang="zh-Hant">
+<svg aria-label="理與事：數字的陷阱；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="880" height="440" rx="16" fill="#F4EEF5"/><text x="568" y="258" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「理」每一萬字出現幾次？</text><text x="512" y="310.0" text-anchor="end" font-size="25" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《維摩詰經》（羅什譯）</text><rect x="530" y="282" width="4" height="40" rx="4" fill="#1F7A85"/><text x="548" y="310.0" text-anchor="start" font-size="25" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">0.0</text><text x="512" y="368.0" text-anchor="end" font-size="25" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《中論》（羅什譯）</text><rect x="530" y="340" width="4" height="40" rx="4" fill="#1F7A85"/><text x="548.2857142857143" y="368.0" text-anchor="start" font-size="25" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">0.5</text><text x="512" y="426.0" text-anchor="end" font-size="25" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《俱舍論》（部分，玄奘譯）</text><rect x="530" y="398" width="207" height="40" rx="4" fill="#8A6A14"/><text x="751.4285714285714" y="426.0" text-anchor="start" font-size="25" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">24.2</text><text x="512" y="484.0" text-anchor="end" font-size="25" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《成唯識論》（玄奘譯）</text><rect x="530" y="456" width="303" height="40" rx="4" fill="#8A6A14"/><text x="847.4285714285714" y="484.0" text-anchor="start" font-size="25" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">35.4</text><text x="512" y="542.0" text-anchor="end" font-size="25" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《五教章》（法藏）</text><rect x="530" y="514" width="265" height="40" rx="4" fill="#B4472F"/><text x="808.8571428571429" y="542.0" text-anchor="start" font-size="25" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">30.9</text><text x="512" y="600.0" text-anchor="end" font-size="25" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《弘明集》</text><rect x="530" y="572" width="339" height="40" rx="4" fill="#B4472F"/><text x="882.5714285714286" y="600.0" text-anchor="start" font-size="25" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">39.5</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>理與事：數字的陷阱</h2>
+<div class="box white" style="left:1048px;top:215px;width:744px;height:215px"><h3>字頻推不出中國化</h3><p>玄奘譯的<b>印度論書</b>，「理」也很多，意思是「道理、合理」。所以<b>不能</b>只數字。</p></div>
+<div class="box rust" style="left:1048px;top:450px;width:744px;height:205px"><h3>要看它跟誰配對</h3><p>玄奘：理／<b>教</b>（合乎道理、合乎經教）。<br>華嚴：理／<b>事</b>（本性與現象）。</p></div>
+<table style="position:absolute;margin:0;font-size:25px;left:128px;top:670px;width:1664px">
+<tr><th style="width:26%">四法界</th><th style="width:38%">一句話</th><th style="width:36%">印度的依據</th></tr>
+<tr><td>事法界；理法界</td><td>個別的事物；共同的空性</td><td>有</td></tr>
+<tr><td>理事無礙</td><td>每件事都完整地是空性</td><td>有：色即是空</td></tr>
+<tr><td><b>事事無礙</b></td><td>事物之間，也互相含攝</td><td>《華嚴經》有<b>意象</b>，沒有這樣的<b>理論</b></td></tr>
+</table>
+<p class="src">字頻由本簡報依 CBETA 計算。四法界的名稱，由澄觀等人整理定型。</p>
+<aside>很多人說，理是中國哲學的字，所以理事是中國化。我算了一下字頻。羅什譯的維摩詰經，一次也沒有，中論零點五。華嚴的五教章三十點九。看起來很清楚。可是玄奘譯的成唯識論，三十五點四，它可是最忠於印度的。怎麼回事？玄奘的理是道理、合理，和教配對。華嚴的理，是和事配對，講本性與現象。所以不能只數字，要看它和誰配對。四法界裡，前三個印度有依據。事事無礙，華嚴經有意象，把它變成理論，是漢地做的。</aside>
+</section>
+<section data-n="44" id="worldly" lang="zh-Hant">
+<svg aria-label="謀生也是中道嗎？；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>謀生也是中道嗎？</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:140px"><p class="q">「一切世間治生產業，皆與實相不相違背；一色一香，無非中道。」</p><p class="sm">智顗《法華玄義》卷一上</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:380px;width:1664px">
+<tr><th style="width:18%"></th><th style="width:52%">說的是什麼？</th><th style="width:30%">前提</th></tr>
+<tr><td>《法華經》</td><td>說俗間的經書、治理的言語、謀生的事業，「<b>皆順正法</b>」</td><td>是<b>修行清淨以後</b>的功德</td></tr>
+<tr><td>《維摩詰經》</td><td>「不斷煩惱而入涅槃」</td><td>菩薩的智慧</td></tr>
+<tr><td>天台</td><td>治生產業<b>不違背實相</b></td><td>實相在一切事物中</td></tr>
+<tr><td>禪宗</td><td>「<b>平常心是道</b>」</td><td>不要造作</td></tr>
+</table>
+<div class="box white" style="left:128px;top:720px;width:812px;height:165px"><h3>移動了什麼？</h3><p>從「聖人<b>能夠</b>在世間」，到「世間<b>本身</b>就是道場」。</p></div>
+<div class="box rust" style="left:980px;top:720px;width:812px;height:165px"><h3>危險</h3><p>如果一切都是中道，<b>不公平的事</b>也是嗎？肯定世界和接受現狀，只差一步。</p></div>
+<p class="src">《法華經・法師功德品》、《維摩詰經・弟子品》；馬祖語見《景德傳燈錄》卷二十八。</p>
+<aside>常常聽說，印度佛教出世，中國佛教入世。看證據。智顗說，一切世間治生產業，皆與實相不相違背，一色一香，無非中道。謀生做買賣，也不違背實相。這是中國化嗎？先查印度，法華經已經說，謀生的事業，皆順正法。可是法華經說的是，修行人六根清淨以後的功德。智顗把前提放寬，因為實相在一切事物中。到了馬祖，平常心是道。所以移動的是，從聖人能夠在世間，到世間本身就是道場。危險也在這裡，如果一切都是中道，不公平的事也是嗎？</aside>
+</section>
+<section data-n="45" id="zongmi" lang="zh-Hant">
+<svg aria-label="宗密：把孔子老子請上樓梯；評級：中國新創" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="655" width="1130" height="72" rx="10" fill="#CFC3D2"/><text x="693.0" y="701.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">儒、道：人由元氣、天命而來</text><rect x="128" y="573" width="1000" height="72" rx="10" fill="#D9C7DE"/><text x="628.0" y="619.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">人天教：由業而來</text><rect x="128" y="491" width="870" height="72" rx="10" fill="#B79BC2"/><text x="563.0" y="537.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">小乘教：由色、心二法而來</text><rect x="128" y="409" width="740" height="72" rx="10" fill="#92699F"/><text x="498.0" y="455.44" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">法相教：由阿賴耶識而來</text><rect x="128" y="327" width="640" height="72" rx="10" fill="#63376E"/><text x="448.0" y="373.44" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">破相教：都是空的</text><rect x="128" y="245" width="640" height="72" rx="10" fill="#2C1633"/><text x="448.0" y="291.44" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">顯性教：本覺真心</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#B4472F" stroke="#B4472F" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>宗密：把孔子老子請上樓梯</h2>
+<div class="box white" style="left:1310px;top:215px;width:482px;height:180px"><h3>第一步：批評</h3><p>每一層都答不出<b>更早的根源</b>，要往上走。</p></div>
+<div class="box teal" style="left:1310px;top:415px;width:482px;height:180px"><h3>第二步：會通</h3><p>到頂以後往回看：元氣也是<b>心變出來的</b>。</p></div>
+<div class="box mist" style="left:1310px;top:615px;width:482px;height:115px"><p>儒道從<b>對手</b>，變成<b>第一級樓梯</b>。</p></div>
+<div class="box deepb" style="left:128px;top:755px;width:1664px;height:130px"><p class="q">「孔、老、釋迦皆是至聖……二教唯權，佛兼權實。」</p><p class="sm">宗密（780–841）《原人論》</p></div>
+<p class="src">五教的名稱與次序依《原人論》；圖中為一句話的簡化。</p>
+<aside>宗密的原人論，問人從哪裡來。他排了一座樓梯。最底下是儒道，說人從元氣、天命而來。他問，如果都是天命，為什麼有人富貴卻沒有德行？往上，人天教說由業而來，小乘說由色心而來，法相說由阿賴耶識而來，破相說都是空的，最頂上是本覺真心。批評完了，他往回看，說元氣也是心變出來的，儒道也有它的道理。印度的判教只排佛教內部，把外教放進來當第一級，這是新的。孔子老子從對手，變成樓梯。很有禮貌，也很有野心。</aside>
+</section>
+<section data-n="46" id="dunwu" lang="zh-Hant">
+<svg aria-label="頓悟：第一個說「華人不一樣」的人；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">四　義理：中國佛教的重構</p>
+<h2>頓悟：第一個說「華人不一樣」的人</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:190px"><p class="q">「華人易於見理，難於受教，故閉其累學，而開其一極。<br>夷人易於受教，難於見理，故閉其頓了，而開其漸悟。」</p><p class="sm">謝靈運〈辨宗論〉（答問），《廣弘明集》卷十八</p></div>
+<div class="box white" style="left:128px;top:430px;width:812px;height:285px"><h3>道生的論證（重構）</h3><p class="arg"><b>P1</b>真理<b>不能分割</b>。</p><p class="arg"><b>P2</b>看見一部分的真理，等於<b>沒看見</b>。</p><p class="arg"><b>C</b>所以覺悟只能<b>一次完成</b>。</p><p>這個論證<b>不需要</b>任何關於中國人的前提。</p></div>
+<div class="box rust" style="left:980px;top:430px;width:812px;height:285px"><h3>謝靈運加了什麼？</h3><p>孔子說聖人的境界是「一極」，但是學不到；佛教說學得到，但是要慢慢來。</p><p>他<b>各取一半</b>：學得到（佛），而且是一次（孔）。</p></div>
+<div class="box teal" style="left:128px;top:740px;width:812px;height:145px"><h3>最早的自覺</h3><p>這是中國人<b>自己</b>討論「佛教到了中國會怎樣」。</p></div>
+<div class="box white" style="left:980px;top:740px;width:812px;height:145px"><h3>但是論證不好</h3><p>「華人」「夷人」是<b>刻板印象</b>，不是理由。</p></div>
+<p class="src">道生的論證依慧達〈肇論疏〉等後人轉述，大意重構。印度也有頓現觀與漸現觀的爭論。</p>
+<aside>義理段的最後，看一段很珍貴的材料。謝靈運支持道生的頓悟說，他說，華人易於見理，難於受教，夷人易於受教，難於見理。所以佛陀在印度開漸悟，在中國應該講頓悟。這是中國人自己，在五世紀，就在討論佛教中國化。可是當作論證，它不好，這是刻板印象。道生自己的論證好得多，真理不能分割，看見一部分等於沒看見，所以只能一次完成。這個論證，不需要任何關於中國人的前提。所以，中國化的自我描述，不一定是最好的解釋。</aside>
+</section>
+<section data-n="47" id="chan" lang="zh-Hant">
+<svg aria-label="禪宗是中國化的頂點嗎？；評級：中國新創" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#B4472F" stroke="#B4472F" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">五　修行與生活</p>
+<h2>禪宗是中國化的頂點嗎？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:17%"></th><th style="width:27%">胡適</th><th style="width:26%">鈴木大拙</th><th style="width:30%">敦煌文獻之後的研究</th></tr>
+<tr><td>禪是什麼？</td><td>中國人對印度禪的<b>改革</b></td><td><b>超越歷史</b>的體驗</td><td>宋代人<b>回頭整理</b>出來的傳統</td></tr>
+<tr><td>主要的證據</td><td>神會的敦煌寫本</td><td>公案、開悟的經驗</td><td>敦煌本《壇經》、早期燈史</td></tr>
+<tr><td>中國化的意思</td><td>擺脫印度</td><td>不重要，體驗沒有國界</td><td><b>祖師譜系</b>的發明</td></tr>
+<tr><td>盲點</td><td>把禪當成單純的反叛</td><td>無法檢驗</td><td>容易只剩下<b>權力</b>，看不見修行</td></tr>
+</table>
+<div class="box white" style="left:128px;top:570px;width:812px;height:315px"><h3>哪些確定有改變？</h3><p class="arg"><b>一</b><b>權威</b>：從佛經，移到祖師的話。</p><p class="arg"><b>二</b><b>文體</b>：從論書，變成對話和口語。</p><p class="arg"><b>三</b><b>身分</b>：漢人可以是「佛」，說的話叫「經」。</p></div>
+<div class="box rust" style="left:980px;top:570px;width:812px;height:315px"><h3>第三點最值得注意</h3><p>《六祖<b>壇經</b>》，記的是一位嶺南人說的話。</p><p>在這之前，只有佛說的才能叫經。這是<b>身分</b>的中國化：當地人成為源頭，而不只是接受者。</p></div>
+<p class="src">三種立場為大意。胡適與鈴木的辯論，見 1953 年 Philosophy East and West。</p>
+<aside>第五段，修行與生活。說到中國化，大家都會說禪宗。可是禪宗到底是什麼，學者意見不同。胡適說，禪是中國人對印度禪的改革。鈴木大拙說，禪是超越歷史的體驗。敦煌寫本出土以後，學者發現，我們熟悉的禪宗，很多是宋代人回頭整理出來的。不管採取哪一種，有三個改變很確定。權威，從佛經移到祖師的話。文體，從論書變成口語對話。身分，六祖壇經，記的是一位嶺南人的話，卻可以叫經。當地人成為源頭，不只是接受者。</aside>
+</section>
+<section data-n="48" id="zhuang" lang="zh-Hant">
+<svg aria-label="禪是道家嗎？；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">五　修行與生活</p>
+<h2>禪是道家嗎？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:14%"></th><th style="width:28%">《莊子》</th><th style="width:28%">禪宗語錄</th><th style="width:30%">真的一樣嗎？</th></tr>
+<tr><td>理想的人</td><td><b>真人</b>，入水不濕，入火不熱</td><td>「赤肉團上有一<b>無位真人</b>」</td><td>字一樣；臨濟說的是<b>你現在</b>的人</td></tr>
+<tr><td>自然</td><td>順著天道，不強作</td><td>「<b>平常心是道</b>」</td><td>馬祖的重點是<b>不造作善惡取捨</b></td></tr>
+<tr><td>語言</td><td>得魚忘筌</td><td>不立文字，卻留下<b>大量文字</b></td><td>都用語言打破語言</td></tr>
+<tr><td>目標</td><td>逍遙，與道同遊</td><td><b>見性</b>，出離生死</td><td>不同</td></tr>
+</table>
+<div class="box white" style="left:128px;top:555px;width:812px;height:330px"><h3>「禪＝佛教＋道家」哪裡不對？</h3><p>一、相似不等於影響，還要指出<b>傳遞的路線</b>。</p><p>二、這些主張，如來藏與般若經<b>本來就有</b>。</p><p>三、道家的字，在唐代已經是<b>普通的漢語</b>。</p></div>
+<div class="box teal" style="left:980px;top:555px;width:812px;height:330px"><h3>比較穩當的說法</h3><p>教義的骨架來自<b>般若和佛性</b>。</p><p><b>風格</b>來自漢地：具體的東西、日常的動作、幽默、短句。</p><p>風格不只是包裝。它改變了<b>什麼算是一個回答</b>。</p></div>
+<p class="src">引文見《臨濟錄》、《景德傳燈錄》卷二十八。</p>
+<aside>有一種流行的公式，禪等於佛教加道家。我們來檢查。臨濟說無位真人，真人是莊子的詞，可是臨濟說的是你現在這個人。馬祖說平常心是道，重點是不要造作，不要取捨善惡。目標更不同，莊子要逍遙，禪宗要見性，出離生死。公式有三個問題，相似不等於影響，這些主張般若和如來藏本來就有，道家的字在唐代早就是普通的漢語。比較穩當的說法是，骨架來自般若和佛性，風格來自漢地。但是風格不只是包裝，它改變了什麼算是一個回答。</aside>
+</section>
+<section data-n="49" id="baizhang" lang="zh-Hant">
+<svg aria-label="農禪：和尚為什麼開始種田？；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">五　修行與生活</p>
+<h2>農禪：和尚為什麼開始種田？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:36%">律典</th><th style="width:44%">《禪門規式》（景德傳燈錄本）</th></tr>
+<tr><td>耕田、挖地</td><td>比丘<b>不可以</b>：會傷害生命</td><td><b>普請</b>：上下一起勞動</td></tr>
+<tr><td>食物來源</td><td>托缽、接受供養</td><td>田產、勞動，也接受供養</td></tr>
+<tr><td>中心建築</td><td>佛殿、塔</td><td>「<b>不立佛殿，唯樹法堂</b>」</td></tr>
+<tr><td>規矩的來源</td><td>佛陀制定</td><td>「非局大小乘，非異大小乘」，<b>自己斟酌制定</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:590px;width:812px;height:295px"><h3>為什麼會這樣？</h3><p>漢地不習慣托缽，寺院多在山區；士人又批評僧人「<b>不耕而食</b>」。</p><p>制度、環境、批評，三個解釋都不需要「中國人的心靈」。</p></div>
+<div class="box rust" style="left:980px;top:590px;width:812px;height:295px"><h3>「一日不作，一日不食」</h3><p>這句名言，今天常見的出處都是<b>後來的書</b>。</p><p>現代學者也懷疑，百丈是否真的寫過一部獨立的清規。<b>形象比史實更有力量</b>。</p></div>
+<p class="src">《景德傳燈錄》卷六附〈禪門規式〉；「一日不作」句，本簡報核對到的是元代《敕修百丈清規》卷二。</p>
+<aside>律典說，比丘不可以挖地，會傷害生命。可是禪宗的規矩，有普請，上下一起勞動。不立佛殿，只立法堂。最重要的是最後一列，規矩從哪裡來？律典是佛陀制定的，百丈說，不局限在大小乘，也不違背大小乘，自己斟酌。這是立法權的轉移。為什麼？漢地不習慣托缽，寺院在山區，士人又批評僧人不耕而食。這些解釋都很平常，不需要訴諸中國人的心靈。順便一提，一日不作，一日不食，今天常見的出處都是後來的書，百丈有沒有寫過清規，學者也有懷疑。</aside>
+</section>
+<section data-n="50" id="vege" lang="zh-Hant">
+<svg aria-label="素食：教義選擇制度，還是制度選擇教義？；評級：重點移動" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="vege-2B2230" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2B2230" stroke="none"/></marker></defs><path d="M432 310 L456 310" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#vege-2B2230)"/><path d="M772 310 L796 310" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#vege-2B2230)"/><path d="M1113 310 L1137 310" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#vege-2B2230)"/><path d="M1454 310 L1478 310" fill="none" stroke="#2B2230" stroke-width="5" marker-end="url(#vege-2B2230)"/><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#1F7A85" stroke="#1F7A85" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">五　修行與生活</p>
+<h2>素食：教義選擇制度，還是制度選擇教義？</h2>
+<div class="box mist c" style="left:128px;top:215px;width:300px;height:190px"><h3>早期律典</h3><p>可以吃<b>三淨肉</b>：<br>不見、不聞、不疑</p></div>
+<div class="box ochre c" style="left:468px;top:215px;width:300px;height:190px"><h3>印度大乘經</h3><p>《涅槃》《楞伽》<br><b>反對</b>吃肉</p></div>
+<div class="box mist c" style="left:809px;top:215px;width:300px;height:190px"><h3>南朝</h3><p>部分僧俗<br>已經吃素</p></div>
+<div class="box rust c" style="left:1150px;top:215px;width:300px;height:190px"><h3>梁武帝</h3><p>〈斷酒肉文〉<br>要求<b>全體僧尼</b></p></div>
+<div class="box teal c" style="left:1491px;top:215px;width:300px;height:190px"><h3>宋以後</h3><p>成為漢傳僧人<br>的<b>標誌</b></p></div>
+<div class="box deepb" style="left:128px;top:435px;width:1664px;height:130px"><p class="q">「食肉者斷大慈種。」</p><p class="sm">《涅槃經》的話，梁武帝〈斷酒肉文〉反覆引用。《廣弘明集》卷二十六</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:585px;width:1664px">
+<tr><th style="width:26%">可能的原因</th><th style="width:46%">說明</th><th style="width:28%">來自哪裡？</th></tr>
+<tr><td>大乘的慈悲</td><td>涅槃經、楞伽經、梵網經都禁止</td><td>印度，加上<b>漢地編的經</b></td></tr>
+<tr><td>祭祀前齋戒</td><td>古代祭祀以前，要戒酒肉</td><td><b>漢地</b></td></tr>
+<tr><td>皇帝的命令</td><td>用法律與法會推行</td><td><b>漢地</b></td></tr>
+</table>
+<div class="box mist tight" style="left:128px;top:850px;width:1664px;height:50px"><p class="sm">印度與西藏的大乘僧人沒有普遍吃素。所以不是教義<b>決定</b>了制度，而是制度<b>選擇</b>了教義。</p></div>
+<p class="src">Kieschnick（2005）與 Greene 對早期漢地素食的研究，大意：武帝以前已有風氣與爭論。</p>
+<aside>漢傳佛教的招牌是吃素。早期律典允許三淨肉，沒看見、沒聽見、沒懷疑是為我殺的，可以吃。印度的大乘經，涅槃、楞伽，反對吃肉。六世紀初，梁武帝寫斷酒肉文，要求全體僧尼不吃酒肉。所以教義依據來自印度，變成全體的規矩，是在漢地。原因可能有三個，慈悲的教義，祭祀前齋戒的習慣，皇帝的命令。有一個對照組很重要，西藏的僧人讀同樣的大乘經，卻沒有普遍吃素。所以不是教義決定了制度，而是制度選擇了教義。</aside>
+</section>
+<section data-n="51" id="guanyin" lang="zh-Hant">
+<svg aria-label="菩薩搬了家：觀音、彌勒、地藏；評級：中國新創" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="guanyin-CFC3D2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#CFC3D2" stroke="none"/></marker></defs><rect x="128" y="215" width="170" height="76" rx="10" fill="#B4472F"/><text x="213.0" y="264.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">觀音</text><rect x="322" y="215" width="560" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="602.0" y="263.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度：男性菩薩</text><path d="M900 253 H952" fill="none" stroke="#CFC3D2" stroke-width="7" marker-end="url(#guanyin-CFC3D2)"/><rect x="980" y="215" width="812" height="76" rx="10" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="1386.0" y="263.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五代以後：漸漸成為女性</text><rect x="128" y="307" width="170" height="76" rx="10" fill="#8A6A14"/><text x="213.0" y="356.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">彌勒</text><rect x="322" y="307" width="560" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="602.0" y="355.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度：未來佛，莊嚴</text><path d="M900 345 H952" fill="none" stroke="#CFC3D2" stroke-width="7" marker-end="url(#guanyin-CFC3D2)"/><rect x="980" y="307" width="812" height="76" rx="10" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="1386.0" y="355.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五代以後：大肚的布袋和尚</text><rect x="128" y="399" width="170" height="76" rx="10" fill="#567A33"/><text x="213.0" y="448.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">地藏</text><rect x="322" y="399" width="560" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="602.0" y="447.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度：眾多菩薩之一</text><path d="M900 437 H952" fill="none" stroke="#CFC3D2" stroke-width="7" marker-end="url(#guanyin-CFC3D2)"/><rect x="980" y="399" width="812" height="76" rx="10" fill="#FFFFFF" stroke="#567A33" stroke-width="3"/><text x="1386.0" y="447.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">唐以後：地獄的救度者</text><rect x="128" y="491" width="170" height="76" rx="10" fill="#3F5F9E"/><text x="213.0" y="540.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">閻羅</text><rect x="322" y="491" width="560" height="76" rx="10" fill="#F4EEF5" stroke="#CDB4D3" stroke-width="3"/><text x="602.0" y="539.44" text-anchor="middle" font-size="29" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度：一位死神</text><path d="M900 529 H952" fill="none" stroke="#CFC3D2" stroke-width="7" marker-end="url(#guanyin-CFC3D2)"/><rect x="980" y="491" width="812" height="76" rx="10" fill="#FFFFFF" stroke="#3F5F9E" stroke-width="3"/><text x="1386.0" y="539.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">唐末以後：十王，像官府</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#B4472F" stroke="#B4472F" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">五　修行與生活</p>
+<h2>菩薩搬了家：觀音、彌勒、地藏</h2>
+<div class="box white" style="left:128px;top:600px;width:812px;height:285px"><h3>女相觀音，是無中生有嗎？</h3><p>《法華經・普門品》說，觀音<b>應以什麼身得度，就現什麼身</b>，包括婦女身。</p><p>經文只是<b>允許</b>，沒有<b>要求</b>。漢地加上了<b>身世</b>：妙善公主，為父親捨手捨眼。</p></div>
+<div class="box teal" style="left:980px;top:600px;width:812px;height:285px"><h3>共同的模式</h3><p>印度的菩薩<b>沒有家鄉</b>。漢地的菩薩有出生地、有父母、有生日、有<b>道場</b>：普陀山、九華山、五臺山、峨眉山。</p><p>神聖從<b>遍在</b>，變成<b>在地</b>。</p></div>
+<p class="src">于君方《觀音：菩薩中國化的演變》（英文版 2001），大意。各項年代為約略。</p>
+<aside>看菩薩怎麼變。觀音，在印度是男性，五代以後漸漸變成女性。彌勒，莊嚴的未來佛，變成大肚的布袋和尚。地藏，眾多菩薩之一，變成地獄的救度者。閻羅，變成十王，像官府一樣審案。女相觀音是無中生有嗎？普門品說，應以什麼身得度，就現什麼身，包括婦女身。經文允許，沒有要求。漢地加上了身世，妙善公主，為父親捨手捨眼，又回到孝道。共同的模式是，菩薩有了父母、生日、家鄉。神聖從遍在，變成在地。</aside>
+</section>
+<section data-n="52" id="popular" lang="zh-Hant">
+<svg aria-label="漢地自己編的經，填了哪些空格？；評級：中國新創" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#B4472F" stroke="#B4472F" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">五　修行與生活</p>
+<h2>漢地自己編的經，填了哪些空格？</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:140px"><p class="q">「飢時須食，非母不哺；渴時須飲，非母不乳。」</p><p class="sm">《佛說父母恩重經》（敦煌本）</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:385px;width:1664px">
+<tr><th style="width:24%">漢地編的經</th><th style="width:36%">回答什麼需要？</th><th style="width:40%">印度經典為什麼不夠用？</th></tr>
+<tr><td>《父母恩重經》</td><td>怎麼報父母的恩？</td><td>印度的說法太短，不夠<b>動人</b></td></tr>
+<tr><td>《梵網經》</td><td>在家人也能受的<b>大乘戒</b>是什麼？</td><td>印度的戒律主要為僧團設計</td></tr>
+<tr><td>《仁王經》</td><td><b>國家</b>怎麼得到保護？</td><td>需要說明君主與佛法的關係</td></tr>
+<tr><td>《十王經》</td><td>死後<b>七七日</b>，家人做什麼？</td><td>中有的時間，沒有和官府、喪禮結合</td></tr>
+</table>
+<div class="box white" style="left:128px;top:725px;width:1006px;height:160px"><h3>換一種方式讀「疑偽經」</h3><p>經錄家問：<b>是不是佛說的？</b>　我們問：<b>它填了哪一個空格？</b></p><p class="sm">疑偽經是一張地圖，標出漢地需要、而譯經沒有給的東西。</p></div>
+<div class="box rust" style="left:1174px;top:725px;width:618px;height:160px"><p>它們不是中國化的<b>贗品</b>，而是中國化最清楚的<b>證據</b>。</p></div>
+<p class="src">《梵網經》《仁王經》的漢地成書說為多數學者的看法，細節仍有討論。</p>
+<aside>父母恩重經說，飢時須食，非母不哺，渴時須飲，非母不乳。很平常的句子，印度的經典裡很少見到這樣寫母親。這部經，還有梵網經、仁王經、十王經，多數學者認為是漢地編的。傳統的經錄家問，是不是佛說的？我們換一個問法，它填了哪一個空格？怎麼報父母的恩，在家人受什麼戒，國家怎麼得到保護，死後七七日家人做什麼。疑偽經就像一張地圖，標出漢地需要、而譯經沒有給的東西。所以對我們來說，它不是贗品，是最清楚的證據。</aside>
+</section>
+<section data-n="53" id="pagoda" lang="zh-Hant">
+<svg aria-label="塔：把印度放在屋頂上；評級：結構改變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="pagoda-CFC3D2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#CFC3D2" stroke="none"/></marker></defs><rect x="128" y="215" width="1000" height="450" rx="16" fill="#F4EEF5"/><rect x="210" y="570" width="260" height="34" rx="6" fill="#C98A5E"/><path d="M230 570 A110 110 0 0 1 450 570 Z" fill="#C98A5E"/><rect x="315" y="436" width="50" height="30" rx="6" fill="#A86F46"/><path d="M340 436 V360" stroke="#A86F46" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="340" cy="420" rx="36" ry="7" fill="#A86F46"/><ellipse cx="340" cy="400" rx="27" ry="7" fill="#A86F46"/><ellipse cx="340" cy="382" rx="18" ry="7" fill="#A86F46"/><text x="340" y="645" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">窣堵波：半球形，繞著走</text><rect x="757.0" y="556" width="206" height="48" rx="6" fill="#B4472F"/><path d="M721.0 558 L761.0 540 H959.0 L999.0 558 Z" fill="#4B4152"/><rect x="848" y="568" width="24" height="34" rx="6" fill="#F2DDB6"/><rect x="774.0" y="494" width="172" height="48" rx="6" fill="#B4472F"/><path d="M738.0 496 L778.0 478 H942.0 L982.0 496 Z" fill="#4B4152"/><rect x="848" y="506" width="24" height="34" rx="6" fill="#F2DDB6"/><rect x="791.0" y="432" width="138" height="48" rx="6" fill="#B4472F"/><path d="M755.0 434 L795.0 416 H925.0 L965.0 434 Z" fill="#4B4152"/><rect x="848" y="444" width="24" height="34" rx="6" fill="#F2DDB6"/><rect x="808.0" y="370" width="104" height="48" rx="6" fill="#B4472F"/><path d="M772.0 372 L812.0 354 H908.0 L948.0 372 Z" fill="#4B4152"/><rect x="848" y="382" width="24" height="34" rx="6" fill="#F2DDB6"/><rect x="825.0" y="308" width="70" height="48" rx="6" fill="#B4472F"/><path d="M789.0 310 L829.0 292 H891.0 L931.0 310 Z" fill="#4B4152"/><rect x="848" y="320" width="24" height="34" rx="6" fill="#F2DDB6"/><path d="M860 292 V244" stroke="#8A6A14" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="860" cy="284" rx="22" ry="5" fill="#8A6A14"/><ellipse cx="860" cy="270" rx="16" ry="5" fill="#8A6A14"/><ellipse cx="860" cy="257" rx="11" ry="5" fill="#8A6A14"/><path d="M530 480 H650" fill="none" stroke="#CFC3D2" stroke-width="9" marker-end="url(#pagoda-CFC3D2)"/><text x="860" y="645" text-anchor="middle" font-size="27" font-weight="500" fill="#2B2230" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">樓閣式塔：高樓，可以登上去</text><rect x="1281" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1342" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有</text><rect x="1411" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1472" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動</text><rect x="1541" y="66" width="122" height="42" rx="21" fill="#8A6A14" stroke="#8A6A14" stroke-width="2"/><text x="1602" y="96" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變</text><rect x="1671" y="66" width="122" height="42" rx="21" fill="#FEFDFE" stroke="#CFC3D2" stroke-width="2"/><text x="1732" y="96" text-anchor="middle" font-size="24" font-weight="400" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創</text></svg>
+<p class="eye">五　修行與生活</p>
+<h2>塔：把印度放在屋頂上</h2>
+<div class="box white" style="left:1168px;top:215px;width:624px;height:220px"><h3>什麼留下來？</h3><p><b>舍利</b>；最頂上的<b>相輪</b>，就是縮小的窣堵波。</p></div>
+<div class="box white" style="left:1168px;top:455px;width:624px;height:210px"><h3>什麼改變了？</h3><p>身體是漢代的<b>高樓</b>。寺院的布局，也像宮殿與官署。</p></div>
+<div class="box teal" style="left:128px;top:690px;width:1664px;height:195px"><h3>塔是中國化的模型</h3><p>整個窣堵波，被放到漢地高樓的<b>頂端</b>，成為一個標記。原來的東西沒有消失，而是<b>變小、變高、變成象徵</b>。</p><p>各位可以用這個模型，回頭看「般若」「涅槃」這些字，在漢語裡的位置。</p></div>
+<p class="src">塔的起源另有犍陀羅高層塔的影響，此處簡化。最後的類比為本簡報所加。</p>
+<aside>第五段最後，看一個看得見的例子。左邊是印度的窣堵波，半球形，裡面放舍利，信徒繞著走。右邊是漢地的塔，是一座高樓，可以登上去。什麼留下來？舍利，還有最頂上的相輪，那其實就是縮小的窣堵波。身體是漢代的高樓。所以整個印度的塔，被放到漢地高樓的頂端。原來的東西沒有消失，變小、變高、變成象徵。我覺得這是中國化很好的模型。各位想想，般若、涅槃這些字，在漢語裡是不是也在屋頂上？很高，很莊嚴，也很少人走進去。</aside>
+</section>
+<section data-n="54" id="reverse" lang="zh-Hant">
+<p class="eye">六　評價：誰化了誰？</p>
+<h2>反過來看：中國也被佛教改變</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:16%">領域</th><th style="width:50%">佛教帶來什麼？</th><th style="width:34%">以前有沒有？</th></tr>
+<tr><td>語言</td><td>世界、因果、剎那、平等、真理、<b>方便</b>……</td><td>多數是新詞，或舊詞新義</td></tr>
+<tr><td>時間與宇宙</td><td><b>來生</b>；無數的劫；無數的世界</td><td>報應以家族為主，宇宙以天下為中心</td></tr>
+<tr><td>心</td><td>對念頭與感受的<b>細密分析</b></td><td>有心性的討論，沒有這樣細的名相</td></tr>
+<tr><td>文學</td><td>韻散夾雜的<b>變文</b>，後來的講唱與小說</td><td>沒有同樣的形式</td></tr>
+<tr><td>技術</td><td><b>印刷</b>：868 年《金剛經》，現存有明確年代的最早印本之一</td><td>抄寫</td></tr>
+<tr><td>社會</td><td>跨越家族的<b>自願團體</b>：僧團、邑社</td><td>以家族、鄉里為主</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:690px;width:812px;height:195px"><h3>改變的方向，不只一個</h3><p>佛教中國化的<b>同時</b>，中國也在佛教化。到了宋代，已經很難說哪些是「原來的中國」。</p></div>
+<div class="box teal" style="left:980px;top:690px;width:812px;height:195px"><h3>回到砧木</h3><p>嫁接久了，<b>根也會改變</b>。所以定義裡的 R「中國的資源」，要標上<b>年代</b>。</p></div>
+<p class="src">詞語與文類為常見例子；個別詞的來源仍有考證上的討論。</p>
+<aside>最後一段，評價。先反過來看。佛教給中國帶來什麼？語言，世界、剎那、平等、方便，今天每天在用。時間，來生，無數的劫，無數的世界。對心的細密分析。文學，變文，影響後來的講唱和小說。印刷，八六八年的金剛經。還有跨越家族的自願團體。所以佛教中國化的同時，中國也在佛教化。到了宋代，已經很難說什麼是原來的中國。嫁接久了，根也會改變。所以定義裡的中國資源，一定要標上年代，用宋代的儒學解釋六朝的佛教，就弄反了。</aside>
+</section>
+<section data-n="55" id="neoconf" lang="zh-Hant">
+<p class="eye">六　評價：誰化了誰？</p>
+<h2>朱熹的月亮：借來的結構，相反的內容</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:150px"><p class="q">「一月普現一切水，一切水月一月攝。」</p><p class="sm">《永嘉證道歌》，傳為玄覺作</p></div>
+<div class="box teal" style="left:980px;top:215px;width:812px;height:150px"><p class="q">理一分殊</p><p class="sm">程頤提出；朱熹引用上面這兩句來解釋</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:385px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:38%">華嚴、禪</th><th style="width:42%">朱熹</th></tr>
+<tr><td>比喻</td><td>月亮照在所有的水裡</td><td>同一個月亮，同一個比喻</td></tr>
+<tr><td>「理」是什麼？</td><td><b>空性</b>：一切事物沒有自性</td><td><b>實在的規範</b>：仁義禮智</td></tr>
+<tr><td>萬物的差別</td><td>差別不妨礙一體</td><td>差別就是<b>各有各的本分</b></td></tr>
+<tr><td>工夫</td><td>看見本性</td><td><b>格物</b>：一件一件去窮究</td></tr>
+<tr><td>對人倫</td><td>可以離開</td><td><b>不可以</b>離開</td></tr>
+</table>
+<div class="box white" style="left:128px;top:790px;width:812px;height:95px"><p>拿走了<b>結構</b>，換掉了<b>內容</b>。</p></div>
+<div class="box rust" style="left:980px;top:790px;width:812px;height:95px"><p>這和佛教當年用老莊的字，是<b>同一個動作</b>。</p></div>
+<p class="src">朱熹之說見《朱子語類》，大意。</p>
+<aside>影響的另一頭，看朱熹。永嘉證道歌說，一月普現一切水，一切水月一月攝。朱熹直接引用這兩句，解釋理一分殊。比喻一樣，結構一樣，都是一個理，完整地在每一個事物裡。可是內容相反。華嚴的理是空性，朱熹的理是仁義禮智，是實在的規範。佛教可以離開人倫，朱熹說不可以。所以他一邊用佛教的結構，一邊嚴厲地批評佛教。拿走結構，換掉內容。這和佛教當年用老莊的字，不是同一個動作嗎？如果那個叫佛教中國化，這個是不是該叫儒學佛教化？</aside>
+</section>
+<section data-n="56" id="compare" lang="zh-Hant">
+<p class="eye">六　評價：誰化了誰？</p>
+<h2>對照組：佛教到哪裡都會在地化</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:16%"></th><th style="width:21%">漢地</th><th style="width:21%">日本</th><th style="width:21%">西藏</th><th style="width:21%">東南亞</th></tr>
+<tr><td>原有的傳統</td><td><b>成熟的</b>經典文明</td><td>神祇信仰</td><td>苯教與地方神</td><td>地方神靈、婆羅門儀式</td></tr>
+<tr><td>和本地神</td><td>三教會通</td><td>神佛習合</td><td>收為<b>護法</b></td><td>收為守護神</td></tr>
+<tr><td>僧團與家庭</td><td>供養祖先</td><td>檀家制度；明治以後多<b>結婚</b></td><td>一家送一子出家</td><td>男子<b>短期出家</b></td></tr>
+<tr><td>僧團與政權</td><td>國家管理僧團</td><td>寺院成為大領主</td><td><b>轉世喇嘛</b>掌權</td><td>國王護持、整頓</td></tr>
+<tr><td>語言</td><td>全部譯成漢文</td><td>長期用<b>漢文</b>佛典</td><td>有系統地譯成藏文</td><td>保留<b>巴利文</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>對照組告訴我們什麼？</h3><p>安頓祖先、收服本地神、和王權談條件，<b>每個地方都會發生</b>。</p><p>所以它們是「<b>在地化</b>」，不必用中國的特殊性解釋。</p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>漢地真正特別的是</h3><p>接受的一方，已經有<b>一整套文字經典、官僚制度和哲學辯論</b>。</p><p>所以佛教必須在<b>論證</b>上說服別人，而不只是在儀式上。</p></div>
+<p class="src">各地情形為高度簡化的概括。</p>
+<aside>要知道什麼是中國的特色，一定要有對照組。日本、西藏、東南亞，也都有本地的神，也都要安頓家庭，也都要和王權談條件。日本神佛習合，明治以後僧人多半結婚。西藏有轉世喇嘛。東南亞的男子短期出家。所以這些都叫在地化，每個地方都會發生，不必用中國的特殊性來解釋。漢地真正特別的是，接受的一方已經有一整套文字經典、官僚制度和哲學辯論。所以佛教必須在論證上說服別人。這也是為什麼，我們哲學系有這麼多材料可以讀。</aside>
+</section>
+<section data-n="57" id="verdicts" lang="zh-Hant">
+<p class="eye">六　評價：誰化了誰？</p>
+<h2>變好了，還是變壞了？五種評價</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:13%">立場</th><th style="width:25%">代表</th><th style="width:20%">判準</th><th style="width:21%">對如來藏、本覺</th><th style="width:21%">弱點</th></tr>
+<tr><td><b>偏離</b></td><td>歐陽竟無、呂澂</td><td>合不合<b>印度的原義</b></td><td>錯解</td><td>印度自己也一直在變</td></tr>
+<tr><td><b>有害</b></td><td>批判佛教：袴谷憲昭、松本史朗</td><td><b>無我、緣起</b></td><td>不是佛教；會合理化不平等</td><td>未必造成社會後果</td></tr>
+<tr><td><b>有得有失</b></td><td>印順</td><td>初期大乘的<b>緣起性空</b></td><td>方便說，不是究竟</td><td>「初期」的界線由誰來畫？</td></tr>
+<tr><td><b>圓滿</b></td><td>太虛、牟宗三等</td><td>理論的<b>完整與圓融</b></td><td>最高的發展</td><td>圓融的標準，來自漢地自己</td></tr>
+<tr><td><b>不評價</b></td><td>夏富等歷史學者</td><td>歷史的<b>脈絡</b></td><td>一種歷史現象</td><td>修行的人還是得選擇</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:625px;width:1664px;height:120px"><p class="lg">五種評價，其實是<b>五種判準</b>。它們不是對同一個問題有不同的答案，而是在回答<b>不同的問題</b>。</p></div>
+<div class="box white" style="left:128px;top:770px;width:1664px;height:115px"><p>各位在爭論之前，先問對方：「你是用什麼標準，說它好或不好？」回到第 10 頁的四個判準，可以把五家都放進去。</p></div>
+<p class="src">各家立場高度簡化；太虛與牟宗三的理由並不相同。</p>
+<aside>中國化是好是壞？有五種立場。歐陽竟無、呂澂說是偏離，標準是印度的原義。日本的批判佛教說有害，如來藏不是佛教，還會合理化不平等。印順說有得有失，標準是初期大乘的緣起性空。太虛、牟宗三給很高的評價，標準是理論的完整與圓融。夏富這樣的歷史學者不評價。請看每一家的弱點。重點是，五種評價是五種判準，他們在回答不同的問題。所以爭論之前，先問對方，你用什麼標準？很多吵了一百年的架，問了這一句就會安靜一點。</aside>
+</section>
+<section data-n="58" id="matrix" lang="zh-Hant">
+<svg aria-label="總帳：三十二個案例的評級" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="392" height="560" rx="16" fill="#F4EEF5"/><rect x="128" y="215" width="392" height="60" rx="10" fill="#3F5F9E"/><text x="324.0" y="255.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度已有　0</text><rect x="552" y="215" width="392" height="560" rx="16" fill="#F4EEF5"/><rect x="552" y="215" width="392" height="60" rx="10" fill="#1F7A85"/><text x="748.0" y="255.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重點移動　11</text><rect x="566" y="290" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#1F7A85" stroke-width="3"/><text x="655.5" y="326.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">早期譯語</text><rect x="751" y="290" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#1F7A85" stroke-width="3"/><text x="840.5" y="326.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">僧肇的空</text><rect x="566" y="358" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="655.5" y="394.64" text-anchor="middle" font-size="24" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">剃髮的辯護</text><rect x="751" y="358" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="840.5" y="394.64" text-anchor="middle" font-size="24" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">孝道的地位</text><rect x="566" y="426" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="655.5" y="462.64" text-anchor="middle" font-size="24" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">盂蘭盆</text><rect x="751" y="426" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="840.5" y="462.64" text-anchor="middle" font-size="24" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沙門不敬王者</text><rect x="566" y="494" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="655.5" y="530.64" text-anchor="middle" font-size="24" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">業報與祖先</text><rect x="751" y="494" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="840.5" y="530.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛性成為主流</text><rect x="566" y="562" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="655.5" y="598.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">治生即中道</text><rect x="751" y="562" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#567A33" stroke-width="3"/><text x="840.5" y="598.64" text-anchor="middle" font-size="24" font-weight="700" fill="#567A33" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">禪與莊子</text><rect x="566" y="630" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#567A33" stroke-width="3"/><text x="655.5" y="666.64" text-anchor="middle" font-size="24" font-weight="700" fill="#567A33" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">素食</text><rect x="976" y="215" width="392" height="560" rx="16" fill="#F4EEF5"/><rect x="976" y="215" width="392" height="60" rx="10" fill="#8A6A14"/><text x="1172.0" y="255.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">結構改變　14</text><rect x="990" y="290" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#1F7A85" stroke-width="3"/><text x="1079.5" y="326.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">本無</text><rect x="1175" y="290" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#1F7A85" stroke-width="3"/><text x="1264.5" y="326.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">六家七宗</text><rect x="990" y="358" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#1F7A85" stroke-width="3"/><text x="1079.5" y="394.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五個漢字</text><rect x="1175" y="358" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="1264.5" y="394.64" text-anchor="middle" font-size="24" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">夷夏與三教</text><rect x="990" y="426" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="1079.5" y="462.64" text-anchor="middle" font-size="24" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">孝為戒本</text><rect x="1175" y="426" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="1264.5" y="462.64" text-anchor="middle" font-size="24" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">神不滅</text><rect x="990" y="494" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="1079.5" y="530.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一心二門</text><rect x="1175" y="494" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="1264.5" y="530.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">本覺</text><rect x="990" y="562" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="1079.5" y="598.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三諦</text><rect x="1175" y="562" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="1264.5" y="598.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">體用</text><rect x="990" y="630" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="1079.5" y="666.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">理事</text><rect x="1175" y="630" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="1264.5" y="666.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">頓悟</text><rect x="990" y="698" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#567A33" stroke-width="3"/><text x="1079.5" y="734.64" text-anchor="middle" font-size="24" font-weight="700" fill="#567A33" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">農禪</text><rect x="1175" y="698" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#567A33" stroke-width="3"/><text x="1264.5" y="734.64" text-anchor="middle" font-size="24" font-weight="700" fill="#567A33" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">塔</text><rect x="1400" y="215" width="392" height="560" rx="16" fill="#F4EEF5"/><rect x="1400" y="215" width="392" height="60" rx="10" fill="#B4472F"/><text x="1596.0" y="255.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國新創　7</text><rect x="1414" y="290" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#1F7A85" stroke-width="3"/><text x="1503.5" y="326.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1F7A85" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三轉讀</text><rect x="1599" y="290" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#B4472F" stroke-width="3"/><text x="1688.5" y="326.64" text-anchor="middle" font-size="24" font-weight="700" fill="#B4472F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">僧官度牒</text><rect x="1414" y="358" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="1503.5" y="394.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一念三千</text><rect x="1599" y="358" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#8A6A14" stroke-width="3"/><text x="1688.5" y="394.64" text-anchor="middle" font-size="24" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">判攝儒道</text><rect x="1414" y="426" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#567A33" stroke-width="3"/><text x="1503.5" y="462.64" text-anchor="middle" font-size="24" font-weight="700" fill="#567A33" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">禪宗語錄</text><rect x="1599" y="426" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#567A33" stroke-width="3"/><text x="1688.5" y="462.64" text-anchor="middle" font-size="24" font-weight="700" fill="#567A33" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">女相觀音</text><rect x="1414" y="494" width="179" height="56" rx="8" fill="#FFFFFF" stroke="#567A33" stroke-width="3"/><text x="1503.5" y="530.64" text-anchor="middle" font-size="24" font-weight="700" fill="#567A33" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">漢地編的經</text><text x="324" y="480" text-anchor="middle" font-size="26" font-weight="500" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">被挑出來討論的</text><text x="324" y="518" text-anchor="middle" font-size="26" font-weight="500" fill="#675A6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">案例，都有改變</text></svg>
+<p class="eye">六　評價：誰化了誰？</p>
+<h2>總帳：三十二個案例的評級</h2>
+<div class="box tight c" style="left:128px;top:784px;width:186px;height:50px"><p class="sm b" style="color:#1F7A85">■ 語言</p></div>
+<div class="box tight c" style="left:328px;top:784px;width:186px;height:50px"><p class="sm b" style="color:#B4472F">■ 倫理政治</p></div>
+<div class="box tight c" style="left:528px;top:784px;width:186px;height:50px"><p class="sm b" style="color:#8A6A14">■ 義理</p></div>
+<div class="box tight c" style="left:728px;top:784px;width:186px;height:50px"><p class="sm b" style="color:#567A33">■ 修行生活</p></div>
+<div class="box deepb" style="left:128px;top:835px;width:1664px;height:55px"><p>真正新創的只有一小部分。最多的是<b>重新安排關係</b>：這正是哲學工作的地方。</p></div>
+<p class="src">評級為本簡報的看法；案例不是隨機選取，數量不能當成統計。</p>
+<aside>把前面所有案例放在一張表。印度已有這一欄是空的，因為被挑出來討論的，本來就都有改變，這是選樣的偏差，請記得。重點移動十一個，結構改變十四個，中國新創七個。顏色代表領域。你會發現，義理多半在結構改變，倫理政治多半在重點移動。所以中國化，最常見的形式不是發明新東西，也不是單純適應，而是重新安排關係。評級是我給的，各位回去可以挑一個，用定義裡的三個空格，把它推翻。</aside>
+</section>
+<section data-n="59" id="missing" lang="zh-Hant">
+<p class="eye">六　評價：誰化了誰？</p>
+<h2>還可以研究什麼？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:36%">可以研究的問題</th><th style="width:36%">從哪裡開始？</th><th style="width:28%">困難在哪裡？</th></tr>
+<tr><td>中亞在來源 S 裡，占多少？</td><td>犍陀羅語、于闐語寫本，對照早期漢譯</td><td>材料零碎，語言門檻高</td></tr>
+<tr><td>「合併」與「配對」真的造成新的論證嗎？</td><td>追蹤「性」「理」在<b>註疏</b>裡的推論</td><td>要分清楚<b>用詞</b>和<b>論證</b></td></tr>
+<tr><td>女性怎麼參與中國化？</td><td>《比丘尼傳》、造像記、墓誌</td><td>文獻多由男性書寫</td></tr>
+<tr><td>契丹、西夏、朝鮮的漢文佛教算不算？</td><td>遼、西夏刻經；元曉、知訥</td><td>「中國」的邊界要重新定義</td></tr>
+<tr><td>今天的佛教，正在「什麼化」？</td><td>正念、人間佛教、網路道場</td><td>距離太近，<b>還沒有共同的判準</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>寫論文前的三個檢查</h3><p class="arg"><b>S</b>我說的來源，是<b>哪個地方、哪個年代</b>？</p><p class="arg"><b>D</b>改變的是字、份量，還是<b>推論的結構</b>？</p><p class="arg"><b>R</b>有沒有排除<b>別的解釋</b>，有沒有對照組？</p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>一個開放的題目</h3><p>「漢傳佛教」今天傳到歐美，會不會有人寫一本書，叫做《<b>漢傳佛教的美國化</b>》？</p><p>用今天的工具，你會怎麼寫？</p></div>
+<p class="src">研究題目為本簡報的建議。</p>
+<aside>還可以研究什麼？第一，中亞占多少，要靠犍陀羅語、于闐語的寫本。第二，我提出的合併與配對，是不是真的造成新的論證，要去追註疏裡的推論。第三，女性怎麼參與。第四，契丹、西夏、朝鮮的漢文佛教算不算，中國的邊界要重新想。第五，今天的佛教正在什麼化。寫論文以前，做三個檢查。S，來源是哪個地方，哪個年代？D，改變的是字、份量，還是推論的結構？R，有沒有排除別的解釋，有沒有對照組？三格都填好，就是一篇好論文的開頭。</aside>
+</section>
+<section data-n="60" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="嫁接的樹" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1480" cy="470" r="250" fill="#43254C" opacity="1"/><path d="M1480 760 C1476 660 1482 600 1480 540" stroke="#8A6B4F" stroke-width="48" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1480 550 C1466 470 1440 420 1400 370" stroke="#8A6B4F" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1480 550 C1496 470 1520 420 1570 360" stroke="#B98A5E" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="1448" y="520" width="64" height="50" rx="8" fill="#E6B450"/><g transform="translate(1370 340) rotate(-30) scale(1)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#7FA35A"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1420 320) rotate(15) scale(1)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#7FA35A"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1345 390) rotate(-70) scale(1)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#7FA35A"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1600 325) rotate(40) scale(1)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#E6B450"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1550 310) rotate(-10) scale(1)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#E6B450"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><g transform="translate(1625 385) rotate(80) scale(1)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#E6B450"/><path d="M0 -36 V66" stroke="#2C1633" stroke-width="4" opacity=".45"/></g><circle cx="1590" cy="425" r="21" fill="#B4472F" opacity="1"/><circle cx="1555" cy="450" r="18" fill="#B4472F" opacity="1"/></svg>
+<p class="eye">六　評價：誰化了誰？</p>
+<h2>回到那棵嫁接的樹</h2>
+<div class="box ghostd" style="left:128px;top:225px;width:1000px;height:155px"><h3>「中國化」是什麼？</h3><p>不是一個東西，是一種<b>關係</b>：相對於某個來源，<br>用某些資源，發生了某種改變。</p></div>
+<div class="box ghostd" style="left:128px;top:400px;width:1000px;height:155px"><h3>最常發生的是什麼？</h3><p>不是模仿，也不是發明，而是<b>重新安排</b>：<br>字的合併、份量的移動、結構的改變。</p></div>
+<div class="box ghostd" style="left:128px;top:575px;width:1000px;height:155px"><h3>果子算誰的？</h3><p>兩邊的根都還在長。<b>所以不必選。</b></p></div>
+<p class="pin big" style="left:128px;top:775px;width:1000px;font-size:46px;color:#E6B450">嫁接的樹，<br>要看它還能不能結果。</p>
+<aside>回到那棵樹。中國化是什麼？不是一個東西，是一種關係，相對於某個來源，用某些資源，發生了某種改變。最常發生的是什麼？不是模仿，也不是發明，是重新安排，字的合併，份量的移動，結構的改變。果子算誰的？兩邊的根都還在長，所以不必選。佛教自己就會這樣說，沒有自性，所以能變，因為能變，所以能活。嫁接的樹，不必問它純不純，要看它還能不能結果。能不能結果，現在要看我們了。謝謝各位，我們開始討論。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
