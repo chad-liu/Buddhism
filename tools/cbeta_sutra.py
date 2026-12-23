@@ -69,7 +69,7 @@ def text(el: Tag) -> str:
             if any(set(a.get("class") or []) & DROP for a in [p, *p.parents] if isinstance(a, Tag)):
                 continue
             out.append(f"（{c}）" if p.find_parent("small") else str(c))
-    return re.sub(r"[ \t\r\n]+", "", "".join(out))
+    return re.sub(r"[ \t\r\n◎]+", "", "".join(out))  # ◎ 是大正藏的版面分段符號，不是經文
 
 
 def verse(lg: Tag) -> list[str]:
@@ -159,6 +159,9 @@ def convert(pages: list[str], title_strip: str, verses_only: bool = False,
                 if verses_only:
                     continue
                 t = text(el)
+                # 每卷開頭列出本卷各篇篇名的原書目錄（如《百喻經》）：頁面會自動產生目錄，不收
+                if "div-other" in (el.parent.get("class") or []) and "。" not in t and t.count("　") >= 5:
+                    continue
                 if t:
                     body += [t, ""]
             elif el.name == "div" and "lg" in cls:
