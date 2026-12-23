@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>現代佛學入門：冥想 App 與回收站</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#2A2030;--paper:#FAF7FA;--mist:#EDE4EF;--deep:#2A1A31;--teal:#6B3F73;--ochre:#DDB945;--rust:#B0481F;--soft:#655A6B}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FAF7FA;color:#2A2030}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#655A6B}
+section.dark{background:#2A1A31;color:#F3ECF4}
+section.dark::after{color:#C4B2C9}
+section.gold{background:#DDB945;color:#2A2030}
+section.gold::after{color:#2A2030}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#B0481F}
+.dark .eye{color:#DDB945}
+.gold .eye{color:#2A2030}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#655A6B}
+.dark .src{color:#C4B2C9}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FBFCFA;color:#2A2030;border:2px solid #DACDDD}
+.mist{background:#EDE4EF;color:#2A2030}
+.teal{background:#6B3F73;color:#F5FAF8}
+.deepb{background:#2A1A31;color:#F3ECF4}
+.ochre{background:#DDB945;color:#2A2030}
+.rust{background:#B0481F;color:#FFF6EF}
+.ghost{border:2px dashed #A594AA;color:#2A2030}
+.ghostd{border:2px solid #8B6A93;color:#F3ECF4}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#B0481F}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#6B3F73}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#1A101E;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #DACDDD}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #A594AA;border-radius:6px;background:#2A1A31;color:#F3ECF4;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#1A101E;color:#F3ECF4;font-size:20px;line-height:1.7;border-top:2px solid #DDB945;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #DDB945}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M1090 880 C1250 700 1180 560 1330 520 S1560 620 1700 330" stroke="#8B6A93" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M940 800 L1240 800 L1206 766 L974 766 Z" fill="#DDB945"/><rect x="988" y="800" width="204" height="62" rx="6" fill="#8B6A93"/><path d="M962 704 L1218 704 L1184 670 L996 670 Z" fill="#DDB945"/><rect x="1010" y="704" width="160" height="62" rx="6" fill="#8B6A93"/><path d="M984 608 L1196 608 L1162 574 L1018 574 Z" fill="#DDB945"/><rect x="1032" y="608" width="116" height="62" rx="6" fill="#8B6A93"/><rect x="960" y="862" width="260" height="20" rx="6" fill="#DDB945"/><rect x="1570" y="180" width="230" height="430" rx="34" fill="#EDE4EF"/><rect x="1586" y="214" width="198" height="352" rx="10" fill="#6B3F73"/><circle cx="1685" cy="380" r="78" fill="none" stroke="#DDB945" stroke-width="5" opacity="0.4"/><circle cx="1685" cy="380" r="58" fill="none" stroke="#DDB945" stroke-width="5" opacity="0.7"/><circle cx="1685" cy="358" r="17" fill="#EDE4EF" opacity="1"/><path d="M1640 418 Q1685 350 1730 418 Z" fill="#EDE4EF"/><circle cx="1685" cy="588" r="9" fill="#8B6A93" opacity="1"/><path d="M1610 780 A110 110 0 0 1 1513 889" stroke="#B0481F" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1445 876 A110 110 0 0 1 1399 737" stroke="#B0481F" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1445 685 A110 110 0 0 1 1588 714" stroke="#B0481F" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -34 L46 0 L0 34 Z" fill="#B0481F" transform="translate(1508 890) rotate(176)"/><path d="M0 -34 L46 0 L0 34 Z" fill="#B0481F" transform="translate(1401 732) rotate(296)"/><path d="M0 -34 L46 0 L0 34 Z" fill="#B0481F" transform="translate(1591 719) rotate(416)"/></svg>
+<p class="pin" style="left:128px;top:270px;width:800px;font-size:34px;font-weight:700;color:#DDB945">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:330px;width:800px;font-size:104px">現代佛學<br>入門</h1>
+<p class="pin big" style="left:128px;top:620px;width:800px;font-size:50px;color:#EDE4EF">冥想 App 與回收站</p>
+<aside>歡迎大家。今天從兩件很平常的東西開始：手機裡的冥想 App，還有街角的資源回收站。它們看起來和佛教沒什麼關係，其實都是近一百多年佛教大變動的結果。這場變動有危機，有辯論，有人把失傳的書找回來，也有人走進貧民窟和醫院。聽完以後，您會知道這兩樣東西是怎麼來的，也會更看得懂今天的佛教。</aside>
+</section>
+<section data-n="2" id="puzzle" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>猜猜看：這些東西有多老？</h2>
+<table>
+<tr><th style="width:42%">今天很常見的事</th><th style="width:34%">大約從什麼時候開始</th><th style="width:24%">後面會講到</th></tr>
+<tr><td>一般上班族參加十日禪修</td><td>二十世紀</td><td>第 27 頁</td></tr>
+<tr><td>掛在寺院的六色佛教旗</td><td>1885 年</td><td>第 7 頁</td></tr>
+<tr><td>法師到大學讀博士</td><td>二十世紀</td><td>第 23 頁</td></tr>
+<tr><td>佛教團體做資源回收</td><td>1990 年</td><td>第 24 頁</td></tr>
+<tr><td>上網免費查大藏經</td><td>1998 年以後</td><td>第 14 頁</td></tr>
+<tr><td>用手機 App 練習冥想</td><td>2010 年代</td><td>第 28 頁</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">我們以為的「傳統佛教」，有不少其實<b>比電燈還年輕</b>。</p></div>
+<p class="src">「開始時間」指大規模出現的時期。電燈以愛迪生 1879 年的實用燈泡計算。</p>
+<aside>先玩個小遊戲。這六件事，哪些有上千年的歷史？答案是，一件也沒有。十日禪修、六色佛教旗、讀博士的法師、環保站，全都是最近一百五十年才出現的。這不表示它們不好，而是提醒我們，佛教一直在變，而且最近這一段變得特別快。後面會一個一個告訴您它們的來歷。</aside>
+</section>
+<section data-n="3" id="two" lang="zh-Hant">
+<svg aria-label="改革與研究互相影響" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="two-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M1140 400 L790 400" fill="none" stroke="#2A2030" stroke-width="7" marker-end="url(#two-2A2030)"/><path d="M780 500 L1130 500" fill="none" stroke="#2A2030" stroke-width="7" marker-end="url(#two-2A2030)"/></svg>
+<p class="eye">開場</p>
+<h2>「現代佛學」有兩張臉</h2>
+<div class="box teal c" style="left:128px;top:250px;width:640px;height:400px"><h3>信仰者的改革</h3><p class="b">「佛教要怎麼活下去？」</p><p>辦學校、做慈善、<br>教在家人禪修</p></div>
+<div class="box rust c" style="left:1152px;top:250px;width:640px;height:400px"><h3>學者的研究</h3><p class="b">「佛教到底是什麼？」</p><p>比對古代寫本、<br>考證歷史、分析思想</p></div>
+<p class="pin b" style="left:808px;top:300px;width:304px;text-align:center">借用成果</p>
+<p class="pin b" style="left:808px;top:530px;width:304px;text-align:center">提供問題</p>
+<div class="box ochre c" style="left:128px;top:700px;width:1664px;height:100px"><p class="lg">今天說的<b>現代佛學</b>，兩邊都包括，因為它們互相推著對方走。</p></div>
+<p class="pin " style="left:128px;top:840px;width:1664px;text-align:center">有些人同時站在兩邊，例如印順法師：是出家人，也是研究佛教歷史的學者。</p>
+<p class="src">兩張臉的區分為本簡報的整理。</p>
+<aside>現代佛學這個詞有兩個意思。一張臉是信仰者的改革，他們問的是，佛教要怎麼活下去。另一張臉是學者的研究，他們問的是，佛教到底是什麼。這兩邊並不是各走各的。學者發現的新材料，常常變成改革的理由；改革者的疑問，又推動學者去研究。後面會看到好幾個人，同時站在兩邊。</aside>
+</section>
+<section data-n="4" id="map" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>今天的路線：兩個謎題，五段路</h2>
+<div class="box white" style="left:128px;top:240px;width:1064px;height:112px"><p><b class="lg">一　佛教撞上現代</b>　殖民、科學和國家，一起來敲門</p></div>
+<div class="box white" style="left:278px;top:372px;width:1064px;height:112px"><p><b class="lg">二　學者的放大鏡</b>　找回失傳的經典，重看佛陀</p></div>
+<div class="box rust" style="left:428px;top:504px;width:1064px;height:112px"><p><b class="lg">三　漢傳佛教的重生</b>　從楊仁山到台灣，回收站的身世</p></div>
+<div class="box rust" style="left:578px;top:636px;width:1064px;height:112px"><p><b class="lg">四　走向世界</b>　從芝加哥到緬甸，App 的身世</p></div>
+<div class="box teal" style="left:728px;top:768px;width:1064px;height:112px"><p><b class="lg">五　今天的問題</b>　什麼可以改？什麼不能丟？</p></div>
+<p class="src">人物與事件只挑選有代表性的，並非完整的歷史。</p>
+<aside>今天的路分成五段。第一段看佛教遇到什麼危機。第二段看學者怎麼把失傳的經典找回來。第三段回到我們熟悉的漢傳佛教，解開回收站的謎。第四段走向世界，解開冥想 App 的謎。最後一段，看今天還沒有答案的問題。兩個謎題的答案在第二十四頁和第二十八頁，請先放在心裡。</aside>
+</section>
+<section data-n="5" id="shock" lang="zh-Hant">
+<p class="eye">一　佛教撞上現代</p>
+<h2>三股力量，同時來敲門</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:400px"><h3>殖民與傳教</h3><p>船堅砲利的國家來了，教會學校和醫院也來了。<br><br>它們問：<b>您的宗教落後，為什麼不換一個？</b></p></div>
+<div class="box white t" style="left:696px;top:250px;width:528px;height:400px"><h3>科學</h3><p>地球是圓的，天文學裡，<br>找不到經典說的須彌山。<br><br>它們問：<b>經典寫的，是真的嗎？</b></p></div>
+<div class="box white t" style="left:1264px;top:250px;width:528px;height:400px"><h3>現代國家</h3><p>政府要錢、要校舍，<br>也要能當兵的人。<br><br>它們問：<b>寺院對國家有什麼用？</b></p></div>
+<div class="box rust c" style="left:128px;top:690px;width:1664px;height:110px"><p class="lg">以前的對手，常常只想搶走信徒。這一次，被問的是<b>佛教還有沒有必要存在</b>。</p></div>
+<p class="pin " style="left:128px;top:840px;width:1664px;text-align:center">這三個問題，今天每一個宗教都還在回答。</p>
+<p class="src">須彌山是佛教傳統宇宙觀中，位於世界中央的高山。三個問句為本簡報的概括。</p>
+<aside>十九世紀，佛教同時碰上三股力量。第一股是殖民和傳教，西方人帶來教會學校和醫院，看起來進步又有效率。第二股是科學，佛經說世界中央有須彌山，可是望遠鏡找不到。第三股是現代國家，政府缺錢缺校舍，眼睛就看向寺院。這三個問題合起來，問的是一件事：這個時代還需要佛教嗎？</aside>
+</section>
+<section data-n="6" id="asia" lang="zh-Hant">
+<p class="eye">一　佛教撞上現代</p>
+<h2>十九世紀的亞洲佛教，處境有多糟？</h2>
+<table>
+<tr><th style="width:16%">地方</th><th style="width:46%">發生了什麼</th><th style="width:38%">佛教失去了什麼</th></tr>
+<tr><td><b>斯里蘭卡</b></td><td>1815 年全島歸英國統治</td><td>國王的保護、學校教育</td></tr>
+<tr><td><b>緬甸</b></td><td>1885 年國王被英軍俘虜</td><td>最大的護法者</td></tr>
+<tr><td><b>日本</b></td><td>1868 年明治政府分開神道和佛教</td><td>官方地位、許多寺院</td></tr>
+<tr><td><b>中國</b></td><td>太平天國戰亂，之後又徵用寺產</td><td>經書、房舍、社會尊敬</td></tr>
+<tr><td><b>印度</b></td><td>佛教已經衰落了好幾百年</td><td>幾乎沒有信徒，聖地荒廢</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:745px;width:1664px;height:100px"><p class="lg">佛教一向靠國王保護。國王不見了，<b>誰來撐住佛教？</b></p></div>
+<p class="pin b" style="left:128px;top:872px;width:1664px;text-align:center;color:#B0481F">答案後來出現了：一般人。</p>
+<p class="src">各地情況簡化為一句話。日本的部分見第 8 頁，中國的部分見第 9 頁。</p>
+<aside>我們繞亞洲一圈看看。斯里蘭卡和緬甸先後被英國統治，國王沒有了，而國王一向是佛教最大的靠山。日本的新政府要抬高神道，佛教被推到一邊。中國經過太平天國，江南的寺院和經書大量毀掉。發源地印度，佛教早就衰落了幾百年。靠山倒了，誰來撐住佛教？後來的答案很意外，是一般人。這是現代佛教最大的改變。</aside>
+</section>
+<section data-n="7" id="debate" lang="zh-Hant">
+<svg aria-label="辯論之後的連鎖反應" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="debate-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M518 725 L542 725" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#debate-2A2030)"/><path d="M944 725 L968 725" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#debate-2A2030)"/><path d="M1370 725 L1394 725" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#debate-2A2030)"/></svg>
+<p class="eye">一　佛教撞上現代</p>
+<h2>1873 年：一場改變命運的辯論</h2>
+<div class="box white c" style="left:128px;top:240px;width:520px;height:330px"><h3>牧師</h3><p>大衛．德．席爾瓦等人</p><p>「沒有靈魂，<br>那是誰上天堂？」</p></div>
+<div class="box teal c" style="left:1272px;top:240px;width:520px;height:330px"><h3>和尚</h3><p>古納難陀</p><p>「有慈愛的神，<br>為什麼會後悔造人？」</p></div>
+<p class="pin big" style="left:700px;top:270px;width:520px;text-align:center;font-size:96px;color:#B0481F">1873</p>
+<p class="pin " style="left:700px;top:420px;width:520px;text-align:center">斯里蘭卡，帕納杜拉<br>兩天公開辯論，數千人圍觀</p>
+<div class="box white c" style="left:128px;top:620px;width:386px;height:210px"><h3>1873</h3><p>辯論內容<br>印成英文小冊子</p></div>
+<div class="box white c" style="left:554px;top:620px;width:386px;height:210px"><h3>1880</h3><p>美國人奧爾科特讀到，<br>來島上皈依佛教</p></div>
+<div class="box ochre c" style="left:980px;top:620px;width:386px;height:210px"><h3>1885</h3><p>當地佛教徒<br>設計出六色佛教旗</p></div>
+<div class="box white c" style="left:1406px;top:620px;width:386px;height:210px"><h3>之後</h3><p>仿照教會學校，<br>開辦佛教學校</p></div>
+<p class="pin " style="left:128px;top:858px;width:1664px;text-align:center">辯論沒有裁判，但佛教徒第一次覺得：<b>我們不必低頭。</b></p>
+<p class="src">雙方的話為大意，非逐字紀錄；「後悔造人」指《創世記》的記載。佛教旗由可倫坡委員會設計，奧爾科特參與修改。</p>
+<aside>一八七三年，斯里蘭卡一個叫帕納杜拉的小鎮，牧師和和尚公開辯論了兩天，幾千人圍著聽。牧師問，你們說沒有靈魂，那是誰得救？和尚反問，全能的神為什麼會後悔造人？更重要的是後來的發展。辯論被印成英文，美國人奧爾科特讀到以後，跑來島上皈依，還協助辦佛教學校。寺院常見的六色旗，就是那個時候設計的。</aside>
+</section>
+<section data-n="8" id="haibutsu" lang="zh-Hant">
+<p class="eye">一　佛教撞上現代</p>
+<h2>日本：先被打倒，再站起來</h2>
+<div class="box white t" style="left:128px;top:240px;width:528px;height:260px"><h3>1868　分家</h3><p>政府下令神道和佛教分開。<br>原本兩者常在同一個院子裡。</p></div>
+<div class="box rust t" style="left:696px;top:240px;width:528px;height:260px"><h3>接著　失控</h3><p>各地有人趁機砸佛像、燒經書。鹿兒島一帶的寺院幾乎全毀。</p></div>
+<div class="box white t" style="left:1264px;top:240px;width:528px;height:260px"><h3>1872　鬆綁</h3><p>政府准許僧人吃肉、結婚、留髮。<br>戒律不再歸國家管。</p></div>
+<p class="pin b lg" style="left:128px;top:540px;width:1664px;color:#6B3F73">佛教界的反應：既然不能靠政府，就靠學問</p>
+<div class="box mist t" style="left:128px;top:610px;width:528px;height:200px"><h3>送年輕僧人出國</h3><p>到英國、德國學梵文和歷史研究的方法。</p></div>
+<div class="box mist t" style="left:696px;top:610px;width:528px;height:200px"><h3>自己辦大學</h3><p>許多宗派的學校，後來升為大學。</p></div>
+<div class="box ochre t" style="left:1264px;top:610px;width:528px;height:200px"><h3>代價</h3><p>更靠近國家，後來多數宗派也支持了戰爭。</p></div>
+<p class="pin " style="left:128px;top:850px;width:1664px;text-align:center">所以二十世紀前半，<b>日本成為亞洲佛教研究的中心</b>。</p>
+<p class="src">這段歷史稱為「廢佛毀釋」。政府下令的是「分開」，破壞多由地方發動，各地程度差異很大。</p>
+<aside>日本的危機來得又急又猛。明治政府要抬高神道，下令和佛教分家，結果各地有人趁機砸佛像、燒經書。政府又准許僧人吃肉結婚，所以今天很多日本和尚有家庭。佛教界的反應是靠學問站起來，送年輕僧人到歐洲學梵文，自己辦大學，日本因此成為佛教研究的重鎮。但是也有代價，後來多數宗派支持了戰爭，這是日本佛教界至今仍在反省的事。</aside>
+</section>
+<section data-n="9" id="chan" lang="zh-Hant">
+<svg aria-label="十間寺院中七間改作學堂" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="500" width="86" height="86" rx="6" fill="#B0481F"/><rect x="230" y="500" width="86" height="86" rx="6" fill="#B0481F"/><rect x="332" y="500" width="86" height="86" rx="6" fill="#B0481F"/><rect x="434" y="500" width="86" height="86" rx="6" fill="#B0481F"/><rect x="536" y="500" width="86" height="86" rx="6" fill="#B0481F"/><rect x="638" y="500" width="86" height="86" rx="6" fill="#B0481F"/><rect x="740" y="500" width="86" height="86" rx="6" fill="#B0481F"/><rect x="842" y="500" width="86" height="86" rx="6" fill="#A594AA"/><rect x="944" y="500" width="86" height="86" rx="6" fill="#A594AA"/><rect x="1046" y="500" width="86" height="86" rx="6" fill="#A594AA"/></svg>
+<p class="eye">一　佛教撞上現代</p>
+<h2>中國：寺院要改成學校</h2>
+<div class="box rust" style="left:128px;top:240px;width:1000px;height:210px"><h3>1898 年，張之洞的提議：廟產興學</h3><p>新式學校缺校舍、缺經費。他建議把各縣的寺院道觀，拿出七成來改作學堂。</p></div>
+<div class="box white" style="left:1168px;top:240px;width:624px;height:210px"><h3>為什麼很多人贊成？</h3><p>在不少人眼中，和尚只會替死人念經，不讀書，也不做事。</p></div>
+<p class="pin b" style="left:128px;top:600px;width:706px;text-align:center;color:#B0481F">七成：改作學校</p>
+<p class="pin b" style="left:842px;top:600px;width:310px;text-align:center">三成：留給寺院</p>
+<div class="box mist c" style="left:1208px;top:490px;width:584px;height:155px"><p>這是提議的比例，<br>各地實際執行不同。</p></div>
+<div class="box white t" style="left:128px;top:690px;width:812px;height:190px"><h3>被動的反應</h3><p>有些寺院趕快自己辦學校，先占住位子，免得被徵收。</p></div>
+<div class="box teal t" style="left:980px;top:690px;width:812px;height:190px"><h3>主動的反思</h3><p>有人開始想：如果佛教真的對社會有用，誰會想拆它？</p></div>
+<p class="src">提議見張之洞《勸學篇》。「七成」為提議的比例，並非實際被徵收的比例。</p>
+<aside>中國的危機叫廟產興學。一八九八年，大臣張之洞提議，把寺院道觀拿出七成來改作學校。為什麼很多人贊成？因為在一般人眼中，和尚只會替死人念經。有些寺院的反應是趕快自己辦學校，先占住位子。但也有人想得更深：如果佛教真的對社會有用，誰會想拆它？這個念頭，後來長成了人間佛教。這是第一個謎題的種子。</aside>
+</section>
+<section data-n="10" id="respond" lang="zh-Hant">
+<svg aria-label="四種共同的回應" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="respond-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M518 390 L542 390" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#respond-2A2030)"/><path d="M944 390 L968 390" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#respond-2A2030)"/><path d="M1370 390 L1394 390" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#respond-2A2030)"/></svg>
+<p class="eye">一　佛教撞上現代</p>
+<h2>各國不約而同，做了四件事</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:280px"><h3>學校</h3><p class="sm b">學對手的長處</p><p>教會辦學校，<br>佛教也辦學校。</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:280px"><h3>印刷</h3><p class="sm b">把經書還給大家</p><p>便宜的書，<br>讓一般人自己讀。</p></div>
+<div class="box white c" style="left:980px;top:250px;width:386px;height:280px"><h3>組織</h3><p class="sm b">像公司一樣</p><p>協會、章程、<br>募款、雜誌。</p></div>
+<div class="box ochre c" style="left:1406px;top:250px;width:386px;height:280px"><h3>在家人</h3><p class="sm b">不再只是供養</p><p>學教理、學禪修、<br>當志工。</p></div>
+<div class="box teal" style="left:128px;top:570px;width:1000px;height:320px"><h3>學者給它一個怪名字：「新教式佛教」</h3><p>英文的 Protestant 有兩層意思，剛好都說中了：</p><p>・<b>抗議</b>：反抗基督新教的傳教士。</p><p>・<b>像新教</b>：重視自己讀經，不必事事透過出家人。</p></div>
+<div class="box rust" style="left:1168px;top:570px;width:624px;height:320px"><h3>最深的改變</h3><p>以前：出家人修行，在家人布施。</p><p>以後：<b>每個人都可以自己修行。</b></p><p>App 和回收站，都從這裡開始。</p></div>
+<p class="src">「新教式佛教」由學者歐貝耶塞克拉提出，原本用來描述斯里蘭卡，此處擴大借用，學界也有批評。</p>
+<aside>有趣的是，這些國家的佛教徒隔得很遠，做的事卻很像。辦學校、印書、成立組織，最重要的是，請在家人站上來。學者把這種現象叫做新教式佛教，因為它一方面抗議基督新教，一方面又學得很像新教，例如人人自己讀經。這帶來最深的改變：以前修行是出家人的事，現在每個人都可以。冥想 App 和回收站，都從這裡開始。</aside>
+</section>
+<section data-n="11" id="texts" lang="zh-Hant">
+<svg aria-label="佛典重新出現的時間軸" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M128 575 L1792 575" stroke="#A594AA" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="294" cy="575" r="17" fill="#B0481F" opacity="1"/><path d="M294 490 L294 575" stroke="#B0481F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="627" cy="575" r="17" fill="#B0481F" opacity="1"/><path d="M627 575 L627 640" stroke="#B0481F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="960" cy="575" r="17" fill="#B0481F" opacity="1"/><path d="M960 490 L960 575" stroke="#B0481F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1293" cy="575" r="17" fill="#B0481F" opacity="1"/><path d="M1293 575 L1293 640" stroke="#B0481F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1626" cy="575" r="17" fill="#B0481F" opacity="1"/><path d="M1626 490 L1626 575" stroke="#B0481F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">二　學者的放大鏡</p>
+<h2>失傳的佛經，一批一批回來了</h2>
+<div class="box white c" style="left:128px;top:250px;width:470px;height:240px"><h3>尼泊爾</h3><p class="b acc">1820 年代起</p><p>英國人霍奇森<br>收集大量梵文佛經</p></div>
+<div class="box white c" style="left:392px;top:640px;width:470px;height:240px"><h3>巴黎</h3><p class="b acc">1844</p><p>布爾努夫寫出印度佛教史導論</p></div>
+<div class="box white c" style="left:725px;top:250px;width:470px;height:240px"><h3>倫敦</h3><p class="b acc">1881</p><p>巴利聖典協會<br>開始出版南傳經典</p></div>
+<div class="box ochre c" style="left:1058px;top:640px;width:470px;height:240px"><h3>敦煌</h3><p class="b acc">1900</p><p>道士王圓籙發現藏經洞</p></div>
+<div class="box white c" style="left:1322px;top:250px;width:470px;height:240px"><h3>吉爾吉特</h3><p class="b acc">1931</p><p>牧人挖出千年前的樹皮寫本</p></div>
+<p class="src">年代見網站〈近現代歐美佛學的發展〉〈梵文佛典的發現〉。吉爾吉特在今巴基斯坦北部，寫本約為五至六世紀起。</p>
+<aside>第二段，看學者的放大鏡。佛教在印度衰落以後，梵文佛經大多不見了。十九世紀開始，它們一批一批回來。先是英國外交官在尼泊爾收集，送到巴黎，學者讀了寫出第一本印度佛教史。接著倫敦開始出版巴利文經典。一九〇〇年，敦煌的藏經洞打開。後來連樹皮上的寫本都挖出來了。不過也別忘了，不少寶物因此離開了原來的地方。</aside>
+</section>
+<section data-n="12" id="langs" lang="zh-Hant">
+<svg aria-label="四種語言源自共同的早期傳承" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1510" cy="300" r="62" fill="#B0481F" opacity="1"/><path d="M1510 362 L1320 480" stroke="#A594AA" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1510 362 L1447 480" stroke="#A594AA" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1510 362 L1573 480" stroke="#A594AA" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1510 362 L1700 480" stroke="#A594AA" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1320" cy="530" r="52" fill="#6B3F73" opacity="1"/><circle cx="1447" cy="530" r="52" fill="#6B3F73" opacity="1"/><circle cx="1573" cy="530" r="52" fill="#6B3F73" opacity="1"/><circle cx="1700" cy="530" r="52" fill="#6B3F73" opacity="1"/></svg>
+<p class="eye">二　學者的放大鏡</p>
+<h2>四種語言，互相對照</h2>
+<table style="position:absolute;left:128px;top:205px;width:1100px">
+<tr><th style="width:18%">語言</th><th style="width:38%">保存在哪裡</th><th style="width:44%">最珍貴的地方</th></tr>
+<tr><td><b>巴利文</b></td><td>斯里蘭卡、東南亞</td><td>保存一整套早期經典</td></tr>
+<tr><td><b>漢文</b></td><td>中國、韓國、日本、越南</td><td>年代早，許多原文已經失傳</td></tr>
+<tr><td><b>藏文</b></td><td>西藏、蒙古</td><td>晚期印度論典最齊全</td></tr>
+<tr><td><b>梵文</b></td><td>尼泊爾、中亞的寫本</td><td>最接近大乘經典的原文</td></tr>
+</table>
+<p class="pin b lg" style="left:1410px;top:280px;width:200px;text-align:center;color:#fff">？</p>
+<p class="pin b" style="left:1268px;top:508px;width:104px;text-align:center;color:#fff">巴利</p>
+<p class="pin b" style="left:1395px;top:508px;width:104px;text-align:center;color:#fff">漢</p>
+<p class="pin b" style="left:1521px;top:508px;width:104px;text-align:center;color:#fff">藏</p>
+<p class="pin b" style="left:1648px;top:508px;width:104px;text-align:center;color:#fff">梵</p>
+<div class="box teal t" style="left:128px;top:650px;width:812px;height:235px"><h3>怎麼用？像認親</h3><p>四個孩子長得像的地方，多半來自共同的母親。四種語言都有的內容，通常比較古老。</p></div>
+<div class="box white t" style="left:980px;top:650px;width:812px;height:235px"><h3>例子：初轉法輪的故事</h3><p>各種版本都提到中道和四聖諦，細節卻不一樣。學者因此認為，核心教法傳得很早。</p></div>
+<p class="src">「比較古老」是合理推論，不是絕對保證；相同的內容也可能是後來互相影響。</p>
+<aside>找到這麼多版本，怎麼用呢？像認親一樣。四個孩子長得像的地方，多半來自共同的母親。巴利文、漢文、藏文、梵文，如果都有同一段內容，它通常比較古老。漢文經典有個大優點，每一部是誰翻的、哪一年翻的，常常有紀錄，所以在國際研究上非常重要。也就是說，我們從小看到的漢文佛經，是世界級的寶庫。</aside>
+</section>
+<section data-n="13" id="nanjo" lang="zh-Hant">
+<svg aria-label="佛書失而復得的過程" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="nanjo-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M518 380 L542 380" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#nanjo-2A2030)"/><path d="M944 380 L968 380" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#nanjo-2A2030)"/><path d="M1370 380 L1394 380" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#nanjo-2A2030)"/></svg>
+<p class="eye">二　學者的放大鏡</p>
+<h2>倫敦的相遇：把失傳的書找回來</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:260px"><h3>約 600 年代</h3><p>唐代法師寫的書<br>傳到日本</p></div>
+<div class="box rust c" style="left:554px;top:250px;width:386px;height:260px"><h3>後來</h3><p>中國經過戰亂，<br>許多書失傳了</p></div>
+<div class="box ochre c" style="left:980px;top:250px;width:386px;height:260px"><h3>約 1880 年</h3><p class="sm b">倫敦</p><p>楊仁山遇見<br>日本學僧南條文雄</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:260px"><h3>1890 年代</h3><p>南條把書<br>一批一批寄回中國</p></div>
+<div class="box white t" style="left:128px;top:550px;width:812px;height:215px"><h3>南條文雄（1849—1927）</h3><p>日本僧人，到英國跟隨繆勒學梵文，把漢文大藏經的目錄譯成英文。</p></div>
+<div class="box white t" style="left:980px;top:550px;width:812px;height:215px"><h3>楊仁山（1837—1911）</h3><p>外交使團的隨員，不是出家人。在倫敦知道了：中國丟掉的書，日本還有。</p></div>
+<div class="box teal c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">一本唐朝的書，繞了<b>一千多年、半個地球</b>，才又回到南京印出來。</p></div>
+<p class="src">寄書時間約為 1891 至 1896 年，依中村薰（2012）的研究。</p>
+<aside>這一段故事很動人。唐代法師寫的書，傳到日本，後來中國自己卻丟了。一八八〇年前後，楊仁山隨外交使團到倫敦，遇見日本僧人南條文雄，他正在英國學梵文。兩個東方人在倫敦聊起佛書，楊仁山才知道，中國失傳的書日本還有。回國以後，兩人通信，書一批一批寄回來，在南京重新印行。</aside>
+</section>
+<section data-n="14" id="canon" lang="zh-Hant">
+<svg aria-label="大藏經的體積越來越小" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="640" y="250" width="620" height="92" rx="6" fill="#A594AA"/><rect x="640" y="375" width="360" height="92" rx="6" fill="#8B6A93"/><rect x="640" y="500" width="150" height="92" rx="6" fill="#B0481F"/><rect x="640" y="625" width="50" height="92" rx="6" fill="#DDB945"/></svg>
+<p class="eye">二　學者的放大鏡</p>
+<h2>一套大藏經，越變越小</h2>
+<p class="pin b lg" style="left:128px;top:254px;width:480px;">開寶藏</p>
+<p class="pin sm" style="left:128px;top:308px;width:480px;">971 年起</p>
+<p class="pin " style="left:1280px;top:272px;width:520px;">約十三萬塊木板</p>
+<p class="pin b lg" style="left:128px;top:379px;width:480px;">大正藏</p>
+<p class="pin sm" style="left:128px;top:433px;width:480px;">1924—1934</p>
+<p class="pin " style="left:1020px;top:397px;width:520px;">一百冊鉛字印刷</p>
+<p class="pin b lg" style="left:128px;top:504px;width:480px;">CBETA</p>
+<p class="pin sm" style="left:128px;top:558px;width:480px;">1998 年起</p>
+<p class="pin " style="left:810px;top:522px;width:520px;">電腦檔案，免費下載</p>
+<p class="pin b lg" style="left:128px;top:629px;width:480px;">手機</p>
+<p class="pin sm" style="left:128px;top:683px;width:480px;">今天</p>
+<p class="pin " style="left:710px;top:647px;width:520px;">一秒搜尋全部經文</p>
+<div class="box ochre c" style="left:128px;top:755px;width:1664px;height:100px"><p class="lg">從<b>一個國家才刻得起</b>，到<b>每個人口袋裡都有一套</b>。</p></div>
+<p class="pin sm" style="left:128px;top:876px;width:1664px;text-align:center">台灣的 CBETA（中華電子佛典協會）是全世界研究漢文佛典的人每天在用的工具。</p>
+<p class="src">橫條長度只表示「越來越輕便」，不是精確比例。開寶藏的板數為傳統記載的約數。</p>
+<aside>把所有佛經收在一起，叫做大藏經。宋朝刻第一套，用了大約十三萬塊木板，要皇帝出錢才做得到。一九二〇年代，日本編了大正藏，一百冊，成為國際學界引用的標準。一九九八年，台灣的中華電子佛典協會開始把它變成電腦檔案，免費給大家用。現在您用手機，一秒鐘就能搜尋全部經文，古代的皇帝也辦不到。</aside>
+</section>
+<section data-n="15" id="buddha" lang="zh-Hant">
+<p class="eye">二　學者的放大鏡</p>
+<h2>用歷史的眼光，看佛陀這個人</h2>
+<table>
+<tr><th style="width:34%">學者大致同意</th><th style="width:34%">還在爭論</th><th style="width:32%">歷史學無法判斷</th></tr>
+<tr><td>真有其人，活動在恆河中游</td><td>生卒年，前後可以差一百年以上</td><td>是不是真的覺悟了</td></tr>
+<tr><td>出身釋迦族，後來出家</td><td>他說的是哪一種方言</td><td>有沒有前世和來生</td></tr>
+<tr><td>教了四十多年，建立僧團</td><td>哪些句子是他親口說的</td><td>神通故事是真是假</td></tr>
+<tr><td>教法包含四聖諦、緣起</td><td>經典是何時寫定的</td><td>應不應該信仰他</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:650px;width:812px;height:190px"><h3>這是減法嗎？</h3><p>有些人覺得佛陀變小了，少了光環和神蹟。</p></div>
+<div class="box teal t" style="left:980px;top:650px;width:812px;height:190px"><h3>也是加法</h3><p>有些人覺得佛陀變近了：<b>一個人做得到，我也有可能。</b></p></div>
+<p class="src">各欄為學界常見看法的概括，個別學者的意見不一。</p>
+<aside>有了材料，學者開始用歷史的方法看佛陀。請看三欄。左邊是大致同意的，真有其人，在恆河一帶教學四十多年。中間還在爭論，連生卒年都可能差一百年以上。右邊最重要，有些問題歷史學沒辦法回答，例如他是不是真的覺悟了。有人覺得佛陀被縮小了，也有人覺得佛陀變近了：他是人，那我也有可能。印順法師就屬於後面這一種。</aside>
+</section>
+<section data-n="16" id="daijo" lang="zh-Hant">
+<svg aria-label="三位學者的說法" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="daijo-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M660 405 L684 405" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#daijo-2A2030)"/><path d="M1228 405 L1252 405" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#daijo-2A2030)"/></svg>
+<p class="eye">二　學者的放大鏡</p>
+<h2>最敏感的問題：大乘經典是佛說的嗎？</h2>
+<div class="box white c" style="left:128px;top:240px;width:528px;height:330px"><h3>1745</h3><p class="sm b">富永仲基</p><p>後人會在前人的說法上再加一層，經典也是一層層疊出來的。</p></div>
+<div class="box white c" style="left:696px;top:240px;width:528px;height:330px"><h3>1901</h3><p class="sm b">村上專精</p><p>從歷史看，大乘不是佛陀親口說的；從教理看，仍然是真理。</p></div>
+<div class="box ochre c" style="left:1264px;top:240px;width:528px;height:330px"><h3>二十世紀</h3><p class="sm b">印順</p><p>不是佛陀親口所說，但符合佛法，由懷念佛陀的弟子們發展出來。</p></div>
+<div class="box white t" style="left:128px;top:620px;width:812px;height:200px"><h3>傳統的立場</h3><p>大乘經典就是佛說，只是當時沒有公開流傳。許多佛教徒今天仍然這樣相信。</p></div>
+<div class="box rust t" style="left:980px;top:620px;width:812px;height:200px"><h3>關鍵的一問</h3><p>「佛說」是指<b>他親口講過的字句</b>，還是指<b>符合他教導的道理</b>？</p></div>
+<p class="pin " style="left:128px;top:850px;width:1664px;text-align:center">您怎麼回答這一問，決定了歷史研究對您是威脅，還是幫助。</p>
+<p class="src">富永仲基的說法稱為「加上說」，見《出定後語》。三人的話皆為大意。</p>
+<aside>這是現代佛學裡最敏感的問題。早在一七四五年，日本的富永仲基就說，經典是一層一層加上去的。一九〇一年，僧人村上專精說，歷史上不是佛親口說的，但道理仍然是真的，結果他一度離開了自己的宗派。印順法師的看法也類似：不是親口說，但是佛法。關鍵在於，佛說兩個字，您怎麼理解？傳統的信徒有不同的看法，也應該受到尊重。</aside>
+</section>
+<section data-n="17" id="tree" lang="zh-Hant">
+<svg aria-label="近代漢傳佛教人物關係圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="tree-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker><marker id="tree-A594AA" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A594AA" stroke="none"/></marker></defs><path d="M462 530 L546 400" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#tree-2A2030)"/><path d="M462 580 L546 715" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#tree-2A2030)"/><path d="M894 375 L978 375" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#tree-2A2030)"/><path d="M894 700 L978 570" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#tree-2A2030)"/><path d="M894 760 L978 805" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#tree-2A2030)"/><path d="M1326 555 L1448 555" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#tree-2A2030)"/><path d="M1326 815 L1448 815" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#tree-2A2030)"/><path d="M1326 605 L1448 760" fill="none" stroke="#A594AA" stroke-width="5" stroke-dasharray="12 10" marker-end="url(#tree-A594AA)"/></svg>
+<p class="eye">三　漢傳佛教的重生</p>
+<h2>一位居士，兩條路，三代人</h2>
+<div class="box ochre c" style="left:128px;top:480px;width:330px;height:166px"><p class="lg b">楊仁山</p><p class="sm">1837—1911</p><p class="sm">印經、辦學</p></div>
+<div class="box white c" style="left:560px;top:285px;width:330px;height:166px"><p class="lg b">歐陽竟無</p><p class="sm">1871—1943</p><p class="sm">回到印度唯識</p></div>
+<div class="box rust c" style="left:560px;top:660px;width:330px;height:166px"><p class="lg b">太虛</p><p class="sm">1890—1947</p><p class="sm">改革僧團</p></div>
+<div class="box white c" style="left:992px;top:285px;width:330px;height:166px"><p class="lg b">呂澂</p><p class="sm">1896—1989</p><p class="sm">比對各種語言</p></div>
+<div class="box teal c" style="left:992px;top:480px;width:330px;height:166px"><p class="lg b">印順</p><p class="sm">1906—2005</p><p class="sm">人間佛教</p></div>
+<div class="box white c" style="left:992px;top:740px;width:330px;height:166px"><p class="lg b">東初</p><p class="sm">1908—1977</p><p class="sm">到台灣辦刊物</p></div>
+<div class="box white c" style="left:1462px;top:480px;width:330px;height:166px"><p class="lg b">證嚴</p><p class="sm">1937—</p><p class="sm">慈濟</p></div>
+<div class="box white c" style="left:1462px;top:740px;width:330px;height:166px"><p class="lg b">聖嚴</p><p class="sm">1930—2009</p><p class="sm">法鼓山</p></div>
+<p class="pin b" style="left:560px;top:480px;width:330px;text-align:center;color:#B0481F;padding-top:30px">往上：做學問<br>往下：改革</p>
+<p class="src">實線表示師承或直接影響，虛線表示讀其著作而受影響。圖中只列部分人物。</p>
+<aside>第三段，漢傳佛教的重生。先看這張家譜。最左邊是楊仁山，他是居士，不是出家人。他的學生走出兩條路。上面是歐陽竟無，專心做學問，傳給呂澂。下面是太虛，專心改革僧團，影響了印順。到了台灣，證嚴法師是印順的弟子，聖嚴法師是太虛門下東初老人的弟子，也讀印順的書。今天台灣的佛教，幾乎都能連回這張圖。</aside>
+</section>
+<section data-n="18" id="yang" lang="zh-Hant">
+<svg aria-label="楊仁山的四步" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="yang-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M518 395 L542 395" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#yang-2A2030)"/><path d="M944 395 L968 395" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#yang-2A2030)"/><path d="M1370 395 L1394 395" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#yang-2A2030)"/></svg>
+<p class="eye">三　漢傳佛教的重生</p>
+<h2>楊仁山：從一間印書坊開始</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:290px"><h3>生病</h3><p class="sm b">讀到一本書</p><p>傳統說法：病中讀到《大乘起信論》。</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:290px"><h3>戰後</h3><p class="sm b">找不到經書</p><p>太平天國之後，江南的經書和刻版幾乎毀光。</p></div>
+<div class="box ochre c" style="left:980px;top:250px;width:386px;height:290px"><h3>1866</h3><p class="sm b">自己刻</p><p>在南京創立金陵刻經處，校對、刻版。</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:290px"><h3>1908</h3><p class="sm b">辦學校</p><p>祇洹精舍，教佛學，也教英文。</p></div>
+<div class="box white t" style="left:128px;top:585px;width:528px;height:215px"><h3>他做對了什麼？</h3><p>先把書救回來。沒有可靠的書，後面的研究和改革都無從開始。</p></div>
+<div class="box white t" style="left:696px;top:585px;width:528px;height:215px"><h3>他的學生</h3><p>歐陽竟無和太虛都在這裡讀過書，雖然學校只辦了很短的時間。</p></div>
+<div class="box mist t" style="left:1264px;top:585px;width:528px;height:215px"><h3>今天還在</h3><p>金陵刻經處仍在南京，繼續用木版手工印經。</p></div>
+<div class="box teal c" style="left:128px;top:830px;width:1664px;height:80px"><p class="lg">近代佛教的復興，從<b>一位居士和一間印書坊</b>開始。</p></div>
+<p class="src">生平見網站〈楊仁山〉條目。刻經處中間曾停頓，後來恢復。</p>
+<aside>楊仁山是做工程的官員，傳統說他生病時讀到大乘起信論，從此愛上佛學。可是他想再讀，卻買不到書，因為太平天國之後，江南的經書幾乎毀光了。他的辦法很實際：自己刻。一八六六年，他在南京創立金陵刻經處。晚年又辦了一所學校，教佛學，也教英文，因為他希望佛教能走向世界。學校只辦了很短的時間，卻教出了改變歷史的學生。</aside>
+</section>
+<section data-n="19" id="ouyang" lang="zh-Hant">
+<p class="eye">三　漢傳佛教的重生</p>
+<h2>歐陽竟無：回到印度去找答案</h2>
+<div class="box rust" style="left:128px;top:240px;width:800px;height:250px"><h3>他的懷疑</h3><p>我們熟悉的中國佛教，有多少是印度原本就有的？有多少是後來自己加的？</p></div>
+<div class="box teal" style="left:992px;top:240px;width:800px;height:250px"><h3>他的方法</h3><p>跳過後來的說法，直接讀玄奘翻譯的印度論典，特別是唯識學，一字一句校對。</p></div>
+<div class="box white" style="left:128px;top:530px;width:800px;height:235px"><h3>支那內學院（1922，南京）</h3><p>像現代研究所：有課程、有刊物、有校勘計畫。在家人也能當老師，學生包括梁漱溟等知識分子。</p></div>
+<div class="box white" style="left:992px;top:530px;width:800px;height:235px"><h3>他的名篇題目</h3><p class="b">〈佛法非宗教非哲學而為今時所必需〉</p><p>他認為佛法不是盲目信仰，也不是空談，而是一門獨立的學問。</p></div>
+<div class="box ochre c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">他問了一個很多人不敢問的問題：<b>習慣的說法，就一定對嗎？</b></p></div>
+<p class="src">「支那」為當時佛典用語，指中國。學院名稱中的「內學」指佛學。</p>
+<aside>歐陽竟無是楊仁山的學生，個性剛強。他懷疑，我們習慣的中國佛教，有多少是印度原本就有的？於是他跳過後來的說法，直接去讀玄奘翻譯的論典。一九二二年，他在南京辦了支那內學院，像一所現代研究所，在家人也能當老師。他還說，佛法既不是宗教，也不是哲學。這種做法也引來爭論，很多法師覺得他否定了祖師的智慧。</aside>
+</section>
+<section data-n="20" id="taixu" lang="zh-Hant">
+<p class="eye">三　漢傳佛教的重生</p>
+<h2>太虛：佛教的三大革命</h2>
+<table>
+<tr><th style="width:14%">革命</th><th style="width:38%">問題在哪裡</th><th style="width:48%">他想怎麼改</th></tr>
+<tr><td><b>教理</b></td><td>只談死後和鬼神</td><td>從現實人生開始，走菩薩的路</td></tr>
+<tr><td><b>教制</b></td><td>僧人缺少教育，制度老舊</td><td>辦現代佛學院，建立新僧團</td></tr>
+<tr><td><b>教產</b></td><td>寺產由少數人代代私傳</td><td>寺產公用，拿來辦教育和慈善</td></tr>
+</table>
+<div class="box teal t" style="left:128px;top:580px;width:528px;height:260px"><h3>做到的</h3><p>武昌、閩南、漢藏等佛學院，教出下一代人才，例如印順。</p></div>
+<div class="box white t" style="left:696px;top:580px;width:528px;height:260px"><h3>沒做到的</h3><p>各地寺院不願交出權力和財產。他晚年寫了一篇文章，檢討自己革命失敗。</p></div>
+<div class="box ochre t" style="left:1264px;top:580px;width:528px;height:260px"><h3>為什麼還重要？</h3><p>制度沒改成，想法卻留下來了。後來在台灣開花結果。</p></div>
+<p class="src">太虛的檢討見〈我的佛教革命失敗史〉。佛學院創辦於 1922、1925、1932 年。</p>
+<aside>另一條路是太虛。他十幾歲出家，親眼看到寺產被徵收，認為佛教不改就會滅亡。他提出三大革命：教理上，不要只談死後，要從現實人生開始。制度上，要辦現代佛學院。財產上，寺產要公用。結果呢？各地寺院不願意交出權力，他晚年還寫文章檢討自己的失敗。可是他辦的學校教出了下一代，想法留了下來，後來在台灣開花結果。</aside>
+</section>
+<section data-n="21" id="rensheng" lang="zh-Hant">
+<p class="eye">三　漢傳佛教的重生</p>
+<h2>從「人生」到「人間」：只差一個字</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:130px"><p class="big" style="font-size:42px">「仰止唯佛陀，完成在人格；人成即佛成，是名真現實。」</p><p>太虛</p></div>
+<table style="position:absolute;left:128px;top:365px;width:1664px">
+<tr><th style="width:18%"></th><th style="width:38%">人生佛教（太虛）</th><th style="width:44%">人間佛教（印順）</th></tr>
+<tr><td><b>主要反對</b></td><td>只管死後的佛教</td><td>把佛陀變成神的佛教</td></tr>
+<tr><td><b>根據</b></td><td>適應現代社會的需要</td><td>從印度佛教歷史找根據</td></tr>
+<tr><td><b>代表的說法</b></td><td>從做人開始，走向成佛</td><td>「佛世尊皆出人間」</td></tr>
+<tr><td><b>一句話</b></td><td>先把人做好</td><td>佛就是在人間成佛的</td></tr>
+</table>
+<div class="box ochre c" style="left:128px;top:815px;width:1664px;height:100px"><p class="lg">兩者都不是說佛教只剩做善事，而是說：<b>成佛的路，起點在這裡。</b></p></div>
+<p class="src">「佛世尊皆出人間」見《增壹阿含經》，印順多次引用（通行本亦作「諸佛世尊」）。表中其他文字為概括，不是引文。</p>
+<aside>太虛留下一首很有名的偈，意思是，我們仰望佛陀，但是要在自己的人格上完成；人做好了，佛就成了。他叫做人生佛教。印順接著講人間佛教，只差一個字，重點不太一樣。太虛反對只管死後，印順還反對把佛陀變成神。他找到阿含經的一句話，佛世尊皆出人間。兩個人都不是說佛教只剩下做善事，而是成佛的路，起點就在這裡。</aside>
+</section>
+<section data-n="22" id="yinshun" lang="zh-Hant">
+<p class="eye">三　漢傳佛教的重生</p>
+<h2>印順：用佛法的方法，研究佛教</h2>
+<div class="box white c" style="left:128px;top:240px;width:528px;height:215px"><h3>性空唯名</h3><p class="sm b">中觀</p><p>一切都空，名稱只是方便。</p></div>
+<div class="box white c" style="left:696px;top:240px;width:528px;height:215px"><h3>虛妄唯識</h3><p class="sm b">唯識</p><p>由迷惑的心，展開整個世界。</p></div>
+<div class="box white c" style="left:1264px;top:240px;width:528px;height:215px"><h3>真常唯心</h3><p class="sm b">如來藏</p><p>人人本有清淨、常住的真心。</p></div>
+<p class="pin b" style="left:128px;top:470px;width:1664px;text-align:center;color:#6B3F73">印順把印度大乘分成三大系，成為華人世界最常用的地圖</p>
+<div class="box teal t" style="left:128px;top:545px;width:528px;height:240px"><h3>方法：以佛法研究佛法</h3><p>佛法說一切都會變。那麼佛教自己的歷史，也要當成會變的來研究。</p></div>
+<div class="box white t" style="left:696px;top:545px;width:528px;height:240px"><h3>成果：一百歲的寫作</h3><p>著作超過七百萬字，寫佛教史、部派、大乘起源、禪宗史。</p></div>
+<div class="box rust t" style="left:1264px;top:545px;width:528px;height:240px"><h3>爭議：得罪了不少人</h3><p>他批評只求往生的淨土信仰，1950 年代在台灣曾被指控、調查。</p></div>
+<div class="box ochre c" style="left:128px;top:825px;width:1664px;height:80px"><p class="lg">他想分清楚：哪些是<b>佛法</b>，哪些是<b>時代加上去的裝飾</b>。</p></div>
+<p class="src">三系用語為印順所創，也有學者對這種分法提出批評。字數為一般通行的約數。</p>
+<aside>印順法師身體很差，卻活到一百歲，寫了七百多萬字。他的方法叫以佛法研究佛法：佛法說一切都會變，那佛教自己的歷史也一定在變。他把印度大乘分成三大系，今天華人學佛的人幾乎都用這張地圖。他也很敢說話，批評只求往生的信仰，結果在一九五〇年代的台灣受到指控和調查。不同意他的人，到今天還是很多，這也是他重要的原因。</aside>
+</section>
+<section data-n="23" id="four" lang="zh-Hant">
+<p class="eye">三　漢傳佛教的重生</p>
+<h2>台灣：四個團體，四種做法</h2>
+<table>
+<tr><th style="width:15%">團體</th><th style="width:27%">創辦人與時間</th><th style="width:28%">最有名的主張</th><th style="width:30%">最看得到的地方</th></tr>
+<tr><td><b>慈濟</b></td><td>證嚴法師，1966</td><td>用行動做慈悲</td><td>醫院、救災、環保站</td></tr>
+<tr><td><b>佛光山</b></td><td>星雲法師，1967</td><td>人間佛教，給人歡喜</td><td>大學、出版、海外道場</td></tr>
+<tr><td><b>法鼓山</b></td><td>聖嚴法師，1989</td><td>心靈環保</td><td>禪修、佛學研究所</td></tr>
+<tr><td><b>中台禪寺</b></td><td>惟覺法師，1987 起</td><td>明心見性</td><td>各地精舍的禪修班</td></tr>
+</table>
+<div class="box white t" style="left:128px;top:660px;width:528px;height:235px"><h3>為什麼是台灣？</h3><p>經濟起飛、教育普及，1987 年解嚴後，團體可以自由發展。</p></div>
+<div class="box ochre t" style="left:696px;top:660px;width:528px;height:235px"><h3>一個代表人物</h3><p>聖嚴法師當過兵，近四十歲到日本留學，1975 年拿到博士學位。</p></div>
+<div class="box mist t" style="left:1264px;top:660px;width:528px;height:235px"><h3>也有批評</h3><p>有人擔心團體太大、太像企業，或是把修行變成做活動。</p></div>
+<p class="src">創立時間見網站〈台灣四大佛教團體的思想特色與社會實踐比較〉。中台前身為 1987 年的萬里靈泉寺。只列四個，並非台灣佛教的全部。</p>
+<aside>這些想法到了台灣，長成幾個大團體。做法很不一樣，慈濟用行動做慈悲，佛光山辦教育文化，法鼓山講心靈環保，中台禪寺重視禪修。為什麼是台灣？因為經濟起飛，教育普及，解嚴以後團體能自由發展。聖嚴法師的故事很有代表性，他小學都沒讀完，近四十歲去日本，拿到博士。當然也有批評，有人擔心團體太大，太像企業。</aside>
+</section>
+<section data-n="24" id="recycle" lang="zh-Hant">
+<svg aria-label="從人生佛教到環保站" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="recycle-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M436 400 L456 400" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#recycle-2A2030)"/><path d="M776 400 L796 400" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#recycle-2A2030)"/><path d="M1116 400 L1136 400" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#recycle-2A2030)"/><path d="M1456 400 L1476 400" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#recycle-2A2030)"/></svg>
+<p class="eye">三　漢傳佛教的重生</p>
+<h2>謎題一解開：回收站的身世</h2>
+<div class="box white c" style="left:128px;top:250px;width:304px;height:300px"><h3>1913</h3><p class="sm b">太虛</p><p>佛教要對<br>活人有用</p></div>
+<div class="box white c" style="left:468px;top:250px;width:304px;height:300px"><h3>1963</h3><p class="sm b">印順</p><p>送弟子六個字：<br>為佛教，為眾生</p></div>
+<div class="box ochre c" style="left:808px;top:250px;width:304px;height:300px"><h3>1966</h3><p class="sm b">證嚴</p><p>在花蓮，每天<br>存五毛錢救人</p></div>
+<div class="box ochre c" style="left:1148px;top:250px;width:304px;height:300px"><h3>1990</h3><p class="sm b">一場演講</p><p>「用鼓掌的雙手<br>做環保」</p></div>
+<div class="box rust c" style="left:1488px;top:250px;width:304px;height:300px"><h3>今天</h3><p class="sm b">環保站</p><p>阿公阿嬤<br>分類寶特瓶</p></div>
+<p class="pin big" style="left:128px;top:590px;width:1664px;text-align:center;font-size:46px;color:#B0481F">第一個謎題，解開了</p>
+<div class="box teal t" style="left:128px;top:690px;width:812px;height:200px"><h3>回收站裡，藏著一個觀念</h3><p>以前的道場是寺院。現在，蹲著撿瓶子也可以是修行。</p></div>
+<div class="box white t" style="left:980px;top:690px;width:812px;height:200px"><h3>問一個有深度的問題</h3><p>做回收就是修行嗎？印順會說：要看有沒有帶著<b>慈悲</b>和<b>無我</b>去做。</p></div>
+<p class="src">1913 年指太虛提出三種革命的時期。「印順會說」為依其主張所作的推想，非引文。</p>
+<aside>現在可以解開第一個謎題了。廟產興學逼出一個問題，佛教對活人有什麼用？太虛開始提倡改革。印順在一九六三年收了一位弟子，送她六個字，為佛教，為眾生。她就是證嚴法師，三年後在花蓮，請家庭主婦每天存五毛錢救人。一九九〇年，她在演講時請大家用鼓掌的雙手做環保，於是有了環保站。一個瓶子的背後，是一百年的思想。</aside>
+</section>
+<section data-n="25" id="chicago" lang="zh-Hant">
+<svg aria-label="禪走向美國的時間線" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="chicago-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M436 615 L456 615" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#chicago-2A2030)"/><path d="M776 615 L796 615" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#chicago-2A2030)"/><path d="M1116 615 L1136 615" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#chicago-2A2030)"/><path d="M1456 615 L1476 615" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#chicago-2A2030)"/></svg>
+<p class="eye">四　走向世界</p>
+<h2>1893 年，芝加哥：佛教上台自我介紹</h2>
+<div class="box teal" style="left:128px;top:240px;width:815px;height:225px"><h3>達摩波羅（斯里蘭卡）</h3><p>不到三十歲，用流利的英文介紹佛陀。會後到世界各地演講，並推動收回荒廢的菩提迦耶聖地。</p></div>
+<div class="box rust" style="left:977px;top:240px;width:815px;height:225px"><h3>釋宗演（日本）</h3><p>臨濟宗禪師。他的講稿由一位年輕學生幫忙翻成英文，那位學生叫做<b>鈴木大拙</b>。</p></div>
+<div class="box ochre c" style="left:128px;top:520px;width:304px;height:190px"><h3>1893</h3><p>芝加哥<br>世界宗教大會</p></div>
+<div class="box white c" style="left:468px;top:520px;width:304px;height:190px"><h3>1897</h3><p>鈴木到美國做翻譯</p></div>
+<div class="box white c" style="left:808px;top:520px;width:304px;height:190px"><h3>1905</h3><p>宗演在舊金山教禪</p></div>
+<div class="box white c" style="left:1148px;top:520px;width:304px;height:190px"><h3>1950 年代</h3><p>鈴木在紐約講課</p></div>
+<div class="box teal c" style="left:1488px;top:520px;width:304px;height:190px"><h3>今天</h3><p>Zen 變成英文字</p></div>
+<p class="pin b lg" style="left:128px;top:760px;width:1664px;text-align:center;color:#6B3F73">他們很清楚聽眾要什麼</p>
+<p class="pin " style="left:128px;top:825px;width:1664px;text-align:center">所以強調：佛教<b>講道理、重經驗、不靠神、和科學不衝突</b>。這個形象，影響到今天。</p>
+<p class="src">釋宗演的漢字名亦作「宗演」。最後一行為本簡報對其演說方向的概括。</p>
+<aside>第四段，走向世界。一八九三年，芝加哥辦世界宗教大會，亞洲的佛教徒第一次在西方的大舞台上自我介紹。斯里蘭卡的達摩波羅，英文流利，非常受歡迎。日本的釋宗演帶了講稿，翻譯的人是年輕的鈴木大拙。他們很清楚聽眾要什麼，所以特別強調佛教講道理、重經驗、不靠神。這個形象一直影響到今天，我們自己也常常這樣介紹佛教。</aside>
+</section>
+<section data-n="26" id="ambedkar" lang="zh-Hant">
+<p class="eye">四　走向世界</p>
+<h2>安貝卡：一天之內，幾十萬人成為佛教徒</h2>
+<div class="box rust c" style="left:128px;top:240px;width:560px;height:330px"><p class="big" style="font-size:76px">1956</p><p>十月十四日，印度那格浦爾</p><p class="b lg">四十萬到五十萬人<br>一起皈依佛教</p></div>
+<div class="box white" style="left:728px;top:240px;width:1064px;height:330px"><h3>安貝卡是誰？</h3><p>・出身「賤民」，小時候不能和同學喝同一處水</p><p>・留學美國和英國，拿到博士學位</p><p>・主持起草印度憲法</p><p>・研究各宗教二十年，最後選擇佛教</p></div>
+<div class="box teal t" style="left:128px;top:610px;width:528px;height:215px"><h3>他為什麼選佛教？</h3><p>佛陀的僧團不分階級。<br>在這裡，人人平等。</p></div>
+<div class="box white t" style="left:696px;top:610px;width:528px;height:215px"><h3>他改了什麼？</h3><p>不接受「今生受苦是因為前世造業」，因為這會替壓迫找藉口。</p></div>
+<div class="box ochre t" style="left:1264px;top:610px;width:528px;height:215px"><h3>他的重點</h3><p>苦不只在心裡，也在<br><b>不公平的制度</b>裡。</p></div>
+<p class="pin " style="left:128px;top:855px;width:1664px;text-align:center">他在儀式後不到兩個月就過世了，但佛教因此重新在印度扎根。</p>
+<p class="src">人數各種資料不一，約 36 萬至 50 萬，此處取常見的範圍。這個傳統稱為「新乘」佛教。</p>
+<aside>這一頁很多人沒聽過，卻非常重要。安貝卡出身印度最底層，小時候連和同學喝同一處的水都不行。他苦讀拿到博士，後來主持起草憲法。一九五六年，他帶著幾十萬人一起皈依佛教，因為佛陀的僧團不分階級。他也大膽修改，不接受今生受苦是因為前世造業的說法，認為那是替壓迫找藉口。苦，不只在心裡，也在制度裡。</aside>
+</section>
+<section data-n="27" id="insight" lang="zh-Hant">
+<svg aria-label="緬甸內觀的兩條傳承" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="insight-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M432 545 L520 370" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#insight-2A2030)"/><path d="M432 585 L520 740" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#insight-2A2030)"/><path d="M922 365 L947 365" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#insight-2A2030)"/><path d="M1349 365 L1374 365" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#insight-2A2030)"/><path d="M922 745 L947 745" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#insight-2A2030)"/><path d="M1349 745 L1374 745" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#insight-2A2030)"/></svg>
+<p class="eye">四　走向世界</p>
+<h2>緬甸：禪修，從森林走進辦公室</h2>
+<div class="box rust c" style="left:128px;top:470px;width:300px;height:190px"><h3>雷迪</h3><p class="sm">1846—1923</p><p>教在家人</p></div>
+<div class="box white c" style="left:532px;top:270px;width:386px;height:190px"><h3>馬哈希</h3><p>1949 年起，仰光<br>設立禪修中心</p></div>
+<div class="box white c" style="left:959px;top:270px;width:386px;height:190px"><h3>特色</h3><p>觀察腹部起伏，<br>標記每個念頭</p></div>
+<div class="box teal c" style="left:1386px;top:270px;width:386px;height:190px"><h3>傳到</h3><p>泰國、美國的<br>內觀中心</p></div>
+<div class="box white c" style="left:532px;top:650px;width:386px;height:190px"><h3>烏巴慶</h3><p>政府高官，<br>在辦公室教禪修</p></div>
+<div class="box white c" style="left:959px;top:650px;width:386px;height:190px"><h3>葛印卡</h3><p>1969 年起，<br>在印度開課</p></div>
+<div class="box teal c" style="left:1386px;top:650px;width:386px;height:190px"><h3>傳到</h3><p>全球各地的<br>十日禪修課程</p></div>
+<p class="pin " style="left:128px;top:250px;width:380px;color:#6B3F73;font-weight:700">1885 年，國王沒了，<br>雷迪想：讓每個人都<br>學會，佛法就不會滅。</p>
+<p class="pin b" style="left:532px;top:535px;width:1240px;text-align:center;color:#B0481F">以前，密集禪修多半是少數出家人的事。現在，店員和主婦也來了。</p>
+<p class="src">雷迪的角色見布勞恩（Erik Braun）《The Birth of Insight》。兩條傳承各自獨立，此處並列；連線表示時代影響，馬哈希並非其直接弟子。</p>
+<aside>第二個謎題要從緬甸說起。國王被英國人抓走以後，雷迪法師擔心佛法會滅亡。他的辦法是，教一般人學教理、學禪修，這樣就算寺院垮了，佛法還在。後來分成兩條路。上面是馬哈希，在仰光設禪修中心。下面是烏巴慶，他是政府高官，在辦公室教同事打坐，弟子葛印卡把它變成全世界都有的十日課程。這在以前是很難想像的。</aside>
+</section>
+<section data-n="28" id="app" lang="zh-Hant">
+<p class="eye">四　走向世界</p>
+<h2>謎題二解開：冥想 App 的身世</h2>
+<table>
+<tr><th style="width:34%">哪一站</th><th style="width:36%">加上了什麼</th><th style="width:30%">拿掉了什麼</th></tr>
+<tr><td><b>緬甸</b>　十九世紀末起</td><td>在家人也能學</td><td>必須出家的門檻</td></tr>
+<tr><td><b>美國</b>　1970 年代</td><td>心理學的語言、週末課程</td><td>供佛、誦經、輪迴</td></tr>
+<tr><td><b>醫院</b>　1979 年，正念減壓課程</td><td>八週課表、科學研究</td><td>「佛教」這兩個字</td></tr>
+<tr><td><b>手機</b>　2010 年代</td><td>十分鐘、柔和的聲音、訂閱費</td><td>老師、同學、戒律</td></tr>
+</table>
+<div class="box rust t" style="left:128px;top:650px;width:528px;height:240px"><h3>關鍵人物：卡巴金</h3><p>分子生物學博士，學過禪和內觀。他在麻州大學醫院，教慢性病患者靜坐。</p></div>
+<div class="box teal t" style="left:696px;top:650px;width:528px;height:240px"><h3>所以它有兩個祖先</h3><p>東亞的禪，加上緬甸的內觀，在美國匯合成一條河。</p></div>
+<div class="box ochre t" style="left:1264px;top:650px;width:528px;height:240px"><h3>想一想</h3><p>每一站都讓更多人用得到。每一站也都留下了一些東西。</p></div>
+<p class="src">卡巴金的學習背景兼有禪與內觀。各站的加減為本簡報整理，不代表每個課程都相同。</p>
+<aside>第二個謎題解開了。請看這張表，每走一站，就加上一些，也拿掉一些。緬甸拿掉了必須出家的門檻。美國拿掉了誦經和輪迴。一九七九年，卡巴金在醫院開設正念減壓課程，他學過禪，也學過內觀，但刻意不提佛教，讓病人都能接受。最後到了手機，變成十分鐘的語音。更多人得到幫助，這是好事。可是拿掉的東西重不重要？第五段再談。</aside>
+</section>
+<section data-n="29" id="zen" lang="zh-Hant">
+<p class="eye">四　走向世界</p>
+<h2>鈴木大拙：他介紹的禪，是真的禪嗎？</h2>
+<table style="position:absolute;left:128px;top:205px;width:1664px">
+<tr><th style="width:24%"></th><th style="width:40%">鈴木大拙介紹的禪</th><th style="width:36%">寺院裡的禪</th></tr>
+<tr><td><b>重點</b></td><td>突然的領悟</td><td>長年的規律生活</td></tr>
+<tr><td><b>方法</b></td><td>打破邏輯的對話</td><td>打坐、誦經、勞動</td></tr>
+<tr><td><b>和佛教的關係</b></td><td>好像可以單獨存在</td><td>有戒律、有傳承、有儀式</td></tr>
+<tr><td><b>聽眾</b></td><td>西方的知識分子、藝術家</td><td>出家人和信徒</td></tr>
+</table>
+<div class="box teal t" style="left:128px;top:650px;width:528px;height:240px"><h3>他的貢獻</h3><p>用英文寫作幾十年，讓心理學家佛洛姆、作曲家凱吉認識了禪。</p></div>
+<div class="box rust t" style="left:696px;top:650px;width:528px;height:240px"><h3>學者的批評</h3><p>他講的是「重新包裝的禪」，把日本文化說得太特別；戰時的言論也有爭議。</p></div>
+<div class="box ochre t" style="left:1264px;top:650px;width:528px;height:240px"><h3>公平地看</h3><p>翻譯一定會改變原意。一千多年前，禪傳到中國時，也是這樣。</p></div>
+<p class="src">比較為概括說法。鈴木的著作很多，前後重點也有變化。</p>
+<aside>鈴木大拙大概是二十世紀對西方影響最大的佛教作者。他讓 Zen 變成英文字。但是請比較這兩欄。他強調突然的領悟和打破邏輯，而真正的寺院裡，多半是規律的打坐、誦經和勞動。所以學者批評，他介紹的是重新包裝過的禪，他在戰爭時期的言論也有爭議。不過公平地說，每次佛教到一個新地方，都會被重新包裝，禪在中國也是這樣來的。</aside>
+</section>
+<section data-n="30" id="kyoto" lang="zh-Hant">
+<svg aria-label="日常、虛無、空三個層次" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="kyoto-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><circle cx="330" cy="480" r="200" fill="#EDE4EF" opacity="1"/><circle cx="960" cy="480" r="200" fill="#2A2030" opacity="1"/><circle cx="1590" cy="480" r="200" fill="#DDB945" opacity="1"/><path d="M560 480 L720 480" fill="none" stroke="#2A2030" stroke-width="7" marker-end="url(#kyoto-2A2030)"/><path d="M1190 480 L1350 480" fill="none" stroke="#2A2030" stroke-width="7" marker-end="url(#kyoto-2A2030)"/></svg>
+<p class="eye">四　走向世界</p>
+<h2>京都學派：用「空」回答現代人的空虛</h2>
+<p class="pin big" style="left:150px;top:400px;width:360px;text-align:center;font-size:44px">日常</p>
+<p class="pin " style="left:150px;top:470px;width:360px;text-align:center">工作、家庭、成績，<br>好像都有意義</p>
+<p class="pin big" style="left:780px;top:400px;width:360px;text-align:center;font-size:44px;color:#fff">虛無</p>
+<p class="pin " style="left:780px;top:470px;width:360px;text-align:center;color:#fff">「這一切<br>到底有什麼用？」</p>
+<p class="pin big" style="left:1410px;top:400px;width:360px;text-align:center;font-size:44px">空</p>
+<p class="pin " style="left:1410px;top:470px;width:360px;text-align:center">沒有固定的意義，<br>所以一切重新打開</p>
+<div class="box white t" style="left:128px;top:725px;width:528px;height:190px"><h3>西田幾多郎（1870—1945）</h3><p>創立京都學派，用西方哲學的語言，談東方的「無」。</p></div>
+<div class="box teal t" style="left:696px;top:725px;width:528px;height:190px"><h3>西谷啟治（1900—1990）</h3><p>到德國聽過海德格的課。他說：虛無要走過去，不是繞過去。</p></div>
+<div class="box mist t" style="left:1264px;top:725px;width:528px;height:190px"><h3>也要知道</h3><p>學派中有人的言論曾替戰爭說話，戰後受到嚴厲檢討。</p></div>
+<p class="src">圖為西谷《宗教是什麼》中三個層次的簡化說法，非原書用語。</p>
+<aside>佛教也走進了哲學。日本京都有一群哲學家，想用佛教的空回答現代人的空虛。西谷啟治的說法很有意思：平常我們覺得工作、成績都有意義。有一天遇到打擊，忽然覺得一切都沒用，這叫虛無。多數人想逃走，他說不要逃，繼續走過去。當您發現虛無本身也不必抓著，就到了空，一切重新打開。所以空不是虛無，剛好是虛無的出口。</aside>
+</section>
+<section data-n="31" id="engaged" lang="zh-Hant">
+<svg aria-label="雲、雨、樹、紙" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="engaged-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M170 420 a55 55 0 0 1 60 -80 a70 70 0 0 1 130 -5 a55 55 0 0 1 50 85 Z" fill="#A594AA"/><path d="M590 320 L565 420" stroke="#6B3F73" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M650 320 L625 420" stroke="#6B3F73" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M710 320 L685 420" stroke="#6B3F73" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M770 320 L745 420" stroke="#6B3F73" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="1034" y="390" width="30" height="70" rx="6" fill="#7A5A3A"/><path d="M1049 270 L1130 400 L968 400 Z" fill="#3D7A55"/><rect x="1370" y="290" width="150" height="170" fill="#fff" stroke="#A594AA" stroke-width="4"/><path d="M1392 330 L1498 330" stroke="#A594AA" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1392 360 L1498 360" stroke="#A594AA" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1392 390 L1498 390" stroke="#A594AA" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1392 420 L1498 420" stroke="#A594AA" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M450 375 L520 375" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#engaged-2A2030)"/><path d="M830 375 L900 375" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#engaged-2A2030)"/><path d="M1200 375 L1270 375" fill="none" stroke="#2A2030" stroke-width="6" marker-end="url(#engaged-2A2030)"/></svg>
+<p class="eye">四　走向世界</p>
+<h2>一行禪師：一張紙裡，有一朵雲</h2>
+<p class="pin b" style="left:170px;top:480px;width:240px;text-align:center">雲</p>
+<p class="pin b" style="left:560px;top:480px;width:240px;text-align:center">雨</p>
+<p class="pin b" style="left:929px;top:480px;width:240px;text-align:center">樹</p>
+<p class="pin b" style="left:1325px;top:480px;width:240px;text-align:center">紙</p>
+<p class="pin b lg" style="left:1560px;top:320px;width:232px;color:#B0481F">看一張紙，<br>就看見了雲</p>
+<div class="box teal t" style="left:128px;top:570px;width:528px;height:235px"><h3>相即（Interbeing）</h3><p>沒有一樣東西能單獨存在。這是「緣起」的現代說法，連小孩都聽得懂。</p></div>
+<div class="box rust t" style="left:696px;top:570px;width:528px;height:235px"><h3>入世佛教</h3><p>戰爭中，炸彈落下來了，還要坐在禪堂嗎？他說：要去救人，而且帶著正念去。</p></div>
+<div class="box white t" style="left:1264px;top:570px;width:528px;height:235px"><h3>一生</h3><p>1966 年到美國呼籲和平，之後長年無法回越南。1982 年在法國創立梅村。</p></div>
+<p class="pin " style="left:128px;top:850px;width:1664px;text-align:center">「入世佛教」的重點：<b>禪修和行動，不必二選一。</b></p>
+<p class="src">紙與雲的比喻出自一行禪師的著作，此處為大意，非逐字引文。</p>
+<aside>越南的一行禪師，最會用簡單的話講深的道理。他說，看著一張紙，要能看見雲。沒有雲就沒有雨，沒有雨就沒有樹，沒有樹就沒有紙。這就是緣起，他創了一個英文字叫 Interbeing，中文翻作相即。越戰的時候，有人問，炸彈落下來了，還要打坐嗎？他說，去救人，而且帶著正念去。禪修和行動，不必二選一。這就是入世佛教。</aside>
+</section>
+<section data-n="32" id="dalai" lang="zh-Hant">
+<p class="eye">四　走向世界</p>
+<h2>達賴喇嘛：佛教和科學坐下來談</h2>
+<div class="box white t" style="left:128px;top:240px;width:528px;height:235px"><h3>1959　離開家鄉</h3><p>達賴喇嘛流亡印度。藏傳佛教的老師，也跟著走向世界各地。</p></div>
+<div class="box teal t" style="left:696px;top:240px;width:528px;height:235px"><h3>1987　和科學家對話</h3><p>第一次「心靈與生命」對談，之後有人研究禪修者的大腦。</p></div>
+<div class="box white t" style="left:1264px;top:240px;width:528px;height:235px"><h3>1989　諾貝爾和平獎</h3><p>主張以非暴力解決西藏問題。</p></div>
+<div class="box ochre" style="left:128px;top:515px;width:1000px;height:250px"><h3>他對科學的態度</h3><p class="b lg">如果科學確實證明佛經說錯了，佛教就應該修改。</p><p>但是，「沒有找到」和「證明不存在」，是兩回事。</p></div>
+<div class="box white" style="left:1168px;top:515px;width:624px;height:250px"><h3>對話的三塊領域</h3><p>・心：注意力、情緒、慈悲</p><p>・物：量子力學、宇宙</p><p>・倫理：不談宗教也能談的善</p></div>
+<div class="box mist c" style="left:128px;top:800px;width:1664px;height:100px"><p>還沒有答案的問題：下一世由誰認定？2025 年他表示由自己的基金會決定，北京則主張須經中央政府批准。</p></div>
+<p class="src">他對科學的態度為大意，見其著作與公開談話。認定爭議依 2025 年 7 月各方公開聲明，僅並列雙方說法。</p>
+<aside>西藏的情況不一樣，是流亡把藏傳佛教帶到世界。一九八七年起，達賴喇嘛和科學家定期對談，後來科學家真的去研究長年禪修者的大腦。他有一個很開放的態度：如果科學確實證明佛經某個說法是錯的，佛教就該修改。但他也提醒，沒找到，不等於證明不存在。最下面是還沒有答案的問題，他的下一世由誰認定，雙方的主張完全不同。</aside>
+</section>
+<section data-n="33" id="mindful" lang="zh-Hant">
+<svg aria-label="正念課程對焦慮、疼痛、憂鬱的效果大小" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="270" y="320" width="380" height="60" rx="6" fill="#B0481F"/><rect x="270" y="405" width="330" height="60" rx="6" fill="#B0481F"/><rect x="270" y="490" width="300" height="60" rx="6" fill="#B0481F"/><path d="M470 300 L470 575" stroke="#A594AA" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M770 300 L770 575" stroke="#A594AA" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1070 300 L1070 575" stroke="#A594AA" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">五　今天的問題</p>
+<h2>正念：有用，但不是萬靈丹</h2>
+<p class="pin b lg" style="left:128px;top:235px;width:1000px;color:#6B3F73">醫學研究怎麼說？（效果大小，八週課程後）</p>
+<p class="pin b" style="left:128px;top:327px;width:130px;">焦慮</p>
+<p class="pin b" style="left:665px;top:327px;width:120px;">0.38</p>
+<p class="pin b" style="left:128px;top:412px;width:130px;">疼痛</p>
+<p class="pin b" style="left:615px;top:412px;width:120px;">0.33</p>
+<p class="pin b" style="left:128px;top:497px;width:130px;">憂鬱</p>
+<p class="pin b" style="left:585px;top:497px;width:120px;">0.30</p>
+<p class="pin sm" style="left:370.0px;top:582px;width:200px;text-align:center">小</p>
+<p class="pin sm" style="left:670.0px;top:582px;width:200px;text-align:center">中</p>
+<p class="pin sm" style="left:970.0px;top:582px;width:200px;text-align:center">大</p>
+<div class="box white" style="left:1208px;top:240px;width:584px;height:390px"><h3>看懂這張圖</h3><p>・和其他課程對照，仍然有幫助</p><p>・幫助不算大，不是萬靈丹</p><p>・沒有證據說它比運動、藥物或其他治療更好</p></div>
+<div class="box rust t" style="left:128px;top:665px;width:528px;height:235px"><h3>可能的不舒服</h3><p>有整理研究估計，約 8% 的人練習時出現焦慮、低落等情況。有身心疾病，請先問醫師。</p></div>
+<div class="box white t" style="left:696px;top:665px;width:528px;height:235px"><h3>「麥當勞正念」的批評</h3><p>公司教員工靜坐減壓，卻不改變過長的工時。苦，變成個人的問題。</p></div>
+<div class="box teal t" style="left:1264px;top:665px;width:528px;height:235px"><h3>佛教的提醒</h3><p>八正道有八項，正念是其中一項。旁邊還有正見、正語、正業。</p></div>
+<p class="src">數據：Goyal 等（2014，JAMA Internal Medicine）；不適比例：Farias 等（2020），各研究差異很大。小中大為統計慣例。</p>
+<aside>最後一段，看今天的問題。先說正念。二〇一四年有一份整理四十七個試驗的研究，發現對焦慮、憂鬱和疼痛有幫助，但是幫助不算大。也有研究提醒，大約百分之八的人練習時會不舒服。社會學者還批評，公司教員工靜坐，卻不改善過長的工時，把苦變成個人的問題。佛教的提醒是，八正道有八項，正念只是其中一項，不能單獨使用。</aside>
+</section>
+<section data-n="34" id="nuns" lang="zh-Hant">
+<svg aria-label="比丘尼傳承的借與還" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="nuns-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M436 375 L456 375" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#nuns-2A2030)"/><path d="M776 375 L796 375" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#nuns-2A2030)"/><path d="M1116 375 L1136 375" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#nuns-2A2030)"/><path d="M1456 375 L1476 375" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#nuns-2A2030)"/></svg>
+<p class="eye">五　今天的問題</p>
+<h2>比丘尼：借出去的火，一千五百年後還回來</h2>
+<div class="box white c" style="left:128px;top:240px;width:304px;height:270px"><h3>佛陀時代</h3><p>姨母大愛道出家，<br>有了比丘尼</p></div>
+<div class="box ochre c" style="left:468px;top:240px;width:304px;height:270px"><h3>約 433 年</h3><p>斯里蘭卡比丘尼<br>到南京協助傳戒</p></div>
+<div class="box rust c" style="left:808px;top:240px;width:304px;height:270px"><h3>約 11 世紀</h3><p>斯里蘭卡的<br>比丘尼傳承中斷</p></div>
+<div class="box ochre c" style="left:1148px;top:240px;width:304px;height:270px"><h3>1996、1998</h3><p>東亞比丘尼協助，<br>在印度重新受戒</p></div>
+<div class="box teal c" style="left:1488px;top:240px;width:304px;height:270px"><h3>今天</h3><p>斯里蘭卡已有<br>數百位比丘尼</p></div>
+<div class="box mist c" style="left:128px;top:540px;width:1664px;height:105px"><p class="lg">當年借出去的火種，<b>一千五百多年後</b>，又還了回來。</p></div>
+<div class="box white t" style="left:128px;top:675px;width:528px;height:235px"><h3>還在爭論</h3><p>泰國、緬甸的僧團多半不承認：斷掉的傳承，不能用別的部派接上。</p></div>
+<div class="box white t" style="left:696px;top:675px;width:528px;height:235px"><h3>支持的理由</h3><p>佛陀親自建立了四眾弟子，少了一眾，佛教就不完整。</p></div>
+<div class="box teal t" style="left:1264px;top:675px;width:528px;height:235px"><h3>台灣的情況</h3><p>女性出家人比男性多，很多學校、醫院、出版社由比丘尼主持。</p></div>
+<p class="src">433 年指僧傳所記鐵薩羅等人來華。1996 年在鹿野苑、1998 年在菩提迦耶；協助者的組成，各資料說法略有不同。</p>
+<aside>這是很美的一段歷史。大約一千六百年前，中國的女眾要受戒，人數不夠，斯里蘭卡的比丘尼坐船來幫忙。後來斯里蘭卡自己的比丘尼傳承斷了，斷了大約一千年。一九九六年和一九九八年，由韓國、台灣等地的比丘尼協助，在印度重新受戒，一九九八年那次是佛光山主辦的。但是泰國、緬甸的僧團多半還不承認，這個爭論到今天還沒結束。</aside>
+</section>
+<section data-n="35" id="critical" lang="zh-Hant">
+<svg aria-label="批判佛教的動機" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="critical-2A2030" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2030" stroke="none"/></marker></defs><path d="M660 710 L684 710" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#critical-2A2030)"/><path d="M1228 710 L1252 710" fill="none" stroke="#2A2030" stroke-width="5" marker-end="url(#critical-2A2030)"/></svg>
+<p class="eye">五　今天的問題</p>
+<h2>批判佛教：佛教能不能批評自己？</h2>
+<div class="box rust" style="left:128px;top:240px;width:815px;height:280px"><h3>批判佛教的主張（1980 年代，日本）</h3><p>・真正的佛教只有兩條：<b>緣起、無我</b></p><p>・「人人本有佛性」像是偷偷放回一個「我」</p><p>・「大家本來平等」會被拿來掩蓋現實的不平等</p></div>
+<div class="box white" style="left:977px;top:240px;width:815px;height:280px"><h3>反對者的回答</h3><p>・用一把尺量兩千年，太簡單了</p><p>・佛性是鼓勵人的話，不是在講靈魂</p><p>・思想被誤用，不等於思想本身有錯</p></div>
+<p class="pin b lg" style="left:128px;top:555px;width:1664px;text-align:center;color:#6B3F73">他們為什麼這麼激動？</p>
+<div class="box white c" style="left:128px;top:625px;width:528px;height:170px"><h3>戰爭</h3><p>佛教界支持過戰爭</p></div>
+<div class="box white c" style="left:696px;top:625px;width:528px;height:170px"><h3>歧視</h3><p>寺院曾給底層的死者取歧視性法名</p></div>
+<div class="box ochre c" style="left:1264px;top:625px;width:528px;height:170px"><h3>反省</h3><p>是制度有錯，還是思想也有問題？</p></div>
+<div class="box teal c" style="left:128px;top:825px;width:1664px;height:85px"><p class="lg">學問不只是書桌上的事。<b>我們相信什麼，會變成我們怎麼對待人。</b></p></div>
+<p class="src">代表學者為袴谷憲昭、松本史朗，兩人同屬曹洞宗的駒澤大學。兩邊主張皆為概括，詳見網站上如來藏的相關頁面。</p>
+<aside>一九八〇年代，日本兩位學者袴谷憲昭和松本史朗丟出一顆震撼彈。他們說，真正的佛教只有緣起和無我，佛性思想其實不是佛教。很多人反對，覺得太簡化。但重要的是他們為什麼這麼激動。日本佛教支持過戰爭，寺院還曾經給底層的死者取歧視性的名字。他們要問，這只是制度的錯，還是思想本身也有問題？這種自我批評的勇氣，值得佩服。</aside>
+</section>
+<section data-n="36" id="change" lang="zh-Hant">
+<svg aria-label="核心、中圈、外圈三層" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="560" cy="575" r="335" fill="#EDE4EF" opacity="1"/><circle cx="560" cy="575" r="235" fill="#DDB945" opacity="1"/><circle cx="560" cy="575" r="130" fill="#B0481F" opacity="1"/></svg>
+<p class="eye">五　今天的問題</p>
+<h2>什麼可以改？什麼不能丟？</h2>
+<p class="pin b" style="left:410px;top:262px;width:300px;text-align:center">外圈：可以常常換</p>
+<p class="pin b" style="left:410px;top:365px;width:300px;text-align:center">中圈：小心地換</p>
+<p class="pin b lg" style="left:440px;top:530px;width:240px;text-align:center;color:#fff">核心<br>不能丟</p>
+<div class="box mist" style="left:960px;top:240px;width:832px;height:190px"><h3>外圈：樣子</h3><p>衣服、建築、音樂、語言、儀式長短、用紙本或手機。</p></div>
+<div class="box ochre" style="left:960px;top:455px;width:832px;height:190px"><h3>中圈：說法</h3><p>宗派的理論、宇宙觀、對女性和在家人的規定。改的時候要說清楚理由。</p></div>
+<div class="box rust" style="left:960px;top:670px;width:832px;height:215px"><h3>核心：方向</h3><p>苦可以結束。一切靠條件、會變化、沒有固定的「我」。用戒、定、慧和慈悲去走。</p></div>
+<p class="src">三個圓為本簡報的整理，供討論之用。各宗派畫的界線不同，例如輪迴應放在哪一圈，至今仍有爭論。</p>
+<aside>所以，到底什麼可以改？請看這三個圓。最外圈是樣子，衣服、建築、語言，一直都在換。中圈是說法，像宗派理論和宇宙觀，可以改，但要說清楚理由。最裡面是方向：苦可以結束，一切靠條件，沒有固定的我，用戒定慧和慈悲去走。大家對中圈和核心的界線，看法不一樣。安貝卡、印順、一行禪師，其實都在畫自己的圓。</aside>
+</section>
+<section data-n="37" id="future" lang="zh-Hant">
+<svg aria-label="2010 與 2020 年全球佛教徒人數" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="330" y="320" width="686" height="80" rx="6" fill="#A594AA"/><rect x="330" y="440" width="648" height="80" rx="6" fill="#B0481F"/></svg>
+<p class="eye">五　今天的問題</p>
+<h2>人數在減少，影響在擴大？</h2>
+<p class="pin b lg" style="left:128px;top:235px;width:1000px;color:#6B3F73">全世界的佛教徒</p>
+<p class="pin b" style="left:128px;top:338px;width:190px;">2010 年</p>
+<p class="pin b" style="left:128px;top:458px;width:190px;">2020 年</p>
+<p class="pin b lg" style="left:1035px;top:330px;width:300px;">3 億 4300 萬</p>
+<p class="pin b lg" style="left:1000px;top:450px;width:300px;">3 億 2400 萬</p>
+<div class="box rust c" style="left:1368px;top:240px;width:424px;height:330px"><p>占世界人口</p><p class="big">4.9% → 4.1%</p><p>主要宗教中，<br>唯一人數減少的</p></div>
+<p class="pin " style="left:128px;top:535px;width:1200px;">主因是人口老化、生得少，以及年輕人不再認同自己是佛教徒。</p>
+<div class="box white t" style="left:128px;top:605px;width:528px;height:220px"><h3>機器人講經</h3><p>2019 年，京都高台寺請來機器人觀音「Mindar」，講解《心經》。</p></div>
+<div class="box ochre t" style="left:696px;top:605px;width:528px;height:220px"><h3>AI 問答</h3><p>可以很快整理經文，也可能編出假經文。<b>一定要回頭查原典。</b></p></div>
+<div class="box white t" style="left:1264px;top:605px;width:528px;height:220px"><h3>數字的盲點</h3><p>很多人拜佛或打坐，卻不自稱佛教徒，所以不算在內。</p></div>
+<p class="pin b" style="left:128px;top:850px;width:1664px;text-align:center;color:#6B3F73">招牌變小了，影響卻可能變大了。</p>
+<p class="src">數據：皮尤研究中心（2025 年 6 月），以自我認同為準。最後一句為本簡報的觀察，沒有統計可以證明。</p>
+<aside>看一個可能讓人意外的數字。從二〇一〇到二〇二〇年，全世界的佛教徒減少了大約一千九百萬人，是主要宗教裡唯一人數減少的。主因是東亞人口老化，以及年輕人不再認同自己是佛教徒。可是另一方面，冥想和正念卻到處都是。至於 AI，它能快速整理經文，也可能編出不存在的經文，所以看到 AI 引用佛經，請一定要回頭查原典。</aside>
+</section>
+<section data-n="38" id="gain" lang="zh-Hant">
+<p class="eye">五　今天的問題</p>
+<h2>一百五十年的總帳：得到什麼，失去什麼</h2>
+<table>
+<tr><th style="width:26%">改變</th><th style="width:38%">得到</th><th style="width:36%">可能失去</th></tr>
+<tr><td><b>在家人站上來</b></td><td>人人都能學教理、學禪修</td><td>深入、長期的專業修行</td></tr>
+<tr><td><b>用歷史研究佛經</b></td><td>分得清年代和版本</td><td>對經典的敬意與信心</td></tr>
+<tr><td><b>投入社會服務</b></td><td>真的幫到很多人</td><td>忙到忘了向內看</td></tr>
+<tr><td><b>和科學對話</b></td><td>年輕人願意聽</td><td>無法測量的部分被忽略</td></tr>
+<tr><td><b>傳到全世界</b></td><td>各傳統第一次互相認識</td><td>地方的文化和儀式</td></tr>
+</table>
+<div class="box rust c" style="left:128px;top:730px;width:1664px;height:110px"><p class="lg">沒有一個改變是免費的。<b>知道付了什麼代價，才算真的懂。</b></p></div>
+<p class="pin b" style="left:128px;top:865px;width:1664px;text-align:center;color:#6B3F73">您自己覺得，哪一項最划算？哪一項最可惜？</p>
+<p class="src">得失為本簡報整理，適合作為討論題，沒有標準答案。</p>
+<aside>我們來算一筆總帳。中間是得到的，右邊是可能失去的。在家人站上來，人人能學，但長期深入的修行可能變少。用歷史研究佛經，分得清年代，可是有些人失去了信心。投入社會服務，幫到很多人，也可能忙到忘了向內看。沒有一個改變是免費的。可以請大家想一想，或是和旁邊的人討論：哪一項最划算？哪一項最可惜？</aside>
+</section>
+<section data-n="39" id="myths" lang="zh-Hant">
+<p class="eye">五　今天的問題</p>
+<h2>六個常見的誤會</h2>
+<table>
+<tr><th style="width:42%">常聽到的說法</th><th style="width:58%">比較準確的說法</th></tr>
+<tr><td>現代佛教是變質的佛教</td><td>佛教每到一個新時代都在變，要看變了哪一層</td></tr>
+<tr><td>南傳最原始，北傳都是後來編的</td><td>各傳統都有古老的部分，也都有後來的部分</td></tr>
+<tr><td>學者研究佛教，是在破壞信仰</td><td>很多學者本身就是出家人或信徒</td></tr>
+<tr><td>人間佛教就是做慈善</td><td>慈善是起點，目標仍然是覺悟</td></tr>
+<tr><td>正念就是佛教</td><td>正念是佛教的一部分，現代課程又另外改編過</td></tr>
+<tr><td>佛教和科學完全一致</td><td>可以對話，但是目的和方法並不相同</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:800px;width:1664px;height:100px"><p class="lg">聽到「這才是真正的佛教」，先問一句：<b>是誰說的？什麼時候說的？</b></p></div>
+<p class="src">右欄依前面各頁的內容整理。</p>
+<aside>整理六個常見的誤會。第一，現代佛教不是變質，佛教一直都在變，要看變的是哪一層。第二，南傳也有後來的部分，北傳也有很古老的部分。第三，很多學者本身就是出家人。第四，慈善是起點，不是終點。第五和第六，正念和科學，都可以對話，但不要畫上等號。以後聽到有人說，這才是真正的佛教，請先問，是誰說的？什麼時候說的？</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<p class="eye">五　今天的問題</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　佛教一直在變</h3><p>而且最近一百五十年，變得最快。變不是問題，忘了方向才是。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　危機逼出新路</h3><p>寺產被徵收，逼出人間佛教；國王被抓走，逼出大眾禪修。</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　平常的東西，都有身世</h3><p>下次打開 App、經過回收站，您會看見後面的一百年。</p></div>
+<p class="pin lg b" style="left:1190px;top:250px;width:602px;color:#DDB945">還想往下走</p>
+<p class="pin " style="left:1190px;top:315px;width:602px;">讀一本：聖嚴《正信的佛教》</p>
+<p class="pin " style="left:1190px;top:385px;width:602px;">進一步：印順《佛法概論》</p>
+<p class="pin " style="left:1190px;top:455px;width:602px;">查一查：CBETA 線上大藏經</p>
+<p class="pin b" style="left:1190px;top:545px;width:602px;color:#DDB945;font-size:40px">「佛世尊皆出人間，<br>非由天而得也。」</p>
+<p class="pin sm" style="left:1190px;top:680px;width:602px;color:#C4B2C9">《增壹阿含經》</p>
+<p class="pin " style="left:128px;top:790px;width:1664px;color:#C4B2C9">從頭到尾，其實只有一個問題：</p>
+<p class="pin lg" style="left:128px;top:840px;width:1664px;color:#DDB945"><b>兩千五百年前的智慧，怎麼幫助今天的人？</b>　現在輪到我們回答。</p>
+<aside>最後帶走三件事。第一，佛教一直在變，變不是問題，忘了方向才是。第二，危機會逼出新路，寺產被徵收，逼出了人間佛教；國王被抓走，逼出了大眾禪修。第三，平常的東西都有身世，下次打開冥想 App，或是經過回收站，您會看見後面的一百年。這些人都在回答同一個問題，兩千五百年前的智慧，怎麼幫助今天的人？現在輪到我們了。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
