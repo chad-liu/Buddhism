@@ -1,6 +1,6 @@
 """從 CBETA 取經文，轉成 md/佛經原典 的經文 md，再用 sutra2html 產生佛經原典頁面。
 
-用法：python tools/cbeta_sutra.py <經號> <檔名> <眉標> [品名前要拿掉的經名] [--verses-only] [--juan-heads]
+用法：python tools/cbeta_sutra.py <經號> <檔名> <眉標> [品名前要拿掉的經名] [--verses-only] [--juan-heads] [--keep-preface]
 例：python tools/cbeta_sutra.py T0262 7.妙法蓮華經 "Saddharmapuṇḍarīka Sūtra" 妙法蓮華經
 
 - 經號：CBETA 的經號，如 T0262（大正藏第 262 經）。卷數自動偵測。
@@ -10,6 +10,7 @@
 - --verses-only：只收偈頌，不收長行（如《中論》只收龍樹的頌，不收青目的解釋），經名後加「頌」。
 - --juan-heads：經文本身不分品時（如《成唯識論》），用「卷第一」等卷次當章節與目錄；
   經文自己的分節（如《雜阿含經》的「（一）」經次）降為小節標題，不列入目錄。
+- --keep-preface：序本身就是正文時收錄（如《大毘婆沙論》第一卷整卷是論主自己的序論）；預設不收序。
 
 經文來源是 CBETA 的 cbdata API（https://cbdata.dila.edu.tw），授權為「歡迎自由流通，禁止營利使用」。
 取回的原始資料暫存在系統暫存資料夾的 cbeta_cache，重跑同一部經不會再下載。
@@ -95,8 +96,9 @@ def toc_div(a: Tag) -> bool:
     return bool(h and text(h).endswith("目錄"))
 
 
-def skipped(el: Tag) -> bool:
-    return any(isinstance(a, Tag) and (set(a.get("class") or []) & SKIP_DIV
+def skipped(el: Tag, keep_preface: bool = False) -> bool:
+    skip = SKIP_DIV - {"div-xu"} if keep_preface else SKIP_DIV
+    return any(isinstance(a, Tag) and (set(a.get("class") or []) & skip
                                        or a.get("id") == "cbeta-copyright" or toc_div(a))
                for a in el.parents)
 
@@ -108,7 +110,7 @@ def chinese_number(n: int) -> str:
 
 
 def convert(pages: list[str], title_strip: str, verses_only: bool = False,
-            juan_heads: bool = False) -> tuple[str, str, list[str]]:
+            juan_heads: bool = False, keep_preface: bool = False) -> tuple[str, str, list[str]]:
     """回傳（經名, 作者譯者行, md 內文行）。品名成「## 」，偈頌成「> 」，段落之間空一行。"""
     body: list[str] = []
     title, bylines, notes, seen, vols = None, [], [], set(), set()
@@ -116,7 +118,7 @@ def convert(pages: list[str], title_strip: str, verses_only: bool = False,
         soup = BeautifulSoup(h, "html.parser")
         for el in soup.find_all(["p", "div"]):
             cls = el.get("class") or []
-            if skipped(el) or el.find_parent("div", class_="lg") or el.find_parent("p"):
+            if skipped(el, keep_preface) or el.find_parent("div", class_="lg") or el.find_parent("p"):
                 continue
             if el.name == "p" and "juan" in cls:  # 卷首卷尾的「某某經卷第一」：只取第一次當經名
                 # 《瑜伽師地論》的卷首把作者譯者行和本卷所屬的分、地包在同一段裡：
@@ -193,7 +195,7 @@ def main() -> None:
     flags = {a for a in sys.argv[4:] if a.startswith("--")}
     rest = [a for a in sys.argv[4:] if not a.startswith("--")]
     title, byline, body = convert(pages, rest[0] if rest else "", "--verses-only" in flags,
-                                  "--juan-heads" in flags)
+                                  "--juan-heads" in flags, "--keep-preface" in flags)
     if "--verses-only" in flags and not title.endswith("頌"):
         title += "頌"
     md = re.sub(r"\n{3,}", "\n\n", "\n".join([f"# {title}", "", byline, ""] + body)).strip() + "\n"
