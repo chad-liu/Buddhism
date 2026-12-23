@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山上冒煙了：因明學入門</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#1F2E2E;--paper:#FCFEFD;--mist:#E9F4F2;--deep:#12383A;--teal:#1F6F6B;--ochre:#E9B84A;--rust:#B0442F;--soft:#546665}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FCFEFD;color:#1F2E2E}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#546665}
+section.dark{background:#12383A;color:#F6FBFA}
+section.dark::after{color:#CFE5E1}
+section.gold{background:#E9B84A;color:#1F2E2E}
+section.gold::after{color:#1F2E2E}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:52px;line-height:1.25}
+h3{font-size:32px;line-height:1.35}
+p{margin:0;font-size:28px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#B0442F}
+.dark .eye{color:#E9B84A}
+.gold .eye{color:#1F2E2E}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#546665}
+.dark .src{color:#CFE5E1}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FFFFFF;color:#1F2E2E;border:2px solid #D9E6E3}
+.mist{background:#E9F4F2;color:#1F2E2E}
+.teal{background:#1F6F6B;color:#F6FBFA}
+.deepb{background:#12383A;color:#F6FBFA}
+.ochre{background:#E9B84A;color:#1F2E2E}
+.rust{background:#B0442F;color:#FFF7F3}
+.ghost{border:2px dashed #B3C6C3;color:#1F2E2E}
+.ghostd{border:2px solid #A5D3CD;color:#F6FBFA}
+.sm{font-size:25px}
+.q{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;font-size:32px;line-height:1.55}
+.arg{padding-left:62px;text-indent:-62px}
+.arg b:first-child{display:inline-block;width:62px;text-indent:0;color:#B0442F}
+.rust .arg b:first-child,.teal .arg b:first-child,.deepb .arg b:first-child{color:#E9B84A}
+.lg{font-size:33px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#B0442F}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:12px 14px;color:#1F6F6B}
+td{text-align:left;padding:12px 14px}
+
+html,body{margin:0;height:100%;background:#0C1716;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #D9E6E3}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #B3C6C3;border-radius:6px;background:#12383A;color:#F6FBFA;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#0C1716;color:#F6FBFA;font-size:20px;line-height:1.7;border-top:2px solid #E9B84A;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E9B84A}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="遠山冒出一股煙" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1560" cy="290" r="58" fill="#F4DFA0" opacity="1"/><path d="M960 850 L1151 583 L1211 614 L1290 420 L1389 592 L1442 566 L1620 850 Z" fill="#1A4A4B"/><path d="M1230 850 L1404 528 L1458 564 L1530 330 L1620 538 L1668 507 L1830 850 Z" fill="#1F6F6B"/><g transform="translate(1530 330) scale(1.05)" fill="#C9D6D4"><circle cx="0" cy="-12" r="16"/><circle cx="16" cy="-44" r="23"/><circle cx="-6" cy="-84" r="29"/><circle cx="24" cy="-126" r="35"/><circle cx="-14" cy="-160" r="30"/></g><rect x="960" y="850" width="872" height="14" rx="7" fill="#A5D3CD" opacity=".5"/><g transform="translate(1110 800) scale(0.5)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#1F2E2E"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#E9B84A"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><text x="1180" y="690" text-anchor="middle" font-size="64" font-weight="700" fill="#E9B84A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">？</text></svg>
+<p class="pin" style="left:128px;top:235px;width:860px;font-size:32px;font-weight:700;color:#E9B84A">不需要任何佛學基礎</p>
+<h1 class="pin" style="left:128px;top:300px;width:900px;font-size:112px;line-height:1.2">山上<br>冒煙了</h1>
+<p class="pin big" style="left:128px;top:600px;width:900px;font-size:46px;color:#F6FBFA">因明學：佛教怎麼講道理</p>
+<p class="pin" style="left:128px;top:700px;width:900px;font-size:31px;color:#CFE5E1">您沒有看見火。<br>憑什麼說，那裡有火？</p><aside>各位好。請您想像一下，傍晚，您走在鄉下的路上，抬頭一看，對面的山上，冒出一股黑煙。您會說什麼？您會說，山上失火了。可是請等一下，您看見火了嗎？沒有，您只看見煙。那您憑什麼說，那裡有火？這個問題聽起來很傻，可是一千五百年前，印度有一群非常聰明的人，為了這個問題，想了一輩子。他們替這門學問取了一個名字，叫做因明。因，就是理由。今天，我們就從這一股煙開始。</aside>
+</section>
+<section data-n="2" id="puzzle" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>先帶著兩個問題出發</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:400px"><h3>謎題一</h3><p>佛教不是叫人放下、不爭嗎？</p><p>為什麼古代的僧人，<br>要花好多年的時間，<b>學怎麼辯論</b>？</p></div>
+<div class="box teal" style="left:980px;top:240px;width:812px;height:400px"><h3>謎題二</h3><p>「聽起來有道理」，就是有道理嗎？</p><p>廣告有理由，新聞有理由，家人吵架也有理由。<br>怎麼分辨，哪一個理由<b>真的撐得住</b>？</p></div>
+<div class="box ochre c" style="left:128px;top:680px;width:1664px;height:110px"><p class="lg">兩題的回答在第 39 頁。中間的 35 頁，都是線索。</p></div>
+<aside>出發以前，請您帶著兩個問題。第一個，佛教不是叫人放下，叫人不爭嗎？那為什麼古代的僧人，要花好多年的時間學怎麼辯論？這不是很矛盾嗎？第二個問題，跟您每天的生活有關。廣告有理由，新聞有理由，家人吵架的時候，每個人更是理由一大堆，而且聽起來都有道理。可是，聽起來有道理，就是有道理嗎？怎麼分辨，哪一個理由真的撐得住？兩題的回答在第三十九頁，不過請先不要翻過去。</aside>
+</section>
+<section data-n="3" id="wrong" lang="zh-Hant">
+<svg aria-label="三個誤會" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="240" width="528" height="120" rx="10" fill="#1F6F6B"/><text x="392.0" y="314.4" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誤會一</text><rect x="696" y="240" width="528" height="120" rx="10" fill="#B0442F"/><text x="960.0" y="314.4" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誤會二</text><rect x="1264" y="240" width="528" height="120" rx="10" fill="#E9B84A"/><text x="1528.0" y="314.4" text-anchor="middle" font-size="40" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誤會三</text></svg>
+<p class="eye">開場</p>
+<h2>先把三個誤會放在門口</h2>
+<div class="box white" style="left:128px;top:395px;width:528px;height:290px"><h3>因明是吵架的技術</h3><p>它教人怎麼立論、怎麼反駁，也教人<b>什麼時候不該開口</b>。</p></div>
+<div class="box white" style="left:696px;top:395px;width:528px;height:290px"><h3>因明就是西方的邏輯</h3><p>有一部分很像。但是它還多管一件事：<b>對方承不承認</b>。</p></div>
+<div class="box white" style="left:1264px;top:395px;width:528px;height:290px"><h3>跟修行沒有關係</h3><p>佛教認為，很多痛苦來自<b>看錯</b>。想要看對，先要知道怎樣才算看對。</p></div>
+<div class="box teal c" style="left:128px;top:725px;width:1664px;height:130px"><p class="lg">因明＝研究「理由」的學問：<b>什麼樣的理由，才能讓人真的知道一件事</b></p></div>
+<p class="src">因明的梵文是 hetuvidyā：hetu 是理由，vidyā 是學問。</p>
+<aside>聽到因明，常有三個誤會。第一，以為是吵架的技術。它確實教人怎麼立論，怎麼反駁，可是它也花了很多力氣，教人什麼時候不該開口。第二，以為因明就是西方的邏輯。有一部分真的很像，但是它還多管一件事，就是對方承不承認。您的理由再漂亮，對方不承認，就沒有用。第三，以為跟修行沒有關係。佛教認為，很多痛苦來自看錯。把會變的看成不會變，把別人的無心看成惡意。想要看對，就得先知道，怎樣才算看對。</aside>
+</section>
+<section data-n="4" id="map" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>今天的六段路</h2>
+<div class="box white" style="left:128px;top:235px;width:1064px;height:94px"><p><b class="lg">一　佛教為什麼要講理</b>　一個輸了要砍頭的賭注</p></div>
+<div class="box teal" style="left:248px;top:345px;width:1064px;height:94px"><p><b class="lg">二　三句話講一個道理</b>　一個好理由，要通過三道關卡</p></div>
+<div class="box teal" style="left:368px;top:455px;width:1064px;height:94px"><p><b class="lg">三　理由是怎麼壞掉的</b>　三十三種毛病，和一隻月亮上的兔子</p></div>
+<div class="box rust" style="left:488px;top:565px;width:1064px;height:94px"><p><b class="lg">四　怎樣才算「知道」</b>　親眼看見的，和推想出來的</p></div>
+<div class="box rust" style="left:608px;top:675px;width:1064px;height:94px"><p><b class="lg">五　一門學問的旅行</b>　從印度到長安，再到西藏的院子</p></div>
+<div class="box white" style="left:728px;top:785px;width:1064px;height:94px"><p><b class="lg">六　帶回家用</b>　五個問題，檢查一句話</p></div>
+<p class="src">核心內容在第二、三段；時間不夠時，可以先看這兩段。</p>
+<aside>今天走六段路。第一段，看佛教為什麼要講理，故事從一個輸了要砍頭的賭注開始。第二段，學最核心的部分，怎麼用三句話講一個道理，還有一個好理由要通過的三道關卡。第三段很有趣，看理由是怎麼壞掉的，古人列了三十三種毛病，還有一隻月亮上的兔子。第四段往深處走，問怎樣才算知道。第五段，跟著這門學問去旅行，從印度到長安，再到西藏寺院的院子。最後，帶五個問題回家。</aside>
+</section>
+<section data-n="5" id="debate" lang="zh-Hant">
+<svg aria-label="寺院門口掛著四十條主張" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="660" height="420" rx="16" fill="#E9F4F2"/><path d="M190 610 V330 Q190 262 300 262 Q410 262 410 330 V610 Z" fill="#A9744F"/><path d="M226 610 V350 Q226 300 300 300 Q374 300 374 350 V610 Z" fill="#3A2A20"/><rect x="440" y="290" width="150" height="215" rx="6" fill="#FFFDF8" stroke="#B3C6C3" stroke-width="4"/><path d="M462 330 h106" stroke="#B3C6C3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 358 h86" stroke="#B3C6C3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 386 h100" stroke="#B3C6C3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 414 h70" stroke="#B3C6C3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 442 h94" stroke="#B3C6C3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 470 h80" stroke="#B3C6C3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(690 560) scale(0.85)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#1F2E2E"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#B0442F"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><text x="300" y="642" text-anchor="middle" font-size="25" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">那爛陀寺的大門</text><text x="515" y="540" text-anchor="middle" font-size="25" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">四十條主張</text></svg>
+<p class="eye">一　佛教為什麼要講理</p>
+<h2>輸的人，把頭給你</h2>
+<div class="box deepb" style="left:830px;top:235px;width:962px;height:190px"><p class="q">「若有難破一條者，我則斬首相謝。」</p><p class="sm">玄奘的傳記記載。難破：駁倒。</p></div>
+<div class="box white" style="left:830px;top:455px;width:962px;height:200px"><h3>好幾天，沒有人敢出來</h3><p>一位只相信「看得見的東西」的學者，來那爛陀寺挑戰。<br>玄奘請人把紙拿下來，請老師作證，當場辯論。</p></div>
+<div class="box white" style="left:128px;top:690px;width:812px;height:195px"><h3>對方輸了，請求照約定處理</h3><p>玄奘說：<b>「我曹釋子，終不害人。」</b><br>我們佛弟子，不傷害人。後來還他自由。</p></div>
+<div class="box teal" style="left:980px;top:690px;width:812px;height:195px"><h3>這就是因明的背景</h3><p>在當時的印度，道理要<b>公開地講</b>。<br>講不清楚，沒有人會因為您慈悲就相信您。</p></div>
+<p class="src">《大慈恩寺三藏法師傳》卷四。這部傳記由玄奘的弟子寫成，難免偏向老師。</p>
+<aside>七世紀，印度最大的佛教學校，那爛陀寺，門口來了一位學者。他屬於順世派，只相信看得見的東西。他寫了四十條主張，掛在門口，說，誰能駁倒一條，我就把頭砍下來謝罪。好幾天沒有人敢出來。後來玄奘，就是西遊記裡唐三藏的真人，請人把紙拿下來，請老師作證，當場辯論。對方最後無話可說，就說，我輸了，照約定吧。玄奘說，我們佛弟子，不傷害人。後來還了他自由。這就是因明的背景。在那個時代，道理要公開地講。</aside>
+</section>
+<section data-n="6" id="thorn" lang="zh-Hant">
+<svg aria-label="荊棘圍著一棵芒果樹" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="660" height="440" rx="16" fill="#E9F4F2"/><g transform="translate(458 620) scale(1.25)"><path d="M-12 0 L-8 -120 H8 L12 0 Z" fill="#8A6B4F"/><circle cx="-46" cy="-140" r="52" fill="#4F8A5B"/><circle cx="46" cy="-140" r="52" fill="#4F8A5B"/><circle cx="0" cy="-184" r="60" fill="#4F8A5B"/></g><circle cx="400" cy="430" r="15" fill="#E9B84A" opacity="1"/><circle cx="520" cy="440" r="15" fill="#E9B84A" opacity="1"/><circle cx="458" cy="380" r="15" fill="#E9B84A" opacity="1"/><circle cx="430" cy="480" r="15" fill="#E9B84A" opacity="1"/><circle cx="500" cy="370" r="15" fill="#E9B84A" opacity="1"/><path d="M180 640 q-22 -52 4 -96 M180 640 q26 -40 18 -84 M170 594 l-18 -10 M198 590 l18 -14 M180 566 l-14 -14" stroke="#6B4630" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M240 640 q-22 -52 4 -96 M240 640 q26 -40 18 -84 M230 594 l-18 -10 M258 590 l18 -14 M240 566 l-14 -14" stroke="#6B4630" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M300 640 q-22 -52 4 -96 M300 640 q26 -40 18 -84 M290 594 l-18 -10 M318 590 l18 -14 M300 566 l-14 -14" stroke="#6B4630" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M620 640 q-22 -52 4 -96 M620 640 q26 -40 18 -84 M610 594 l-18 -10 M638 590 l18 -14 M620 566 l-14 -14" stroke="#6B4630" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M680 640 q-22 -52 4 -96 M680 640 q26 -40 18 -84 M670 594 l-18 -10 M698 590 l18 -14 M680 566 l-14 -14" stroke="#6B4630" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M740 640 q-22 -52 4 -96 M740 640 q26 -40 18 -84 M730 594 l-18 -10 M758 590 l18 -14 M740 566 l-14 -14" stroke="#6B4630" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="150" y="638" width="616" height="14" rx="7" fill="#8A6B4F"/></svg>
+<p class="eye">一　佛教為什麼要講理</p>
+<h2>種芒果的人，為什麼要種荊棘？</h2>
+<div class="box deepb" style="left:830px;top:235px;width:962px;height:215px"><p class="q">「如為修治菴婆羅果，而外廣植荊棘之林，為防果故。」</p><p class="sm">《方便心論》。菴婆羅果：芒果。</p></div>
+<div class="box white" style="left:830px;top:480px;width:962px;height:195px"><h3>種芒果的人，為什麼要種荊棘？</h3><p>不是喜歡荊棘，是為了<b>保護裡面的果子</b>。<br>佛法是果子，論證是荊棘。</p></div>
+<div class="box white" style="left:128px;top:710px;width:812px;height:175px"><h3>有人當場反對</h3><p>這本書一開頭，就有人問：<br>爭論只會讓人生氣、驕傲，何必學？</p></div>
+<div class="box teal" style="left:980px;top:710px;width:812px;height:175px"><h3>作者的回答</h3><p><b>「欲護正法，不求名聞故。」</b><br>是為了保護好的道理，不是為了出名。</p></div>
+<p class="src">《方便心論》舊題龍樹造，現代學者對作者有不同看法。</p>
+<aside>佛教裡面，當然有人反對學辯論。有一本很早的書，叫方便心論，一開頭就有人問，爭論只會讓人生氣，讓人驕傲，何必學？作者打了一個很美的比方。有一個人種芒果，他在外面種了一大圈荊棘。他喜歡荊棘嗎？不是，他是為了保護裡面的果子。佛法就是果子，論證就是荊棘。作者說，我是為了保護好的道理，不是為了出名。這句話請您記得，因為等一下我們會看到，荊棘也會刺傷自己人。</aside>
+</section>
+<section data-n="7" id="five" lang="zh-Hant">
+<p class="eye">一　佛教為什麼要講理</p>
+<h2>古印度的五門必修課</h2>
+<div class="box mist c" style="left:128px;top:235px;width:320px;height:260px"><p class="big" style="font-size:46px">聲明</p><p><b>語言和文法</b></p><p>話要說得清楚</p></div>
+<div class="box rust c" style="left:464px;top:235px;width:320px;height:260px"><p class="big" style="font-size:46px">因明</p><p><b>推理和論證</b></p><p>道理要站得住</p></div>
+<div class="box mist c" style="left:800px;top:235px;width:320px;height:260px"><p class="big" style="font-size:46px">醫方明</p><p><b>醫學和藥物</b></p><p>病要治得好</p></div>
+<div class="box mist c" style="left:1136px;top:235px;width:320px;height:260px"><p class="big" style="font-size:46px">工巧明</p><p><b>工藝和技術</b></p><p>東西要做得成</p></div>
+<div class="box teal c" style="left:1472px;top:235px;width:320px;height:260px"><p class="big" style="font-size:46px">內明</p><p><b>佛法</b></p><p>煩惱要放得下</p></div>
+<div class="box deepb c" style="left:128px;top:530px;width:1664px;height:130px"><p class="q">「菩薩求法，當於何求？當於一切五明處求。」</p><p class="sm">窺基《因明入正理論疏》引《地持經》</p></div>
+<div class="box white" style="left:128px;top:695px;width:812px;height:190px"><h3>這是當時的五門必修課</h3><p>想幫助別人，光有好心不夠。<br>要會說話、會講理、會治病、會做事。</p></div>
+<div class="box white" style="left:980px;top:695px;width:812px;height:190px"><h3>因明不是佛教獨有的</h3><p>印度各派都在研究論證，最有名的是<b>正理派</b>。<br>規則共用，不同信仰的人，才能坐下來談。</p></div>
+<p class="src">五明：明是學問的意思。玄奘《大唐西域記》卷二也記載了這五門課。</p>
+<aside>在古代印度的寺院裡，一個年輕人要學五門課。聲明，是語言和文法。因明，是推理和論證。醫方明，是醫學。工巧明，是工藝和技術。最後才是內明，也就是佛法。為什麼這麼麻煩？因為想幫助別人，光有好心是不夠的。還有一點很重要，因明不是佛教獨有的。印度各派都在研究怎麼論證，最有名的是正理派。規則是大家共用的，不同信仰的人，才能坐下來好好談。這就像下棋，兩個人信什麼不重要，棋規要一樣。</aside>
+</section>
+<section data-n="8" id="rules" lang="zh-Hant">
+<svg aria-label="三個問題依序前進" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="rules-1F2E2E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2E2E" stroke="none"/></marker></defs><path d="M660 352 L684 352" fill="none" stroke="#1F2E2E" stroke-width="5" marker-end="url(#rules-1F2E2E)"/><path d="M1228 352 L1252 352" fill="none" stroke="#1F2E2E" stroke-width="5" marker-end="url(#rules-1F2E2E)"/></svg>
+<p class="eye">一　佛教為什麼要講理</p>
+<h2>開口之前，先問三件事</h2>
+<div class="box mist c" style="left:128px;top:235px;width:528px;height:235px"><h3>一</h3><p class="sm b">這樣談，有好處嗎？</p><p>會不會傷人、傷己？<br>會不會引起打鬥、怨恨？</p></div>
+<div class="box mist c" style="left:696px;top:235px;width:528px;height:235px"><h3>二</h3><p class="sm b">聽的人，聽得進去嗎？</p><p>他們公正嗎？<br>還是心裡早就有答案了？</p></div>
+<div class="box mist c" style="left:1264px;top:235px;width:528px;height:235px"><h3>三</h3><p class="sm b">我自己，準備好了嗎？</p><p>我懂這個題目嗎？<br>我說得清楚嗎？</p></div>
+<div class="box rust c" style="left:128px;top:500px;width:1664px;height:86px"><p class="lg">三題裡有一題不行，《瑜伽師地論》說：<b>「不應立論」</b>。不要開口。</p></div>
+<div class="box white" style="left:128px;top:620px;width:812px;height:265px"><h3>說話漂亮，靠五件事</h3><p>一、自己和對方的道理都懂<br>二、話說得清楚　三、不害怕<br>四、不急著搶話　五、<b>話說得柔軟，像對好朋友</b></p></div>
+<div class="box white" style="left:980px;top:620px;width:812px;height:265px"><h3>怎樣算輸？不只是沒話說</h3><p>轉移話題，算輸。<br>生氣、罵人、瞧不起對方，<b>也算輸</b>。<br>沉默、低頭、說不下去，也算輸。</p></div>
+<p class="src">《瑜伽師地論》卷十五。左下五件事叫「論莊嚴」，右下是「論墮負」的一部分，皆為白話大意。</p>
+<aside>因明最讓人意外的，是它先教人不要開口。瑜伽師地論說，要辯論的人，先問自己三件事。第一，這樣談，有好處嗎？會不會傷人傷己？第二，聽的人聽得進去嗎？還是心裡早就有答案了？第三，我自己準備好了嗎？有一題不行，就不要開口。這本書還說，話要說得柔軟，像對好朋友說話。最妙的是怎樣算輸。轉移話題，算輸。生氣罵人，也算輸。您看，用這個標準，現在電視上很多人，一開口就輸了。</aside>
+</section>
+<section data-n="9" id="word" lang="zh-Hant">
+<svg aria-label="種子長成花；燈照見瓶子" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="word-1F2E2E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2E2E" stroke="none"/></marker></defs><rect x="128" y="430" width="812" height="240" rx="16" fill="#E9F4F2"/><path d="M150 640 H918" stroke="#8A6B4F" stroke-width="10" stroke-linecap="round"/><ellipse cx="260" cy="618" rx="26" ry="17" fill="#8A6B4F"/><path d="M320 600 H400" fill="none" stroke="#1F2E2E" stroke-width="6" marker-end="url(#word-1F2E2E)"/><path d="M500 636 V560" stroke="#4F8A5B" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(474 540) rotate(-50) scale(0.62)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#4F8A5B"/><path d="M0 -36 V66" stroke="#12383A" stroke-width="4" opacity=".45"/></g><g transform="translate(528 530) rotate(50) scale(0.62)" opacity="1"><path d="M0 -50 C38 -28 38 22 0 50 C-38 22 -38 -28 0 -50 Z" fill="#4F8A5B"/><path d="M0 -36 V66" stroke="#12383A" stroke-width="4" opacity=".45"/></g><path d="M600 600 H680" fill="none" stroke="#1F2E2E" stroke-width="6" marker-end="url(#word-1F2E2E)"/><g transform="translate(790 520) scale(0.7)"><path d="M0 40 V170" stroke="#4F8A5B" stroke-width="10"/><path d="M0 120 q46 -40 70 -6 q-34 30 -70 6" fill="#4F8A5B"/><ellipse transform="rotate(0)" cx="0" cy="-48" rx="24" ry="40" fill="#D9708F"/><ellipse transform="rotate(60)" cx="0" cy="-48" rx="24" ry="40" fill="#D9708F"/><ellipse transform="rotate(120)" cx="0" cy="-48" rx="24" ry="40" fill="#D9708F"/><ellipse transform="rotate(180)" cx="0" cy="-48" rx="24" ry="40" fill="#D9708F"/><ellipse transform="rotate(240)" cx="0" cy="-48" rx="24" ry="40" fill="#D9708F"/><ellipse transform="rotate(300)" cx="0" cy="-48" rx="24" ry="40" fill="#D9708F"/><circle r="24" fill="#E9B84A"/></g><rect x="980" y="430" width="812" height="240" rx="16" fill="#E9F4F2"/><g transform="translate(1190 600) scale(1.15)"><circle cx="0" cy="-70" r="78" fill="#E9B84A" opacity=".22"/><g transform="translate(0 -56) scale(0.34)"><path d="M0 -150 C70 -70 85 -10 55 40 C35 80 -35 80 -55 40 C-85 -10 -40 -40 0 -150 Z" fill="#B0442F"/><path d="M0 -60 C35 -20 40 15 22 42 C10 60 -14 60 -24 42 C-40 10 -20 -10 0 -60 Z" fill="#E9B84A"/></g><path d="M-60 -34 H60 Q50 14 0 14 Q-50 14 -60 -34 Z" fill="#A9744F"/><rect x="-32" y="12" width="64" height="14" rx="6" fill="#8A6B4F"/></g><path d="M1310 580 H1400" fill="none" stroke="#1F2E2E" stroke-width="6" marker-end="url(#word-1F2E2E)"/><g transform="translate(1560 540) scale(1.0)"><path d="M-26 -60 H26 V-44 Q66 -20 56 30 Q46 62 0 62 Q-46 62 -56 30 Q-66 -20 -26 -44 Z" fill="#B0442F"/><rect x="-34" y="-72" width="68" height="16" rx="8" fill="#B0442F"/></g><text x="1560" y="650" text-anchor="middle" font-size="25" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">本來就在，現在看見了</text></svg>
+<p class="eye">一　佛教為什麼要講理</p>
+<h2>「因明」兩個字：種子，還是燈？</h2>
+<div class="box mist c" style="left:128px;top:235px;width:812px;height:170px"><p class="big" style="font-size:64px;color:#B0442F">因</p><p>理由、根據</p></div>
+<div class="box mist c" style="left:980px;top:235px;width:812px;height:170px"><p class="big" style="font-size:64px;color:#1F6F6B">明</p><p>學問；也有「照亮」的意思</p></div>
+<div class="box white" style="left:128px;top:700px;width:812px;height:185px"><h3>種子的「因」：生出東西</h3><p>種子生出芽，有先有後。<br>這種「因」叫做<b>生因</b>。</p></div>
+<div class="box teal" style="left:980px;top:700px;width:812px;height:185px"><h3>燈的「因」：照見東西</h3><p>「如燈照物，能顯果故，名為<b>了因</b>。」<br>煙沒有生出火，是煙讓您<b>知道</b>有火。</p></div>
+<p class="src">引文見窺基《因明入正理論疏》卷一。窺基也說，對聽的人來說，一句話能「生出」他的理解。</p>
+<aside>因明這兩個字，值得慢慢看。因，不是原因，是理由。這有什麼不一樣？想想那座山。是煙生出火嗎？不是，是火生出煙。可是我們說，因為有煙，所以有火。這個因為，不是說煙造出了火，是說煙讓我知道有火。古人分得很清楚。種子生出芽，這種因叫生因。燈照亮瓶子，瓶子本來就在那裡，燈只是讓您看見，這種因叫了因，了解的了。因明研究的理由，主要就是這盞燈。日常生活裡，很多爭論，就是把這兩種因為混在一起了。</aside>
+</section>
+<section data-n="10" id="eight" lang="zh-Hant">
+<p class="eye">一　佛教為什麼要講理</p>
+<h2>整門學問，只有八格</h2>
+<div class="box teal c" style="left:330px;top:250px;width:350px;height:190px"><p><b class="lg">能立</b></p><p>講出一個好道理</p></div>
+<div class="box teal c" style="left:698px;top:250px;width:350px;height:190px"><p><b class="lg">能破</b></p><p>指出別人的漏洞</p></div>
+<div class="box white c" style="left:1066px;top:250px;width:350px;height:190px"><p><b class="lg">似能立</b></p><p>看起來有道理，<br>其實沒有</p></div>
+<div class="box white c" style="left:1434px;top:250px;width:350px;height:190px"><p><b class="lg">似能破</b></p><p>看起來駁倒了，<br>其實沒有</p></div>
+<div class="box rust c" style="left:330px;top:465px;width:350px;height:190px"><p><b class="lg">現量</b></p><p>直接看見</p></div>
+<div class="box rust c" style="left:698px;top:465px;width:350px;height:190px"><p><b class="lg">比量</b></p><p>由理由推知</p></div>
+<div class="box white c" style="left:1066px;top:465px;width:350px;height:190px"><p><b class="lg">似現量</b></p><p>以為看見了，<br>其實沒有</p></div>
+<div class="box white c" style="left:1434px;top:465px;width:350px;height:190px"><p><b class="lg">似比量</b></p><p>以為推對了，<br>其實沒有</p></div>
+<div class="box mist c" style="left:128px;top:250px;width:180px;height:190px"><p><b>讓別人<br>明白</b></p></div>
+<div class="box mist c" style="left:128px;top:465px;width:180px;height:190px"><p><b>讓自己<br>明白</b></p></div>
+<div class="box deepb" style="left:128px;top:690px;width:812px;height:195px"><p class="q">「能立與能破及似，唯悟他；<br>現量與比量及似，唯自悟。」</p><p class="sm">《因明入正理論》開頭</p></div>
+<div class="box white" style="left:980px;top:690px;width:812px;height:195px"><h3>一本書，一張表</h3><p>上排是<b>說話</b>，下排是<b>認識</b>。<br>左邊兩格是真的，右邊兩格是「很像真的」。</p></div>
+<p class="src">作者商羯羅主，傳統說是陳那的學生。玄奘在西元 647 年譯出。頌文斷句依文意。</p>
+<aside>玄奘翻譯了一本小書，叫因明入正理論，非常薄，可是整門學問都在裡面。它一開頭用二十個字，把所有內容分成八格。上面一排，是讓別人明白。講出一個好道理，指出別人的漏洞。下面一排，是讓自己明白。直接看見，或者由理由推知。右邊四格，前面都有一個似字，意思是很像。看起來有道理，其實沒有。以為看見了，其實沒有。您會發現，因明花了一半以上的力氣，在研究很像真的假東西。因為真正騙過我們的，都是很像真的。</aside>
+</section>
+<section data-n="11" id="three" lang="zh-Hant">
+<svg aria-label="人看著冒煙的山" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="700" height="420" rx="16" fill="#E9F4F2"/><path d="M190 600 L323 445 L365 462 L420 350 L489 450 L526 435 L650 600 Z" fill="#1F6F6B"/><g transform="translate(420 372) scale(0.62)" fill="#9AA9A8"><circle cx="0" cy="-12" r="16"/><circle cx="16" cy="-44" r="23"/><circle cx="-6" cy="-84" r="29"/><circle cx="24" cy="-126" r="35"/><circle cx="-14" cy="-160" r="30"/></g><rect x="150" y="598" width="656" height="12" rx="6" fill="#8A6B4F"/><g transform="translate(735 560) scale(0.5)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#1F2E2E"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#B0442F"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g></svg>
+<p class="eye">二　三句話講一個道理</p>
+<h2>宗、因、喻：三句話講一個道理</h2>
+<div class="box rust" style="left:868px;top:235px;width:924px;height:125px"><p><b class="lg">宗</b>　主張：<b>那座山上有火。</b></p></div>
+<div class="box teal" style="left:868px;top:380px;width:924px;height:125px"><p><b class="lg">因</b>　理由：<b>因為那裡有煙。</b></p></div>
+<div class="box ochre" style="left:868px;top:525px;width:924px;height:130px"><p><b class="lg">喻</b>　例子：凡是有煙的地方，都有火，像廚房；<br>　　沒有火的地方，就沒有煙，像湖面。</p></div>
+<div class="box white" style="left:128px;top:690px;width:1070px;height:195px"><h3>三句話，三個工作</h3><p><b>宗</b>：我要您相信什麼？　<b>因</b>：我憑什麼？<br><b>喻</b>：這個「憑什麼」，在別的地方靈不靈？</p></div>
+<div class="box deepb" style="left:1238px;top:690px;width:554px;height:195px"><p class="q">「如遠見烟，立下有火，<br>以有烟故。」</p><p class="sm">窺基《因明入正理論疏》</p></div>
+<p class="src">「喻」不是比喻，是例證。廚房和湖面是印度論書常用的例子。</p>
+<aside>現在回到那座山。因明說，要講一個道理，只要三句話。第一句叫宗，就是主張，那座山上有火。第二句叫因，就是理由，因為那裡有煙。第三句叫喻，就是例子。凡是有煙的地方，都有火，像廚房。沒有火的地方，就沒有煙，像湖面。請注意，例子有正面的，也有反面的。這三句話各有工作。我要您相信什麼？我憑什麼？這個憑什麼，在別的地方靈不靈？很多人講話，只有第一句，連第二句都沒有。</aside>
+</section>
+<section data-n="12" id="sound" lang="zh-Hant">
+<p class="eye">二　三句話講一個道理</p>
+<h2>最有名的例子：聲音會不會消失</h2>
+<div class="box white" style="left:128px;top:235px;width:812px;height:265px"><h3>一方：聖典的聲音，是永恆的</h3><p>婆羅門教最神聖的書叫《吠陀》。有一派說，它的聲音<b>不是人造的</b>，永遠都在，我們只是把它念出來。</p></div>
+<div class="box white" style="left:980px;top:235px;width:812px;height:265px"><h3>另一方：聲音是造出來的</h3><p>佛教說，聲音要靠喉嚨、舌頭、空氣，<br>念完就沒有了。<b>聲音也會消失。</b></p></div>
+<div class="box deepb c" style="left:128px;top:530px;width:1070px;height:190px"><p class="q">「立聲無常，所作性故，譬如瓶等。」</p><p class="sm">聲音會消失，因為是造出來的，就像瓶子。</p></div>
+<div class="box mist" style="left:1238px;top:530px;width:554px;height:190px"><h3>為什麼吵這個？</h3><p>如果聖典永恆，就<b>不能質疑</b>。這其實在爭：<b>誰說了算</b>。</p></div>
+<div class="box teal c" style="left:128px;top:750px;width:1664px;height:135px"><p class="lg">因明書裡，這個例子出現了幾百次。它就像今天課本裡的「蘇格拉底會死」。</p></div>
+<p class="src">引文見《因明入正理論疏》卷二。主張聲音永恆的，主要是彌曼差派和聲論師。</p>
+<aside>翻開因明的書，您會一直看到同一個例子，聲音是無常的。為什麼老是講聲音？這背後有一場大爭論。婆羅門教最神聖的書叫吠陀。有一派說，吠陀的聲音不是人造的，永遠都在。佛教說，不對，聲音要靠喉嚨，靠舌頭，念完就沒有了。所以三句話是這樣。聲音會消失，因為它是造出來的，就像瓶子。這聽起來像在談物理，其實是在爭誰說了算。如果聖典是永恆的，就沒有人可以質疑它。所以這個小小的例子，分量很重。</aside>
+</section>
+<section data-n="13" id="parts" lang="zh-Hant">
+<svg aria-label="主張由兩個零件組成" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="240" width="812" height="150" rx="14" fill="#1F6F6B"/><rect x="980" y="240" width="812" height="150" rx="14" fill="#B0442F"/><text x="534" y="335" text-anchor="middle" font-size="56" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">聲音</text><text x="1386" y="335" text-anchor="middle" font-size="56" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">是會消失的</text><text x="960" y="335" text-anchor="middle" font-size="56" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">＋</text></svg>
+<p class="eye">二　三句話講一個道理</p>
+<h2>零件要同意，整句要不同意</h2>
+<p class="pin " style="left:128px;top:405px;width:812px;text-align:center">要談的東西（有法）</p>
+<p class="pin " style="left:980px;top:405px;width:812px;text-align:center">要說它怎麼樣（能別）</p>
+<div class="box white" style="left:128px;top:475px;width:812px;height:205px"><h3>零件：雙方都要承認</h3><p>「聲音」是什麼、「消失」是什麼，兩邊要有共識。<br>不然各說各話。這叫<b>極成</b>。</p></div>
+<div class="box white" style="left:980px;top:475px;width:812px;height:205px"><h3>整句：對方必須還不承認</h3><p>如果對方本來就同意，您說它做什麼？<br>要說的，正是<b>他還不相信</b>的那一句。</p></div>
+<div class="box ochre" style="left:128px;top:710px;width:812px;height:175px"><h3>理由和例子：也要雙方承認</h3><p>您不能拿對方不承認的事當理由。<br>從<b>他相信的</b>出發，走到他還不相信的。</p></div>
+<div class="box teal" style="left:980px;top:710px;width:812px;height:175px"><h3>這就是因明和邏輯課不同的地方</h3><p>它不是一個人在紙上推演，<br>而是<b>兩個人面對面</b>，一起往前走一步。</p></div>
+<p class="src">《因明入正理論》稱零件為「極成有法、極成能別」。後面第 23 頁會看到例外怎麼處理。</p>
+<aside>把主張拆開來看。聲音，加上，是會消失的。前面是要談的東西，後面是要說它怎麼樣。因明有一條很妙的規則。零件，雙方都要承認。什麼是聲音，什麼叫消失，兩邊要有共識，不然就是各說各話。可是整句話，對方必須還不承認。如果他本來就同意，您說它做什麼呢？理由和例子也一樣，必須是對方承認的。所以因明不是一個人在紙上推演，是兩個人面對面。從他相信的地方出發，牽著他，走到他還不相信的地方。</aside>
+</section>
+<section data-n="14" id="steps" lang="zh-Hant">
+<p class="eye">二　三句話講一個道理</p>
+<h2>五句變三句，再比一比三段論</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:220px;width:1664px">
+<tr><th style="width:6%"></th><th style="width:31%">早期印度：五句</th><th style="width:33%">陳那：三句</th><th style="width:30%">希臘：三段論</th></tr>
+<tr><td>1</td><td>宗：山上有火</td><td><b>宗</b>：山上有火</td><td>大前提：凡有煙處都有火</td></tr>
+<tr><td>2</td><td>因：因為有煙</td><td><b>因</b>：因為有煙</td><td>小前提：這座山有煙</td></tr>
+<tr><td>3</td><td>喻：有煙就有火，像廚房</td><td><b>喻</b>：有煙就有火，像廚房；<br>沒火就沒煙，像湖面</td><td>結論：這座山有火</td></tr>
+<tr><td>4</td><td>合：這座山也一樣有煙</td><td>—（已經說過了）</td><td>—</td></tr>
+<tr><td>5</td><td>結：所以山上有火</td><td>—（已經說過了）</td><td>—</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:674px;width:527px;height:213px"><h3>陳那做了什麼</h3><p>四、五兩句是重複的，拿掉。<br>再加上<b>反面的例子</b>。</p></div>
+<div class="box white" style="left:695px;top:674px;width:528px;height:213px"><h3>和三段論很像</h3><p>同樣的材料，次序相反：<br>先說結論，再說理由。</p></div>
+<div class="box white" style="left:1263px;top:674px;width:529px;height:213px"><h3>但是有一點不同</h3><p>因明一定要舉出<b>實際的例子</b>，而且雙方都見過。</p></div>
+<p class="src">陳那約西元 480–540 年。早期佛教的論證步驟不只一種，這裡用正理派的五句代表。</p>
+<aside>早期印度講一個道理，要用五句話。主張，理由，例子，再應用一次，最後再把結論說一遍。大約一千五百年前，有一位佛教學者叫陳那。他說，第四、第五句是重複的，拿掉。可是他加上了反面的例子，沒有火的地方就沒有煙。這一改，就叫新因明。如果您學過希臘的三段論，會覺得很像。材料一樣，次序相反。可是有一點不同。三段論可以談想像出來的東西，因明卻一定要舉出實際的例子，而且是雙方都見過的。</aside>
+</section>
+<section data-n="15" id="gates" lang="zh-Hant">
+<svg aria-label="理由依序通過三道門" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="gates-1F2E2E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2E2E" stroke="none"/></marker></defs><rect x="128" y="600" width="1664" height="12" rx="6" fill="#8A6B4F"/><path d="M520 600 V370 Q520 250 640.0 250 Q760 250 760 370 V600 Z" fill="#1F6F6B"/><path d="M573 600 V467 Q573 390 640.0 390 Q707 390 707 467 V600 Z" fill="#FCFEFD"/><text x="640.0" y="351.5" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第一關</text><path d="M940 600 V370 Q940 250 1060.0 250 Q1180 250 1180 370 V600 Z" fill="#B0442F"/><path d="M993 600 V467 Q993 390 1060.0 390 Q1127 390 1127 467 V600 Z" fill="#FCFEFD"/><text x="1060.0" y="351.5" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第二關</text><path d="M1360 600 V370 Q1360 250 1480.0 250 Q1600 250 1600 370 V600 Z" fill="#E9B84A"/><path d="M1413 600 V467 Q1413 390 1480.0 390 Q1547 390 1547 467 V600 Z" fill="#FCFEFD"/><text x="1480.0" y="351.5" text-anchor="middle" font-size="36" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第三關</text><g transform="translate(300 550) scale(0.8)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#1F2E2E"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#3F6596"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><path d="M380 560 H480" fill="none" stroke="#1F2E2E" stroke-width="6" marker-end="url(#gates-1F2E2E)"/><path d="M790 560 H900" fill="none" stroke="#1F2E2E" stroke-width="6" marker-end="url(#gates-1F2E2E)"/><path d="M1210 560 H1320" fill="none" stroke="#1F2E2E" stroke-width="6" marker-end="url(#gates-1F2E2E)"/><text x="1700" y="520" text-anchor="middle" font-size="32" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">可靠的</text><text x="1700" y="562" text-anchor="middle" font-size="32" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">理由</text><path d="M1625 580 H1625" fill="none" stroke="#1F2E2E" stroke-width="0"/></svg>
+<p class="eye">二　三句話講一個道理</p>
+<h2>一個好理由，要過三關</h2>
+<div class="box white c" style="left:430px;top:630px;width:410px;height:130px"><p><b>事實對嗎？</b></p><p>山上真的有煙？</p></div>
+<div class="box white c" style="left:860px;top:630px;width:400px;height:130px"><p><b>有成功的例子嗎？</b></p><p>廚房有煙也有火？</p></div>
+<div class="box white c" style="left:1280px;top:630px;width:420px;height:130px"><p><b>有沒有反例？</b></p><p>有煙沒火的地方？</p></div>
+<div class="box deepb c" style="left:128px;top:785px;width:1664px;height:105px"><p class="q">「遍是宗法性，同品定有性，異品遍無性。」　《因明入正理論》：好理由的三個條件</p></div>
+<p class="src">因三相在陳那以前就有人提出，陳那把它說得更精確。</p>
+<aside>接下來，是整門因明最核心的地方。一個好理由，要通過三道關卡，少一道都不行。第一關，事實對嗎？您說山上有煙，山上真的有煙嗎？第二關，有成功的例子嗎？有沒有一個地方，又有煙又有火？有，廚房。第三關，有沒有反例？有沒有一個地方，有煙，可是沒有火？如果有，這個理由就倒了。古人用十五個字說完這三關，叫因三相。因是理由，相是條件。下面三頁，我們一關一關走。今天如果只能記住一頁，請您記住這一頁。</aside>
+</section>
+<section data-n="16" id="fact" lang="zh-Hant">
+<svg aria-label="山被霧遮住" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="700" height="440" rx="16" fill="#E9F4F2"/><path d="M180 620 L308 453 L347 472 L400 350 L466 458 L501 442 L620 620 Z" fill="#1F6F6B"/><rect x="230" y="430" width="352" height="18" rx="9" fill="#CBD8D6"/><rect x="278" y="462" width="312" height="18" rx="9" fill="#CBD8D6"/><rect x="230" y="494" width="272" height="18" rx="9" fill="#CBD8D6"/><rect x="278" y="526" width="352" height="18" rx="9" fill="#CBD8D6"/><rect x="150" y="618" width="656" height="12" rx="6" fill="#8A6B4F"/><g transform="translate(735 580) scale(0.5)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#1F2E2E"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#B0442F"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><text x="735" y="480" text-anchor="middle" font-size="44" font-weight="700" fill="#B0442F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">？</text></svg>
+<p class="eye">二　三句話講一個道理</p>
+<h2>第一關：那是煙，還是霧？</h2>
+<div class="box white" style="left:868px;top:235px;width:924px;height:205px"><h3>那是煙，還是霧？</h3><p>傍晚的山上，白白的一片。<br>如果是霧，後面的推理再漂亮，<b>也是白費</b>。</p></div>
+<div class="box deepb" style="left:868px;top:470px;width:924px;height:205px"><p class="q">「於霧等性起疑惑時……而有所說，猶豫不成。」</p><p class="sm">《因明入正理論》。還沒弄清楚，就先說了，不算數。</p></div>
+<div class="box white" style="left:128px;top:710px;width:812px;height:175px"><h3>生活裡最常倒在這一關</h3><p>「他一定在生我的氣，因為他沒跟我打招呼。」<br>他真的看見您了嗎？</p></div>
+<div class="box teal" style="left:980px;top:710px;width:812px;height:175px"><h3>第一關的口訣</h3><p>先不要問道理對不對。<br>先問：<b>這件事，是真的嗎？</b></p></div>
+<p class="src">第一關原文是「遍是宗法性」：理由必須真的、完全地出現在您要談的那件東西上。</p>
+<aside>第一關，事實對嗎？傍晚的山上，白白的一片，那是煙，還是霧？如果是霧，您後面的推理再漂亮，也是白費。古人連這一點都想到了。因明入正理論說，還在懷疑那是不是霧的時候，就說有火，這叫猶豫不成，理由不成立。生活裡，我們最常倒在這一關。他一定在生我的氣，因為他沒跟我打招呼。請問，他真的看見您了嗎？也許他沒戴眼鏡。我們常常急著討論道理，卻忘了先問，這件事是真的嗎？</aside>
+</section>
+<section data-n="17" id="found" lang="zh-Hant">
+<svg aria-label="廚房有煙有火；兩個圓圈" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="700" height="440" rx="16" fill="#E9F4F2"/><g transform="translate(300 620) scale(1.1)"><rect x="-90" y="-90" width="180" height="90" rx="8" fill="#A9744F"/><path d="M-46 0 V-34 Q0 -84 46 -34 V0 Z" fill="#3A2A20"/><g transform="translate(0 -14) scale(0.36)"><path d="M0 -150 C70 -70 85 -10 55 40 C35 80 -35 80 -55 40 C-85 -10 -40 -40 0 -150 Z" fill="#B0442F"/><path d="M0 -60 C35 -20 40 15 22 42 C10 60 -14 60 -24 42 C-40 10 -20 -10 0 -60 Z" fill="#E9B84A"/></g><path d="M-66 -96 Q-62 -160 0 -160 Q62 -160 66 -96 Z" fill="#546665"/><rect x="-80" y="-104" width="160" height="16" rx="8" fill="#1F2E2E"/></g><g transform="translate(300 440) scale(0.72)" fill="#9AA9A8"><circle cx="0" cy="-12" r="16"/><circle cx="16" cy="-44" r="23"/><circle cx="-6" cy="-84" r="29"/><circle cx="24" cy="-126" r="35"/><circle cx="-14" cy="-160" r="30"/></g><rect x="150" y="618" width="656" height="12" rx="6" fill="#8A6B4F"/><circle cx="620" cy="440" r="150" fill="#B0442F" opacity=".16"/><circle cx="620" cy="440" r="150" fill="none" stroke="#B0442F" stroke-width="5"/><circle cx="620" cy="480" r="78" fill="#1F6F6B"/><text x="620" y="345" text-anchor="middle" font-size="28" font-weight="700" fill="#B0442F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有火的地方</text><text x="620" y="475" text-anchor="middle" font-size="27" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有煙的</text><text x="620" y="508" text-anchor="middle" font-size="27" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">地方</text></svg>
+<p class="eye">二　三句話講一個道理</p>
+<h2>第二關：有沒有成功的例子？</h2>
+<div class="box white" style="left:868px;top:235px;width:924px;height:205px"><h3>至少要有一個成功的例子</h3><p>廚房裡有煙，也有火。<br>所以「煙和火有關係」，不是憑空想的。</p></div>
+<div class="box white" style="left:868px;top:470px;width:924px;height:205px"><h3>需要「全部」嗎？不需要</h3><p>燒紅的木炭，有火沒有煙，沒關係。<br>只要在有火的地方裡，<b>找得到</b>有煙的就好。</p></div>
+<div class="box white" style="left:128px;top:710px;width:812px;height:175px"><h3>為什麼要這一關？</h3><p>一個例子都沒有的理由，也許很有想像力，<br>但是對方沒有理由相信您。</p></div>
+<div class="box teal" style="left:980px;top:710px;width:812px;height:175px"><h3>第二關的口訣</h3><p><b>「您見過嗎？舉一個例子。」</b><br>而且這個例子，要對方也承認。</p></div>
+<p class="src">原文「同品定有性」：同品是「和主張同類的東西」，這裡指其他有火的地方。</p>
+<aside>第二關，有沒有成功的例子？在別的有火的地方，見過煙嗎？見過，廚房。所以煙和火有關係，不是憑空想的。有人會問，那燒紅的木炭，有火，可是沒有煙，怎麼辦？沒關係。請看圖，大圈是有火的地方，裡面的小圈是有煙的地方。我們不需要每一個有火的地方都有煙，只要找得到就好。這一關的口訣是，您見過嗎？舉一個例子。一個例子都舉不出來的理由，也許很有想像力，可是對方沒有理由相信您。</aside>
+</section>
+<section data-n="18" id="counter" lang="zh-Hant">
+<svg aria-label="沒有火的地方就沒有煙" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="700" height="440" rx="16" fill="#E9F4F2"/><ellipse cx="330" cy="560" rx="165" ry="55" fill="#8FC1D9"/><path d="M248 550 h66 M330 578 h74" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="640" cy="420" r="140" fill="#B0442F" opacity=".16"/><circle cx="640" cy="420" r="140" fill="none" stroke="#B0442F" stroke-width="5"/><circle cx="640" cy="455" r="68" fill="#1F6F6B" opacity="1"/><text x="640" y="330" text-anchor="middle" font-size="28" font-weight="700" fill="#B0442F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有火</text><text x="640" y="465" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有煙</text><text x="330" y="360" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有火的地方</text><text x="330" y="400" text-anchor="middle" font-size="25" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">湖面、雪地、石頭……</text><text x="330" y="648" text-anchor="middle" font-size="25" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一點煙也沒有</text><circle cx="500" cy="590" r="44" fill="#FFFFFF" opacity="1"/><circle cx="500" cy="590" r="44" fill="none" stroke="#1F2E2E" stroke-width="4" stroke-dasharray="10 8"/><text x="500" y="600" text-anchor="middle" font-size="25" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">反例</text></svg>
+<p class="eye">二　三句話講一個道理</p>
+<h2>第三關：有沒有反例？</h2>
+<div class="box white" style="left:868px;top:235px;width:924px;height:205px"><h3>一個反例，就全部倒下</h3><p>只要找到一個地方，<b>有煙，卻沒有火</b>，<br>「有煙就有火」這句話，就不能再用了。</p></div>
+<div class="box white" style="left:868px;top:470px;width:924px;height:205px"><h3>一千個例子，比不上一個反例</h3><p>見過一千隻白天鵝，不能證明天鵝都是白的。<br>一隻黑天鵝，就夠推翻了。</p></div>
+<div class="box ochre" style="left:128px;top:710px;width:812px;height:175px"><h3>學者爭了很久的問題</h3><p>我們不可能走遍全世界。怎麼知道<b>真的沒有反例</b>？<br>法稱的回答，在第 32 頁。</p></div>
+<div class="box teal" style="left:980px;top:710px;width:812px;height:175px"><h3>第三關的口訣</h3><p><b>「有沒有哪一次，不是這樣？」</b><br>最好自己先問，不要等別人來問。</p></div>
+<p class="src">天鵝的例子為本簡報所加。陳那的論證算歸納還是演繹，現代學者看法不一。</p>
+<aside>第三關最難，有沒有反例？在沒有火的地方，湖面，雪地，石頭，有沒有出現過煙？只要找到一個地方，有煙，卻沒有火，有煙就有火這句話，就不能再用了。您可以想想白天鵝。見過一千隻白天鵝，也不能證明天鵝都是白的，一隻黑天鵝就夠推翻了。好，有人會追問，我們不可能走遍全世界，怎麼知道真的沒有反例？問得好。這個問題，印度的學者爭了很久，到今天研究因明的學者也還在討論。法稱有一個回答，在第三十二頁。</aside>
+</section>
+<section data-n="19" id="wheel" lang="zh-Hant">
+<p class="eye">二　三句話講一個道理</p>
+<h2>九格表：一次檢查所有的可能</h2>
+<div class="box mist c tight" style="left:330px;top:300px;width:268px;height:150px"><p class="sm">它是東西，<br>所以是紅的</p><p class="sm"><b>不定</b></p></div>
+<div class="box teal c tight" style="left:610px;top:300px;width:268px;height:150px"><p class="sm">有三個邊，<br>所以是三角形</p><p class="sm"><b>正確</b></p></div>
+<div class="box mist c tight" style="left:890px;top:300px;width:268px;height:150px"><p class="sm">牠是動物，<br>所以是狗</p><p class="sm"><b>不定</b></p></div>
+<div class="box rust c tight" style="left:330px;top:460px;width:268px;height:150px"><p class="sm">有三個邊，<br>所以不是三角形</p><p class="sm"><b>相反</b></p></div>
+<div class="box mist c tight" style="left:610px;top:460px;width:268px;height:150px"><p class="sm">只有聲音聽得見，<br>所以聲音永恆</p><p class="sm"><b>不定</b></p></div>
+<div class="box rust c tight" style="left:890px;top:460px;width:268px;height:150px"><p class="sm">牠是狗，<br>所以是植物</p><p class="sm"><b>相反</b></p></div>
+<div class="box mist c tight" style="left:330px;top:620px;width:268px;height:150px"><p class="sm">牠不是狗，<br>所以是動物</p><p class="sm"><b>不定</b></p></div>
+<div class="box teal c tight" style="left:610px;top:620px;width:268px;height:150px"><p class="sm">牠是狗，<br>所以是動物</p><p class="sm"><b>正確</b></p></div>
+<div class="box mist c tight" style="left:890px;top:620px;width:268px;height:150px"><p class="sm">它是紅的，<br>所以會動</p><p class="sm"><b>不定</b></p></div>
+<p class="pin sm" style="left:330px;top:222px;width:828px;text-align:center"><b>結論不成立的東西裡，有這個理由嗎？</b></p>
+<p class="pin sm" style="left:330px;top:259px;width:268px;text-align:center">全部有</p>
+<p class="pin sm" style="left:610px;top:259px;width:268px;text-align:center">全部沒有</p>
+<p class="pin sm" style="left:890px;top:259px;width:268px;text-align:center">有的有</p>
+<div class="box white c tight" style="left:128px;top:300px;width:190px;height:150px"><p class="sm">結論成立的<br>東西裡：<br><b>全部有</b></p></div>
+<div class="box white c tight" style="left:128px;top:460px;width:190px;height:150px"><p class="sm">結論成立的<br>東西裡：<br><b>全部沒有</b></p></div>
+<div class="box white c tight" style="left:128px;top:620px;width:190px;height:150px"><p class="sm">結論成立的<br>東西裡：<br><b>有的有</b></p></div>
+<div class="box teal" style="left:1210px;top:235px;width:582px;height:175px"><h3>九格裡，只有兩格正確</h3><p>都在中間那一行：<br><b>沒有反例</b>。</p></div>
+<div class="box rust" style="left:1210px;top:425px;width:582px;height:175px"><h3>兩格剛好相反</h3><p>這個理由，證明了<br><b>相反的結論</b>。</p></div>
+<div class="box mist" style="left:1210px;top:615px;width:582px;height:155px"><h3>五格說不準</h3><p>有例子，也有反例。</p></div>
+<div class="box deepb c" style="left:128px;top:795px;width:1664px;height:95px"><p class="lg">把所有可能排成一張表，一格一格檢查。這是陳那的發明，叫<b>「九句因」</b>。</p></div>
+<p class="src">《因明正理門論》。格子裡的日常例子為本簡報所擬；陳那原來用的都是聲音、瓶子、閃電、虛空。</p>
+<aside>陳那有一個很厲害的發明。他把第二關和第三關合起來，排成一張三乘三的表。直的看，結論成立的東西裡，有沒有這個理由？全部有，全部沒有，有的有。橫的看，結論不成立的東西裡，有沒有這個理由？也是三種。三乘三，九格，所有的可能都在這裡。結果，只有兩格正確，都在中間那一行，也就是沒有反例。請看下面中間，牠是狗，所以是動物，對。右上角，牠是動物，所以是狗，不一定。右邊中間，牠是狗，所以是植物，剛好相反。一千五百年前，有人用一張表，把這件事想完了。</aside>
+</section>
+<section data-n="20" id="judge" lang="zh-Hant">
+<p class="eye">二　三句話講一個道理</p>
+<h2>輪到您當裁判</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:220px;width:1664px">
+<tr><th style="width:37%">說法</th><th style="width:18%">一　事實對嗎</th><th style="width:12%">二　有例子嗎</th><th style="width:19%">三　有反例嗎</th><th style="width:14%">判決</th></tr>
+<tr><td>「他發燒了，因為體溫三十九度。」</td><td>是，剛量過</td><td>有</td><td>沒有</td><td><b style='color:#1F6F6B'>過關</b></td></tr>
+<tr><td>「快下雨了，因為螞蟻在搬家。」</td><td>是，看見了</td><td>有</td><td>有，搬完也沒下雨</td><td><b style='color:#B0442F'>倒在第三關</b></td></tr>
+<tr><td>「他不在乎我，因為他沒回訊息。」</td><td>是，沒回</td><td>有</td><td>有，也許他正在忙</td><td><b style='color:#B0442F'>倒在第三關</b></td></tr>
+<tr><td>「她討厭我送的圍巾，因為她丟掉了。」</td><td>不是，她拿去洗了</td><td>—</td><td>—</td><td><b style='color:#B0442F'>倒在第一關</b></td></tr>
+<tr><td>「這塊石頭會帶來好運。」</td><td>沒有說理由</td><td>—</td><td>—</td><td><b style='color:#B0442F'>還沒進門</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:685px;width:812px;height:200px"><h3>倒在第三關，不代表是假的</h3><p>也許真的會下雨，也許他真的不在乎。<br>只是<b>這個理由，還不夠</b>。</p></div>
+<div class="box teal" style="left:980px;top:685px;width:812px;height:200px"><h3>所以可以這樣說</h3><p>不是「您錯了」，<br>而是<b>「您這個理由，我還沒有被說服」</b>。</p></div>
+<p class="src">例子為本簡報所擬。發燒一句是用「體溫過高」的定義來推，所以沒有反例。</p>
+<aside>現在輪到您當裁判。第一句，他發燒了，因為體溫三十九度。事實對，有例子，沒有反例，過關。第二句，快下雨了，因為螞蟻在搬家。看見了，也有例子，可是螞蟻搬完家，也有沒下雨的時候，倒在第三關。第三句，他不在乎我，因為他沒回訊息。唉，這一句害了多少人。愛您的人，也會忙。第四句，圍巾其實是拿去洗了。最後一句，連理由都沒有，還沒進門。請注意，倒在第三關，不代表結論是假的，只是這個理由還不夠。這樣說話，家裡會和平很多。</aside>
+</section>
+<section data-n="21" id="faults" lang="zh-Hant">
+<svg aria-label="三十三種過失的數量" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="1010" height="420" rx="16" fill="#E9F4F2"/><text x="160" y="325" text-anchor="start" font-size="30" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">主張的毛病</text><rect x="370" y="275" width="39" height="76" rx="6" fill="#B0442F"/><rect x="417" y="275" width="39" height="76" rx="6" fill="#B0442F"/><rect x="464" y="275" width="39" height="76" rx="6" fill="#B0442F"/><rect x="511" y="275" width="39" height="76" rx="6" fill="#B0442F"/><rect x="558" y="275" width="39" height="76" rx="6" fill="#B0442F"/><rect x="605" y="275" width="39" height="76" rx="6" fill="#B0442F"/><rect x="652" y="275" width="39" height="76" rx="6" fill="#B0442F"/><rect x="699" y="275" width="39" height="76" rx="6" fill="#B0442F"/><rect x="746" y="275" width="39" height="76" rx="6" fill="#B0442F"/><text x="829" y="327" text-anchor="middle" font-size="40" font-weight="700" fill="#B0442F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">9</text><text x="160" y="450" text-anchor="start" font-size="30" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">理由的毛病</text><rect x="370" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="417" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="464" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="511" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="558" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="605" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="652" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="699" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="746" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="793" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="840" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="887" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="934" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><rect x="981" y="400" width="39" height="76" rx="6" fill="#1F6F6B"/><text x="1064" y="452" text-anchor="middle" font-size="40" font-weight="700" fill="#1F6F6B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">14</text><text x="160" y="575" text-anchor="start" font-size="30" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">例子的毛病</text><rect x="370" y="525" width="39" height="76" rx="6" fill="#3F6596"/><rect x="417" y="525" width="39" height="76" rx="6" fill="#3F6596"/><rect x="464" y="525" width="39" height="76" rx="6" fill="#3F6596"/><rect x="511" y="525" width="39" height="76" rx="6" fill="#3F6596"/><rect x="558" y="525" width="39" height="76" rx="6" fill="#3F6596"/><rect x="605" y="525" width="39" height="76" rx="6" fill="#3F6596"/><rect x="652" y="525" width="39" height="76" rx="6" fill="#3F6596"/><rect x="699" y="525" width="39" height="76" rx="6" fill="#3F6596"/><rect x="746" y="525" width="39" height="76" rx="6" fill="#3F6596"/><rect x="793" y="525" width="39" height="76" rx="6" fill="#3F6596"/><text x="876" y="577" text-anchor="middle" font-size="40" font-weight="700" fill="#3F6596" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">10</text></svg>
+<p class="eye">三　理由是怎麼壞掉的</p>
+<h2>三十三種毛病：一張診斷表</h2>
+<div class="box white" style="left:1178px;top:235px;width:614px;height:420px"><h3>古人列出三十三種</h3><p><b>主張</b>：自己打自己、說了等於沒說<br><b>理由</b>：不是事實、說不準、<br>　　　剛好證明相反<br><b>例子</b>：舉錯了、說反了</p></div>
+<div class="box white" style="left:128px;top:690px;width:812px;height:195px"><h3>最多的是理由</h3><p>十四種，超過四成。<br>講道理會失敗，多半是<b>理由</b>出了問題。</p></div>
+<div class="box teal" style="left:980px;top:690px;width:812px;height:195px"><h3>為什麼要背這麼多毛病？</h3><p>醫生學的也多半是「病」，不是「健康」。<br>認得出毛病，才幫得了自己和別人。</p></div>
+<p class="src">《因明入正理論》：似宗九、似因十四（不成四、不定六、相違四）、似喻十，共三十三。</p>
+<aside>第三段，我們來看理由是怎麼壞掉的。因明入正理論列出了三十三種毛病。主張的毛病有九種，理由的毛病最多，有十四種，例子的毛病有十種。您可能會問，為什麼要背這麼多毛病？想一想醫學院。醫生念了那麼多年書，念的多半是病，不是健康。因為認得出毛病，才幫得了人。不過請放心，今天不用背三十三種。我們只看最精彩的幾種，每一種，您都會在自己的生活裡見過。</aside>
+</section>
+<section data-n="22" id="claim" lang="zh-Hant">
+<p class="eye">三　理由是怎麼壞掉的</p>
+<h2>主張的毛病：一開口就輸了</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:220px;width:1664px">
+<tr><th style="width:22%">毛病</th><th style="width:42%">例子</th><th style="width:36%">哪裡不對</th></tr>
+<tr><td>自己打自己</td><td>「我的母親，是不能生育的女人。」</td><td>一說出口，自己就推翻了自己</td></tr>
+<tr><td>自己打自己（進階）</td><td>「所有的話，都是假的。」</td><td>那麼，這一句是真的還是假的？</td></tr>
+<tr><td>違背眼前的事實</td><td>「聲音，是聽不到的。」</td><td>誰都聽得到，不用再辯</td></tr>
+<tr><td>說了等於沒說</td><td>「聲音，是聽得到的。」</td><td>大家本來就同意，說它做什麼？</td></tr>
+<tr><td>拆自己的台</td><td>某派主張聲音會消失，<br>他的弟子卻說聲音永恆</td><td>先回去跟自己人商量好</td></tr>
+</table>
+<div class="box white" style="left:128px;top:690px;width:1070px;height:195px"><h3>「所有的話都是假的」</h3><p>一千五百年前，陳那就認真討論過這一句：<br>如果它是真的，它就是假的。古希臘人也被類似的句子難倒過。</p></div>
+<div class="box teal" style="left:1238px;top:690px;width:554px;height:195px"><h3>提醒</h3><p>還沒談理由，<br><b>主張本身</b>就可能先壞掉了。</p></div>
+<p class="src">《因明入正理論》「似宗」。「一切言皆是妄」見窺基《疏》引《理門論》。用語改為白話。</p>
+<aside>有些話，還沒有講理由，一開口就輸了。我的母親，是不能生育的女人。您聽聽看，自己把自己推翻了。進階一點的，所有的話，都是假的。那請問，這一句是真的還是假的？如果是真的，它就是假的。這一句陳那認真討論過，古希臘人也有類似的難題。還有一種很有趣，叫說了等於沒說。聲音，是聽得到的。誰不知道呢？開會的時候，您一定聽過很多這種話。最後一種，拆自己的台，先回去跟自己人商量好再來吧。</aside>
+</section>
+<section data-n="23" id="moon" lang="zh-Hant">
+<svg aria-label="月亮上的兔子" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="600" height="440" rx="16" fill="#12383A"/><circle cx="428" cy="440" r="140" fill="#F4DFA0" opacity="1"/><g transform="translate(428 440) scale(0.93)" fill="#C9A24E"><ellipse cx="10" cy="40" rx="58" ry="44"/><circle cx="-44" cy="-6" r="32"/><ellipse cx="-58" cy="-62" rx="11" ry="38" transform="rotate(-12 -58 -62)"/><ellipse cx="-30" cy="-64" rx="11" ry="38" transform="rotate(10 -30 -64)"/><circle cx="68" cy="34" r="16"/></g><circle cx="180" cy="290" r="4" fill="#CFE5E1" opacity="1"/><circle cx="250" cy="600" r="5" fill="#CFE5E1" opacity="1"/><circle cx="660" cy="300" r="5" fill="#CFE5E1" opacity="1"/><circle cx="620" cy="620" r="4" fill="#CFE5E1" opacity="1"/><circle cx="200" cy="460" r="3" fill="#CFE5E1" opacity="1"/><circle cx="690" cy="500" r="4" fill="#CFE5E1" opacity="1"/></svg>
+<p class="eye">三　理由是怎麼壞掉的</p>
+<h2>月亮上的兔子：說對了，還是輸</h2>
+<div class="box white" style="left:768px;top:235px;width:1024px;height:205px"><h3>「月亮上沒有兔子。」</h3><p>古印度人和古代中國人一樣，都相信月亮上有兔子。<br>有人偏偏說沒有。因明判他：<b>失敗，違背大家的常識</b>。</p></div>
+<div class="box rust" style="left:768px;top:470px;width:1024px;height:205px"><h3>等一下，他不是說對了嗎？</h3><p>今天我們知道，月亮上真的沒有兔子。<br>難道因明是在<b>壓制說真話的人</b>？</p></div>
+<div class="box white" style="left:128px;top:710px;width:812px;height:175px"><h3>因明管的是：能不能說服</h3><p>大家都不承認，他又沒有大家承認的理由，<br>這場對話就<b>走不下去</b>。這不等於他說錯。</p></div>
+<div class="box teal" style="left:980px;top:710px;width:812px;height:175px"><h3>那怎麼說真話？加一個標籤</h3><p>「若有簡別，便無過失。」<br>先說清楚：<b>「從更深的道理來看……」</b></p></div>
+<p class="src">《因明入正理論》：「如說懷兔非月有故。」引文見窺基《疏》卷二。簡別：先加上說明、限定。</p>
+<aside>這一頁，請您慢慢看。因明書裡有一個例子。古印度人和我們一樣，都相信月亮上有兔子。有一個人偏偏說，沒有。因明判他失敗，理由是違背大家的常識。可是等一下，今天我們知道，他說對了。難道因明在壓制說真話的人嗎？這裡要分清楚。因明管的是，能不能說服，不等於對錯。大家都不承認，他又拿不出大家承認的理由，這場對話就走不下去。那真話怎麼說？窺基說，可以加一個標籤，先說清楚，從更深的道理來看。這個標籤，玄奘後來真的用上了。</aside>
+</section>
+<section data-n="24" id="shaky" lang="zh-Hant">
+<p class="eye">三　理由是怎麼壞掉的</p>
+<h2>理由的毛病一：地基不穩</h2>
+<div class="box deepb c" style="left:128px;top:235px;width:386px;height:96px"><p><b class='lg'>兩邊都不承認</b></p></div>
+<div class="box white c" style="left:128px;top:350px;width:386px;height:250px"><p>「聲音會消失，<br>因為眼睛看得見。」</p><p><b class='acc'>誰看過聲音？</b></p></div>
+<div class="box teal c" style="left:554px;top:235px;width:386px;height:96px"><p><b class='lg'>只有一邊承認</b></p></div>
+<div class="box white c" style="left:554px;top:350px;width:386px;height:250px"><p>「你該聽我的，<br>因為我比較懂。」</p><p><b class='acc'>對方不覺得您比較懂</b></p></div>
+<div class="box rust c" style="left:980px;top:235px;width:386px;height:96px"><p><b class='lg'>還沒有弄清楚</b></p></div>
+<div class="box white c" style="left:980px;top:350px;width:386px;height:250px"><p>「山上有火，<br>因為有煙。」（是霧）</p><p><b class='acc'>還不確定，先別說</b></p></div>
+<div class="box ochre c" style="left:1406px;top:235px;width:386px;height:96px"><p><b class='lg'>東西根本不在</b></p></div>
+<div class="box white c" style="left:1406px;top:350px;width:386px;height:250px"><p>「我們家的規矩<br>就是這樣。」</p><p><b class='acc'>真的有這條規矩嗎？</b></p></div>
+<div class="box white" style="left:128px;top:635px;width:1070px;height:250px"><h3>這四種，都倒在第一關</h3><p>共同的問題是：理由<b>沒有站在雙方都承認的地上</b>。</p><p>第二種最常見。「因為書上說的」「因為專家說的」「因為我是你爸」。這些話，只對已經相信的人有用。</p></div>
+<div class="box teal" style="left:1238px;top:635px;width:554px;height:250px"><h3>解藥</h3><p>把理由再往下挖一層：<br><b>「好，那我換一個<br>你也同意的理由。」</b></p></div>
+<p class="src">四種依序是：兩俱不成、隨一不成、猶豫不成、所依不成。第一例出自原典，二、四兩例為本簡報所擬。</p>
+<aside>理由的毛病，第一大類叫不成，意思是地基不穩。第一種，兩邊都不承認。聲音會消失，因為眼睛看得見。誰看過聲音？第二種，只有一邊承認。你該聽我的，因為我比較懂。對方不覺得您比較懂。第三種，還沒弄清楚，就是那座山上的霧。第四種，那個東西根本不存在。四種裡面，第二種最常見。因為書上說的，因為專家說的，因為我是你爸。這些話，只對已經相信的人有用。解藥是，再往下挖一層，換一個對方也同意的理由。</aside>
+</section>
+<section data-n="25" id="wide" lang="zh-Hant">
+<svg aria-label="三張不同的網" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="528" height="270" rx="16" fill="#E9F4F2"/><rect x="696" y="235" width="528" height="270" rx="16" fill="#E9F4F2"/><rect x="1264" y="235" width="528" height="270" rx="16" fill="#E9F4F2"/><circle cx="392" cy="345" r="96" fill="#B0442F" opacity=".18"/><circle cx="392" cy="345" r="96" fill="none" stroke="#B0442F" stroke-width="5"/><circle cx="360" cy="330" r="17" fill="#1F6F6B" opacity="1"/><circle cx="415" cy="310" r="17" fill="#1F6F6B" opacity="1"/><circle cx="392" cy="380" r="17" fill="#1F6F6B" opacity="1"/><circle cx="258" cy="300" r="17" fill="#B3C6C3" opacity="1"/><circle cx="238" cy="390" r="17" fill="#B3C6C3" opacity="1"/><circle cx="545" cy="330" r="17" fill="#B3C6C3" opacity="1"/><circle cx="530" cy="410" r="17" fill="#B3C6C3" opacity="1"/><ellipse cx="392" cy="350" rx="215" ry="102" fill="none" stroke="#1F2E2E" stroke-width="5" stroke-dasharray="14 10"/><circle cx="960" cy="345" r="96" fill="#B0442F" opacity=".18"/><circle cx="960" cy="345" r="96" fill="none" stroke="#B0442F" stroke-width="5"/><circle cx="930" cy="320" r="17" fill="#1F6F6B" opacity="1"/><circle cx="985" cy="350" r="17" fill="#1F6F6B" opacity="1"/><circle cx="950" cy="390" r="17" fill="#1F6F6B" opacity="1"/><circle cx="1130" cy="345" r="17" fill="#E9B84A" opacity="1"/><circle cx="1130" cy="345" r="34" fill="none" stroke="#1F2E2E" stroke-width="5" stroke-dasharray="12 9"/><circle cx="1510" cy="345" r="96" fill="#B0442F" opacity=".18"/><circle cx="1510" cy="345" r="96" fill="none" stroke="#B0442F" stroke-width="5"/><circle cx="1470" cy="320" r="17" fill="#1F6F6B" opacity="1"/><circle cx="1540" cy="330" r="17" fill="#1F6F6B" opacity="1"/><circle cx="1500" cy="390" r="17" fill="#1F6F6B" opacity="1"/><circle cx="1660" cy="330" r="17" fill="#B3C6C3" opacity="1"/><circle cx="1640" cy="400" r="17" fill="#B3C6C3" opacity="1"/><ellipse cx="1588" cy="345" rx="106" ry="62" fill="none" stroke="#1F2E2E" stroke-width="5" stroke-dasharray="14 10"/><text x="392" y="485" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">紅圈：結論成立　虛線：有這個理由</text><text x="960" y="485" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">紅圈：結論成立　虛線：有這個理由</text><text x="1528" y="485" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">紅圈：結論成立　虛線：有這個理由</text></svg>
+<p class="eye">三　理由是怎麼壞掉的</p>
+<h2>理由的毛病二：網太大、太小、歪了</h2>
+<div class="box white c" style="left:128px;top:520px;width:528px;height:185px"><h3>網太大</h3><p>「他是壞人，因為他是人。」<br>好人、壞人都被網進來了</p></div>
+<div class="box white c" style="left:696px;top:520px;width:528px;height:185px"><h3>網太小</h3><p>「聲音永恆，因為只有它聽得見。」<br>網裡只有自己，沒有別人可以比</p></div>
+<div class="box white c" style="left:1264px;top:520px;width:528px;height:185px"><h3>網歪了</h3><p>「他很誠懇，因為他說話很慢。」<br>網到一些對的，也網到一些錯的</p></div>
+<div class="box teal" style="left:128px;top:735px;width:1664px;height:150px"><h3>理由像一張網</h3><p>好的網，網到的<b>全部</b>都是您要的，一個別的都沒有。網歪了，叫「不定」：不是錯，是<b>說不準</b>。</p></div>
+<p class="src">《因明入正理論》「不定」六種，這裡合成三類。中間一例出自原典，其餘為本簡報所擬。</p>
+<aside>第二大類，叫不定，意思是說不準。可以把理由想成一張網。第一種，網太大。他是壞人，因為他是人。好人壞人通通網進來了。第二種，網太小。聲音是永恆的，因為只有聲音聽得見。網裡只有它自己，沒有別的東西可以比較，也就什麼都證明不了。第三種，網歪了。他很誠懇，因為他說話很慢。說話慢的人，有的真的很誠懇，有的只是在想怎麼騙您。好的網，網到的全部都是您要的，一個別的都沒有。</aside>
+</section>
+<section data-n="26" id="bed" lang="zh-Hant">
+<svg aria-label="一張床" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="620" height="440" rx="16" fill="#E9F4F2"/><g transform="translate(438 470) scale(1.25)"><rect x="-190" y="-110" width="26" height="150" rx="6" fill="#8A6B4F"/><rect x="164" y="-60" width="26" height="100" rx="6" fill="#8A6B4F"/><rect x="-176" y="-34" width="350" height="34" rx="6" fill="#A9835F"/><rect x="-164" y="-66" width="328" height="34" rx="14" fill="#CFE5E1"/><rect x="-156" y="-92" width="82" height="32" rx="14" fill="#FFFFFF" stroke="#B3C6C3" stroke-width="3"/></g><text x="438" y="620" text-anchor="middle" font-size="30" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">床，是給誰睡的？</text></svg>
+<p class="eye">三　理由是怎麼壞掉的</p>
+<h2>理由的毛病三：替對方作證</h2>
+<div class="box white" style="left:788px;top:235px;width:1004px;height:210px"><h3>數論派的主張</h3><p>「眼睛、耳朵這些器官，一定是為了別人而存在。<br>因為它們是<b>零件拼成的</b>，就像床。」<br>他心裡想的「別人」，是一個<b>不會變的靈魂</b>。</p></div>
+<div class="box rust" style="left:788px;top:465px;width:1004px;height:210px"><h3>佛教徒反問：床是給誰睡的？</h3><p>給身體睡的。身體是什麼？<b>也是零件拼成的。</b><br>所以您的例子證明的是：<br>器官的主人，也是拼成的，不是靈魂。</p></div>
+<div class="box white" style="left:128px;top:710px;width:812px;height:175px"><h3>理由沒有錯，例子也沒有錯</h3><p>可是它們支持的，是<b>對方的結論</b>。<br>這叫「相違」：剛好相反。</p></div>
+<div class="box teal" style="left:980px;top:710px;width:812px;height:175px"><h3>生活裡的例子</h3><p>「我這麼愛你，所以才天天查你的手機。」<br>查手機證明的，是愛，還是<b>不信任</b>？</p></div>
+<p class="src">《因明入正理論》：「如說眼等必為他用，積聚性故，如臥具等。」對話為白話改寫。</p>
+<aside>第三大類最精彩，叫相違，您的理由，剛好替對方作證。印度有一派叫數論派。他們說，眼睛耳朵這些器官，一定是為了別人而存在，因為它們是零件拼成的，就像床。床不是為了床自己，是給人睡的，對不對？他心裡想的那個人，是一個不會變的靈魂。佛教徒就問，床是給誰睡的？給身體睡的。身體是什麼？也是零件拼成的呀。所以您的例子證明，器官的主人，也是拼成的，不是靈魂。理由沒錯，例子也沒錯，可是它們支持的，是對方。</aside>
+</section>
+<section data-n="27" id="flip" lang="zh-Hant">
+<svg aria-label="兩個圓圈的包含關係" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="812" height="290" rx="16" fill="#E9F4F2"/><rect x="980" y="235" width="812" height="290" rx="16" fill="#E9F4F2"/><circle cx="330" cy="380" r="122" fill="#1F6F6B" opacity=".2"/><circle cx="330" cy="380" r="122" fill="none" stroke="#1F6F6B" stroke-width="5"/><text x="330" y="300" text-anchor="middle" font-size="28" font-weight="700" fill="#1F6F6B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">動物</text><circle cx="330" cy="410" r="70" fill="#1F6F6B" opacity="1"/><g transform="translate(322 428) scale(0.6)" fill="#F4DFA0"><rect x="-60" y="-50" width="110" height="46" rx="20"/><rect x="-54" y="-20" width="14" height="44" rx="6"/><rect x="-28" y="-20" width="14" height="44" rx="6"/><rect x="10" y="-20" width="14" height="44" rx="6"/><rect x="34" y="-20" width="14" height="44" rx="6"/><circle cx="62" cy="-66" r="28"/><rect x="70" y="-70" width="40" height="22" rx="10"/><path d="M44 -86 q-20 10 -12 44 q18 -4 22 -30 Z" fill="#6B4630"/><path d="M-58 -40 q-34 -10 -30 -44" stroke="#F4DFA0" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="70" cy="-74" r="4" fill="#1F2E2E"/><circle cx="108" cy="-62" r="6" fill="#1F2E2E"/></g><text x="700" y="370" text-anchor="middle" font-size="34" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">凡是狗，都是動物</text><text x="700" y="425" text-anchor="middle" font-size="44" font-weight="700" fill="#1F6F6B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">對</text><circle cx="1182" cy="380" r="122" fill="#B0442F" opacity=".16"/><circle cx="1182" cy="380" r="122" fill="none" stroke="#B0442F" stroke-width="5"/><text x="1182" y="300" text-anchor="middle" font-size="28" font-weight="700" fill="#B0442F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">狗</text><circle cx="1182" cy="410" r="70" fill="#B0442F" opacity="1"/><text x="1182" y="420" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">動物</text><text x="1552" y="370" text-anchor="middle" font-size="34" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">凡是動物，都是狗</text><text x="1552" y="425" text-anchor="middle" font-size="44" font-weight="700" fill="#B0442F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">錯</text></svg>
+<p class="eye">三　理由是怎麼壞掉的</p>
+<h2>例子的毛病：說反了</h2>
+<div class="box deepb" style="left:128px;top:550px;width:812px;height:140px"><p class="q">「諸所作者，皆是無常。」</p><p class="sm">凡是造出來的，都會消失。○</p></div>
+<div class="box rust" style="left:980px;top:550px;width:812px;height:140px"><p class="q">「諸無常者，皆是所作。」</p><p class="sm">凡是會消失的，都是造出來的。✕</p></div>
+<div class="box white" style="left:128px;top:715px;width:812px;height:170px"><h3>這個毛病叫「倒合」</h3><p>兩樣東西的關係沒有錯，<br>只是<b>說反了</b>。說反了，就不是同一句話。</p></div>
+<div class="box teal" style="left:980px;top:715px;width:812px;height:170px"><h3>它每天都在騙我們</h3><p>「成功的人都很早起。」　<br>所以早起就會成功？<b>說反了。</b></p></div>
+<p class="src">引文見《因明入正理論》「似同法喻」。狗與動物、早起的例子為本簡報所擬。</p>
+<aside>例子也會出毛病，最常見的一種，叫倒合，就是說反了。凡是狗，都是動物，對。凡是動物，都是狗，錯。這很簡單，三歲小孩都知道。可是換一句話，大人就上當了。有人告訴您，成功的人都很早起。您聽了就想，那我明天開始早起，就會成功。您看，說反了。也許成功的人真的都早起，可是早起的人，也有很多在趕公車。兩樣東西的關係沒有錯，可是一說反，就不是同一句話了。這個毛病，一千多年前就列在表裡了。</aside>
+</section>
+<section data-n="28" id="tie" lang="zh-Hant">
+<svg aria-label="兩個論證像天平兩端一樣重" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="1664" height="270" rx="16" fill="#E9F4F2"/><path d="M960 262 V470" stroke="#8A6B4F" stroke-width="14"/><path d="M560 300 H1360" stroke="#8A6B4F" stroke-width="12" stroke-linecap="round"/><path d="M880 478 H1040" stroke="#8A6B4F" stroke-width="18" stroke-linecap="round"/><rect x="330" y="350" width="460" height="110" rx="10" fill="#1F6F6B"/><text x="560.0" y="399.0" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">聲音會消失</text><text x="560.0" y="439.2" text-anchor="middle" font-size="29" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">因為是造出來的，像瓶子</text><rect x="1130" y="350" width="460" height="110" rx="10" fill="#B0442F"/><text x="1360.0" y="399.0" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">聲音是永恆的</text><text x="1360.0" y="439.2" text-anchor="middle" font-size="29" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">因為聽得見，像「聲音這一類」</text><path d="M560 300 V350 M1360 300 V350" stroke="#8A6B4F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">三　理由是怎麼壞掉的</p>
+<h2>兩個好理由，打成平手</h2>
+<div class="box white" style="left:128px;top:535px;width:812px;height:160px"><h3>兩邊各自看，都過關</h3><p>可是結論剛好相反。因明稱它<b>「相違決定」</b>：<br>兩個決定的理由，打成平手。</p></div>
+<div class="box deepb" style="left:980px;top:535px;width:812px;height:160px"><p class="q">「此二皆是猶豫因故，俱名不定。」</p><p class="sm">《因明入正理論》</p></div>
+<div class="box white" style="left:128px;top:720px;width:812px;height:170px"><h3>陳那：平手，就先不判</h3><p>兩邊都有道理的時候，誠實的答案是：<br><b>「目前還不能決定。」</b></p></div>
+<div class="box teal" style="left:980px;top:720px;width:812px;height:170px"><h3>法稱：真的會有平手嗎？</h3><p>如果理由都是<b>根據事實</b>，就不會打架。<br>打架，表示有一邊的根據只是聽來的。</p></div>
+<p class="src">「聲音這一類」原文為「聲性」：有些學派認為類別是真實而永恆的。法稱的立場為大意。</p>
+<aside>有一種情況最讓人頭痛。甲說，聲音會消失，因為是造出來的，像瓶子。乙說，聲音是永恆的，因為聽得見，就像聲音這一個類別，類別不會變。各自看，都過了三關，可是結論剛好相反。因明叫它相違決定。陳那說，平手，就先不判，誠實的答案是，目前還不能決定。後來的法稱不同意。他說，如果理由都是根據事實，就不會打架。打架，表示有一邊的根據，只是從自己的經書聽來的。您比較同意哪一位？這個問題，到今天還是好問題。</aside>
+</section>
+<section data-n="29" id="sources" lang="zh-Hant">
+<p class="eye">四　怎樣才算「知道」</p>
+<h2>我們到底有幾種方法，可以知道一件事？</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:24%">當時各派提出的方法</th><th style="width:38%">意思</th><th style="width:38%">陳那怎麼處理</th></tr>
+<tr><td>現量</td><td>親眼看見、親耳聽見</td><td><b>保留</b></td></tr>
+<tr><td>比量</td><td>由理由推想</td><td><b>保留</b></td></tr>
+<tr><td>聖教量</td><td>可信的人說的、聖典說的</td><td>併入推想：要先判斷這個人可不可信</td></tr>
+<tr><td>譬喻量</td><td>「如不識野牛，言似家牛。」</td><td>併入</td></tr>
+<tr><td>義准量、無體量</td><td>由甲推到乙；沒看見，所以知道不在</td><td>併入</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:608px;width:812px;height:176px"><p class="q">「唯有現量及與比量。」</p><p class="sm">《因明正理門論》</p></div>
+<div class="box white" style="left:980px;top:608px;width:812px;height:176px"><h3>為什麼只要兩種？</h3><p>因為能認識的對象，也只有兩種：<br><b>眼前這一個</b>，和<b>心裡這一類</b>。</p></div>
+<div class="box rust c" style="left:128px;top:804px;width:1664px;height:84px"><p class="lg">連「經典說的」，都不能自動過關。這在一千五百年前，是很大膽的話。</p></div>
+<p class="src">各種量的名目見窺基《因明入正理論疏》卷一。「量」是認識的方法，像用尺量東西。對聖典的地位，學者有更細的討論。</p>
+<aside>第四段，往深處走。我們到底有幾種方法，可以知道一件事？當時各派說法很多，有人說三種，有人說六種。親眼看見，由理由推想，可信的人告訴我，打比方，等等。陳那說，其實只有兩種，現量和比量。直接看見，和推想。那別人告訴我的呢？那也是推想，因為您要先判斷，這個人可不可信。請注意，這句話連佛經都包括在內。經典說的，也不能自動過關，要拿來檢查。一個出家人，在一千五百年前說這句話，是很大膽的。</aside>
+</section>
+<section data-n="30" id="see" lang="zh-Hant">
+<svg aria-label="從一片白色到誰動了我的杯子" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="see-1F2E2E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2E2E" stroke="none"/></marker></defs><path d="M518 547 L542 547" fill="none" stroke="#1F2E2E" stroke-width="5" marker-end="url(#see-1F2E2E)"/><path d="M944 547 L968 547" fill="none" stroke="#1F2E2E" stroke-width="5" marker-end="url(#see-1F2E2E)"/><path d="M1370 547 L1394 547" fill="none" stroke="#1F2E2E" stroke-width="5" marker-end="url(#see-1F2E2E)"/><rect x="128" y="235" width="386" height="190" rx="16" fill="#E9F4F2"/><rect x="554" y="235" width="386" height="190" rx="16" fill="#E9F4F2"/><rect x="980" y="235" width="386" height="190" rx="16" fill="#E9F4F2"/><rect x="1406" y="235" width="386" height="190" rx="16" fill="#E9F4F2"/><path d="M270 285 Q321 262 372 285 L362 376 Q321 398 280 376 Z" fill="#D9E6E3" stroke="#B3C6C3" stroke-width="3"/><g transform="translate(747 330) scale(1.0)"><path d="M-50 -60 H50 L40 50 Q38 60 26 60 H-26 Q-38 60 -40 50 Z" fill="#74898A"/><path d="M48 -36 q46 0 38 40 q-8 26 -44 22" stroke="#74898A" stroke-width="13" fill="none"/></g><g transform="translate(1173 330) scale(1.0)"><path d="M-50 -60 H50 L40 50 Q38 60 26 60 H-26 Q-38 60 -40 50 Z" fill="#1F6F6B"/><path d="M48 -36 q46 0 38 40 q-8 26 -44 22" stroke="#1F6F6B" stroke-width="13" fill="none"/></g><text x="1173" y="342" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我</text><g transform="translate(1560 330) scale(0.9)"><path d="M-50 -60 H50 L40 50 Q38 60 26 60 H-26 Q-38 60 -40 50 Z" fill="#B0442F"/><path d="M48 -36 q46 0 38 40 q-8 26 -44 22" stroke="#B0442F" stroke-width="13" fill="none"/></g><text x="1665" y="350" text-anchor="middle" font-size="70" font-weight="700" fill="#B0442F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">！</text></svg>
+<p class="eye">四　怎樣才算「知道」</p>
+<h2>「我親眼看見的」，是真的嗎？</h2>
+<div class="box teal c" style="left:128px;top:440px;width:386px;height:215px"><h3>第一瞬間</h3><p>一片白色，<br>一個弧形</p></div>
+<div class="box mist c" style="left:554px;top:440px;width:386px;height:215px"><h3>馬上</h3><p>「這是杯子」</p></div>
+<div class="box mist c" style="left:980px;top:440px;width:386px;height:215px"><h3>接著</h3><p>「這是<b>我的</b>杯子」</p></div>
+<div class="box rust c" style="left:1406px;top:440px;width:386px;height:215px"><h3>最後</h3><p>「誰動了<br>我的杯子？」</p></div>
+<div class="box deepb" style="left:128px;top:690px;width:1070px;height:195px"><p class="q">「若有正智，於色等義，離名、種等所有分別……故名現量。」</p><p class="sm">《因明入正理論》。沒有加上名字、種類的，才叫直接看見。</p></div>
+<div class="box white" style="left:1238px;top:690px;width:554px;height:195px"><h3>那「我看見杯子」呢？</h3><p>這叫<b>「似現量」</b>：以為是看見，<br>其實已經加工過了。</p></div>
+<p class="src">四格的例子為本簡報所擬。《入正理論》把看見「瓶、衣」列為似現量；陳那把正確的直接經驗分成更細的種類。</p>
+<aside>我親眼看見的，這句話最有力。可是陳那問，您看見了什麼？第一瞬間，您看見一片白色，一個弧形。馬上，心裡說，這是杯子。接著，這是我的杯子。最後，誰動了我的杯子？火氣就來了。這四步，不到一秒鐘。陳那說，只有第一步，叫做現量，直接看見。從杯子這兩個字開始，心就已經加工了。所以連我看見杯子，都只是以為看見。這不是玩文字遊戲。下次生氣的時候，可以倒帶看看，哪裡是我看見的，哪裡是我加上去的。</aside>
+</section>
+<section data-n="31" id="cow" lang="zh-Hant">
+<svg aria-label="排除不是牛的東西" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="700" height="440" rx="16" fill="#E9F4F2"/><circle cx="478" cy="455" r="118" fill="none" stroke="#1F6F6B" stroke-width="8"/><text x="478" y="440" text-anchor="middle" font-size="70" font-weight="700" fill="#1F6F6B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">牛</text><text x="478" y="510" text-anchor="middle" font-size="44" font-weight="700" fill="#1F6F6B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">？</text><rect x="160" y="270" width="120" height="58" rx="10" fill="#B3C6C3"/><text x="220.0" y="309.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是馬</text><rect x="330" y="255" width="120" height="58" rx="10" fill="#B3C6C3"/><text x="390.0" y="294.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是狗</text><rect x="520" y="255" width="120" height="58" rx="10" fill="#B3C6C3"/><text x="580.0" y="294.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是樹</text><rect x="690" y="300" width="120" height="58" rx="10" fill="#B3C6C3"/><text x="750.0" y="339.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是山</text><rect x="150" y="420" width="120" height="58" rx="10" fill="#B3C6C3"/><text x="210.0" y="459.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是石頭</text><rect x="680" y="460" width="120" height="58" rx="10" fill="#B3C6C3"/><text x="740.0" y="499.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是雲</text><rect x="190" y="585" width="120" height="58" rx="10" fill="#B3C6C3"/><text x="250.0" y="624.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是人</text><rect x="420" y="600" width="120" height="58" rx="10" fill="#B3C6C3"/><text x="480.0" y="639.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是車</text><rect x="640" y="580" width="120" height="58" rx="10" fill="#B3C6C3"/><text x="700.0" y="619.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是羊</text></svg>
+<p class="eye">四　怎樣才算「知道」</p>
+<h2>「牛」這個字，指的是哪一頭牛？</h2>
+<div class="box white" style="left:868px;top:235px;width:924px;height:205px"><h3>「牛」這個字，指的是什麼？</h3><p>每一頭牛都不一樣：黑的、黃的、大的、小的。<br>世界上<b>沒有一頭叫做「牛」的牛</b>。</p></div>
+<div class="box teal" style="left:868px;top:470px;width:924px;height:205px"><h3>陳那：字，是用「排除」工作的</h3><p>說「牛」，不是抓住一個神秘的「牛的本質」，<br>而是<b>把不是牛的，通通排除掉</b>。</p></div>
+<div class="box white" style="left:128px;top:710px;width:812px;height:175px"><h3>想想紅綠燈</h3><p>紅燈的意思，是從「不是綠、不是黃」來的。<br>近代語言學，也有類似的想法。</p></div>
+<div class="box ochre" style="left:980px;top:710px;width:812px;height:175px"><h3>為什麼這很重要？</h3><p>說別人「自私」，您不是看見了一個本質，<br>只是<b>把他畫進一個圈子</b>。圈子可以重畫。</p></div>
+<p class="src">這個理論叫「遮詮」或「他者排除」（apoha），出自陳那《集量論》，後來的學者爭論它會不會繞圈子。</p>
+<aside>推想要用到語言，那麼語言是怎麼工作的？請問，牛這個字，指的是哪一頭牛？每一頭牛都不一樣，世界上沒有一頭叫做牛的牛。有人說，牛有一個共同的本質。陳那說不需要。他說，字，是用排除工作的。說牛，就是把不是牛的，通通排除掉。像紅綠燈，紅燈的意思，是從不是綠、不是黃來的。為什麼這很重要？您說一個人自私，您不是看見了一個本質，只是把他畫進一個圈子。圈子是人畫的，就可以重新畫。</aside>
+</section>
+<section data-n="32" id="bond" lang="zh-Hant">
+<svg aria-label="煙來自火；松樹是樹；桌上沒有杯子" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="bond-B0442F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B0442F" stroke="none"/></marker></defs><rect x="128" y="235" width="528" height="230" rx="16" fill="#E9F4F2"/><rect x="696" y="235" width="528" height="230" rx="16" fill="#E9F4F2"/><rect x="1264" y="235" width="528" height="230" rx="16" fill="#E9F4F2"/><g transform="translate(250 370) scale(0.62)"><path d="M0 -150 C70 -70 85 -10 55 40 C35 80 -35 80 -55 40 C-85 -10 -40 -40 0 -150 Z" fill="#B0442F"/><path d="M0 -60 C35 -20 40 15 22 42 C10 60 -14 60 -24 42 C-40 10 -20 -10 0 -60 Z" fill="#E9B84A"/></g><g transform="translate(500 430) scale(0.85)" fill="#9AA9A8"><circle cx="0" cy="-12" r="16"/><circle cx="16" cy="-44" r="23"/><circle cx="-6" cy="-84" r="29"/><circle cx="24" cy="-126" r="35"/><circle cx="-14" cy="-160" r="30"/></g><path d="M320 385 H420" fill="none" stroke="#B0442F" stroke-width="7" marker-end="url(#bond-B0442F)"/><g transform="translate(960 450) scale(0.82)"><path d="M-12 0 L-8 -120 H8 L12 0 Z" fill="#8A6B4F"/><circle cx="-46" cy="-140" r="52" fill="#2F6B4A"/><circle cx="46" cy="-140" r="52" fill="#2F6B4A"/><circle cx="0" cy="-184" r="60" fill="#2F6B4A"/></g><text x="1100" y="340" text-anchor="middle" font-size="30" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">松樹</text><text x="1100" y="385" text-anchor="middle" font-size="30" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">也是樹</text><path d="M1330 420 H1700" stroke="#8A6B4F" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1370 420 V452 M1660 420 V452" stroke="#8A6B4F" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1470 345 h90 l-9 66 h-72 Z" fill="none" stroke="#1F2E2E" stroke-width="4" stroke-dasharray="11 8"/></svg>
+<p class="eye">四　怎樣才算「知道」</p>
+<h2>怎麼知道不會有反例？找那條繩子</h2>
+<div class="box white c" style="left:128px;top:480px;width:528px;height:215px"><h3>一、它是從那裡來的</h3><p>煙<b>只能</b>從火來。<br>沒有火，煙根本生不出來</p></div>
+<div class="box white c" style="left:696px;top:480px;width:528px;height:215px"><h3>二、它本來就是那個</h3><p>松樹本來就是樹。<br>不是樹，就不可能是松樹</p></div>
+<div class="box white c" style="left:1264px;top:480px;width:528px;height:215px"><h3>三、有的話，一定看得到</h3><p>桌上沒有杯子。<br>光線夠、眼睛好，有就會看見</p></div>
+<div class="box teal" style="left:128px;top:720px;width:812px;height:170px"><h3>法稱的回答</h3><p>不必走遍全世界。<b>找出綁住兩件事的那條繩子</b>，<br>就知道不會有反例。</p></div>
+<div class="box white" style="left:980px;top:720px;width:812px;height:170px"><h3>沒有繩子的，叫碰巧</h3><p>「我每次洗車就下雨。」<br>見過十次也沒有用，因為中間沒有繩子。</p></div>
+<p class="src">三種理由：果因、自性因、不可得因，前兩種是「繩子」。法稱年代有不同看法，多說是七世紀。</p>
+<aside>還記得第三關的難題嗎？我們不可能走遍全世界，怎麼知道真的沒有反例？陳那之後，有一位學者叫法稱，他說，不必走遍全世界，去找綁住兩件事的那條繩子。繩子有兩種。第一種，它是從那裡來的，煙只能從火來。第二種，它本來就是那個，松樹本來就是樹。另外還有一種，用來證明沒有。桌上沒有杯子，因為如果有，我一定看得到。沒有繩子的，叫碰巧。我每次洗車就下雨，見過十次也沒有用。這跟現代科學說的，相關不等於因果，是不是很像？</aside>
+</section>
+<section data-n="33" id="path" lang="zh-Hant">
+<svg aria-label="看錯、受苦、推想、親見" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="path-1F2E2E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2E2E" stroke="none"/></marker></defs><path d="M518 352 L542 352" fill="none" stroke="#1F2E2E" stroke-width="5" marker-end="url(#path-1F2E2E)"/><path d="M944 352 L968 352" fill="none" stroke="#1F2E2E" stroke-width="5" marker-end="url(#path-1F2E2E)"/><path d="M1370 352 L1394 352" fill="none" stroke="#1F2E2E" stroke-width="5" marker-end="url(#path-1F2E2E)"/></svg>
+<p class="eye">四　怎樣才算「知道」</p>
+<h2>講道理，跟修行有什麼關係？</h2>
+<div class="box rust c" style="left:128px;top:235px;width:386px;height:235px"><h3>一</h3><p class="sm b">看錯</p><p>把會變的，<br>看成永遠不變</p></div>
+<div class="box mist c" style="left:554px;top:235px;width:386px;height:235px"><h3>二</h3><p class="sm b">受苦</p><p>東西一變，<br>就傷心、生氣</p></div>
+<div class="box teal c" style="left:980px;top:235px;width:386px;height:235px"><h3>三</h3><p class="sm b">推想</p><p>用理由想清楚：<br>原來會變</p></div>
+<div class="box deepb c" style="left:1406px;top:235px;width:386px;height:235px"><h3>四</h3><p class="sm b">親見</p><p>修習到最後，<br>直接看見</p></div>
+<div class="box white" style="left:128px;top:505px;width:812px;height:170px"><h3>推想，是地圖；親見，是走到</h3><p>地圖不是目的地。<br>但是沒有地圖，<b>可能走錯方向還很用功</b>。</p></div>
+<div class="box white" style="left:980px;top:505px;width:812px;height:170px"><h3>陳那怎麼稱呼佛陀？</h3><p>他在《集量論》一開頭，向佛陀敬禮，<br>稱他是<b>「可以信賴的標準」</b>。</p></div>
+<div class="box ochre c" style="left:128px;top:705px;width:1664px;height:180px"><p class="lg"><b>「像用火燒、切開、磨一磨，來檢驗黃金一樣，<br>檢查我的話，再接受。不要因為尊敬我就接受。」</b></p><p>後代印度佛教論書引述的佛語（大意）</p></div>
+<p class="src">黃金的比喻見寂護《攝真實論》等書所引，此為大意。陳那的稱呼原文 pramāṇabhūta，學者解釋不一。</p>
+<aside>講了這麼多，這跟修行有什麼關係？佛教說，痛苦常常從看錯開始。把會變的，看成永遠不變，東西一變，就傷心。怎麼辦？先用理由想清楚，原來它會變。可是想清楚，還不等於不難過，所以要繼續修習，直到直接看見。推想是地圖，親見是走到。地圖不是目的地，可是沒有地圖，可能走錯方向，還走得很用功。後代印度的論書，引了一段佛陀的話，檢查我的話，像檢驗黃金一樣，不要因為尊敬我就接受。這就是因明的精神。</aside>
+</section>
+<section data-n="34" id="journey" lang="zh-Hant">
+<svg aria-label="因明傳播路線圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M190 330 H1740" stroke="#1F6F6B" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M760 330 Q800 520 900 520 H1740" stroke="#B0442F" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1060 520 Q1100 700 1200 700 H1740" stroke="#3F6596" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="230" cy="330" r="15" fill="#1F6F6B" opacity="1"/><circle cx="230" cy="330" r="7" fill="#FFFFFF" opacity="1"/><text x="230" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約 2–4 世紀</text><text x="230" y="304" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">各派辯論</text><circle cx="500" cy="330" r="15" fill="#1F6F6B" opacity="1"/><circle cx="500" cy="330" r="7" fill="#FFFFFF" opacity="1"/><text x="500" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約 480–540</text><text x="500" y="304" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">陳那，新因明</text><circle cx="860" cy="330" r="15" fill="#1F6F6B" opacity="1"/><circle cx="860" cy="330" r="7" fill="#FFFFFF" opacity="1"/><text x="860" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約 7 世紀</text><text x="860" y="304" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">法稱</text><circle cx="1230" cy="330" r="15" fill="#1F6F6B" opacity="1"/><circle cx="1230" cy="330" r="7" fill="#FFFFFF" opacity="1"/><text x="1230" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">11 世紀起</text><text x="1230" y="304" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">大量譯成藏文</text><circle cx="1580" cy="330" r="15" fill="#1F6F6B" opacity="1"/><circle cx="1580" cy="330" r="7" fill="#FFFFFF" opacity="1"/><text x="1580" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">今天</text><text x="1580" y="304" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">藏傳寺院天天辯論</text><circle cx="960" cy="520" r="15" fill="#B0442F" opacity="1"/><circle cx="960" cy="520" r="7" fill="#FFFFFF" opacity="1"/><text x="960" y="462" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">647、649 年</text><text x="960" y="494" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">玄奘譯出兩部</text><circle cx="1290" cy="520" r="15" fill="#B0442F" opacity="1"/><circle cx="1290" cy="520" r="7" fill="#FFFFFF" opacity="1"/><text x="1290" y="462" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">宋以後</text><text x="1290" y="494" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">很少人學</text><circle cx="1610" cy="520" r="15" fill="#B0442F" opacity="1"/><circle cx="1610" cy="520" r="7" fill="#FFFFFF" opacity="1"/><text x="1610" y="462" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">晚明、民國</text><text x="1610" y="494" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">重新開始研究</text><circle cx="1260" cy="700" r="15" fill="#3F6596" opacity="1"/><circle cx="1260" cy="700" r="7" fill="#FFFFFF" opacity="1"/><text x="1260" y="642" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7 世紀後半起</text><text x="1260" y="674" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">傳到日本</text><circle cx="1600" cy="700" r="15" fill="#3F6596" opacity="1"/><circle cx="1600" cy="700" r="7" fill="#FFFFFF" opacity="1"/><text x="1600" y="642" text-anchor="middle" font-size="26" font-weight="700" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">清末</text><text x="1600" y="674" text-anchor="middle" font-size="24" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國失傳的書，從日本找回</text><rect x="128" y="392" width="200" height="56" rx="10" fill="#1F6F6B"/><text x="228.0" y="429.72" text-anchor="middle" font-size="27" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度、西藏</text><rect x="560" y="492" width="170" height="56" rx="10" fill="#B0442F"/><text x="645.0" y="529.72" text-anchor="middle" font-size="27" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國</text><rect x="860" y="672" width="170" height="56" rx="10" fill="#3F6596"/><text x="945.0" y="709.72" text-anchor="middle" font-size="27" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">日本</text></svg>
+<p class="eye">五　一門學問的旅行</p>
+<h2>一門學問，走了三條路</h2>
+<div class="box white" style="left:128px;top:745px;width:812px;height:145px"><h3>中國學到的，主要是陳那</h3><p>法稱的書，玄奘沒有帶回來，近代才譯成中文。</p></div>
+<div class="box teal" style="left:980px;top:745px;width:812px;height:145px"><h3>西藏學到的，主要是法稱</h3><p>所以兩邊的因明，讀起來很不一樣。</p></div>
+<p class="src">年代為通說。玄奘譯《因明入正理論》（647）與《因明正理門論》（649）。晚明有王肯堂、智旭等人作註。</p>
+<aside>第五段，跟著因明去旅行。它在印度發展起來，陳那是第一個高峰，法稱是第二個高峰。然後分成幾條路。上面這一條到西藏，十一世紀開始，大量譯成藏文，直到今天，藏傳寺院的院子裡，還天天在辯論。中間這一條到中國，玄奘譯出兩部很薄的書，弟子們寫了很多註解，可是宋朝以後，很少人學了。下面這一條到日本。很多中國失傳的註解，在日本保存下來，清朝末年才找回來。中國學到的主要是陳那，西藏學到的主要是法稱，所以讀起來很不一樣。</aside>
+</section>
+<section data-n="35" id="kanauj" lang="zh-Hant">
+<p class="eye">五　一門學問的旅行</p>
+<h2>十八天沒有人反駁，代表什麼？</h2>
+<div class="box white" style="left:128px;top:235px;width:812px;height:235px"><h3>傳記怎麼說</h3><p>西元 642 年前後，戒日王在曲女城開大會。<br>玄奘立論，十八天，<b>「無一人發論」</b>。<br>沒有人出來反駁，大獲全勝。</p></div>
+<div class="box rust" style="left:980px;top:235px;width:812px;height:235px"><h3>可是，同一頁還寫了這個</h3><p>有人想害玄奘，國王下令：<br><b>「毀罵者截其舌。」</b><br>不過也說：正當的辯論，不在此限。</p></div>
+<div class="box deepb c" style="left:128px;top:500px;width:1664px;height:130px"><p class="q">「真故極成色，不離於眼識。」</p><p class="sm">大意：從更深的道理說，我們看見的顏色，離不開看見它的心。</p></div>
+<div class="box white" style="left:128px;top:660px;width:527px;height:225px"><h3>玄奘加了標籤</h3><p>「真故」、「自許」，<br>就是第 23 頁說的<b>「簡別」</b>。</p></div>
+<div class="box white" style="left:695px;top:660px;width:528px;height:225px"><h3>新羅的順憬反問</h3><p><b>同樣的格式</b>，也可以證明：<br>顏色離開心，也在。<br>窺基寫了長長的答覆。</p></div>
+<div class="box teal" style="left:1263px;top:660px;width:529px;height:225px"><h3>兩種可能，都要想到</h3><p>沒有人反駁，也許是說得好，<br>也許是<b>不敢說</b>。</p></div>
+<p class="src">《慈恩傳》卷五；論式與順憬的反問見窺基《疏》卷二。傳記沒有記下論式全文；現代學者對這個論證仍有批評。</p>
+<aside>玄奘最有名的一場辯論，在印度的曲女城。傳記說，他立了論，十八天，沒有一個人出來反駁，大獲全勝。可是，請您把同一頁讀仔細。因為有人想害玄奘，國王下了命令，罵他的人，割舌頭。雖然也說，正當的辯論不在此限，可是換成是您，您敢不敢站出來？後來，新羅，就是古代的韓國，有一位順憬法師，用一樣的格式，證明了相反的結論，窺基寫了長長的答覆。用今天學到的來看，沒有人反駁，也許是說得好，也許是不敢說。</aside>
+</section>
+<section data-n="36" id="lucai" lang="zh-Hant">
+<svg aria-label="呂才與譯經僧人" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="560" height="420" rx="16" fill="#E9F4F2"/><g transform="translate(270 535) scale(0.72)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#1F2E2E"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#8A5A83"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><g transform="translate(550 535) scale(0.72)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#1F2E2E"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#D9822B"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><text x="270" y="644" text-anchor="middle" font-size="25" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">呂才，醫藥官員</text><text x="550" y="644" text-anchor="middle" font-size="25" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">譯經的僧人</text><rect x="330" y="265" width="160" height="110" rx="8" fill="#FFFDF8" stroke="#B3C6C3" stroke-width="4"/><circle cx="385" cy="320" r="26" fill="#1F6F6B" opacity="0.6"/><circle cx="430" cy="320" r="26" fill="#B0442F" opacity="0.6"/></svg>
+<p class="eye">五　一門學問的旅行</p>
+<h2>一位醫藥官員，挑戰譯經大師</h2>
+<div class="box white" style="left:728px;top:235px;width:1064px;height:205px"><h3>一位不是和尚的人，看了因明</h3><p>655 年，宮中醫藥官員呂才，靠<b>自學</b>讀了新譯的因明。<br>他發現三位法師的註解互相不同，就寫書、畫圖批評。</p></div>
+<div class="box white" style="left:728px;top:460px;width:1064px;height:195px"><h3>長安城裡吵翻了</h3><p>僧人寫信給大官抗議，也有官員支持呂才。<br>最後皇帝派學士到慈恩寺，請玄奘和他當面對質。</p></div>
+<div class="box deepb" style="left:128px;top:690px;width:812px;height:195px"><p class="q">「詞屈，謝而退焉。」</p><p class="sm">說不過，道歉走了。這是玄奘弟子的記載。</p></div>
+<div class="box teal" style="left:980px;top:690px;width:812px;height:195px"><h3>我們只聽到一邊</h3><p>呂才的書<b>沒有傳下來</b>，只剩對手引用的幾段。<br>用因明的標準：這件事，<b>先不要判</b>。</p></div>
+<p class="src">《慈恩傳》卷八收了雙方往來的書信，也收了呂才自己的序文。</p>
+<aside>因明到了長安，發生過一件很有意思的事。有一位官員叫呂才，在宮裡管醫藥，懂音樂，懂曆法，什麼都會。他沒有老師，靠自學讀了玄奘新譯的因明，發現三位法師的註解互相不同，就寫書，還畫圖，提出批評。長安城裡吵翻了。最後皇帝派人，請玄奘和他當面對質。記載說，呂才說不過，道歉走了。可是，請問這是誰記載的？是玄奘的弟子。呂才的書沒有傳下來，我們只聽到一邊。用因明的標準，這件事，先不要判。</aside>
+</section>
+<section data-n="37" id="tibet" lang="zh-Hant">
+<svg aria-label="藏傳寺院的辯經" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="tibet-E9B84A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E9B84A" stroke="none"/></marker></defs><rect x="128" y="235" width="640" height="430" rx="16" fill="#E9F4F2"/><g transform="translate(290 450) scale(0.95)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#B0442F"/><path d="M-40 -56 L44 60" stroke="#B0442F" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(590 500) scale(0.72)"><path d="M-96 140 Q-90 96 -46 90 L-44 -40 Q0 -100 44 -40 L46 90 Q90 96 96 140 Z" fill="#B0442F"/><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-44 -46 Q0 -96 44 -46 L38 -8 Z" fill="#E9B84A"/></g><text x="290" y="645" text-anchor="middle" font-size="26" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">站著的人：發問</text><text x="590" y="645" text-anchor="middle" font-size="26" font-weight="500" fill="#1F2E2E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">坐著的人：回答</text><path d="M365 400 Q440 350 510 420" fill="none" stroke="#E9B84A" stroke-width="7" marker-end="url(#tibet-E9B84A)"/></svg>
+<p class="eye">五　一門學問的旅行</p>
+<h2>西藏的院子：拍手，是在講道理</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:808px;top:225px;width:984px">
+<tr><th style="width:44%">坐著的人，只能這樣回答</th><th style="width:32%">意思</th><th style="width:24%">對應</th></tr>
+<tr><td>「同意。」</td><td>我接受您這一句</td><td>—</td></tr>
+<tr><td>「為什麼？」</td><td>請說出理由</td><td>因</td></tr>
+<tr><td>「理由不成立。」</td><td>那不是事實</td><td>第一關</td></tr>
+<tr><td>「不一定。」</td><td>有反例</td><td>第三關</td></tr>
+</table>
+<div class="box mist c" style="left:808px;top:565px;width:984px;height:100px"><p>問的人一步一步追，直到對方<b>前後矛盾</b>。</p></div>
+<div class="box white" style="left:128px;top:695px;width:812px;height:190px"><h3>為什麼要拍手？</h3><p>問完一句，就用力拍手、跺腳。<br>一種常見的說法：右手是慈悲，左手是智慧。</p></div>
+<div class="box teal" style="left:980px;top:695px;width:812px;height:190px"><h3>第二天，角色交換</h3><p>今天您攻，明天我攻。<b>目的不是贏</b>，<br>是把自己想錯的地方，找出來。</p></div>
+<p class="src">各寺院的做法不完全相同，這裡只列最基本的四種回答。</p>
+<aside>如果您去過藏傳寺院，也許看過這個畫面。院子裡，一個人坐著，一個人站著，站著的人大聲說話，用力拍手，看起來像在吵架。其實，他們在上因明課。坐著的人，只能用幾句固定的話回答。同意。為什麼。理由不成立。不一定。您看，理由不成立，就是第一關。不一定，就是第三關。一千五百年前的三道關卡，今天還天天在用。拍手有很多解釋，常見的說法是，慈悲和智慧合在一起。角色會輪流交換，因為目的不是贏，是把自己想錯的地方找出來。</aside>
+</section>
+<section data-n="38" id="check" lang="zh-Hant">
+<p class="eye">六　帶回家用</p>
+<h2>帶回家的五個問題</h2>
+<table style="position:absolute;margin:0;font-size:29px;left:128px;top:225px;width:1664px">
+<tr><th style="width:36%">五個問題</th><th style="width:64%">拿一句話來試：「這個保健食品很有效，因為一萬個人買了。」</th></tr>
+<tr><td><b>一、他要我相信什麼？</b></td><td>這個東西有效</td></tr>
+<tr><td><b>二、他的理由是什麼？</b></td><td>一萬個人買了</td></tr>
+<tr><td><b>三、理由是事實嗎？</b>（第一關）</td><td>誰數的？也許是一個人買了很多次</td></tr>
+<tr><td><b>四、有沒有反例？</b>（第二、三關）</td><td>有。很多人買、可是沒有效的東西，太多了</td></tr>
+<tr><td><b>五、我現在該開口嗎？</b></td><td>如果說這句話的是媽媽，先問：「您哪裡不舒服？」</td></tr>
+</table>
+<div class="box white" style="left:128px;top:685px;width:812px;height:200px"><h3>前四題，用在話上</h3><p>廣告、新聞、群組裡的長輩文，<br>還有<b>自己心裡的念頭</b>，都可以用。</p></div>
+<div class="box teal" style="left:980px;top:685px;width:812px;height:200px"><h3>第五題，用在人身上</h3><p>理由錯了，人可能沒有錯。<br>媽媽買的，也許不是藥，是<b>擔心</b>。</p></div>
+<p class="src">五個問題是本簡報整理的，前四題根據宗、因與三關，第五題根據《瑜伽師地論》「不應立論」。</p>
+<aside>最後一段，帶五個問題回家。我們拿一句話來試試看。這個保健食品很有效，因為一萬個人買了。他要我相信什麼？有效。理由是什麼？一萬個人買了。理由是事實嗎？誰數的？有沒有反例？很多人買，可是沒有效的東西，太多了。到這裡，道理很清楚。可是還有第五題，我現在該開口嗎？如果說這句話的，是您的媽媽呢？先不要拿出因明。先問她，您哪裡不舒服？理由錯了，人可能沒有錯。她買的也許不是藥，是擔心。</aside>
+</section>
+<section data-n="39" id="answer" lang="zh-Hant">
+<p class="eye">六　帶回家用</p>
+<h2>回答兩個謎題</h2>
+<div class="box white" style="left:128px;top:235px;width:812px;height:410px"><h3>謎題一：佛教不是叫人不爭嗎？</h3><p>要放下的，是<b>「我一定要贏」</b>。<br>不是放下「這件事到底對不對」。</p><p>因明把這兩件事分開了：<br>生氣，算輸；轉移話題，算輸；<br>幫對方看清楚，才算贏。</p></div>
+<div class="box white" style="left:980px;top:235px;width:812px;height:410px"><h3>謎題二：聽起來有道理，就是有道理嗎？</h3><p>不一定。請它過三關：</p><p><b>一、</b>這件事，是真的嗎？<br><b>二、</b>舉得出例子嗎？<br><b>三、</b>有沒有哪一次，不是這樣？</p></div>
+<div class="box deepb" style="left:128px;top:675px;width:1664px;height:210px"><p class="q">「我曹釋子，終不害人。」</p><p class="sm">荊棘是用來保護果子的，不是用來刺人的。<br>學會講理以後，最難的一課，是<b>贏了以後怎麼做</b>。</p></div>
+<p class="src">「幫對方看清楚才算贏」是本簡報對「悟他」的白話說法。</p>
+<aside>回到開頭的兩個謎題。第一，佛教不是叫人不爭嗎？要放下的，是我一定要贏，不是放下這件事到底對不對。因明把這兩件事分開了。生氣算輸，轉移話題算輸，幫對方看清楚，才算贏。第二，聽起來有道理，就是有道理嗎？不一定，請它過三關。是真的嗎？舉得出例子嗎？有沒有哪一次，不是這樣？最後，請您記得玄奘在那爛陀寺說的那句話，我們佛弟子，不傷害人。對方的頭，已經是他的了，他沒有要。學會講理以後，最難的一課，是贏了以後怎麼做。</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="傍晚的山，山腳有一戶亮燈的人家" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1640" cy="260" r="46" fill="#F4DFA0" opacity="1"/><path d="M1100 800 L1291 533 L1351 564 L1430 370 L1529 542 L1582 516 L1760 800 Z" fill="#1F6F6B"/><rect x="1240" y="470" width="343" height="18" rx="9" fill="#CFE5E1"/><rect x="1287" y="502" width="304" height="18" rx="9" fill="#CFE5E1"/><rect x="1240" y="534" width="265" height="18" rx="9" fill="#CFE5E1"/><rect x="1287" y="566" width="343" height="18" rx="9" fill="#CFE5E1"/><path d="M1366 700 L1455.0 645 L1544 700 Z" fill="#6B4630"/><rect x="1390" y="700" width="130" height="100" fill="#A9744F"/><rect x="1435" y="735" width="42" height="40" fill="#E9B84A"/><g transform="translate(1500 640) scale(0.42)" fill="#E9F4F2"><circle cx="0" cy="-12" r="16"/><circle cx="16" cy="-44" r="23"/><circle cx="-6" cy="-84" r="29"/><circle cx="24" cy="-126" r="35"/><circle cx="-14" cy="-160" r="30"/></g><rect x="1160" y="800" width="632" height="14" rx="7" fill="#A5D3CD" opacity=".5"/></svg>
+<p class="eye">六　帶回家用</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　理由，是一盞燈</h3><p>它不製造真相，只是讓本來就在的東西，被看見。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　一個好理由，要過三關</h3><p>是真的嗎？有例子嗎？有反例嗎？</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　先檢查自己，再檢查別人</h3><p>連「我親眼看見的」，都可能加了料。</p></div>
+<p class="pin lg" style="left:128px;top:780px;width:1000px;color:#E9B84A">如果只帶走一句話：<br><b>看見煙的時候，先問一句，那是煙，還是霧？</b></p>
+<p class="src">想多讀一點：本站有〈因明學〉、〈因明學學習藍圖〉和〈因明學與西方哲學、邏輯學的比較〉。</p>
+<aside>最後帶走三件事。第一，理由是一盞燈，它不製造真相，只是讓本來就在的東西被看見。第二，一個好理由，要過三關，是真的嗎？有例子嗎？有反例嗎？第三，先檢查自己，再檢查別人，因為連我親眼看見的，都可能加了料。還記得開場那座山嗎？傍晚，山上白白的一片。也許是煙，也許是霧，也許是山裡的人家，正在煮晚飯。下一次，您心裡冒出一股煙，覺得一定是那個人不好，請先停一下，走近一點，看清楚。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

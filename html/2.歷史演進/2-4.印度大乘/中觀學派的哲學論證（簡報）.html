@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無底而不墜：中觀學派的論證與方法</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#1E2B28;--paper:#FCFDFC;--mist:#EAF4F0;--deep:#12332C;--teal:#1F5A4C;--ochre:#E6B94F;--rust:#A8482A;--soft:#566762}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FCFDFC;color:#1E2B28}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#566762}
+section.dark{background:#12332C;color:#F6FBF9}
+section.dark::after{color:#CFE3DB}
+section.gold{background:#E6B94F;color:#1E2B28}
+section.gold::after{color:#1E2B28}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:52px;line-height:1.25}
+h3{font-size:32px;line-height:1.35}
+p{margin:0;font-size:28px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#A8482A}
+.dark .eye{color:#E6B94F}
+.gold .eye{color:#1E2B28}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#566762}
+.dark .src{color:#CFE3DB}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FFFFFF;color:#1E2B28;border:2px solid #DCE7E3}
+.mist{background:#EAF4F0;color:#1E2B28}
+.teal{background:#1F5A4C;color:#F6FBF9}
+.deepb{background:#12332C;color:#F6FBF9}
+.ochre{background:#E6B94F;color:#1E2B28}
+.rust{background:#A8482A;color:#FFF7F3}
+.ghost{border:2px dashed #AFC0BA;color:#1E2B28}
+.ghostd{border:2px solid #A9CDBF;color:#F6FBF9}
+.sm{font-size:25px}
+.q{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;font-size:32px;line-height:1.55}
+.arg{padding-left:62px;text-indent:-62px}
+.arg b:first-child{display:inline-block;width:62px;text-indent:0;color:#A8482A}
+.rust .arg b:first-child,.teal .arg b:first-child,.deepb .arg b:first-child{color:#E6B94F}
+.lg{font-size:33px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#A8482A}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:12px 14px;color:#1F5A4C}
+td{text-align:left;padding:12px 14px}
+
+html,body{margin:0;height:100%;background:#0E1614;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #DCE7E3}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #AFC0BA;border-radius:6px;background:#12332C;color:#F6FBF9;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#0E1614;color:#F6FBF9;font-size:20px;line-height:1.7;border-top:2px solid #E6B94F;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E6B94F}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="互相支撐而沒有底座的網" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M1640 520 L1566 696" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1566 696 L1390 770" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1390 770 L1214 696" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1214 696 L1140 520" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1140 520 L1214 344" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1214 344 L1390 270" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1390 270 L1566 344" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1566 344 L1640 520" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1640 520 L1491 562" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1566 696 L1491 562" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1390 770 L1348 621" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1214 696 L1348 621" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1140 520 L1289 478" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1214 344 L1289 478" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1390 270 L1432 419" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1566 344 L1432 419" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1491 562 L1348 621" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1348 621 L1289 478" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1289 478 L1432 419" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1432 419 L1491 562" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1491 562 L1289 478" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1566 696 L1348 621" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1214 344 L1432 419" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1640 520 L1432 419" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1566 344 L1491 562" stroke="#A9CDBF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1640" cy="520" r="34" fill="#1F5A4C" opacity="1"/><circle cx="1566" cy="696" r="34" fill="#A8482A" opacity="1"/><circle cx="1390" cy="770" r="34" fill="#E6B94F" opacity="1"/><circle cx="1214" cy="696" r="34" fill="#1F5A4C" opacity="1"/><circle cx="1140" cy="520" r="34" fill="#A8482A" opacity="1"/><circle cx="1214" cy="344" r="34" fill="#E6B94F" opacity="1"/><circle cx="1390" cy="270" r="34" fill="#1F5A4C" opacity="1"/><circle cx="1566" cy="344" r="34" fill="#A8482A" opacity="1"/><circle cx="1491" cy="562" r="34" fill="#E6B94F" opacity="1"/><circle cx="1348" cy="621" r="34" fill="#1F5A4C" opacity="1"/><circle cx="1289" cy="478" r="34" fill="#A8482A" opacity="1"/><circle cx="1432" cy="419" r="34" fill="#E6B94F" opacity="1"/></svg>
+<p class="pin" style="left:128px;top:250px;width:860px;font-size:32px;font-weight:700;color:#E6B94F">給有佛學基礎的哲學研究生</p>
+<h1 class="pin" style="left:128px;top:320px;width:900px;font-size:112px">無底而不墜</h1>
+<p class="pin big" style="left:128px;top:490px;width:900px;font-size:48px;color:#EAF4F0">中觀學派的論證與方法</p>
+<p class="pin" style="left:128px;top:585px;width:800px;font-size:32px;color:#CFE3DB">一切都靠別的東西才存在。<br>如果沒有最底層，世界為什麼不會掉下去？</p>
+<aside>各位好。今天談中觀。大家都知道，中觀說一切皆空。但是今天不把空當作結論來介紹，而是當作一個需要辯護的哲學主張。先看右邊的圖，每一個點都靠別的點撐住，沒有一個點自己站著，也沒有畫出地面。我們的直覺會說，總要有一個最底層吧？否則整張網不是要掉下去嗎？中觀的回答是，沒有最底層，而且正因為沒有，世界才能運作。這個回答到底有沒有道理，就是今天五十頁要檢查的事。</aside>
+</section>
+<section data-n="2" id="chain" lang="zh-Hant">
+<svg aria-label="五個質問、質問者與段落" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="chain-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><text x="260" y="240" text-anchor="middle" font-size="26" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">質問</text><text x="810" y="240" text-anchor="middle" font-size="26" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">具體的問題</text><text x="1370" y="240" text-anchor="middle" font-size="26" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誰在問</text><text x="1690" y="240" text-anchor="middle" font-size="26" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">本簡報</text><rect x="128" y="262" width="264" height="90" rx="10" fill="#1F5A4C"/><text x="260.0" y="319.24" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">否定什麼？</text><rect x="420" y="262" width="780" height="90" rx="10" fill="#EAF4F0" stroke="#AFC0BA" stroke-width="3"/><text x="810.0" y="317.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">你說「空」，到底是什麼東西空掉了？</text><rect x="1228" y="262" width="284" height="90" rx="10" fill="#fff" stroke="#1F5A4C" stroke-width="3"/><text x="1370.0" y="315.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">阿毘達磨論師</text><text x="1690" y="318" text-anchor="middle" font-size="30" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第一段</text><path d="M260 354 L260 370" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#chain-1E2B28)"/><rect x="128" y="374" width="264" height="90" rx="10" fill="#1F5A4C"/><text x="260.0" y="431.24" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">怎麼證明？</text><rect x="420" y="374" width="780" height="90" rx="10" fill="#EAF4F0" stroke="#AFC0BA" stroke-width="3"/><text x="810.0" y="429.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">憑什麼說沒有一件事物有自性？</text><rect x="1228" y="374" width="284" height="90" rx="10" fill="#fff" stroke="#1F5A4C" stroke-width="3"/><text x="1370.0" y="427.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">數論、勝論、說一切有部</text><text x="1690" y="430" text-anchor="middle" font-size="30" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第二段</text><path d="M260 466 L260 482" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#chain-1E2B28)"/><rect x="128" y="486" width="264" height="90" rx="10" fill="#A8482A"/><text x="260.0" y="543.24" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">自己呢？</text><rect x="420" y="486" width="780" height="90" rx="10" fill="#EAF4F0" stroke="#AFC0BA" stroke-width="3"/><text x="810.0" y="541.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「一切皆空」這句話，也是空的嗎？</text><rect x="1228" y="486" width="284" height="90" rx="10" fill="#fff" stroke="#A8482A" stroke-width="3"/><text x="1370.0" y="539.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正理派</text><text x="1690" y="542" text-anchor="middle" font-size="30" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第三段</text><path d="M260 578 L260 594" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#chain-1E2B28)"/><rect x="128" y="598" width="264" height="90" rx="10" fill="#E6B94F"/><text x="260.0" y="655.24" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">還剩什麼？</text><rect x="420" y="598" width="780" height="90" rx="10" fill="#EAF4F0" stroke="#AFC0BA" stroke-width="3"/><text x="810.0" y="653.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">都空了，善惡、因果、修行怎麼辦？</text><rect x="1228" y="598" width="284" height="90" rx="10" fill="#fff" stroke="#E6B94F" stroke-width="3"/><text x="1370.0" y="651.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛教內部的反對者</text><text x="1690" y="654" text-anchor="middle" font-size="30" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第四段</text><path d="M260 690 L260 706" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#chain-1E2B28)"/><rect x="128" y="710" width="264" height="90" rx="10" fill="#1E2B28"/><text x="260.0" y="767.24" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">值得嗎？</text><rect x="420" y="710" width="780" height="90" rx="10" fill="#EAF4F0" stroke="#AFC0BA" stroke-width="3"/><text x="810.0" y="765.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">留下什麼貢獻，又付出什麼代價？</text><rect x="1228" y="710" width="284" height="90" rx="10" fill="#fff" stroke="#1E2B28" stroke-width="3"/><text x="1370.0" y="763.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">後代與今天的讀者</text><text x="1690" y="766" text-anchor="middle" font-size="30" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第五段</text></svg>
+<p class="eye">開場</p>
+<h2>五個質問：把「空」放上被告席</h2>
+<p class="pin " style="left:128px;top:848px;width:1664px;text-align:center;font-weight:700;color:#1F5A4C">中觀的每一個論點，都是在回答別人的質問。</p>
+<p class="src">五個質問是本簡報為教學所做的整理。「誰在問」只列代表，實際的對手更多。</p>
+<aside>中觀的著作幾乎都是在辯論中寫成的，所以最好的讀法，是先聽對手怎麼問。第一，你說空，到底什麼東西空掉了？第二，憑什麼說沒有一件事物有自性？第三，你這句話自己也是空的嗎？如果是，那它就沒有力量。第四，都空了，善惡、因果、修行怎麼辦？第五，是後代讀者的問題，這套哲學值得嗎？留下什麼貢獻，付出什麼代價？這五個質問，就是今天的五段。請各位在每一段都先站在對手那一邊，再看中觀怎麼回答。</aside>
+</section>
+<section data-n="3" id="word" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>五個關鍵詞，五個常見的誤會</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:11%">漢譯</th><th style="width:22%">梵文</th><th style="width:21%">字面的意思</th><th style="width:22%">容易誤會成</th><th style="width:24%">在中觀裡的意思</th></tr>
+<tr><td>空</td><td>śūnya</td><td>空的、缺少的</td><td>什麼都沒有</td><td>缺少自性</td></tr>
+<tr><td>自性</td><td>svabhāva</td><td>自己的存在、本性</td><td>性格、特色</td><td>不靠別的就能成立</td></tr>
+<tr><td>緣起</td><td>pratītyasamutpāda</td><td>依靠而生起</td><td>只指前後因果</td><td>一切形式的依靠</td></tr>
+<tr><td>假名</td><td>prajñaptir upādāya</td><td>依靠著而施設</td><td>虛假、騙人的</td><td>依靠別的而得到名稱</td></tr>
+<tr><td>中道</td><td>madhyamā pratipad</td><td>中間的路</td><td>折衷、各打五十大板</td><td>不落入有和無</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:625px;width:812px;height:260px"><h3>一個省略的賓語</h3><p>「空」是一個<b>缺了賓語</b>的詞。杯子空，是沒有水；房間空，是沒有人。</p><p>說「諸法空」時，要立刻補上：<b>空掉自性</b>。</p></div>
+<div class="box white" style="left:980px;top:625px;width:812px;height:260px"><h3>名稱</h3><p>「中觀」是後來的學派名稱，來自龍樹的《中論》。</p><p>對手稱他們「空論者」；他們則說，自己講的是<b>緣起</b>。</p></div>
+<p class="src">梵文依通行的用法；「假名」在《中論》的漢譯裡，對應「依靠而施設」的意思。</p>
+<aside>先釐清五個詞。空，不是什麼都沒有，而是缺少自性。自性，不是性格，而是不靠別的就能成立。緣起，不只是前後的因果，還包括部分與整體、概念與對象，一切形式的依靠。假名，不是騙人的名字，而是依靠別的東西而得到名稱。中道，也不是折衷，不是各打五十大板。最重要的是左下角這一點，空是一個缺了賓語的詞。說杯子空，是沒有水。說諸法空，要立刻補上，空掉的是自性。大部分對中觀的批評，都是因為忘了補上這個賓語。</aside>
+</section>
+<section data-n="4" id="history" lang="zh-Hant">
+<svg aria-label="中觀學派一千三百年時間線" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M150 470 H1770" stroke="#AFC0BA" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="230" cy="470" r="18" fill="#1F5A4C" opacity="1"/><path d="M230 452 V408" stroke="#1F5A4C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="230" y="304" text-anchor="middle" font-size="24" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約 150–250</text><text x="230" y="348" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">龍樹</text><text x="230" y="386" text-anchor="middle" font-size="23" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《中論》《迴諍論》</text><circle cx="460" cy="470" r="18" fill="#A8482A" opacity="1"/><path d="M460 488 V526" stroke="#A8482A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="460" y="554" text-anchor="middle" font-size="24" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三世紀</text><text x="460" y="598" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">提婆</text><text x="460" y="636" text-anchor="middle" font-size="23" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《四百論》《百論》</text><circle cx="690" cy="470" r="18" fill="#E6B94F" opacity="1"/><path d="M690 452 V408" stroke="#E6B94F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="690" y="304" text-anchor="middle" font-size="24" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五世紀初</text><text x="690" y="348" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">鳩摩羅什、僧肇</text><text x="690" y="386" text-anchor="middle" font-size="23" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">漢譯與《肇論》</text><circle cx="920" cy="470" r="18" fill="#1F5A4C" opacity="1"/><path d="M920 488 V526" stroke="#1F5A4C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="920" y="554" text-anchor="middle" font-size="24" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約五、六世紀</text><text x="920" y="598" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛護、清辨</text><text x="920" y="636" text-anchor="middle" font-size="23" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">怎麼論證？分裂開始</text><circle cx="1150" cy="470" r="18" fill="#A8482A" opacity="1"/><path d="M1150 452 V408" stroke="#A8482A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1150" y="304" text-anchor="middle" font-size="24" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">七世紀</text><text x="1150" y="348" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">吉藏；月稱</text><text x="1150" y="386" text-anchor="middle" font-size="23" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三論宗；《明句論》</text><circle cx="1380" cy="470" r="18" fill="#E6B94F" opacity="1"/><path d="M1380 488 V526" stroke="#E6B94F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1380" y="554" text-anchor="middle" font-size="24" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">八世紀</text><text x="1380" y="598" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">寂天、寂護</text><text x="1380" y="636" text-anchor="middle" font-size="23" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">慈悲；與唯識綜合</text><circle cx="1610" cy="470" r="18" fill="#1F5A4C" opacity="1"/><path d="M1610 452 V408" stroke="#1F5A4C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1610" y="304" text-anchor="middle" font-size="24" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">十四、五世紀</text><text x="1610" y="348" text-anchor="middle" font-size="31" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">宗喀巴、果讓巴</text><text x="1610" y="386" text-anchor="middle" font-size="23" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">西藏的再詮釋</text></svg>
+<p class="eye">開場</p>
+<h2>一千三百年：同一部《中論》，不斷重寫</h2>
+<div class="box white" style="left:128px;top:690px;width:812px;height:195px"><h3>三個重心</h3><p>早期<b>破斥</b>對手的概念；中期爭論<b>論證的方法</b>；後期重新安排它和唯識、量論的<b>位階</b>。</p></div>
+<div class="box mist" style="left:980px;top:690px;width:812px;height:195px"><h3>一個歷史的意外</h3><p>今天最有名的月稱，在印度長期影響不大；到了十一、二世紀以後的西藏，才成為主流。</p></div>
+<p class="src">年代均為約數。吉藏（549–623）的生年在六世紀，主要著作完成於六世紀末到七世紀初。</p>
+<aside>中觀的歷史，可以看成對同一部中論的不斷重寫。龍樹大約在公元一百五十到二百五十年之間。他的弟子提婆，把論證帶到與外道的辯論裡。五世紀初，鳩摩羅什把中論譯成漢文，僧肇寫了肇論。大約五、六世紀，佛護和清辨對論證的方法有不同意見，分裂開始。七世紀在印度有月稱，在中國有吉藏，兩人互不相識。八世紀，寂天談慈悲，寂護把中觀和唯識綜合起來。後來西藏的宗喀巴與果讓巴又重新解釋。有趣的是，今天最有名的月稱，在印度長期影響不大。</aside>
+</section>
+<section data-n="5" id="texts" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>文獻地圖：我們到底在讀誰？</h2>
+<table style="position:absolute;margin:0;font-size:25px;left:128px;top:215px;width:1664px">
+<tr><th style="width:23%">文獻</th><th style="width:16%">作者</th><th style="width:14%">文類</th><th style="width:20%">本簡報用它來談</th><th style="width:27%">要小心的地方</th></tr>
+<tr><td>《中論頌》</td><td>龍樹</td><td>偈頌，27 品</td><td>主要的論證</td><td>太精簡，離不開註釋</td></tr>
+<tr><td>《中論》</td><td>青目註，羅什譯</td><td>註釋</td><td>漢傳的標準讀法</td><td>註釋經過羅什刪改</td></tr>
+<tr><td>《迴諍論》</td><td>龍樹</td><td>問答</td><td>自我指涉、量論</td><td>漢譯不易讀，要對照梵本</td></tr>
+<tr><td>《般若燈論》《掌珍論》</td><td>清辨</td><td>註釋；論辯</td><td>推論式的方法</td><td>漢譯《般若燈論》問題較多</td></tr>
+<tr><td>《明句論》《入中論》</td><td>月稱</td><td>註釋；論書</td><td>反對自立的推論</td><td>沒有古代漢譯，本簡報只述大意</td></tr>
+<tr><td>《大乘玄論》《二諦義》</td><td>吉藏</td><td>論書</td><td>三重二諦</td><td>中國的發展，不等於印度</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:690px;width:1664px;height:195px"><h3>引文的原則</h3><p>本簡報加引號的經論文句，出自<b>古代漢譯或漢文原著</b>；月稱、寂天、西藏論師的意思只述大意，不加引號。龍樹名下的著作很多，真偽有爭議，這裡只用爭議較小的《中論》與《迴諍論》立論。</p></div>
+<p class="src">僧叡《中論序》提到羅什對青目註「裁而裨之」。吉藏的著作題名與真偽，仍有個別的討論。</p>
+<aside>這一頁請研究生特別留意。我們說中觀，到底在讀誰？中論頌是龍樹的偈頌，非常精簡，離不開註釋。漢傳讀的中論，是青目的註釋，由羅什翻譯並且刪改過。迴諍論是問答體，談自我指涉和知識論，漢譯不容易讀，要對照梵本。清辨的著作，般若燈論和掌珍論有漢譯。但是月稱的明句論和入中論，古代沒有漢譯，所以今天漢文讀者對月稱的印象，主要來自西藏和近代學者。本簡報加引號的，都出自古代漢文文獻，其他只述大意。</aside>
+</section>
+<section data-n="6" id="readings" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>當代的六種讀法</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:18%">讀法</th><th style="width:30%">「空」是什麼意思？</th><th style="width:25%">代表</th><th style="width:27%">最大的困難</th></tr>
+<tr><td>虛無主義</td><td>最終什麼都不存在</td><td>Wood、Burton（批評者）</td><td>龍樹明明否認這一點</td></tr>
+<tr><td>絕對主義</td><td>超越概念的唯一真實</td><td>Stcherbatsky、Murti</td><td>「空亦復空」沒有位置</td></tr>
+<tr><td>懷疑論、治療</td><td>放下一切主張，不立理論</td><td>無立場的讀法</td><td>《中論》看來確實在論證</td></tr>
+<tr><td>語意的反實在論</td><td>沒有不依賴慣例的真理</td><td>Siderits</td><td>是否會自我反駁？</td></tr>
+<tr><td>反基礎論</td><td>沒有最底層的存在</td><td>Westerhoff、Garfield</td><td>無底的依賴是否融貫？</td></tr>
+<tr><td>雙面真理論</td><td>界限上確實有真的矛盾</td><td>Garfield 與 Priest</td><td>龍樹似乎依賴不矛盾律</td></tr>
+</table>
+<div class="box white" style="left:128px;top:690px;width:812px;height:195px"><h3>為什麼會差這麼多？</h3><p>《中論》大量使用否定，卻很少說明否定<b>之後</b>還剩什麼。每一種讀法，都在填這個空白。</p></div>
+<div class="box teal" style="left:980px;top:690px;width:812px;height:195px"><h3>本簡報的立場</h3><p>以「<b>反基礎論</b>」為工作假設，因為它最能連接緣起與空；同時在每一段檢查它的弱點。</p></div>
+<p class="src">分類依當代研究綜合；Garfield 的立場前後有不同面向，所以出現在兩處。</p>
+<aside>當代學者怎麼理解空？大致有六種讀法。虛無主義，最終什麼都不存在，持這種讀法的多半是批評者。絕對主義，空是超越概念的唯一真實，二十世紀前半很流行。懷疑論或治療的讀法，認為龍樹不立任何理論。語意的反實在論，西德里茨說，究竟的真理，就是沒有究竟的真理。反基礎論，沒有最底層的存在。最後是雙面真理論，認為在思想的界限上，確實有真的矛盾。本簡報以反基礎論為工作假設，但是每一段都會檢查它的弱點。</aside>
+</section>
+<section data-n="7" id="svab" lang="zh-Hant">
+<svg aria-label="自性三義" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="528" height="92" rx="10" fill="#EAF4F0"/><text x="392.0" y="275.4" text-anchor="middle" font-size="40" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">本質</text><rect x="696" y="215" width="528" height="92" rx="10" fill="#1F5A4C"/><text x="960.0" y="275.4" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">實體</text><rect x="1264" y="215" width="528" height="92" rx="10" fill="#E6B94F"/><text x="1528.0" y="275.4" text-anchor="middle" font-size="40" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">絕對</text></svg>
+<p class="eye">一　否定的對象</p>
+<h2>自性的三種意思：否定的是哪一個？</h2>
+<div class="box white" style="left:128px;top:325px;width:528px;height:225px"><h3>使某物成為它自己的性質</h3><p>例：火的熱：失去熱，就不是火</p><p><b>可以承認：這只是日常的定義</b></p></div>
+<div class="box white" style="left:696px;top:325px;width:528px;height:225px"><h3>不依賴任何東西而獨立存在</h3><p>例：最小的、不能再分析的單位</p><p><b>主要的否定對象</b></p></div>
+<div class="box white" style="left:1264px;top:325px;width:528px;height:225px"><h3>諸法究竟的本性</h3><p>例：「法性」「真如」</p><p><b>不否定；它就是「無自性」這件事</b></p></div>
+<div class="box deepb" style="left:128px;top:580px;width:812px;height:305px"><p class="q">「眾緣中有性，是事則不然；<br>性從眾緣出，即名為作法。<br>性若是作者，云何有此義？<br>性名為無作，不待異法成。」</p><p class="sm">《中論・觀有無品》</p></div>
+<div class="box teal" style="left:980px;top:580px;width:812px;height:305px"><h3>龍樹的定義有兩個條件</h3><p><b>無作</b>：不是被造出來的。<br><b>不待異</b>：不依靠別的東西。</p><p>青目舉例：金子若摻了銅，就不是真金。需要條件才有的，就不是「自」性。</p></div>
+<p class="src">三義的區分參考 Westerhoff；「本質」一義是否也被否定，學者意見不同。</p>
+<aside>第一段，回答第一個質問，你否定的是什麼？答案是自性。但是自性這個詞，至少有三種意思，這個區分參考了韋斯特霍夫的整理。第一是本質，例如火的熱，沒有熱就不是火。日常說話時，這樣講沒有問題。第二是實體，不依賴任何東西而獨立存在，這才是主要的否定對象。第三是絕對的意思，諸法究竟的本性，這時指的就是無自性這件事本身。看左下角的偈頌，龍樹給自性下了兩個條件，不是造出來的，也不依靠別的。能通過這兩個條件的，才叫自性。</aside>
+</section>
+<section data-n="8" id="target" lang="zh-Hant">
+<svg aria-label="假有與實有的兩層結構" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="target-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><rect x="180" y="235" width="640" height="100" rx="10" fill="#A9CDBF"/><text x="500.0" y="279.0" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">假有：人、車、瓶子、軍隊</text><text x="500.0" y="315.4" text-anchor="middle" font-size="26" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">由部分組成，靠概念得到統一</text><rect x="180" y="480" width="640" height="100" rx="10" fill="#1F5A4C"/><text x="500.0" y="524.0" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">實有：法</text><text x="500.0" y="560.4" text-anchor="middle" font-size="26" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">分析到最後剩下的，有自性</text><path d="M500 344 L500 470" fill="none" stroke="#1E2B28" stroke-width="7" marker-end="url(#target-1E2B28)"/><text x="530" y="415" text-anchor="start" font-size="28" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">分析、拆解</text><path d="M150 610 H850" stroke="#1E2B28" stroke-width="8"/><text x="500" y="655" text-anchor="middle" font-size="28" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">地面：到此為止</text></svg>
+<p class="eye">一　否定的對象</p>
+<h2>真正的對手：阿毘達磨的「地面」</h2>
+<div class="box white" style="left:980px;top:215px;width:812px;height:215px"><h3>阿毘達磨的兩層存在論</h3><p>車子拆開以後就不見了，所以是假有。但是拆到最後，總有一些不能再拆的<b>法</b>，例如色、受、觸。</p></div>
+<div class="box ochre" style="left:980px;top:455px;width:812px;height:205px"><h3>它的好處很清楚</h3><p>世界有地基：假有的東西<b>靠</b>實有的東西成立，不會無限地互相推託。</p></div>
+<div class="box rust" style="left:128px;top:690px;width:1664px;height:195px"><h3>龍樹的一步：把同樣的分析，用在「法」身上</h3><p>佛教各派都同意，靠別的東西成立的，只是假有。可是法也是<b>因緣所生</b>的，也靠別的東西。那麼依照你們自己的標準，法也是假有。<b>地面本身，也是一層樓板。</b></p></div>
+<p class="src">圖示以說一切有部系統為主，各部派對「法」的看法不同，上座部與經部另有主張。</p>
+<aside>龍樹的主要對手，其實是佛教內部的阿毘達磨。他們有一套兩層的存在論。車子拆開就不見了，所以是假有。但是拆到最後，總有一些不能再拆的東西，叫做法，它們有自性，是實有。這個理論的好處很清楚，世界有地基。龍樹只多走了一步。他說，你們自己主張，靠別的東西成立的，只是假有。可是法也是因緣所生的，也靠別的東西。所以依照你們自己的標準，法也是假有。你以為踩到了地面，其實只是另一層樓板。這是一種內部批評，用對手的標準來檢查對手。</aside>
+</section>
+<section data-n="9" id="depend" lang="zh-Hant">
+<svg aria-label="三種依賴的範圍遞增" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="depend-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><rect x="170" y="500" width="400" height="100" rx="10" fill="#EAF4F0"/><text x="370.0" y="544.0" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">因果</text><text x="370.0" y="582.3" text-anchor="middle" font-size="27" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">時間上先後</text><rect x="760" y="500" width="400" height="100" rx="10" fill="#A9CDBF"/><text x="960.0" y="544.0" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">部分與整體</text><text x="960.0" y="582.3" text-anchor="middle" font-size="27" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">同時</text><rect x="1350" y="500" width="400" height="100" rx="10" fill="#1F5A4C"/><text x="1550.0" y="544.0" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">概念</text><text x="1550.0" y="582.3" text-anchor="middle" font-size="27" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">與認識者有關</text><path d="M574 550 L752 550" fill="none" stroke="#1E2B28" stroke-width="6" marker-end="url(#depend-1E2B28)"/><path d="M1164 550 L1342 550" fill="none" stroke="#1E2B28" stroke-width="6" marker-end="url(#depend-1E2B28)"/><text x="960" y="650" text-anchor="middle" font-size="28" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">範圍越來越廣，主張也越來越強</text></svg>
+<p class="eye">一　否定的對象</p>
+<h2>三種依賴：緣起不只是因果</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:17%">依賴的種類</th><th style="width:35%">例子</th><th style="width:29%">否認它的代價</th><th style="width:19%">主要出現在</th></tr>
+<tr><td>因果的依賴</td><td>芽依靠種子、水、土</td><td>東西永遠存在，或無故出現</td><td>第 1、20 品</td></tr>
+<tr><td>部分與整體</td><td>車依靠輪、軸，輪軸也依靠車而得名</td><td>整體成為另外一個東西</td><td>第 10、22 品</td></tr>
+<tr><td>概念的依賴</td><td>長依靠短，父依靠子；要有人這樣分</td><td>世界自己貼好了標籤</td><td>第 6、8、23 品</td></tr>
+</table>
+<div class="box white" style="left:128px;top:690px;width:812px;height:195px"><h3>為什麼第三種最關鍵？</h3><p>有人會說：基本粒子沒有部分，也不生不滅。前兩種依賴對它無效，只剩<b>概念的依賴</b>還能適用。</p></div>
+<div class="box rust" style="left:980px;top:690px;width:812px;height:195px"><h3>也最容易受攻擊</h3><p>恐龍存在時，沒有人類的概念。說牠們「依靠概念」是什麼意思？這叫<b>「祖先性」的反駁</b>。</p></div>
+<p class="src">三種依賴的整理參考 Garfield 與 Westerhoff；「祖先性」的反駁見 Simon James 的討論。</p>
+<aside>說一切都依靠別的，是哪一種依靠？整理起來有三種。因果的依賴，芽依靠種子。部分與整體的依賴，車依靠輪軸。概念的依賴，長依靠短，而且要有人這樣區分。三種的範圍越來越廣，主張也越來越強。為什麼第三種最關鍵？因為有人會說，基本粒子沒有部分，也不生不滅，前兩種依賴都對它無效。所以要主張一切皆空，最後必須靠概念的依賴。但是它也最容易受攻擊，恐龍存在的時候沒有人類，說牠們依靠概念，是什麼意思？</aside>
+</section>
+<section data-n="10" id="principle" lang="zh-Hant">
+<p class="eye">一　否定的對象</p>
+<h2>主論證只有五行，為什麼要寫二十七品？</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:330px"><h3>主論證</h3><p class="arg"><b>P1</b>有自性的，不依靠別的東西。（定義）</p><p class="arg"><b>P2</b>一切事物都依靠別的東西。（緣起）</p><p class="arg"><b>C1</b>所以，沒有任何事物有自性。</p><p class="arg"><b>P3</b>「空」的意思就是沒有自性。（定義）</p><p class="arg"><b>C2</b>所以，一切事物都是空的。</p></div>
+<div class="box deepb" style="left:980px;top:215px;width:812px;height:330px"><p class="q">「未曾有一法，不從因緣生；<br>是故一切法，無不是空者。」</p><p class="sm">《中論・觀四諦品》</p></div>
+<div class="box white" style="left:128px;top:575px;width:528px;height:310px"><h3>質疑 P1</h3><p>有內在性質的東西，也可以是被造出來的。例如銅像有自己的質量，但是有人鑄造它。</p><p><b>「被造」與「有本性」真的矛盾嗎？</b></p></div>
+<div class="box white" style="left:696px;top:575px;width:528px;height:310px"><h3>質疑 P2</h3><p>數、邏輯定律、虛空，也依靠因緣嗎？</p><p>說一切有部就主張有<b>無為法</b>。龍樹必須另外論證，見第五、第七品。</p></div>
+<div class="box teal" style="left:1264px;top:575px;width:528px;height:310px"><h3>論證的重量</h3><p>形式有效，結論幾乎由定義得出。</p><p>所以真正的工作，不在這個三段論，而在<b>證明 P2 沒有例外</b>。二十七品就是為此而寫。</p></div>
+<p class="src">「自性」歧義的批評見 Robinson、Hayes 等；第五品談虛空，第七品談生、住、滅與無為。銅像為本簡報舉例。</p>
+<aside>中觀的主論證其實很短。有自性的，不依靠別的東西，這是定義。一切事物都依靠別的東西，這是緣起。所以沒有任何事物有自性。空的意思就是沒有自性，所以一切皆空。形式上是有效的。問題在前提。第一個前提，有學者批評，自性的兩個意思被混在一起了，一個東西可以被造出來，同時有自己的性質。第二個前提，數、邏輯定律、虛空，也依靠因緣嗎？所以真正的工作不在這個三段論，而在證明沒有例外。這就是為什麼中論要寫二十七品，一個一個領域去檢查。</aside>
+</section>
+<section data-n="11" id="bottom" lang="zh-Hant">
+<svg aria-label="地基、無限後退、互相依靠三種結構" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="bottom-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><text x="340" y="262" text-anchor="middle" font-size="34" font-weight="700" fill="#1F5A4C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一、有地基</text><rect x="230" y="300" width="220" height="62" rx="10" fill="#1F5A4C"/><text x="340.0" y="341.8" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">甲</text><rect x="230" y="384" width="220" height="62" rx="10" fill="#A8482A"/><text x="340.0" y="425.8" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">乙</text><rect x="230" y="468" width="220" height="62" rx="10" fill="#E6B94F"/><text x="340.0" y="509.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">丙</text><path d="M340 364 L340 380" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><path d="M340 448 L340 464" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><rect x="200" y="556" width="280" height="54" fill="#1E2B28"/><text x="340" y="593" text-anchor="middle" font-size="28" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">實有的法</text><text x="960" y="262" text-anchor="middle" font-size="34" font-weight="700" fill="#1F5A4C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二、無限後退</text><rect x="850" y="300" width="220" height="62" rx="10" fill="#1F5A4C"/><text x="960.0" y="341.8" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">甲</text><rect x="850" y="384" width="220" height="62" rx="10" fill="#A8482A"/><text x="960.0" y="425.8" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">乙</text><rect x="850" y="468" width="220" height="62" rx="10" fill="#E6B94F"/><text x="960.0" y="509.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">丙</text><rect x="850" y="552" width="220" height="62" rx="10" fill="#A9CDBF"/><text x="960.0" y="593.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">丁</text><path d="M960 364 L960 380" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><path d="M960 448 L960 464" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><path d="M960 532 L960 548" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><text x="960" y="640" text-anchor="middle" font-size="44" font-weight="700" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">……</text><text x="1580" y="262" text-anchor="middle" font-size="34" font-weight="700" fill="#1F5A4C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三、互相依靠</text><path d="M1615 380 L1672 428" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><path d="M1695 503 L1677 553" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><path d="M1614 600 L1550 600" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><path d="M1485 557 L1467 507" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><path d="M1485 430 L1542 382" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#bottom-1E2B28)"/><circle cx="1580" cy="350" r="40" fill="#1F5A4C" opacity="1"/><circle cx="1710" cy="460" r="40" fill="#A8482A" opacity="1"/><circle cx="1660" cy="600" r="40" fill="#E6B94F" opacity="1"/><circle cx="1500" cy="600" r="40" fill="#A9CDBF" opacity="1"/><circle cx="1450" cy="460" r="40" fill="#1E2B28" opacity="1"/></svg>
+<p class="eye">一　否定的對象</p>
+<h2>依賴到底：三種可能的結構</h2>
+<div class="box white" style="left:128px;top:680px;width:528px;height:205px"><h3>直覺最喜歡</h3><p>但是地基為什麼可以不靠別的？這就是自性，也就是<b>要被否定的</b>。</p></div>
+<div class="box white" style="left:696px;top:680px;width:528px;height:205px"><h3>看起來最糟</h3><p>可是若每一層都有上一層撐住，哪裡出錯？要證明它是<b>惡性</b>的後退。</p></div>
+<div class="box teal" style="left:1264px;top:680px;width:528px;height:205px"><h3>最接近緣起</h3><p>像兩束蘆葦互相靠著站立。但是「甲靠乙、乙靠甲」，會不會<b>等於沒有靠</b>？</p></div>
+<p class="src">「奠基」（grounding）為當代形上學的用語。蘆葦的比喻出自《雜阿含經》，用來說明識與名色。</p>
+<aside>現在進入最重要的一題。如果一切都依靠別的東西，整體結構是什麼樣子？有三種可能。第一，有地基，最後停在某個不靠別人的東西上。這是我們的直覺，但這正是龍樹要否定的自性。第二，無限後退，一層靠一層，沒有盡頭。第三，互相依靠，像兩束蘆葦靠在一起站立。當代形上學稱這個問題為奠基理論。基礎論者認為，沒有地基，存在就永遠在賒帳。中觀的回答是，誰規定存在要先付清？韋斯特霍夫認為，中觀的核心就是反基礎論，而且這個立場至今沒有被證明不一致。</aside>
+</section>
+<section data-n="12" id="step" lang="zh-Hant">
+<svg aria-label="由自性到無的四步" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="step-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><path d="M518 322 L542 322" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#step-1E2B28)"/><path d="M944 322 L968 322" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#step-1E2B28)"/><path d="M1370 322 L1394 322" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#step-1E2B28)"/></svg>
+<p class="eye">一　否定的對象</p>
+<h2>四步推出：不是有，也不是無</h2>
+<div class="box mist c" style="left:128px;top:215px;width:386px;height:215px"><h3>一</h3><p class="sm b">自性</p><p>眾緣所成的，<br>就沒有自性</p></div>
+<div class="box mist c" style="left:554px;top:215px;width:386px;height:215px"><h3>二</h3><p class="sm b">他性</p><p>他性是「別人的自性」；<br>沒有自性，就沒有他性</p></div>
+<div class="box ochre c" style="left:980px;top:215px;width:386px;height:215px"><h3>三</h3><p class="sm b">有</p><p>離開自性與他性，<br>還有什麼可以叫「有」？</p></div>
+<div class="box teal c" style="left:1406px;top:215px;width:386px;height:215px"><h3>四</h3><p class="sm b">無</p><p>無是「有」壞了；<br>沒有有，也就沒有無</p></div>
+<div class="box deepb" style="left:128px;top:465px;width:812px;height:205px"><p class="q">「有若不成者，無云何可成？<br>因有有法故，有壞名為無。」</p><p class="sm">《中論・觀有無品》</p></div>
+<div class="box white" style="left:980px;top:465px;width:812px;height:205px"><h3>關鍵是第四步</h3><p>一般人聽到「不是有」，就想「那就是無」。龍樹說：「無」是<b>寄生</b>在「有」上面的概念。</p></div>
+<div class="box teal" style="left:128px;top:695px;width:812px;height:190px"><h3>所以空不等於不存在</h3><p>「不存在」需要先承認有某個實在的東西，後來沒有了。中觀<b>從來沒有</b>承認過它。</p></div>
+<div class="box mist" style="left:980px;top:695px;width:812px;height:190px"><h3>類比</h3><p>問「法國現在的國王是不是禿頭」，回答「不是」，並不表示他頭髮很多。<b>前提</b>先錯了。</p></div>
+<p class="src">「法國國王」借用 Russell 與 Strawson 討論過的例子，為類比；龍樹並沒有提出預設理論。</p>
+<aside>觀有無品只有十一首偈頌，但是可以當作整部中論的縮影。看四個步驟。第一，眾緣所成的，就沒有自性。第二，他性其實是別人的自性，沒有自性，也就沒有他性。第三，離開自性和他性，還有什麼可以叫做有？第四步最關鍵。一般人聽到不是有，就會想，那就是無。龍樹說，無是有壞掉以後的名稱，它寄生在有上面。從來沒有過實在的有，也就沒有實在的無。所以空不等於不存在。羅素的例子可以幫助理解，法國現在的國王是不是禿頭，問題是前提先錯了。</aside>
+</section>
+<section data-n="13" id="extremes" lang="zh-Hant">
+<svg aria-label="常見、中道、斷見" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="extremes-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><rect x="128" y="250" width="500" height="170" rx="12" fill="#E6B94F"/><text x="378" y="312" text-anchor="middle" font-size="42" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">常見</text><text x="378" y="362" text-anchor="middle" font-size="28" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有自性，就不會變</text><rect x="1292" y="250" width="500" height="170" rx="12" fill="#A8482A"/><text x="1542" y="312" text-anchor="middle" font-size="42" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">斷見</text><text x="1542" y="362" text-anchor="middle" font-size="28" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">先前有，現在沒有了</text><rect x="710" y="250" width="500" height="170" rx="10" fill="#1F5A4C"/><text x="960.0" y="329.0" text-anchor="middle" font-size="46" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中道</text><text x="960.0" y="378.7" text-anchor="middle" font-size="37" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">依緣而起，如幻如化</text><path d="M706 335 L638 335" fill="none" stroke="#1E2B28" stroke-width="6" marker-end="url(#extremes-1E2B28)"/><path d="M1214 335 L1282 335" fill="none" stroke="#1E2B28" stroke-width="6" marker-end="url(#extremes-1E2B28)"/><text x="672" y="470" text-anchor="middle" font-size="26" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不落入</text><text x="1248" y="470" text-anchor="middle" font-size="26" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不落入</text></svg>
+<p class="eye">一　否定的對象</p>
+<h2>中道不是折衷：兩個極端共用一個前提</h2>
+<div class="box deepb" style="left:128px;top:515px;width:812px;height:180px"><p class="q">「佛能滅有無，如化迦旃延，<br>經中之所說，離有亦離無。」</p><p class="sm">《中論・觀有無品》</p></div>
+<div class="box deepb" style="left:980px;top:515px;width:812px;height:180px"><p class="q">「定有則著常，定無則著斷，<br>是故有智者，不應著有無。」</p><p class="sm">同上</p></div>
+<div class="box white" style="left:128px;top:720px;width:812px;height:165px"><h3>唯一點名的經</h3><p>《中論》很少引經，這裡明白提到佛對迦旃延的教導，顯示龍樹認為自己<b>沒有創新</b>。</p></div>
+<div class="box teal" style="left:980px;top:720px;width:812px;height:165px"><h3>一個漂亮的觀察</h3><p>常見與斷見看似相反，其實<b>共用同一個前提</b>：東西有自性。</p></div>
+<p class="src">《迦旃延經》見《雜阿含經》301 經與巴利《相應部》12.15。</p>
+<aside>中道常常被誤解成折衷，好像有和無各取一半。看圖就知道不是。常見說，東西有自性，所以不會變。斷見說，東西先前真的有，現在沒有了。這兩個看似相反，其實共用同一個前提，就是東西有自性。只要這個前提拿掉，兩邊同時失去依據。所以中道不是在兩點之間找一個位置，而是離開那條線。龍樹在這裡明白提到佛對迦旃延的教導，這部經收在雜阿含裡，巴利相應部也有。他要說的是，我沒有創新，佛陀早就這樣說了。</aside>
+</section>
+<section data-n="14" id="three" lang="zh-Hant">
+<svg aria-label="緣起與空、假名、中道" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="three-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker><marker id="three-A8482A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A8482A" stroke="none"/></marker><marker id="three-E6B94F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E6B94F" stroke="none"/></marker></defs><rect x="340" y="415" width="280" height="90" rx="10" fill="#1F5A4C"/><text x="480.0" y="475.12" text-anchor="middle" font-size="42" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">緣起</text><rect x="130" y="606" width="220" height="82" rx="10" fill="#A8482A"/><text x="240.0" y="660.68" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">空</text><rect x="370" y="606" width="220" height="82" rx="10" fill="#E6B94F"/><text x="480.0" y="659.96" text-anchor="middle" font-size="36" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">假名</text><rect x="610" y="606" width="220" height="82" rx="10" fill="#1E2B28"/><text x="720.0" y="659.96" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中道</text><path d="M420 510 L262 598" fill="none" stroke="#A8482A" stroke-width="6" marker-end="url(#three-A8482A)"/><path d="M480 510 L480 598" fill="none" stroke="#E6B94F" stroke-width="6" marker-end="url(#three-E6B94F)"/><path d="M540 510 L698 598" fill="none" stroke="#1E2B28" stroke-width="6" marker-end="url(#three-1E2B28)"/><text x="480" y="742" text-anchor="middle" font-size="28" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">同一件事的三種說法，不是三件事</text></svg>
+<p class="eye">一　否定的對象</p>
+<h2>三是偈：一個等式，四種讀法</h2>
+<div class="box deepb" style="left:128px;top:215px;width:792px;height:180px"><p class="q">「眾因緣生法，我說即是無，<br>亦為是假名，亦是中道義。」</p><p class="sm">《中論・觀四諦品》</p></div>
+<table style="position:absolute;margin:0;font-size:25px;left:960px;top:215px;width:832px">
+<tr><th style="width:22%">讀法</th><th style="width:52%">「空」與「假名」的關係</th><th style="width:26%">強調</th></tr>
+<tr><td>青目</td><td>無自性故空；空也空，為引導眾生以假名說</td><td>空也只是方便</td></tr>
+<tr><td>月稱（大意）</td><td>空就是依靠而施設，像車依靠零件</td><td>概念的依賴</td></tr>
+<tr><td>天台智顗</td><td>空、假、中三諦，互相具足</td><td>圓融</td></tr>
+<tr><td>當代的批評</td><td>把一切都說成名言，不是龍樹的本意</td><td>語言的教學用途</td></tr>
+</table>
+<div class="box teal" style="left:960px;top:590px;width:832px;height:295px"><h3>為什麼一首偈頌這樣重要？</h3><p>它把<b>存在論</b>（緣起）、<b>否定</b>（空）、<b>語言</b>（假名）、<b>實踐</b>（中道），用「即是」連在一起。</p><p>Garfield 認為，整部《中論》都為這個等式服務。</p></div>
+<div class="box mist" style="left:128px;top:785px;width:792px;height:100px"><p>「無」在這裡就是「空」：青目註作「我說即是空」。</p></div>
+<p class="src">青目原文：「空亦復空，但為引導眾生故，以假名說」。當代批評見 Berger（2010）。</p>
+<aside>這是中論最有名的偈頌，漢傳叫做三是偈。眾因緣生的法，就是空，也是假名，也是中道。注意，這是同一件事的三種說法，不是三件事。但是怎麼理解它們的關係，各家不同。青目說，空也是空，只為了引導眾生，用假名來說。月稱強調依靠而施設，像車依靠零件而得名。天台智顗由此發展出空假中三諦。當代也有學者批評，月稱的讀法把一切都說成名言，不是龍樹的本意。這首偈頌把存在論、否定、語言和實踐連在一起，所以成為各家必爭之地。</aside>
+</section>
+<section data-n="15" id="toolbox" lang="zh-Hant">
+<svg aria-label="論式與章節的對照圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><text x="410" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><text x="410" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">因緣</text><text x="514" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><text x="514" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">去來</text><text x="618" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7</text><text x="618" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三相</text><text x="722" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">10</text><text x="722" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">燃可燃</text><text x="826" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">12</text><text x="826" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">苦</text><text x="930" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">14</text><text x="930" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">合</text><text x="1034" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">19</text><text x="1034" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">時</text><text x="1138" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">20</text><text x="1138" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">因果</text><text x="1242" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">22</text><text x="1242" y="284" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">如來</text><text x="150" y="340" text-anchor="start" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一與異</text><path d="M150 364 H1300" stroke="#DCE7E3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="330" r="5" fill="#AFC0BA" opacity="1"/><circle cx="514" cy="330" r="19" fill="#1F5A4C" opacity="1"/><circle cx="618" cy="330" r="5" fill="#AFC0BA" opacity="1"/><circle cx="722" cy="330" r="19" fill="#1F5A4C" opacity="1"/><circle cx="826" cy="330" r="5" fill="#AFC0BA" opacity="1"/><circle cx="930" cy="330" r="19" fill="#1F5A4C" opacity="1"/><circle cx="1034" cy="330" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1138" cy="330" r="19" fill="#1F5A4C" opacity="1"/><circle cx="1242" cy="330" r="19" fill="#1F5A4C" opacity="1"/><text x="150" y="402" text-anchor="start" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有與無</text><path d="M150 426 H1300" stroke="#DCE7E3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="392" r="19" fill="#A8482A" opacity="1"/><circle cx="514" cy="392" r="5" fill="#AFC0BA" opacity="1"/><circle cx="618" cy="392" r="5" fill="#AFC0BA" opacity="1"/><circle cx="722" cy="392" r="5" fill="#AFC0BA" opacity="1"/><circle cx="826" cy="392" r="5" fill="#AFC0BA" opacity="1"/><circle cx="930" cy="392" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1034" cy="392" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1138" cy="392" r="19" fill="#A8482A" opacity="1"/><circle cx="1242" cy="392" r="5" fill="#AFC0BA" opacity="1"/><text x="150" y="464" text-anchor="start" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三時</text><path d="M150 488 H1300" stroke="#DCE7E3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="454" r="5" fill="#AFC0BA" opacity="1"/><circle cx="514" cy="454" r="19" fill="#E6B94F" opacity="1"/><circle cx="618" cy="454" r="19" fill="#E6B94F" opacity="1"/><circle cx="722" cy="454" r="5" fill="#AFC0BA" opacity="1"/><circle cx="826" cy="454" r="5" fill="#AFC0BA" opacity="1"/><circle cx="930" cy="454" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1034" cy="454" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1138" cy="454" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1242" cy="454" r="5" fill="#AFC0BA" opacity="1"/><text x="150" y="526" text-anchor="start" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">四門</text><path d="M150 550 H1300" stroke="#DCE7E3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="516" r="19" fill="#1F5A4C" opacity="1"/><circle cx="514" cy="516" r="5" fill="#AFC0BA" opacity="1"/><circle cx="618" cy="516" r="19" fill="#1F5A4C" opacity="1"/><circle cx="722" cy="516" r="5" fill="#AFC0BA" opacity="1"/><circle cx="826" cy="516" r="19" fill="#1F5A4C" opacity="1"/><circle cx="930" cy="516" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1034" cy="516" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1138" cy="516" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1242" cy="516" r="5" fill="#AFC0BA" opacity="1"/><text x="150" y="588" text-anchor="start" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五求</text><path d="M150 612 H1300" stroke="#DCE7E3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="578" r="5" fill="#AFC0BA" opacity="1"/><circle cx="514" cy="578" r="5" fill="#AFC0BA" opacity="1"/><circle cx="618" cy="578" r="5" fill="#AFC0BA" opacity="1"/><circle cx="722" cy="578" r="19" fill="#A8482A" opacity="1"/><circle cx="826" cy="578" r="5" fill="#AFC0BA" opacity="1"/><circle cx="930" cy="578" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1034" cy="578" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1138" cy="578" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1242" cy="578" r="19" fill="#A8482A" opacity="1"/><text x="150" y="650" text-anchor="start" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無窮後退</text><path d="M150 674 H1300" stroke="#DCE7E3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="640" r="5" fill="#AFC0BA" opacity="1"/><circle cx="514" cy="640" r="5" fill="#AFC0BA" opacity="1"/><circle cx="618" cy="640" r="19" fill="#E6B94F" opacity="1"/><circle cx="722" cy="640" r="5" fill="#AFC0BA" opacity="1"/><circle cx="826" cy="640" r="5" fill="#AFC0BA" opacity="1"/><circle cx="930" cy="640" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1034" cy="640" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1138" cy="640" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1242" cy="640" r="5" fill="#AFC0BA" opacity="1"/><text x="150" y="712" text-anchor="start" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">相待循環</text><path d="M150 736 H1300" stroke="#DCE7E3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="702" r="5" fill="#AFC0BA" opacity="1"/><circle cx="514" cy="702" r="5" fill="#AFC0BA" opacity="1"/><circle cx="618" cy="702" r="5" fill="#AFC0BA" opacity="1"/><circle cx="722" cy="702" r="19" fill="#1F5A4C" opacity="1"/><circle cx="826" cy="702" r="5" fill="#AFC0BA" opacity="1"/><circle cx="930" cy="702" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1034" cy="702" r="19" fill="#1F5A4C" opacity="1"/><circle cx="1138" cy="702" r="5" fill="#AFC0BA" opacity="1"/><circle cx="1242" cy="702" r="5" fill="#AFC0BA" opacity="1"/></svg>
+<p class="eye">二　論證的形式</p>
+<h2>《中論》的工具箱：七種論式、九個例子</h2>
+<div class="box teal" style="left:1350px;top:215px;width:442px;height:540px"><h3>七種工具</h3><p>先列出<b>所有</b>可能，再逐一排除。</p><p>龍樹很少提出新理論，他用同樣幾種工具，換不同的材料。</p><p>認得工具，就容易讀了。</p></div>
+<div class="box white c" style="left:128px;top:785px;width:1664px;height:100px"><p><b>共同的格式：</b>若甲有自性，則只有 A、B、C 三種可能；三種都不成立；所以<b>甲沒有自性</b>。</p></div>
+<p class="src">只標出各品較明顯的論式，並非完整統計；品名用簡稱。</p>
+<aside>第二段，回答第二個質問，怎麼證明？中論看起來很散，二十七品談二十七個題目。但是把論證的形式抽出來，工具只有幾種。這張圖，橫的是章節，直的是論式。一與異，兩個東西是同一個還是不同。有與無，結果是先有還是先無。三時，過去、未來、現在。四門，自生、他生、共生、無因生。五求，五種關係都找過。還有無窮後退，以及互相等待的循環。共同的格式是，先列出所有可能，再逐一排除。所以評估龍樹，要問兩件事，可能性有沒有列完，每一項排除得對不對。</aside>
+</section>
+<section data-n="16" id="gates" lang="zh-Hant">
+<p class="eye">二　論證的形式</p>
+<h2>四門不生：排除每一種「真正的產生」</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:180px"><p class="q">「諸法不自生，亦不從他生，<br>不共不無因，是故知無生。」</p><p class="sm">《中論・觀因緣品》</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:180px"><h3>先看清楚結論</h3><p>不是「沒有東西出現」，而是沒有<b>有自性的東西</b>，以有自性的方式生起。</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:420px;width:1664px">
+<tr><th style="width:11%">四門</th><th style="width:22%">誰的主張</th><th style="width:38%">青目的反駁</th><th style="width:29%">今天會怎麼說</th></tr>
+<tr><td>自生</td><td>數論：果已在因中</td><td>不需要條件；而且會一生再生，沒有窮盡</td><td>預先存在，就不必再產生</td></tr>
+<tr><td>他生</td><td>勝論、說一切有部</td><td>沒有自性，也就沒有他性</td><td>全然不同的兩物，如何連結？</td></tr>
+<tr><td>共生</td><td>兩者綜合</td><td>同時有前兩種過失</td><td>缺點不會互相抵消</td></tr>
+<tr><td>無因生</td><td>偶然論者</td><td>布施的人該下地獄，造惡的人該生天</td><td>規律會變得無法解釋</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:765px;width:1664px;height:120px"><p><b>最受爭議的是「他生」：</b>種子與芽不同，日常看來沒有問題。只有把「他」理解為<b>各自有獨立自性</b>時，連結才成為難題。論證的力量，依靠這個很強的讀法。</p></div>
+<p class="src">青目註見《觀因緣品》。「誰的主張」依後代註釋家的歸類。</p>
+<aside>這是中論正文的第一首偈頌。東西怎麼產生？只有四種可能，從自己、從別的、兩者合起來、沒有原因。青目的反駁是這樣。自生，就不需要條件，而且會一生再生，沒有窮盡。他生，沒有自性，也就沒有他性。共生，同時有前兩種過失。無因生，那麼布施的人也可能下地獄，規律就沒有了。請先看清楚結論，不是沒有東西出現，而是沒有以自性的方式生起。最受爭議的是他生。種子和芽本來就不同，有什麼問題？只有把他理解為各自有獨立自性時，連結才會變成難題。</aside>
+</section>
+<section data-n="17" id="cause" lang="zh-Hant">
+<p class="eye">二　論證的形式</p>
+<h2>因中有果，還是無果？兩個都對，兩個都錯</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:180px"><p class="q">「若眾緣和合，而有果生者，<br>和合中已有，何須和合生？」</p><p class="sm">《中論・觀因果品》</p></div>
+<div class="box deepb" style="left:980px;top:215px;width:812px;height:180px"><p class="q">「若眾緣和合，是中無果者，<br>云何從眾緣，和合而果生？」</p><p class="sm">同上</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:420px;width:1664px">
+<tr><th style="width:16%"></th><th style="width:42%">果先在因中</th><th style="width:42%">果不在因中</th></tr>
+<tr><td>主張者</td><td>數論：陶器已在泥土裡</td><td>勝論：陶器是全新的東西</td></tr>
+<tr><td>優點</td><td>說明了為什麼不會亂生：芝麻才能榨油</td><td>說明了什麼是真的新</td></tr>
+<tr><td>難題</td><td>那何必再加工？泥土為什麼不能裝水？</td><td>那為什麼不能從沙子榨油？</td></tr>
+<tr><td>共同的預設</td><td>果有自性：要麼已經有，要麼還沒有</td><td>果有自性：要麼已經有，要麼還沒有</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:765px;width:812px;height:120px"><p><b>中觀的診斷：</b>兩邊都有道理，也都無法說服對方，因為它們把「果」當成一個<b>固定的東西</b>。</p></div>
+<div class="box mist" style="left:980px;top:765px;width:812px;height:120px"><p><b>當代對照：</b>休謨也找不到因果的必然連結，但他訴諸<b>習慣</b>；龍樹則說那是<b>相依</b>。</p></div>
+<p class="src">芝麻、泥土為印度哲學常用的例子；休謨的比較見當代研究，只取相似之處。</p>
+<aside>印度哲學有一場長久的爭論，結果是不是已經在原因裡？數論派說是，陶器已經在泥土裡，否則為什麼芝麻能榨油，沙子不能？勝論派說不是，陶器是全新的東西，否則泥土為什麼不能裝水？龍樹把兩邊的反駁都借來用。若已經有，何必再和合？若沒有，和合了為什麼會有？中觀的診斷是，兩邊都把果當成一個固定的東西，要麼已經有，要麼還沒有。西方讀者會想到休謨，他也找不到因果的必然連結。但是休謨訴諸心理的習慣，龍樹則說那是相依的關係。</aside>
+</section>
+<section data-n="18" id="motion" lang="zh-Hant">
+<svg aria-label="已去、去時、未去的路徑圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M170 430 H1080" stroke="#AFC0BA" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="170" y="418" width="380" height="24" rx="6" fill="#A9CDBF"/><rect x="700" y="418" width="380" height="24" rx="6" fill="#A9CDBF"/><circle cx="625" cy="430" r="62" fill="#E6B94F" opacity="1"/><text x="625" y="441" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正在走</text><text x="360" y="400" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">已經走過</text><text x="890" y="400" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">還沒走到</text><text x="360" y="500" text-anchor="middle" font-size="27" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">走已經結束了</text><text x="890" y="500" text-anchor="middle" font-size="27" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">走還沒有開始</text><text x="625" y="540" text-anchor="middle" font-size="27" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">離開「走」，哪有「正在走」？</text></svg>
+<p class="eye">二　論證的形式</p>
+<h2>去來品（上）：「走」在哪裡？</h2>
+<div class="box deepb" style="left:1140px;top:215px;width:652px;height:255px"><p class="q">「已去無有去，未去亦無去，<br>離已去未去，去時亦無去。」</p><p class="sm">《中論・觀去來品》</p></div>
+<div class="box white" style="left:1140px;top:495px;width:652px;height:155px"><h3>對手的回答</h3><p>腳在動的地方，就是「正在走」，走就在那裡。</p></div>
+<div class="box white" style="left:128px;top:595px;width:972px;height:290px"><h3>龍樹的追問：屬性重複</h3><p class="arg"><b>P1</b>「正在走的路」之所以叫這個名字，是因為有走。</p><p class="arg"><b>P2</b>若再說「正在走的路上<b>有</b>走」，就有兩個走。</p><p class="arg"><b>P3</b>有兩個走，就要有兩個走的人。</p><p class="arg"><b>C</b>所以，「走」不能當作另外一個東西加進去。</p></div>
+<div class="box teal" style="left:1140px;top:675px;width:652px;height:210px"><h3>和芝諾一樣嗎？</h3><p>芝諾談時空能不能無限分割；這裡問的是，「走」這個<b>性質</b>要放在哪裡。</p></div>
+<p class="src">「屬性重複」的分析見 Westerhoff（2008）；也有學者採取較接近芝諾的讀法。</p>
+<aside>觀去來品是中論最有名、也最難的一品。龍樹問，走在哪裡？已經走過的路上，走已經結束了。還沒走到的路上，走還沒有開始。對手說，正在走的地方就有走。龍樹追問，正在走的路，之所以叫這個名字，本來就是因為有走。你再說它上面有走，就有了兩個走。有兩個走，就要有兩個走的人。這和芝諾很像嗎？表面上像。但是韋斯特霍夫認為，重點不在時間和空間能不能無限分割，而在於性質和擁有性質的東西，是什麼關係。所以這是一個關於屬性的論證，運動只是例子。</aside>
+</section>
+<section data-n="19" id="mover" lang="zh-Hant">
+<svg aria-label="走的人與走互相定義" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="mover-1F5A4C" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F5A4C" stroke="none"/></marker><marker id="mover-A8482A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A8482A" stroke="none"/></marker></defs><rect x="140" y="250" width="260" height="100" rx="10" fill="#1F5A4C"/><text x="270.0" y="313.68" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">走的人</text><rect x="720" y="250" width="260" height="100" rx="10" fill="#A8482A"/><text x="850.0" y="315.12" text-anchor="middle" font-size="42" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">走</text><path d="M406 292 L710 292" fill="none" stroke="#1F5A4C" stroke-width="6" marker-end="url(#mover-1F5A4C)"/><path d="M714 316 L410 316" fill="none" stroke="#A8482A" stroke-width="6" marker-end="url(#mover-A8482A)"/><text x="560" y="274" text-anchor="middle" font-size="24" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有人，誰走？</text><text x="560" y="350" text-anchor="middle" font-size="24" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有走，憑什麼叫走的人？</text></svg>
+<p class="eye">二　論證的形式</p>
+<h2>去來品（下）：走的人與走</h2>
+<div class="box deepb" style="left:1010px;top:215px;width:782px;height:180px"><p class="q">「若離於去者，去法不可得；<br>以無去法故，何得有去者？」</p><p class="sm">《中論・觀去來品》</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:430px;width:1664px">
+<tr><th style="width:24%">關係</th><th style="width:38%">如果成立……</th><th style="width:38%">結果</th></tr>
+<tr><td>走的人就是走</td><td>行動者與行動是同一個</td><td>說「他走」等於說「走走」</td></tr>
+<tr><td>走的人不同於走</td><td>兩者各自獨立</td><td>可以有「不在走的走的人」</td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:528px;height:235px"><h3>語言的陷阱</h3><p>「他走」有主詞、有動詞，我們就以為世界上有<b>兩個東西</b>。</p></div>
+<div class="box white" style="left:696px;top:650px;width:528px;height:235px"><h3>可以推廣</h3><p>看與看的人、煩惱與有煩惱的人、業與造業的人，結構完全相同。</p></div>
+<div class="box teal" style="left:1264px;top:650px;width:528px;height:235px"><h3>真正的目標</h3><p>這裡的「去來」，也暗指<b>輪迴</b>。沒有一個東西從這一生走到下一生。</p></div>
+<p class="src">去來與輪迴的關聯，見 Westerhoff（2008）等。月稱在註釋中也舉「不在走的走的人」之類的歸謬。</p>
+<aside>上一頁談走在哪裡，這一頁談走的人和走，是什麼關係。如果走的人就是走，那麼說他走，等於說走走，沒有意義。如果走的人不同於走，那麼可以有一個不在走的走的人，也沒有意義。沒有走，憑什麼叫走的人？沒有走的人，誰在走？兩者互相定義，誰也不能先成立。龍樹在提醒我們，語言有主詞和動詞，我們就以為世界上有兩個東西。這個結構可以推廣到看與看的人、業與造業的人。而且去來這個詞，也暗指輪迴，沒有一個東西從這一生走到下一生。</aside>
+</section>
+<section data-n="20" id="fire" lang="zh-Hant">
+<svg aria-label="火與木柴" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><g transform="translate(290 430) scale(1.25)"><path d="M0 -150 C70 -70 85 -10 55 40 C35 80 -35 80 -55 40 C-85 -10 -40 -40 0 -150 Z" fill="#A8482A"/><path d="M0 -60 C35 -20 40 15 22 42 C10 60 -14 60 -24 42 C-40 10 -20 -10 0 -60 Z" fill="#E6B94F"/></g><rect x="560" y="330" width="230" height="90" rx="10" fill="#E6B94F"/><text x="675.0" y="387.96" text-anchor="middle" font-size="36" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">木柴</text><text x="290" y="560" text-anchor="middle" font-size="28" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">火（燃）</text><text x="675" y="470" text-anchor="middle" font-size="28" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">可燃</text></svg>
+<p class="eye">二　論證的形式</p>
+<h2>燃與可燃：五種關係都不成立</h2>
+<div class="box deepb" style="left:960px;top:215px;width:832px;height:180px"><p class="q">「可燃即非燃，離可燃無燃；燃無有可燃，<br>燃中無可燃，可燃中無燃。」</p><p class="sm">《中論・觀燃可燃品》</p></div>
+<table style="position:absolute;margin:0;font-size:25px;left:960px;top:405px;width:832px">
+<tr><th style="width:22%">五求</th><th style="width:30%">若火與柴……</th><th style="width:48%">過失</th></tr>
+<tr><td>一、相同</td><td>是同一個</td><td>燒的與被燒的不分</td></tr>
+<tr><td>二、不同</td><td>各自獨立</td><td>沒有柴也能有火</td></tr>
+<tr><td>三、擁有</td><td>火擁有柴</td><td>要先有兩個東西</td></tr>
+<tr><td>四、在內</td><td>柴在火裡</td><td>像盤中的果子，仍是兩個</td></tr>
+<tr><td>五、在內</td><td>火在柴裡</td><td>那麼柴一直都在燒</td></tr>
+</table>
+<div class="box white" style="left:128px;top:600px;width:792px;height:165px"><h3>相待也不行</h3><p>「火靠柴，柴靠火」：那麼先有的是<b>哪一個</b>？</p></div>
+<div class="box teal c" style="left:128px;top:790px;width:1664px;height:95px"><p>月稱再加兩項，成為<b>七相推求</b>：不只是零件的聚合，也不是零件的形狀。車子七處都找不到，仍然可以坐。</p></div>
+<p class="src">五求的「過失」一欄為白話改寫。犢子部的比喻見《俱舍論・破執我品》等。</p>
+<aside>火和柴的關係，是中觀最好用的模型，因為佛教內部的犢子部，正是用火和柴，來比喻補特伽羅和五蘊。龍樹檢查五種關係。相同，那麼燒的和被燒的就不分了。不同，那麼沒有柴也能有火。火擁有柴、柴在火裡、火在柴裡，都要先有兩個獨立的東西。那麼說它們互相依靠呢？龍樹問，先要有哪一個，另一個才能靠它？後來月稱再加兩項，不只是零件的聚合，也不是形狀，成為七相推求。車子七個地方都找不到，可是仍然可以坐。找不到，正是它能用的原因。</aside>
+</section>
+<section data-n="21" id="self" lang="zh-Hant">
+<svg aria-label="由無我到戲論止息的四步" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="self-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><path d="M518 722 L542 722" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#self-1E2B28)"/><path d="M944 722 L968 722" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#self-1E2B28)"/><path d="M1370 722 L1394 722" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#self-1E2B28)"/></svg>
+<p class="eye">二　論證的形式</p>
+<h2>觀法品：論證如何通向解脫</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:180px"><p class="q">「若我是五陰，我即為生滅；<br>若我異五陰，則非五陰相。」</p><p class="sm">《中論・觀法品》</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:180px"><h3>論證很短，因為前人已經做完</h3><p>一與異的兩難，早在《阿含經》就有。這裡的新意在<b>後面</b>。</p></div>
+<div class="box rust" style="left:128px;top:425px;width:1664px;height:185px"><h3>最容易忽略的一首</h3><p>「諸佛或說我，或說於無我；<b>諸法實相中，無我無非我</b>。」「無我」也是藥，不是最後的事實。若把「沒有我」當成一個新的發現來抓住，就又有了一個東西。</p></div>
+<div class="box mist c" style="left:128px;top:640px;width:386px;height:165px"><h3>無我</h3><p>兩條路都找不到「我」</p></div>
+<div class="box mist c" style="left:554px;top:640px;width:386px;height:165px"><h3>無我所</h3><p>沒有我，也就沒有<br>「我的」</p></div>
+<div class="box ochre c" style="left:980px;top:640px;width:386px;height:165px"><h3>業、煩惱滅</h3><p>它們來自<br>分別與戲論</p></div>
+<div class="box teal c" style="left:1406px;top:640px;width:386px;height:165px"><h3>戲論滅</h3><p>在空之中止息</p></div>
+<div class="box mist c" style="left:128px;top:830px;width:1664px;height:60px"><p>認知錯誤 → 情緒 → 行為 → 受苦。《中論》的論證，服務於這條因果鏈。</p></div>
+<p class="src">「戲論」（prapañca）指概念的增生擴散。「業煩惱非實，入空戲論滅」見同品。</p>
+<aside>觀法品是中論最接近修行指南的一品。論證很短，我若是五陰，就會生滅；我若不同於五陰，就沒有五陰的特徵，找不到。這個兩難在阿含經就有了。新意在後面。龍樹說，佛有時說我，有時說無我，諸法實相中，無我，也無非我。所以無我也是藥，不是最後的事實。下面這條鏈說明論證怎樣通向解脫。沒有我，就沒有我的。業和煩惱來自分別和戲論，而戲論在空之中止息。所以中觀不是為了贏得辯論，論證是用來拆除一個造成痛苦的認知習慣。</aside>
+</section>
+<section data-n="22" id="time" lang="zh-Hant">
+<svg aria-label="現在與未來都要依靠過去" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="time-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><rect x="150" y="240" width="250" height="90" rx="10" fill="#A9CDBF"/><text x="275.0" y="297.96" text-anchor="middle" font-size="36" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">過去</text><rect x="450" y="240" width="250" height="90" rx="10" fill="#1F5A4C"/><text x="575.0" y="297.96" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">現在</text><rect x="750" y="240" width="250" height="90" rx="10" fill="#E6B94F"/><text x="875.0" y="297.96" text-anchor="middle" font-size="36" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">未來</text><path d="M440 360 C400 400 320 400 285 340" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#time-1E2B28)"/><path d="M860 340 C800 430 640 420 590 340" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#time-1E2B28)"/><text x="500" y="450" text-anchor="middle" font-size="27" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">要靠過去才能叫「現在」「未來」</text></svg>
+<p class="eye">二　論證的形式</p>
+<h2>觀時品：六首偈頌拆掉時間</h2>
+<div class="box deepb" style="left:1060px;top:215px;width:732px;height:235px"><p class="q">「因物故有時，離物何有時？<br>物尚無所有，何況當有時！」</p><p class="sm">《中論・觀時品》</p></div>
+<div class="box white" style="left:128px;top:490px;width:812px;height:215px"><h3>第一個難題：如何依靠不在的東西？</h3><p>現在靠過去才成為現在。若兩者有關係，過去就要<b>在</b>現在；若過去不在，就無從依靠。</p></div>
+<div class="box white" style="left:980px;top:490px;width:812px;height:215px"><h3>第二個難題：時間住嗎？</h3><p>時間若停住，就不是時間；若不停住，就抓不到。所以時間不是一條<b>獨立的河</b>。</p></div>
+<table style="position:absolute;margin:0;font-size:25px;left:128px;top:715px;width:1664px">
+<tr><th style="width:26%">當代的立場</th><th style="width:37%">主張</th><th style="width:37%">龍樹會怎麼說</th></tr>
+<tr><td>絕對時間（牛頓）</td><td>時間不靠事物，自己流動</td><td>離物何有時？</td></tr>
+<tr><td>關係論（萊布尼茲）</td><td>時間是事物之間的次序</td><td>接近，但事物也沒有自性</td></tr>
+</table>
+<p class="src">兩個比較為類比。說一切有部主張三世實有，是這一品的直接背景之一。</p>
+<aside>觀時品只有六首偈頌。第一個難題，現在要靠過去，才能叫現在。但是如果兩者有關係，過去就要在現在；如果過去不在，就無從依靠。這和麥塔加的時間論證有相似的味道。第二個難題，時間若停住，就不是時間，若不停住，就抓不到。最後的結論是，因物故有時，離物何有時？時間不是一條獨立的河，它依靠事物的變化。這很接近萊布尼茲的關係論。但是龍樹再走一步，連事物也沒有自性，所以時間也不能靠事物而變成實有。</aside>
+</section>
+<section data-n="23" id="marks" lang="zh-Hant">
+<svg aria-label="生的無窮後退" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="marks-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><rect x="150" y="240" width="220" height="90" rx="10" fill="#A9CDBF"/><text x="260.0" y="296.52" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">事物</text><path d="M412 285 L380 285" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#marks-1E2B28)"/><rect x="420" y="240" width="220" height="90" rx="10" fill="#1F5A4C"/><text x="530.0" y="296.52" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">生</text><path d="M682 285 L650 285" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#marks-1E2B28)"/><rect x="690" y="240" width="220" height="90" rx="10" fill="#A8482A"/><text x="800.0" y="296.52" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">生的生</text><path d="M952 285 L920 285" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#marks-1E2B28)"/><rect x="960" y="240" width="220" height="90" rx="10" fill="#E6B94F"/><text x="1070.0" y="296.52" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">生生的生</text><path d="M1222 285 L1190 285" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#marks-1E2B28)"/><text x="1280" y="298" text-anchor="middle" font-size="44" font-weight="700" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">……</text><text x="700" y="385" text-anchor="middle" font-size="28" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">每一個「生」，都需要另一個「生」使它生起</text></svg>
+<p class="eye">二　論證的形式</p>
+<h2>三相品：生，也需要「生」嗎？</h2>
+<div class="box white" style="left:1380px;top:215px;width:412px;height:190px"><p>有為法有三個特徵：<b>生、住、滅</b>。它們自己也是有為法嗎？</p></div>
+<div class="box deepb" style="left:128px;top:430px;width:812px;height:180px"><p class="q">「若謂生住滅，更有有為相，<br>是即為無窮；無即非有為。」</p><p class="sm">《中論・觀三相品》</p></div>
+<div class="box white" style="left:980px;top:430px;width:812px;height:180px"><h3>說一切有部的方案</h3><p>設一個「生生」：<b>生</b>使事物生起，<b>生生</b>使「生」生起，互相支援，兩步就停。</p></div>
+<div class="box rust" style="left:128px;top:635px;width:812px;height:250px"><h3>龍樹的反駁</h3><p>生生由生來，生又由生生來。那麼「生」還沒有生起時，<b>拿什麼</b>去生「生生」？</p><p>用循環擋住後退，仍要說明誰先開始。</p></div>
+<div class="box teal" style="left:980px;top:635px;width:812px;height:250px"><h3>留意：這會不會打到自己？</h3><p>第 11 頁的「互相依靠」也是循環。差別在於：對手的「生」是<b>實有的原因</b>，要真的出力；中觀的相依，不負擔這種工作。</p></div>
+<p class="src">說一切有部的生、住、異、滅與「隨相」，見《俱舍論・根品》。右下的回應為本簡報整理。</p>
+<aside>有為法有生、住、滅三個特徵。龍樹問，生自己也是有為法嗎？如果是，它也需要另一個生，於是無窮後退。如果不是，那它就是無為法，無為法怎麼能成為有為法的特徵？說一切有部有一個聰明的方案，設一個生生，兩者互相支援，兩步就停。龍樹說，生還沒有生起的時候，拿什麼去生生生？請各位注意，這裡有一個很好的自我檢查，中觀自己也講互相依靠，會不會打到自己？回答是，對手的生是實有的原因，要真的出力，中觀的相依並不負擔這種工作。這個回答夠不夠，值得討論。</aside>
+</section>
+<section data-n="24" id="karma" lang="zh-Hant">
+<svg aria-label="業果傳遞的三種方案" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="karma-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><path d="M660 322 L684 322" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#karma-1E2B28)"/><path d="M1228 322 L1252 322" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#karma-1E2B28)"/></svg>
+<p class="eye">二　論證的形式</p>
+<h2>觀業品：沒有載體，果報怎麼傳遞？</h2>
+<div class="box mist c" style="left:128px;top:215px;width:528px;height:215px"><h3>種子說</h3><p class="sm b">經部系</p><p>像種子長成果實，<br>靠相續傳下去</p></div>
+<div class="box ochre c" style="left:696px;top:215px;width:528px;height:215px"><h3>不失法</h3><p class="sm b">正量部系</p><p>像一張借據，錢用掉了，<br>債還在</p></div>
+<div class="box teal c" style="left:1264px;top:215px;width:528px;height:215px"><h3>龍樹</h3><p>業本來沒有自性，<br>所以不生，也就不滅</p></div>
+<div class="box deepb" style="left:128px;top:460px;width:812px;height:195px"><p class="q">「雖空亦不斷，雖有亦不常，<br>業果報不失，是名佛所說。」</p><p class="sm">《中論・觀業品》</p></div>
+<div class="box white" style="left:980px;top:460px;width:812px;height:195px"><h3>問題</h3><p>業若一直留著，就是常；業若滅了，後來的果報從哪裡來？各家都在<b>找一個載體</b>。</p></div>
+<div class="box rust" style="left:128px;top:680px;width:812px;height:205px"><h3>反轉：有自性才沒有業</h3><p>若業有自性，就不用造作，也不能停止；受報以後還要再受。<b>道德責任反而不可能</b>。</p></div>
+<div class="box mist" style="left:980px;top:680px;width:812px;height:205px"><h3>變化人的比喻</h3><p>佛變出一個化人，化人又變出一個化人。都不是實有，但是<b>誰變出誰</b>，次序清楚。</p></div>
+<p class="src">「不失法如券」見同品；歸屬依後代註釋。「雖空亦不斷」一頌，有註釋家認為仍屬對手的說法。</p>
+<aside>業若一直留著，就是常；業若滅了，後來的果報從哪裡來？各家都在找一個載體。經部說像種子，靠相續傳下去。正量部說有一種不失法，像借據，錢用掉了，債還在。這兩個方案龍樹都介紹得很公平。然後他說，問題問錯了。業本來沒有自性，所以沒有一個東西生起，也沒有一個東西滅掉，不需要載體。而且反過來，如果業有自性，就不用造作，也不能停止，道德責任反而不可能。最後用變化人作比喻，都不是實有，但是誰變出誰，次序很清楚。</aside>
+</section>
+<section data-n="25" id="strength" lang="zh-Hant">
+<p class="eye">二　論證的形式</p>
+<h2>小結：這些論證禁得起檢查嗎？</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:19%">可能的漏洞</th><th style="width:30%">例子</th><th style="width:30%">辯護</th><th style="width:21%">評估</th></tr>
+<tr><td>選項沒有列完</td><td>四門之外，還有「部分相同」</td><td>有自性的東西，沒有「部分」可說</td><td>要先接受很強的自性</td></tr>
+<tr><td>偷換自性的意思</td><td>由「被造」推出「沒有本性」</td><td>龍樹的定義本來就包括兩者</td><td>對手可以不接受定義</td></tr>
+<tr><td>把詞當成東西</td><td>「走」不是走路以外的東西</td><td>這正是龍樹要指出的</td><td>那麼他打倒的是誰？</td></tr>
+<tr><td>合成的錯誤</td><td>逐一檢查，不等於檢查全部</td><td>每種範疇都查過</td><td>是歸納，不是證明</td></tr>
+</table>
+<div class="box white" style="left:128px;top:560px;width:528px;height:325px"><h3>嚴厲的批評</h3><p>Hayes 認為，不少論證靠<b>「自性」的歧義</b>。</p><p>Robinson 也指出，對手未必主張龍樹所反駁的那種自性。</p></div>
+<div class="box white" style="left:696px;top:560px;width:528px;height:325px"><h3>同情的解讀</h3><p>這些論證是<b>針對特定對手</b>的歸謬。誰主張有自性，論證就對誰有效。</p><p>沒有這種主張的人，不必被反駁。</p></div>
+<div class="box teal" style="left:1264px;top:560px;width:528px;height:325px"><h3>所以問題變成</h3><p>我們平常真的相信<b>自性</b>嗎？</p><p>中觀說：是的，它藏在<b>習慣</b>裡。這是可以檢驗的心理學主張。</p></div>
+<p class="src">Robinson（1972）與 Hayes（1994）的批評為大意；四種漏洞的分類是本簡報整理。</p>
+<aside>第二段的小結，來做一次嚴格的檢查。可能的漏洞有四個。選項沒有列完，四門之外還有部分相同。偷換自性的意思，由被造推出沒有本性。把詞當成東西，走本來就不是走路以外的東西。還有合成的錯誤，逐一檢查不等於檢查全部。海斯和羅賓森都提出過嚴厲的批評。同情的解讀說，這些論證是針對特定對手的歸謬，誰主張有自性，就對誰有效。那麼問題變成，我們平常真的相信自性嗎？中觀說是的，不在理論裡，而在習慣裡。這是一個可以檢驗的主張。</aside>
+</section>
+<section data-n="26" id="vv" lang="zh-Hant">
+<svg aria-label="一切皆空的兩難" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="vv-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><rect x="780" y="215" width="400" height="84" rx="10" fill="#1E2B28"/><text x="980.0" y="269.96" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「一切皆空」</text><path d="M880 303 L560 350" fill="none" stroke="#1E2B28" stroke-width="6" marker-end="url(#vv-1E2B28)"/><path d="M1080 303 L1360 350" fill="none" stroke="#1E2B28" stroke-width="6" marker-end="url(#vv-1E2B28)"/><rect x="300" y="358" width="500" height="84" rx="10" fill="#1F5A4C"/><text x="550.0" y="412.24" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">這句話也是空的</text><rect x="1120" y="358" width="500" height="84" rx="10" fill="#A8482A"/><text x="1370.0" y="412.24" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">這句話不是空的</text></svg>
+<p class="eye">三　語言與邏輯</p>
+<h2>第三個質問：「一切皆空」這句話空不空？</h2>
+<div class="box white" style="left:128px;top:470px;width:812px;height:190px"><h3>那麼它沒有作用</h3><p>空的火不能燒，空的刀不能割；空的話，怎麼能否定一切事物的自性？</p></div>
+<div class="box white" style="left:980px;top:470px;width:812px;height:190px"><h3>那麼它自相矛盾</h3><p>至少有一樣東西不空，「一切皆空」就是假的，你還要說明為什麼它是例外。</p></div>
+<div class="box deepb" style="left:128px;top:690px;width:812px;height:195px"><p class="q">「若一切無體，言語是一切；<br>言語自無體，何能遮彼體？」</p><p class="sm">《迴諍論》，對手的質問</p></div>
+<div class="box rust" style="left:980px;top:690px;width:812px;height:195px"><h3>這是最強的反對意見</h3><p>它不從外面攻擊，而是要求這個主張<b>適用於自己</b>。邏輯實證論的「可檢證原則」，就倒在同一題上。</p></div>
+<p class="src">「空的火、空的刀」依《迴諍論》釋文「譬如無火則不能燒，亦如無刀則不能割」。</p>
+<aside>第三段，語言與邏輯。迴諍論一開始，就讓對手提出最強的反對意見。你說一切皆空，那麼這句話自己空不空？如果是空的，那它就沒有作用，空的火不能燒，空的刀不能割，空的話怎麼能否定別的東西？如果不是空的，那麼至少有一樣東西不空，一切皆空就是假的。這是一個漂亮的兩難。它不從外面攻擊，而是要求這個主張適用於自己。二十世紀的邏輯實證論，說沒有辦法檢證的句子沒有意義，結果這句話自己也沒有辦法檢證，就倒在同一題上。</aside>
+</section>
+<section data-n="27" id="nothesis" lang="zh-Hant">
+<p class="eye">三　語言與邏輯</p>
+<h2>「我宗無物」：沒有主張的主張</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:180px"><p class="q">「化人於化人，幻人於幻人；<br>如是遮所遮，其義亦如是。」</p><p class="sm">《迴諍論》，龍樹的第一個回答</p></div>
+<div class="box deepb" style="left:980px;top:215px;width:812px;height:180px"><p class="q">「若我宗有者，我則是有過；<br>我宗無物故，如是不得過。」</p><p class="sm">第二個回答</p></div>
+<div class="box white" style="left:128px;top:415px;width:812px;height:145px"><h3>空的東西，也有作用</h3><p>空的車能載柴，空的話也能指出錯誤。<b>作用</b>不需要自性。</p></div>
+<div class="box white" style="left:980px;top:415px;width:812px;height:145px"><h3>「我沒有宗」是什麼意思？</h3><p>這是哲學史上最有名的「沒有立場」宣言，也最難解釋。</p></div>
+<table style="position:absolute;margin:0;font-size:25px;left:128px;top:580px;width:1664px">
+<tr><th style="width:14%">讀法</th><th style="width:44%">「我沒有宗」等於</th><th style="width:42%">評估</th></tr>
+<tr><td>字面</td><td>沒有任何主張</td><td>那麼這句話本身呢？</td></tr>
+<tr><td>語意</td><td>沒有「以自性成立的」主張</td><td>融貫，並且能保留論證</td></tr>
+<tr><td>實踐</td><td>不執著任何主張</td><td>符合解脫的目的，但是迴避了邏輯問題</td></tr>
+<tr><td>論辯</td><td>在這場辯論裡，只指出對方的矛盾</td><td>應成派的先聲</td></tr>
+</table>
+<p class="src">車的例子依《迴諍論》釋文「如輿、瓶、衣」。語意的讀法參考 Westerhoff（2009、2010）。</p>
+<aside>龍樹怎麼回答？第一個回答，空的東西也有作用。化人可以阻止化人，幻術變出的人，可以阻止另一個幻人。車子是空的，還是能載柴。對手以為有作用就要有自性，這正是要被否定的前提。第二個回答更有名，我沒有宗，所以沒有過失。這句話該怎麼理解？字面的讀法，沒有任何主張，但是這句話本身算不算主張？語意的讀法，沒有以自性成立的主張，這最融貫。實踐的讀法，不執著任何主張。論辯的讀法，我只指出你的矛盾。請各位選一個，並且想想它的代價。</aside>
+</section>
+<section data-n="28" id="pramana" lang="zh-Hant">
+<svg aria-label="量如何成立的四種選擇" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="pramana-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><rect x="740" y="215" width="480" height="80" rx="10" fill="#1E2B28"/><text x="980.0" y="265.44" text-anchor="middle" font-size="29" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">量（知識的來源）憑什麼可靠？</text><rect x="128" y="365" width="398" height="90" rx="10" fill="#1F5A4C"/><text x="327.0" y="404.0" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">靠另外的量</text><text x="327.0" y="440.4" text-anchor="middle" font-size="26" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無窮後退</text><path d="M860 299 L327 356" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#pramana-1E2B28)"/><rect x="550" y="365" width="398" height="90" rx="10" fill="#A8482A"/><text x="749.0" y="404.0" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">自己成立</text><text x="749.0" y="440.4" text-anchor="middle" font-size="26" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">獨斷</text><path d="M940 299 L749 356" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#pramana-1E2B28)"/><rect x="972" y="365" width="398" height="90" rx="10" fill="#E6B94F"/><text x="1171.0" y="404.0" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">靠所量（對象）</text><text x="1171.0" y="440.4" text-anchor="middle" font-size="26" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">循環</text><path d="M1020 299 L1171 356" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#pramana-1E2B28)"/><rect x="1394" y="365" width="398" height="90" rx="10" fill="#A9CDBF"/><text x="1593.0" y="404.0" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有原因</text><text x="1593.0" y="440.4" text-anchor="middle" font-size="26" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">放棄問題</text><path d="M1101 299 L1593 356" fill="none" stroke="#1E2B28" stroke-width="4" marker-end="url(#pramana-1E2B28)"/></svg>
+<p class="eye">三　語言與邏輯</p>
+<h2>量的三難：知識的地基在哪裡？</h2>
+<div class="box deepb" style="left:128px;top:480px;width:812px;height:190px"><p class="q">「若量能成法，彼復有量成；<br>汝說何處量，而能成此量？」</p><p class="sm">《迴諍論》</p></div>
+<div class="box deepb" style="left:980px;top:480px;width:812px;height:190px"><p class="q">「為是父生子？為是子生父？<br>何者是能生？何者是所生？」</p><p class="sm">同上，談量與所量的循環</p></div>
+<div class="box white" style="left:128px;top:695px;width:812px;height:190px"><h3>正理派的四種量</h3><p>現量、比量、聖言量、譬喻量。沒有它們，連「空」都無從得知，所以<b>否定者也要靠量</b>。</p></div>
+<div class="box teal" style="left:980px;top:695px;width:812px;height:190px"><h3>一個熟悉的結構</h3><p>後退、獨斷、循環：這就是西方知識論的<b>阿格里帕三難</b>。龍樹的時代與它相去不遠。</p></div>
+<p class="src">阿格里帕三難見 Sextus Empiricus（約二至三世紀）的記載；兩者有無歷史關聯，並無定論。</p>
+<aside>正理派接著說，你否定一切，也要靠知識的來源吧？沒有現量、比量，你怎麼知道一切皆空？這是很好的反擊。龍樹反問，那麼這些量，憑什麼可靠？靠另外的量，那就無窮後退。自己成立，那是獨斷。靠所認識的對象，那就是循環，像問父親生兒子，還是兒子生父親？沒有原因，等於放棄問題。熟悉知識論的同學一定認得，這就是阿格里帕三難，和龍樹的時代相去不遠。所以前面否定了存在的地基，這裡再否定知識的地基。</aside>
+</section>
+<section data-n="29" id="lamp" lang="zh-Hant">
+<svg aria-label="黑暗中的火與瓶子" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="lamp-E6B94F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E6B94F" stroke="none"/></marker></defs><rect x="128" y="225" width="800" height="330" rx="16" fill="#12332C"/><circle cx="380" cy="400" r="150" fill="#E6B94F" opacity="0.16"/><circle cx="380" cy="400" r="95" fill="#E6B94F" opacity="0.28"/><g transform="translate(380 420) scale(0.8)"><path d="M0 -150 C70 -70 85 -10 55 40 C35 80 -35 80 -55 40 C-85 -10 -40 -40 0 -150 Z" fill="#A8482A"/><path d="M0 -60 C35 -20 40 15 22 42 C10 60 -14 60 -24 42 C-40 10 -20 -10 0 -60 Z" fill="#E6B94F"/></g><rect x="660" y="350" width="200" height="80" rx="10" fill="#A9CDBF"/><text x="760.0" y="401.52" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">瓶子</text><path d="M470 395 L650 392" fill="none" stroke="#E6B94F" stroke-width="6" marker-end="url(#lamp-E6B94F)"/><text x="756" y="480" text-anchor="middle" font-size="26" font-weight="500" fill="#CFE3DB" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">黑暗中的瓶子</text></svg>
+<p class="eye">三　語言與邏輯</p>
+<h2>燈能照亮自己嗎？</h2>
+<div class="box white" style="left:980px;top:215px;width:812px;height:155px"><h3>正理派的比喻</h3><p>火照亮別的東西，也照亮自己；量也是這樣。</p></div>
+<div class="box deepb" style="left:980px;top:395px;width:812px;height:190px"><p class="q">「若火不到闇，而能破闇者，<br>火在此處住，應破一切闇。」</p><p class="sm">《迴諍論》</p></div>
+<div class="box white" style="left:128px;top:610px;width:528px;height:275px"><h3>反駁一：照亮的意思</h3><p>瓶子先在黑暗中，後來被照見。火從來沒有<b>在黑暗中</b>，怎麼說它被照亮？</p></div>
+<div class="box white" style="left:696px;top:610px;width:528px;height:275px"><h3>反駁二：對稱</h3><p>若火能照自己，那麼黑暗也該<b>遮住自己</b>；火能燒別的，也該燒自己。</p></div>
+<div class="box teal" style="left:1264px;top:610px;width:528px;height:275px"><h3>延續到唯識</h3><p>後來陳那主張心能<b>自證</b>，也用燈的比喻。月稱與寂天的批評由此開始。</p></div>
+<p class="src">同一個論證也見於《中論・觀三相品》：「燈中自無闇，住處亦無闇；破闇乃名照，無闇則無照」。</p>
+<aside>正理派說，不必後退。火照亮別的東西，同時也照亮自己，量也是這樣，認識對象，同時證明自己。這個比喻很有吸引力。龍樹的反駁有兩個。第一，瓶子先在黑暗中，後來被照見，所以叫照亮。火從來沒有在黑暗中，怎麼說它被照亮？第二，如果火能照自己，那麼黑暗也該遮住自己。這個爭論沒有停在這裡。後來陳那主張心能自己證明自己，也用燈的比喻，月稱和寂天的批評就從這裡開始。上一份唯識簡報談過自證分，兩份可以對照來讀。</aside>
+</section>
+<section data-n="30" id="negation" lang="zh-Hant">
+<svg aria-label="非白絹是否等於黑絹" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="150" y="250" width="700" height="230" rx="14" fill="#EAF4F0" stroke="#AFC0BA" stroke-width="3"/><circle cx="330" cy="365" r="85" fill="#FFFFFF" opacity="1"/><text x="330" y="376" text-anchor="middle" font-size="40" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">白</text><text x="620" y="340" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">黑、赤、黃……</text><text x="620" y="390" text-anchor="middle" font-size="26" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">其他的顏色</text></svg>
+<p class="eye">三　語言與邏輯</p>
+<h2>兩種否定：說「不是」，要不要說「那是什麼」？</h2>
+<div class="box deepb" style="left:960px;top:215px;width:832px;height:265px"><p class="q">「此非有言唯遮有性，功能斯盡，無有勢力更詮餘義。<br>如世間說非白絹言，不可即執此言詮黑。」</p><p class="sm">清辨《大乘掌珍論》</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:505px;width:1664px">
+<tr><th style="width:16%"></th><th style="width:42%">有留下東西的否定</th><th style="width:42%">沒有留下東西的否定</th></tr>
+<tr><td>梵文</td><td>paryudāsa</td><td>prasajya-pratiṣedha</td></tr>
+<tr><td>例子</td><td>「這不是白的」：所以是別的顏色</td><td>「這裡沒有瓶子」：只是沒有</td></tr>
+<tr><td>形式</td><td>否定謂詞，仍有主詞</td><td>否定整個句子</td></tr>
+<tr><td>用在空上</td><td>不是有，所以是另一種存在</td><td>不是有，到此為止</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:835px;width:1664px;height:60px"><p>絕對主義的讀法，把第二種否定聽成了第一種：以為否定之後，一定藏著一個更高的東西。</p></div>
+<p class="src">《掌珍論》此段辨明「遮詮」與「表詮」；梵文名稱依文法學與後代中觀的用語。</p>
+<aside>這是讀懂中觀最重要的技術工具。印度文法學家區分兩種否定。第一種，說這不是白的，暗示它是別的顏色，否定之後還留下東西。第二種，說這裡沒有瓶子，只是沒有，並不暗示有別的東西。清辨在掌珍論裡用絹布作例子。說這不是白絹，功能到此為止，不能說這句話就是在說它是黑絹。龍樹說諸法不生，也是第二種否定，不是說它有一種叫做不生的特性。許多誤解都從這裡來，聽到否定，就以為背後一定藏著一個更高的東西。</aside>
+</section>
+<section data-n="31" id="split" lang="zh-Hant">
+<svg aria-label="佛護、清辨、月稱三步" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="split-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><path d="M660 327 L684 327" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#split-1E2B28)"/><path d="M1228 327 L1252 327" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#split-1E2B28)"/></svg>
+<p class="eye">三　語言與邏輯</p>
+<h2>方法之爭：只破，還是也要立？</h2>
+<div class="box mist c" style="left:128px;top:215px;width:528px;height:225px"><h3>佛護</h3><p class="sm b">約五、六世紀</p><p>只指出對手的說法<br>會導致荒謬的結果</p></div>
+<div class="box ochre c" style="left:696px;top:215px;width:528px;height:225px"><h3>清辨</h3><p class="sm b">六世紀</p><p>批評佛護：沒有因、<br>沒有喻，不算論證</p></div>
+<div class="box teal c" style="left:1264px;top:215px;width:528px;height:225px"><h3>月稱</h3><p class="sm b">七世紀</p><p>替佛護辯護：<br>自立的論證反而有害</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:465px;width:1664px">
+<tr><th style="width:16%"></th><th style="width:42%">清辨（後稱自續派）</th><th style="width:42%">月稱（後稱應成派）</th></tr>
+<tr><td>論證的責任</td><td>要提出自己的推論式，證明無自性</td><td>只用對手承認的前提，推出矛盾</td></tr>
+<tr><td>典型的句子</td><td>「勝義上，眼不從自己生起……」</td><td>「若從自己生起，就不必再生」</td></tr>
+<tr><td>優點</td><td>標準公開，可以檢查</td><td>不必承認任何有自性的東西</td></tr>
+<tr><td>代價</td><td>要和對手有共同承認的主詞</td><td>只能破，無法正面說服中立的人</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:795px;width:1664px;height:95px"><p><b>注意：</b>「自續」「應成」是西藏後來給的名稱，大約十一、二世紀才通行。清辨與月稱都不知道自己屬於這兩個「派」。</p></div>
+<p class="src">清辨對佛護的批評見漢譯《般若燈論》卷一。表中句子為白話大意。參考 Dreyfus 與 McClintock 編（2003）。</p>
+<aside>中觀應該怎麼論證？佛護註釋中論的時候，只指出對手的說法會導致荒謬的結果。清辨批評他，你沒有提出因，也沒有提出喻，不合乎邏輯的規範，算不上論證。月稱再出來替佛護辯護，說中觀論師不應該提出自立的論證，因為那樣就要承認某些有自性的東西。後來西藏人把清辨這一系叫做自續派，把月稱這一系叫做應成派。請注意，這兩個名稱是後來才有的。清辨與月稱都不知道自己屬於哪一派，不要把後代的分派讀回去。</aside>
+</section>
+<section data-n="32" id="auton" lang="zh-Hant">
+<p class="eye">三　語言與邏輯</p>
+<h2>自立推論的難題：我們談的是同一個主詞嗎？</h2>
+<div class="box deepb c" style="left:128px;top:215px;width:1664px;height:120px"><p class="q">「真性有為空，如幻，緣生故。」　<span style='font-size:25px;font-weight:400'>《大乘掌珍論》：在勝義上，有為法是空的，因為緣生，像幻術</span></p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:360px;width:1664px">
+<tr><th style="width:14%">推論的成分</th><th style="width:20%">內容</th><th style="width:26%">清辨加的限定</th><th style="width:40%">月稱會問</th></tr>
+<tr><td>主詞</td><td>有為法，例如眼</td><td>一般人都知道的眼</td><td>勝義上已沒有眼，你們談的是同一個主詞嗎？</td></tr>
+<tr><td>宗（結論）</td><td>是空的</td><td>「真性」：只就勝義說</td><td>勝義上既然什麼都不立，如何在勝義上立宗？</td></tr>
+<tr><td>因（理由）</td><td>因為緣生</td><td>雙方都承認</td><td>雙方說的「緣生」，意思一樣嗎？</td></tr>
+<tr><td>喻（例子）</td><td>像幻術</td><td>雙方都承認</td><td>可以接受</td></tr>
+</table>
+<div class="box white" style="left:128px;top:695px;width:528px;height:190px"><h3>主詞不成的難題</h3><p>對手說的眼<b>有自性</b>，中觀說的眼<b>沒有</b>。雙方沒有共同的主詞。</p></div>
+<div class="box white" style="left:696px;top:695px;width:528px;height:190px"><h3>清辨的出路</h3><p>先不加「真」或「假」，只用<b>一般的眼</b>，像談「聲音無常」時一樣。</p></div>
+<div class="box teal" style="left:1264px;top:695px;width:528px;height:190px"><h3>當代的對應</h3><p>孔恩的<b>不可共量</b>：兩個理論用同一個詞，談的是同一件事嗎？</p></div>
+<p class="src">「月稱會問」為本簡報依一般理解的重構，不是引文；孔恩的比較為類比。</p>
+<aside>這一頁看爭論的技術核心。清辨的推論式是這樣，在勝義上，有為法是空的，因為緣生，像幻術。真性這兩個字是限定詞，表示只就勝義說，所以不違反常識。月稱的批評集中在主詞。推論要有效，雙方要承認同一個主詞。但是對手說的眼有自性，中觀說的眼沒有自性，根本不是同一個東西。清辨的出路是，先不加真或假，只用一般人說的眼。這和科學哲學的不可共量問題很像，牛頓的質量和愛因斯坦的質量，是同一個東西嗎？對話如果需要共同的基礎，中觀還能和實在論者對話嗎？</aside>
+</section>
+<section data-n="33" id="tetra" lang="zh-Hant">
+<p class="eye">三　語言與邏輯</p>
+<h2>四句：同一個形式，兩種相反的用法</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:195px"><p class="q">「一切實非實，亦實亦非實，<br>非實非非實，是名諸佛法。」</p><p class="sm">《中論・觀法品》：四句都可以說</p></div>
+<div class="box deepb" style="left:980px;top:215px;width:812px;height:195px"><p class="q">「空則不可說，非空不可說，<br>共不共叵說，但以假名說。」</p><p class="sm">《中論・觀如來品》：四句都不可以說</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:435px;width:1664px">
+<tr><th style="width:14%">用法</th><th style="width:56%">青目的解釋</th><th style="width:30%">邏輯上的地位</th></tr>
+<tr><td>四句全立</td><td>對不同根機的教導：下根說「少實少不實」，中根說「實或不實」，上根說「非實非不實」</td><td>各句的聽眾不同，並不矛盾</td></tr>
+<tr><td>四句全破</td><td>問題的前提錯了：如來沒有自性，問他死後有沒有，無從回答</td><td>否定共同的預設</td></tr>
+</table>
+<div class="box white" style="left:128px;top:690px;width:812px;height:195px"><h3>像問一個沒有的東西</h3><p>「石女的兒子高不高？」高、不高、又高又不高、既不高也不矮，<b>四個都不對</b>。</p></div>
+<div class="box teal" style="left:980px;top:690px;width:812px;height:195px"><h3>第四句要小心</h3><p>在「全破」裡，第四句也被否定。所以<b>「非有非無」不是正確答案</b>，它只是最後一個錯誤答案。</p></div>
+<p class="src">青目的「三品」說見《中論》卷三《觀法品》註，表中為白話濃縮。「石女兒」為印度哲學常用的例子。</p>
+<aside>四句是有、無、亦有亦無、非有非無。但是龍樹有兩種相反的用法。第一種，四句都可以說，青目解釋，這是對不同根機的教導，聽眾不同，並不矛盾。第二種，四句都不可以說，例如問如來死後有沒有，因為問題的前提就錯了。就像問石女的兒子高不高，四個答案都不對。請特別注意第四句。很多人以為，非有非無就是中觀的答案。其實在全破的用法裡，第四句也被否定，它只是最後一個錯誤的答案。真正的回應，是放下問題背後的預設。</aside>
+</section>
+<section data-n="34" id="model" lang="zh-Hant">
+<svg aria-label="四值邏輯的格圖與第五個值" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="330" y="250" width="220" height="84" rx="10" fill="#E6B94F"/><text x="440.0" y="304.24" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">真且假</text><rect x="130" y="420" width="220" height="84" rx="10" fill="#1F5A4C"/><text x="240.0" y="474.24" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">只有真</text><rect x="550" y="420" width="220" height="84" rx="10" fill="#A8482A"/><text x="660.0" y="474.24" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">只有假</text><rect x="330" y="590" width="220" height="84" rx="10" fill="#A9CDBF"/><text x="440.0" y="643.52" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">非真非假</text><path d="M330 330 L240 416" stroke="#AFC0BA" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M550 330 L640 416" stroke="#AFC0BA" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 508 L330 588" stroke="#AFC0BA" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M640 508 L550 588" stroke="#AFC0BA" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="330" y="735" width="220" height="84" rx="10" fill="#1E2B28"/><text x="440.0" y="789.24" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不可說</text><path d="M440 678 V730" stroke="#1E2B28" stroke-width="5" stroke-dasharray="8 9"/><text x="570" y="785" text-anchor="start" font-size="26" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第五個值？</text></svg>
+<p class="eye">三　語言與邏輯</p>
+<h2>四句的邏輯模型</h2>
+<table style="position:absolute;margin:0;font-size:25px;left:860px;top:215px;width:932px">
+<tr><th style="width:20%">模型</th><th style="width:42%">怎麼處理四句</th><th style="width:38%">問題</th></tr>
+<tr><td>古典邏輯</td><td>第三句矛盾，第四句等於矛盾</td><td>龍樹變成胡說</td></tr>
+<tr><td>加上限定</td><td>每句加上「就世俗」「就勝義」</td><td>原文常常沒有寫出限定</td></tr>
+<tr><td>四值邏輯</td><td>句子可以真假兼有，或兩者皆無</td><td>四種都不對時，要第五個值</td></tr>
+<tr><td>兩種否定</td><td>第四句用「不留下東西」的否定</td><td>須說明何時用哪一種</td></tr>
+<tr><td>言語行為</td><td>拒絕斷言，不等於斷言相反</td><td>說明了態度，沒有說明內容</td></tr>
+</table>
+<div class="box teal" style="left:860px;top:640px;width:932px;height:245px"><h3>模型能告訴我們什麼？</h3><p>形式模型證明：四句<b>可以</b>融貫地理解。它沒有證明龍樹<b>就是</b>這樣想。</p><p>選哪一個模型，取決於你認為他在描述世界，還是在回應提問。</p></div>
+<p class="src">四值邏輯即 First Degree Entailment；第五個值見 Priest 的提議。Westerhoff 等對此類重構有批評。</p>
+<aside>當代邏輯學家對四句很有興趣，因為它看起來違反古典邏輯。左邊是四值邏輯的圖，一個句子可以只有真、只有假、真假兼有，或兩者皆非，剛好對應四句。但是龍樹有時連四句都否定，所以普里斯特建議再加第五個值，不可說。右邊是其他模型。可以替每一句加上就世俗、就勝義的限定，可以區分兩種否定，也可以看成言語行為，拒絕斷言，不等於斷言相反。形式模型能證明四句可以融貫地理解，但是沒有證明龍樹就是這樣想的。這是研究時很重要的分寸。</aside>
+</section>
+<section data-n="35" id="limit" lang="zh-Hant">
+<svg aria-label="世俗在可說的範圍內，勝義在界限上" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="150" y="235" width="720" height="330" rx="20" fill="#EAF4F0" stroke="#AFC0BA" stroke-width="4"/><text x="510" y="285" text-anchor="middle" font-size="30" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">可以用概念說的範圍</text><circle cx="400" cy="430" r="70" fill="#1F5A4C" opacity="1"/><text x="400" y="442" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">世俗</text><circle cx="870" cy="400" r="70" fill="#A8482A" opacity="1"/><text x="870" y="412" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">勝義</text><text x="700" y="520" text-anchor="middle" font-size="26" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一半在內，一半在外</text></svg>
+<p class="eye">三　語言與邏輯</p>
+<h2>思想的界限：真的有矛盾嗎？</h2>
+<div class="box white" style="left:980px;top:215px;width:812px;height:200px"><h3>兩個悖論（Garfield 與 Priest）</h3><p><b>說的悖論</b>：勝義不可說，而我剛剛說了它。<br><b>性的悖論</b>：諸法的本性，就是沒有本性。</p></div>
+<div class="box teal" style="left:980px;top:440px;width:812px;height:150px"><h3>他們的結論</h3><p>在思想的界限上，矛盾是<b>真的</b>，而且不會蔓延到其他地方。</p></div>
+<table style="position:absolute;margin:0;font-size:25px;left:128px;top:615px;width:1664px">
+<tr><th style="width:20%">批評者</th><th style="width:80%">主張</th></tr>
+<tr><td>Tillemans</td><td>龍樹最多是「溫和的」：各別承認兩面，但不合成一個矛盾句</td></tr>
+<tr><td>Siderits</td><td>勝義真理是「沒有勝義真理」：兩個「勝義」意思不同，沒有矛盾</td></tr>
+<tr><td>兩層語意的讀法</td><td>區分世俗與勝義的說法，矛盾就消失</td></tr>
+</table>
+<p class="src">Garfield 與 Priest（2003）；Deguchi、Garfield、Priest 與 Tillemans 的往復討論見 Philosophy East and West（2013）。</p>
+<aside>這是最近二十年最熱鬧的爭論。加菲爾德和普里斯特認為，龍樹發現了兩個真的矛盾。說的悖論，勝義不可說，而我剛剛說了它。性的悖論，諸法的本性，就是沒有本性。他們認為，在思想的界限上，矛盾是真的，而且不會蔓延到其他地方。批評者很多。蒂勒曼斯說，龍樹最多是溫和的。西德里茨說，勝義真理就是沒有勝義真理，兩個勝義的意思不同，所以沒有矛盾。也有人主張區分兩層語意，矛盾就消失。各位可以問，龍樹在論證時依賴不矛盾律，他能不能同時接受真的矛盾？</aside>
+</section>
+<section data-n="36" id="twot" lang="zh-Hant">
+<svg aria-label="二諦互相依靠的關係" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="twot-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker><marker id="twot-A8482A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A8482A" stroke="none"/></marker></defs><rect x="180" y="225" width="560" height="116" rx="10" fill="#1F5A4C"/><text x="460.0" y="277.0" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第一義諦</text><text x="460.0" y="317.2" text-anchor="middle" font-size="29" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一切法空，無生無滅</text><rect x="180" y="482" width="560" height="116" rx="10" fill="#E6B94F"/><text x="460.0" y="534.0" text-anchor="middle" font-size="36" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">世俗諦</text><text x="460.0" y="574.2" text-anchor="middle" font-size="29" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">語言、因果、善惡、修行</text><path d="M360 472 L360 344" fill="none" stroke="#1E2B28" stroke-width="7" marker-end="url(#twot-1E2B28)"/><path d="M560 344 L560 472" fill="none" stroke="#A8482A" stroke-width="7" marker-end="url(#twot-A8482A)"/><text x="340" y="415" text-anchor="end" font-size="26" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">唯一的階梯</text><text x="580" y="415" text-anchor="start" font-size="26" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說明世俗如何可能</text></svg>
+<p class="eye">四　兩種真實</p>
+<h2>二諦：兩個世界，還是兩種描述？</h2>
+<div class="box deepb" style="left:960px;top:215px;width:832px;height:180px"><p class="q">「若不依俗諦，不得第一義；<br>不得第一義，則不得涅槃。」</p><p class="sm">《中論・觀四諦品》</p></div>
+<div class="box mist" style="left:960px;top:420px;width:832px;height:185px"><p class="q">「世俗諦者，一切法性空，而世間顛倒故生虛妄法，於世間是實。」</p><p class="sm">青目註</p></div>
+<table style="position:absolute;margin:0;font-size:25px;left:128px;top:640px;width:1664px">
+<tr><th style="width:18%">問題</th><th style="width:38%">兩個世界的讀法</th><th style="width:44%">兩種描述的讀法</th></tr>
+<tr><td>二諦是什麼？</td><td>兩層存在，勝義在背後</td><td>同一件事，兩種理解</td></tr>
+<tr><td>勝義像什麼？</td><td>像柏拉圖的理型</td><td>「世俗的東西沒有自性」這個事實</td></tr>
+<tr><td>困難</td><td>又立了一個有自性的東西</td><td>為什麼世俗還能叫「真」？</td></tr>
+</table>
+<p class="src">青目註又說「第一義皆因言說，言說是世俗」。二諦的分類在各派差異很大，見第 45、47 頁。</p>
+<aside>第四段，還剩下什麼？回答從二諦開始。龍樹說，若不依俗諦，不得第一義。青目解釋，第一義要靠語言來說，而語言就是世俗。所以世俗是唯一的階梯。二諦該怎麼理解？一種讀法是兩個世界，勝義在背後，像柏拉圖的理型。但是這樣又立了一個有自性的東西。另一種讀法是兩種描述，同一件事，勝義就是，世俗的東西沒有自性，這個事實。中觀比較適合後一種。但是困難在於，既然是顛倒的，為什麼世俗還能叫做真？這是下一頁的問題。</aside>
+</section>
+<section data-n="37" id="conv" lang="zh-Hant">
+<p class="eye">四　兩種真實</p>
+<h2>世俗裡也有對錯：如何避免相對主義？</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:17%">層次</th><th style="width:43%">例子</th><th style="width:40%">怎麼判斷？</th></tr>
+<tr><td>世俗的假</td><td>把繩子看成蛇；把沙漠熱氣看成水</td><td>用一般的經驗就能更正</td></tr>
+<tr><td>世俗的真</td><td>繩子、水、因果、國界</td><td>感官正常，有作用，合乎慣例</td></tr>
+<tr><td>勝義</td><td>繩子、水、因果，都沒有自性</td><td>用追究自性的分析</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:490px;width:528px;height:185px"><h3>月稱</h3><p>世間怎麼說，就怎麼說</p><p><b>代價：慣例怎麼改進？</b></p></div>
+<div class="box ochre" style="left:696px;top:490px;width:528px;height:185px"><h3>清辨</h3><p>世俗上，外境有自己的特徵</p><p><b>代價：是否偷渡了自性？</b></p></div>
+<div class="box mist" style="left:1264px;top:490px;width:528px;height:185px"><h3>寂護</h3><p>世俗上，只有識；勝義上，識也空</p><p><b>代價：離一般常識太遠？</b></p></div>
+<div class="box white" style="left:128px;top:705px;width:812px;height:180px"><h3>相對主義的泥淖</h3><p>若「真」只是大家都同意，那麼從前大家都說地是平的，當時就是<b>真</b>的嗎？</p></div>
+<div class="box rust" style="left:980px;top:705px;width:812px;height:180px"><h3>一種出路</h3><p>慣例裡面，本來就有<b>自我更正</b>的規則：觀察、推論、辯論。改進慣例，不需要跳到慣例外面。</p></div>
+<p class="src">三家立場為後代歸納的大意。「泥淖」（dismal slough）為 Tillemans 用語，見 Cowherds《Moonshadows》（2010）相關討論。</p>
+<aside>世俗既然是慣例，那麼慣例裡面還有對錯嗎？有。把繩子看成蛇，是世俗的假，用一般的經驗就能更正。繩子能綁東西，是世俗的真。但是怎麼說明世俗的真，中觀內部有三種意見。月稱說，世間怎麼說就怎麼說。清辨說，世俗上外境有自己的特徵。寂護說，世俗上只有識。每一種都有代價。蒂勒曼斯擔心月稱會掉進相對主義的泥淖，若真只是大家都同意，那麼從前地真的是平的嗎？一種出路是，慣例裡面本來就有自我更正的規則，改進慣例，不需要跳到慣例外面。</aside>
+</section>
+<section data-n="38" id="inversion" lang="zh-Hant">
+<p class="eye">四　兩種真實</p>
+<h2>大反轉：不空，才真的一無所有</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:190px"><p class="q">「以有空義故，一切法得成；<br>若無空義者，一切則不成。」</p><p class="sm">《中論・觀四諦品》</p></div>
+<div class="box deepb" style="left:980px;top:215px;width:812px;height:190px"><p class="q">「汝今自有過，而以迴向我；<br>如人乘馬者，自忘於所乘。」</p><p class="sm">同上</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:430px;width:1664px">
+<tr><th style="width:16%">四諦與三寶</th><th style="width:34%">對手：若一切空，就沒有了</th><th style="width:50%">龍樹：若有自性，才沒有</th></tr>
+<tr><td>苦</td><td>沒有受苦</td><td>有自性的苦不從緣生，不會是無常</td></tr>
+<tr><td>集</td><td>沒有苦的原因</td><td>苦本來就有，何必有原因？</td></tr>
+<tr><td>滅</td><td>沒有苦的止息</td><td>有自性的東西，永遠滅不掉</td></tr>
+<tr><td>道</td><td>沒有修行</td><td>有自性，就不能修，也不會進步</td></tr>
+<tr><td>成佛</td><td>沒有佛</td><td>本來不是佛的，永遠不能成佛</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:820px;width:1664px;height:70px"><p>論證的形式：把對方的指責<b>原封不動</b>還給對方。能改變的世界，才有道德；能改變，就表示沒有自性。</p></div>
+<p class="src">「騎馬忘馬」依青目註「如人乘馬而忘其所乘」。表中為白話大意，依同品各頌。</p>
+<aside>觀四諦品是中論的高潮。對手列出一張長長的清單，若一切皆空，就沒有四諦，沒有修行，沒有三寶。龍樹說，你像一個騎著馬找馬的人，把自己的過失推給我。然後逐條反轉。苦若有自性，就不從緣生，不會是無常。苦若本來就有，何必有原因？有自性的東西，永遠滅不掉。有自性，就不能修，也不會進步。本來不是佛的，永遠不能成佛。論證的核心只有一句，能改變的世界才有道德，而能改變，就表示沒有自性。這是全書最有力的一段。</aside>
+</section>
+<section data-n="39" id="nirvana" lang="zh-Hant">
+<svg aria-label="世間與涅槃由兩個地方變成同一範圍" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="nirvana-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><circle cx="300" cy="360" r="120" fill="#A9CDBF" opacity="1"/><text x="300" y="372" text-anchor="middle" font-size="40" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">世間</text><circle cx="660" cy="360" r="120" fill="#1F5A4C" opacity="1"/><text x="660" y="372" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">涅槃</text><path d="M480 264 V470" stroke="#A8482A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M480 520 L480 580" fill="none" stroke="#1E2B28" stroke-width="6" marker-end="url(#nirvana-1E2B28)"/><circle cx="480" cy="700" r="112" fill="#A9CDBF" opacity="1"/><path d="M480 588 A112 112 0 0 1 480 812 Z" fill="#1F5A4C"/><text x="480" y="850" text-anchor="middle" font-size="28" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">同一個範圍，兩種關係</text><text x="480" y="246" text-anchor="middle" font-size="26" font-weight="500" fill="#A8482A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">兩個地方？</text></svg>
+<p class="eye">四　兩種真實</p>
+<h2>涅槃與世間：沒有兩個地方</h2>
+<div class="box deepb" style="left:860px;top:215px;width:932px;height:190px"><p class="q">「涅槃之實際，及與世間際，<br>如是二際者，無毫釐差別。」</p><p class="sm">《中論・觀涅槃品》</p></div>
+<table style="position:absolute;margin:0;font-size:25px;left:860px;top:425px;width:932px">
+<tr><th style="width:26%">涅槃是……</th><th style="width:74%">龍樹的反駁</th></tr>
+<tr><td>有</td><td>凡是有的，都會老死</td></tr>
+<tr><td>無</td><td>沒有「有」，就沒有「無」</td></tr>
+<tr><td>又有又無</td><td>像明與暗，不能同在一處</td></tr>
+<tr><td>非有非無</td><td>前兩者不成，就無從否定</td></tr>
+</table>
+<div class="box teal" style="left:860px;top:745px;width:932px;height:140px"><h3>相同的是什麼？</h3><p>都沒有自性。<b>不同</b>的是：一個有執取，一個沒有。</p></div>
+<p class="src">「受諸因緣故，輪轉生死中；不受諸因緣，是名為涅槃」，見同品。</p>
+<aside>涅槃與世間，沒有一點點差別。這句話常常被誤會成，那就不用修行了。先看龍樹怎麼論證。涅槃是有嗎？凡是有的，都會老死。是無嗎？沒有有，就沒有無。又有又無，像明暗不能同在一處。非有非無，前兩者不成，也無從否定。所以涅槃不是另外一個地方，也不是另外一種東西。那麼相同的是什麼？兩者都沒有自性。不同的是什麼？同品說，受諸因緣，輪轉生死，不受諸因緣，就是涅槃。差別在於有沒有執取，不在於地點。所以修行仍然需要，因為要改變的，是和世界的關係。</aside>
+</section>
+<section data-n="40" id="medicine" lang="zh-Hant">
+<svg aria-label="病、藥、停藥與藥成病" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="medicine-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><path d="M518 302 L542 302" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#medicine-1E2B28)"/><path d="M944 302 L968 302" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#medicine-1E2B28)"/><path d="M1370 302 L1394 302" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#medicine-1E2B28)"/></svg>
+<p class="eye">四　兩種真實</p>
+<h2>空亦復空：吃藥，也要停藥</h2>
+<div class="box mist c" style="left:128px;top:215px;width:386px;height:175px"><h3>病</h3><p>以為事物有自性</p></div>
+<div class="box ochre c" style="left:554px;top:215px;width:386px;height:175px"><h3>藥</h3><p>說「空」</p></div>
+<div class="box teal c" style="left:980px;top:215px;width:386px;height:175px"><h3>病好了</h3><p>藥也要停</p></div>
+<div class="box rust c" style="left:1406px;top:215px;width:386px;height:175px"><h3>藥變成病</h3><p>抓住「空」，<br>更難醫治</p></div>
+<div class="box deepb" style="left:128px;top:420px;width:812px;height:190px"><p class="q">「大聖說空法，為離諸見故；<br>若復見有空，諸佛所不化。」</p><p class="sm">《中論・觀行品》</p></div>
+<div class="box deepb" style="left:980px;top:420px;width:812px;height:190px"><p class="q">「不能正觀空，鈍根則自害；<br>如不善呪術，不善捉毒蛇。」</p><p class="sm">《中論・觀四諦品》</p></div>
+<div class="box white" style="left:128px;top:635px;width:528px;height:250px"><h3>第一種誤用：虛無</h3><p>「一切都空，所以做什麼都可以。」忘了空就是<b>緣起</b>，而緣起包括後果。</p></div>
+<div class="box white" style="left:696px;top:635px;width:528px;height:250px"><h3>第二種誤用：實體化</h3><p>「空是宇宙的本體。」把否定變成名詞，又立了一個<b>最高的自性</b>。</p></div>
+<div class="box teal" style="left:1264px;top:635px;width:528px;height:250px"><h3>空亦復空</h3><p>空依靠被它否定的東西。沒有對自性的執著，也就<b>不需要</b>說空。所以空自己也是緣起的。</p></div>
+<p class="src">青目註：「譬如有病，須服藥可治；若藥復為病，則不可治」。</p>
+<aside>空也是空，這不是文字遊戲。看青目的比喻，有病要吃藥，病好了，藥就要停。如果藥自己變成了病，就很難醫治。又像水能滅火，如果水裡也出了火，要用什麼來滅？誤用空有兩種。第一種是虛無，一切都空，所以做什麼都可以，忘了空的意思就是緣起，而緣起包括後果。第二種是實體化，空是宇宙的本體，這是把否定變成一個名詞，又立了一個最高的自性。空為什麼也是空？因為空依靠被它否定的東西。沒有對自性的執著，也就不需要說空。</aside>
+</section>
+<section data-n="41" id="nihil" lang="zh-Hant">
+<p class="eye">四　兩種真實</p>
+<h2>中觀是虛無主義嗎？認真對待這個指控</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:31%">虛無主義的指控</th><th style="width:37%">中觀的回答</th><th style="width:32%">回答夠不夠？</th></tr>
+<tr><td>沒有自性，就等於不存在</td><td>只有把存在等同自性，才會這樣推論</td><td>有力，但要說明另一種「存在」是什麼</td></tr>
+<tr><td>全部是假有，假有要靠誰？</td><td>靠彼此；要求最後的依靠，就是要求自性</td><td>要證明無底的依賴不是惡性的</td></tr>
+<tr><td>沒有人在施設，施設如何可能？</td><td>施設的人也是施設的</td><td>循環，能不能接受？</td></tr>
+<tr><td>否定勝義的真，就什麼都不真</td><td>「真」本來就不需要最後的保證</td><td>須提出另一種真理論</td></tr>
+</table>
+<div class="box white" style="left:128px;top:560px;width:812px;height:325px"><h3>批評者為什麼不放心？</h3><p>阿毘達磨、唯識，到當代的 Burton，都用同一個論證：</p><p><b>假的東西，必須建立在真的東西上。若一切都是假的，連「假」也不能成立。</b></p><p>中觀的回答，其實是拒絕這個前提。</p></div>
+<div class="box teal" style="left:980px;top:560px;width:812px;height:325px"><h3>一個檢查的方法</h3><p>真正的虛無主義者會說：「什麼都沒有，<b>所以</b>……不必在乎。」</p><p>可是龍樹用大半的篇幅說明，因果、道德、修行<b>如何可能</b>。即使論證失敗，這個意圖也和虛無主義相反。</p></div>
+<p class="src">Westerhoff（2016）有專文整理虛無主義讀法的歷史。假鈔為本簡報的比喻。</p>
+<aside>中觀是虛無主義嗎？這個指控從古代到今天沒有停過，我們要認真對待。最強的版本是這樣的，假的東西，必須建立在真的東西上。假鈔要有真鈔，才能叫做假。若一切都是假有，那麼連假也不能成立。阿毘達磨和唯識都這樣說，當代的柏頓也這樣說。中觀的回答，其實是拒絕這個前提。假有可以互相依靠，不需要最後的依靠。這個回答有沒有說服力，取決於無底的依賴能不能成立，也就是第十一頁的問題。所以中觀的命運，繫在反基礎論上面。</aside>
+</section>
+<section data-n="42" id="ethics" lang="zh-Hant">
+<svg aria-label="自他界線也是施設" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="300" cy="370" r="100" fill="#1F5A4C" opacity="1"/><text x="300" y="383" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我</text><circle cx="700" cy="370" r="100" fill="#A8482A" opacity="1"/><text x="700" y="383" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">他人</text><path d="M500 240 V500" stroke="#1E2B28" stroke-width="5" stroke-dasharray="12 12"/><text x="500" y="540" text-anchor="middle" font-size="28" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">這條界線，也是施設的</text></svg>
+<p class="eye">四　兩種真實</p>
+<h2>空，能不能推出慈悲？</h2>
+<div class="box white" style="left:960px;top:215px;width:832px;height:370px"><h3>寂天的論證（重構）</h3><p class="arg"><b>P1</b>痛苦應該消除，因為它是痛苦，不是因為它是<b style='color:inherit'>我的</b>。</p><p class="arg"><b>P2</b>「我的」依靠一個實在的我。</p><p class="arg"><b>P3</b>沒有實在的我。</p><p class="arg"><b>C</b>所以，只消除自己的痛苦，沒有理由。</p></div>
+<div class="box white" style="left:128px;top:615px;width:812px;height:270px"><h3>Williams 的批評</h3><p>若「我」不存在，「他人」也不存在，就沒有人在受苦，慈悲也沒有對象。</p><p>論證若成功，反而<b>毀掉了菩薩道</b>。</p></div>
+<div class="box teal" style="left:980px;top:615px;width:812px;height:270px"><h3>可能的回應</h3><p>一、世俗上有人受苦，已經足夠。</p><p>二、這不是證明，而是<b>禪修的練習</b>。</p><p>三、它只取消偏心的理由，不提供動機。</p></div>
+<p class="src">論證見《入菩薩行論》靜慮品，為重構，非引文。Williams（1998）；Harris（2011）。</p>
+<aside>最後一個問題，空和倫理有什麼關係？八世紀的寂天提出一個有名的論證。痛苦應該消除，因為它是痛苦，不是因為它是我的。既然沒有實在的我，那麼只消除自己的痛苦，就沒有理由。這很漂亮。但是威廉斯批評，若我不存在，他人也不存在，就沒有人在受苦，慈悲也沒有對象，論證反而毀掉菩薩道。可能的回應有三個。世俗上有人受苦，已經足夠。或者，這不是證明，而是禪修的練習，有些學者這樣讀。或者，它只取消偏心的理由，動機要從別的地方來。</aside>
+</section>
+<section data-n="43" id="santa" lang="zh-Hant">
+<svg aria-label="寂護綜合的三步" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="santa-1E2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E2B28" stroke="none"/></marker></defs><path d="M660 312 L684 312" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#santa-1E2B28)"/><path d="M1228 312 L1252 312" fill="none" stroke="#1E2B28" stroke-width="5" marker-end="url(#santa-1E2B28)"/></svg>
+<p class="eye">五　傳承與總帳</p>
+<h2>寂護的綜合：把對手變成階梯</h2>
+<div class="box mist c" style="left:128px;top:215px;width:528px;height:195px"><h3>第一步</h3><p class="sm b">清辨式的世俗</p><p>有外境，也有心</p></div>
+<div class="box ochre c" style="left:696px;top:215px;width:528px;height:195px"><h3>第二步</h3><p class="sm b">唯識</p><p>外境不離心</p></div>
+<div class="box teal c" style="left:1264px;top:215px;width:528px;height:195px"><h3>第三步</h3><p class="sm b">中觀</p><p>心也沒有自性</p></div>
+<div class="box white" style="left:128px;top:440px;width:812px;height:330px"><h3>離一多論證</h3><p class="arg"><b>P1</b>有自性的東西，不是真正的「一」，就是真正的「多」。</p><p class="arg"><b>P2</b>沒有真正的「一」：凡有部分的，都不是一。</p><p class="arg"><b>P3</b>沒有「一」，也就沒有「多」。</p><p class="arg"><b>C</b>所以，沒有東西有自性。</p></div>
+<div class="box rust" style="left:980px;top:440px;width:812px;height:330px"><h3>和唯識的論證有什麼不同？</h3><p>《唯識二十論》用這個論證拆掉<b>極微</b>，然後停下來，留下識。</p><p>寂護繼續問：一個識同時看見花的許多顏色，它是一，還是多？於是<b>識也留不住</b>。</p></div>
+<div class="box teal c" style="left:128px;top:795px;width:1664px;height:90px"><p>寂護的設計：以唯識為世俗，以中觀為勝義。兩派的爭論，變成同一條路的前後兩段。</p></div>
+<p class="src">寂護（725–788）《中觀莊嚴論》，存藏譯；論證為重構。「清辨式」是方便的說法。</p>
+<aside>第五段，傳承與總帳。八世紀的寂護，把中觀、唯識和法稱的知識論，綜合成一個系統。他最有名的是離一多論證。有自性的東西，不是真正的一，就是真正的多。凡有部分的，都不是真正的一。沒有一，也就沒有多。所以沒有東西有自性。唯識二十論用類似的論證拆掉極微，然後停下來，留下識。寂護繼續問，一個識同時看見花的許多顏色，它是一還是多？於是識也留不住。他把唯識放在世俗，把中觀放在勝義，對手就變成階梯。寂護後來到西藏傳法，影響深遠。</aside>
+</section>
+<section data-n="44" id="zhao" lang="zh-Hant">
+<p class="eye">五　傳承與總帳</p>
+<h2>僧肇：「不真空」如何更正「本無」</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:16%">當時的解釋</th><th style="width:42%">主張</th><th style="width:42%">僧肇的批評</th></tr>
+<tr><td>心無</td><td>心不執著萬物，但萬物還是有</td><td>只說到心，沒有說到物</td></tr>
+<tr><td>即色</td><td>色不是自己成為色，所以空</td><td>只知道色不自成，沒有領會色本身就是空</td></tr>
+<tr><td>本無</td><td>一切以「無」為本</td><td>太偏愛「無」，把無當成了根本</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:490px;width:812px;height:175px"><p class="q">「即萬物之自虛，豈待宰割以求通哉？」</p><p class="sm">僧肇《肇論・不真空論》</p></div>
+<div class="box white" style="left:980px;top:490px;width:812px;height:175px"><h3>「不真空」怎麼讀？</h3><p>不是「不是真的空」，而是<b>「不真，所以空」</b>：萬物不是真實自成的，因此是空的。</p></div>
+<div class="box teal" style="left:128px;top:690px;width:812px;height:195px"><h3>一個關鍵的更正</h3><p>空不是在萬物<b>背後</b>的根源，也不必先把萬物拿掉。萬物本身就是空的。這使佛教離開了玄學的「本無」。</p></div>
+<div class="box white" style="left:980px;top:690px;width:812px;height:195px"><h3>中國的語氣</h3><p>僧肇用老莊的文字，說龍樹的道理。印度的論證是<b>推論式</b>，到了他手裡成為<b>對句</b>。得到了什麼，失去了什麼？</p></div>
+<p class="src">三家的主張與批評，依《不真空論》白話濃縮；各家代表人物，後代註疏說法不一。</p>
+<aside>中觀到了中國，第一個關鍵人物是僧肇，鳩摩羅什的學生。當時中國人用老莊來理解空，有三種主要的解釋。心無，心不執著萬物。即色，色不是自己成為色。本無，一切以無為本。僧肇逐一批評，特別是本無，把無當成了根本。他自己的說法叫不真空，意思是，不真，所以空。他說，就在萬物本身看見空，哪裡需要先切割萬物？這是一個關鍵的更正，空不是在萬物背後的根源。不過，他用對句寫作，印度的推論式不見了，各位可以評估得失。</aside>
+</section>
+<section data-n="45" id="jizang" lang="zh-Hant">
+<svg aria-label="三重二諦的階梯" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="545" width="200" height="120" rx="10" fill="#EAF4F0" stroke="#AFC0BA" stroke-width="3"/><text x="228.0" y="617.96" text-anchor="middle" font-size="36" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第一重</text><rect x="343" y="545" width="300" height="120" rx="10" fill="#FFFFFF" stroke="#AFC0BA" stroke-width="3"/><text x="493.0" y="613.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說有，是世諦</text><rect x="658" y="545" width="300" height="120" rx="10" fill="#FFFFFF" stroke="#A8482A" stroke-width="3"/><text x="808.0" y="613.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說空，是真諦</text><text x="228" y="691" text-anchor="middle" font-size="23" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">為凡夫</text><rect x="278" y="385" width="200" height="120" rx="10" fill="#A9CDBF"/><text x="378.0" y="457.96" text-anchor="middle" font-size="36" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第二重</text><rect x="493" y="385" width="300" height="120" rx="10" fill="#FFFFFF" stroke="#AFC0BA" stroke-width="3"/><text x="643.0" y="453.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說有、說空，都是世諦</text><rect x="808" y="385" width="300" height="120" rx="10" fill="#FFFFFF" stroke="#A8482A" stroke-width="3"/><text x="958.0" y="453.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不二，是真諦</text><text x="378" y="531" text-anchor="middle" font-size="23" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">為二乘</text><rect x="428" y="225" width="200" height="120" rx="10" fill="#1F5A4C"/><text x="528.0" y="297.96" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第三重</text><rect x="643" y="225" width="300" height="120" rx="10" fill="#FFFFFF" stroke="#AFC0BA" stroke-width="3"/><text x="793.0" y="293.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二與不二，都是世諦</text><rect x="958" y="225" width="300" height="120" rx="10" fill="#FFFFFF" stroke="#A8482A" stroke-width="3"/><text x="1108.0" y="293.64" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">非二非不二，是真諦</text><text x="528" y="371" text-anchor="middle" font-size="23" font-weight="500" fill="#566762" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">為有所得的菩薩</text></svg>
+<p class="eye">五　傳承與總帳</p>
+<h2>吉藏：每一個「真諦」，都是下一層的「世諦」</h2>
+<div class="box deepb" style="left:1290px;top:215px;width:502px;height:190px"><p class="q">「此三種二諦，竝是漸捨義，如從地架而起。」</p><p class="sm">吉藏《二諦義》</p></div>
+<div class="box teal" style="left:1290px;top:430px;width:502px;height:260px"><h3>二諦是教法</h3><p>「於諦」：凡聖各自以為真的。<br>「教諦」：佛為了說法而用的。</p><p>二諦是<b>說話的方式</b>，不是兩種存在。</p></div>
+<div class="box white" style="left:128px;top:730px;width:812px;height:155px"><h3>破邪即顯正</h3><p>去掉錯誤，就是顯出正確；此外沒有一個「正」要另外建立。</p></div>
+<div class="box rust" style="left:980px;top:730px;width:812px;height:155px"><h3>問題</h3><p>每一重都要捨，為什麼停在第三重？</p></div>
+<p class="src">吉藏在其他著作中也說四重二諦。「於諦」「教諦」的分別見《二諦義》卷上。</p>
+<aside>隋唐之際的吉藏，是三論宗的集大成者。他最有創意的是三重二諦。第一重，說有是世諦，說空是真諦，為凡夫說。第二重，說有說空都是世諦，不二才是真諦，為二乘說。第三重，二與不二都是世諦，非二非不二才是真諦，為有所得的菩薩說。每一個真諦，都變成下一層的世諦。他說這是漸捨，像從地面一層層架起來。更重要的是，他主張二諦是教法，是說話的方式，不是兩種存在。這和當代的語意讀法很接近。但是既然每一重都要捨，為什麼停在第三重？</aside>
+</section>
+<section data-n="46" id="tiantai" lang="zh-Hant">
+<svg aria-label="空假中三諦互相連結" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="470" cy="350" r="88" fill="#1F5A4C" opacity="1"/><text x="470" y="367" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">空</text><circle cx="300" cy="630" r="88" fill="#E6B94F" opacity="1"/><text x="300" y="647" text-anchor="middle" font-size="50" font-weight="700" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">假</text><circle cx="640" cy="630" r="88" fill="#A8482A" opacity="1"/><text x="640" y="647" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中</text><path d="M425 428 L345 552" stroke="#AFC0BA" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M515 428 L595 552" stroke="#AFC0BA" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M392 630 L548 630" stroke="#AFC0BA" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="470" y="770" text-anchor="middle" font-size="28" font-weight="500" fill="#1E2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說任何一個，就具足三個</text></svg>
+<p class="eye">五　傳承與總帳</p>
+<h2>天台三諦：有生產力的誤讀？</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:860px;top:215px;width:932px">
+<tr><th style="width:16%"></th><th style="width:40%">龍樹</th><th style="width:44%">天台智顗</th></tr>
+<tr><td>架構</td><td>二諦：世俗、第一義</td><td>三諦：空、假、中</td></tr>
+<tr><td>中道</td><td>空與假名的另一個說法</td><td>與空、假並立的第三諦</td></tr>
+<tr><td>關係</td><td>「亦為是」</td><td>「即空即假即中」，互相具足</td></tr>
+<tr><td>修行</td><td>觀空，止息戲論</td><td>一心三觀：同時觀照三者</td></tr>
+</table>
+<div class="box white" style="left:860px;top:555px;width:932px;height:330px"><h3>發展，還是誤讀？</h3><p><b>說是誤讀：</b>梵文的「中道」是同位語，並不是第三種真理；智顗依據的是漢譯「亦是」。</p><p><b>說是發展：</b>龍樹沒有說清楚空與假名如何同時成立，三諦正好回答了這個問題。</p><p>哲學史上，有些誤讀比原意更有生產力。</p></div>
+<p class="src">「即空即假即中」見《摩訶止觀》。三諦的名稱也見於《仁王經》《菩薩瓔珞本業經》。</p>
+<aside>天台宗的智顗，從三是偈發展出三諦。龍樹只講二諦，智顗講空、假、中三諦，而且三者互相具足，說任何一個，就具足三個。這是發展，還是誤讀？說是誤讀的人指出，在梵文裡，中道只是同位語，並不是第三種真理。智顗依據的是漢譯的亦是。說是發展的人認為，龍樹沒有說清楚，空和假名怎樣同時成立，三諦正好回答了這個問題。作為哲學研究者，我們可以把兩個問題分開，它忠不忠於原典，和它有沒有道理。哲學史上，有些誤讀比原意更有生產力。</aside>
+</section>
+<section data-n="47" id="tibet" lang="zh-Hant">
+<p class="eye">五　傳承與總帳</p>
+<h2>西藏的爭論：到底要否定多少？</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:17%">問題</th><th style="width:27%">宗喀巴（格魯派）</th><th style="width:29%">果讓巴（薩迦派）</th><th style="width:27%">覺囊派</th></tr>
+<tr><td>否定什麼？</td><td>自性；不否定桌子本身</td><td>有、無、兩者、皆非，四邊都否定</td><td>世俗的一切；不否定勝義</td></tr>
+<tr><td>勝義是什麼？</td><td>「沒有自性」這個否定</td><td>離開一切戲論，不能成為概念</td><td>清淨的佛性，只是空掉別的</td></tr>
+<tr><td>世俗的知識可靠嗎？</td><td>可靠；量論可以成立</td><td>只對凡夫有效</td><td>虛妄</td></tr>
+<tr><td>擔心什麼？</td><td>否定太多，掉進虛無</td><td>否定太少，仍有執著</td><td>只說沒有，落入斷滅</td></tr>
+</table>
+<div class="box white" style="left:128px;top:560px;width:812px;height:325px"><h3>「所破」的大小</h3><p>宗喀巴最重視<b>先認清要否定什麼</b>。像抓賊，要先認得他的臉。</p><p>否定太多，因果也沒有了；否定太少，細微的執著還在。</p></div>
+<div class="box teal" style="left:980px;top:560px;width:812px;height:325px"><h3>果讓巴的反問</h3><p>一般人看見桌子時，自性和桌子<b>已經混在一起</b>。說「我只否定桌子的自性，不否定桌子」，會不會什麼都沒有動到？</p><p>這是第三次問同一題：否定以後，<b>還剩什麼</b>？</p></div>
+<p class="src">三家立場為大意；宗喀巴（1357–1419）、果讓巴（1429–1489）。覺囊派以篤補巴為代表。</p>
+<aside>西藏把中觀的爭論推到最精細的程度，核心是所破的大小，到底要否定多少？宗喀巴說，只否定自性，不否定桌子。就像抓小偷，要先知道他的長相。否定太多，會掉進虛無。果讓巴反問，一般人看見桌子的時候，自性和桌子已經混在一起。你說只否定自性，會不會什麼都沒有動到？所以他主張四邊都要否定。覺囊派又不同，認為勝義是清淨的佛性，只是空掉別的東西，這叫他空。各位會發現，這是同一個問題第三次出現，否定以後，還剩什麼？</aside>
+</section>
+<section data-n="48" id="west" lang="zh-Hant">
+<p class="eye">五　傳承與總帳</p>
+<h2>與西方哲學對照：五個相似，五個差別</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:21%">哲學家</th><th style="width:38%">相似的地方</th><th style="width:41%">決定性的差別</th></tr>
+<tr><td>皮浪、塞克斯都</td><td>以論證擱置主張，得到平靜</td><td>懷疑派不下判斷；中觀說「沒有自性」</td></tr>
+<tr><td>休謨</td><td>找不到自我與必然的連結</td><td>歸因於習慣；沒有解脫的目標</td></tr>
+<tr><td>維根斯坦（後期）</td><td>從語言的誤用解開哲學問題</td><td>不否定日常的信念，也不要求修行</td></tr>
+<tr><td>塞拉斯、羅蒂</td><td>沒有「被給予」的知識地基</td><td>反對的是知識的基礎，不是存在的</td></tr>
+<tr><td>奠基理論的反對者</td><td>沒有最底層的實在</td><td>是一種理論；中觀連理論也不執著</td></tr>
+</table>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>比較的用處</h3><p>比較能照出我們自己的預設：為什麼我們覺得<b>一定要有地基</b>？</p><p>這個直覺在西方哲學裡，常和實體、創造者連在一起。</p></div>
+<div class="box rust" style="left:980px;top:625px;width:812px;height:260px"><h3>比較的危險</h3><p>每個時代都把龍樹讀成自己的同時代人：康德式的、維根斯坦式的、解構式的、分析式的。</p><p><b>最新的讀法，也是一種時代的讀法。</b></p></div>
+<p class="src">各項為高度濃縮的對照。讀法隨時代改變的觀察，見 Tuck《Comparative Philosophy and the Philosophy of Scholarship》（1990）。</p>
+<aside>把中觀和西方哲學對照，可以找到很多相似的地方。皮浪的懷疑派，也用論證擱置主張。休謨也找不到自我。後期的維根斯坦，也從語言的誤用解開問題。塞拉斯反對被給予的神話，羅蒂反對知識的地基。當代形上學，也有人反對奠基理論。但是每一個都有決定性的差別，請看右邊一欄。比較有用處，它照出我們自己的預設，為什麼我們覺得一定要有地基？比較也有危險，每個時代都把龍樹讀成自己的同時代人。我們今天用反基礎論來讀，也是一種時代的讀法。</aside>
+</section>
+<section data-n="49" id="ledger" lang="zh-Hant">
+<p class="eye">五　傳承與總帳</p>
+<h2>總帳：五個質問的回答與代價</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:14%">質問</th><th style="width:26%">中觀的回答</th><th style="width:28%">得到什麼</th><th style="width:32%">付出什麼</th></tr>
+<tr><td>否定什麼？</td><td>不靠別的就成立的自性</td><td>精準的批評對象</td><td>對手可以說：我沒有這種主張</td></tr>
+<tr><td>怎麼證明？</td><td>列盡可能，逐一歸謬</td><td>不必提出自己的理論</td><td>永遠不能保證列盡</td></tr>
+<tr><td>自己呢？</td><td>也空，所以有作用</td><td>自我指涉仍然融貫</td><td>「我沒有宗」難以解釋</td></tr>
+<tr><td>還剩什麼？</td><td>依緣而起的世俗</td><td>因果與道德都保留</td><td>世俗的對錯，要另立標準</td></tr>
+<tr><td>值得嗎？</td><td>放下對地基的要求</td><td>不再需要最後的保證</td><td>要承受沒有保證的不安</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:625px;width:1664px;height:260px"><h3>本簡報的結論</h3><p>中觀真正的主張，不是「什麼都沒有」，而是<b>「不需要地基，也可以站立」</b>。它把舉證責任翻轉過來：該說明的，不是沒有地基的世界如何運作，而是<b>有自性的東西，如何可能和任何別的東西發生關係</b>。</p><p>這個主張還沒有被證明，也還沒有被推翻。它最薄弱的一環，是無底的依賴是否融貫；這也正是當代形上學還在爭論的題目。</p></div>
+<p class="src">結算表為本簡報的詮釋，可以和第 2 頁對照。</p>
+<aside>回到開場的五個質問，現在可以結算了。否定什麼？不靠別的就成立的自性，但是對手可以說，我沒有這種主張。怎麼證明？列盡可能，逐一歸謬，但是永遠不能保證列盡。自己呢？也空，所以有作用。還剩什麼？依緣而起的世俗。值得嗎？不再需要最後的保證，但是要承受沒有保證的不安。我的結論是，中觀真正的主張是，不需要地基，也可以站立。它把舉證責任翻轉過來，該說明的是，有自性的東西，如何可能和別的東西發生關係？這個主張還沒有被證明，也還沒有被推翻。</aside>
+</section>
+<section data-n="50" id="agenda" lang="zh-Hant" class="dark">
+<p class="eye">五　傳承與總帳</p>
+<h2>六個可以寫成論文的問題</h2>
+<div class="box ghostd" style="left:128px;top:215px;width:1010px;height:82px"><p><b>1</b>　互相依靠的循環，為什麼不是惡性的？</p></div>
+<div class="box ghostd" style="left:128px;top:311px;width:1010px;height:82px"><p><b>2</b>　只剩「概念的依賴」時，祖先性的反駁能不能回答？</p></div>
+<div class="box ghostd" style="left:128px;top:407px;width:1010px;height:82px"><p><b>3</b>　「我沒有宗」可以用言語行為理論說清楚嗎？</p></div>
+<div class="box ghostd" style="left:128px;top:503px;width:1010px;height:82px"><p><b>4</b>　沒有共同的主詞，兩種世界觀還能辯論嗎？</p></div>
+<div class="box ghostd" style="left:128px;top:599px;width:1010px;height:82px"><p><b>5</b>　慣例如何批評自己？月稱需要一套量論嗎？</p></div>
+<div class="box ghostd" style="left:128px;top:695px;width:1010px;height:82px"><p><b>6</b>　三諦是誤讀還是發展？「忠於原典」有多重要？</p></div>
+<div class="box teal" style="left:1178px;top:215px;width:614px;height:562px"><h3>延伸閱讀</h3><p class="sm">《中論》青目註；《迴諍論》</p><p class="sm">印順《中觀論頌講記》《空之探究》</p><p class="sm">Garfield, <i>The Fundamental Wisdom</i></p><p class="sm">Siderits &amp; Katsura, <i>Nāgārjuna’s Middle Way</i></p><p class="sm">Westerhoff, <i>Nāgārjuna’s Madhyamaka</i></p><p class="sm">Dreyfus &amp; McClintock（2003）</p><p class="sm">The Cowherds, <i>Moonshadows</i></p><p class="sm">Burton, <i>Emptiness Appraised</i></p></div>
+<p class="pin lg" style="left:128px;top:810px;width:1664px;color:#E6B94F;font-weight:700">沒有地面，所以沒有地方可以掉下去。</p>
+<p class="src">書目為起點，並非完整清單。</p>
+<aside>最後留下六個可以寫成論文的問題。互相依靠的循環，為什麼不是惡性的？只剩概念的依賴時，祖先性的反駁能不能回答？我沒有宗，可以用言語行為理論說清楚嗎？沒有共同的主詞，兩種世界觀還能辯論嗎？慣例如何批評自己？三諦是誤讀還是發展？右邊是延伸閱讀，建議先讀青目註的觀四諦品，再讀迴諍論。開場時問，沒有最底層，世界為什麼不會掉下去？現在可以回答了，沒有地面，所以沒有地方可以掉下去。謝謝各位。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

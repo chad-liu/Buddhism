@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>內識轉似外境：《成唯識論》解說</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#22263A;--paper:#FDFDFF;--mist:#ECEFF8;--deep:#1A2047;--teal:#3B4A8C;--ochre:#E8B65A;--rust:#B5483F;--soft:#565D78}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FDFDFF;color:#22263A}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#565D78}
+section.dark{background:#1A2047;color:#F6F7FC}
+section.dark::after{color:#D9DEF0}
+section.gold{background:#E8B65A;color:#22263A}
+section.gold::after{color:#22263A}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:52px;line-height:1.25}
+h3{font-size:32px;line-height:1.35}
+p{margin:0;font-size:28px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#B5483F}
+.dark .eye{color:#E8B65A}
+.gold .eye{color:#22263A}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#565D78}
+.dark .src{color:#D9DEF0}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FFFFFF;color:#22263A;border:2px solid #DCE1F1}
+.mist{background:#ECEFF8;color:#22263A}
+.teal{background:#3B4A8C;color:#F6F7FC}
+.deepb{background:#1A2047;color:#F6F7FC}
+.ochre{background:#E8B65A;color:#22263A}
+.rust{background:#B5483F;color:#FFF7F3}
+.ghost{border:2px dashed #C0C6DC;color:#22263A}
+.ghostd{border:2px solid #B3BDE2;color:#F6F7FC}
+.sm{font-size:25px}
+.q{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;font-size:32px;line-height:1.55}
+.arg{padding-left:62px;text-indent:-62px}
+.arg b:first-child{display:inline-block;width:62px;text-indent:0;color:#B5483F}
+.rust .arg b:first-child,.teal .arg b:first-child,.deepb .arg b:first-child{color:#E8B65A}
+.lg{font-size:33px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#B5483F}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:12px 14px;color:#3B4A8C}
+td{text-align:left;padding:12px 14px}
+
+html,body{margin:0;height:100%;background:#0C1024;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #DCE1F1}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #C0C6DC;border-radius:6px;background:#1A2047;color:#F6F7FC;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#0C1024;color:#F6F7FC;font-size:20px;line-height:1.7;border-top:2px solid #E8B65A;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E8B65A}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="一個識轉出能見與所見兩面" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1470" cy="560" r="250" fill="#26306B" opacity="1"/><circle cx="1470" cy="560" r="170" fill="#3B4A8C" opacity="1"/><text x="1470" y="582" text-anchor="middle" font-size="84" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><path d="M1340 440 C1260 360 1240 320 1236 270" fill="none" stroke="#E8B65A" stroke-width="10"/><path d="M1600 440 C1680 360 1700 320 1704 270" fill="none" stroke="#E8B65A" stroke-width="10"/><circle cx="1236" cy="232" r="74" fill="#E8B65A" opacity="1"/><circle cx="1704" cy="232" r="74" fill="#E8B65A" opacity="1"/><text x="1236" y="248" text-anchor="middle" font-size="40" font-weight="700" fill="#1A2047" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">能見</text><text x="1704" y="248" text-anchor="middle" font-size="40" font-weight="700" fill="#1A2047" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">所見</text><text x="1470" y="900" text-anchor="middle" font-size="30" font-weight="500" fill="#D9DEF0" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一個識，轉出兩隻角：像蝸牛</text></svg>
+<p class="pin" style="left:128px;top:250px;width:820px;font-size:32px;font-weight:700;color:#E8B65A">給有佛學基礎的哲學研究生</p>
+<h1 class="pin" style="left:128px;top:320px;width:900px;font-size:104px">內識<br>轉似外境</h1>
+<p class="pin big" style="left:128px;top:610px;width:860px;font-size:46px;color:#ECEFF8">《成唯識論》解說</p>
+<p class="pin" style="left:128px;top:700px;width:860px;font-size:32px;color:#D9DEF0">十卷書，一個問題：「外面」是怎麼來的？</p>
+<aside>各位好，今天讀成唯識論。這部書有十卷，將近十萬字，出了名的難讀。難，不是因為文字古，而是因為它一直在辯論。我們抓住第一卷的一句話，內識轉似外境，意思是，內在的識，轉變出好像在外面的樣子。右邊的圖，來自玄奘的弟子窺基，他說，一個識轉出見的一面和被見的一面，就像一隻蝸牛生出兩隻角。今天五十頁，只追一個問題，如果沒有離開識的外境，那麼外面這種感覺，是怎麼來的？</aside>
+</section>
+<section data-n="2" id="dream" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>核心難題：外面，只是一種樣子？</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:190px"><p class="q">「如患夢者，患夢力故，心似種種外境相現，<br>緣此執為實有外境。」</p><p class="sm">《成唯識論》卷一</p></div>
+<div class="box white" style="left:128px;top:435px;width:812px;height:240px"><h3>三句話，不能同時成立</h3><p class="arg"><b>P1</b>我看到的杯子，在我的外面。</p><p class="arg"><b>P2</b>離開識，沒有杯子。</p><p class="arg"><b>P3</b>我沒有發瘋，也沒有說謊。</p></div>
+<div class="box white" style="left:980px;top:435px;width:812px;height:240px"><h3>論主怎麼選？</h3><p>P3 保留：經驗真的發生了。<br>P1 改寫：<b>「外面」是經驗的樣子</b>，不是經驗的來源。</p></div>
+<div class="box teal" style="left:128px;top:705px;width:1664px;height:180px"><h3>所以它欠我們一個說明</h3><p>說「沒有外境」很容易。困難的是：<b>錯覺為什麼這麼穩定、這麼一致，連哲學家也醒不過來？</b>十卷都在還這筆債。</p></div>
+<p class="src">三個命題為本簡報所加，用來呈現論題。</p>
+<aside>請看卷一的這段話。生病作夢的人，因為病和夢的力量，心裡出現種種外境的樣子，就以為真的有外境。把它變成一個難題，有三句話不能同時成立。第一，我看到的杯子在我外面。第二，離開識，沒有杯子。第三，我沒有發瘋，也沒有說謊。論主保留第三句，改寫第一句，外面，是經驗的樣子，不是經驗的來源。可是說沒有外境很容易，難的是，這個錯覺為什麼這麼穩定，這麼一致？整整十卷，都在還這筆債。</aside>
+</section>
+<section data-n="3" id="map" lang="zh-Hant">
+<svg aria-label="成唯識論十卷的主題分布" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="1664" height="470" rx="16" fill="#ECEFF8"/><text x="619.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><text x="737.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><text x="855.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><text x="973.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><text x="1091.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><text x="1209.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">6</text><text x="1327.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7</text><text x="1445.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8</text><text x="1563.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">9</text><text x="1681.0" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">10</text><text x="340" y="258" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷次</text><text x="150" y="314" text-anchor="start" font-size="27" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">破實我、實法</text><text x="540" y="313" text-anchor="end" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">頌 1–2</text><rect x="560" y="322" width="1180" height="2" fill="#C0C6DC"/><rect x="560" y="282" width="206" height="38" rx="6" fill="#B5483F"/><text x="150" y="370" text-anchor="start" font-size="27" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第八阿賴耶識</text><text x="540" y="369" text-anchor="end" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">頌 2–4</text><rect x="560" y="378" width="1180" height="2" fill="#C0C6DC"/><rect x="766" y="338" width="177" height="38" rx="6" fill="#3B4A8C"/><text x="150" y="426" text-anchor="start" font-size="27" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第七末那識</text><text x="540" y="425" text-anchor="end" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">頌 5–7</text><rect x="560" y="434" width="1180" height="2" fill="#C0C6DC"/><rect x="944" y="394" width="153" height="38" rx="6" fill="#7A4F8C"/><text x="150" y="482" text-anchor="start" font-size="27" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">前六識與心所</text><text x="540" y="481" text-anchor="end" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">頌 8–16</text><rect x="560" y="490" width="1180" height="2" fill="#C0C6DC"/><rect x="1097" y="450" width="218" height="38" rx="6" fill="#2A7F8E"/><text x="150" y="538" text-anchor="start" font-size="27" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">唯識的證明</text><text x="540" y="537" text-anchor="end" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">頌 17–18</text><rect x="560" y="546" width="1180" height="2" fill="#C0C6DC"/><rect x="1315" y="506" width="118" height="38" rx="6" fill="#8A6A14"/><text x="150" y="594" text-anchor="start" font-size="27" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">生死與三性</text><text x="540" y="593" text-anchor="end" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">頌 19–25</text><rect x="560" y="602" width="1180" height="2" fill="#C0C6DC"/><rect x="1433" y="562" width="83" height="38" rx="6" fill="#5E7F35"/><text x="150" y="650" text-anchor="start" font-size="27" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五位、轉依、佛果</text><text x="540" y="649" text-anchor="end" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">頌 26–30</text><rect x="560" y="658" width="1180" height="2" fill="#C0C6DC"/><rect x="1516" y="618" width="224" height="38" rx="6" fill="#1A2047"/></svg>
+<p class="eye">開場</p>
+<h2>地圖：三十首頌，展開成十卷</h2>
+<div class="box white" style="left:128px;top:715px;width:812px;height:170px"><h3>骨架：世親《唯識三十頌》</h3><p>只有 30 首頌、600 字。世親還來不及自己解釋，就<b>過世</b>了。</p></div>
+<div class="box teal" style="left:980px;top:715px;width:812px;height:170px"><h3>血肉：後人的註解與辯論</h3><p>一句頌文，可以換來<b>半卷</b>的討論。篇幅最大的，是前面六卷半的<b>心識分析</b>。</p></div>
+<p class="src">卷次起迄為約略值，依本文位置整理。世親臨終造頌，見窺基《成唯識論述記》卷一。</p>
+<aside>先看地圖。骨架是世親的唯識三十頌，只有三十首，六百個字。依窺基的說法，世親臨終前才寫，來不及自己解釋。血肉是後人的註解和辯論。圖上每一條，是一個主題所佔的卷數。先花將近兩卷，拆掉實在的我和法。接著第八識，第七識，前六識和心所，一直到第七卷中間，才正式證明一切唯識。後面三卷，講生死、三性、修行和佛果。請注意這個次序，它先分析心，再證明唯識，不是反過來。</aside>
+</section>
+<section data-n="4" id="route" lang="zh-Hant">
+<svg aria-label="六個爭點" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><text x="228" y="250" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">爭點</text><text x="860" y="250" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">具體的問題</text><text x="1600" y="250" text-anchor="middle" font-size="26" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">段落與頁</text><rect x="128" y="275" width="200" height="80" rx="10" fill="#3B4A8C"/><text x="228.0" y="326.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">文本</text><rect x="355" y="275" width="1040" height="80" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="875.0" y="326.16" text-anchor="middle" font-size="31" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">這部書，到底是誰的意見？</text><rect x="1425" y="275" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#B3BDE2" stroke-width="3"/><text x="1608.5" y="325.44" text-anchor="middle" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一　第 6–11 頁</text><rect x="128" y="373" width="200" height="80" rx="10" fill="#B5483F"/><text x="228.0" y="424.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">破執</text><rect x="355" y="373" width="1040" height="80" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="875.0" y="424.16" text-anchor="middle" font-size="31" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我與法，為什麼不能是實在的？</text><rect x="1425" y="373" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#B3BDE2" stroke-width="3"/><text x="1608.5" y="423.44" text-anchor="middle" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二　第 12–19 頁</text><rect x="128" y="471" width="200" height="80" rx="10" fill="#2A7F8E"/><text x="228.0" y="522.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">深層</text><rect x="355" y="471" width="1040" height="80" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="875.0" y="522.16" text-anchor="middle" font-size="31" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看不見的第八識，憑什麼相信？</text><rect x="1425" y="471" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#B3BDE2" stroke-width="3"/><text x="1608.5" y="521.44" text-anchor="middle" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三　第 20–28 頁</text><rect x="128" y="569" width="200" height="80" rx="10" fill="#7A4F8C"/><text x="228.0" y="620.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">自我</text><rect x="355" y="569" width="1040" height="80" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="875.0" y="620.16" text-anchor="middle" font-size="31" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我執從哪裡來？善行為什麼不乾淨？</text><rect x="1425" y="569" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#B3BDE2" stroke-width="3"/><text x="1608.5" y="619.44" text-anchor="middle" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">四　第 29–33 頁</text><rect x="128" y="667" width="200" height="80" rx="10" fill="#8A6A14"/><text x="228.0" y="718.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">唯識</text><rect x="355" y="667" width="1040" height="80" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="875.0" y="718.16" text-anchor="middle" font-size="31" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">別人、世界、死亡，怎麼安放？</text><rect x="1425" y="667" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#B3BDE2" stroke-width="3"/><text x="1608.5" y="717.44" text-anchor="middle" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五　第 34–40 頁</text><rect x="128" y="765" width="200" height="80" rx="10" fill="#1A2047"/><text x="228.0" y="816.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">評價</text><rect x="355" y="765" width="1040" height="80" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="875.0" y="816.16" text-anchor="middle" font-size="31" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">這樣想，人會變成什麼樣子？</text><rect x="1425" y="765" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#B3BDE2" stroke-width="3"/><text x="1608.5" y="815.44" text-anchor="middle" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">六　第 41–50 頁</text></svg>
+<p class="eye">開場</p>
+<h2>六個爭點</h2>
+<p class="src">頁碼為本簡報的頁碼。</p>
+<aside>今天分成六段，每段一個爭點。第一，文本，這部書由十家註解編成，到底是誰的意見？第二，破執，我和法，為什麼不能是實在的？第三，深層，第八識誰也看不見，憑什麼要我們相信？第四，自我，我執從哪裡來，連做善事的時候，為什麼還是不乾淨？第五，唯識，別人、世界、死亡，要怎麼安放在這個理論裡？第六，評價，這樣想，人會變成什麼樣子，今天又可以怎麼看它？</aside>
+</section>
+<section data-n="5" id="youyi" lang="zh-Hant">
+<svg aria-label="有義在各卷出現的次數" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="1000" height="400" rx="16" fill="#ECEFF8"/><text x="628" y="258" text-anchor="middle" font-size="28" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「有義」在各卷出現的次數</text><rect x="190" y="560" width="880" height="3" fill="#565D78"/><rect x="196" y="560" width="66" height="0" rx="5" fill="#3B4A8C"/><text x="229" y="550.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">0</text><text x="229" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷一</text><rect x="284" y="520" width="66" height="40" rx="5" fill="#3B4A8C"/><text x="317" y="510.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8</text><text x="317" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷二</text><rect x="372" y="550" width="66" height="10" rx="5" fill="#3B4A8C"/><text x="405" y="540.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><text x="405" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷三</text><rect x="460" y="465" width="66" height="95" rx="5" fill="#3B4A8C"/><text x="493" y="455.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">19</text><text x="493" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷四</text><rect x="548" y="440" width="66" height="120" rx="5" fill="#3B4A8C"/><text x="581" y="430.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">24</text><text x="581" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷五</text><rect x="636" y="310" width="66" height="250" rx="5" fill="#B5483F"/><text x="669" y="300.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">50</text><text x="669" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷六</text><rect x="724" y="395" width="66" height="165" rx="5" fill="#3B4A8C"/><text x="757" y="385.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">33</text><text x="757" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷七</text><rect x="812" y="520" width="66" height="40" rx="5" fill="#3B4A8C"/><text x="845" y="510.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8</text><text x="845" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷八</text><rect x="900" y="505" width="66" height="55" rx="5" fill="#3B4A8C"/><text x="933" y="495.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">11</text><text x="933" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷九</text><rect x="988" y="460" width="66" height="100" rx="5" fill="#3B4A8C"/><text x="1021" y="450.0" text-anchor="middle" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">20</text><text x="1021" y="596" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">卷十</text></svg>
+<p class="eye">開場</p>
+<h2>怎麼讀：把它當成一場會議紀錄</h2>
+<div class="box white" style="left:1168px;top:215px;width:624px;height:400px"><h3>「有義」：有人主張</h3><p>全書用了 <b>175</b> 次。論文一再說「有義……有義……」，<b>不說是誰</b>。</p><p>最多的是第六卷。那裡討論<b>善與煩惱</b>的心理分類：越細的地方，吵得越兇。</p></div>
+<div class="box white" style="left:128px;top:645px;width:812px;height:240px"><h3>四個層次，要分開</h3><p><b>頌</b>：世親　　<b>論</b>：十家合編，本書<br><b>述記</b>：窺基的註解，指名道姓<br><b>現代</b>：梵本與漢譯的比較</p></div>
+<div class="box teal" style="left:980px;top:645px;width:812px;height:240px"><h3>今天的閱讀規則</h3><p>先看<b>爭論</b>，再看結論。</p><p>被否定的意見，不是錯字，而是<b>另一條真的有人走過的路</b>。</p></div>
+<p class="src">次數為本簡報依 CBETA 電子文本計算。</p>
+<aside>怎麼讀這部書？我的建議是，把它當成會議紀錄。書裡反覆出現兩個字，有義，意思是，有人這樣主張。我數了一下，全書一百七十五次，可是不說是誰。最多的是第六卷，討論善和煩惱的心理分類，越細的地方，吵得越兇。讀的時候要分開四個層次，頌是世親的，論是十家合編的，述記是窺基的註解，他才指名道姓，最後是現代的研究。今天的規則是，先看爭論，再看結論，被否定的意見，是另一條真的有人走過的路。</aside>
+</section>
+<section data-n="6" id="birth" lang="zh-Hant">
+<svg aria-label="成唯識論的編譯過程" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="birth-22263A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263A" stroke="none"/></marker></defs><path d="M518 315 L542 315" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#birth-22263A)"/><path d="M944 315 L968 315" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#birth-22263A)"/><path d="M1370 315 L1394 315" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#birth-22263A)"/></svg>
+<p class="eye">一　一部吵架的書</p>
+<h2>一部在長安誕生的「印度」論書</h2>
+<div class="box mist c" style="left:128px;top:215px;width:386px;height:200px"><h3>取得孤本</h3><p>玄鑒居士保管護法的<br>註解，交給玄奘</p></div>
+<div class="box mist c" style="left:554px;top:215px;width:386px;height:200px"><h3>分工翻譯</h3><p>十家註解，<br>原本要各譯一部</p></div>
+<div class="box rust c" style="left:980px;top:215px;width:386px;height:200px"><h3>窺基求退</h3><p>他建議<br>合成一部</p></div>
+<div class="box teal c" style="left:1406px;top:215px;width:386px;height:200px"><h3>糅成一部</h3><p>659 年，<br>編譯成十卷</p></div>
+<div class="box deepb" style="left:128px;top:445px;width:1664px;height:160px"><p class="q">「請錯綜群言以為一本，揩定真謬權衡盛則。」</p><p class="sm">窺基自述當年對玄奘的請求，《成唯識論掌中樞要》卷上</p></div>
+<div class="box white" style="left:128px;top:635px;width:812px;height:250px"><h3>這是翻譯，還是著作？</h3><p>印度沒有這樣一部書。窺基自己也說：<b>「雖復本出五天，然彼無茲糅釋。」</b></p><p>選哪一說、排在第幾、判誰正確，都是<b>編者的決定</b>。</p></div>
+<div class="box teal" style="left:980px;top:635px;width:812px;height:250px"><h3>少了什麼？</h3><p>神昉、嘉尚、普光三人本來一起參加，後來只留下<b>窺基一個人</b>執筆。</p><p>所以我們聽到的內幕，幾乎都來自<b>同一位證人</b>。</p></div>
+<p class="src">《樞要》卷上；年代依書末沈玄明〈後序〉「顯慶四年」。</p>
+<aside>第一段，這部書是怎麼來的。依窺基的自述，玄奘在印度，從一位玄鑒居士那裡，得到護法註解的孤本。回國以後，本來要把十家註解各譯一部，由四位弟子分工。幾天後窺基求退，玄奘追問，他說，請錯綜群言以為一本，把真假定下來。玄奘考慮很久，才答應。這就是六五九年的成唯識論。所以它是翻譯，還是著作？印度沒有這樣一部書，選哪一說，判誰正確，都是編者的決定。而且，我們聽到的內幕，幾乎都來自窺基這一位證人。</aside>
+</section>
+<section data-n="7" id="masters" lang="zh-Hant">
+<svg aria-label="述記提到各論師的次數" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="1000" height="440" rx="16" fill="#ECEFF8"/><text x="628" y="258" text-anchor="middle" font-size="28" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《述記》裡提到名字的次數</text><text x="400" y="306" text-anchor="end" font-size="26" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">護法</text><rect x="420" y="278" width="588" height="36" rx="5" fill="#B5483F"/><text x="1020" y="306" text-anchor="start" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">84</text><text x="400" y="352" text-anchor="end" font-size="26" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">安慧</text><rect x="420" y="324" width="378" height="36" rx="5" fill="#3B4A8C"/><text x="810" y="352" text-anchor="start" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">54</text><text x="400" y="398" text-anchor="end" font-size="26" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">難陀</text><rect x="420" y="370" width="168" height="36" rx="5" fill="#2A7F8E"/><text x="600" y="398" text-anchor="start" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">24</text><text x="400" y="444" text-anchor="end" font-size="26" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">親勝</text><rect x="420" y="416" width="28" height="36" rx="5" fill="#5E7F35"/><text x="460" y="444" text-anchor="start" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><text x="400" y="490" text-anchor="end" font-size="26" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">火辨</text><rect x="420" y="462" width="28" height="36" rx="5" fill="#5E7F35"/><text x="460" y="490" text-anchor="start" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><text x="400" y="536" text-anchor="end" font-size="26" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">勝子</text><rect x="420" y="508" width="21" height="36" rx="5" fill="#5E7F35"/><text x="453" y="536" text-anchor="start" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><text x="400" y="582" text-anchor="end" font-size="26" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">淨月</text><rect x="420" y="554" width="14" height="36" rx="5" fill="#5E7F35"/><text x="446" y="582" text-anchor="start" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><text x="400" y="628" text-anchor="end" font-size="26" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">德慧、勝友、智月</text><rect x="420" y="600" width="7" height="36" rx="5" fill="#5E7F35"/><text x="439" y="628" text-anchor="start" font-size="25" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">各 1</text></svg>
+<p class="eye">一　一部吵架的書</p>
+<h2>十大論師：誰真的在場？</h2>
+<div class="box white" style="left:1168px;top:215px;width:624px;height:440px"><h3>十家，其實是三家半</h3><p><b>護法</b>：標準答案。</p><p><b>安慧</b>：最重要的對手。</p><p><b>難陀</b>：主張種子都是熏成的，心只有兩分。</p><p>其他七位，差不多只留下名字。</p></div>
+<div class="box white" style="left:128px;top:685px;width:812px;height:200px"><h3>唯一可以對質的證人</h3><p>十家裡，只有<b>安慧</b>的註解有梵文本留存。Lévi 根據尼泊爾的寫本，在 1925 年出版。</p></div>
+<div class="box teal" style="left:980px;top:685px;width:812px;height:200px"><h3>一個值得記住的數字</h3><p>論文正文幾乎不署名。「這是安慧說」「這是護法說」，<b>主要是窺基告訴我們的</b>。</p></div>
+<p class="src">次數為本簡報依 CBETA《述記》電子文本計算，「安慧」含異寫「安惠」。梵本資料據 Lévi 1925 年版。</p>
+<aside>傳統說十大論師。我數了述記裡提到名字的次數，護法八十四次，安慧五十四次，難陀二十四次，其他人都不到五次。所以十家，其實是三家半。護法是標準答案，安慧是最重要的對手，難陀主張種子都是熏成的。十家裡，只有安慧的註解有梵文本留下來，法國學者 Lévi 根據尼泊爾的寫本，在一九二五年出版。這讓安慧成為唯一可以對質的證人。也請記得，論文正文幾乎不署名，這是誰的說法，主要是窺基告訴我們的。</aside>
+</section>
+<section data-n="8" id="debate" lang="zh-Hant">
+<svg aria-label="關於末那識感受的三種意見" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="debate-22263A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263A" stroke="none"/></marker></defs><path d="M660 310 L684 310" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#debate-22263A)"/><path d="M1228 310 L1252 310" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#debate-22263A)"/></svg>
+<p class="eye">一　一部吵架的書</p>
+<h2>一場辯論的解剖</h2>
+<div class="box mist c" style="left:128px;top:215px;width:528px;height:190px"><h3>第一說</h3><p>末那識只和<b>喜受</b>一起：<br>執著自我，會歡喜</p></div>
+<div class="box mist c" style="left:696px;top:215px;width:528px;height:190px"><h3>第二說</h3><p>隨出生的地方不同，<br>有憂、喜、樂、捨</p></div>
+<div class="box teal c" style="left:1264px;top:215px;width:528px;height:190px"><h3>第三說</h3><p>只有<b>捨受</b>：<br>它從不改變</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:430px;width:1664px">
+<tr><th style="width:16%">步驟</th><th style="width:28%">論文的用語</th><th style="width:56%">第一說怎麼被打敗？</th></tr>
+<tr><td>一、陳述</td><td>「有義」</td><td>它執「我」，生起喜愛，所以有喜受</td></tr>
+<tr><td>二、違教</td><td>「違聖言故」</td><td>那麼最高的天界也該有喜受，經典說沒有</td></tr>
+<tr><td>三、違理</td><td>「彼說亦不應理」</td><td>第二說：受會變，可是這個識「恒無轉易」</td></tr>
+<tr><td>四、定案</td><td>最後一說</td><td>和前面說過的第八識一致，不必另外說明</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:770px;width:1664px;height:115px"><p class="lg">順序就是評分：<b>越後面，越接近編者的立場。</b>但是有時候會停在兩說並列，不下判斷。</p></div>
+<p class="src">例子見卷四末至卷五開頭；引文依《成唯識論》卷五。</p>
+<aside>我們來解剖一場小辯論。第七識末那，和什麼感受一起？第一說，只有喜受，因為它執著自我，自然歡喜。第二說，隨著出生的地方，有憂有喜有樂有捨。第三說，只有捨受，不苦不樂，因為它從來不改變。中間的表是攻防的步驟。先陳述，再說你違背經典，再說你道理不通，最後定案。順序就是評分，越後面，越接近編者的立場。學會這個格式，整部論就讀得下去了。不過也有一些地方，兩說並列，不下判斷，那往往是最有意思的地方。</aside>
+</section>
+<section data-n="9" id="names" lang="zh-Hant">
+<p class="eye">一　一部吵架的書</p>
+<h2>這是誰的意見？指名的難題</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:22%">證據</th><th style="width:38%">說明什麼</th><th style="width:40%">還不能說明什麼</th></tr>
+<tr><td>窺基的指名</td><td>唐代譯場裡的理解</td><td>印度的論師真的這樣主張嗎？</td></tr>
+<tr><td>安慧梵本</td><td>可以核對「安慧說」</td><td>護法的註解已經失傳，不能對質</td></tr>
+<tr><td>玄奘其他譯本</td><td>《佛地經論》有相近的討論</td><td>共同的材料，還是同一位編者？</td></tr>
+<tr><td>新羅圓測的註解（佚文）</td><td>他的指名，有時和窺基不同</td><td>誰的記憶比較可靠？</td></tr>
+</table>
+<div class="box white" style="left:128px;top:570px;width:812px;height:315px"><h3>現代的質疑</h3><p><b>佐久間秀範</b>（2006）比較安慧與玄奘的教義，認為兩者的距離，不像傳統所說那麼簡單。</p><p><b>山部能宜</b>：這種形式的書，印度可能本來就有<b>底本</b>，不一定全由長安編成。</p></div>
+<div class="box teal" style="left:980px;top:570px;width:812px;height:315px"><h3>所以，今天怎麼稱呼？</h3><p>我說「安慧說」，意思是「<b>窺基歸給安慧的說法</b>」。</p><p>我說「論主」，意思是<b>這部漢文書的立場</b>，不是歷史上的護法本人。</p><p>這樣說比較囉嗦，但是比較誠實。</p></div>
+<p class="src">佐久間秀範，JIABS 29.2（2006）；山部能宜之說據網路上的研究摘要。兩者皆為大意，引用前請查原文。</p>
+<aside>既然指名主要靠窺基，我們能相信多少？這張表列出四種證據。安慧的梵本可以核對，護法的註解卻已經失傳，不能對質。新羅的圓測，也留下一些不同的指名。現代學者也有質疑。佐久間秀範比較安慧和玄奘的教義，認為兩者的距離，不像傳統說的那麼簡單。山部能宜則認為，這種形式的書，印度可能本來就有底本。所以我今天說安慧說，意思是，窺基歸給安慧的說法，我說論主，意思是，這部漢文書的立場。比較囉嗦，但是比較誠實。</aside>
+</section>
+<section data-n="10" id="parinama" lang="zh-Hant">
+<svg aria-label="手巾兔與蝸牛角的比喻" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="812" height="330" rx="16" fill="#ECEFF8"/><rect x="980" y="215" width="812" height="330" rx="16" fill="#ECEFF8"/><text x="534" y="262" text-anchor="middle" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">安慧：手巾摺成兔子</text><text x="1386" y="262" text-anchor="middle" font-size="30" font-weight="700" fill="#B5483F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">護法：蝸牛生出兩隻角</text><path d="M414 500 L434 400 Q534 350 634 400 L654 500 Z" fill="#D9DEF0" stroke="#3B4A8C" stroke-width="4"/><path d="M476 392 Q440 300 470 290 Q506 300 512 380 Z M556 380 Q562 300 598 290 Q628 300 592 392 Z" fill="none" stroke="#3B4A8C" stroke-width="5" stroke-dasharray="10 8"/><circle cx="500" cy="440" r="6" fill="#22263A" opacity="1"/><circle cx="568" cy="440" r="6" fill="#22263A" opacity="1"/><text x="790" y="340" text-anchor="middle" font-size="25" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">耳朵：沒有</text><text x="790" y="470" text-anchor="middle" font-size="25" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">手巾：有</text><path d="M1200 500 H1520 Q1550 500 1540 470 L1500 400 Q1500 380 1480 380 Q1450 380 1450 420 Q1450 460 1400 470 Z" fill="#C98A5E"/><circle cx="1340" cy="430" r="72" fill="#8A6A4F" opacity="1"/><path d="M1340 430 m-40 0 a40 40 0 1 1 40 40 a24 24 0 1 1 -10 -46" fill="none" stroke="#E8C9A8" stroke-width="8"/><path d="M1480 384 L1466 320" stroke="#B5483F" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1494 386 L1520 324" stroke="#B5483F" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1466" cy="314" r="10" fill="#B5483F" opacity="1"/><circle cx="1522" cy="318" r="10" fill="#B5483F" opacity="1"/><text x="1665" y="340" text-anchor="middle" font-size="25" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">角：也是有的</text><text x="1665" y="470" text-anchor="middle" font-size="25" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">身體：有</text></svg>
+<p class="eye">一　一部吵架的書</p>
+<h2>「轉變」的兩種意思：手巾與蝸牛</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:565px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:38%">安慧（窺基的轉述）</th><th style="width:42%">護法（論主）</th></tr>
+<tr><td>識自體（自證分）</td><td>有，依他起</td><td>有，依他起</td></tr>
+<tr><td>相分、見分</td><td>「實非二相」：遍計所執</td><td>有，依他起，但不如自體那麼實</td></tr>
+<tr><td>錯在哪裡？</td><td>一出現能與所，<b>就已經錯了</b></td><td>能所沒有錯；<b>把它當成心外實物</b>才錯</td></tr>
+<tr><td>後果</td><td>凡夫的每一念，都帶著法執</td><td>可以有不執著的認識</td></tr>
+</table>
+<p class="src">兩個比喻見《述記》卷一。蝸牛之喻，《述記》用在見、相二分「同種」的說法。</p>
+<aside>整部論最關鍵的詞是轉變，識到底怎麼轉？窺基留下兩個比喻。安慧說，像把手巾摺成兔子，冒出兩隻耳朵，手巾是有的，耳朵其實沒有。護法說，像蝸牛生出兩隻角，角和身體，都是有的。這不是小差別。照安慧的說法，只要出現能看和被看，就已經錯了，所以凡夫的每一念，都帶著法執。照護法的說法，能看和被看沒有錯，把它當成心外的實物，才是錯。後面許多爭論，都從這裡分岔。</aside>
+</section>
+<section data-n="11" id="only" lang="zh-Hant">
+<svg aria-label="識字包含的五類" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="225" width="440" height="72" rx="10" fill="#1A2047"/><text x="348.0" y="271.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一切有情各有八識</text><rect x="588" y="225" width="400" height="72" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="788.0" y="271.08" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識自己的樣子</text><rect x="128" y="311" width="440" height="72" rx="10" fill="#3B4A8C"/><text x="348.0" y="357.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">六位心所</text><rect x="588" y="311" width="400" height="72" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="788.0" y="357.08" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">和識相應的</text><rect x="128" y="397" width="440" height="72" rx="10" fill="#2A7F8E"/><text x="348.0" y="443.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">所變的相分、見分</text><rect x="588" y="397" width="400" height="72" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="788.0" y="443.08" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">前兩者變出來的</text><rect x="128" y="483" width="440" height="72" rx="10" fill="#8A6A14"/><text x="348.0" y="529.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">分位差別</text><rect x="588" y="483" width="400" height="72" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="788.0" y="529.08" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">前三者的階段、狀態</text><rect x="128" y="569" width="440" height="72" rx="10" fill="#7A4F8C"/><text x="348.0" y="615.8" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">空理所顯的真如</text><rect x="588" y="569" width="400" height="72" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="788.0" y="615.08" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">前四者的真實本性</text></svg>
+<p class="eye">一　一部吵架的書</p>
+<h2>「唯識」兩個字，一個很窄，一個很寬</h2>
+<div class="box white" style="left:1028px;top:215px;width:764px;height:430px"><h3>「識」字很寬</h3><p>論文說：<b>「『識』言總顯一切有情各有八識……」</b>五類東西都不離識，所以總稱為識。</p><p><b>別人</b>的八識、<b>身體與世界</b>（相分）、<b>真如</b>，都在裡面。</p><p>所以「唯識」不是「只有我的心」。</p></div>
+<div class="box rust" style="left:128px;top:675px;width:812px;height:210px"><h3>「唯」字很窄</h3><p><b>「但遮愚夫所執，定離諸識實有色等。」</b></p><p>它只排除一種東西：<b>完全離開識的實物</b>。</p></div>
+<div class="box teal" style="left:980px;top:675px;width:812px;height:210px"><h3>最後一卷的公式</h3><p><b>「唯言遣外，不遮內境。」</b></p><p>否定的是<b>「外」</b>，不是<b>「境」</b>。這八個字最值得記住。</p></div>
+<p class="src">引文見卷七與卷十；五類的說明為大意。</p>
+<aside>進入正題以前，先把書名讀清楚。唯識兩個字，一個很寬，一個很窄。識字很寬，論文說它包括五類，一切有情各自的八識，和識相應的心所，它們變出來的相分和見分，各種狀態，還有真如。所以別人的心、身體和世界，都在裡面，唯識不是只有我的心。唯字很窄，它只排除一種東西，完全離開識的實物。第十卷用八個字總結，唯言遣外，不遮內境。否定的是外，不是境。很多對唯識的批評，其實是把這兩個字的寬窄弄反了。</aside>
+</section>
+<section data-n="12" id="jiashuo" lang="zh-Hant">
+<p class="eye">二　先拆：我與法</p>
+<h2>第一頌：我和法，都是「假說」</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:180px"><p class="q">由假說我、法，有種種相轉。<br>彼依識所變，此能變唯三。</p><p class="sm">《唯識三十頌》第一頌</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:425px;width:1664px">
+<tr><th style="width:18%"></th><th style="width:36%">我：「主宰」</th><th style="width:46%">法：「軌持」（有自己的樣子，讓人認得）</th></tr>
+<tr><td>世間的說法</td><td>有情、命者（活著的主體）</td><td>實體、性質、運動（勝論的範疇）</td></tr>
+<tr><td>佛教的說法</td><td>預流、一來（修行的階位）</td><td>蘊、處、界</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:660px;width:812px;height:225px"><h3>驚人的地方在第三行</h3><p>連<b>佛教自己的術語</b>，也是假說。「預流」和「靈魂」、「五蘊」和「實體」，被放在同一張表裡。</p></div>
+<div class="box teal" style="left:980px;top:660px;width:812px;height:225px"><h3>那麼差別在哪裡？</h3><p>都是假名，但是<b>用途</b>不同：<br>一種讓人抓得更緊，一種教人放手。</p></div>
+<p class="src">例子見《成唯識論》卷一；「用途」的說法為本簡報的解釋。</p>
+<aside>第二段，先拆掉我和法。三十頌的第一句是，由假說我、法，有種種相轉。假說，就是方便的名稱。論文解釋，我的意思是主宰，法的意思是軌持，有自己的樣子，讓人認得。然後它舉例，驚人的地方在表格第三行，連佛教自己的術語，預流果、五蘊、十八界，也是假說。靈魂和預流，實體和五蘊，放在同一張表裡。那麼差別在哪裡？都是假名，但是用途不同，一種讓人抓得更緊，一種教人放手。這就是論主的起點。</aside>
+</section>
+<section data-n="13" id="sizes" lang="zh-Hant">
+<svg aria-label="三種大小的我" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="sizes-B5483F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B5483F" stroke="none"/></marker></defs><rect x="128" y="215" width="528" height="300" rx="16" fill="#ECEFF8"/><text x="392" y="258" text-anchor="middle" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">遍滿一切的我</text><rect x="696" y="215" width="528" height="300" rx="16" fill="#ECEFF8"/><text x="960" y="258" text-anchor="middle" font-size="30" font-weight="700" fill="#2A7F8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">隨身大小的我</text><rect x="1264" y="215" width="528" height="300" rx="16" fill="#ECEFF8"/><text x="1528" y="258" text-anchor="middle" font-size="30" font-weight="700" fill="#B5483F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">極小的我</text><rect x="150" y="285" width="484" height="205" rx="30" fill="#3B4A8C" opacity=".22"/><circle cx="260" cy="340" r="24" fill="#565D78" opacity="1"/><path d="M216 444 Q260 293 304 444 Z" fill="#565D78"/><circle cx="392" cy="340" r="24" fill="#565D78" opacity="1"/><path d="M348 444 Q392 293 436 444 Z" fill="#565D78"/><circle cx="524" cy="340" r="24" fill="#565D78" opacity="1"/><path d="M480 444 Q524 293 568 444 Z" fill="#565D78"/><circle cx="840" cy="310" r="35" fill="#2A7F8E" opacity="1"/><path d="M776 462 Q840 242 904 462 Z" fill="#2A7F8E"/><circle cx="1080" cy="390" r="18" fill="#2A7F8E" opacity="1"/><path d="M1048 466 Q1080 356 1112 466 Z" fill="#2A7F8E"/><path d="M770 280 V480 M910 280 V480" stroke="#E8B65A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1040 370 V480 M1120 370 V480" stroke="#E8B65A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1528" cy="320" r="32" fill="#565D78" opacity="1"/><path d="M1470 457 Q1528 259 1586 457 Z" fill="#565D78"/><circle cx="1552" cy="410" r="10" fill="#B5483F" opacity="1"/><path d="M1590 340 A90 90 0 0 1 1590 470" fill="none" stroke="#B5483F" stroke-width="5" marker-end="url(#sizes-B5483F)"/></svg>
+<p class="eye">二　先拆：我與法</p>
+<h2>「我」有多大？三種尺寸，三種麻煩</h2>
+<div class="box white" style="left:128px;top:545px;width:528px;height:215px"><h3>能走路嗎？</h3><p>充滿虛空的東西，不會移動。而且人人的我<b>重疊</b>：一人造業，大家都受報？</p></div>
+<div class="box white" style="left:696px;top:545px;width:528px;height:215px"><h3>還算常住嗎？</h3><p>能伸縮，就不是不變；能分割，就不是一個。論文說這像<b>「童竪戲」</b>，小孩子的把戲。</p></div>
+<div class="box white" style="left:1264px;top:545px;width:528px;height:215px"><h3>推得動身體嗎？</h3><p>一粒極微，怎麼讓整個身體動？如果說它<b>快速巡迴</b>，那它就不是恆常的。</p></div>
+<div class="box rust" style="left:128px;top:790px;width:1664px;height:95px"><p class="lg">同一個圈套：<b>要「常」，就不能做事；要能做事，就不「常」。</b></p></div>
+<p class="src">卷一，大意。窺基指出，三種主張分別與數論、勝論、耆那教等學派有關。</p>
+<aside>當時的印度哲學，對我的大小有三種主張。第一，遍滿虛空。論主問，那怎麼走路？而且人人的我重疊在一起，一個人造業，豈不是大家受報？第二，隨著身體大小伸縮。能伸縮，就不是不變，能分割，就不是一個，論文毫不客氣，說這像小孩子的把戲。第三，像一粒極微，在身體裡快速巡迴。那麼小，怎麼推動身體？而且會巡迴，就不是恆常的。三種麻煩，其實是同一個圈套，要恆常，就不能做事，要能做事，就不恆常。</aside>
+</section>
+<section data-n="14" id="dilemma" lang="zh-Hant">
+<p class="eye">二　先拆：我與法</p>
+<h2>三個兩難：我會思考嗎？會做事嗎？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:22%">問題</th><th style="width:40%">如果說「有」</th><th style="width:38%">如果說「沒有」</th></tr>
+<tr><td>它會<b>思慮</b>嗎？</td><td>有時想、有時不想：那就無常</td><td>像虛空：不能造業，也不能受報</td></tr>
+<tr><td>它有<b>作用</b>嗎？</td><td>像手腳：那就無常</td><td>像兔子的角：不是實在的東西</td></tr>
+<tr><td>它是<b>「我見」的對象</b>嗎？</td><td>那我見就是正見，為什麼聖典要批評它？</td><td>那你憑什麼知道有它？</td></tr>
+</table>
+<div class="box white" style="left:128px;top:555px;width:812px;height:330px"><h3>第三問最厲害</h3><p class="arg"><b>P1</b>如果我見看到的是真實的我，我見就<b>沒有錯</b>。</p><p class="arg"><b>P2</b>你們自己的經典，也說我見使人<b>沉淪</b>。</p><p class="arg"><b>C</b>所以我見所看到的，<b>不是</b>真實的我。</p></div>
+<div class="box teal" style="left:980px;top:555px;width:812px;height:330px"><h3>那麼，我見在看什麼？</h3><p><b>「但緣內識變現諸蘊，隨自妄情，種種計度。」</b></p><p>不是看到「無」，而是<b>看錯了</b>某種有的東西。這個分析很重要：錯誤需要一個材料，見第 29 頁。</p></div>
+<p class="src">卷一，大意；引文依原文。論證形式為本簡報所加。</p>
+<aside>除了大小，論主還有三個兩難。它會思慮嗎？如果會，有時想有時不想，就是無常，如果不會，就像虛空，不能造業。它有作用嗎？有，就像手腳，會壞，沒有，就像兔子的角。第三問最厲害，它是我見的對象嗎？如果是，我見就是正見，可是連對方自己信的經典，也說我見使人沉淪。如果不是，那你憑什麼知道有它？所以論主說，我見看到的，其實是內識變現的諸蘊，再加上自己的猜想。錯誤不是看到無，而是看錯了某種有的東西。</aside>
+</section>
+<section data-n="15" id="memory" lang="zh-Hant">
+<p class="eye">二　先拆：我與法</p>
+<h2>沒有我，誰記得昨天？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:26%">對方的質問</th><th style="width:40%">論主的反擊</th><th style="width:34%">論主自己的說明</th></tr>
+<tr><td>沒有我，<b>誰記得</b>昨天？</td><td>不變的我，昨天和今天一樣：昨天沒記住，<br>今天也不該記得</td><td>各有<b>本識</b>，一類相續，保存種子</td></tr>
+<tr><td>沒有我，<b>誰造業、誰受報</b>？</td><td>不變的我像虛空，既不能造，也不能受</td><td>心與心所，依因緣<b>相續不斷</b></td></tr>
+<tr><td>沒有我，<b>誰輪迴、誰求解脫</b>？</td><td>不生不滅的我，不受苦，何必求解脫？</td><td>身心相續，煩惱與業推動；<b>厭苦</b>，所以求</td></tr>
+</table>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>辯論的技巧：把難題還給對方</h3><p>對方以為「我」能解釋記憶與責任。論主指出：<b>不變的東西，什麼都解釋不了。</b></p><p>所以這是<b>雙方</b>的難題，不是無我論單獨的難題。</p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>但是，帳單來了</h3><p>第三欄的第一格，悄悄出現了<b>「本識」</b>。</p><p>要拿掉「我」，就需要<b>別的東西</b>來保存過去。第八識的論證，從這裡就埋下了伏筆。</p></div>
+<p class="src">卷一，大意。</p>
+<aside>對方當然會反問。沒有我，誰記得昨天？誰造業，誰受報？誰輪迴，誰求解脫？論主的技巧，是把難題還給對方。你的我是不變的，昨天沒記住，今天和昨天一樣，也不該記得。不變的我像虛空，不能造業，也不受苦，何必求解脫？不變的東西，其實什麼都解釋不了。接著論主提出自己的說明，相續。請注意右邊那欄的第一格，悄悄出現了本識。要拿掉我，就需要別的東西來保存過去，第八識的伏筆，在這裡就埋下了。</aside>
+</section>
+<section data-n="16" id="four" lang="zh-Hant">
+<svg aria-label="四種關於有的主張" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="819" height="175" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="537.5" y="312.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="128" y="215" width="16" height="175" rx="4" fill="#3B4A8C"/><text x="172" y="271" text-anchor="start" font-size="33" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「有」就是萬物自己</text><text x="918" y="269" text-anchor="end" font-size="26" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">數論</text><text x="172" y="337" text-anchor="start" font-size="28" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">那麼萬物沒有差別：青也是黃</text><rect x="973" y="215" width="819" height="175" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="1382.5" y="312.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="973" y="215" width="16" height="175" rx="4" fill="#B5483F"/><text x="1017" y="271" text-anchor="start" font-size="33" font-weight="700" fill="#B5483F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「有」在萬物之外</text><text x="1763" y="269" text-anchor="end" font-size="26" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">勝論</text><text x="1017" y="337" text-anchor="start" font-size="28" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">那麼萬物本身就不存在</text><rect x="128" y="410" width="819" height="175" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="537.5" y="507.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="128" y="410" width="16" height="175" rx="4" fill="#8A6A14"/><text x="172" y="466" text-anchor="start" font-size="33" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">亦是、亦不是</text><text x="918" y="464" text-anchor="end" font-size="26" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無慚（耆那教）</text><text x="172" y="532" text-anchor="start" font-size="28" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">兩種說法互相矛盾</text><rect x="973" y="410" width="819" height="175" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="1382.5" y="507.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="973" y="410" width="16" height="175" rx="4" fill="#7A4F8C"/><text x="1017" y="466" text-anchor="start" font-size="33" font-weight="700" fill="#7A4F8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不是、也不是不是</text><text x="1763" y="464" text-anchor="end" font-size="26" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">邪命</text><text x="1017" y="532" text-anchor="start" font-size="28" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">你到底有沒有在主張什麼？</text></svg>
+<p class="eye">二　先拆：我與法</p>
+<h2>四種「有」：把外道整理成一張表</h2>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>在吵什麼？</h3><p>一朵花<b>存在</b>。這個「存在」，和花是<b>同一個</b>東西，還是<b>另一個</b>東西？</p><p>這是<b>共相問題</b>：普遍的性質，怎麼和個別的東西在一起？</p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>對第四種的批評最精彩</h3><p>論文說：<b>「唯矯避過，諸有智者勿謬許之。」</b></p><p>什麼都否定，不等於有深度。這也是在提醒自己人：<b>「離言」不能拿來當作逃避</b>。</p></div>
+<p class="src">卷一。「無慚」指耆那教的裸形行者。「共相問題」的對應為本簡報所加。</p>
+<aside>論主接著處理法，也就是我以外的東西。印度的學派很多，他整理成四種，非常漂亮。一朵花存在，這個存在，和花是同一個東西，還是另一個東西？數論說同一個，那麼萬物沒有差別，青也是黃。勝論說另一個，那麼花本身就不存在了。耆那教說，亦是亦不是，互相矛盾。邪命說，不是，也不是不是。論主批評，這只是狡猾地躲避過失，有智慧的人不要被騙。什麼都否定，不等於有深度。熟悉西方哲學的人會認出來，這是共相問題。</aside>
+</section>
+<section data-n="17" id="atom" lang="zh-Hant">
+<svg aria-label="柱子的光與影" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="atom-E8B65A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E8B65A" stroke="none"/></marker></defs><rect x="128" y="215" width="812" height="400" rx="16" fill="#ECEFF8"/><circle cx="210" cy="290" r="38" fill="#E8B65A" opacity="1"/><rect x="490" y="290" width="90" height="270" fill="#3B4A8C"/><rect x="490" y="290" width="30" height="270" fill="#E8B65A"/><path d="M580 560 L880 560 L880 520 L580 470 Z" fill="#565D78" opacity=".45"/><rect x="150" y="560" width="760" height="5" fill="#22263A"/><text x="400" y="480" text-anchor="middle" font-size="27" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">東邊：照到光</text><text x="740" y="440" text-anchor="middle" font-size="27" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">西邊：有影子</text><path d="M256 300 L470 350" fill="none" stroke="#E8B65A" stroke-width="6" marker-end="url(#atom-E8B65A)"/><path d="M256 316 L470 420" fill="none" stroke="#E8B65A" stroke-width="6" marker-end="url(#atom-E8B65A)"/></svg>
+<p class="eye">二　先拆：我與法</p>
+<h2>柱子的影子：極微為什麼不是實在的？</h2>
+<div class="box white" style="left:980px;top:215px;width:812px;height:400px"><h3>「日輪纔舉，照柱等時」</h3><p>太陽剛出來，照在柱子上：<b>東邊亮，西邊有影子</b>。</p><p class="arg"><b>P1</b>光和影不在同一處，柱子有<b>兩邊</b>。</p><p class="arg"><b>P2</b>柱子只是極微的集合。</p><p class="arg"><b>C1</b>所以極微自己也有<b>兩邊</b>。</p><p class="arg"><b>C2</b>有兩邊，就還能再分，不是最小的實體。</p></div>
+<div class="box rust" style="left:128px;top:645px;width:812px;height:240px"><h3>另一個角也走不通</h3><p>那就說極微<b>沒有</b>兩邊？那它不能擋光，也不能擋手，牆就不成為牆。而且沒有大小的東西，加起來<b>還是沒有大小</b>。</p></div>
+<div class="box teal" style="left:980px;top:645px;width:812px;height:240px"><h3>那佛為什麼說極微？</h3><p>那是<b>觀想的練習</b>：一直分下去，「若更析之，便似空現」，再分就像虛空。它教人<b>放手</b>，不是在做物理學。</p></div>
+<p class="src">卷一，論證為大意。「無方分」的困難，世親《唯識二十論》已有討論。</p>
+<aside>佛教內部的有部，主張物質由極微構成。論主的反駁，用一根柱子。太陽剛出來，照在柱子上，東邊亮，西邊有影子。光和影不在同一處，所以柱子有兩邊。可是你說柱子只是極微的集合，那麼極微自己也得有兩邊，有兩邊就還能再分，不是最小的實體。如果說極微沒有兩邊，那它不能擋光，加起來也沒有大小。那佛為什麼說極微？論主說，那是觀想的練習，一直分下去，再分就像虛空。它教人放手，不是在做物理學。</aside>
+</section>
+<section data-n="18" id="metaphor" lang="zh-Hant">
+<p class="eye">二　先拆：我與法</p>
+<h2>這個人是火：假說需要真的東西嗎？</h2>
+<div class="box white" style="left:128px;top:215px;width:1664px;height:150px"><h3>反對者的精巧論證</h3><p>要說「這個人是火」，得先有<b>真的火</b>、<b>像火的人</b>、和<b>共同的性質</b>（猛、紅）。如果真實的我和法根本不存在，「假說」要從哪裡借？</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:385px;width:1664px">
+<tr><th style="width:24%">借用的根據</th><th style="width:76%">論主為什麼不同意？</th></tr>
+<tr><td>依<b>種類</b>？</td><td>「猛、紅」不是火這一類的本質；而且火和人本來可以分開</td></tr>
+<tr><td>依<b>個別實物</b>？</td><td>火的猛在火上，人的猛在人身上，並沒有一個<b>共同</b>的東西</td></tr>
+<tr><td>依<b>真的事物</b>？</td><td>語言和概念<b>碰不到自相</b>，只能在共相上轉</td></tr>
+</table>
+<div class="box white" style="left:128px;top:670px;width:812px;height:215px"><h3>第三點翻轉了整個問題</h3><p>不只「這個人是火」是假說。連<b>「這是火」</b>也是：語言沒有一次真正抓到個別的東西。</p></div>
+<div class="box teal" style="left:980px;top:670px;width:812px;height:215px"><h3>所以隱喻不需要本義</h3><p><b>「聲依增益似相而轉」</b>：說話，都是靠加上去的樣子。語言<b>從頭到尾</b>都是隱喻。</p></div>
+<p class="src">卷二，大意。安慧梵本的第一頌註解，也有相近的隱喻（upacāra）討論。</p>
+<aside>對方提出一個精巧的反駁。要說這個人是火，得先有真的火，有像火的人，還有共同的性質，猛和紅。如果真實的我和法根本不存在，假說要從哪裡借？論主一條一條回答。依種類借？猛和紅，不是火的本質。依個別實物借？火的猛在火上，人的猛在人身上，沒有共同的東西。依真的事物借？語言和概念，根本碰不到事物自己的樣子，只能在共相上轉。這一點翻轉了整個問題，不只這個人是火是假說，連這是火，也是。語言從頭到尾，都是隱喻。</aside>
+</section>
+<section data-n="19" id="cling" lang="zh-Hant">
+<p class="eye">二　先拆：我與法</p>
+<h2>兩種執著：學來的，和天生的</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:42%">俱生：天生就有</th><th style="width:38%">分別：學來的</th></tr>
+<tr><td>我執</td><td>第七識：<b>從不間斷</b><br>第六識：有時中斷</td><td>錯誤的教導＋自己的推想<br>只在第六識</td></tr>
+<tr><td>斷除的時候</td><td>修道位，<b>慢慢</b>地斷</td><td>剛見道時，<b>立刻</b>斷</td></tr>
+<tr><td>法執</td><td>第七識與第六識，也一樣</td><td>只在第六識</td></tr>
+<tr><td>斷除的時候</td><td>十地之中，慢慢地斷</td><td>進入初地時，立刻斷</td></tr>
+</table>
+<div class="box white" style="left:128px;top:640px;width:812px;height:245px"><h3>為什麼要這樣分？</h3><p><b>學來的</b>我執，可以用論證拆掉，見第 13–18 頁。</p><p><b>天生的</b>我執，論證碰不到。它不是一個<b>意見</b>，是一個<b>習慣</b>。</p></div>
+<div class="box teal" style="left:980px;top:640px;width:812px;height:245px"><h3>哲學能走多遠？</h3><p>這張表，是論主對<b>哲學的限度</b>的看法。</p><p>辯贏了，只完成一半。所以這部論的後面，一定要談<b>修行</b>。</p></div>
+<p class="src">我執見卷一，法執見卷二，大意。</p>
+<aside>第二段的小結，是一張表。執著有兩種，一種是學來的，靠錯誤的教導和自己的推想。一種是天生的，不用教就會。天生的我執，在第七識裡從不間斷，在第六識裡有時中斷。學來的，剛見道的時候立刻斷，天生的，要慢慢斷。為什麼這樣分？學來的執著，可以用論證拆掉，剛才幾頁做的就是這件事。天生的執著，論證碰不到，因為它不是一個意見，而是一個習慣。這是論主對哲學限度的看法，辯贏了，只完成一半。</aside>
+</section>
+<section data-n="20" id="three" lang="zh-Hant">
+<svg aria-label="三能變與因果能變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="three-22263A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263A" stroke="none"/></marker></defs><path d="M660 315 L684 315" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#three-22263A)"/><path d="M1228 315 L1252 315" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#three-22263A)"/><rect x="128" y="450" width="1000" height="435" rx="16" fill="#ECEFF8"/><text x="628" y="494" text-anchor="middle" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">兩種「能變」</text><rect x="190" y="530" width="350" height="110" rx="10" fill="#3B4A8C"/><text x="365.0" y="579.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">因能變</text><text x="365.0" y="617.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">種子的力量</text><rect x="716" y="530" width="350" height="110" rx="10" fill="#B5483F"/><text x="891.0" y="579.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">果能變</text><text x="891.0" y="617.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">現出相分、見分</text><path d="M548 585 H700" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#three-22263A)"/><text x="365" y="690" text-anchor="middle" font-size="26" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">等流習氣：性質相同的延續</text><text x="365" y="732" text-anchor="middle" font-size="26" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">異熟習氣：善惡帶來的苦樂</text><text x="891" y="690" text-anchor="middle" font-size="26" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">八識生起，</text><text x="891" y="732" text-anchor="middle" font-size="26" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">現出種種樣子</text><text x="628" y="825" text-anchor="middle" font-size="28" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">底片與放映：同一件事的潛在與現前</text></svg>
+<p class="eye">三　第八識：最深的一層</p>
+<h2>三能變：「外面」的三個來源</h2>
+<div class="box deepb c" style="left:128px;top:215px;width:528px;height:200px"><h3>第八：異熟</h3><p>過去行為的結果，<br>整個身心的底層</p></div>
+<div class="box rust c" style="left:696px;top:215px;width:528px;height:200px"><h3>第七：思量</h3><p>不停地想著<br>「我、我、我」</p></div>
+<div class="box teal c" style="left:1264px;top:215px;width:528px;height:200px"><h3>前六：了境</h3><p>看、聽、嗅、嘗、<br>觸、想：對象粗顯</p></div>
+<div class="box white" style="left:1168px;top:450px;width:624px;height:205px"><h3>為什麼是三種？</h3><p>因為「好像在外面」這件事，有三個來源：<b>世界的樣子、自我的感覺、清楚的對象</b>。</p></div>
+<div class="box teal" style="left:1168px;top:680px;width:624px;height:205px"><h3>分工，不是三個人</h3><p>它們同時運作。下面先談<b>最深、最有爭議</b>的第八識。</p></div>
+<p class="src">卷二，大意。「三個來源」與「底片」的說法為本簡報所加。</p>
+<aside>第三段，第八識。論主說，能轉變的識有三種。第八識，叫異熟，是過去行為的結果，整個身心的底層。第七識，叫思量，不停地想著我。前六識，叫了境，看聽嗅嘗觸想。為什麼是三種？我的理解是，好像在外面這種感覺，有三個來源，世界的樣子，自我的感覺，還有清楚的對象。左下角，能變又分兩層，因能變是種子的力量，果能變是現出來的相分和見分，就像底片和放映。它們同時運作，不是三個人。</aside>
+</section>
+<section data-n="21" id="ten" lang="zh-Hant">
+<p class="eye">三　第八識：最深的一層</p>
+<h2>兩首半頌，十個性質</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:812px">
+<tr><th style="width:34%">問題</th><th style="width:66%">答案</th></tr>
+<tr><td>自己的樣子</td><td>阿賴耶：能藏、所藏、執藏</td></tr>
+<tr><td>作為結果</td><td>異熟：過去業的果</td></tr>
+<tr><td>作為原因</td><td>一切種：保存種子</td></tr>
+<tr><td>對象是什麼</td><td>種子、身體、世界</td></tr>
+<tr><td>怎麼認識</td><td>了別，但是「不可知」</td></tr>
+</table>
+<table style="position:absolute;margin:0;font-size:28px;left:980px;top:215px;width:812px">
+<tr><th style="width:34%">問題</th><th style="width:66%">答案</th></tr>
+<tr><td>有哪些心所</td><td>觸、作意、受、想、思</td></tr>
+<tr><td>什麼感受</td><td>捨受：不苦不樂</td></tr>
+<tr><td>善還是惡</td><td>無覆無記：都不是</td></tr>
+<tr><td>怎麼延續</td><td>「恒轉如瀑流」</td></tr>
+<tr><td>何時捨去</td><td>阿羅漢位</td></tr>
+</table>
+<div class="box white" style="left:128px;top:645px;width:812px;height:240px"><h3>「不可知」不是神祕</h3><p>它一直在認識，但是<b>太細、太大</b>，你察覺不到：就像你現在才注意到自己的<b>體重</b>壓在椅子上。</p></div>
+<div class="box teal" style="left:980px;top:645px;width:812px;height:240px"><h3>每一格都有理由</h3><p>例如「無記」：如果它是善的，就不能保存惡的種子。<b>倉庫不能挑貨物。</b></p><p>十個性質，都是從它的<b>工作</b>倒推出來的。</p></div>
+<p class="src">卷二、卷三。十門的分法見《述記》卷二。體重與倉庫的比喻為本簡報所加。</p>
+<aside>三十頌用兩首半的頌，說完第八識的十個性質。自己的樣子叫阿賴耶，藏的意思。作為結果，叫異熟，作為原因，叫一切種。它的對象有三個，種子、身體、世界。它也在認識，但是不可知。不可知不是神祕，是太細太大，你察覺不到，就像你現在才注意到，自己的體重壓在椅子上。它只有五個心所，感受不苦不樂，不善不惡。每一格都有理由，例如無記，如果它是善的，就不能保存惡的種子，倉庫不能挑貨物。十個性質，都是從它的工作倒推出來的。</aside>
+</section>
+<section data-n="22" id="seeds" lang="zh-Hant">
+<p class="eye">三　第八識：最深的一層</p>
+<h2>種子是天生的，還是學來的？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:23%">主張</th><th style="width:38%">最強的理由</th><th style="width:39%">最大的困難</th></tr>
+<tr><td><b>本來就有</b><br>護月等（窺基）</td><td>經說有情無始以來「有種種界」；熏習只讓它<b>增長</b></td><td>那麼行為不能留下<b>新的</b>東西？識和種子互為因果，也說不通</td></tr>
+<tr><td><b>都是熏成的</b><br>難陀、勝軍（窺基）</td><td>「種子」就是習氣，<b>習氣必由熏習</b>，<br>像胡麻染上花香</td><td>第一次的<b>清淨心</b>從哪裡來？染污不能生出清淨</td></tr>
+<tr><td><b>兩類都有</b><br>論主採用的說法</td><td>本性住種＋習所成種，<b>兩邊的經文都保住</b></td><td>本有的清淨種子，<b>有人有，有人沒有</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:640px;width:812px;height:245px"><h3>換成今天的話</h3><p>這是<b>天賦</b>與<b>經驗</b>的爭論：解脫的能力，是後天學來的，還是與生俱來的？</p><p>論主像<b>折衷派</b>：能力天生就有，但要靠學習才會<b>成熟</b>。</p></div>
+<div class="box rust" style="left:980px;top:640px;width:812px;height:245px"><h3>折衷的代價</h3><p>缺少清淨種子的人，<b>永遠不能成佛</b>。這就是著名的「五種姓」。</p><p>在東亞，這是法相宗最受批評的一點。</p></div>
+<p class="src">卷二；各師的歸屬依《述記》卷二。五種姓與漢傳的爭論，參見本站〈漢傳佛教的判教（簡報）〉。</p>
+<aside>第八識保存種子，那麼種子從哪裡來？三種主張。第一，本來就有，熏習只讓它增長。困難是，行為就不能留下新的東西。第二，都是熏成的，就像胡麻染上花香。困難是，第一次的清淨心從哪裡來？染污不能生出清淨。第三，論主說，兩類都有。換成今天的話，這是天賦和經驗的爭論，論主是折衷派，能力是天生的，但要靠學習才會成熟。折衷有代價，如果有人天生就缺少清淨的種子，那他永遠不能成佛，這就是五種姓，在東亞最受批評。</aside>
+</section>
+<section data-n="23" id="sifen" lang="zh-Hant">
+<svg aria-label="四分的關係" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="sifen-22263A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263A" stroke="none"/></marker></defs><rect x="128" y="215" width="1664" height="250" rx="16" fill="#ECEFF8"/><rect x="180" y="265" width="280" height="110" rx="10" fill="#2A7F8E"/><text x="320.0" y="314.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">相分</text><text x="320.0" y="352.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">被看到的</text><text x="320" y="425" text-anchor="middle" font-size="26" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">尺量的布</text><rect x="590" y="265" width="280" height="110" rx="10" fill="#3B4A8C"/><text x="730.0" y="314.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">見分</text><text x="730.0" y="352.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">去看的</text><text x="730" y="425" text-anchor="middle" font-size="26" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">尺</text><rect x="1000" y="265" width="280" height="110" rx="10" fill="#B5483F"/><text x="1140.0" y="314.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">自證分</text><text x="1140.0" y="352.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">知道自己在看</text><text x="1140" y="425" text-anchor="middle" font-size="26" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">讀出尺寸</text><rect x="1410" y="265" width="280" height="110" rx="10" fill="#7A4F8C"/><text x="1550.0" y="314.0" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">證自證分</text><text x="1550.0" y="352.3" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">知道第三分</text><text x="1550" y="425" text-anchor="middle" font-size="26" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">覆核</text><path d="M586 320 H480" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#sifen-22263A)"/><path d="M996 320 H890" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#sifen-22263A)"/><path d="M1406 300 H1300" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#sifen-22263A)"/><path d="M1284 340 H1390" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#sifen-22263A)"/></svg>
+<p class="eye">三　第八識：最深的一層</p>
+<h2>一次「看見」裡面，有幾件事？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:485px;width:1664px">
+<tr><th style="width:25%">為什麼還要多一分？</th><th style="width:75%">論文的理由</th></tr>
+<tr><td>要有<b>相分</b></td><td>沒有對象的樣子，看花和看月就沒有差別</td></tr>
+<tr><td>要有<b>自證分</b></td><td><b>「如不曾更境，必不能憶故」</b>：沒經歷過的，不會記得。我記得「我看過」，可見當時就知道</td></tr>
+<tr><td>要有<b>證自證分</b></td><td>第三分也需要有人證明；而見分有時會看錯，不能擔任</td></tr>
+<tr><td><b>不必</b>有第五分</td><td>第三、第四分互相證明，不會無窮後退</td></tr>
+</table>
+<p class="pin " style="left:128px;top:838px;width:1664px;text-align:center;font-size:29px">窺基的一句口訣：安慧立<b>一</b>分，難陀立<b>二</b>分，陳那立<b>三</b>分，護法立<b>四</b>分。</p>
+<p class="src">卷二；布尺之喻與「四師」口訣見《述記》卷三。箭頭表示誰認識誰。</p>
+<aside>看見一朵花，裡面有幾件事？論主說四件。相分，被看到的樣子。見分，去看的作用。自證分，知道自己在看。證自證分，再證明第三分。窺基用布和尺來說明，布是被量的，尺去量，還要有人讀出尺寸。為什麼需要自證分？因為記憶，沒經歷過的不會記得，我不只記得花，還記得我看過，可見當時就知道自己在看。那會不會無窮後退？論主說，第三和第四互相證明，到此為止。各位可以想想，如果能互相證明，為什麼第二和第三不行？論主的理由是，見分有時會看錯。</aside>
+</section>
+<section data-n="24" id="lamps" lang="zh-Hant">
+<svg aria-label="眾燈之喻" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="1000" height="350" rx="16" fill="#ECEFF8"/><circle cx="350" cy="400" r="150" fill="#E8B65A" opacity=".33"/><circle cx="628" cy="400" r="150" fill="#8FC1D9" opacity=".33"/><circle cx="906" cy="400" r="150" fill="#D98BA5" opacity=".33"/><g transform="translate(350 385) scale(0.95)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#E8B65A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#ECEFF8" stroke="#C0C6DC" stroke-width="3"/></g><text x="350" y="545" text-anchor="middle" font-size="26" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">甲的識</text><g transform="translate(628 385) scale(0.95)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#E8B65A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#ECEFF8" stroke="#C0C6DC" stroke-width="3"/></g><text x="628" y="545" text-anchor="middle" font-size="26" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">乙的識</text><g transform="translate(906 385) scale(0.95)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#E8B65A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#ECEFF8" stroke="#C0C6DC" stroke-width="3"/></g><text x="906" y="545" text-anchor="middle" font-size="26" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">丙的識</text></svg>
+<p class="eye">三　第八識：最深的一層</p>
+<h2>眾燈之喻：沒有人的世界，還在嗎？</h2>
+<div class="box white" style="left:1168px;top:215px;width:624px;height:350px"><h3>「如眾燈明，各遍似一」</h3><p>房間裡點三盞燈，光充滿整個房間，看起來只有<b>一片</b>光。</p><p>我們各自變出自己的世界；因為<b>業相近</b>，世界看起來是同一個。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:585px;width:1664px">
+<tr><th style="width:42%">那麼，誰在變這個世界？</th><th style="width:58%">馬上出現的難題</th></tr>
+<tr><td>一、<b>所有</b>的有情</td><td>那佛菩薩也要變出這個骯髒的世界？</td></tr>
+<tr><td>二、<b>現在住的</b>和<b>將要來住的</b></td><td>世界快壞的時候，沒有人住，也沒有人要來，誰在變？</td></tr>
+<tr><td>三、只要<b>這個身體用得上</b>的，就會變</td><td>別的地方的人，如果用得上，也在變；所以<b>空的世界也存在</b></td></tr>
+</table>
+<p class="pin acc" style="left:128px;top:850px;width:1664px;text-align:center;font-size:29px">「如果沒有人看，世界還在嗎？」論主的回答是：<b>還在，因為還有眾生的業和它有關。</b></p>
+<p class="src">卷二，大意。《述記》卷三說，三說都由護法「假敘」，第一說同於月藏。</p>
+<aside>第八識也變出世界。可是每個人各變各的，為什麼看起來是同一個世界？論主用了很美的比喻，房間裡點許多盞燈，光互相充滿，看起來只有一片光。接著是一場少有人注意的爭論，誰在變這個世界？第一說，所有的有情，那佛也要變出骯髒的世界嗎？第二說，現在住的和將要來的，那世界快壞的時候，沒有人住，誰在變？第三說，只要身體用得上，就會變，別的地方的人也算。所以空的世界也存在。這是唯識版本的那個老問題，沒有人看，月亮還在嗎？</aside>
+</section>
+<section data-n="25" id="torrent" lang="zh-Hant">
+<svg aria-label="因果如秤的兩頭" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="980" y="215" width="812" height="340" rx="16" fill="#ECEFF8"/><path d="M1386 250 V490" stroke="#22263A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1186 330 L1586 270" stroke="#22263A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1386" cy="300" r="12" fill="#22263A" opacity="1"/><path d="M1186 330 L1130 410 M1186 330 L1242 410" stroke="#565D78" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1586 270 L1530 350 M1586 270 L1642 350" stroke="#565D78" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1120 410 H1252 Q1230 450 1186 450 Q1142 450 1120 410Z" fill="#B5483F"/><path d="M1520 350 H1652 Q1630 390 1586 390 Q1542 390 1520 350Z" fill="#3B4A8C"/><text x="1186" y="500" text-anchor="middle" font-size="28" font-weight="700" fill="#B5483F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">因：沉下去</text><text x="1586" y="450" text-anchor="middle" font-size="28" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">果：升上來</text><text x="1386" y="535" text-anchor="middle" font-size="26" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「如秤兩頭，低、昂時等」</text></svg>
+<p class="eye">三　第八識：最深的一層</p>
+<h2>像瀑布一樣：不斷，也不常</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:180px"><p class="q">「果生故非斷，因滅故非常。」</p><p class="sm">卷三，解釋頌文「恒轉如瀑流」</p></div>
+<div class="box white" style="left:128px;top:425px;width:812px;height:130px"><p>前一刻滅、後一刻生，<b>在同一個時候</b>，沒有空隙，也不重疊。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:580px;width:1664px">
+<tr><th style="width:34%">還有誰想解決同一個問題？</th><th style="width:30%">他們的方法</th><th style="width:36%">論主的批評</th></tr>
+<tr><td>說一切有部</td><td>過去、未來<b>都實有</b></td><td>那麼果本來就有，何必等因？</td></tr>
+<tr><td>上座部（窺基指認）</td><td>一個剎那裡，先生、<b>後滅</b></td><td>一念怎麼會有兩個時間？</td></tr>
+<tr><td>經量部</td><td>前後<b>相續</b>就夠了</td><td>沒有第八識，誰來保存種子？</td></tr>
+</table>
+<div class="box mist" style="left:128px;top:850px;width:1664px;height:50px"><p class="sm">論主自己也承認：「因」「果」這些名稱，<b>「皆假施設」</b>，都是方便的說法。</p></div>
+<p class="src">卷三，大意。下方表格的部派歸屬參考《述記》的科判。</p>
+<aside>第八識是不變的，還是會中斷？頌文說，恒轉如瀑流。瀑布每一滴水都在換，可是瀑布一直在。論主解釋，果生，所以不是斷，因滅，所以不是常。右邊是秤的比喻，一頭低，一頭高，同時發生，沒有空隙，也不重疊。別的部派也想解決這個問題。有部說過去未來都實有，那果本來就有，何必等因？有一派說一剎那裡先生後滅，那一念怎麼有兩個時間？經量部只說相續，那誰來保存種子？最後請注意，論主也承認，因果這些名稱，都是方便的說法。</aside>
+</section>
+<section data-n="26" id="proofs" lang="zh-Hant">
+<svg aria-label="十個論證" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="286.0" y="297.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="162" cy="251" r="22" fill="#3B4A8C" opacity="1"/><text x="162" y="260" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><text x="194" y="262" text-anchor="start" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">保存種子的心</text><text x="286" y="323" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">行為要留下痕跡</text><rect x="465" y="215" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="623.0" y="297.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="499" cy="251" r="22" fill="#3B4A8C" opacity="1"/><text x="499" y="260" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><text x="531" y="262" text-anchor="start" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">異熟的心</text><text x="623" y="323" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">果報不能中斷</text><rect x="802" y="215" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="960.0" y="297.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="836" cy="251" r="22" fill="#3B4A8C" opacity="1"/><text x="836" y="260" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><text x="868" y="262" text-anchor="start" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一生的身分</text><text x="960" y="323" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">人就是人，不會斷續</text><rect x="1139" y="215" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="1297.0" y="297.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="1173" cy="251" r="22" fill="#3B4A8C" opacity="1"/><text x="1173" y="260" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><text x="1205" y="262" text-anchor="start" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">執持身體的心</text><text x="1297" y="323" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">身體才不會腐壞</text><rect x="1476" y="215" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="1634.0" y="297.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="1510" cy="251" r="22" fill="#3B4A8C" opacity="1"/><text x="1510" y="260" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><text x="1542" y="262" text-anchor="start" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">壽、暖、識</text><text x="1634" y="323" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三者互相支持</text><rect x="128" y="380" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="286.0" y="462.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="162" cy="416" r="22" fill="#3B4A8C" opacity="1"/><text x="162" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">6</text><text x="194" y="427" text-anchor="start" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">生、死那一刻</text><text x="286" y="488" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">那時沒有清楚的意識</text><rect x="465" y="380" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="623.0" y="462.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="499" cy="416" r="22" fill="#3B4A8C" opacity="1"/><text x="499" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7</text><text x="531" y="427" text-anchor="start" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識與名色互依</text><text x="623" y="488" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">像兩束蘆葦靠著</text><rect x="802" y="380" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="960.0" y="462.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="836" cy="416" r="22" fill="#3B4A8C" opacity="1"/><text x="836" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8</text><text x="868" y="427" text-anchor="start" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識食</text><text x="960" y="488" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">什麼在維持生命？</text><rect x="1139" y="380" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="1297.0" y="462.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="1173" cy="416" r="22" fill="#B5483F" opacity="1"/><text x="1173" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">9</text><text x="1205" y="427" text-anchor="start" font-size="30" font-weight="700" fill="#B5483F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">滅盡定</text><text x="1297" y="488" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有念頭，卻沒有死</text><rect x="1476" y="380" width="316" height="145" rx="10" fill="#ECEFF8" stroke="#B3BDE2" stroke-width="3"/><text x="1634.0" y="462.58" text-anchor="middle" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="1510" cy="416" r="22" fill="#3B4A8C" opacity="1"/><text x="1510" y="425" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">10</text><text x="1542" y="427" text-anchor="start" font-size="30" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">心染、心淨</text><text x="1634" y="488" text-anchor="middle" font-size="25" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">染淨都有根據</text></svg>
+<p class="eye">三　第八識：最深的一層</p>
+<h2>十個論證，一副骨架</h2>
+<div class="box white" style="left:128px;top:565px;width:812px;height:320px"><h3>十個論證，同一副骨架</h3><p class="arg"><b>P1</b>經典或常識承認<b>某個功能 X</b>。</p><p class="arg"><b>P2</b>X 要求：一直都在、不間斷、性質中立。</p><p class="arg"><b>P3</b>前六識<b>會中斷</b>，性質也常變。</p><p class="arg"><b>C</b>所以還有另一個識。</p></div>
+<div class="box teal" style="left:980px;top:565px;width:812px;height:320px"><h3>這是哪一種論證？</h3><p>不是直接證明，而是<b>最佳解釋</b>：假設它存在，這十件事就全部說得通。</p><p>最弱的一環是 <b>P2</b>。經量部會說：為什麼功能需要一個<b>持續的東西</b>？相續的過程本身，不就夠了嗎？</p></div>
+<p class="src">卷三、卷四，大意；「五教十理」是後人的科判。論證骨架與評語為本簡報所加。</p>
+<aside>論主用五段經教、十個道理，證明第八識。這十個道理，都從大家共同承認的經文出發。例如第一，行為要留下痕跡，需要保存種子的心。第九，進入滅盡定的人，沒有任何念頭，卻沒有死，經典說，識不離身。十個論證，其實是同一副骨架。先承認某個功能，再說這個功能需要一直都在、不間斷，前六識會中斷，所以另有一個識。這是最佳解釋的推論。最弱的一環是第二步，為什麼功能需要一個持續的東西？相續的過程，不就夠了嗎？</aside>
+</section>
+<section data-n="27" id="attach" lang="zh-Hant">
+<p class="eye">三　第八識：最深的一層</p>
+<h2>你最愛的，到底是什麼？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:36%">候選人：你最愛的是……</th><th style="width:64%">反例：有人不愛它，卻還是愛自己</th></tr>
+<tr><td><b>整個身心</b>（五取蘊）</td><td>一向受苦的眾生：盼著「何時當捨此命」</td></tr>
+<tr><td><b>感官的享受</b></td><td>離欲的人：不貪五欲，仍然愛我</td></tr>
+<tr><td><b>快樂的感覺</b></td><td>更高禪定的人：連樂受都厭離了，仍然愛我</td></tr>
+<tr><td><b>「有我」的見解</b></td><td>相信無我、但還沒解脫的人：<b>不愛這個見解，仍然愛我</b></td></tr>
+<tr><td><b>念頭與意識</b></td><td>追求滅心的人：厭離念頭，仍然愛我</td></tr>
+<tr><td><b>身體</b></td><td>離開色界貪著的人：厭離身體，仍然愛我</td></tr>
+</table>
+<div class="box white" style="left:128px;top:690px;width:812px;height:195px"><h3>消去法的結論</h3><p>把這些都拿走，愛著還在。它愛的是<b>另一樣東西</b>：阿賴耶識。</p></div>
+<div class="box teal" style="left:980px;top:690px;width:812px;height:195px"><h3>全書最動人的一段</h3><p>它說中了一件事：<b>連相信無我的哲學家</b>，也還是愛著自己。</p></div>
+<p class="src">卷三，解釋《增一阿含》「愛阿賴耶」等四句，大意。</p>
+<aside>這是我認為全書最動人的一段。說一切有部的經典說，眾生愛阿賴耶、樂阿賴耶。阿賴耶到底是什麼？論主用消去法。是整個身心嗎？一向受苦的眾生，厭惡身心，仍然愛自己。是感官享受嗎？離欲的人不貪，仍然愛自己。是快樂嗎？是身體嗎？都有反例。最精彩的是第四個，是有我的見解嗎？相信無我、但還沒有解脫的人，不愛這個見解，仍然愛自己。所以愛著的對象，是另一樣東西。它說中了我們，連相信無我的哲學家，也還是深深地愛著自己。</aside>
+</section>
+<section data-n="28" id="stages" lang="zh-Hant">
+<svg aria-label="第八識的名稱與階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><text x="584" y="250" text-anchor="middle" font-size="27" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">凡夫、有學</text><text x="854" y="250" text-anchor="middle" font-size="27" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">七地前菩薩</text><text x="1124" y="250" text-anchor="middle" font-size="27" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">八地以上</text><text x="1394" y="250" text-anchor="middle" font-size="27" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二乘無學</text><text x="1664" y="250" text-anchor="middle" font-size="27" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">如來</text><text x="128" y="311" text-anchor="start" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">心、阿陀那、種子識</text><text x="128" y="341" text-anchor="start" font-size="23" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">積集、執持</text><rect x="462" y="275" width="250" height="68" rx="6" fill="#3B4A8C"/><text x="587.0" y="320.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="732" y="275" width="250" height="68" rx="6" fill="#3B4A8C"/><text x="857.0" y="320.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="1002" y="275" width="250" height="68" rx="6" fill="#3B4A8C"/><text x="1127.0" y="320.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="1272" y="275" width="250" height="68" rx="6" fill="#3B4A8C"/><text x="1397.0" y="320.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="1542" y="275" width="250" height="68" rx="6" fill="#3B4A8C"/><text x="1667.0" y="320.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><text x="128" y="397" text-anchor="start" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">阿賴耶識</text><text x="128" y="427" text-anchor="start" font-size="23" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">被執著為我的藏</text><rect x="462" y="361" width="250" height="68" rx="6" fill="#B5483F"/><text x="587.0" y="406.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="732" y="361" width="250" height="68" rx="6" fill="#B5483F"/><text x="857.0" y="406.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="1002" y="361" width="250" height="68" rx="6" fill="#ECEFF8" stroke="#565D78" stroke-width="3"/><text x="1127.0" y="406.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1272" y="361" width="250" height="68" rx="6" fill="#ECEFF8" stroke="#565D78" stroke-width="3"/><text x="1397.0" y="406.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1542" y="361" width="250" height="68" rx="6" fill="#ECEFF8" stroke="#565D78" stroke-width="3"/><text x="1667.0" y="406.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><text x="128" y="483" text-anchor="start" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">異熟識</text><text x="128" y="513" text-anchor="start" font-size="23" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">善惡業的果</text><rect x="462" y="447" width="250" height="68" rx="6" fill="#8A6A14"/><text x="587.0" y="492.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="732" y="447" width="250" height="68" rx="6" fill="#8A6A14"/><text x="857.0" y="492.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="1002" y="447" width="250" height="68" rx="6" fill="#8A6A14"/><text x="1127.0" y="492.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="1272" y="447" width="250" height="68" rx="6" fill="#8A6A14"/><text x="1397.0" y="492.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text><rect x="1542" y="447" width="250" height="68" rx="6" fill="#ECEFF8" stroke="#565D78" stroke-width="3"/><text x="1667.0" y="492.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><text x="128" y="569" text-anchor="start" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無垢識</text><text x="128" y="599" text-anchor="start" font-size="23" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">最清淨的依止</text><rect x="462" y="533" width="250" height="68" rx="6" fill="#ECEFF8" stroke="#565D78" stroke-width="3"/><text x="587.0" y="578.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="732" y="533" width="250" height="68" rx="6" fill="#ECEFF8" stroke="#565D78" stroke-width="3"/><text x="857.0" y="578.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1002" y="533" width="250" height="68" rx="6" fill="#ECEFF8" stroke="#565D78" stroke-width="3"/><text x="1127.0" y="578.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1272" y="533" width="250" height="68" rx="6" fill="#ECEFF8" stroke="#565D78" stroke-width="3"/><text x="1397.0" y="578.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><rect x="1542" y="533" width="250" height="68" rx="6" fill="#5E7F35"/><text x="1667.0" y="578.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✓</text></svg>
+<p class="eye">三　第八識：最深的一層</p>
+<h2>一條河，四種名字</h2>
+<div class="box white" style="left:128px;top:645px;width:812px;height:240px"><h3>「捨」的是名字</h3><p>頌文說「阿羅漢位捨」。論主小心地說明：捨去的是<b>「阿賴耶」這個名</b>，因為不再執著它是我；<b>「非捨一切第八識體」</b>。</p></div>
+<div class="box teal" style="left:980px;top:645px;width:812px;height:240px"><h3>這解決了什麼？</h3><p>如果整個捨掉，阿羅漢會<b>當場死亡</b>。</p><p>所以它不是一個東西被消滅，而是<b>同一條河</b>，換了一種關係，也換了名字。</p></div>
+<p class="src">卷三，大意；八地菩薩一欄採論主所取的說法，書中另有「初地以上」之說，被評為「非理」。</p>
+<aside>頌文說，第八識在阿羅漢位捨去。如果整個捨掉，阿羅漢豈不是當場死亡？論主小心地說明，捨掉的是阿賴耶這個名字，不是第八識本身。這張表，左邊是名字，上面是修行的階段。心、阿陀那、種子識，這些名字，所有階段都適用。阿賴耶，意思是被執著為我的藏，八地以上的菩薩和阿羅漢，就不再用這個名字。異熟識，一直到成佛以前都還在。成佛以後，叫無垢識。同一條河，換了一種關係，也換了名字。</aside>
+</section>
+<section data-n="29" id="manas" lang="zh-Hant">
+<p class="eye">四　末那與前六識</p>
+<h2>末那識到底把什麼當成「我」？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:21%">誰的意見（依窺基）</th><th style="width:19%">我</th><th style="width:21%">我所（屬於我的）</th><th style="width:39%">被批評的理由</th></tr>
+<tr><td>難陀等</td><td>第八識本身</td><td>它的<b>心所</b></td><td>經論沒有說它緣「觸」等</td></tr>
+<tr><td>火辨等</td><td><b>見分</b></td><td><b>相分</b></td><td>身體和世界也是相分，那就變成向外看了</td></tr>
+<tr><td>安慧等</td><td>現行的第八識</td><td>它的<b>種子</b></td><td>種子是實有的功能，不屬於識蘊；而且我與我所不能同時起</td></tr>
+<tr><td><b>論主</b></td><td><b>只有見分</b></td><td>沒有另外的對象</td><td>—</td></tr>
+</table>
+<div class="box white" style="left:128px;top:640px;width:812px;height:245px"><h3>論主的理由</h3><p>見分<b>一類相續，似常、似一</b>：最像一個不變的「我」。</p><p>「我所」只是順著語氣說的，<b>「乘語勢故」</b>。</p></div>
+<div class="box teal" style="left:980px;top:640px;width:812px;height:245px"><h3>一個深刻的錯誤</h3><p>末那沒有憑空捏造。它把<b>連續的河</b>，看成<b>不變的東西</b>。</p><p>我執，是對<b>連續性</b>的誤讀。</p></div>
+<p class="src">《成唯識論》卷四；歸屬依《述記》卷五。「誤讀」的說法為本簡報所加。</p>
+<aside>第四段，自我。末那識不停地把第八識當成我。可是，到底是第八識的哪一部分？這裡有四種意見。難陀說，識本身是我，心所是我所。火辨說，見分是我，相分是我所。安慧說，現行是我，種子是我所。論主說，只有見分。為什麼？因為見分一類相續，看起來很像不變，很像只有一個。這個分析很深刻，末那沒有憑空捏造，它把一條連續的河，看成一個不變的東西。我執，是對連續性的誤讀。</aside>
+</section>
+<section data-n="30" id="good" lang="zh-Hant">
+<svg aria-label="行善時的兩層心理" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="good-22263A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263A" stroke="none"/></marker></defs><path d="M660 315 L684 315" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#good-22263A)"/><path d="M1228 315 L1252 315" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#good-22263A)"/></svg>
+<p class="eye">四　末那與前六識</p>
+<h2>行善的時候，為什麼還是不自由？</h2>
+<div class="box teal c" style="left:128px;top:215px;width:528px;height:200px"><h3>你捐了一筆錢</h3><p>第六識：真心想幫忙，<br>這一念是善的</p></div>
+<div class="box rust c" style="left:696px;top:215px;width:528px;height:200px"><h3>底下還有一層</h3><p>第七識：同時想著<br>「是<b>我</b>在幫忙」</p></div>
+<div class="box ochre c" style="left:1264px;top:215px;width:528px;height:200px"><h3>所以仍然有漏</h3><p>「不能亡相」：放不下<br>施者、受者、東西</p></div>
+<div class="box white" style="left:128px;top:445px;width:812px;height:240px"><h3>論證</h3><p class="arg"><b>P1</b>凡夫的善行，仍然帶來輪迴（有漏）。</p><p class="arg"><b>P2</b>那一刻，第六識裡<b>沒有</b>煩惱。</p><p class="arg"><b>C</b>所以煩惱在<b>別的地方</b>，同時運作。</p></div>
+<div class="box white" style="left:980px;top:445px;width:812px;height:240px"><h3>為什麼不能用過去的煩惱說明？</h3><p>過去的<b>已經沒有</b>了；別人的煩惱<b>不算</b>我的；「隨眠」若是另一種東西，又不是實有。</p><p>只剩下：<b>現在、自己的、同時的</b>。</p></div>
+<div class="box deepb" style="left:128px;top:715px;width:812px;height:170px"><p class="q">「雖外起諸業，而內恒執我。」</p><p class="sm">卷五</p></div>
+<div class="box teal" style="left:980px;top:715px;width:812px;height:170px"><h3>倫理學的含義</h3><p>動機可以<b>真誠</b>，結構仍然<b>自我中心</b>。這不是罵人虛偽，而是說明人的處境。</p></div>
+<p class="src">卷五，大意。捐款的例子與倫理學的解讀為本簡報所加。</p>
+<aside>證明末那識有六個道理，我只講最後一個，因為它是倫理學問題。你捐了一筆錢，真心想幫忙，第六識這一念是善的。可是論主說，底下還有一層，同時在想，是我在幫忙，所以放不下施者、受者和東西。論證是這樣，凡夫的善行仍然帶來輪迴，那一刻第六識裡沒有煩惱，所以煩惱在別的地方，同時運作。過去的煩惱已經沒有了，別人的煩惱不算我的，只剩下現在、自己的、同時的。動機可以真誠，結構仍然自我中心。這不是罵人虛偽，而是說明人的處境。</aside>
+</section>
+<section data-n="31" id="pure" lang="zh-Hant">
+<p class="eye">四　末那與前六識</p>
+<h2>覺悟以後，末那還在嗎？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:32%"></th><th style="width:32%">安慧等（窺基的歸屬）</th><th style="width:36%">論主</th></tr>
+<tr><td>頌文「阿羅漢、滅定、出世道無有」</td><td>這三個時候，<b>第七識整個沒有</b></td><td>沒有的只是<b>染污的</b>第七識</td></tr>
+<tr><td>佛有幾個識？</td><td>七個</td><td>八個</td></tr>
+<tr><td>末那除了我執，還執什麼？</td><td>只執「人」，不執「法」</td><td>也執「法」：<b>「我執必依法執而起」</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:520px;width:812px;height:365px"><h3>論主的三個理由</h3><p>一、第六識要有<b>自己的依靠</b>，就像眼識要有眼睛；解脫後也不例外。</p><p>二、佛有<b>平等性智</b>：智慧需要一個識來承擔。</p><p>三、阿羅漢還沒有證「法無我」：那一點執著，要有地方放。</p></div>
+<div class="box teal" style="left:980px;top:520px;width:812px;height:365px"><h3>兩幅解脫的圖像</h3><p><b>安慧</b>：自我感是<b>病</b>。病好了，它就不在了。</p><p><b>論主</b>：自我感是一種<b>能力</b>，本來用錯了地方。改正以後，它變成「自他平等」的能力。</p><p>你希望覺悟的人，還有沒有<b>「我」的觀點</b>？</p></div>
+<p class="src">卷五，大意；歸屬依《述記》卷五。「病」與「能力」為本簡報的比喻。</p>
+<aside>頌文說，在阿羅漢、滅盡定、出世道，末那沒有。這句話怎麼讀？安慧等人說，整個沒有，所以佛只有七個識。論主說，沒有的只是染污的末那，清淨的還在。他有三個理由，第六識需要自己的依靠，平等性智需要一個識來承擔，阿羅漢剩下的法執，要有地方放。這裡有兩幅解脫的圖像。安慧認為，自我感是病，好了就不在了。論主認為，自我感是一種能力，用錯了地方，改正以後，變成自他平等的能力。你希望覺悟的人，還有沒有我的觀點？</aside>
+</section>
+<section data-n="32" id="caitta" lang="zh-Hant">
+<svg aria-label="五十一心所的分類" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="980" height="440" rx="16" fill="#ECEFF8"/><text x="618" y="256" text-anchor="middle" font-size="29" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五十一個心所</text><rect x="168" y="280" width="60" height="60" rx="8" fill="#3B4A8C"/><rect x="238" y="280" width="60" height="60" rx="8" fill="#3B4A8C"/><rect x="308" y="280" width="60" height="60" rx="8" fill="#3B4A8C"/><rect x="378" y="280" width="60" height="60" rx="8" fill="#3B4A8C"/><rect x="448" y="280" width="60" height="60" rx="8" fill="#3B4A8C"/><rect x="518" y="280" width="60" height="60" rx="8" fill="#2A7F8E"/><rect x="588" y="280" width="60" height="60" rx="8" fill="#2A7F8E"/><rect x="658" y="280" width="60" height="60" rx="8" fill="#2A7F8E"/><rect x="728" y="280" width="60" height="60" rx="8" fill="#2A7F8E"/><rect x="798" y="280" width="60" height="60" rx="8" fill="#2A7F8E"/><rect x="868" y="280" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="938" y="280" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="1008" y="280" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="168" y="350" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="238" y="350" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="308" y="350" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="378" y="350" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="448" y="350" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="518" y="350" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="588" y="350" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="658" y="350" width="60" height="60" rx="8" fill="#5E7F35"/><rect x="728" y="350" width="60" height="60" rx="8" fill="#B5483F"/><rect x="798" y="350" width="60" height="60" rx="8" fill="#B5483F"/><rect x="868" y="350" width="60" height="60" rx="8" fill="#B5483F"/><rect x="938" y="350" width="60" height="60" rx="8" fill="#B5483F"/><rect x="1008" y="350" width="60" height="60" rx="8" fill="#B5483F"/><rect x="168" y="420" width="60" height="60" rx="8" fill="#B5483F"/><rect x="238" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="308" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="378" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="448" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="518" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="588" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="658" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="728" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="798" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="868" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="938" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="1008" y="420" width="60" height="60" rx="8" fill="#D07A62"/><rect x="168" y="490" width="60" height="60" rx="8" fill="#D07A62"/><rect x="238" y="490" width="60" height="60" rx="8" fill="#D07A62"/><rect x="308" y="490" width="60" height="60" rx="8" fill="#D07A62"/><rect x="378" y="490" width="60" height="60" rx="8" fill="#D07A62"/><rect x="448" y="490" width="60" height="60" rx="8" fill="#D07A62"/><rect x="518" y="490" width="60" height="60" rx="8" fill="#D07A62"/><rect x="588" y="490" width="60" height="60" rx="8" fill="#D07A62"/><rect x="658" y="490" width="60" height="60" rx="8" fill="#D07A62"/><rect x="728" y="490" width="60" height="60" rx="8" fill="#8A6A14"/><rect x="798" y="490" width="60" height="60" rx="8" fill="#8A6A14"/><rect x="868" y="490" width="60" height="60" rx="8" fill="#8A6A14"/><rect x="938" y="490" width="60" height="60" rx="8" fill="#8A6A14"/><rect x="150" y="590" width="24" height="24" rx="5" fill="#3B4A8C"/><text x="182" y="611" text-anchor="start" font-size="24" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">遍行 5</text><rect x="307" y="590" width="24" height="24" rx="5" fill="#2A7F8E"/><text x="339" y="611" text-anchor="start" font-size="24" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">別境 5</text><rect x="464" y="590" width="24" height="24" rx="5" fill="#5E7F35"/><text x="496" y="611" text-anchor="start" font-size="24" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">善 11</text><rect x="621" y="590" width="24" height="24" rx="5" fill="#B5483F"/><text x="653" y="611" text-anchor="start" font-size="24" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">煩惱 6</text><rect x="778" y="590" width="24" height="24" rx="5" fill="#D07A62"/><text x="810" y="611" text-anchor="start" font-size="24" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">隨煩惱 20</text><rect x="935" y="590" width="24" height="24" rx="5" fill="#8A6A14"/><text x="967" y="611" text-anchor="start" font-size="24" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不定 4</text><rect x="1148" y="215" width="644" height="440" rx="16" fill="#ECEFF8"/><text x="1470" y="256" text-anchor="middle" font-size="29" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">每一種識，最多有幾個？</text><text x="1290" y="330" text-anchor="end" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第六識</text><rect x="1308" y="290" width="388" height="58" rx="6" fill="#B5483F"/><text x="1707.6" y="330" text-anchor="start" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">51</text><text x="1290" y="416" text-anchor="end" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">前五識</text><rect x="1308" y="376" width="258" height="58" rx="6" fill="#2A7F8E"/><text x="1578.4" y="416" text-anchor="start" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">34</text><text x="1290" y="502" text-anchor="end" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第七識</text><rect x="1308" y="462" width="137" height="58" rx="6" fill="#7A4F8C"/><text x="1456.8" y="502" text-anchor="start" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">18</text><text x="1290" y="588" text-anchor="end" font-size="28" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第八識</text><rect x="1308" y="548" width="38" height="58" rx="6" fill="#3B4A8C"/><text x="1358.0" y="588" text-anchor="start" font-size="29" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text></svg>
+<p class="eye">四　末那與前六識</p>
+<h2>五十一個心所：一張心理的藥單</h2>
+<div class="box white" style="left:128px;top:685px;width:812px;height:200px"><h3>二十六個壞的，十一個好的</h3><p>煩惱比善多一倍多。論主的解釋：<b>「淨勝染劣，少敵多故」</b>：清淨的力量強，少數能敵多數。</p></div>
+<div class="box teal" style="left:980px;top:685px;width:812px;height:200px"><h3>分類是在找<b>解藥</b></h3><p>「信」對治不信，「慚」對治無慚。這張表不是心理學的普查，而是一張<b>對症的藥單</b>。</p></div>
+<p class="src">卷三至卷七。各識數目指凡夫位，第七識採論主的十八說。藥單之喻為本簡報所加。</p>
+<aside>第六識最忙，它配合的心理作用，一共五十一個，叫心所。五個遍行，任何時候都有。五個別境，有特定對象才有。善有十一個，根本煩惱六個，隨煩惱二十個，還有四個不一定。右邊是每一種識最多能配合幾個，第六識五十一個全部都有，前五識三十四個，第七識十八個，第八識只有五個。壞的有二十六個，好的只有十一個，論主很樂觀，他說清淨的力量強，少數能敵多數。這張表不是心理普查，而是一張對症的藥單。</aside>
+</section>
+<section data-n="33" id="waves" lang="zh-Hant">
+<p class="eye">四　末那與前六識</p>
+<h2>浪與水：什麼時候沒有意識？</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:215px"><p class="q">依止根本識，五識隨緣現，<br>或俱或不俱，如濤波依水。</p><p class="sm">《唯識三十頌》第十五頌</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:215px"><h3>心不是一條線，是一片海</h3><p>八個識可以<b>同時</b>起來：七個會動的浪，靠著同一片水。條件夠，浪就多；條件少，浪就少。</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:455px;width:1664px">
+<tr><th style="width:32%">狀態</th><th style="width:16%">前五識</th><th style="width:16%">第六識</th><th style="width:20%">染污的末那</th><th style="width:16%">第八識</th></tr>
+<tr><td>清醒的時候</td><td>有時</td><td>有</td><td>有</td><td>有</td></tr>
+<tr><td>無想定、無想天</td><td>✕</td><td>✕</td><td>有</td><td>有</td></tr>
+<tr><td>滅盡定</td><td>✕</td><td>✕</td><td>✕</td><td><b>有</b></td></tr>
+<tr><td>熟睡無夢、昏迷</td><td>✕</td><td>✕</td><td>有</td><td>有</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:800px;width:1664px;height:88px"><p class="lg">論主的關鍵區分：<b>「沒有意識」不等於「沒有心」。</b>昏迷的人仍然是有情。</p></div>
+<p class="src">卷七，大意。「清醒時」一列為本簡報的簡化；聖者的出世道另有不同。</p>
+<aside>八個識怎麼一起運作？頌文說，如濤波依水，就像浪依靠水。心不是一條線，一念接一念，而是一片海，條件夠，許多浪同時起來。那麼，什麼時候沒有意識？論主列出五種情況，無想天，無想定，滅盡定，沒有夢的熟睡，還有昏迷。請看表格，這時候第六識停了，可是第八識還在，除了滅盡定，連末那的我執也還在。論主的關鍵區分是，沒有意識，不等於沒有心。昏迷的人，仍然是有情。這對今天談腦死、談植物人，也有啟發，但那是我們的問題，不是他的答案。</aside>
+</section>
+<section data-n="34" id="verse" lang="zh-Hant">
+<p class="eye">五　為什麼說唯識？</p>
+<h2>第十七頌：證明從這裡開始</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:170px"><p class="q">是諸識轉變，分別、所分別，由此彼皆無，故一切唯識。</p><p class="sm">《唯識三十頌》第十七頌</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:415px;width:1664px">
+<tr><th style="width:30%">四個線索</th><th style="width:38%">論文的例子</th><th style="width:32%">推論</th></tr>
+<tr><td>同一處，看到不同的東西</td><td>鬼、人、天看同一條河，各不相同</td><td>如果外境實有，怎麼會這樣？</td></tr>
+<tr><td>沒有對象，也能有認識</td><td>過去、未來、夢</td><td>認識不需要實在的外境</td></tr>
+<tr><td>如果凡夫看到的是真相……</td><td>那大家<b>不用修行</b>，就已經解脫</td><td>可見我們看到的並不是真相</td></tr>
+<tr><td>心變了，境就跟著變</td><td>禪定、觀察、無分別的智慧</td><td>境如果實有，不會跟著心轉</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:765px;width:812px;height:120px"><p>單獨看，每一條都<b>不夠</b>。它們只說明：認識<b>可以</b>沒有外境。</p></div>
+<div class="box teal" style="left:980px;top:765px;width:812px;height:120px"><p>真正的推論在這裡：認識的對象，<b>都不能離開認識它的識</b>。</p></div>
+<p class="src">卷七，大意。「河」的例子出自註疏傳統，論文只說「於一處」。強弱的評語為本簡報所加。</p>
+<aside>第五段，到了第七卷，才正式證明唯識。第十七頌說，諸識轉變成分別和所分別，實在的我和法都沒有，所以一切唯識。論文引用四個線索。第一，同一個地方，鬼、人、天看到的不同。第二，沒有對象，也能有認識，例如過去、未來、夢。第三，如果凡夫看到的就是真相，那大家不用修行就解脫了。第四，心變了，境就跟著變。單獨看，每一條都不夠，它們只說明，認識可以沒有外境。所以論主還另外提出形式化的推論，認識的對象，不能離開識。</aside>
+</section>
+<section data-n="35" id="nine" lang="zh-Hant">
+<p class="eye">五　為什麼說唯識？</p>
+<h2>九個反駁，九個回答</h2>
+<div class="box white" style="left:128px;top:215px;width:528px;height:152px"><p><b>1　憑什麼這樣說？</b></p><p class="sm">經教加上推論，見上一頁。</p></div>
+<div class="box white" style="left:696px;top:215px;width:528px;height:152px"><p><b>2　那為什麼時間、地點都固定？</b></p><p class="sm">夢裡也有固定的時間和地點。</p></div>
+<div class="box white" style="left:1264px;top:215px;width:528px;height:152px"><p><b>3　佛為什麼說有十二處？</b></p><p class="sm">為了先教人「無我」，再教「無法」。</p></div>
+<div class="box ochre" style="left:128px;top:385px;width:528px;height:152px"><p><b>4　唯識自己，也是空的嗎？</b></p><p class="sm">空掉的是所執著的，不是識的真性。</p></div>
+<div class="box white" style="left:696px;top:385px;width:528px;height:152px"><p><b>5　為什麼東西這麼像物質？</b></p><p class="sm">長久以來，<b>語言熏習</b>的力量。</p></div>
+<div class="box ochre" style="left:1264px;top:385px;width:528px;height:152px"><p><b>6　明明親眼看見！</b></p><p class="sm">看見的當下，並沒有「外」這個念頭。</p></div>
+<div class="box ochre" style="left:128px;top:555px;width:528px;height:152px"><p><b>7　醒來知道是夢，現在怎麼不知道？</b></p><p class="sm">因為我們<b>還沒醒</b>。</p></div>
+<div class="box white" style="left:696px;top:555px;width:528px;height:152px"><p><b>8　別人的心，不就在我之外？</b></p><p class="sm">只能認識它的影像，見下一頁。</p></div>
+<div class="box white" style="left:1264px;top:555px;width:528px;height:152px"><p><b>9　既然有別人，還叫唯識？</b></p><p class="sm">「唯」只排除離開識的實物。</p></div>
+<div class="box deepb" style="left:128px;top:722px;width:812px;height:172px"><p class="q">「現量證時，不執為外，<br>後意分別，妄生外想。」</p><p class="sm">卷七，回答第六問</p></div>
+<div class="box teal" style="left:980px;top:722px;width:812px;height:172px"><h3>開場難題的答案</h3><p>「外面」不是看到的，是<b>事後加上去的判斷</b>。</p></div>
+<p class="src">卷七，大意；分為九問依《述記》卷七。</p>
+<aside>接著是九個反駁。窺基替它們取了名字，這裡用白話寫出來。各位最關心的，可能是黃色的三個。第四，唯識自己也空嗎？論主說，空掉的是我們所執著的。第六，我明明親眼看見。論主說，看見的當下，並沒有外這個念頭，是後來的意識，加上了外面的想法。這就是開場難題的答案，外面不是看到的，是事後加上去的判斷。第七，醒來知道是夢，現在怎麼不知道？論主只回答一句，因為我們還沒醒，佛說，這叫生死長夜。</aside>
+</section>
+<section data-n="36" id="minds" lang="zh-Hant">
+<svg aria-label="親所緣緣與疎所緣緣" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="minds-22263A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263A" stroke="none"/></marker><marker id="minds-B5483F" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B5483F" stroke="none"/></marker></defs><rect x="128" y="215" width="1000" height="400" rx="16" fill="#ECEFF8"/><circle cx="330" cy="410" r="120" fill="#D9DEF0" opacity="1"/><circle cx="926" cy="410" r="120" fill="#F3D9D4" opacity="1"/><text x="330" y="265" text-anchor="middle" font-size="32" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我</text><text x="926" y="265" text-anchor="middle" font-size="32" font-weight="700" fill="#B5483F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">你</text><rect x="240" y="350" width="180" height="56" rx="10" fill="#3B4A8C"/><text x="330.0" y="388.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">見分</text><rect x="240" y="424" width="180" height="56" rx="10" fill="#2A7F8E"/><text x="330.0" y="462.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">相分</text><rect x="836" y="382" width="180" height="60" rx="10" fill="#B5483F"/><text x="926.0" y="422.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">你的心</text><path d="M826 412 C700 330 560 380 432 446" fill="none" stroke="#B5483F" stroke-width="6" stroke-dasharray="12 10" marker-end="url(#minds-B5483F)"/><text x="630" y="340" text-anchor="middle" font-size="26" font-weight="700" fill="#B5483F" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">疎所緣緣：依仗</text><path d="M330 484 C330 560 210 560 210 470 C200 400 214 386 234 380" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#minds-22263A)"/><text x="395" y="570" text-anchor="middle" font-size="26" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">親所緣緣：直接看到</text></svg>
+<p class="eye">五　為什麼說唯識？</p>
+<h2>他心：唯識不是獨我論</h2>
+<div class="box white" style="left:1168px;top:215px;width:624px;height:400px"><h3>像鏡子，不像手</h3><p>認識不是伸手去拿東西，而是像鏡子，<b>現出相似的樣子</b>。</p><p><b>「名『了他心』，非親能了。」</b>我看到的，是心中你的影像；影像<b>依靠</b>你真實的心生起。</p></div>
+<div class="box deepb" style="left:128px;top:645px;width:812px;height:240px"><p class="q">「若唯一識，寧有十方凡聖、<br>尊卑、因果等別？<br>誰為誰說？何法何求？」</p><p class="sm">卷七</p></div>
+<div class="box rust" style="left:980px;top:645px;width:812px;height:240px"><h3>尖銳的追問</h3><p>如果<b>別人的心</b>可以在我的識之外，而且影響我，為什麼<b>物質</b>就不行？</p><p>論主的底線：他心也是<b>識</b>，沒有離開「識」這一類。</p></div>
+<p class="src">卷七，大意。親疎所緣緣的區分見同卷；追問為本簡報所加。</p>
+<aside>唯識是不是獨我論，只有我的心？論主的回答非常堅決，如果只有一個識，誰為誰說法？求什麼法？他承認別人的心真實存在。那我怎麼認識你？認識不像伸手拿東西，像鏡子現出影像。我直接看到的，是自己心中你的影像，叫親所緣緣，影像所依靠的，是你真實的心，叫疎所緣緣。這裡有個尖銳的追問，如果別人的心可以在我的識之外，為什麼物質就不行？論主的底線是，他心也是識，沒有離開識這一類。這樣夠不夠，請各位判斷。</aside>
+</section>
+<section data-n="37" id="conditions" lang="zh-Hant">
+<p class="eye">五　為什麼說唯識？</p>
+<h2>沒有外物，念頭從哪裡來？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:32%">誰對誰？</th><th style="width:17%">因緣<br>親自生出來</th><th style="width:17%">等無間緣<br>前一念讓位</th><th style="width:17%">所緣緣<br>當作對象</th><th style="width:17%">增上緣<br>幫忙、不妨礙</th></tr>
+<tr><td>種子　→　它的現行</td><td>✓</td><td></td><td>✓</td><td>✓</td></tr>
+<tr><td>現行　→　它的種子</td><td>✓</td><td></td><td></td><td>✓</td></tr>
+<tr><td>別人　→　我</td><td></td><td></td><td>✓</td><td>✓</td></tr>
+<tr><td>我的這個識　→　那個識</td><td></td><td></td><td>有時</td><td>✓</td></tr>
+<tr><td>第六識前一念　→　後一念</td><td></td><td>✓</td><td>✓</td><td>✓</td></tr>
+</table>
+<div class="box white" style="left:128px;top:655px;width:812px;height:230px"><h3>第十八頌的回答</h3><p>對方問：沒有外緣，<b>種種念頭從哪裡來？</b></p><p>論主：種子成熟，加上八個識<b>互相幫助</b>，就夠了：<b>「何假外緣，方起分別？」</b></p></div>
+<div class="box teal" style="left:980px;top:655px;width:812px;height:230px"><h3>這張表的意思</h3><p>這個世界沒有外物，但是<b>不缺少關係</b>。</p><p>別人不能把念頭<b>直接放進</b>我心裡（沒有因緣），卻一直在<b>影響</b>我（增上緣）。</p></div>
+<p class="src">卷七、卷八，依論文整理並簡化。因緣是種子與現行之間的關係；所緣緣一欄依不同的識，有細部差別。</p>
+<aside>第十八頌回答另一個問題，沒有外緣，種種念頭從哪裡來？論主說，種子成熟，加上八個識互相幫助，就夠了。他用四種緣來計算，誰能對誰產生什麼作用。因緣是親自生出來，等無間緣是前一念讓位給後一念，所緣緣是當作對象，增上緣是幫忙，或者不妨礙。請看第三列，別人對我，沒有因緣，所以別人不能把念頭直接放進我心裡，可是有增上緣，所以一直在影響我。這個世界沒有外物，但是不缺少關係。</aside>
+</section>
+<section data-n="38" id="rebirth" lang="zh-Hant">
+<svg aria-label="十二支的兩世一重" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="rebirth-22263A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263A" stroke="none"/></marker></defs><rect x="128" y="435" width="1664" height="220" rx="16" fill="#ECEFF8"/><rect x="160" y="465" width="300" height="110" rx="10" fill="#B5483F"/><text x="310.0" y="514.0" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">能引</text><text x="310.0" y="550.4" text-anchor="middle" font-size="26" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無明、行</text><rect x="490" y="465" width="420" height="110" rx="10" fill="#3B4A8C"/><text x="700.0" y="514.0" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">所引</text><text x="700.0" y="550.4" text-anchor="middle" font-size="26" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識、名色、六處、觸、受（種子）</text><rect x="940" y="465" width="350" height="110" rx="10" fill="#8A6A14"/><text x="1115.0" y="514.0" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">能生</text><text x="1115.0" y="550.4" text-anchor="middle" font-size="26" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">愛、取、有</text><rect x="1360" y="465" width="400" height="110" rx="10" fill="#1A2047"/><text x="1560.0" y="514.0" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">所生</text><text x="1560.0" y="550.4" text-anchor="middle" font-size="26" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">生、老死</text><path d="M1325 450 V640" stroke="#565D78" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="725" y="625" text-anchor="middle" font-size="27" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">這一世：十個因</text><text x="1560" y="625" text-anchor="middle" font-size="27" font-weight="700" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">下一世：兩個果</text><path d="M1294 520 H1346" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#rebirth-22263A)"/></svg>
+<p class="eye">五　為什麼說唯識？</p>
+<h2>沒有外緣，生死怎麼接續？</h2>
+<div class="box mist" style="left:128px;top:215px;width:528px;height:190px"><h3>名言習氣</h3><p>語言和認識留下的種子，親自生出一切經驗的<b>內容</b>。</p></div>
+<div class="box ochre" style="left:696px;top:215px;width:528px;height:190px"><h3>我執習氣</h3><p>讓經驗分成<b>「我的」和「別人的」</b>。</p></div>
+<div class="box rust" style="left:1264px;top:215px;width:528px;height:190px"><h3>有支習氣</h3><p>善惡行為的力量，決定來生<b>好或不好</b>的去處。</p></div>
+<div class="box white" style="left:128px;top:685px;width:812px;height:200px"><h3>只要兩世，不要三世</h3><p>有部把十二支排成<b>三世兩重</b>。論主說一重就夠：<b>「施設兩重，實為無用。」</b></p></div>
+<div class="box teal" style="left:980px;top:685px;width:812px;height:200px"><h3>輪迴，不需要輪迴者</h3><p>頌文：<b>「前異熟既盡，復生餘異熟。」</b>果報用完，別的種子成熟，像換一批庫存。</p></div>
+<p class="src">卷八，大意。「十因二果」見同卷；有時因與果也可能同在一世計算，論文另有細說。</p>
+<aside>第十九頌說明生死。死後接續的，是三種習氣，也就是三種種子。名言習氣，是語言和認識留下來的，生出一切經驗的內容。我執習氣，讓經驗分成我的和別人的。有支習氣，是善惡行為的力量，決定好或不好的去處。中間是十二因緣的新排法。有部排成三世兩重，論主說，這一世十個因，下一世兩個果，一重就夠了，排成兩重，實在沒有用。頌文說，前異熟既盡，復生餘異熟，果報用完，別的種子成熟，沒有誰從這裡搬到那裡。</aside>
+</section>
+<section data-n="39" id="natures" lang="zh-Hant">
+<p class="eye">五　為什麼說唯識？</p>
+<h2>三性之爭：錯誤到底從哪裡開始？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:28%">問題</th><th style="width:33%">安慧等（窺基的歸屬）</th><th style="width:39%">論主</th></tr>
+<tr><td><b>誰</b>在執著？（能遍計）</td><td>凡夫的<b>八個識</b>，全部都在執著</td><td>只有<b>第六、第七</b>識</td></tr>
+<tr><td><b>能看、所看</b>是什麼？（二分）</td><td>遍計所執：「情有理無」</td><td><b>依他起</b>：從因緣生，和識一樣</td></tr>
+<tr><td>那麼「遍計所執」是什麼？</td><td>能與所的<b>整個結構</b></td><td>把能與所<b>當成</b>一、異、有、無的實物</td></tr>
+<tr><td>一隻狗看到骨頭，錯了嗎？</td><td>錯了：已經有能所</td><td>看見沒有錯；<b>貪著</b>「我的骨頭」才錯</td></tr>
+</table>
+<div class="box white" style="left:128px;top:640px;width:812px;height:245px"><h3>論主的理由</h3><p>如果相分、見分<b>完全沒有</b>，就不能當條件，也不能熏成種子。</p><p>那麼佛菩薩的智慧，也不能<b>看見世界</b>、說法度人了。</p></div>
+<div class="box teal" style="left:980px;top:640px;width:812px;height:245px"><h3>接回第 10 頁</h3><p>手巾與蝸牛之爭，在這裡結帳。</p><p>關鍵問題是：<b>「有對象的經驗」本身，就是錯誤嗎？</b>安慧說是，論主說不是。</p></div>
+<p class="src">《成唯識論》卷八，大意；歸屬依《述記》。狗與骨頭的例子為本簡報所加。</p>
+<aside>第八卷討論三性。遍計所執，是想像出來的。依他起，是因緣生的。圓成實，是真實的。定義大家都同意，爭的是界線。安慧等人說，凡夫的八個識，全部都在執著，能看和所看，是情有理無。論主說，只有第六和第七識在執著，能看和所看，和識一樣，都是因緣生的。用我自己的例子，一隻狗看到骨頭，錯了嗎？照安慧的說法，已經錯了，照論主的說法，看見沒有錯，貪著我的骨頭才錯。關鍵問題是，有對象的經驗，本身就是錯誤嗎？</aside>
+</section>
+<section data-n="40" id="notone" lang="zh-Hant">
+<svg aria-label="先證真如後知如幻" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="notone-22263A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263A" stroke="none"/></marker></defs><path d="M660 310 L684 310" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#notone-22263A)"/><path d="M1228 310 L1252 310" fill="none" stroke="#22263A" stroke-width="5" marker-end="url(#notone-22263A)"/></svg>
+<p class="eye">五　為什麼說唯識？</p>
+<h2>要先看見真實，才認得出幻象</h2>
+<div class="box teal c" style="left:128px;top:215px;width:528px;height:190px"><h3>先證真如</h3><p>無分別智，<br>直接見到圓成實</p></div>
+<div class="box mist c" style="left:696px;top:215px;width:528px;height:190px"><h3>再看世界</h3><p>後得智才知道：<br>一切如幻</p></div>
+<div class="box ochre c" style="left:1264px;top:215px;width:528px;height:190px"><h3>所以次序相反</h3><p>不是先看破幻象，<br>才見到真實</p></div>
+<div class="box deepb" style="left:128px;top:430px;width:1664px;height:170px"><p class="q">非不見真如，而能了諸行，皆如幻事等，雖有而非真。</p><p class="sm">卷八所引的頌</p></div>
+<div class="box white" style="left:128px;top:630px;width:528px;height:255px"><h3>依他與圓成</h3><p><b>「非異非不異」</b>：就像「無常」和會無常的東西。完全相同不行，完全分開也不行。</p></div>
+<div class="box white" style="left:696px;top:630px;width:528px;height:255px"><h3>三無性不是最後的話</h3><p>經說「一切法皆無自性」。論主認為，這是<b>有所保留</b>的說法，「非性全無」，不是什麼都沒有。</p></div>
+<div class="box rust" style="left:1264px;top:630px;width:528px;height:255px"><h3>唯識也不能執著</h3><p><b>「若執唯識真實有者，如執外境，亦是法執。」</b></p><p class="sm">理論本身，也在被拆的名單上。</p></div>
+<p class="src">卷八、卷九；右下引文見卷二。夢的說明為本簡報所加。</p>
+<aside>三性之間是什麼關係？論主有一個和直覺相反的說法。我們以為，要先看破幻象，才能見到真實。頌文說的正好相反，沒有見過真如，就不能真正知道諸行如幻。就像一直住在夢裡的人，說這是夢，只是一個意見，醒來以後才真的知道。依他和圓成，不是相同，也不是不同。經典說一切法皆無自性，論主認為那是有所保留的說法。最後，請記住右下角這一句，如果執著唯識真實有，就和執著外境一樣，也是法執。理論本身，也在被拆的名單上。</aside>
+</section>
+<section data-n="41" id="path" lang="zh-Hant">
+<svg aria-label="唯識五位" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="545" width="316" height="120" rx="10" fill="#2A7F8E"/><text x="286" y="591" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">資糧位</text><text x="286" y="633" text-anchor="middle" font-size="28" font-weight="700" fill="#D9DEF0" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">準備</text><text x="286" y="531" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 26 頌</text><rect x="465" y="475" width="316" height="190" rx="10" fill="#3B4A8C"/><text x="623" y="521" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">加行位</text><text x="623" y="563" text-anchor="middle" font-size="28" font-weight="700" fill="#D9DEF0" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">練習</text><text x="623" y="461" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 27 頌</text><rect x="802" y="395" width="316" height="270" rx="10" fill="#8A6A14"/><text x="960" y="441" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">通達位</text><text x="960" y="483" text-anchor="middle" font-size="28" font-weight="700" fill="#D9DEF0" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看見</text><text x="960" y="381" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 28 頌</text><rect x="1139" y="315" width="316" height="350" rx="10" fill="#B5483F"/><text x="1297" y="361" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">修習位</text><text x="1297" y="403" text-anchor="middle" font-size="28" font-weight="700" fill="#D9DEF0" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">再練習</text><text x="1297" y="301" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 29 頌</text><rect x="1476" y="235" width="316" height="430" rx="10" fill="#1A2047"/><text x="1634" y="281" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">究竟位</text><text x="1634" y="323" text-anchor="middle" font-size="28" font-weight="700" fill="#D9DEF0" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">完成</text><text x="1634" y="221" text-anchor="middle" font-size="24" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 30 頌</text></svg>
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>五個階段：看見真實，只是走到一半</h2>
+<p class="pin " style="left:128px;top:682px;width:316px;text-align:center;font-size:26px">相信，但壓不住執著</p>
+<p class="pin " style="left:465px;top:682px;width:316px;text-align:center;font-size:26px">開始壓住能取與所取</p>
+<p class="pin " style="left:802px;top:682px;width:316px;text-align:center;font-size:26px">第一次真正見到真如</p>
+<p class="pin " style="left:1139px;top:682px;width:316px;text-align:center;font-size:26px">十地：天生的執著慢慢斷</p>
+<p class="pin " style="left:1476px;top:682px;width:316px;text-align:center;font-size:26px">轉依，沒有障礙</p>
+<div class="box white" style="left:128px;top:765px;width:812px;height:120px"><p>時間以<b>三大劫</b>計算。論主知道人會想放棄，所以列出<b>三種退縮</b>，和三種鼓勵自己的方法。</p></div>
+<div class="box teal" style="left:980px;top:765px;width:812px;height:120px"><p>請注意：<b>看見在中間</b>，不在終點。看見以後，還要改變習慣。</p></div>
+<p class="src">卷九，大意。階梯的高度只表示次序。</p>
+<aside>第六段，修行。第九卷開始，三十頌的最後五頌，一頌對應一個階段。資糧位是準備，相信唯識，可是壓不住執著。加行位是練習，開始壓住能取和所取。通達位，第一次真正見到真如。修習位，在十地裡繼續練習，把天生的執著慢慢斷掉。究竟位，完成。時間以三大劫計算，論主知道人會想放棄，所以列出三種退縮，和三種鼓勵自己的方法。請注意，看見在中間，不在終點。這正好對應前面說的，學來的執著可以立刻斷，天生的要慢慢來。</aside>
+</section>
+<section data-n="42" id="warm" lang="zh-Hant">
+<svg aria-label="加行位四步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><text x="620" y="250" text-anchor="middle" font-size="27" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有「所」：外境是空的</text><text x="1250" y="250" text-anchor="middle" font-size="27" font-weight="700" fill="#3B4A8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">也沒有「能」：認識者是空的</text><text x="128" y="321" text-anchor="start" font-size="33" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">煖</text><text x="290" y="320" text-anchor="start" font-size="25" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">明得定</text><rect x="410" y="275" width="460" height="72" rx="10" fill="#2A7F8E"/><text x="640.0" y="321.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">尋思：是這樣嗎？</text><rect x="1000" y="275" width="500" height="72" rx="10" fill="#ECEFF8"/><text x="1250.0" y="321.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><text x="128" y="409" text-anchor="start" font-size="33" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">頂</text><text x="290" y="408" text-anchor="start" font-size="25" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">明增定</text><rect x="410" y="363" width="460" height="72" rx="10" fill="#2A7F8E"/><text x="640.0" y="409.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">更深地尋思</text><rect x="1000" y="363" width="500" height="72" rx="10" fill="#ECEFF8"/><text x="1250.0" y="409.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><text x="128" y="497" text-anchor="start" font-size="33" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">忍</text><text x="290" y="496" text-anchor="start" font-size="25" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印順定</text><rect x="410" y="451" width="460" height="72" rx="10" fill="#3B4A8C"/><text x="640.0" y="497.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">確定：是這樣</text><rect x="1000" y="451" width="500" height="72" rx="10" fill="#8A6A14"/><text x="1250.0" y="497.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">也可以接受了</text><text x="128" y="585" text-anchor="start" font-size="33" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">世第一</text><text x="290" y="584" text-anchor="start" font-size="25" font-weight="500" fill="#565D78" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無間定</text><rect x="410" y="539" width="460" height="72" rx="10" fill="#3B4A8C"/><text x="640.0" y="585.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">確定</text><rect x="1000" y="539" width="500" height="72" rx="10" fill="#3B4A8C"/><text x="1250.0" y="585.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">確定：兩邊都是空的</text></svg>
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>煖、頂、忍、世第一：一步一步拆掉兩邊</h2>
+<div class="box rust" style="left:1540px;top:275px;width:252px;height:336px"><h3>還差一步</h3><p class="sm">心裡仍有一個<br><b>「這就是真如」</b><br>的樣子。</p></div>
+<div class="box deepb" style="left:128px;top:655px;width:812px;height:230px"><p class="q">現前立少物，謂是唯識性，<br>以有所得故，非實住唯識。</p><p class="sm">《唯識三十頌》第二十七頌</p></div>
+<div class="box teal" style="left:980px;top:655px;width:812px;height:230px"><h3>最後的陷阱，是正確答案</h3><p>到了這一步，錯誤已經不是「有外境」，而是<b>手裡還拿著「一切唯識」這個想法</b>。</p><p>這是理論家特有的障礙。</p></div>
+<p class="src">卷九，大意；頂位與忍位的內部次第，論文分得更細。「理論家的障礙」為本簡報的評語。</p>
+<aside>加行位是最精密的一段，有四個步驟，名字來自鑽木取火。煖，開始有熱度，用尋思觀察，外境是空的嗎？頂，更深地觀察。忍，確定外境是空的，並且開始接受，認識者也是空的。世第一，兩邊都確定是空的，下一剎那就見道。可是頌文說，現前立少物，謂是唯識性，心裡只要還有一個，這就是唯識的樣子，就不是真的安住在唯識。最後的陷阱，是正確答案。手裡還拿著一切唯識這個想法，這是理論家特有的障礙，也許是我們這種人的障礙。</aside>
+</section>
+<section data-n="43" id="seeing" lang="zh-Hant">
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>看見真如的那一刻，有沒有「看見者」？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:24%">意見</th><th style="width:38%">見道時：根本智</th><th style="width:38%">見道後：後得智</th></tr>
+<tr><td>一、都沒有能所</td><td>沒有見分，也沒有相分</td><td>也沒有：因為離開二取</td></tr>
+<tr><td>二、有見分，沒有相分</td><td><b>論主採用</b>：有認識的作用，沒有對象的樣子</td><td>直接照見，不需要影像</td></tr>
+<tr><td>三、兩分都有</td><td>帶著真如的樣子</td><td><b>論主採用</b>：有影像，才能分別、說法</td></tr>
+</table>
+<div class="box white" style="left:128px;top:520px;width:812px;height:365px"><h3>沒有對象的認識，還算認識嗎？</h3><p>論主：智慧「帶如相起」，和真如<b>不相分離</b>，不是隔著影像去看。窺基稱為「挾帶」。</p><p>就像見分被自證分知道：<b>「變而緣者，便非親證。」</b>先變出影像再看，就不是親自證到。</p></div>
+<div class="box teal" style="left:980px;top:520px;width:812px;height:365px"><h3>放回認識論</h3><p>這是在回答：<b>有沒有不經過表象的認識？</b></p><p>論主說：向外的認識都靠影像；<b>證真如的智慧</b>是例外。</p><p>然後他要智慧<b>回到影像裡</b>：沒有影像，就不能向人說法。</p></div>
+<p class="src">卷九，大意；「挾帶」的解釋參考《述記》卷七。</p>
+<aside>見道的那一刻，有沒有看見者和被看見的？又有三種意見。第一，都沒有。第二，有見分，沒有相分。第三，兩分都有。論主在根本智採第二說，有認識的作用，可是沒有對象的樣子。先變出影像再看，就不是親自證到。到了後得智，他改採第三說，要有影像，才能分別，才能說法。放回認識論，這是在回答，有沒有不經過表象的認識？論主說，向外的認識都靠影像，證真如的智慧是例外，然後他要智慧回到影像裡，因為沒有影像，就不能和別人說話。</aside>
+</section>
+<section data-n="44" id="turn" lang="zh-Hant">
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>轉依：什麼被換掉，什麼留下來？</h2>
+<div class="box mist t" style="left:128px;top:215px;width:386px;height:200px"><h3>能轉道</h3><p>用什麼來轉？<br>智慧與修行</p></div>
+<div class="box mist t" style="left:554px;top:215px;width:386px;height:200px"><h3>所轉依</h3><p>在哪裡轉？<br>第八識，與真如</p></div>
+<div class="box rust t" style="left:980px;top:215px;width:386px;height:200px"><h3>所轉捨</h3><p>丟掉什麼？<br>兩種障礙的種子</p></div>
+<div class="box teal t" style="left:1406px;top:215px;width:386px;height:200px"><h3>所轉得</h3><p>得到什麼？<br>大涅槃、大菩提</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:440px;width:1664px">
+<tr><th style="width:22%">四種涅槃</th><th style="width:40%">意思</th><th style="width:38%">誰有？</th></tr>
+<tr><td>自性清淨</td><td>一切法本來就清淨</td><td><b>所有的有情</b>，包括現在的你</td></tr>
+<tr><td>有餘依</td><td>煩惱盡了，身體還在</td><td>阿羅漢、佛</td></tr>
+<tr><td>無餘依</td><td>身體也結束了</td><td>阿羅漢；佛的情形另有討論</td></tr>
+<tr><td><b>無住處</b></td><td><b>不住生死，也不住涅槃</b></td><td>只有佛：有大悲，也有智慧</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:775px;width:1664px;height:110px"><p class="lg">涅槃是<b>「所顯得」</b>：本來就有，只是顯露出來。菩提是<b>「所生得」</b>：要從種子生長出來。</p></div>
+<p class="src">卷十，大意。與如來藏的比較，參見本站〈如來藏入門（簡報）〉。</p>
+<aside>修行的結果，叫轉依，把依靠轉過來。論主分成四項，用什麼轉，在哪裡轉，丟掉什麼，得到什麼。得到的是大涅槃和大菩提。涅槃有四種，第一種，自性清淨，所有的有情本來就有，包括現在的你。第四種最重要，無住處涅槃，不住生死，也不住涅槃，因為有大悲，也有智慧。最下面這一行，是很漂亮的區分。涅槃是顯得，本來就有，只是顯露出來。菩提是生得，要從種子生長出來。如來藏一系和唯識一系的差別，就在這裡。</aside>
+</section>
+<section data-n="45" id="wisdom" lang="zh-Hant">
+<svg aria-label="轉識得智" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="wisdom-22263A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#22263A" stroke="none"/></marker></defs><rect x="128" y="215" width="220" height="80" rx="10" fill="#ECEFF8"/><text x="238.0" y="265.8" text-anchor="middle" font-size="30" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第八識</text><path d="M360 255 H440" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#wisdom-22263A)"/><rect x="456" y="215" width="290" height="80" rx="10" fill="#3B4A8C"/><text x="601.0" y="266.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">大圓鏡智</text><text x="776" y="266" text-anchor="start" font-size="28" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">像一面大鏡子，現出一切</text><rect x="128" y="315" width="220" height="80" rx="10" fill="#ECEFF8"/><text x="238.0" y="365.8" text-anchor="middle" font-size="30" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第七識</text><path d="M360 355 H440" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#wisdom-22263A)"/><rect x="456" y="315" width="290" height="80" rx="10" fill="#7A4F8C"/><text x="601.0" y="366.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">平等性智</text><text x="776" y="366" text-anchor="start" font-size="28" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">自己與別人，平等</text><rect x="128" y="415" width="220" height="80" rx="10" fill="#ECEFF8"/><text x="238.0" y="465.8" text-anchor="middle" font-size="30" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第六識</text><path d="M360 455 H440" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#wisdom-22263A)"/><rect x="456" y="415" width="290" height="80" rx="10" fill="#8A6A14"/><text x="601.0" y="466.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">妙觀察智</text><text x="776" y="466" text-anchor="start" font-size="28" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看清每一件事的差別</text><rect x="128" y="515" width="220" height="80" rx="10" fill="#ECEFF8"/><text x="238.0" y="565.8" text-anchor="middle" font-size="30" font-weight="700" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">前五識</text><path d="M360 555 H440" fill="none" stroke="#22263A" stroke-width="6" marker-end="url(#wisdom-22263A)"/><rect x="456" y="515" width="290" height="80" rx="10" fill="#2A7F8E"/><text x="601.0" y="566.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">成所作智</text><text x="776" y="566" text-anchor="start" font-size="28" font-weight="500" fill="#22263A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">用行動利益眾生</text></svg>
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>覺悟的心，還是心</h2>
+<div class="box white" style="left:1228px;top:215px;width:564px;height:380px"><h3>識真的變成智嗎？</h3><p>論主：智不是識，但是<b>依靠識</b>。說「轉識得智」，是因為識為主。</p><p>凡夫：<b>智弱識強</b>。<br>佛：<b>智強識弱</b>。</p></div>
+<div class="box white" style="left:128px;top:640px;width:528px;height:245px"><h3>自性身</h3><p>真如本身：<b>沒有形象</b>，<br>是一切功德的依靠。</p></div>
+<div class="box white" style="left:696px;top:640px;width:528px;height:245px"><h3>受用身</h3><p><b>自受用</b>：佛自己的圓滿。<br><b>他受用</b>：為十地菩薩顯現。</p></div>
+<div class="box teal" style="left:1264px;top:640px;width:528px;height:245px"><h3>變化身</h3><p>為凡夫、二乘與初學的菩薩，顯現成<b>我們能看見</b>的樣子。</p></div>
+<p class="src">卷十，大意。四智與三身的對應，論文另有兩種意見。</p>
+<aside>四種識，轉成四種智慧。第八識，轉成大圓鏡智，像鏡子現出一切。第七識，轉成平等性智，本來一直想著我，現在看見自己和別人平等。第六識，轉成妙觀察智。前五識，轉成成所作智，用行動利益眾生。識真的變成智嗎？論主很小心，智不是識，但是依靠識。凡夫的智弱識強，佛的智強識弱。下面是佛的三身。這裡有一個很重要的立場，覺悟不是心的消失，覺悟的心，還是心，還是有認識，有作用，有別人。</aside>
+</section>
+<section data-n="46" id="ideal" lang="zh-Hant">
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>它是不是觀念論？</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:21%">讀法</th><th style="width:27%">主張</th><th style="width:27%">在《成唯識論》裡的支持</th><th style="width:25%">困難</th></tr>
+<tr><td><b>形上學的觀念論</b></td><td>存在的，只有心識與它的顯現</td><td>「定離諸識」的實物，一概否定</td><td>「唯識」也不可執著，見第 40 頁</td></tr>
+<tr><td><b>認識論的讀法</b><br>（Lusthaus 等）</td><td>只說我們離不開經驗，<br>沒有否定外在世界</td><td>「唯言遣外，不遮內境」</td><td>他把「外境」明確說成「非有」</td></tr>
+<tr><td><b>現象學的讀法</b></td><td>描述經驗怎麼構成</td><td>四分、心所的細密分析</td><td>它也談輪迴與別的世界</td></tr>
+</table>
+<div class="box white" style="left:128px;top:655px;width:812px;height:230px"><h3>一場有名的爭論</h3><p>Lusthaus 認為本論沒有否定獨立的物質世界；<b>Schmithausen</b>（2005）逐段檢查原文，<b>反對</b>這種讀法。</p></div>
+<div class="box teal" style="left:980px;top:655px;width:812px;height:230px"><h3>我的判斷</h3><p>就這部書來說，<b>否定離識的物質</b>，是清楚的。</p><p>但是它的目的不在<b>清點世界</b>，而在拆除執著。兩者並不衝突。</p></div>
+<p class="src">兩位學者的立場為大意，據書目與二手摘要，引用前請查原書。最後一欄的困難為本簡報整理。</p>
+<aside>成唯識論是不是觀念論？有三種讀法。第一，形上學的觀念論，存在的只有心識和它的顯現。第二，認識論的讀法，例如 Lusthaus，認為它只說我們離不開經驗，沒有否定外在世界。第三，現象學的讀法，認為它在描述經驗怎麼構成。Lusthaus 的書出版以後，Schmithausen 在二〇〇五年逐段檢查原文，反對他對外在世界的解釋。我的判斷是，就這部書來說，否定離開識的物質，是清楚的。但是它的目的不在清點世界，而在拆除執著。兩者可以同時成立。</aside>
+</section>
+<section data-n="47" id="compare" lang="zh-Hant">
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>放進哲學史：像什麼，又不像什麼</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:23%">問題</th><th style="width:24%">《成唯識論》</th><th style="width:28%">可以對照的西方哲學</th><th style="width:25%">不一樣的地方</th></tr>
+<tr><td>沒有人看，東西還在嗎？</td><td>由有關的眾生共同維持</td><td><b>柏克萊</b>：神一直在看</td><td>這裡沒有神，靠的是業</td></tr>
+<tr><td>認識自己的認識</td><td>自證分</td><td><b>布倫塔諾</b>：附帶的自我意識</td><td>這裡還加上第四分</td></tr>
+<tr><td>意識底下，還有什麼？</td><td>第七、第八識</td><td><b>佛洛伊德</b>：無意識</td><td>不是壓抑，而是太細微</td></tr>
+<tr><td>經驗怎麼構成？</td><td>種子與熏習</td><td><b>胡塞爾</b>：習性、沉澱</td><td>目的是解脫，不是科學</td></tr>
+</table>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>比較的用處</h3><p>把陌生的概念，放到一個<b>已經有討論工具</b>的地方，檢查它站不站得住。</p><p>例如：自證分會不會無窮後退？兩邊都認真處理過。</p></div>
+<div class="box rust" style="left:980px;top:625px;width:812px;height:260px"><h3>比較的危險</h3><p>把「種子」翻成「無意識」，<b>業與解脫</b>就不見了。</p><p>先看第四欄，再用第三欄。</p></div>
+<p class="src">對照為本簡報整理；西方哲學家的主張為通說大意。</p>
+<aside>各位學哲學，一定會想比較。沒有人看，東西還在嗎？柏克萊說，神一直在看，成唯識論說，由有關的眾生共同維持，靠的是業。自證分，可以對照布倫塔諾的附帶的自我意識，不過論主還加上第四分。第七、第八識，常被比作無意識，可是它不是因為壓抑，而是太細微。種子和熏習，可以對照胡塞爾談的習性和沉澱，不過目的是解脫，不是科學。比較的用處，是借用已有的討論工具，危險是，把種子翻成無意識，業和解脫就不見了。請先看第四欄，再用第三欄。</aside>
+</section>
+<section data-n="48" id="objection" lang="zh-Hant">
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>四種批評，和一個還沒回答的問題</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:36%">批評</th><th style="width:31%">力量在哪裡？</th><th style="width:33%">可能的回應</th></tr>
+<tr><td><b>中觀</b>：依他起如果「有」，不就是另一種實體？</td><td>因緣生的東西，為什麼特別要說「有」？</td><td>那是「如幻」的有；<br>說完全沒有，就成了斷滅</td></tr>
+<tr><td><b>簡單性</b>：八識、四分、五十一心所，太多了</td><td>為了保住「無我」，多出許多東西</td><td>每一項都對應一個大家承認的現象</td></tr>
+<tr><td><b>實在論</b>：假設外物，不是更簡單嗎？</td><td>外物最能說明，為什麼大家看到的一樣</td><td>外物怎麼變成經驗，也沒有人說清楚</td></tr>
+<tr><td><b>華嚴、天台</b>：有人永遠不能成佛？</td><td>違反「一切眾生皆有佛性」</td><td>那只是理上的佛性；修行需要真的種子</td></tr>
+</table>
+<div class="box white" style="left:128px;top:690px;width:1664px;height:195px"><h3>我認為最難回答的一點</h3><p>第八識的內容「不可知」，它的存在又靠推論。那麼，<b>什麼樣的證據，能夠證明它不存在？</b>如果沒有，它就比較像一個<b>研究架構</b>，而不是一個可以檢驗的假說。</p></div>
+<p class="src">各項批評與回應為大意；最後一點為本簡報的看法，歡迎反駁。</p>
+<aside>最後看批評。中觀說，依他起如果是有，不就是另一種實體？簡單性的批評說，八識、四分、五十一心所，太多了，為了保住無我，多出許多東西。實在論說，假設外物，不是更簡單嗎？華嚴和天台說，怎麼可以有人永遠不能成佛？每一種都有回應，但是都不算徹底解決。我認為最難的一點是，第八識的內容不可知，存在又靠推論，那麼什麼樣的證據，能夠證明它不存在？如果沒有，它就比較像研究架構，不是可以檢驗的假說。各位怎麼看？</aside>
+</section>
+<section data-n="49" id="research" lang="zh-Hant">
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>接下來怎麼讀，可以研究什麼？</h2>
+<div class="box mist" style="left:128px;top:215px;width:528px;height:240px"><h3>文本</h3><p>找一段「有義」，並排比較<b>安慧梵本</b>與《述記》：窺基的指名可靠嗎？</p></div>
+<div class="box mist" style="left:696px;top:215px;width:528px;height:240px"><h3>哲學</h3><p>第三、第四分<b>互相證明</b>，是真的停止後退，還是循環論證？</p></div>
+<div class="box mist" style="left:1264px;top:215px;width:528px;height:240px"><h3>倫理</h3><p>「行善仍然執我」和<b>康德</b>談的自愛動機，差別在哪裡？</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:485px;width:1664px">
+<tr><th style="width:24%">想要……</th><th style="width:76%">可以先讀</th></tr>
+<tr><td>讀原文</td><td>《唯識三十頌》→ 本論卷一、卷七 → 其他各卷</td></tr>
+<tr><td>看註解</td><td>窺基《成唯識論述記》；慧沼《了義燈》；太賢《學記》</td></tr>
+<tr><td>看外文翻譯</td><td>La Vallée Poussin（法譯，1928）；Wei Tat（1973）；Cook（1999）</td></tr>
+<tr><td>看現代研究</td><td>Schmithausen（2005）；Sakuma（2006）；Lusthaus（2002）</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:820px;width:1664px;height:70px"><p>從第一卷讀到最後，很容易放棄。先挑<b>一場辯論</b>，把正反兩邊都寫成論證。</p></div>
+<p class="src">書目為簡略列出，引用前請核對版本。</p>
+<aside>如果想繼續，這裡有三個研究題目。文本方面，找一段有義，並排比較安慧的梵本和述記，看看窺基的指名可不可靠。哲學方面，第三分和第四分互相證明，是真的停止後退，還是循環論證？倫理方面，行善仍然執我，和康德談的自愛動機，差別在哪裡？下面是書單。我的建議是，先讀三十頌，再讀第一卷和第七卷，不要從頭讀到尾，那很容易放棄。先挑一場辯論，把正反兩邊都寫成論證，你就會發現，這部書其實很好看。</aside>
+</section>
+<section data-n="50" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="識與能見所見" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1470" cy="470" r="250" fill="#26306B" opacity="1"/><circle cx="1470" cy="470" r="170" fill="#3B4A8C" opacity="1"/><text x="1470" y="492" text-anchor="middle" font-size="84" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><path d="M1340 350 C1260 270 1240 240 1236 200" fill="none" stroke="#E8B65A" stroke-width="10"/><path d="M1600 350 C1680 270 1700 240 1704 200" fill="none" stroke="#E8B65A" stroke-width="10"/><circle cx="1236" cy="172" r="62" fill="#E8B65A" opacity="1"/><circle cx="1704" cy="172" r="62" fill="#E8B65A" opacity="1"/><text x="1236" y="186" text-anchor="middle" font-size="34" font-weight="700" fill="#1A2047" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">能見</text><text x="1704" y="186" text-anchor="middle" font-size="34" font-weight="700" fill="#1A2047" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">所見</text></svg>
+<p class="eye">六　修行，以及今天怎麼評價</p>
+<h2>回到開頭的問題</h2>
+<div class="box ghostd" style="left:128px;top:225px;width:1000px;height:155px"><h3>「外面」是怎麼來的？</h3><p>識生起時，現出能見與所見；<b>後來的念頭</b>，才加上「在外面」。</p></div>
+<div class="box ghostd" style="left:128px;top:400px;width:1000px;height:155px"><h3>為什麼醒不過來？</h3><p>語言熏習很深，而且有一個從不停止的「我」。</p></div>
+<div class="box ghostd" style="left:128px;top:575px;width:1000px;height:155px"><h3>那要怎麼辦？</h3><p>拆掉學來的執著，改變天生的習慣；最後連「唯識」也放下。</p></div>
+<p class="pin big" style="left:128px;top:775px;width:1000px;font-size:42px;color:#E8B65A">「唯言遣外，不遮內境。」<br>否定的是「外」，不是這個世界。</p>
+<p class="src">引文見《成唯識論》卷十。</p>
+<aside>回到開頭的問題。如果沒有離開識的外境，外面這種感覺，是怎麼來的？論主的答案是，識生起的時候，現出能見和所見，後來的念頭，才加上在外面這個判斷。為什麼醒不過來？因為語言的熏習很深，而且底下有一個從不停止的我。那要怎麼辦？用論證拆掉學來的執著，用修行改變天生的習慣，最後，連唯識這個想法也要放下。唯言遣外，不遮內境，否定的是外，不是這個世界。謝謝各位，我們可以開始討論。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

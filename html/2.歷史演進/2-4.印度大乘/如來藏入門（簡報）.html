@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>破布裡的金像：如來藏入門</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#272238;--paper:#FDFCFE;--mist:#F1EDFA;--deep:#251D45;--teal:#4F3F8C;--ochre:#EBBB4A;--rust:#A94A2C;--soft:#5F5A72}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FDFCFE;color:#272238}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#5F5A72}
+section.dark{background:#251D45;color:#FAF8FD}
+section.dark::after{color:#DDD6F0}
+section.gold{background:#EBBB4A;color:#272238}
+section.gold::after{color:#272238}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:52px;line-height:1.25}
+h3{font-size:32px;line-height:1.35}
+p{margin:0;font-size:28px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#A94A2C}
+.dark .eye{color:#EBBB4A}
+.gold .eye{color:#272238}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#5F5A72}
+.dark .src{color:#DDD6F0}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FFFFFF;color:#272238;border:2px solid #E4DFEF}
+.mist{background:#F1EDFA;color:#272238}
+.teal{background:#4F3F8C;color:#FAF8FD}
+.deepb{background:#251D45;color:#FAF8FD}
+.ochre{background:#EBBB4A;color:#272238}
+.rust{background:#A94A2C;color:#FFF7F3}
+.ghost{border:2px dashed #BFB9CF;color:#272238}
+.ghostd{border:2px solid #BDB1E0;color:#FAF8FD}
+.sm{font-size:25px}
+.q{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;font-size:32px;line-height:1.55}
+.arg{padding-left:62px;text-indent:-62px}
+.arg b:first-child{display:inline-block;width:62px;text-indent:0;color:#A94A2C}
+.rust .arg b:first-child,.teal .arg b:first-child,.deepb .arg b:first-child{color:#EBBB4A}
+.lg{font-size:33px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#A94A2C}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:12px 14px;color:#4F3F8C}
+td{text-align:left;padding:12px 14px}
+
+html,body{margin:0;height:100%;background:#110E1C;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #E4DFEF}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #BFB9CF;border-radius:6px;background:#251D45;color:#FAF8FD;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#110E1C;color:#FAF8FD;font-size:20px;line-height:1.7;border-top:2px solid #EBBB4A;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #EBBB4A}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="一尊金色佛像，下半身裹著破布" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1430" cy="560" r="300" fill="#4F3F8C" opacity="0.45"/><circle cx="1430" cy="560" r="220" fill="#4F3F8C" opacity="0.7"/><g transform="translate(1430 610) scale(2)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1430 650) scale(2.1)"><path d="M-46 -92 C-20 -66 16 -66 44 -92 C78 -84 92 -30 108 22 C114 46 112 58 110 70 L96 60 L82 74 L66 61 L48 76 L30 62 L12 77 L-6 63 L-24 77 L-42 62 L-58 75 L-74 60 L-90 74 L-110 66 C-112 40 -104 0 -92 -30 C-82 -62 -68 -86 -46 -92 Z" fill="#8B8199"/><path d="M-46 -92 C-20 -66 16 -66 44 -92 C40 -58 14 -46 -4 -46 C-24 -46 -42 -62 -46 -92 Z" fill="#A79DB6"/><path d="M-56 -70 C-72 -20 -72 20 -78 58 M52 -70 C70 -20 74 20 80 60 M-22 -44 C-34 0 -32 30 -40 60" stroke="#6F6680" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 -30 q22 -8 30 12 q0 26 -20 24 q-20 -10 -10 -36 Z" fill="#EBBB4A"/><g transform="translate(-62 -8) rotate(-8)"><rect width="42" height="36" rx="3" fill="#A9683F"/><rect x="4" y="4" width="34" height="28" fill="none" stroke="#FAF8FD" stroke-width="2.5" stroke-dasharray="6 5"/></g><g transform="translate(38 22) rotate(10)"><rect width="38" height="32" rx="3" fill="#B9A06A"/><rect x="4" y="4" width="30" height="24" fill="none" stroke="#FAF8FD" stroke-width="2.5" stroke-dasharray="6 5"/></g></g></svg>
+<p class="pin" style="left:128px;top:250px;width:860px;font-size:32px;font-weight:700;color:#EBBB4A">不需要任何佛學基礎</p>
+<h1 class="pin" style="left:128px;top:320px;width:980px;font-size:112px">破布裡的金像</h1>
+<p class="pin big" style="left:128px;top:490px;width:900px;font-size:48px;color:#F1EDFA">如來藏入門</p>
+<p class="pin" style="left:128px;top:585px;width:860px;font-size:32px;color:#DDD6F0">一尊純金的佛像，裹著又髒又破的布，<br>躺在荒野裡。走過的人，都踩了它一腳。</p>
+<aside>各位好。先請您想像一個畫面。很久以前，有人帶著一尊純金的佛像，要到很遠的國家。路上有強盜，他就用又髒又破的布，把金像包起來，誰看了都不想要。沒想到，他在半路上過世了。這包破布就丟在荒野裡，走過的人都覺得髒，有人還踩了它一腳。沒有一個人知道，裡面是純金的佛像。佛經說，這包破布，就是我們每一個人。今天要談的這個想法，叫做如來藏。</aside>
+</section>
+<section data-n="2" id="puzzle" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>先帶著兩個問題出發</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:410px"><h3>謎題一</h3><p>佛經說，每個人心裡，都有一尊佛。</p><p>可是今天早上，有人插隊，<br>我還是在心裡罵了他三句。</p><p><b>如果佛在我心裡，<br>為什麼我還會發脾氣？</b></p></div>
+<div class="box teal" style="left:980px;top:240px;width:812px;height:410px"><h3>謎題二</h3><p>佛教最有名的主張，是「無我」：<br>找不到一個不變的「我」。</p><p>現在又說，人人都有一個不變的如來藏。</p><p><b>這不就是把「我」，<br>從後門請回來了嗎？</b></p></div>
+<div class="box ochre c" style="left:128px;top:690px;width:1664px;height:110px"><p class="lg">第一題，第 24、25 頁回答；第二題，第 27 到 30 頁回答。</p></div>
+<p class="src">插隊的情境為本簡報自擬。兩個問題在佛經裡都有人問過。</p>
+<aside>先請您帶著兩個問題。第一個，佛經說每個人心裡都有一尊佛。可是今天早上買早餐，有人插隊，我還是在心裡罵了他三句。如果佛在我心裡，為什麼我還會發脾氣？第二個問題比較尖銳。佛教最有名的主張是無我，找不到一個不變的我。現在又說，人人都有一個不變的如來藏，這不就是把我，從後門請回來了嗎？第二題，佛教內部吵了一千多年，到今天還在吵。我們一路走，一路回答。</aside>
+</section>
+<section data-n="3" id="wrong" lang="zh-Hant">
+<svg aria-label="三個誤會" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="240" width="528" height="150" rx="10" fill="#4F3F8C"/><text x="392.0" y="329.4" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誤會一</text><rect x="696" y="240" width="528" height="150" rx="10" fill="#A94A2C"/><text x="960.0" y="329.4" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誤會二</text><rect x="1264" y="240" width="528" height="150" rx="10" fill="#EBBB4A"/><text x="1528.0" y="329.4" text-anchor="middle" font-size="40" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">誤會三</text></svg>
+<p class="eye">開場</p>
+<h2>先把三個誤會放在門口</h2>
+<div class="box white" style="left:128px;top:430px;width:528px;height:330px"><h3>身體裡有一尊小佛像</h3><p>它不是器官，也不是東西。切開身體，找不到。</p><p><b class='acc'>第 22 頁</b></p></div>
+<div class="box white" style="left:696px;top:430px;width:528px;height:330px"><h3>就是靈魂</h3><p>靈魂是「我的」；<br>如來藏不分你我。</p><p><b class='acc'>第 29 頁</b></p></div>
+<div class="box white" style="left:1264px;top:430px;width:528px;height:330px"><h3>既然有了，就不用修</h3><p>家裡有井，不等於杯裡有水。</p><p><b class='acc'>第 25 頁</b></p></div>
+<p class="pin " style="left:128px;top:805px;width:1664px;text-align:center">這三個誤會很自然，因為佛經用了很多比喻。<b>比喻是手指，不是月亮。</b></p>
+<p class="src">「以手指月」是佛經裡常見的比喻。</p>
+<aside>出發以前，先把三個誤會放在門口。第一個誤會，身體裡真的有一尊小佛像。不是的，它不是器官，切開身體也找不到。第二個誤會，那就是靈魂嘛。也不是，靈魂是我的、你的，如來藏沒有你我之分。第三個誤會最危險，既然已經有了，那就不用修了。家裡院子有一口井，不等於杯子裡有水。這些誤會很自然，因為佛經用了很多比喻。比喻是用手指月亮，請看月亮，不要盯著手指。</aside>
+</section>
+<section data-n="4" id="map" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>今天的五段路</h2>
+<div class="box white" style="left:128px;top:240px;width:1064px;height:108px"><p><b class="lg">一　這個想法從哪裡來</b>　一池突然枯萎的蓮花</p></div>
+<div class="box teal" style="left:278px;top:368px;width:1064px;height:108px"><p><b class="lg">二　九個比喻</b>　蜂蜜、黃金、芒果，還有一位懷孕的窮女人</p></div>
+<div class="box teal" style="left:428px;top:496px;width:1064px;height:108px"><p><b class="lg">三　它到底是什麼</b>　天空、海浪，和一架被拆掉的琴</p></div>
+<div class="box rust" style="left:578px;top:624px;width:1064px;height:108px"><p><b class="lg">四　它是「我」嗎</b>　媽媽為什麼在胸前塗苦藥？</p></div>
+<div class="box white" style="left:728px;top:752px;width:1064px;height:108px"><p><b class="lg">五　後來的人，和今天的我們</b>　一位被趕走的和尚、一隻狗，以及明天早上</p></div>
+<p class="src">五段依內容安排，不是歷史的先後順序。</p>
+<aside>今天走五段路。第一段，看這個想法從哪裡來，開場是一池突然枯萎的蓮花。第二段是九個比喻，有蜂蜜、黃金、芒果，還有一位懷孕的窮女人。這九個比喻，是整套思想的心臟。第三段問，它到底是什麼？我們用天空、海浪，還有一架被拆掉的琴來說明。第四段最有挑戰，它是不是我？答案在一位媽媽的故事裡。最後看後來的人，怎麼把它帶進生活。中間有哪一頁聽不懂，沒有關係，想想那尊包在破布裡的金像就好。</aside>
+</section>
+<section data-n="5" id="word" lang="zh-Hant">
+<svg aria-label="如來加上藏" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="150" y="235" width="320" height="130" rx="10" fill="#4F3F8C"/><text x="310.0" y="321.6" text-anchor="middle" font-size="60" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">如來</text><rect x="570" y="235" width="320" height="130" rx="10" fill="#A94A2C"/><text x="730.0" y="321.6" text-anchor="middle" font-size="60" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">藏</text><text x="520" y="318" text-anchor="middle" font-size="50" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">＋</text></svg>
+<p class="eye">一　這個想法從哪裡來</p>
+<h2>把名字拆開：如來＋藏</h2>
+<div class="box white c" style="left:128px;top:390px;width:364px;height:190px"><p>佛的另一個稱呼：<br><b>從真實中來的人</b></p></div>
+<div class="box white c" style="left:548px;top:390px;width:364px;height:190px"><p>梵文 garbha：<br><b>胎</b>，或<b>裡面、內部</b></p></div>
+<div class="box teal" style="left:980px;top:235px;width:812px;height:345px"><h3>所以有兩種畫面</h3><p><b>藏在裡面</b>：像寶物藏在箱子裡。<br>已經完整，只等打開。</p><p><b>懷在胎裡</b>：像媽媽肚子裡的孩子。<br>還要長大，才會出生。</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:610px;width:1664px">
+<tr><th style="width:22%">常聽到的詞</th><th style="width:38%">意思</th><th style="width:40%">和如來藏的關係</th></tr>
+<tr><td>佛性</td><td>成佛的可能，或佛的本質</td><td>在漢傳佛教裡，常常互相通用</td></tr>
+<tr><td>真如</td><td>事物本來的樣子</td><td>從「真相」這一面來說</td></tr>
+<tr><td>自性清淨心</td><td>本來乾淨的心</td><td>從「心」這一面來說</td></tr>
+</table>
+<p class="src">「如來」的解釋有好幾種，這裡取較好懂的一種。各經論對這些詞的用法不完全相同。</p>
+<aside>先把名字拆開。如來，是佛的另一個稱呼，意思是從真實中來的人。藏這個字，梵文是 garbha，有兩個意思。一個是裡面、內部，一個是胎。所以，如來藏有兩種畫面。一種是寶物藏在箱子裡，已經完整，只等打開。另一種是孩子懷在媽媽肚子裡，還要長大才會出生。到底是哪一種？是本來就有，還是慢慢長成？請先記住這個問題，後面會一直碰到。您也常聽到佛性、真如、自性清淨心，它們說的是同一件事的不同側面。</aside>
+</section>
+<section data-n="6" id="mindold" lang="zh-Hant">
+<svg aria-label="心是主人，貪、氣、慌是客人" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="760" height="380" rx="16" fill="#F1EDFA"/><path d="M250 580 V400 L508 290 L766 400 V580 Z" fill="#FFFFFF" stroke="#4F3F8C" stroke-width="6"/><rect x="420" y="440" width="176" height="140" rx="10" fill="#4F3F8C"/><text x="508.0" y="523.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">主人</text><text x="508" y="400" text-anchor="middle" font-size="34" font-weight="700" fill="#4F3F8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">心</text><circle cx="180" cy="520" r="40" fill="#A94A2C" opacity="1"/><text x="180" y="532" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">貪</text><circle cx="836" cy="520" r="40" fill="#A94A2C" opacity="1"/><text x="836" y="532" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">氣</text><circle cx="836" cy="330" r="40" fill="#A94A2C" opacity="1"/><text x="836" y="342" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">慌</text></svg>
+<p class="eye">一　這個想法從哪裡來</p>
+<h2>種子很早就有：心，和它的客人</h2>
+<div class="box deepb" style="left:940px;top:235px;width:852px;height:175px"><p class="q">「心惱故眾生惱，心淨故眾生淨。」</p><p class="sm">《雜阿含經》</p></div>
+<div class="box white" style="left:940px;top:435px;width:852px;height:180px"><h3>另一部早期經典說</h3><p>心是明亮的；它被弄髒，是因為外來的<b>客人</b>。</p></div>
+<div class="box teal" style="left:128px;top:645px;width:1664px;height:235px"><h3>客人，和主人</h3><p>佛經把煩惱叫做「<b>客塵</b>」：像客人，也像灰塵。客人會來，也會走；灰塵會落下，也擦得掉。</p><p>生氣來了，我們說「我是一個愛生氣的人」。早期佛經會說：<b>您家裡，來了一位叫做「生氣」的客人。</b></p></div>
+<p class="src">「心明亮」見巴利《增支部》第一集，此處為大意。早期經典沒有使用「如來藏」這個理論。</p>
+<aside>如來藏這個詞，大約在佛陀過世六、七百年後才流行。但是它的種子很早就有。雜阿含經說，心惱故眾生惱，心淨故眾生淨。另一部早期的經典說，心是明亮的，弄髒它的，是外來的客人。這個比喻很妙。客人會來，也會走，主人一直住在這裡。生氣來了，我們常常說，我就是一個愛生氣的人，把客人當成了主人。佛經會說，不是，您家裡只是來了一位客人，名字叫做生氣。這個分別，就是如來藏思想的起點。</aside>
+</section>
+<section data-n="7" id="whocan" lang="zh-Hant">
+<svg aria-label="能成佛的人越來越多" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="360" height="120" rx="10" fill="#BDB1E0"/><text x="308.0" y="308.68" text-anchor="middle" font-size="38" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">早期佛教</text><text x="520" y="307" text-anchor="start" font-size="30" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">人人可以解脫；佛，一個時代只有一位</text><g transform="translate(1240 317) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><rect x="128" y="385" width="360" height="120" rx="10" fill="#EBBB4A"/><text x="308.0" y="458.68" text-anchor="middle" font-size="38" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">大乘佛教</text><text x="520" y="457" text-anchor="start" font-size="30" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">發大願的人，也可以走上成佛的路</text><g transform="translate(1240 467) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1302 467) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1364 467) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1426 467) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><rect x="128" y="535" width="360" height="120" rx="10" fill="#4F3F8C"/><text x="308.0" y="608.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">如來藏思想</text><text x="520" y="607" text-anchor="start" font-size="30" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">每一個眾生，都有成佛的可能</text><g transform="translate(1240 617) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1302 617) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1364 617) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1426 617) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1488 617) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1550 617) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1612 617) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1674 617) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><g transform="translate(1736 617) scale(0.3)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g></svg>
+<p class="eye">一　這個想法從哪裡來</p>
+<h2>誰可以成佛？門，越開越大</h2>
+<div class="box white" style="left:128px;top:700px;width:812px;height:185px"><h3>當時的人心裡有一個問題</h3><p>「佛那麼偉大，我這麼平凡。<br>成佛，<b>真的輪得到我嗎？</b>」</p></div>
+<div class="box rust" style="left:980px;top:700px;width:812px;height:185px"><h3>如來藏的回答</h3><p>不是「您也許可以」，而是<br><b>「您本來就有，只是不知道。」</b></p></div>
+<p class="src">這是簡化的說明；各時代、各部派的看法比圖中複雜。</p>
+<aside>為什麼會出現如來藏思想？先看一個問題，誰可以成佛？早期佛教說，人人可以解脫，但是佛，一個時代只有一位。大乘佛教把門打開，發大願的人，也可以走上成佛的路。可是聽的人心裡還是會想，佛那麼偉大，我這麼平凡，真的輪得到我嗎？如來藏思想回答得很大膽。它不是說，您也許可以。它說，您本來就有，只是不知道。一句話，把遠方的目標，搬到了自己家裡。</aside>
+</section>
+<section data-n="8" id="lotus" lang="zh-Hant">
+<svg aria-label="盛開的蓮花與枯萎的蓮花，佛像不變" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="lotus-A94A2C" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94A2C" stroke="none"/></marker></defs><rect x="324" y="470" width="12" height="120" fill="#4F8A5B"/><path d="M330 480 C180 440 190 340 220 300 C250 340 260 440 330 480 Z" fill="#F3CBD9"/><path d="M330 480 C400 440 410 340 440 300 C470 340 480 440 330 480 Z" fill="#F3CBD9"/><path d="M330 480 C234 440 244 340 274 300 C304 340 314 440 330 480 Z" fill="#E7A8C0"/><path d="M330 480 C346 440 356 340 386 300 C416 340 426 440 330 480 Z" fill="#E7A8C0"/><path d="M330 480 C290 440 300 340 330 300 C360 340 370 440 330 480 Z" fill="#F3CBD9"/><rect x="754" y="470" width="12" height="120" fill="#4F8A5B"/><path d="M760 480 C610 440 620 340 650 300 C680 340 690 440 760 480 Z" fill="#94887A"/><path d="M760 480 C830 440 840 340 870 300 C900 340 910 440 760 480 Z" fill="#94887A"/><path d="M760 480 C664 440 674 340 704 300 C734 340 744 440 760 480 Z" fill="#7B6F63"/><path d="M760 480 C776 440 786 340 816 300 C846 340 856 440 760 480 Z" fill="#7B6F63"/><path d="M760 480 C720 440 730 340 760 300 C790 340 800 440 760 480 Z" fill="#94887A"/><circle cx="760" cy="350" r="120" fill="#EBBB4A" opacity="0.35"/><g transform="translate(760 420) scale(1.05)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><path d="M480 400 L590 400" fill="none" stroke="#A94A2C" stroke-width="7" marker-end="url(#lotus-A94A2C)"/><text x="330" y="630" text-anchor="middle" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">盛開的蓮花</text><text x="760" y="630" text-anchor="middle" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">花枯了，佛還在發光</text></svg>
+<p class="eye">一　這個想法從哪裡來</p>
+<h2>一池枯萎的蓮花：如來藏的第一次登場</h2>
+<div class="box white" style="left:1010px;top:235px;width:782px;height:195px"><h3>佛請大家看一場奇景</h3><p>天空開滿巨大的蓮花，每一朵裡，都坐著一尊發光的佛。</p></div>
+<div class="box rust" style="left:1010px;top:455px;width:782px;height:195px"><h3>忽然，所有的花都枯了</h3><p>又黑又臭，很難看。大家嚇了一跳。<br>可是裡面的佛，<b>照樣發光</b>。</p></div>
+<div class="box deepb" style="left:128px;top:690px;width:1664px;height:195px"><p class="q">「一切眾生，雖在諸趣煩惱身中，有如來藏，常無染污，德相備足，如我無異。」</p><p class="sm">《大方等如來藏經》。最後四個字是佛說的：和我沒有不同。</p></div>
+<p class="src">《大方等如來藏經》，東晉佛陀跋陀羅譯。</p>
+<aside>有一部短短的經，叫做如來藏經，開頭非常戲劇化。佛請大家看一場奇景，天空開滿巨大的蓮花，每一朵裡面，都坐著一尊發光的佛。大家正在讚嘆，忽然，所有的花一起枯了，又黑又臭。大家嚇了一跳，這是怎麼回事？可是仔細看，裡面的佛照樣發光。佛說，我看眾生，就是這樣。外面是煩惱，裡面有如來藏，從來沒有弄髒過，和我沒有不同。最後這句最驚人，佛說，和我沒有不同。這是九個比喻的第一個。</aside>
+</section>
+<section data-n="9" id="books" lang="zh-Hant">
+<p class="eye">一　這個想法從哪裡來</p>
+<h2>如來藏的書架：六本書</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:215px;width:1664px">
+<tr><th style="width:23%">書名</th><th style="width:37%">特別的地方</th><th style="width:40%">留下的一句話（大意）</th></tr>
+<tr><td>《如來藏經》</td><td>很短，用九個比喻說完</td><td>眾生裡面，都有如來藏</td></tr>
+<tr><td>《大般涅槃經》</td><td>佛過世前的最後教導</td><td>一切眾生都有佛性</td></tr>
+<tr><td>《勝鬘經》</td><td>說法的是一位<b>王后</b></td><td>乾淨的心會被弄髒，很難理解</td></tr>
+<tr><td>《楞伽經》</td><td>把如來藏和「識」連在一起</td><td>如來藏不是外道說的「我」</td></tr>
+<tr><td>《寶性論》</td><td>印度人寫的系統整理</td><td>說明為什麼人人都有</td></tr>
+<tr><td>《大乘起信論》</td><td>影響東亞最深；作者有爭議</td><td>一顆心，兩扇門</td></tr>
+</table>
+<div class="box mist" style="left:128px;top:690px;width:1664px;height:195px"><h3>大約什麼時候？</h3><p>前面的經，大多在公元<b>二到五世紀</b>之間形成，比佛陀晚六、七百年以上。哪一部最早，學者還在討論：過去多說是《如來藏經》，近年有人認為是《大般涅槃經》的早期部分。</p></div>
+<p class="src">《寶性論》作者，漢傳與藏傳說法不同。最早的經典之爭，見 Radich（2015）。</p>
+<aside>認識一下書架上的六本書。如來藏經最短，用九個比喻說完。大般涅槃經最有影響力，留下一切眾生都有佛性這句話。勝鬘經很特別，說法的是一位王后，勝鬘夫人。楞伽經特別提醒，如來藏不是外道說的我。寶性論是印度人寫的系統整理。大乘起信論影響東亞最深，不過作者是誰，學者爭論了一百年。這些書大多在公元二到五世紀之間形成。哪一部最早？過去說是如來藏經，近年有學者主張是涅槃經的早期部分，還沒有定論。</aside>
+</section>
+<section data-n="10" id="nine" lang="zh-Hant">
+<svg aria-label="九個比喻總表" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="225" width="528" height="154" rx="10" fill="#FFFFFF" stroke="#BFB9CF" stroke-width="3"/><text x="392.0" y="309.2" text-anchor="middle" font-size="20" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="180" cy="302" r="32" fill="#4F3F8C" opacity="1"/><text x="180" y="314" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><text x="232" y="287" text-anchor="start" font-size="30" font-weight="500" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">枯萎的蓮花</text><text x="232" y="341" text-anchor="start" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裡面有佛</text><rect x="696" y="225" width="528" height="154" rx="10" fill="#FFFFFF" stroke="#BFB9CF" stroke-width="3"/><text x="960.0" y="309.2" text-anchor="middle" font-size="20" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="748" cy="302" r="32" fill="#4F3F8C" opacity="1"/><text x="748" y="314" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><text x="800" y="287" text-anchor="start" font-size="30" font-weight="500" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">成群的蜜蜂</text><text x="800" y="341" text-anchor="start" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裡面有蜂蜜</text><rect x="1264" y="225" width="528" height="154" rx="10" fill="#FFFFFF" stroke="#BFB9CF" stroke-width="3"/><text x="1528.0" y="309.2" text-anchor="middle" font-size="20" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="1316" cy="302" r="32" fill="#4F3F8C" opacity="1"/><text x="1316" y="314" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><text x="1368" y="287" text-anchor="start" font-size="30" font-weight="500" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">粗硬的稻殼</text><text x="1368" y="341" text-anchor="start" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裡面有白米</text><rect x="128" y="403" width="528" height="154" rx="10" fill="#FFFFFF" stroke="#BFB9CF" stroke-width="3"/><text x="392.0" y="487.2" text-anchor="middle" font-size="20" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="180" cy="480" r="32" fill="#4F3F8C" opacity="1"/><text x="180" y="492" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><text x="232" y="465" text-anchor="start" font-size="30" font-weight="500" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">骯髒的地方</text><text x="232" y="519" text-anchor="start" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裡面有真金</text><rect x="696" y="403" width="528" height="154" rx="10" fill="#FFFFFF" stroke="#BFB9CF" stroke-width="3"/><text x="960.0" y="487.2" text-anchor="middle" font-size="20" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="748" cy="480" r="32" fill="#4F3F8C" opacity="1"/><text x="748" y="492" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><text x="800" y="465" text-anchor="start" font-size="30" font-weight="500" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">窮人家的地下</text><text x="800" y="519" text-anchor="start" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裡面有寶藏</text><rect x="1264" y="403" width="528" height="154" rx="10" fill="#FFFFFF" stroke="#BFB9CF" stroke-width="3"/><text x="1528.0" y="487.2" text-anchor="middle" font-size="20" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="1316" cy="480" r="32" fill="#4F3F8C" opacity="1"/><text x="1316" y="492" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">6</text><text x="1368" y="465" text-anchor="start" font-size="30" font-weight="500" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">芒果的核</text><text x="1368" y="519" text-anchor="start" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裡面有樹苗</text><rect x="128" y="581" width="528" height="154" rx="10" fill="#FFFFFF" stroke="#BFB9CF" stroke-width="3"/><text x="392.0" y="665.2" text-anchor="middle" font-size="20" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="180" cy="658" r="32" fill="#4F3F8C" opacity="1"/><text x="180" y="670" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7</text><text x="232" y="643" text-anchor="start" font-size="30" font-weight="500" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">破爛的布</text><text x="232" y="697" text-anchor="start" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裡面有金像</text><rect x="696" y="581" width="528" height="154" rx="10" fill="#FFFFFF" stroke="#BFB9CF" stroke-width="3"/><text x="960.0" y="665.2" text-anchor="middle" font-size="20" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="748" cy="658" r="32" fill="#4F3F8C" opacity="1"/><text x="748" y="670" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8</text><text x="800" y="643" text-anchor="start" font-size="30" font-weight="500" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">窮苦的女人</text><text x="800" y="697" text-anchor="start" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裡面有未來的國王</text><rect x="1264" y="581" width="528" height="154" rx="10" fill="#FFFFFF" stroke="#BFB9CF" stroke-width="3"/><text x="1528.0" y="665.2" text-anchor="middle" font-size="20" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif"></text><circle cx="1316" cy="658" r="32" fill="#4F3F8C" opacity="1"/><text x="1316" y="670" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">9</text><text x="1368" y="643" text-anchor="start" font-size="30" font-weight="500" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">焦黑的泥模</text><text x="1368" y="697" text-anchor="start" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">裡面有金像</text></svg>
+<p class="eye">二　九個比喻</p>
+<h2>九個比喻，一張表看完</h2>
+<div class="box teal c" style="left:128px;top:775px;width:1664px;height:110px"><p class="lg">共同的公式：<b>外面不好看，裡面很珍貴，自己不知道，有人看見了。</b></p></div>
+<p class="src">次序依《大方等如來藏經》。經文說的是菴羅果，就是芒果。</p>
+<aside>如來藏經沒有講什麼大道理，它講了九個比喻。枯萎的蓮花裡有佛，成群的蜜蜂裡有蜂蜜，粗硬的稻殼裡有白米，骯髒的地方有真金，窮人家的地下有寶藏，芒果的核裡有樹苗，破布裡有金像，窮苦的女人懷著未來的國王，焦黑的泥模裡有金像。九個故事，同一個公式。外面不好看，裡面很珍貴，自己不知道，有人看見了。聽起來有點重複？其實每一個，都多說了一點新的東西。我們挑重點來看。</aside>
+</section>
+<section data-n="11" id="honey" lang="zh-Hant">
+<svg aria-label="蜂窩與五隻蜜蜂" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M330 235 C500 260 520 560 330 600 C140 560 160 260 330 235 Z" fill="#C98A2E"/><path d="M230 310 Q330 336 430 310" stroke="#EBBB4A" stroke-width="9" fill="none"/><path d="M198 370 Q330 396 462 370" stroke="#EBBB4A" stroke-width="9" fill="none"/><path d="M192 430 Q330 456 468 430" stroke="#EBBB4A" stroke-width="9" fill="none"/><path d="M210 490 Q330 516 450 490" stroke="#EBBB4A" stroke-width="9" fill="none"/><path d="M250 545 Q330 571 410 545" stroke="#EBBB4A" stroke-width="9" fill="none"/><g transform="translate(180 280) rotate(20) scale(1.5)"><ellipse cx="-4" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="10" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="0" cy="0" rx="24" ry="14" fill="#EBBB4A" stroke="#272238" stroke-width="2"/><path d="M-6 -13 V13 M6 -13 V13" stroke="#272238" stroke-width="5"/></g><g transform="translate(560 300) rotate(-15) scale(1.6)"><ellipse cx="-4" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="10" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="0" cy="0" rx="24" ry="14" fill="#EBBB4A" stroke="#272238" stroke-width="2"/><path d="M-6 -13 V13 M6 -13 V13" stroke="#272238" stroke-width="5"/></g><g transform="translate(600 450) rotate(30) scale(1.3)"><ellipse cx="-4" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="10" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="0" cy="0" rx="24" ry="14" fill="#EBBB4A" stroke="#272238" stroke-width="2"/><path d="M-6 -13 V13 M6 -13 V13" stroke="#272238" stroke-width="5"/></g><g transform="translate(172 480) rotate(-20) scale(1.4)"><ellipse cx="-4" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="10" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="0" cy="0" rx="24" ry="14" fill="#EBBB4A" stroke="#272238" stroke-width="2"/><path d="M-6 -13 V13 M6 -13 V13" stroke="#272238" stroke-width="5"/></g><g transform="translate(540 580) rotate(10) scale(1.5)"><ellipse cx="-4" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="10" cy="-16" rx="10" ry="15" fill="#DDD6F0"/><ellipse cx="0" cy="0" rx="24" ry="14" fill="#EBBB4A" stroke="#272238" stroke-width="2"/><path d="M-6 -13 V13 M6 -13 V13" stroke="#272238" stroke-width="5"/></g></svg>
+<p class="eye">二　九個比喻</p>
+<h2>蜂蜜與白米：不要拿棍子打蜜蜂</h2>
+<div class="box deepb" style="left:700px;top:235px;width:1092px;height:130px"><p class="q">「眾生如來藏，猶如巖樹蜜。」</p><p class="sm">《大方等如來藏經》</p></div>
+<div class="box white" style="left:700px;top:390px;width:526px;height:235px"><h3>笨的方法</h3><p>看到蜜蜂，拿棍子打。<br>結果蜂蜜沒拿到，<b>滿頭是包</b>。</p></div>
+<div class="box teal" style="left:1266px;top:390px;width:526px;height:235px"><h3>聰明的方法</h3><p>先慢慢請蜜蜂離開，<br>再取蜂蜜，<b>分給遠近的人</b>。</p></div>
+<div class="box rust" style="left:128px;top:660px;width:812px;height:225px"><h3>這個比喻多說了什麼？</h3><p>對付煩惱，<b>不要硬碰硬</b>。<br>越罵自己「怎麼又生氣了」，蜜蜂越多。</p></div>
+<div class="box white" style="left:980px;top:660px;width:812px;height:225px"><h3>稻殼的比喻</h3><p>稻穀有殼的時候，有人以為是廢物。<br>脫了殼，就是國王吃的白米。<br><b>粗糙，也可以是一層保護。</b></p></div>
+<p class="src">「笨的方法」與「保護」是本簡報的引申；經文說的是先除去蜜蜂，再取蜜。</p>
+<aside>第二個比喻是蜂蜜。樹上有一窩蜜，好多蜜蜂圍著。笨的方法，是拿棍子去打，結果蜂蜜沒拿到，滿頭是包。聰明的方法，先慢慢請蜜蜂離開，再取蜂蜜，還分給遠近的人。這個比喻多說了一件事，對付煩惱，不要硬碰硬。我們常常生氣，然後罵自己，怎麼又生氣了，結果更生氣。第三個比喻是稻穀。有殼的時候，有人以為是廢物，脫了殼，就是國王吃的白米。粗糙的外殼，也保護過裡面的米。</aside>
+</section>
+<section data-n="12" id="gold" lang="zh-Hant">
+<svg aria-label="金塊埋在土裡一千年" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="gold-272238" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#272238" stroke="none"/></marker></defs><path d="M128 420 H880 V640 H128 Z" fill="#6B5A4A"/><path d="M128 420 Q220 390 320 418 T520 414 T720 420 T880 414 V450 H128 Z" fill="#8A7560"/><path d="M330 560 l20 -44 h84 l20 44 Z" fill="#EBBB4A"/><path d="M470 560 l20 -44 h84 l20 44 Z" fill="#EBBB4A"/><path d="M400 510 l20 -44 h84 l20 44 Z" fill="#F4CF73"/><text x="190" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 1 年</text><path d="M190 320 V385" fill="none" stroke="#272238" stroke-width="5" marker-end="url(#gold-272238)"/><text x="504" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 100 年</text><path d="M504 320 V385" fill="none" stroke="#272238" stroke-width="5" marker-end="url(#gold-272238)"/><text x="818" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第 1000 年</text><path d="M818 320 V385" fill="none" stroke="#272238" stroke-width="5" marker-end="url(#gold-272238)"/><text x="504" y="250" text-anchor="middle" font-size="34" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">金子變了嗎？</text></svg>
+<p class="eye">二　九個比喻</p>
+<h2>真金：埋了一千年，還是金子</h2>
+<div class="box deepb" style="left:940px;top:235px;width:852px;height:180px"><p class="q">「真金不壞，而莫能知。」</p><p class="sm">《大方等如來藏經》</p></div>
+<div class="box white" style="left:940px;top:440px;width:852px;height:200px"><h3>掉進髒東西裡的金子</h3><p>埋了一百年，沒有生鏽，也沒有變少。<br>髒的是<b>外面</b>，金子一直是金子。</p></div>
+<div class="box teal" style="left:128px;top:670px;width:812px;height:215px"><h3>這個比喻多說了什麼？</h3><p><b>不會壞</b>。做錯事會有後果，會讓金子埋得更深；但是不會把金子變成泥土。</p></div>
+<div class="box rust" style="left:980px;top:670px;width:812px;height:215px"><h3>「我這個人，沒救了」</h3><p>這句話，把泥土看成了金子的一部分。<br>可以說「我<b>做</b>壞了」，不必說「我<b>是</b>壞的」。</p></div>
+<p class="src">「一千年」為本簡報的誇飾，經文說「經歷年載」。</p>
+<aside>第四個比喻，黃金掉進很髒的地方，埋了很多年。請問，金子變了嗎？沒有生鏽，也沒有變少。髒的是外面，金子一直是金子。這個比喻多說了一件事，不會壞。這不是說做錯事沒關係，做錯事會有後果，會讓金子埋得更深。可是它不會把金子變成泥土。我們有時候犯了大錯，會說，我這個人沒救了。這句話把泥土看成了金子的一部分。您可以說，我做壞了一件事，但是不必說，我是壞的。</aside>
+</section>
+<section data-n="13" id="poor" lang="zh-Hant">
+<svg aria-label="窮人住在埋著寶藏的房子裡" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M200 430 L470 270 L740 430 Z" fill="#8B8199"/><rect x="250" y="430" width="440" height="130" fill="#F1EDFA" stroke="#BFB9CF" stroke-width="4"/><g transform="translate(470 545) scale(0.62)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#272238"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#8B8199"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><rect x="128" y="560" width="700" height="150" fill="#6B5A4A"/><rect x="370" y="600" width="200" height="86" rx="8" fill="#EBBB4A"/><path d="M370 630 H570" stroke="#8A6B2B" stroke-width="6"/><circle cx="470" cy="634" r="12" fill="#8A6B2B" opacity="1"/><text x="610" y="520" text-anchor="middle" font-size="26" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">他不知道</text><text x="250" y="650" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">它不會說話</text></svg>
+<p class="eye">二　九個比喻</p>
+<h2>窮人家的寶藏：寶藏不會說話</h2>
+<div class="box deepb" style="left:890px;top:235px;width:902px;height:170px"><p class="q">「有寶而不知，故常致貧苦。」</p><p class="sm">《大方等如來藏經》</p></div>
+<div class="box white" style="left:890px;top:430px;width:902px;height:280px"><h3>經文裡有一個可愛的細節</h3><p>寶藏<b>不會說話</b>。它沒辦法大喊：「我在這裡！」</p><p>主人不知道，寶藏又不能說。<br>所以他一輩子住在寶藏上面，<b>一輩子當窮人</b>。</p></div>
+<div class="box teal" style="left:128px;top:740px;width:812px;height:145px"><h3>這個比喻多說了什麼？</h3><p>要有人<b>告訴我們</b>。佛的工作，就是告訴。</p></div>
+<div class="box ochre" style="left:980px;top:740px;width:812px;height:145px"><h3>想一想</h3><p>從小到大，誰對您說過「你裡面有寶」？</p></div>
+<p class="src">經文：「寶不能言：我在於此。」</p>
+<aside>第五個比喻最動人。有一個窮人，家裡地下埋著寶藏，他自己不知道。經文裡有一個可愛的細節，它說，寶藏不會說話，沒辦法大喊，我在這裡。主人不知道，寶藏又不能說，所以他一輩子住在寶藏上面，一輩子當窮人。這個比喻多說了什麼？要有人告訴我們。佛的工作不是送我們寶藏，而是告訴我們，地下有寶。請您想一想，從小到大，有沒有誰對您說過，你裡面有寶？也許是一位老師，也許是外婆。</aside>
+</section>
+<section data-n="14" id="seed" lang="zh-Hant">
+<svg aria-label="芒果核長成大樹" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="seed-A94A2C" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94A2C" stroke="none"/></marker></defs><path d="M128 560 H1090" stroke="#8A6B4F" stroke-width="10"/><ellipse cx="230" cy="530" rx="52" ry="34" fill="#C98A2E" transform="rotate(-18 230 530)"/><path d="M470 560 V500 M470 520 q-30 -10 -34 -40 q34 4 34 36 M470 510 q26 -8 32 -36 q-32 2 -32 32" stroke="#4F8A5B" stroke-width="7" fill="#7DB387"/><g transform="translate(700 558) scale(0.8)"><path d="M-12 0 L-8 -120 H8 L12 0 Z" fill="#8A6B4F"/><circle cx="-46" cy="-140" r="52" fill="#4F8A5B"/><circle cx="46" cy="-140" r="52" fill="#4F8A5B"/><circle cx="0" cy="-184" r="60" fill="#4F8A5B"/></g><g transform="translate(960 558) scale(1.32)"><path d="M-12 0 L-8 -120 H8 L12 0 Z" fill="#8A6B4F"/><circle cx="-46" cy="-140" r="52" fill="#4F8A5B"/><circle cx="46" cy="-140" r="52" fill="#4F8A5B"/><circle cx="0" cy="-184" r="60" fill="#4F8A5B"/></g><text x="230" y="615" text-anchor="middle" font-size="27" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一顆芒果核</text><text x="470" y="615" text-anchor="middle" font-size="27" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">發芽</text><text x="700" y="615" text-anchor="middle" font-size="27" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">小樹</text><text x="960" y="615" text-anchor="middle" font-size="27" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">大樹王</text><path d="M305 470 H395" fill="none" stroke="#A94A2C" stroke-width="6" marker-end="url(#seed-A94A2C)"/><path d="M512 470 H602" fill="none" stroke="#A94A2C" stroke-width="6" marker-end="url(#seed-A94A2C)"/></svg>
+<p class="eye">二　九個比喻</p>
+<h2>芒果核：不只是「有」，還會「長」</h2>
+<div class="box white" style="left:1140px;top:235px;width:652px;height:385px"><h3>要什麼條件？</h3><p>土、水、陽光、時間。</p><p>少了這些，核永遠只是核。<br>可是如果種下去的是<b>一顆石頭</b>，<br>再多的水也沒有用。</p></div>
+<div class="box deepb" style="left:128px;top:660px;width:812px;height:225px"><p class="q">「譬如菴羅果，內實不毀壞，<br>種之於大地，必成大樹王。」</p><p class="sm">《大方等如來藏經》</p></div>
+<div class="box teal" style="left:980px;top:660px;width:812px;height:225px"><h3>這個比喻多說了什麼？</h3><p>金子不會長大，種子會。<br>所以「有」佛性，也可以是<b>有一種成長的力量</b>，不只是一件現成的東西。</p></div>
+<p class="src">「石頭」的對照是本簡報所加。</p>
+<aside>第六個比喻很不一樣，是一顆芒果核。種到土裡，發芽，變成小樹，最後成為大樹王。前面的金子、寶藏，都是現成的東西，找出來就好。可是種子會長大。它需要土、水、陽光和時間。少了這些，核永遠只是核。不過，如果種下去的是一顆石頭，再多的水也沒有用。所以有佛性，也可以是有一種成長的力量，不只是一件現成的東西。還記得名字裡的兩種畫面嗎？藏在裡面，和懷在胎裡，在這裡分得最清楚。</aside>
+</section>
+<section data-n="15" id="rag" lang="zh-Hant">
+<svg aria-label="路人看見破布，有眼光的人看見金像" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="420" height="330" rx="14" fill="#F1EDFA"/><rect x="578" y="235" width="420" height="330" rx="14" fill="#F1EDFA"/><g transform="translate(338 440) scale(1.25)"><path d="M0 -96 C-60 -92 -78 -40 -96 0 C-110 30 -114 52 -112 74 L-100 64 L-88 78 L-74 66 L-58 80 L-40 68 L-22 82 L-4 68 L14 81 L32 67 L50 80 L68 66 L84 78 L98 64 L112 74 C114 50 108 26 94 0 C78 -40 60 -92 0 -96 Z" fill="#8B8199"/><path d="M-10 -92 C-46 -50 -60 10 -62 70 M8 -92 C20 -40 22 20 18 74 M22 -90 C58 -50 74 0 80 64" stroke="#6F6680" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="translate(-58 -26) rotate(-10)"><rect width="40" height="36" rx="3" fill="#A9683F"/><rect x="4" y="4" width="32" height="28" fill="none" stroke="#FAF8FD" stroke-width="2.5" stroke-dasharray="6 5"/></g><g transform="translate(34 -6) rotate(9)"><rect width="44" height="38" rx="3" fill="#B9A06A"/><rect x="4" y="4" width="36" height="30" fill="none" stroke="#FAF8FD" stroke-width="2.5" stroke-dasharray="6 5"/></g><g transform="translate(-24 26) rotate(5)"><rect width="36" height="32" rx="3" fill="#6F6680"/><rect x="4" y="4" width="28" height="24" fill="none" stroke="#FAF8FD" stroke-width="2.5" stroke-dasharray="6 5"/></g><path d="M-4 -34 q14 -10 24 4 q4 16 -12 20 q-16 -4 -12 -24 Z" fill="#EBBB4A"/><path d="M0 -98 C-40 -132 -74 -118 -66 -96 C-52 -84 -20 -88 0 -98 C40 -132 74 -118 66 -96 C52 -84 20 -88 0 -98 Z" fill="#A79DB6"/><ellipse cx="0" cy="-98" rx="16" ry="14" fill="#6F6680"/></g><g transform="translate(788 440) scale(1.2)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><text x="338" y="610" text-anchor="middle" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">路人看見的</text><text x="788" y="610" text-anchor="middle" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有眼光的人看見的</text></svg>
+<p class="eye">二　九個比喻</p>
+<h2>破布與金像：布，當年是用來保護的</h2>
+<div class="box deepb" style="left:1040px;top:235px;width:752px;height:175px"><p class="q">「去穢現真像，一切大歡喜。」</p><p class="sm">《大方等如來藏經》</p></div>
+<div class="box white" style="left:1040px;top:435px;width:752px;height:195px"><h3>那塊破布，是誰包上去的？</h3><p>是主人<b>自己</b>。他怕金像被搶走，<br>才故意弄得又髒又破。</p></div>
+<div class="box rust" style="left:128px;top:665px;width:1664px;height:220px"><h3>這個比喻，也可以這樣讀</h3><p>小時候受過傷，所以學會兇；被笑過，所以學會不在乎。這些破布，當年是<b>為了保護裡面的東西</b>。</p><p>後來路走遠了，我們忘記裡面是什麼，只記得那塊布。<b>不必恨那塊布，只要知道，現在可以打開了。</b></p></div>
+<p class="src">布是主人為了防搶而包的，見經文「懼遭劫奪，裹以弊物」。心理的解讀為本簡報引申。</p>
+<aside>第七個比喻，就是開場的那個故事。請注意一個細節，那塊破布是誰包上去的？是主人自己。他怕金像被搶走，才故意弄得又髒又破。所以這個比喻也可以這樣讀。有的人小時候受過傷，所以學會兇。有的人被笑過，所以學會什麼都不在乎。這些破布，當年是為了保護裡面的東西。後來路走遠了，我們忘記裡面是什麼，只記得那塊布。不必恨那塊布。只要知道，現在可以慢慢打開了。心理的部分是引申，不過布是主人自己包的，經文的確是這樣寫。</aside>
+</section>
+<section data-n="16" id="mother" lang="zh-Hant">
+<svg aria-label="窮女人懷著未來的國王" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="560" height="400" rx="16" fill="#F1EDFA"/><g transform="translate(408 498) scale(1.4)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#272238"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#8B8199"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><circle cx="408" cy="560" r="58" fill="#EBBB4A" opacity="0.45"/><path transform="translate(0 -25)" d="M376 600 l-8 -42 l22 18 l18 -30 l18 30 l22 -18 l-8 42 Z" fill="#EBBB4A" stroke="#8A6B2B" stroke-width="3"/></svg>
+<p class="eye">二　九個比喻</p>
+<h2>懷著國王的窮女人：不要看不起自己</h2>
+<div class="box deepb" style="left:730px;top:235px;width:1062px;height:180px"><p class="q">「慎勿自輕鄙，汝身如來藏。」</p><p class="sm">《大方等如來藏經》。輕鄙：看不起。</p></div>
+<div class="box white" style="left:730px;top:440px;width:1062px;height:195px"><h3>她肚子裡，是未來的國王</h3><p>她很窮，也不好看，大家都嫌她。日子久了，<b>她自己也這樣想</b>。<br>她不知道，自己正懷著一位偉大的國王。</p></div>
+<div class="box teal" style="left:128px;top:665px;width:812px;height:220px"><h3>這個比喻多說了什麼？</h3><p>最深的一層布，是<b>「看不起自己」</b>。<br>別人說了幾年，後來就換自己說了。</p></div>
+<div class="box ochre" style="left:980px;top:665px;width:812px;height:220px"><h3>佛直接說話了</h3><p>前面都在說故事，到這裡，佛轉過頭來，直接對聽的人說：<b>千萬不要看不起自己。</b></p></div>
+<p class="src">經文的國王，是印度傳說中統治天下的「轉輪王」。</p>
+<aside>第八個比喻，有一位很窮的女人，大家都嫌她。日子久了，她自己也覺得，我就是一個沒有用的人。她不知道，她肚子裡懷著的，是一位未來的偉大國王。這個比喻點出了最深的一層布，叫做看不起自己。別人說了幾年，後來就換自己說了，說得比別人還兇。前面都在講故事，到這裡，佛忽然轉過頭來，直接對聽的人說，千萬不要看不起自己。如果九個比喻只能帶走一句話，就帶走這一句。</aside>
+</section>
+<section data-n="17" id="mould" lang="zh-Hant">
+<svg aria-label="泥模敲開以後是金像" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="430" height="370" rx="14" fill="#F1EDFA"/><rect x="590" y="235" width="430" height="370" rx="14" fill="#F1EDFA"/><path d="M343 262 C470 262 480 420 496 575 H190 C206 420 216 262 343 262 Z" fill="#4A4038"/><path d="M343 262 C470 262 480 420 496 575 H190 C206 420 216 262 343 262 Z" transform="translate(462 0)" fill="#4A4038"/><path d="M805 290 L850 340 L910 420 L880 540 L720 552 L700 430 L760 350 Z" fill="#F1EDFA"/><g transform="translate(805 495) scale(0.98)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><text x="343" y="645" text-anchor="middle" font-size="27" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">剛倒出來：焦黑的泥模</text><text x="805" y="645" text-anchor="middle" font-size="27" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">敲開：金色的佛像</text></svg>
+<p class="eye">二　九個比喻</p>
+<h2>焦黑的泥模，和一件真事</h2>
+<div class="box deepb" style="left:1060px;top:235px;width:732px;height:195px"><p class="q">「愚者自外觀，但見焦黑土。」</p><p class="sm">《大方等如來藏經》</p></div>
+<div class="box white" style="left:1060px;top:455px;width:732px;height:205px"><h3>工匠為什麼不擔心？</h3><p>別人看見一團黑土，<br>他知道裡面是什麼，因為<b>他親手鑄過</b>。</p></div>
+<div class="box rust" style="left:128px;top:690px;width:1664px;height:195px"><h3>一件真事：曼谷的金佛</h3><p>泰國有一尊很大的灰泥佛像，長久以來沒有人特別注意。1955 年搬動時，外層的灰泥破了，<b>裡面竟是黃金</b>。據說是古人為了躲避戰亂，才塗上灰泥。這尊佛像，今天還在曼谷的金佛寺。</p></div>
+<p class="src">金佛寺（Wat Traimit）。塗灰泥的原因與年代為通行的說法，細節各書不同。</p>
+<aside>第九個比喻，工匠用泥模鑄造金像。剛倒出來的時候，外面是一團焦黑的泥。別人看了很失望，工匠一點也不擔心，他知道裡面是什麼，因為他親手鑄過。佛就像那位工匠，他自己走過這條路。這裡還有一件真事。泰國有一尊很大的灰泥佛像，長久以來沒有人特別注意。一九五五年搬動的時候，外層的灰泥破了，裡面竟然是黃金。據說是古人為了躲避戰亂，才塗上灰泥。您到曼谷，現在還看得到。</aside>
+</section>
+<section data-n="18" id="groups" lang="zh-Hant">
+<svg aria-label="九個比喻的三種味道" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="528" height="110" rx="10" fill="#4F3F8C"/><text x="392.0" y="304.4" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">找出來就好</text><rect x="696" y="235" width="528" height="110" rx="10" fill="#A94A2C"/><text x="960.0" y="304.4" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">要先清理</text><rect x="1264" y="235" width="528" height="110" rx="10" fill="#EBBB4A"/><text x="1528.0" y="304.4" text-anchor="middle" font-size="40" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">要慢慢長大</text></svg>
+<p class="eye">二　九個比喻</p>
+<h2>九個比喻，其實有三種味道</h2>
+<div class="box white c" style="left:128px;top:365px;width:528px;height:240px"><p><b>蓮花　寶藏　金像　泥模</b></p><p>東西已經完整，只要打開</p><p><b class='acc'>像拆禮物</b></p></div>
+<div class="box white c" style="left:696px;top:365px;width:528px;height:240px"><p><b>蜂蜜　白米　真金</b></p><p>外面的東西，要用對方法去掉</p><p><b class='acc'>像洗碗</b></p></div>
+<div class="box white c" style="left:1264px;top:365px;width:528px;height:240px"><p><b>芒果核　懷孕的女人</b></p><p>需要時間和照顧</p><p><b class='acc'>像種樹、養孩子</b></p></div>
+<div class="box white" style="left:128px;top:640px;width:812px;height:245px"><h3>一個一直沒有停過的爭論</h3><p>如來藏是<b>本來就完整</b>，還是<b>要慢慢長成</b>？</p><p>九個比喻裡，兩種都有。後來的學派各選一邊，吵了很久。</p></div>
+<div class="box teal" style="left:980px;top:640px;width:812px;height:245px"><h3>也許不必選</h3><p>走在路上的時候，像在種樹；到了以後回頭看，像在拆禮物。</p><p><b>從這邊看是成長，從那邊看是發現。</b></p></div>
+<p class="src">三種分類是本簡報所做；《寶性論》另有自己的分法，見第 23 頁。</p>
+<aside>把九個比喻放在一起看，會發現三種味道。第一種，東西已經完整，找出來就好，像拆禮物。第二種，外面的東西要用對方法去掉，像洗碗。第三種，要慢慢長大，像種樹、養孩子。於是出現一個爭論，如來藏是本來就完整，還是要慢慢長成？後來的學派各選一邊，吵了很久。也許不必選。走在路上的時候，每天都像在種樹，要澆水，要等。到了以後回頭看，又像在拆禮物，原來一直都在。</aside>
+</section>
+<section data-n="19" id="sky" lang="zh-Hant">
+<svg aria-label="藍天、太陽與烏雲" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="780" height="400" rx="16" fill="#5B8FC7"/><circle cx="720" cy="340" r="58" fill="#EBBB4A" opacity="1"/><g transform="translate(330 360) scale(1.25)" fill="#8E8A99"><circle cx="-60" cy="0" r="42"/><circle cx="-8" cy="-26" r="56"/><circle cx="54" cy="-4" r="44"/><rect x="-100" y="0" width="198" height="42" rx="21"/></g><g transform="translate(560 470) scale(1.4)" fill="#B8B4C2"><circle cx="-60" cy="0" r="42"/><circle cx="-8" cy="-26" r="56"/><circle cx="54" cy="-4" r="44"/><rect x="-100" y="0" width="198" height="42" rx="21"/></g><g transform="translate(300 530) scale(1)" fill="#D6D3DD"><circle cx="-60" cy="0" r="42"/><circle cx="-8" cy="-26" r="56"/><circle cx="54" cy="-4" r="44"/><rect x="-100" y="0" width="198" height="42" rx="21"/></g><text x="790" y="600" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">天空</text></svg>
+<p class="eye">三　它到底是什麼</p>
+<h2>天空與烏雲：煩惱是真的，但不是您</h2>
+<div class="box deepb" style="left:950px;top:235px;width:842px;height:180px"><p class="q">「火不燒虛空，若燒無是處。」</p><p class="sm">《寶性論》。虛空：天空、空間。</p></div>
+<div class="box white" style="left:950px;top:440px;width:842px;height:195px"><h3>天空有沒有被烏雲弄髒？</h3><p>烏雲很黑，雷聲很大。<br>可是雲散了以後，<b>不需要有人去洗天空</b>。</p></div>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:650px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:38%">烏雲（煩惱）</th><th style="width:42%">天空（如來藏）</th></tr>
+<tr><td>會變嗎？</td><td>來了又走</td><td>一直在</td></tr>
+<tr><td>有條件嗎？</td><td>水氣、風、溫度</td><td>不靠這些</td></tr>
+<tr><td>看得見嗎？</td><td>很容易看見</td><td>因為太大，常常忘記它在</td></tr>
+</table>
+<p class="src">《究竟一乘寶性論》，後魏勒那摩提譯。烏雲遮日月的比喻，也見於此論。</p>
+<aside>第三段，如來藏到底是什麼？先用天空來想。烏雲很黑，雷聲很大，下雨的時候，好像整個天空都壞了。可是雲散了以後，不需要有人爬上去洗天空，它從來沒有被弄髒過。寶性論說，火燒不到天空。煩惱像烏雲，是真的，會打雷，會下雨，會害人淋濕。可是它來了，也會走。天空一直在，只是因為太大了，我們常常忘記它在。下次心情很差的時候，可以對自己說，今天天氣不好。不要說，天空壞了。</aside>
+</section>
+<section data-n="20" id="wave" lang="zh-Hant">
+<svg aria-label="海水、浪與風" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="wave-272238" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#272238" stroke="none"/></marker></defs><rect x="128" y="235" width="780" height="400" rx="16" fill="#F1EDFA"/><path d="M128 430 q65 -150 130 0 t130 0 q65 -150 130 0 t130 0 q65 -150 130 0 t130 0 V635 H128 Z" fill="#7FA8D6"/><path d="M128 490 q65 -110 130 0 t130 0 q65 -110 130 0 t130 0 q65 -110 130 0 t130 0 V635 H128 Z" fill="#4F7FB8"/><path d="M128 550 q65 -60 130 0 t130 0 q65 -60 130 0 t130 0 q65 -60 130 0 t130 0 V635 H128 Z" fill="#35608F"/><path d="M180 290 H420" fill="none" stroke="#272238" stroke-width="6" marker-end="url(#wave-272238)"/><path d="M250 325 H520" fill="none" stroke="#272238" stroke-width="6" marker-end="url(#wave-272238)"/><text x="620" y="305" text-anchor="middle" font-size="30" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">風：不明白</text><text x="518" y="610" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">水：心</text></svg>
+<p class="eye">三　它到底是什麼</p>
+<h2>海水與浪：生氣的，也是這一顆心</h2>
+<div class="box deepb" style="left:950px;top:235px;width:842px;height:190px"><p class="q">「若風止滅，動相則滅，<br>濕性不壞故。」</p><p class="sm">《大乘起信論》</p></div>
+<div class="box white" style="left:950px;top:450px;width:842px;height:185px"><h3>浪，是另外一種東西嗎？</h3><p>不是。浪就是水，只是<b>被風吹動</b>了。<br>所以不必把浪趕走，風停了就好。</p></div>
+<div class="box teal" style="left:128px;top:665px;width:812px;height:220px"><h3>比天空的比喻，再進一步</h3><p>雲和天空是兩個東西；浪和水，<b>是同一個</b>。煩惱不是外面的敵人，它就是我們的心，在風裡的樣子。</p></div>
+<div class="box rust" style="left:980px;top:665px;width:812px;height:220px"><h3>「一顆心，兩扇門」</h3><p>從<b>水</b>的門進去看：一直是濕的，沒有變。<br>從<b>浪</b>的門進去看：起起落落，一直在變。<br>同一片海。</p></div>
+<p class="src">「風」在論中比喻「無明」，就是不明白。原文：「如大海水因風波動，水相風相不相捨離，而水非動性。」</p>
+<aside>天空的比喻有一個小問題，好像烏雲和天空是兩個東西。大乘起信論換了一個比喻，海水和浪。風一吹，起了大浪。請問，浪是另外一種東西嗎？不是，浪就是水，只是被風吹動了。風停了，浪就沒有了，可是水還是濕的。所以煩惱不是外面的敵人，它就是我們的心，在風裡的樣子。起信論說，一顆心，兩扇門。從水的門看，一直沒變。從浪的門看，起起落落。同一片海。所以我們不必恨自己的浪，要去看，風從哪裡來。</aside>
+</section>
+<section data-n="21" id="empty" lang="zh-Hant">
+<svg aria-label="堆滿雜物的房間與清空的房間" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="empty-A94A2C" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94A2C" stroke="none"/></marker></defs><rect x="184" y="250" width="700" height="330" rx="10" fill="#FFFFFF" stroke="#4F3F8C" stroke-width="6"/><rect x="454" y="285" width="160" height="120" fill="#BFD9F2" stroke="#4F3F8C" stroke-width="5"/><path d="M534 285 V405 M454 345 H614" stroke="#4F3F8C" stroke-width="5"/><rect x="204" y="430" width="130" height="144" fill="#8B8199"/><rect x="224" y="350" width="90" height="80" fill="#A79DB6"/><rect x="344" y="480" width="150" height="94" fill="#6F6680"/><rect x="514" y="460" width="120" height="114" fill="#8B8199"/><rect x="534" y="415" width="90" height="45" fill="#A79DB6"/><rect x="654" y="400" width="100" height="174" fill="#6F6680"/><rect x="764" y="470" width="104" height="104" fill="#A79DB6"/><rect x="1036" y="250" width="700" height="330" rx="10" fill="#FFFFFF" stroke="#4F3F8C" stroke-width="6"/><rect x="1306" y="285" width="160" height="120" fill="#BFD9F2" stroke="#4F3F8C" stroke-width="5"/><path d="M1386 285 V405 M1306 345 H1466" stroke="#4F3F8C" stroke-width="5"/><path d="M1306 405 L1206 574 H1566 L1466 405 Z" fill="#EBBB4A" opacity=".45"/><path d="M900 415 H1016" fill="none" stroke="#A94A2C" stroke-width="7" marker-end="url(#empty-A94A2C)"/></svg>
+<p class="eye">三　它到底是什麼</p>
+<h2>「空」還是「不空」？想像一間堆滿雜物的房子</h2>
+<div class="box white" style="left:128px;top:610px;width:812px;height:275px"><h3>空：沒有不屬於它的東西</h3><p>空掉的是雜物，也就是<b>煩惱</b>。</p><p>雜物本來就不是房子的一部分，搬得走。</p></div>
+<div class="box teal" style="left:980px;top:610px;width:812px;height:275px"><h3>不空：有它本來的好</h3><p>雜物搬走以後，露出來的是<b>陽光、通風、空間</b>。</p><p>不是搬進來的，本來就有，只是被擋住了。智慧和慈悲，也是這樣。</p></div>
+<p class="src">《勝鬘經》說「空如來藏」離開一切煩惱，「不空如來藏」有不可思議的佛法。房子的比喻為本簡報自擬。</p>
+<aside>您也許聽過，佛教說一切皆空。那如來藏空不空？勝鬘經的回答很有趣，它說，又空，又不空。請想像一間堆滿雜物的房子。空，是說把雜物搬走，雜物就是煩惱，本來就不是房子的一部分。那麼不空呢？雜物搬走以後，露出來的是陽光、通風和空間。這些不是搬進來的，本來就有，只是被擋住了。智慧和慈悲，也是這樣。所以修行比較像整理房間，不是一直買新的東西，而是把不需要的請出去。</aside>
+</section>
+<section data-n="22" id="harp" lang="zh-Hant">
+<svg aria-label="一架豎琴與音符" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="620" height="400" rx="16" fill="#F1EDFA"/><path d="M280 590 Q210 420 300 270" stroke="#8A6B4F" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M280 590 H560" stroke="#8A6B4F" stroke-width="34" stroke-linecap="round"/><path d="M264 540 L330 580" stroke="#EBBB4A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M265 498 L366 580" stroke="#EBBB4A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M266 456 L402 580" stroke="#EBBB4A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M267 414 L438 580" stroke="#EBBB4A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M272 372 L474 580" stroke="#EBBB4A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M277 330 L510 580" stroke="#EBBB4A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M282 288 L546 580" stroke="#EBBB4A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="610" y="330" text-anchor="middle" font-size="64" font-weight="700" fill="#4F3F8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">♪</text><text x="670" y="410" text-anchor="middle" font-size="48" font-weight="700" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">♪</text><text x="590" y="470" text-anchor="middle" font-size="40" font-weight="700" fill="#4F3F8C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">♪</text></svg>
+<p class="eye">三　它到底是什麼</p>
+<h2>國王拆琴：佛性住在哪裡？</h2>
+<div class="box white" style="left:790px;top:235px;width:1002px;height:400px"><h3>國王要「聲音」</h3><p>國王聽見一種琴聲，非常喜歡，說：<b>「把那個聲音拿來。」</b></p><p>大臣把琴抬來。國王對著琴說：「出聲！」琴不理他。<br>國王把弦弄斷，把木頭劈開，一片一片找。</p><p>聲音在哪裡？<b>找不到。</b>國王大怒：「你騙我！」</p></div>
+<div class="box deepb" style="left:128px;top:665px;width:812px;height:220px"><p class="q">「眾生佛性亦復如是，無有住處，<br>以善方便故得可見。」</p><p class="sm">《大般涅槃經》</p></div>
+<div class="box teal" style="left:980px;top:665px;width:812px;height:220px"><h3>大臣的回答</h3><p>要聲音，不是這樣找的。要有琴、有弦、<b>有人好好地彈</b>。佛性也沒有住在身體的哪個地方；條件對了，它就響了。</p></div>
+<p class="src">《大般涅槃經》卷二十六。經文的樂器叫「箜篌」，是一種豎琴。對話為白話改寫。</p>
+<aside>如來藏住在身體的哪裡？心臟？大腦？大般涅槃經用一個故事來回答。有一位國王，聽見一種琴聲，非常喜歡，就說，把那個聲音拿來。大臣把琴抬來了，國王對著琴說，出聲，琴不理他。他把弦弄斷，把木頭劈開，一片一片找，聲音在哪裡？找不到。國王大怒，你騙我。大臣說，大王，要聲音不是這樣找的，要有琴，有弦，還要有人好好地彈。佛性也是這樣，不住在哪個器官裡。條件對了，它就響了。所以門口的第一個誤會，可以丟掉了。</aside>
+</section>
+<section data-n="23" id="reasons" lang="zh-Hant">
+<svg aria-label="三個理由" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="528" height="100" rx="10" fill="#EBBB4A"/><text x="392.0" y="297.96" text-anchor="middle" font-size="36" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">陽光照到每個地方</text><rect x="696" y="235" width="528" height="100" rx="10" fill="#4F3F8C"/><text x="960.0" y="297.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">同一種水</text><rect x="1264" y="235" width="528" height="100" rx="10" fill="#3F7A4C"/><text x="1528.0" y="297.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">每顆種子都能發芽</text></svg>
+<p class="eye">三　它到底是什麼</p>
+<h2>憑什麼說「人人都有」？三個理由</h2>
+<div class="box white" style="left:128px;top:355px;width:528px;height:260px"><h3>佛，沒有不到的地方</h3><p>佛的智慧和慈悲像陽光，<b>照著每一個人</b>，不會跳過誰。陰天，是雲的問題。</p></div>
+<div class="box white" style="left:696px;top:355px;width:528px;height:260px"><h3>真相，只有一個</h3><p>海裡的水、杯裡的水，都是水。佛和我們，<b>本來的樣子</b>沒有兩種。</p></div>
+<div class="box white" style="left:1264px;top:355px;width:528px;height:260px"><h3>人人都有成佛的種子</h3><p>遇見好的老師、好的方法，就會發芽。<b>沒有人是石頭。</b></p></div>
+<div class="box deepb" style="left:128px;top:650px;width:812px;height:235px"><p class="q">「佛法身遍滿，真如無差別，<br>皆實有佛性，是故說常有。」</p><p class="sm">《寶性論》</p></div>
+<div class="box white" style="left:980px;top:650px;width:812px;height:235px"><h3>為什麼要三個理由？</h3><p>第一個從<b>佛</b>那邊看，第二個從<b>真相</b>看，第三個從<b>我們</b>這邊看。</p><p>三個方向，指著同一個地方。</p></div>
+<p class="src">陽光、水、種子為本簡報的白話比喻，對應論中的「法身、真如、佛性」三義。</p>
+<aside>說人人都有，聽起來很溫暖，可是憑什麼？寶性論給了三個理由。第一，佛的智慧和慈悲像陽光，照著每一個人，不會跳過誰。陰天，是雲的問題，不是太陽的問題。第二，真相只有一個。海裡的水和杯子裡的水，都是水，佛和我們，本來的樣子沒有兩種。第三，人人都有成佛的種子，遇見好的老師、好的方法，就會發芽。第一個從佛那邊看，第二個從真相看，第三個從我們這邊看。三個方向，指著同一個地方。</aside>
+</section>
+<section data-n="24" id="jewel" lang="zh-Hant">
+<svg aria-label="大力士的寶珠陷入皮膚，用鏡子照見" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="jewel-A94A2C" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94A2C" stroke="none"/></marker></defs><rect x="128" y="235" width="344" height="350" rx="14" fill="#F1EDFA"/><g transform="translate(300 385) scale(1.05)"><path d="M-110 150 Q-104 70 0 66 Q104 70 110 150 Z" fill="#8B5A3C"/><circle r="80" fill="#C98F66"/><path d="M-80 -10 Q-78 -84 0 -84 Q78 -84 80 -10 Q40 -52 0 -50 Q-40 -52 -80 -10 Z" fill="#272238"/><circle cx="-28" cy="8" r="7" fill="#272238"/><circle cx="28" cy="8" r="7" fill="#272238"/><path d="M-26 44 Q0 28 26 44" stroke="#272238" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M0 -38 L12 -24 L0 -10 L-12 -24 Z" fill="#EBBB4A" stroke="#8A6B2B" stroke-width="2"/></g><text x="300" y="625" text-anchor="middle" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">額頭上有一顆寶珠</text><path d="M490 410 H625" fill="none" stroke="#A94A2C" stroke-width="7" marker-end="url(#jewel-A94A2C)"/><rect x="648" y="235" width="344" height="350" rx="14" fill="#F1EDFA"/><g transform="translate(820 385) scale(1.05)"><path d="M-110 150 Q-104 70 0 66 Q104 70 110 150 Z" fill="#8B5A3C"/><circle r="80" fill="#C98F66"/><path d="M-80 -10 Q-78 -84 0 -84 Q78 -84 80 -10 Q40 -52 0 -50 Q-40 -52 -80 -10 Z" fill="#272238"/><circle cx="-28" cy="8" r="7" fill="#272238"/><circle cx="28" cy="8" r="7" fill="#272238"/><path d="M-26 44 Q0 28 26 44" stroke="#272238" stroke-width="6" fill="none" stroke-linecap="round"/></g><text x="820" y="625" text-anchor="middle" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">打架，撞進皮膚裡</text><path d="M1010 410 H1145" fill="none" stroke="#A94A2C" stroke-width="7" marker-end="url(#jewel-A94A2C)"/><rect x="1168" y="235" width="430" height="350" rx="14" fill="#F1EDFA"/><g transform="translate(1340 385) scale(1.05)"><path d="M-110 150 Q-104 70 0 66 Q104 70 110 150 Z" fill="#8B5A3C"/><circle r="80" fill="#C98F66"/><path d="M-80 -10 Q-78 -84 0 -84 Q78 -84 80 -10 Q40 -52 0 -50 Q-40 -52 -80 -10 Z" fill="#272238"/><circle cx="-28" cy="8" r="7" fill="#272238"/><circle cx="28" cy="8" r="7" fill="#272238"/><path d="M-26 34 Q0 56 26 34" stroke="#272238" stroke-width="6" fill="none" stroke-linecap="round"/><circle cy="-24" r="22" fill="#EBBB4A" opacity=".4"/><path d="M0 -38 L12 -24 L0 -10 L-12 -24 Z" fill="#EBBB4A" stroke="#8A6B2B" stroke-width="2"/></g><text x="1383" y="625" text-anchor="middle" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">醫生拿來一面鏡子</text><ellipse cx="1490" cy="390" rx="58" ry="84" fill="#DDEBF7" stroke="#4F3F8C" stroke-width="9"/><path d="M1490 476 V560" stroke="#4F3F8C" stroke-width="14"/><path d="M1490 366 L1508 388 L1490 410 L1472 388 Z" fill="#EBBB4A" stroke="#8A6B2B" stroke-width="2"/></svg>
+<p class="eye">三　它到底是什麼</p>
+<h2>大力士的寶珠：越生氣，陷得越深</h2>
+<div class="box white" style="left:128px;top:665px;width:528px;height:220px"><h3>寶珠怎麼不見的？</h3><p>經文說：<b>因為他太生氣了</b>。<br>打得太用力，珠子陷進去了。</p></div>
+<div class="box white" style="left:696px;top:665px;width:528px;height:220px"><h3>他哭著說：珠子丟了</h3><p>醫生說：沒有丟，在你的皮膚底下。<br>他還不信，直到<b>看見鏡子</b>。</p></div>
+<div class="box rust" style="left:1264px;top:665px;width:528px;height:220px"><h3>謎題一，前半題</h3><p>因為<b>有，不等於知道</b>。<br>而且越生氣，陷得越深。</p></div>
+<p class="src">《大般涅槃經》卷七。經文：「汝曹鬪時，瞋恚毒盛，珠陷入體，故不自知。」</p>
+<aside>回到第一個謎題，既然佛在我心裡，為什麼我還會發脾氣？涅槃經說了一個故事。有一位大力士，額頭上有一顆寶珠。有一天他和人打架，打得太用力，寶珠撞進皮膚裡，他自己不知道，以為丟了，哭得很傷心。醫生說，沒有丟，就在你的皮膚底下，他還不信。醫生拿來一面鏡子，他才看見寶珠在發光。請注意，寶珠是怎麼不見的？因為他太生氣了。有，不等於知道。而且越生氣，陷得越深。所以我們需要的，不是一顆新的寶珠，而是一面鏡子。</aside>
+</section>
+<section data-n="25" id="well" lang="zh-Hant">
+<svg aria-label="荒野裡的深井、繩子與水桶" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="430" width="640" height="215" fill="#8A7560"/><rect x="300" y="430" width="170" height="205" fill="#4A4038"/><rect x="300" y="575" width="170" height="60" fill="#7FA8D6"/><path d="M280 430 V400 H490 V430" fill="none" stroke="#5B4A3A" stroke-width="22"/><path d="M290 400 V262 H480 V400 M270 262 H500" stroke="#8A6B4F" stroke-width="14" fill="none"/><path d="M385 262 V500" stroke="#C98A2E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M355 500 H415 L406 552 H364 Z" fill="#A94A2C"/><text x="615" y="560" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">水一直在</text><g transform="translate(610 365) scale(0.62)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#272238"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#4F3F8C"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><text x="630" y="250" text-anchor="middle" font-size="26" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">繩子和水桶，要自己準備</text></svg>
+<p class="eye">三　它到底是什麼</p>
+<h2>荒野裡的一口井：有了，為什麼還要修？</h2>
+<div class="box deepb" style="left:810px;top:235px;width:982px;height:190px"><p class="q">「其井幽深，雖不見水，當知必有。」</p><p class="sm">《大般涅槃經》。口渴的人在荒野裡，遇見一口很深的井。</p></div>
+<div class="box white" style="left:810px;top:450px;width:982px;height:195px"><h3>井裡有水，不等於杯裡有水</h3><p>站在井邊說「我有水」，口還是渴。<br>要找繩子，找水桶，<b>彎下腰，一次一次地打</b>。</p></div>
+<div class="box teal" style="left:128px;top:675px;width:812px;height:210px"><h3>謎題一，後半題</h3><p>會發脾氣，表示還沒有打水，<br>不表示<b>井是乾的</b>。</p></div>
+<div class="box ochre" style="left:980px;top:675px;width:812px;height:210px"><h3>所以，兩件事同時是真的</h3><p>因為有水，努力<b>不會白費</b>；<br>因為水很深，努力<b>不能省略</b>。</p></div>
+<p class="src">《大般涅槃經》卷三十二。後面兩句的整理，為本簡報的白話說明。</p>
+<aside>第一個謎題還有後半題，既然有了，為什麼還要修行？涅槃經說，有一個人在荒野裡，非常口渴，遇見一口很深的井。雖然看不見水，但是他知道，一定有。可是站在井邊說，我有水，口還是渴。要找繩子，找水桶，彎下腰，一次一次地打。所以今天早上發了脾氣，表示我還沒有打水，不表示井是乾的。這兩件事同時是真的。因為有水，努力不會白費。因為水很深，努力不能省略。第三個誤會，也可以丟掉了。</aside>
+</section>
+<section data-n="26" id="noself" lang="zh-Hant">
+<svg aria-label="五蘊裡找不到我" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="300" width="300" height="130" rx="10" fill="#4F3F8C"/><text x="278.0" y="359.0" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">身體</text><text x="278.0" y="399.2" text-anchor="middle" font-size="29" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一直在換</text><rect x="464" y="300" width="300" height="130" rx="10" fill="#A94A2C"/><text x="614.0" y="359.0" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">感受</text><text x="614.0" y="399.2" text-anchor="middle" font-size="29" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">來來去去</text><rect x="800" y="300" width="300" height="130" rx="10" fill="#EBBB4A"/><text x="950.0" y="359.0" text-anchor="middle" font-size="36" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">想法</text><text x="950.0" y="399.2" text-anchor="middle" font-size="29" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">昨天和今天不同</text><rect x="1136" y="300" width="300" height="130" rx="10" fill="#8B8199"/><text x="1286.0" y="359.0" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">意願</text><text x="1286.0" y="399.2" text-anchor="middle" font-size="29" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說變就變</text><rect x="1472" y="300" width="300" height="130" rx="10" fill="#272238"/><text x="1622.0" y="359.0" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">認識</text><text x="1622.0" y="399.2" text-anchor="middle" font-size="29" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">跟著對象走</text><text x="960" y="262" text-anchor="middle" font-size="30" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「我」在哪裡？把一個人拆成五份來找</text><text x="960" y="490" text-anchor="middle" font-size="30" font-weight="500" fill="#A94A2C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五份都找過了，沒有一份是「不變的、可以作主的我」</text></svg>
+<p class="eye">四　它是「我」嗎</p>
+<h2>先複習：佛陀為什麼說「無我」？</h2>
+<div class="box white" style="left:128px;top:530px;width:812px;height:170px"><h3>佛陀的發現：無我</h3><p>「我」像一條河的名字。河水一直換，<b>名字還在，不變的東西沒有</b>。</p></div>
+<div class="box white" style="left:980px;top:530px;width:812px;height:170px"><h3>為什麼這是好消息？</h3><p>沒有一個固定的我，所以<b>可以改變</b>；<br>也不必天天保護它。</p></div>
+<div class="box rust" style="left:128px;top:730px;width:1664px;height:155px"><h3>那麼，問題來了</h3><p>《如來藏經》說，如來藏「常住不變」。一個不變的東西，在每個人裡面。<b>這聽起來，不就是「我」嗎？</b></p></div>
+<p class="src">「五份」就是佛經說的五蘊：色、受、想、行、識。經文：「一切眾生如來之藏，常住不變」。</p>
+<aside>第四段，最有挑戰的部分。先複習，佛陀為什麼說無我？他把一個人拆成五份來找，身體一直在換，感受來來去去，想法昨天和今天不同，意願說變就變，認識跟著對象走。找過以後，沒有一份是不變的、可以作主的我。我，像一條河的名字，名字還在，河水一直換。這其實是好消息，沒有固定的我，所以可以改變。可是問題來了。如來藏經說，如來藏常住不變。一個不變的東西，在每個人裡面，這聽起來，不就是我嗎？</aside>
+</section>
+<section data-n="27" id="milk" lang="zh-Hant">
+<svg aria-label="塗苦藥故事的四步" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="milk-272238" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#272238" stroke="none"/></marker></defs><path d="M518 352 L542 352" fill="none" stroke="#272238" stroke-width="5" marker-end="url(#milk-272238)"/><path d="M944 352 L968 352" fill="none" stroke="#272238" stroke-width="5" marker-end="url(#milk-272238)"/><path d="M1370 352 L1394 352" fill="none" stroke="#272238" stroke-width="5" marker-end="url(#milk-272238)"/></svg>
+<p class="eye">四　它是「我」嗎</p>
+<h2>媽媽的苦藥：同一個媽媽，兩句相反的話</h2>
+<div class="box mist c" style="left:128px;top:235px;width:386px;height:235px"><h3>一</h3><p class="sm b">寶寶生病了</p><p>醫生給了藥，說：<br>藥消化以前，不能喝奶</p></div>
+<div class="box rust c" style="left:554px;top:235px;width:386px;height:235px"><h3>二</h3><p class="sm b">塗上苦味</p><p>媽媽在胸前塗了苦藥，說：<br>「有毒，不能碰。」</p></div>
+<div class="box ochre c" style="left:980px;top:235px;width:386px;height:235px"><h3>三</h3><p class="sm b">藥效過了</p><p>媽媽洗乾淨，說：<br>「來，可以喝了。」</p></div>
+<div class="box teal c" style="left:1406px;top:235px;width:386px;height:235px"><h3>四</h3><p class="sm b">寶寶不敢來</p><p>他還記得有毒。<br>媽媽慢慢解釋，他才喝</p></div>
+<div class="box white" style="left:128px;top:500px;width:812px;height:190px"><h3>苦藥，就是「無我」</h3><p>我們太愛抓住「我」，這是病。<br>佛先說「沒有我」，讓我們<b>鬆手</b>。</p></div>
+<div class="box white" style="left:980px;top:500px;width:812px;height:190px"><h3>奶，就是「如來藏」</h3><p>病好了以後，佛才說：有如來藏。<br>這是<b>滋養</b>，不是把病請回來。</p></div>
+<div class="box deepb" style="left:128px;top:715px;width:1664px;height:170px"><p class="q">「如彼女人淨洗乳已，而喚其子欲令還服；我今亦爾，說如來藏。是故比丘不應生怖。」</p><p class="sm">《大般涅槃經》卷七。最後一句的意思是：所以各位不要害怕。</p></div>
+<p class="src">經文說媽媽對孩子說「我乳毒塗，不可復觸」。對話為白話改寫。</p>
+<aside>涅槃經用一個媽媽的故事來回答。寶寶生病了，醫生給了藥，說藥消化以前不能喝奶。可是寶寶一直要喝，媽媽只好在胸前塗上苦藥，說有毒，不能碰。後來藥效過了，媽媽洗乾淨，說，來，可以喝了。寶寶不敢來，他還記得有毒，媽媽慢慢解釋，他才敢喝。佛說，我就是那位媽媽。苦藥是無我，因為你們太愛抓住我，這是病。病好了，才說如來藏，這是奶。同一個媽媽，說了兩句相反的話，都是因為愛。所以各位，不要害怕。</aside>
+</section>
+<section data-n="28" id="potter" lang="zh-Hant">
+<svg aria-label="同一團泥土做成三種器物" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="potter-A94A2C" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94A2C" stroke="none"/></marker></defs><ellipse cx="260" cy="470" rx="110" ry="74" fill="#A86B45"/><text x="260" y="590" text-anchor="middle" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一團泥土：無我</text><path d="M390 420 L520 330" fill="none" stroke="#A94A2C" stroke-width="6" marker-end="url(#potter-A94A2C)"/><path d="M390 470 H520" fill="none" stroke="#A94A2C" stroke-width="6" marker-end="url(#potter-A94A2C)"/><path d="M390 520 L520 600" fill="none" stroke="#A94A2C" stroke-width="6" marker-end="url(#potter-A94A2C)"/><g transform="translate(600 310) scale(0.92)"><path d="M-26 -60 H26 V-44 Q66 -20 56 30 Q46 62 0 62 Q-46 62 -56 30 Q-66 -20 -26 -44 Z" fill="#4F3F8C"/><rect x="-34" y="-72" width="68" height="16" rx="8" fill="#4F3F8C"/></g><g transform="translate(600 462) scale(0.92)"><path d="M-26 -60 H26 V-44 Q66 -20 56 30 Q46 62 0 62 Q-46 62 -56 30 Q-66 -20 -26 -44 Z" fill="#A94A2C"/><rect x="-34" y="-72" width="68" height="16" rx="8" fill="#A94A2C"/></g><g transform="translate(600 612) scale(0.92)"><path d="M-26 -60 H26 V-44 Q66 -20 56 30 Q46 62 0 62 Q-46 62 -56 30 Q-66 -20 -26 -44 Z" fill="#C98A2E"/><rect x="-34" y="-72" width="68" height="16" rx="8" fill="#C98A2E"/></g><text x="690" y="320" text-anchor="start" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說「如來藏」</text><text x="690" y="472" text-anchor="start" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說「空」</text><text x="690" y="622" text-anchor="start" font-size="28" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">說「無我」</text></svg>
+<p class="eye">四　它是「我」嗎</p>
+<h2>陶匠的泥土：楞伽經的回答</h2>
+<div class="box deepb" style="left:960px;top:235px;width:832px;height:190px"><p class="q">「開引計我諸外道故，說如來藏。」</p><p class="sm">《楞伽經》。計我：抓住「我」不放。</p></div>
+<div class="box white" style="left:960px;top:450px;width:832px;height:215px"><h3>這是在對誰說話？</h3><p>有的人一聽到「無我」就害怕：<br>「那我不就消失了嗎？」</p><p>對他們，佛換一個說法：<b>有如來藏</b>。</p></div>
+<div class="box teal" style="left:128px;top:695px;width:812px;height:190px"><h3>陶匠的手</h3><p>同樣的泥土，做成碗、做成瓶子。<br>說法不同，<b>材料是同一個：無我</b>。</p></div>
+<div class="box white" style="left:980px;top:695px;width:812px;height:190px"><h3>就像對怕水的孩子</h3><p>先不說「游泳池很深」，<br>而說「來，這裡有我扶著你」。</p></div>
+<p class="src">《楞伽經》卷二，提問的是大慧菩薩。游泳的比喻為本簡報所加。</p>
+<aside>第二個回答，來自楞伽經。有一位菩薩直接問佛，您說的如來藏，和外道說的我，不是一樣嗎？佛說，不一樣。請看陶匠，同樣一團泥土，可以做成碗，也可以做成瓶子。我也是這樣，同樣是無我的道理，有時候說空，有時候說如來藏。為什麼要說如來藏呢？因為有的人一聽到無我就害怕，那我不就消失了嗎？對他們，換一個說法，先請他們進門。所以楞伽經的意思是，如來藏的材料，還是無我。</aside>
+</section>
+<section data-n="29" id="versus" lang="zh-Hant">
+<p class="eye">四　它是「我」嗎</p>
+<h2>如來藏和靈魂，差在哪裡？</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:225px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:38%">一般說的靈魂</th><th style="width:42%">如來藏</th></tr>
+<tr><td>是誰的？</td><td>是「我」的，和你的不同</td><td>沒有你我之分</td></tr>
+<tr><td>有個性嗎？</td><td>有喜好、記憶、脾氣</td><td>沒有；那些是烏雲</td></tr>
+<tr><td>會作主嗎？</td><td>會想、會決定、會輪迴</td><td>不是一個在作主的人</td></tr>
+<tr><td>知道了以後</td><td>更想保護「我」</td><td>更不需要保護「我」</td></tr>
+<tr><td>怎麼用它？</td><td>相信它，等死後去好地方</td><td>當作現在修行的力量</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:640px;width:1010px;height:245px"><h3>一個簡單的檢查方法</h3><p>聽完「我有如來藏」以後，看看自己：</p><p>如果覺得「<b>我</b>很特別，和別人不一樣」，那是靈魂，不是如來藏。<br>如果覺得「<b>大家</b>都一樣珍貴」，那就對了。</p></div>
+<div class="box rust" style="left:1178px;top:640px;width:614px;height:245px"><h3>第二個誤會，放下了</h3><p>如來藏說的，<br>不是「我」有多偉大，<br>而是每個人都<b>不只是「我」</b>。</p></div>
+<p class="src">「靈魂」取一般人的用法，各宗教的說法並不相同。檢查方法為本簡報所擬。</p>
+<aside>把靈魂和如來藏放在一起比。靈魂是我的，和你的不同。如來藏沒有你我之分。靈魂有喜好，有記憶，有脾氣。如來藏沒有，那些是烏雲。靈魂會想，會決定。如來藏不是一個在裡面作主的小人。最重要的是，知道了以後，會怎麼樣？這裡給您一個簡單的檢查方法。如果聽完以後，覺得我很特別，和別人不一樣，那是靈魂，不是如來藏。如果覺得，原來大家都一樣珍貴，那就對了。</aside>
+</section>
+<section data-n="30" id="twoans" lang="zh-Hant">
+<svg aria-label="三部經在我與無我之間的位置" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M190 300 H1730" stroke="#BFB9CF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="400" cy="300" r="26" fill="#A94A2C" opacity="1"/><circle cx="960" cy="300" r="26" fill="#EBBB4A" opacity="1"/><circle cx="1520" cy="300" r="26" fill="#4F3F8C" opacity="1"/><text x="170" y="252" text-anchor="start" font-size="27" font-weight="700" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">比較像「我」</text><text x="1750" y="252" text-anchor="end" font-size="27" font-weight="700" fill="#5F5A72" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">比較像「無我」</text></svg>
+<p class="eye">四　它是「我」嗎</p>
+<h2>謎題二：三部經，三個答案</h2>
+<div class="box rust" style="left:128px;top:355px;width:528px;height:290px"><h3>《大般涅槃經》</h3><p class="q" style="font-size:29px">「我者，即是如來藏義。」</p><p>直接用了「我」這個字。它說的是大我，不是平常的小我。</p></div>
+<div class="box ochre" style="left:696px;top:355px;width:528px;height:290px"><h3>《勝鬘經》</h3><p class="q" style="font-size:29px">「如來藏者，非我、非眾生、非命、非人。」</p><p>是真實的，但不是「我」。</p></div>
+<div class="box teal" style="left:1264px;top:355px;width:528px;height:290px"><h3>《楞伽經》</h3><p class="q" style="font-size:29px">「當依無我如來之藏。」</p><p>如來藏，就是無我的另一種說法。</p></div>
+<div class="box white" style="left:128px;top:675px;width:812px;height:210px"><h3>謎題二的回答</h3><p>把「我」請回來了嗎？<b>各部經的答案不一樣。</b>但是都同意：平常那個怕輸、怕丟臉的「我」，不是如來藏。</p></div>
+<div class="box white" style="left:980px;top:675px;width:812px;height:210px"><h3>誠實地說</h3><p>這不是「大家都懂、只有我不懂」的問題。佛教自己也討論了<b>一千多年</b>，還沒有一致的結論。</p></div>
+<p class="src">涅槃經卷七、勝鬘經自性清淨章、楞伽經卷二。圖上的位置為本簡報的比較。</p>
+<aside>現在回答第二個謎題，如來藏是不是把我請回來了？誠實地說，三部經有三個答案。涅槃經最大膽，直接說，我，就是如來藏的意思。不過它說的是大我，不是平常的小我。勝鬘經在中間，如來藏是真實的，但是非我，非眾生。楞伽經在另一邊，如來藏就是無我的另一種說法。所以如果您覺得有點混亂，不是您聽不懂，佛教自己也討論了一千多年。但是有一點大家都同意，平常那個怕輸、怕丟臉的我，不是如來藏。</aside>
+</section>
+<section data-n="31" id="five" lang="zh-Hant">
+<svg aria-label="五種病與五種回答" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="five-272238" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#272238" stroke="none"/></marker></defs><rect x="128" y="235" width="320" height="96" rx="10" fill="#A94A2C"/><text x="288.0" y="295.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看不起自己</text><path d="M288 455 V505" fill="none" stroke="#272238" stroke-width="6" marker-end="url(#five-272238)"/><rect x="128" y="520" width="320" height="96" rx="10" fill="#4F3F8C"/><text x="288.0" y="580.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我也有</text><rect x="464" y="235" width="320" height="96" rx="10" fill="#A94A2C"/><text x="624.0" y="295.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看不起別人</text><path d="M624 455 V505" fill="none" stroke="#272238" stroke-width="6" marker-end="url(#five-272238)"/><rect x="464" y="520" width="320" height="96" rx="10" fill="#4F3F8C"/><text x="624.0" y="580.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">他也有</text><rect x="800" y="235" width="320" height="96" rx="10" fill="#A94A2C"/><text x="960.0" y="295.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">把假的當真</text><path d="M960 455 V505" fill="none" stroke="#272238" stroke-width="6" marker-end="url(#five-272238)"/><rect x="800" y="520" width="320" height="96" rx="10" fill="#4F3F8C"/><text x="960.0" y="580.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">那是烏雲</text><rect x="1136" y="235" width="320" height="96" rx="10" fill="#A94A2C"/><text x="1296.0" y="295.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">否定真的</text><path d="M1296 455 V505" fill="none" stroke="#272238" stroke-width="6" marker-end="url(#five-272238)"/><rect x="1136" y="520" width="320" height="96" rx="10" fill="#4F3F8C"/><text x="1296.0" y="580.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有本來的好</text><rect x="1472" y="235" width="320" height="96" rx="10" fill="#A94A2C"/><text x="1632.0" y="295.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">只愛自己</text><path d="M1632 455 V505" fill="none" stroke="#272238" stroke-width="6" marker-end="url(#five-272238)"/><rect x="1472" y="520" width="320" height="96" rx="10" fill="#4F3F8C"/><text x="1632.0" y="580.24" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">大家都一樣</text></svg>
+<p class="eye">四　它是「我」嗎</p>
+<h2>為什麼要說如來藏？為了治五種病</h2>
+<div class="box white c" style="left:128px;top:345px;width:320px;height:100px"><p>「我不行。」</p></div>
+<div class="box white c" style="left:464px;top:345px;width:320px;height:100px"><p>「他沒救了。」</p></div>
+<div class="box white c" style="left:800px;top:345px;width:320px;height:100px"><p>「我就是這種人。」</p></div>
+<div class="box white c" style="left:1136px;top:345px;width:320px;height:100px"><p>「一切都沒有意義。」</p></div>
+<div class="box white c" style="left:1472px;top:345px;width:320px;height:100px"><p>「我最重要。」</p></div>
+<div class="box white" style="left:128px;top:655px;width:812px;height:230px"><h3>《寶性論》自己問自己</h3><p>有人問：佛經不是說一切皆空嗎？<br>為什麼又要說「有佛性」？</p></div>
+<div class="box teal" style="left:980px;top:655px;width:812px;height:230px"><h3>回答：為了治五種病</h3><p>所以判斷一句話對不對，除了看<b>內容</b>，還要看它<b>治好了什麼</b>。如來藏是一帖藥。</p></div>
+<p class="src">《寶性論》卷一列出五種過失：怯弱、輕慢、執著虛妄法、謗真如實性、計身有神我。引號內的話為白話改寫。</p>
+<aside>換一個角度問，為什麼要說如來藏？寶性論自己就問過這個問題，佛經不是說一切皆空嗎，為什麼又要說有佛性？它回答，為了治五種病。第一，看不起自己。告訴他，你也有。第二，看不起別人。告訴他，他也有。第三，把假的當真，以為我就是這種人。告訴他，那是烏雲。第四，覺得一切都沒有意義。告訴他，有本來的好。第五，只愛自己。告訴他，大家都一樣。所以判斷一句話，除了看內容，也要看它治好了什麼。</aside>
+</section>
+<section data-n="32" id="critic" lang="zh-Hant">
+<svg aria-label="三個時代的批評" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M150 300 H1770" stroke="#BFB9CF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330" cy="300" r="20" fill="#4F3F8C" opacity="1"/><circle cx="960" cy="300" r="20" fill="#A94A2C" opacity="1"/><circle cx="1590" cy="300" r="20" fill="#EBBB4A" opacity="1"/><text x="330" y="258" text-anchor="middle" font-size="28" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">古代印度、西藏</text><text x="960" y="258" text-anchor="middle" font-size="28" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二十世紀，華人世界</text><text x="1590" y="258" text-anchor="middle" font-size="28" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1980 年代，日本</text></svg>
+<p class="eye">四　它是「我」嗎</p>
+<h2>也有人反對：如來藏是佛教嗎？</h2>
+<div class="box white" style="left:128px;top:345px;width:528px;height:290px"><h3>這是方便說</h3><p>有人把「空」當作最徹底的說法，把如來藏看成<b>為了引導人</b>而說的話，需要再解釋。</p></div>
+<div class="box white" style="left:696px;top:345px;width:528px;height:290px"><h3>印順法師</h3><p>認為如來藏是照顧<b>怕「無我」的人</b>的方便；當真了，就接近印度教的「我」。</p></div>
+<div class="box rust" style="left:1264px;top:345px;width:528px;height:290px"><h3>批判佛教</h3><p>松本史朗、袴谷憲昭主張：<b>如來藏不是佛教</b>。因為它立了一個不變的根本，違反緣起。</p></div>
+<div class="box teal" style="left:128px;top:665px;width:812px;height:220px"><h3>支持的人怎麼回答？</h3><p>要看它<b>怎麼用</b>這個詞。經論用如來藏說的是「能改變」，不是「有一個東西」。古人也早就料到這個批評。</p></div>
+<div class="box white" style="left:980px;top:665px;width:812px;height:220px"><h3>批評提醒了什麼？</h3><p>「大家本來都一樣」這句話，有時會被用來說：「所以<b>不公平也沒關係</b>。」好的想法，也會被用壞。</p></div>
+<p class="src">各家主張為大意。支持的一方，參考 Sallie King 對《佛性論》的研究。</p>
+<aside>不是每個人都贊成如來藏。古代印度和西藏就有人認為，空才是最徹底的說法，如來藏只是方便。二十世紀，印順法師也認為，它是照顧怕無我的人，當真了，就接近印度教的我。一九八〇年代，兩位日本學者說得更重，如來藏不是佛教。他們還有一個社會的理由，本來都一樣這句話，有時會被用來說，所以不公平也沒關係。支持的人回答，要看它怎麼用，經論說的是能改變，不是有一個東西。好的想法也會被用壞，這個提醒，值得記住。</aside>
+</section>
+<section data-n="33" id="daosheng" lang="zh-Hant">
+<svg aria-label="道生故事的四步，與聽經的石頭" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="daosheng-272238" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#272238" stroke="none"/></marker></defs><path d="M518 347 L542 347" fill="none" stroke="#272238" stroke-width="5" marker-end="url(#daosheng-272238)"/><path d="M944 347 L968 347" fill="none" stroke="#272238" stroke-width="5" marker-end="url(#daosheng-272238)"/><path d="M1370 347 L1394 347" fill="none" stroke="#272238" stroke-width="5" marker-end="url(#daosheng-272238)"/><ellipse cx="210" cy="800" rx="58" ry="42" fill="#A79DB6"/><ellipse cx="330" cy="825" rx="46" ry="34" fill="#8B8199"/><ellipse cx="430" cy="795" rx="54" ry="39" fill="#A79DB6"/><ellipse cx="540" cy="825" rx="48" ry="35" fill="#8B8199"/><g transform="translate(700 768) scale(0.82)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#A94A2C"/><path d="M-40 -56 L44 60" stroke="#A94A2C" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>道生：為最壞的人說話，被趕走的和尚</h2>
+<div class="box mist c" style="left:128px;top:235px;width:386px;height:225px"><h3>一</h3><p class="sm b">大膽的主張</p><p>連斷了善根的人，<br>也能成佛</p></div>
+<div class="box rust c" style="left:554px;top:235px;width:386px;height:225px"><h3>二</h3><p class="sm b">被趕走</p><p>大家說經裡沒有寫，<br>把他趕出去</p></div>
+<div class="box ochre c" style="left:980px;top:235px;width:386px;height:225px"><h3>三</h3><p class="sm b">新的經來了</p><p>完整的《涅槃經》傳到，<br>果然這樣寫</p></div>
+<div class="box teal c" style="left:1406px;top:235px;width:386px;height:225px"><h3>四</h3><p class="sm b">繼續說法</p><p>在廬山講經，<br>最後在講座上過世</p></div>
+<div class="box deepb" style="left:128px;top:490px;width:812px;height:130px"><p class="q">「阿闡提人皆得成佛。」　<span style='font-size:25px;font-weight:400'>《高僧傳》卷七</span></p></div>
+<div class="box white" style="left:980px;top:490px;width:812px;height:130px"><p><b>阿闡提</b>：也寫作「一闡提」，指斷了善根、不相信因果的人。當時已有的經本說，他們沒有希望。</p></div>
+<div class="box teal" style="left:980px;top:650px;width:812px;height:235px"><h3>傳說：石頭點頭</h3><p>他被趕走以後，對著一堆石頭講經，問：<br>「我說的，合不合佛的意思？」</p><p><b>石頭都點頭了。</b></p></div>
+<p class="src">道生（卒於 434 年）被逐與經本傳到之事，見《高僧傳》。石頭點頭是後來才有的傳說。</p>
+<aside>第五段，看後來的人。五世紀的中國有一位和尚，叫道生。當時傳來的經說，有一種人斷了善根，沒有希望成佛。道生讀了又讀，說，不對，連這種人也能成佛。大家很生氣，說經裡沒有寫，就把他趕走了。傳說他對著一堆石頭講經，問，我說的合不合佛的意思？石頭都點頭了。成語頑石點頭，就是這樣來的。後來，完整的涅槃經傳到南京，裡面果然這樣寫。他為最壞的人說話，自己付出了代價，而他是對的。</aside>
+</section>
+<section data-n="34" id="kinds" lang="zh-Hant">
+<svg aria-label="五種種性與人人都能" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="790" height="84" rx="10" fill="#A94A2C"/><text x="523.0" y="289.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">法相宗：人分五種</text><rect x="1002" y="235" width="790" height="84" rx="10" fill="#4F3F8C"/><text x="1397.0" y="289.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">天台、華嚴、禪宗：全部都能</text><rect x="128" y="345" width="150" height="96" rx="10" fill="#8B8199"/><text x="203.0" y="402.72" text-anchor="middle" font-size="27" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">聲聞種</text><rect x="288" y="345" width="150" height="96" rx="10" fill="#8B8199"/><text x="363.0" y="402.72" text-anchor="middle" font-size="27" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">獨覺種</text><rect x="448" y="345" width="150" height="96" rx="10" fill="#4F3F8C"/><text x="523.0" y="402.72" text-anchor="middle" font-size="27" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">菩薩種</text><rect x="608" y="345" width="150" height="96" rx="10" fill="#EBBB4A"/><text x="683.0" y="402.72" text-anchor="middle" font-size="27" font-weight="700" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">還沒決定</text><rect x="768" y="345" width="150" height="96" rx="10" fill="#4A4038"/><text x="843.0" y="402.72" text-anchor="middle" font-size="27" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有種子</text><rect x="1002" y="345" width="150" height="96" rx="10" fill="#4F3F8C"/><text x="1077.0" y="406.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">能</text><rect x="1162" y="345" width="150" height="96" rx="10" fill="#4F3F8C"/><text x="1237.0" y="406.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">能</text><rect x="1322" y="345" width="150" height="96" rx="10" fill="#4F3F8C"/><text x="1397.0" y="406.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">能</text><rect x="1482" y="345" width="150" height="96" rx="10" fill="#4F3F8C"/><text x="1557.0" y="406.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">能</text><rect x="1642" y="345" width="150" height="96" rx="10" fill="#4F3F8C"/><text x="1717.0" y="406.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">能</text></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>真的每個人都可以嗎？兩種眼光的爭論</h2>
+<div class="box white" style="left:128px;top:470px;width:790px;height:185px"><h3>像老師看學生</h3><p>能力真的不一樣。硬說都一樣，<br>反而<b>看不見每個人的困難</b>。</p></div>
+<div class="box white" style="left:1002px;top:470px;width:790px;height:185px"><h3>像爸媽看孩子</h3><p>現在不會，不等於永遠不會。<br>說他「沒有種子」，<b>他就真的不試了</b>。</p></div>
+<div class="box teal" style="left:128px;top:685px;width:1664px;height:200px"><h3>玄奘帶回來的難題</h3><p>七世紀，玄奘從印度帶回唯識學，其中有「有些人沒有成佛的種子」的說法，在中國引起很大的爭論。最後，東亞佛教大多選了<b>「人人都能」</b>。這個選擇，影響了我們看小孩、看罪犯、看自己的方式。</p></div>
+<p class="src">五種就是「五性各別」：聲聞、獨覺、菩薩、不定、無種性。師長與父母的比喻為本簡報所擬。</p>
+<aside>真的每個人都可以嗎？七世紀，玄奘從印度帶回唯識學，裡面有一種說法，人的種子分成五種，其中有一種人，沒有成佛的種子。這在中國引起很大的爭論。先不要急著罵他們。像老師看學生，能力真的不一樣，硬說都一樣，反而看不見每個人的困難。另一邊像爸媽看孩子，現在不會，不等於永遠不會，你說他沒有種子，他就真的不試了。最後東亞佛教大多選了人人都能。這個選擇，也影響了我們怎麼看小孩，怎麼看自己。</aside>
+</section>
+<section data-n="35" id="south" lang="zh-Hant">
+<svg aria-label="惠能與五祖見面" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="235" width="720" height="400" rx="16" fill="#F1EDFA"/><g transform="translate(620 490) scale(0.94)"><path d="M-96 140 Q-90 96 -46 90 L-44 -40 Q0 -100 44 -40 L46 90 Q90 96 96 140 Z" fill="#A94A2C"/><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-44 -46 Q0 -96 44 -46 L38 -8 Z" fill="#EBBB4A"/></g><g transform="translate(290 530) scale(1)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#272238"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#6B7F5A"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><path d="M345 590 l50 -80" stroke="#8A6B4F" stroke-width="12"/><text x="290" y="280" text-anchor="middle" font-size="27" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">砍柴的年輕人</text><text x="620" y="280" text-anchor="middle" font-size="27" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">寺裡的老師父</text></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>惠能：佛性沒有南方、北方</h2>
+<div class="box white" style="left:890px;top:235px;width:902px;height:185px"><h3>師父故意為難他</h3><p>「你是南方人，又是沒讀過書的野人，<br>怎麼可能成佛？」</p></div>
+<div class="box deepb" style="left:890px;top:445px;width:902px;height:190px"><p class="q">「人雖有南北，佛性本無南北。」</p><p class="sm">《六祖壇經》，惠能的回答</p></div>
+<div class="box teal" style="left:128px;top:665px;width:812px;height:220px"><h3>一句話，成了一個宗派的起點</h3><p>這位年輕人，後來成為禪宗第六代祖師<b>惠能</b>。他不識字，但是他的話，被稱為「經」。</p></div>
+<div class="box rust" style="left:980px;top:665px;width:812px;height:220px"><h3>今天，我們也畫了很多線</h3><p>南部人、北部人；本地人、外地人；<br>名校、不是名校。線是人畫的，<b>佛性沒有戶籍</b>。</p></div>
+<p class="src">《六祖壇經》的故事經過後人整理，與史實不一定完全相同。老師父是五祖弘忍，對話為白話改寫。</p>
+<aside>七世紀，一位砍柴的年輕人，從很遠的嶺南走到湖北，要拜師學佛。老師父故意為難他，你是南方人，又是沒讀過書的野人，怎麼可能成佛？年輕人說，人有南方、北方，佛性本來沒有南方、北方。老師父心裡一驚，知道這個人不簡單。他就是後來的禪宗六祖惠能，一個不識字的人，他的話被稱為經。今天，我們也畫了很多線，本地人、外地人，名校、不是名校。線是人畫的，佛性沒有戶籍。</aside>
+</section>
+<section data-n="36" id="dog" lang="zh-Hant">
+<svg aria-label="一隻狗" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><g transform="translate(330 500)"><ellipse cx="0" cy="0" rx="130" ry="70" fill="#B98A5E"/><path d="M-90 30 V130 M-50 40 V130 M60 40 V130 M96 26 V130" stroke="#B98A5E" stroke-width="28" stroke-linecap="round"/><circle cx="140" cy="-84" r="62" fill="#B98A5E"/><path d="M100 -128 q-34 20 -26 74 q30 -6 40 -40 Z" fill="#7A5638"/><circle cx="156" cy="-94" r="8" fill="#272238"/><ellipse cx="196" cy="-72" rx="16" ry="12" fill="#272238"/><path d="M-124 -10 Q-180 -60 -160 -110" stroke="#B98A5E" stroke-width="20" fill="none" stroke-linecap="round"/></g></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>狗有沒有佛性？那麼，石頭呢？</h2>
+<div class="box white" style="left:640px;top:235px;width:1152px;height:185px"><h3>和尚問趙州禪師：「狗有沒有佛性？」</h3><p>經書說，一切眾生都有佛性。答案應該是「有」。<br>趙州說：<b class='acc'>「無。」</b></p></div>
+<div class="box white" style="left:640px;top:445px;width:1152px;height:200px"><h3>他在否定佛性嗎？</h3><p>還是在說：你問的不是狗，你是在<b>收集正確答案</b>？<br>這個「無」字，後來成為禪宗最有名的題目，要用整個身心去參，不是用腦袋去猜。</p></div>
+<div class="box teal" style="left:128px;top:675px;width:812px;height:210px"><h3>再走一步：草木、石頭呢？</h3><p>八世紀，天台宗的湛然主張<b>「無情有性」</b>：<br>沒有心識的東西，也在佛性裡面。</p></div>
+<div class="box ochre" style="left:980px;top:675px;width:812px;height:210px"><h3>這和今天有關</h3><p>如果山和河也在裡面，<br>那麼傷害它們，<b>就不只是浪費資源</b>。</p></div>
+<p class="src">趙州的公案見《無門關》第一則；另有記載說他也回答過「有」。「無情有性」見湛然《金剛錍》。</p>
+<aside>範圍可以有多大？九世紀，有人問趙州禪師，狗有沒有佛性？按照經書，一切眾生都有佛性，答案應該是有。趙州說，無。他在否定佛性嗎？還是在說，你問的不是狗，你只是在收集正確答案？這個無字，後來成為禪宗最有名的題目。更早一點，天台宗的湛然還主張，草木、石頭這些沒有心識的東西，也在佛性裡面。這聽起來很奇怪，可是想一想，如果山和河也在裡面，那麼傷害它們，就不只是浪費資源了。</aside>
+</section>
+<section data-n="37" id="family" lang="zh-Hant">
+<svg aria-label="如來藏思想傳到東亞與西藏" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="family-272238" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#272238" stroke="none"/></marker></defs><rect x="760" y="225" width="400" height="96" rx="10" fill="#272238"/><text x="960.0" y="285.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度的經論</text><path d="M800 325 L520 395" fill="none" stroke="#272238" stroke-width="6" marker-end="url(#family-272238)"/><path d="M1120 325 L1400 395" fill="none" stroke="#272238" stroke-width="6" marker-end="url(#family-272238)"/><rect x="200" y="405" width="640" height="84" rx="10" fill="#4F3F8C"/><text x="520.0" y="459.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">東亞</text><rect x="1080" y="405" width="640" height="84" rx="10" fill="#A94A2C"/><text x="1400.0" y="459.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">西藏</text></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>一個想法的旅行</h2>
+<div class="box white" style="left:128px;top:515px;width:270px;height:200px"><h3>中國</h3><p class="sm">天台、華嚴、<br>禪宗的底色</p></div>
+<div class="box white" style="left:414px;top:515px;width:270px;height:200px"><h3>韓國</h3><p class="sm">元曉註解<br>《起信論》</p></div>
+<div class="box white" style="left:700px;top:515px;width:270px;height:200px"><h3>日本</h3><p class="sm">「本來就覺悟」<br>的思想</p></div>
+<div class="box white" style="left:1010px;top:515px;width:381px;height:200px"><h3>「空掉別的」</h3><p class="sm">佛性真實，煩惱才空。<br>覺囊派代表。</p></div>
+<div class="box white" style="left:1411px;top:515px;width:381px;height:200px"><h3>「自己也空」</h3><p class="sm">佛性就是心的空性。<br>格魯派代表。</p></div>
+<div class="box teal" style="left:128px;top:745px;width:1664px;height:140px"><p>在印度，如來藏沒有像中觀、唯識那樣，成為獨立的大學派。<br>但是到了東亞，它成為<b>最深的底色</b>。您在寺廟裡聽到的「見性」「本來面目」，都和它有關。</p></div>
+<p class="src">各派內部還有不同的看法，圖中只列代表。韓國一欄指新羅時代的元曉（617–686）。</p>
+<aside>來看這個想法的旅行。有趣的是，在印度，如來藏沒有像中觀、唯識那樣，成為獨立的大學派。可是到了東亞，它成為最深的底色。中國的天台、華嚴、禪宗，都受它影響。韓國的元曉，為起信論寫了很有名的註解。日本發展出本來就覺悟的思想。到了西藏，爭論又開始了。有人說，佛性真實存在，空的只是煩惱。有人說，佛性就是心的空性。您在寺廟裡聽到的見性、本來面目，都和如來藏有關。</aside>
+</section>
+<section data-n="38" id="never" lang="zh-Hant">
+<svg aria-label="常不輕菩薩行禮，有人丟石頭" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="never-272238" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#272238" stroke="none"/></marker></defs><rect x="128" y="235" width="700" height="370" rx="16" fill="#F1EDFA"/><g transform="rotate(14 330 470)"><g transform="translate(330 440) scale(1.0)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#D9822B"/><path d="M-40 -56 L44 60" stroke="#A94A2C" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g></g><g transform="translate(590 512) scale(0.95)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#272238"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#8B8199"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><g transform="translate(720 512) scale(0.95)"><circle cx="0" cy="-118" r="36" fill="#D9A77E"/><path d="M-36 -124 Q-30 -166 0 -164 Q32 -166 36 -124 Q0 -146 -36 -124 Z" fill="#272238"/><path d="M-62 100 Q-58 -76 0 -76 Q58 -76 62 100 Z" fill="#6F6680"/><path d="M-16 -76 L0 -40 L16 -76" fill="none" stroke="#FFFDF8" stroke-width="7"/></g><path d="M560 330 Q480 270 400 320" fill="none" stroke="#272238" stroke-width="5" stroke-dasharray="10 12" marker-end="url(#never-272238)"/><circle cx="590" cy="332" r="14" fill="#6F6680" opacity="1"/><text x="480" y="650" text-anchor="middle" font-size="27" font-weight="500" fill="#272238" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">他對每個人行禮，有人拿石頭丟他</text></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>常不輕菩薩：把這個想法走在路上</h2>
+<div class="box deepb" style="left:870px;top:235px;width:922px;height:180px"><p class="q">「我不敢輕於汝等，汝等皆當作佛。」</p><p class="sm">《妙法蓮華經・常不輕菩薩品》</p></div>
+<div class="box white" style="left:870px;top:440px;width:922px;height:225px"><h3>他不念經，只做一件事</h3><p>看到每一個人，就行禮，說：「我不敢看不起您，因為您將來會成佛。」</p><p>被罵、被打，他就<b>跑遠一點</b>，再大聲說一次。</p></div>
+<div class="box teal" style="left:128px;top:690px;width:812px;height:195px"><h3>這部經沒有用「如來藏」這個詞</h3><p>但是，<b>如果真的相信人人都有佛性</b>，<br>走在路上，大概就是這個樣子。</p></div>
+<div class="box rust" style="left:980px;top:690px;width:812px;height:195px"><h3>請注意他很聰明</h3><p>他沒有站在那裡讓人打。<br><b>尊重別人，也要保護自己。</b></p></div>
+<p class="src">法華經原文：「避走遠住，猶高聲唱言」。對話為白話改寫。</p>
+<aside>如果真的相信人人都有佛性，會變成什麼樣的人？法華經有一位常不輕菩薩。他不念經，只做一件事，看到每一個人，就行禮，說，我不敢看不起您，因為您將來會成佛。有人覺得他瘋了，罵他，拿石頭丟他。他就跑遠一點，再大聲說一次，我不敢看不起您。這個細節很可愛，他沒有站在那裡讓人打。尊重別人，也要保護自己。這部經沒有用如來藏這個詞，可是把這個想法走在路上，大概就是這個樣子。</aside>
+</section>
+<section data-n="39" id="tomorrow" lang="zh-Hant">
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>明天早上，就可以用</h2>
+<table style="position:absolute;margin:0;font-size:26px;left:128px;top:225px;width:1664px">
+<tr><th style="width:19%">什麼時候</th><th style="width:23%">平常會說</th><th style="width:35%">換一句話</th><th style="width:23%">用到哪個比喻</th></tr>
+<tr><td>發了脾氣</td><td>我就是脾氣不好</td><td>家裡來了一位叫「生氣」的客人</td><td>主人和客人</td></tr>
+<tr><td>做錯了事</td><td>我這個人沒救了</td><td>我做壞了一件事，來想怎麼補</td><td>真金</td></tr>
+<tr><td>看到討厭的人</td><td>他就是爛</td><td>我只看見他的布</td><td>破布裡的金像</td></tr>
+<tr><td>孩子學不會</td><td>你怎麼這麼笨</td><td>你還在發芽</td><td>芒果核</td></tr>
+<tr><td>覺得自己沒用</td><td>我什麼都沒有</td><td>寶藏不會說話，我還沒聽見而已</td><td>窮人家的寶藏</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:640px;width:1010px;height:245px"><h3>一個晚上三分鐘的練習</h3><p>一、想一件今天讓您不舒服的事。<br>二、對自己說：「這是烏雲。」不必趕它走。<br>三、再問一句：<b>「是誰，看見了烏雲？」</b>停在那裡，不必回答。</p></div>
+<div class="box rust" style="left:1178px;top:640px;width:614px;height:245px"><h3>什麼時候不要用？</h3><p>別人受傷時，不要說「那只是烏雲」。先陪他，先幫忙。<br><b>這句話，只對自己說。</b></p></div>
+<p class="src">表格與練習為本簡報自擬，不能代替醫療或心理諮商。</p>
+<aside>這些話，明天早上就可以用。發了脾氣，不說我就是脾氣不好，說家裡來了一位叫生氣的客人。做錯了事，不說我沒救了，說我做壞了一件事，來想怎麼補。看到討厭的人，提醒自己，我只看見他的布。孩子學不會，就說，你還在發芽。晚上還有一個三分鐘的練習，想一件不舒服的事，說這是烏雲，再問，是誰看見了烏雲？不過請小心，別人受傷的時候，不要對他說那只是烏雲。先陪他，先幫忙。這句話，只對自己說。</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="破布打開，露出金色佛像" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1470" cy="540" r="270" fill="#4F3F8C" opacity="0.5"/><circle cx="1470" cy="540" r="190" fill="#4F3F8C" opacity="0.8"/><g transform="translate(1470 590) scale(1.9)"><circle cx="0" cy="-146" r="14" fill="#EBBB4A"/><circle cx="0" cy="-112" r="32" fill="#EBBB4A"/><path d="M-40 -74 Q0 -92 40 -74 Q62 -36 52 14 H-52 Q-62 -36 -40 -74 Z" fill="#EBBB4A"/><path d="M-104 46 Q-92 2 -42 2 H42 Q92 2 104 46 Q60 64 0 62 Q-60 64 -104 46 Z" fill="#EBBB4A"/><path d="M-34 -70 Q10 -40 44 8" stroke="#C9962B" stroke-width="5" fill="none"/><ellipse cx="0" cy="14" rx="26" ry="10" fill="#C9962B"/></g><path d="M1230 700 Q1350 640 1470 690 Q1590 640 1710 700 L1680 770 Q1580 730 1470 775 Q1360 730 1260 770 Z" fill="#8B8199"/></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　有</h3><p>每個人都有，不會壞，也不會少。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　被蓋住了</h3><p>所以要有人告訴我們，還要自己彎腰打水。</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　不是「我的」</h3><p>所以不必驕傲，也不能看不起任何人。</p></div>
+<p class="pin lg" style="left:128px;top:780px;width:1000px;color:#EBBB4A">如果只帶走一句話：<br><b>不要看不起自己，也不要看不起別人。</b></p>
+<p class="src">想多讀一點：《大方等如來藏經》很短，半小時就能讀完，本站有全文。</p>
+<aside>最後帶走三件事。第一，有。每個人都有，不會壞，也不會少。第二，被蓋住了。所以要有人告訴我們，還要自己彎下腰，一次一次地打水。第三，不是我的。所以不必驕傲，也不能看不起任何人。還記得開場的那包破布嗎？今天走出這扇門，您會遇見很多人，有的布很髒，有的布很硬，有的布寫著，不要靠近我。請您記得，每一塊布裡面，都有一尊金像。照鏡子的時候，也請記得。謝謝各位。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

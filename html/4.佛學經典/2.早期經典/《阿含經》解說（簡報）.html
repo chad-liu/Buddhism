@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有業報，而無作者：《阿含經》解說</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#1F2B28;--paper:#FBFDFC;--mist:#EAF3EE;--deep:#12302A;--teal:#1F6357;--ochre:#E2B04A;--rust:#B04A2A;--soft:#52625C}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FBFDFC;color:#1F2B28}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#52625C}
+section.dark{background:#12302A;color:#F4FAF7}
+section.dark::after{color:#D3E4DC}
+section.gold{background:#E2B04A;color:#1F2B28}
+section.gold::after{color:#1F2B28}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:52px;line-height:1.25}
+h3{font-size:32px;line-height:1.35}
+p{margin:0;font-size:28px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#B04A2A}
+.dark .eye{color:#E2B04A}
+.gold .eye{color:#1F2B28}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#52625C}
+.dark .src{color:#D3E4DC}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FFFFFF;color:#1F2B28;border:2px solid #D6E5DD}
+.mist{background:#EAF3EE;color:#1F2B28}
+.teal{background:#1F6357;color:#F4FAF7}
+.deepb{background:#12302A;color:#F4FAF7}
+.ochre{background:#E2B04A;color:#1F2B28}
+.rust{background:#B04A2A;color:#FFF7F3}
+.ghost{border:2px dashed #B9CBC4;color:#1F2B28}
+.ghostd{border:2px solid #A9CDBF;color:#F4FAF7}
+.sm{font-size:25px}
+.q{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;font-size:32px;line-height:1.55}
+.arg{padding-left:62px;text-indent:-62px}
+.arg b:first-child{display:inline-block;width:62px;text-indent:0;color:#B04A2A}
+.rust .arg b:first-child,.teal .arg b:first-child,.deepb .arg b:first-child{color:#E2B04A}
+.lg{font-size:33px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#B04A2A}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:12px 14px;color:#1F6357}
+td{text-align:left;padding:12px 14px}
+
+html,body{margin:0;height:100%;background:#091712;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #D6E5DD}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #B9CBC4;border-radius:6px;background:#12302A;color:#F4FAF7;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#091712;color:#F4FAF7;font-size:20px;line-height:1.7;border-top:2px solid #E2B04A;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E2B04A}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="五支燭火相傳，代表五陰" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="cover-E2B04A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E2B04A" stroke="none"/></marker></defs><rect x="1088" y="500" width="84" height="230" rx="12" fill="#F4FAF7"/><path d="M1130 380 C1176 430 1164 488 1130 490 C1096 488 1084 430 1130 380Z" fill="#E2B04A"/><text x="1130" y="630" text-anchor="middle" font-size="52" font-weight="700" fill="#12302A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">色</text><path d="M1152 400 C1190 345 1225 345 1256 394" fill="none" stroke="#E2B04A" stroke-width="5" marker-end="url(#cover-E2B04A)"/><rect x="1238" y="500" width="84" height="230" rx="12" fill="#F4FAF7"/><path d="M1280 380 C1326 430 1314 488 1280 490 C1246 488 1234 430 1280 380Z" fill="#E2B04A"/><text x="1280" y="630" text-anchor="middle" font-size="52" font-weight="700" fill="#12302A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">受</text><path d="M1302 400 C1340 345 1375 345 1406 394" fill="none" stroke="#E2B04A" stroke-width="5" marker-end="url(#cover-E2B04A)"/><rect x="1388" y="500" width="84" height="230" rx="12" fill="#F4FAF7"/><path d="M1430 380 C1476 430 1464 488 1430 490 C1396 488 1384 430 1430 380Z" fill="#E2B04A"/><text x="1430" y="630" text-anchor="middle" font-size="52" font-weight="700" fill="#12302A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">想</text><path d="M1452 400 C1490 345 1525 345 1556 394" fill="none" stroke="#E2B04A" stroke-width="5" marker-end="url(#cover-E2B04A)"/><rect x="1538" y="500" width="84" height="230" rx="12" fill="#F4FAF7"/><path d="M1580 380 C1626 430 1614 488 1580 490 C1546 488 1534 430 1580 380Z" fill="#E2B04A"/><text x="1580" y="630" text-anchor="middle" font-size="52" font-weight="700" fill="#12302A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">行</text><path d="M1602 400 C1640 345 1675 345 1706 394" fill="none" stroke="#E2B04A" stroke-width="5" marker-end="url(#cover-E2B04A)"/><rect x="1688" y="500" width="84" height="230" rx="12" fill="#F4FAF7"/><path d="M1730 380 C1776 430 1764 488 1730 490 C1696 488 1684 430 1730 380Z" fill="#E2B04A"/><text x="1730" y="630" text-anchor="middle" font-size="52" font-weight="700" fill="#12302A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><text x="1430" y="800" text-anchor="middle" font-size="30" font-weight="500" fill="#D3E4DC" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">火一直傳下去，沒有誰在搬運它</text></svg>
+<p class="pin" style="left:128px;top:250px;width:820px;font-size:32px;font-weight:700;color:#E2B04A">給有佛學基礎的哲學研究生</p>
+<h1 class="pin" style="left:128px;top:320px;width:900px;font-size:104px">有業報，<br>而無作者</h1>
+<p class="pin big" style="left:128px;top:610px;width:860px;font-size:46px;color:#EAF3EE">《阿含經》解說</p>
+<p class="pin" style="left:128px;top:700px;width:860px;font-size:32px;color:#D3E4DC">四部經，一個問題：沒有主人，怎麼說明一切？</p>
+<aside>各位好，今天讀阿含經。阿含不是一本書，是四部經集，加起來將近兩百萬字，不可能一頁一頁讀完。所以我們抓住一句話，雜阿含說的，有業報而無作者。行為有結果，可是找不到做的人。這句話很短，卻把整部阿含的哲學都帶進來了，沒有主人，記憶、責任、輪迴、解脫，要怎麼說明？請看右邊的圖，燭火一支傳一支，火一直傳下去，沒有誰在搬運它。這是後來的人常用的比喻，今天五十頁，我們就看經文自己怎麼說。</aside>
+</section>
+<section data-n="2" id="puzzle" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>核心難題：有結果，卻沒有做的人</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:190px"><p class="q">「眼不實而生，生已盡滅，有業報而無作者，<br>此陰滅已，異陰相續，除俗數法。」</p><p class="sm">《雜阿含經》第 335 經，〈第一義空經〉</p></div>
+<div class="box white" style="left:128px;top:435px;width:812px;height:240px"><h3>看起來不能同時成立</h3><p class="arg"><b>P1</b>行為會帶來結果。（有業報）</p><p class="arg"><b>P2</b>找不到做行為的人。（無作者）</p><p class="arg"><b>Q</b>那麼，結果是<b>誰的</b>？</p></div>
+<div class="box white" style="left:980px;top:435px;width:812px;height:240px"><h3>經文的線索</h3><p><b>「此陰滅已，異陰相續」</b>：前一組滅了，另一組接著生起。</p><p><b>「除俗數法」</b>：日常約定的說法除外。</p></div>
+<div class="box teal" style="left:128px;top:705px;width:1664px;height:180px"><h3>這是整部《阿含經》的核心實驗</h3><p>把「主人」從說明裡拿掉，只留下<b>條件</b>，看看還能不能說明感覺、記憶、道德和解脫。</p></div>
+<p class="src">大正藏 99 號。「陰」就是後來譯的「蘊」。論證形式為本簡報所加。</p>
+<aside>請看這段經文，出自雜阿含第三三五經。眼睛不實而生，生已盡滅，有業報而無作者，這一組身心滅了，另一組接著生起。看起來有兩句話不能同時成立。第一，行為會帶來結果。第二，找不到做行為的人。那麼結果是誰的？經文留下兩條線索，一條是相續，一條是，除俗數法，日常約定的說法除外。我把它看成一個實驗，把主人從說明裡拿掉，只留下條件，看看還能不能說明感覺、記憶、道德和解脫。今天各位就是審查這個實驗的人。</aside>
+</section>
+<section data-n="3" id="map" lang="zh-Hant">
+<svg aria-label="四部阿含的字數比較" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="1664" height="400" rx="16" fill="#EAF3EE"/><text x="1690" y="262" text-anchor="middle" font-size="25" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「無常」每萬字</text><text x="330" y="322" text-anchor="end" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《雜阿含》</text><rect x="360" y="280" width="479" height="60" rx="6" fill="#1F6357"/><text x="854.8799999999999" y="320" text-anchor="start" font-size="27" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">58 萬字</text><text x="1040" y="320" text-anchor="start" font-size="27" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1362 經，短，按主題分類</text><text x="1690" y="321" text-anchor="middle" font-size="32" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">12.0</text><text x="330" y="402" text-anchor="end" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《中阿含》</text><rect x="360" y="360" width="530" height="60" rx="6" fill="#2F6E8E"/><text x="905.7199999999999" y="400" text-anchor="start" font-size="27" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">65 萬字</text><text x="1040" y="400" text-anchor="start" font-size="27" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">222 經，中等長度，論理細密</text><text x="1690" y="401" text-anchor="middle" font-size="32" font-weight="700" fill="#2F6E8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2.2</text><text x="330" y="482" text-anchor="end" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《長阿含》</text><rect x="360" y="440" width="202" height="60" rx="6" fill="#B04A2A"/><text x="577.72" y="480" text-anchor="start" font-size="27" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">25 萬字</text><text x="1040" y="480" text-anchor="start" font-size="27" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">30 經，長，多故事與論辯</text><text x="1690" y="481" text-anchor="middle" font-size="32" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3.5</text><text x="330" y="562" text-anchor="end" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《增壹阿含》</text><rect x="360" y="520" width="372" height="60" rx="6" fill="#8A6A14"/><text x="748.28" y="560" text-anchor="start" font-size="27" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">45 萬字</text><text x="1040" y="560" text-anchor="start" font-size="27" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">按數字一到十一排列</text><text x="1690" y="561" text-anchor="middle" font-size="32" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3.6</text></svg>
+<p class="eye">開場</p>
+<h2>四部阿含：篇幅與性格</h2>
+<div class="box white" style="left:128px;top:645px;width:812px;height:240px"><h3>「阿含」是什麼意思？</h3><p><span style="font-family:Arial">Āgama</span>：<b>傳來的東西</b>。僧肇的序譯成「法歸」，說萬善都歸向這裡。</p><p>它不是書名，是<b>一類經典</b>的名稱。</p></div>
+<div class="box teal" style="left:980px;top:645px;width:812px;height:240px"><h3>四部各有性格</h3><p>《雜阿含》談「無常」的密度，是《中阿含》的<b>五倍</b>以上：它最像一本<b>教理手冊</b>。</p><p>今天的引文，大半出自這一部。</p></div>
+<p class="src">字數與次數為本簡報依 CBETA 電子文本計算，含標點與卷首文字，只看比例。僧肇序見《長阿含經》。</p>
+<aside>先認識材料。漢譯的阿含有四部。雜阿含，一千三百多經，都很短，按主題分類。中阿含，兩百二十二經，中等長度，論理細密。長阿含，三十經，篇幅長，多故事和論辯。增壹阿含，按數字排列，從一法到十一法。右邊我數了無常這個詞，雜阿含每一萬字出現十二次，中阿含只有兩次多，所以雜阿含最像一本教理手冊。阿含的意思是，傳來的東西。僧肇的序，譯成法歸。今天的引文，大半出自雜阿含。</aside>
+</section>
+<section data-n="4" id="route" lang="zh-Hant">
+<svg aria-label="六個爭點" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><text x="228" y="250" text-anchor="middle" font-size="26" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">爭點</text><text x="860" y="250" text-anchor="middle" font-size="26" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">具體的問題</text><text x="1600" y="250" text-anchor="middle" font-size="26" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">段落與頁</text><rect x="128" y="275" width="200" height="80" rx="10" fill="#1F6357"/><text x="228.0" y="326.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">文本</text><rect x="355" y="275" width="1040" height="80" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="875.0" y="326.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">口傳的經，能相信到什麼程度？</text><rect x="1425" y="275" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="1608.5" y="325.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一　第 7–14 頁</text><rect x="128" y="373" width="200" height="80" rx="10" fill="#B04A2A"/><text x="228.0" y="424.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">自我</text><rect x="355" y="373" width="1040" height="80" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="875.0" y="424.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五陰裡面，為什麼找不到我？</text><rect x="1425" y="373" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="1608.5" y="423.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二　第 15–22 頁</text><rect x="128" y="471" width="200" height="80" rx="10" fill="#2F6E8E"/><text x="228.0" y="522.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">因果</text><rect x="355" y="471" width="1040" height="80" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="875.0" y="522.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有主人，怎麼說明連續？</text><rect x="1425" y="471" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="1608.5" y="521.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三　第 23–30 頁</text><rect x="128" y="569" width="200" height="80" rx="10" fill="#8A6A14"/><text x="228.0" y="620.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">世界</text><rect x="355" y="569" width="1040" height="80" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="875.0" y="620.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">什麼可以說？什麼不回答？</text><rect x="1425" y="569" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="1608.5" y="619.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">四　第 31–36 頁</text><rect x="128" y="667" width="200" height="80" rx="10" fill="#5E7F35"/><text x="228.0" y="718.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">實踐</text><rect x="355" y="667" width="1040" height="80" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="875.0" y="718.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無我的人，怎麼負責、怎麼生活？</text><rect x="1425" y="667" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="1608.5" y="717.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五　第 37–44 頁</text><rect x="128" y="765" width="200" height="80" rx="10" fill="#12302A"/><text x="228.0" y="816.88" text-anchor="middle" font-size="33" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">評價</text><rect x="355" y="765" width="1040" height="80" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="875.0" y="816.16" text-anchor="middle" font-size="31" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">這個實驗成功了嗎？</text><rect x="1425" y="765" width="367" height="80" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="1608.5" y="815.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">六　第 45–50 頁</text></svg>
+<p class="eye">開場</p>
+<h2>六個爭點</h2>
+<p class="src">頁碼為本簡報的頁碼。</p>
+<aside>今天分成六段，每段一個爭點。第一，文本，口傳了幾百年的經，能相信到什麼程度？第二，自我，把身心拆成五陰，為什麼找不到我？第三，因果，沒有主人，怎麼說明連續？第四，世界，什麼可以說，什麼問題佛陀不回答，為什麼不回答？第五，實踐，無我的人，怎麼負責，怎麼生活，怎麼看社會的不平等？第六，評價，這個實驗成功了嗎？第二段和第三段是一對，一個負責拆，一個負責重新說明，是全場的重心。</aside>
+</section>
+<section data-n="5" id="sample" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>讀一部經：《雜阿含》第一經</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:12%">部分</th><th style="width:42%">經文</th><th style="width:46%">作用</th></tr>
+<tr><td>場合</td><td>「如是我聞：一時，佛住舍衛國……」</td><td>交代出處，方便記憶</td></tr>
+<tr><td>觀察</td><td>「當觀色無常。」</td><td>對象換成受、想、行、識，再說一遍</td></tr>
+<tr><td>推進</td><td>「正觀者，則生厭離」</td><td>從看見，到不想抓</td></tr>
+<tr><td>結果</td><td>「喜貪盡者，說心解脫」</td><td>解脫＝不再抓</td></tr>
+<tr><td>擴充</td><td>「苦、空、非我，亦復如是」</td><td>一句話，等於又多了三部經</td></tr>
+</table>
+<div class="box white" style="left:128px;top:640px;width:812px;height:245px"><h3>短，但是可以展開</h3><p>對象有五個，方法有四個：無常、苦、空、非我。<b>五乘四</b>，一共二十種觀察。</p><p>它像一個<b>公式</b>，不像一篇文章。</p></div>
+<div class="box teal" style="left:980px;top:640px;width:812px;height:245px"><h3>注意論證的方向</h3><p>它不是「先證明無常，<b>再</b>推出應該離開」。</p><p>而是：真的<b>看見</b>無常，自然就不想抓。認識和態度，是同一件事的兩面。</p></div>
+<p class="src">大正藏 99 號，第 1 經，引文有節略。</p>
+<aside>讀阿含最好的方法，是真的讀一部。雜阿含第一經，只有兩百多字。先交代場合，如是我聞，佛住舍衛國。接著，當觀色無常。正觀者，則生厭離，喜貪盡者，說心解脫。最後一句，苦、空、非我，亦復如是。短，可是可以展開，五個對象，四種方法，一共二十種觀察。它像一個公式，不像一篇文章。請注意論證的方向，它不是先證明無常，再推出應該離開，而是，真的看見無常，自然就不想抓。認識和態度，是同一件事的兩面。</aside>
+</section>
+<section data-n="6" id="rules" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>怎麼讀：分清楚四個層次</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:20%">層次</th><th style="width:44%">在說什麼</th><th style="width:36%">本簡報怎麼標示</th></tr>
+<tr><td>經文</td><td>漢譯四阿含，註明經號</td><td>用「」引出</td></tr>
+<tr><td>部派的解釋</td><td>說一切有部、經量部、犢子部等</td><td>說明是誰的解釋</td></tr>
+<tr><td>後來的發展</td><td>《中論》《俱舍論》等引用阿含</td><td>另外標出</td></tr>
+<tr><td>現代研究</td><td>文獻比對、歷史批判</td><td>只取大意，附上作者</td></tr>
+</table>
+<div class="box white" style="left:128px;top:555px;width:812px;height:330px"><h3>譯語對照</h3><p><b>陰</b>＝蘊　　<b>入處</b>＝處<br><b>非我</b>＝無我　<b>無間等</b>＝現觀<br><b>正志</b>＝正思惟　<b>正方便</b>＝正精進<br><b>苦習</b>＝苦集　<b>更樂</b>＝觸</p><p>四部的譯者不同，譯語也不同。</p></div>
+<div class="box teal" style="left:980px;top:555px;width:812px;height:330px"><h3>今天的兩條規則</h3><p><b>一、先問經文，再問部派。</b><br>「三世因果」「極微」等，多半是後來的整理。</p><p><b>二、不把「早」當成「對」。</b><br>歷史上比較早，不等於哲學上比較好。</p></div>
+<p class="src">譯語依四部漢譯整理，非完整對照。</p>
+<aside>正式開始以前，先分清楚四個層次。第一是經文本身，我會註明經號。第二是部派的解釋，例如說一切有部、經量部。第三是後來的發展，中論和俱舍論，都大量引用阿含。第四是現代研究。左下角是譯語對照，陰就是蘊，非我就是無我，無間等就是現觀。右邊是今天的兩條規則。第一，先問經文，再問部派，三世因果這類整齊的說法，多半是後來的整理。第二，不要把早當成對，歷史上比較早，不等於哲學上比較好。</aside>
+</section>
+<section data-n="7" id="oral" lang="zh-Hant">
+<svg aria-label="歡喜奉行次數" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="1000" height="400" rx="16" fill="#EAF3EE"/><text x="330" y="328" text-anchor="end" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">雜阿含</text><rect x="350" y="290" width="597" height="54" rx="6" fill="#1F6357"/><text x="960.88" y="327" text-anchor="start" font-size="27" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">829 次</text><text x="330" y="404" text-anchor="end" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">增壹阿含</text><rect x="350" y="366" width="325" height="54" rx="6" fill="#8A6A14"/><text x="688.72" y="403" text-anchor="start" font-size="27" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">451 次</text><text x="330" y="480" text-anchor="end" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中阿含</text><rect x="350" y="442" width="235" height="54" rx="6" fill="#2F6E8E"/><text x="599.44" y="479" text-anchor="start" font-size="27" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">327 次</text><text x="330" y="556" text-anchor="end" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">長阿含</text><rect x="350" y="518" width="21" height="54" rx="6" fill="#B04A2A"/><text x="384.88" y="555" text-anchor="start" font-size="27" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">29 次</text><text x="628" y="262" text-anchor="middle" font-size="28" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「歡喜奉行」出現的次數</text></svg>
+<p class="eye">一　經是怎麼留下來的</p>
+<h2>口傳：重複是技術，不是囉嗦</h2>
+<div class="box white" style="left:1168px;top:215px;width:624px;height:400px"><h3>重複，是一種技術</h3><p>沒有書寫的時候，<b>固定的句子</b>就是檔案格式。</p><p>同樣的開頭、同樣的結尾、同義詞連用、<b>由短到長</b>排列，都幫助一群人<b>合誦</b>，互相糾正。</p></div>
+<div class="box rust" style="left:128px;top:645px;width:812px;height:240px"><h3>口傳會產生什麼錯誤？</h3><p>整段<b>搬移</b>、順序調換、用熟悉的套語<b>補上</b>空缺。</p><p>比較少見的是：憑空寫出一篇新的哲學。</p></div>
+<div class="box teal" style="left:980px;top:645px;width:812px;height:240px"><h3>讀的時候</h3><p>重複的句子是<b>容器</b>，不重複的句子才是<b>內容</b>。</p><p>看到一部經突然離開套語，就要慢下來：<b>「有業報而無作者」</b>就是這樣的句子。</p></div>
+<p class="src">次數為本簡報依 CBETA 文本計算。口傳特徵綜合 Anālayo、Wynne 等人的研究，為大意；實際的背誦方式仍有爭論。</p>
+<aside>第一段，經是怎麼留下來的。初讀阿含，很多人受不了它的重複。左邊我數了結尾的套語，歡喜奉行，雜阿含就有八百多次。可是在沒有書寫的時代，固定的句子就是檔案格式，一群人一起背，互相糾正。口傳當然會出錯，常見的錯是整段搬移，順序調換，用熟悉的套語補上空缺。比較少見的，是憑空寫出一篇新的哲學。所以讀的時候，把重複的句子當成容器，不重複的句子才是內容。看到一部經突然離開套語，就要慢下來。</aside>
+</section>
+<section data-n="8" id="council" lang="zh-Hant">
+<svg aria-label="第一次結集的步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="council-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><path d="M518 315 L542 315" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#council-1F2B28)"/><path d="M944 315 L968 315" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#council-1F2B28)"/><path d="M1370 315 L1394 315" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#council-1F2B28)"/></svg>
+<p class="eye">一　經是怎麼留下來的</p>
+<h2>結集：傳說怎麼說明編輯</h2>
+<div class="box mist c" style="left:128px;top:215px;width:386px;height:200px"><h3>佛陀入滅</h3><p>五百位比丘<br>在王舍城集會</p></div>
+<div class="box mist c" style="left:554px;top:215px;width:386px;height:200px"><h3>大迦葉發問</h3><p>在哪裡說？<br>對誰說？</p></div>
+<div class="box ochre c" style="left:980px;top:215px;width:386px;height:200px"><h3>阿難誦出</h3><p>「我聞」的我，<br>就是阿難</p></div>
+<div class="box teal c" style="left:1406px;top:215px;width:386px;height:200px"><h3>分類編集</h3><p>長、中、雜、<br>增一、雜藏</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:445px;width:1664px">
+<tr><th style="width:22%">律典的分類說明</th><th style="width:36%">《五分律》</th><th style="width:42%">《四分律》</th></tr>
+<tr><td>長</td><td>「此是長經，今集為一部」</td><td>「一切長經，為《長阿含》」</td></tr>
+<tr><td>雜</td><td>對比丘、天子、天女等所說</td><td>「雜比丘、比丘尼……」，再加上諸天、魔、梵王</td></tr>
+<tr><td>增一</td><td>「從一法，增至十一法」</td><td>「從一事至十事、從十事至十一事」</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:715px;width:812px;height:170px"><h3>這是歷史，還是傳說？</h3><p>各部派的律都有這個故事，細節不同。<b>集會</b>可能有，<b>一次編完四部</b>不太可能。</p></div>
+<div class="box teal" style="left:980px;top:715px;width:812px;height:170px"><h3>一個反對的聲音</h3><p>《四分律》記富羅那遲到，要求<b>重新聽一遍</b>。連傳說自己，也留下了不一致的痕跡。</p></div>
+<p class="src">《五分律》卷三十、《四分律》卷五十四。「可能」「不太可能」為學界多數看法的大意。</p>
+<aside>傳統的說法是第一次結集。佛陀入滅後，五百位比丘在王舍城集會，大迦葉發問，阿難誦出，如是我聞的我，就是阿難，最後分類編集。五分律和四分律都說明了分類的方法，長的集成長阿含，從一法增到十一法的，集成增一。這是歷史還是傳說？各部派的律都有這個故事，細節卻不同。集會可能有，一次編完四部，不太可能。很有意思的是，四分律還記了富羅那遲到，要求重新聽一遍。連傳說自己，也留下了不一致的痕跡。</aside>
+</section>
+<section data-n="9" id="schools" lang="zh-Hant">
+<p class="eye">一　經是怎麼留下來的</p>
+<h2>四部阿含，來自不同的部派</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:20%">漢譯</th><th style="width:30%">通常的部派歸屬</th><th style="width:24%">把握程度</th><th style="width:26%">相對應的巴利</th></tr>
+<tr><td>《長阿含》</td><td>法藏部</td><td>高</td><td>《長部》34 經</td></tr>
+<tr><td>《中阿含》</td><td>說一切有部系</td><td>較高，仍有討論</td><td>《中部》152 經</td></tr>
+<tr><td>《雜阿含》</td><td>（根本）說一切有部系</td><td>較高</td><td>《相應部》</td></tr>
+<tr><td>《增壹阿含》</td><td>大眾部？其他部派？</td><td><b>低，爭議很大</b></td><td>《增支部》</td></tr>
+</table>
+<div class="box white" style="left:128px;top:560px;width:812px;height:325px"><h3>四部阿含，不是一套書</h3><p>四部<b>來自不同的部派</b>，由不同的人，先後帶到中國。</p><p>像從四個圖書館，各借到一冊：放在一起剛好四冊，但是原來<b>不屬於同一套</b>。</p></div>
+<div class="box teal" style="left:980px;top:560px;width:812px;height:325px"><h3>這反而是優點</h3><p>巴利聖典是<b>一個</b>部派的完整藏書。漢譯阿含是<b>幾個</b>部派的抽樣。兩邊各有用處。</p><p>兩邊分開傳了很久，如果說法一致，就比較可能是<b>分家以前</b>就有的。</p></div>
+<p class="src">歸屬依一般研究所述；Anālayo 提醒，「歸屬」指傳誦的系統，不是固定的標籤。</p>
+<aside>四部阿含，其實不是一套書。長阿含，一般認為屬於法藏部。中阿含和雜阿含，屬於說一切有部的系統，細節還有討論。增壹阿含爭議最大，有人說是大眾部，也有人反對。就像從四個圖書館，各借到一冊，放在一起剛好四冊，但原來不屬於同一套。這反而是優點。巴利聖典，是一個部派的完整藏書，漢譯阿含，是好幾個部派的樣本。兩邊分開傳了很久，如果說法一致，就比較可能，是分家以前就有的。這是比較研究的基本想法，後面會檢查它的限制。</aside>
+</section>
+<section data-n="10" id="translate" lang="zh-Hant">
+<svg aria-label="四阿含漢譯年代" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="1664" height="330" rx="16" fill="#EAF3EE"/><path d="M200 385 H1720" stroke="#1F2B28" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M295 377 V393" stroke="#1F2B28" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="295.0" y="428" text-anchor="middle" font-size="24" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">380</text><path d="M485 377 V393" stroke="#1F2B28" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="485.0" y="428" text-anchor="middle" font-size="24" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">390</text><path d="M675 377 V393" stroke="#1F2B28" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="675.0" y="428" text-anchor="middle" font-size="24" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">400</text><path d="M865 377 V393" stroke="#1F2B28" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="865.0" y="428" text-anchor="middle" font-size="24" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">410</text><path d="M1055 377 V393" stroke="#1F2B28" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1055.0" y="428" text-anchor="middle" font-size="24" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">420</text><path d="M1245 377 V393" stroke="#1F2B28" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1245.0" y="428" text-anchor="middle" font-size="24" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">430</text><path d="M1435 377 V393" stroke="#1F2B28" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1435.0" y="428" text-anchor="middle" font-size="24" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">440</text><path d="M1625 377 V393" stroke="#1F2B28" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1625.0" y="428" text-anchor="middle" font-size="24" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">450</text><circle cx="380.5" cy="385" r="13" fill="#8A6A14" opacity="1"/><path d="M380 325 V385" stroke="#8A6A14" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="380.5" y="268" text-anchor="middle" font-size="30" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">增壹阿含初譯</text><text x="380.5" y="305" text-anchor="middle" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">曇摩難提、竺佛念</text><circle cx="627.5" cy="385" r="13" fill="#2F6E8E" opacity="1"/><path d="M628 445 V385" stroke="#2F6E8E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="627.5" y="482" text-anchor="middle" font-size="30" font-weight="700" fill="#2F6E8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中阿含</text><text x="627.5" y="519" text-anchor="middle" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">僧伽提婆</text><circle cx="922.0" cy="385" r="13" fill="#B04A2A" opacity="1"/><path d="M922 325 V385" stroke="#B04A2A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="922.0" y="268" text-anchor="middle" font-size="30" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">長阿含</text><text x="922.0" y="305" text-anchor="middle" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛陀耶舍、竺佛念</text><circle cx="1416.0" cy="385" r="13" fill="#1F6357" opacity="1"/><path d="M1416 445 V385" stroke="#1F6357" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="1416.0" y="482" text-anchor="middle" font-size="30" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">雜阿含</text><text x="1416.0" y="519" text-anchor="middle" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">求那跋陀羅</text></svg>
+<p class="eye">一　經是怎麼留下來的</p>
+<h2>六十年間，四部先後譯成漢文</h2>
+<div class="box white" style="left:128px;top:575px;width:812px;height:310px"><h3>《增壹阿含》的一個疑點</h3><p>道安的序說，初譯本是<b>四十一卷</b>、四百七十二經。今天的本子是<b>五十一卷</b>，藏經題為僧伽提婆譯。</p><p>Radich 認為，道安死後，它又被<b>改動過</b>。</p></div>
+<div class="box teal" style="left:980px;top:575px;width:812px;height:310px"><h3>六十年譯完，一千五百年少人讀</h3><p>譯出的時候，般若、法華、涅槃經也來了。判教把阿含放在<b>最初的階段</b>，稱為小乘。</p><p>二十世紀，因為和巴利聖典比較，它才重新被看見。</p></div>
+<p class="src">道安序見大正藏 125 號卷首。年代依一般說法。Radich 的研究發表於 2017、2025 年，此為大意。</p>
+<aside>四部阿含，在六十年間先後譯成漢文。最早是增壹阿含，三八四年在長安開始。接著中阿含，三九七年。長阿含，四一三年。最後雜阿含，四三五年起在南方譯出。增壹阿含有個疑點，道安的序說，初譯本是四十一卷，今天的本子卻是五十一卷，譯者也題成別人。學者 Radich 認為，道安死後，這部書又被改動過。譯出來以後，般若、法華、涅槃經也來了，判教把阿含放在最初階段，稱為小乘，很少人讀，直到二十世紀，才重新被看見。</aside>
+</section>
+<section data-n="11" id="angas" lang="zh-Hant">
+<svg aria-label="雜阿含次序的復原" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="angas-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><path d="M518 317 L542 317" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#angas-1F2B28)"/><path d="M944 317 L968 317" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#angas-1F2B28)"/><path d="M1370 317 L1394 317" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#angas-1F2B28)"/><rect x="128" y="450" width="1000" height="435" rx="16" fill="#EAF3EE"/><text x="628" y="498" text-anchor="middle" font-size="30" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">復原後的骨架</text><rect x="170" y="525" width="280" height="70" rx="10" fill="#B04A2A"/><text x="310.0" y="571.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五陰</text><rect x="470" y="525" width="616" height="70" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="778.0" y="570.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">身心是什麼</text><rect x="170" y="611" width="280" height="70" rx="10" fill="#8A6A14"/><text x="310.0" y="657.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">六入處</text><rect x="470" y="611" width="616" height="70" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="778.0" y="656.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">怎麼接觸世界</text><rect x="170" y="697" width="280" height="70" rx="10" fill="#2F6E8E"/><text x="310.0" y="743.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">緣起、諦</text><rect x="470" y="697" width="616" height="70" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="778.0" y="742.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">怎麼生起、怎麼停止</text><rect x="170" y="783" width="280" height="70" rx="10" fill="#5E7F35"/><text x="310.0" y="829.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">道品</text><rect x="470" y="783" width="616" height="70" rx="10" fill="#FFFFFF" stroke="#A9CDBF" stroke-width="3"/><text x="778.0" y="828.44" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">怎麼修行</text></svg>
+<p class="eye">一　經是怎麼留下來的</p>
+<h2>《雜阿含》的拼圖：次序怎麼復原？</h2>
+<div class="box mist c" style="left:128px;top:215px;width:386px;height:205px"><h3>發現次序亂了</h3><p>五十卷裡，<br>內容前後不接</p></div>
+<div class="box mist c" style="left:554px;top:215px;width:386px;height:205px"><h3>找到參考本</h3><p>《瑜伽師地論》<br>逐段解釋過它</p></div>
+<div class="box ochre c" style="left:980px;top:215px;width:386px;height:205px"><h3>對照重排</h3><p>呂澂提出，<br>印順完成</p></div>
+<div class="box teal c" style="left:1406px;top:215px;width:386px;height:205px"><h3>剔除外來的</h3><p>兩卷其實是<br>阿育王的故事</p></div>
+<div class="box white" style="left:1168px;top:450px;width:624px;height:205px"><h3>為什麼論裡會有？</h3><p>《瑜伽師地論・攝事分》按照雜阿含的<b>次序</b>寫解釋，像一把留下來的鑰匙。</p></div>
+<div class="box teal" style="left:1168px;top:680px;width:624px;height:205px"><h3>骨架本身就是哲學</h3><p>它不從<b>宇宙</b>或<b>神</b>開始，而從<b>經驗的結構</b>開始。這個次序，比單一句子更能說明立場。</p></div>
+<p class="src">印順《雜阿含經論會編》。大正藏本第 604、640、641 經與阿育王、優波掘多有關。骨架為簡化的示意。</p>
+<aside>雜阿含有一個精彩的偵探故事。今天的五十卷，次序是亂的，內容前後不接。二十世紀，呂澂發現，瑜伽師地論的攝事分，正是按照雜阿含的次序寫的解釋，像一把留下來的鑰匙。印順法師根據它，完成了整部的重編，也確認其中兩卷，其實是阿育王的故事，後來誤放進去的。復原以後，骨架很清楚，先講五陰，再講六入處，再講緣起和諦，最後是道品。它不從宇宙或神開始，而從經驗的結構開始，這個次序本身就是哲學。</aside>
+</section>
+<section data-n="12" id="parallel" lang="zh-Hant">
+<p class="eye">一　經是怎麼留下來的</p>
+<h2>南北對照：同一部經的兩個版本</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:18%">比較點</th><th style="width:42%">《雜阿含》301 經</th><th style="width:40%">巴利《相應部》12.15</th></tr>
+<tr><td>問題</td><td>什麼是正見？</td><td>相同</td></tr>
+<tr><td>二邊</td><td>世間依「若有、若無」</td><td>相同</td></tr>
+<tr><td>理由</td><td>看見集，不說無；看見滅，不說有</td><td>相同</td></tr>
+<tr><td>另一組說法</td><td>（沒有）</td><td>「一切有」「一切無」是兩個極端</td></tr>
+<tr><td>結尾</td><td>迦旃延「成阿羅漢」</td><td>沒有這一句</td></tr>
+</table>
+<div class="box white" style="left:128px;top:640px;width:812px;height:245px"><h3>怎麼解釋差異？</h3><p>核心的論證，兩邊<b>一樣</b>。差異出在<b>擴充</b>和<b>結尾</b>：正是口傳最容易變動的地方。</p></div>
+<div class="box teal" style="left:980px;top:640px;width:812px;height:245px"><h3>比較研究的收穫</h3><p>不必問「哪一本才是對的」。</p><p>要問：<b>兩本共有的是什麼？</b>各自<b>多出來的</b>，又透露了傳誦者在意什麼？</p></div>
+<p class="src">巴利內容為大意。這部經後來被《中論》引用，見第 25 頁。</p>
+<aside>來做一次實際的比較。雜阿含三○一經，和巴利相應部十二之十五，是同一部經。問題相同，什麼是正見。二邊相同，世間依若有若無。理由也相同，看見集，就不說無，看見滅，就不說有。差異在哪裡？巴利多了一組，一切有，一切無，漢譯沒有。漢譯的結尾說迦旃延成阿羅漢，巴利沒有。核心的論證一樣，差異出在擴充和結尾，正是口傳最容易變動的地方。所以不必問哪一本才對，要問共有的是什麼，多出來的又透露了什麼。</aside>
+</section>
+<section data-n="13" id="method" lang="zh-Hant">
+<p class="eye">一　經是怎麼留下來的</p>
+<h2>能不能回到佛陀？</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:270px"><h3>比較樂觀的一方</h3><p>Gombrich、Wynne、Sujato 與 Brahmali 等人：南北傳高度一致，社會背景也相合，核心可追到<b>佛陀的時代或稍晚</b>。</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:270px"><h3>比較懷疑的一方</h3><p>Schopen 等人：現存寫本很晚，經文說的是<b>理想</b>。要知道實際情況，應該先看<b>碑銘和考古</b>。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:510px;width:1664px">
+<tr><th style="width:36%">論證</th><th style="width:28%">支持什麼</th><th style="width:36%">弱點</th></tr>
+<tr><td>南北傳一致</td><td>分家以前就有</td><td>分家以後也可能互相借用</td></tr>
+<tr><td>犍陀羅語寫本（約西元一世紀起）</td><td>文本比想像中更早</td><td>離佛陀仍有幾百年</td></tr>
+<tr><td>內容尷尬、不像捏造</td><td>比較可信</td><td>什麼算「尷尬」，由我們判斷</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:775px;width:1664px;height:110px"><p class="lg">合理的結論：可以談「<b>早期佛教共有的思想</b>」，談「佛陀的原話」就超過證據了。</p></div>
+<p class="src">各家立場為大意；犍陀羅語寫本年代，各批說法不一。</p>
+<aside>那麼，能不能回到佛陀本人？比較樂觀的一方，像 Gombrich、Wynne，還有 Sujato 和 Brahmali，認為南北傳高度一致，核心可以追到佛陀的時代或稍晚。比較懷疑的一方，像 Schopen，說現存寫本很晚，經文寫的是理想，要知道實際情況，應該先看碑銘和考古。中間的表，列出三個常見的論證，每一個都有弱點。例如南北一致，也可能是分家以後互相借用。合理的結論是，可以談早期佛教共有的思想，談佛陀的原話，就超過證據了。</aside>
+</section>
+<section data-n="14" id="later" lang="zh-Hant">
+<p class="eye">一　經是怎麼留下來的</p>
+<h2>阿含裡的年輪：晚期的成分</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:190px"><p class="q">「菩薩發意趣大乘，<br>如來說此種種別。」</p><p class="sm">《增壹阿含經・序品》</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:190px"><h3>阿含裡面有「大乘」？</h3><p>同一品還列出<b>六度</b>，並說彌勒讚歎這次編集。這明顯是<b>後來</b>的眼光。</p></div>
+<div class="box white" style="left:128px;top:435px;width:812px;height:215px"><h3>經文自己的檢驗法：四大教法</h3><p>《遊行經》：聽到有人說「這是佛說的」，<b>「不應不信，亦不應毀」</b>，要拿經、律、法來比對。</p></div>
+<div class="box white" style="left:980px;top:435px;width:812px;height:215px"><h3>這是什麼標準？</h3><p>不是問「<b>誰</b>說的」，而是問「和已知的教法<b>合不合</b>」。這是<b>融貫</b>的標準，不是歷史的標準。</p></div>
+<div class="box rust" style="left:128px;top:680px;width:812px;height:205px"><h3>標準的弱點</h3><p>如果新說法<b>合得上</b>，就可以進來。所以這把尺，既能擋住新經，也能<b>放行</b>新經。</p></div>
+<div class="box teal" style="left:980px;top:680px;width:812px;height:205px"><h3>對我們的意義</h3><p>阿含不是一塊原石，而是<b>有年輪的樹</b>。引用《增壹阿含》談早期思想時，要特別小心。</p></div>
+<p class="src">四大教法見《長阿含・遊行經》。大乘成分的來源，學界有增補、改譯等不同說法。</p>
+<aside>阿含裡面也有晚期的成分。增壹阿含的序品說，菩薩發意趣大乘，如來說此種種別，還列出六度，這明顯是後來的眼光。那麼古人怎麼檢驗經典？長阿含的遊行經，有四大教法，聽到有人說，這是佛說的，不應不信，亦不應毀，要拿經、律、法來比對。請注意，它不是問誰說的，而是問合不合。這是融貫的標準，不是歷史的標準。所以這把尺，既能擋住新經，也能放行新經。阿含不是一塊原石，而是有年輪的樹。</aside>
+</section>
+<section data-n="15" id="aggregates" lang="zh-Hant">
+<svg aria-label="五陰與五個比喻" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="aggregates-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><rect x="128" y="215" width="312" height="130" rx="10" fill="#1F6357"/><text x="284.0" y="274.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">色</text><text x="284.0" y="325.6" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">身體、物質</text><path d="M284 350 V378" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#aggregates-1F2B28)"/><rect x="128" y="388" width="312" height="130" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="284.0" y="447.0" text-anchor="middle" font-size="42" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">聚沫</text><text x="284.0" y="492.9" text-anchor="middle" font-size="34" font-weight="500" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">河上的泡沫</text><rect x="466" y="215" width="312" height="130" rx="10" fill="#2F6E8E"/><text x="622.0" y="274.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">受</text><text x="622.0" y="325.6" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">苦、樂、不苦不樂</text><path d="M622 350 V378" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#aggregates-1F2B28)"/><rect x="466" y="388" width="312" height="130" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="622.0" y="447.0" text-anchor="middle" font-size="42" font-weight="700" fill="#2F6E8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">水泡</text><text x="622.0" y="492.9" text-anchor="middle" font-size="34" font-weight="500" fill="#2F6E8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">雨滴打出的泡</text><rect x="804" y="215" width="312" height="130" rx="10" fill="#8A6A14"/><text x="960.0" y="274.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">想</text><text x="960.0" y="325.6" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">辨認、取像</text><path d="M960 350 V378" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#aggregates-1F2B28)"/><rect x="804" y="388" width="312" height="130" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="960.0" y="447.0" text-anchor="middle" font-size="42" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">野馬</text><text x="960.0" y="492.9" text-anchor="middle" font-size="34" font-weight="500" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">熱天的陽焰</text><rect x="1142" y="215" width="312" height="130" rx="10" fill="#5E7F35"/><text x="1298.0" y="274.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">行</text><text x="1298.0" y="325.6" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">意志、造作</text><path d="M1298 350 V378" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#aggregates-1F2B28)"/><rect x="1142" y="388" width="312" height="130" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1298.0" y="447.0" text-anchor="middle" font-size="42" font-weight="700" fill="#5E7F35" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">芭蕉</text><text x="1298.0" y="492.9" text-anchor="middle" font-size="34" font-weight="500" fill="#5E7F35" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">剝開沒有心</text><rect x="1480" y="215" width="312" height="130" rx="10" fill="#B04A2A"/><text x="1636.0" y="274.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><text x="1636.0" y="325.6" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">分別、知道</text><path d="M1636 350 V378" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#aggregates-1F2B28)"/><rect x="1480" y="388" width="312" height="130" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1636.0" y="447.0" text-anchor="middle" font-size="42" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">幻</text><text x="1636.0" y="492.9" text-anchor="middle" font-size="34" font-weight="500" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">魔術師的兵馬</text></svg>
+<p class="eye">二　五陰：找不到主人</p>
+<h2>五陰：把「我」拆成五種經驗</h2>
+<div class="box white" style="left:128px;top:548px;width:812px;height:337px"><h3>五陰不是五塊零件</h3><p>它們是同一段經驗的<b>五個方面</b>。看見一杯茶：有<b>色</b>、有<b>感受</b>、有<b>辨認</b>、有<b>想拿</b>、有<b>知道</b>。</p><p>為什麼要這樣分？因為一般人說「我」的時候，指的<b>不外乎這五種</b>。</p></div>
+<div class="box teal" style="left:980px;top:548px;width:812px;height:337px"><h3>五個比喻，同一個句子</h3><p>每一種都「<b>無所有、無牢、無實、無有堅固</b>」。</p><p>不是說沒有泡沫，而是說泡沫裡面，沒有你以為的<b>硬芯</b>。芭蕉一層一層剝開，剝完了，中間沒有木頭。</p></div>
+<p class="src">《雜阿含》第 265 經。「野馬」是春夏間地面的陽焰。各陰的說明為簡化。</p>
+<aside>第二段，五陰裡為什麼找不到主人。先看五陰。色，身體和物質。受，苦樂的感受。想，辨認。行，意志。識，知道。它們不是五塊零件，而是同一段經驗的五個方面。看見一杯茶，有色，有感受，有辨認，有想拿，有知道。為什麼這樣分？因為一般人說我的時候，指的不外乎這五種。經文給了五個比喻，聚沫，水泡，陽焰，芭蕉，魔術。不是說沒有泡沫，而是說泡沫裡面沒有硬芯，芭蕉一層一層剝開，剝完了，中間沒有木頭。</aside>
+</section>
+<section data-n="16" id="control" lang="zh-Hant">
+<p class="eye">二　五陰：找不到主人</p>
+<h2>論證一：不能作主，就不是我</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:190px"><p class="q">「若色是我者，不應於色病、苦生，<br>亦不應於色欲令如是、不令如是。」</p><p class="sm">《雜阿含》第 33 經。受、想、行、識也一樣</p></div>
+<div class="box white" style="left:128px;top:435px;width:812px;height:260px"><h3>寫成論證</h3><p class="arg"><b>P1</b>如果 X 是我，我就能支配 X。</p><p class="arg"><b>P2</b>身體會生病，由不得我。</p><p class="arg"><b>C</b>所以身體不是我。</p></div>
+<div class="box white" style="left:980px;top:435px;width:812px;height:260px"><h3>這裡的「我」是什麼意思？</h3><p>不是日常的「我」，而是<b>能作主的主宰</b>：常住、獨立、自在。</p><p>這是當時的宗教思想裡，有分量的一種「我」。</p></div>
+<div class="box rust" style="left:128px;top:725px;width:812px;height:160px"><h3>對 P1 的反駁</h3><p>為什麼「我」一定能<b>支配</b>？也許我只是<b>旁觀者</b>，不能改變所看到的。</p></div>
+<div class="box teal" style="left:980px;top:725px;width:812px;height:160px"><h3>可能的回答</h3><p>一個什麼都不能做的旁觀者，還值得你<b>害怕失去</b>它嗎？</p></div>
+<p class="src">大正藏 99 號，第 33 經，刪節並加標點；第 34 經作「色非有我」。反駁與回答為本簡報所加。</p>
+<aside>阿含否定我，主要有兩個論證。第一個，從不能作主來說。雜阿含三十三經，如果色是我，就不應該生病，也應該要它怎樣，它就怎樣。寫成論證，如果某樣東西是我，我就能支配它，身體會生病，由不得我，所以身體不是我。關鍵在於，這裡的我，不是日常的我，而是能作主的主宰。可以反駁說，為什麼我一定能支配？也許我只是旁觀者。可能的回答是，一個什麼都不能做的旁觀者，還值得你害怕失去它嗎？這個問題，各位可以帶回去想。</aside>
+</section>
+<section data-n="17" id="infer" lang="zh-Hant">
+<svg aria-label="無常到非我的推論" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="infer-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><path d="M660 310 L684 310" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#infer-1F2B28)"/><path d="M1228 310 L1252 310" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#infer-1F2B28)"/></svg>
+<p class="eye">二　五陰：找不到主人</p>
+<h2>論證二：無常、苦，所以非我</h2>
+<div class="box mist c" style="left:128px;top:215px;width:528px;height:190px"><h3>無常</h3><p>它會變嗎？<br>會變。</p></div>
+<div class="box ochre c" style="left:696px;top:215px;width:528px;height:190px"><h3>苦</h3><p>會變的，靠得住嗎？<br>靠不住。</p></div>
+<div class="box rust c" style="left:1264px;top:215px;width:528px;height:190px"><h3>非我</h3><p>靠不住的，該當成我嗎？<br>不該。</p></div>
+<div class="box white" style="left:128px;top:435px;width:812px;height:240px"><h3>隱藏的前提</h3><p>從「無常」到「苦」：會變的東西，<b>不能帶來長久的滿足</b>。</p><p>從「苦」到「非我」：<b>值得叫做我</b>的，不應該這樣靠不住。</p></div>
+<div class="box white" style="left:980px;top:435px;width:812px;height:240px"><h3>它是一段對話</h3><p>佛陀問，弟子回答：「無常。」「是苦。」「不也。」</p><p>每一步都要<b>聽的人自己同意</b>。結論不是被告知的，是自己說出來的。</p></div>
+<div class="box rust" style="left:128px;top:705px;width:812px;height:180px"><h3>邏輯上的跳躍？</h3><p>無常的東西，為什麼不能是我？<b>也許我本來就是會變的</b>：現代人很容易這樣回答。</p></div>
+<div class="box teal" style="left:980px;top:705px;width:812px;height:180px"><h3>所以「非我」有規範的味道</h3><p>重點不只是「它<b>不是</b>我」，還有「把它<b>當成</b>我，並不明智」。</p></div>
+<p class="src">問答見《雜阿含》第 33、34 等經。隱藏前提與「規範」的讀法為本簡報的解釋。</p>
+<aside>第二個論證，用問答的方式進行。色是常還是無常？無常。無常是苦嗎？是苦。無常、苦，是變易法，聖弟子會在裡面看見我嗎？不會。中間有隱藏的前提，會變的東西不能帶來長久的滿足，而值得叫做我的，不應該這樣靠不住。它是一段對話，每一步都要聽的人自己同意，結論是自己說出來的。邏輯上有沒有跳躍？現代人很容易說，也許我本來就是會變的。所以我認為，非我有規範的味道，不只是說它不是我，還說，把它當成我，並不明智。</aside>
+</section>
+<section data-n="18" id="twenty" lang="zh-Hant">
+<svg aria-label="四種關係乘五陰的表格" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="420" y="225" width="166" height="60" rx="10" fill="#1F6357"/><text x="503.0" y="266.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">色</text><rect x="600" y="225" width="166" height="60" rx="10" fill="#1F6357"/><text x="683.0" y="266.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">受</text><rect x="780" y="225" width="166" height="60" rx="10" fill="#1F6357"/><text x="863.0" y="266.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">想</text><rect x="960" y="225" width="166" height="60" rx="10" fill="#1F6357"/><text x="1043.0" y="266.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">行</text><rect x="1140" y="225" width="166" height="60" rx="10" fill="#1F6357"/><text x="1223.0" y="266.52" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><rect x="128" y="300" width="276" height="60" rx="10" fill="#B04A2A"/><text x="266.0" y="340.44" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">陰就是我</text><rect x="420" y="300" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="503.0" y="340.8" text-anchor="middle" font-size="30" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="600" y="300" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="683.0" y="340.8" text-anchor="middle" font-size="30" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="780" y="300" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="863.0" y="340.8" text-anchor="middle" font-size="30" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="960" y="300" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1043.0" y="340.8" text-anchor="middle" font-size="30" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="1140" y="300" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1223.0" y="340.8" text-anchor="middle" font-size="30" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="128" y="372" width="276" height="60" rx="10" fill="#2F6E8E"/><text x="266.0" y="412.44" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我不同於陰</text><rect x="420" y="372" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="503.0" y="412.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2F6E8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="600" y="372" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="683.0" y="412.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2F6E8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="780" y="372" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="863.0" y="412.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2F6E8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="960" y="372" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1043.0" y="412.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2F6E8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="1140" y="372" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1223.0" y="412.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2F6E8E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="128" y="444" width="276" height="60" rx="10" fill="#8A6A14"/><text x="266.0" y="484.44" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">我在陰裡面</text><rect x="420" y="444" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="503.0" y="484.8" text-anchor="middle" font-size="30" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="600" y="444" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="683.0" y="484.8" text-anchor="middle" font-size="30" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="780" y="444" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="863.0" y="484.8" text-anchor="middle" font-size="30" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="960" y="444" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1043.0" y="484.8" text-anchor="middle" font-size="30" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="1140" y="444" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1223.0" y="484.8" text-anchor="middle" font-size="30" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="128" y="516" width="276" height="60" rx="10" fill="#5E7F35"/><text x="266.0" y="556.44" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">陰在我裡面</text><rect x="420" y="516" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="503.0" y="556.8" text-anchor="middle" font-size="30" font-weight="700" fill="#5E7F35" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="600" y="516" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="683.0" y="556.8" text-anchor="middle" font-size="30" font-weight="700" fill="#5E7F35" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="780" y="516" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="863.0" y="556.8" text-anchor="middle" font-size="30" font-weight="700" fill="#5E7F35" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="960" y="516" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1043.0" y="556.8" text-anchor="middle" font-size="30" font-weight="700" fill="#5E7F35" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text><rect x="1140" y="516" width="166" height="60" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1223.0" y="556.8" text-anchor="middle" font-size="30" font-weight="700" fill="#5E7F35" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">✕</text></svg>
+<p class="eye">二　五陰：找不到主人</p>
+<h2>二十種「我」：一張窮舉的表</h2>
+<div class="box white" style="left:1350px;top:215px;width:442px;height:375px"><h3>四乘五等於二十</h3><p>凡是說「有我」的人，都落在這二十格裡。</p><p>經文把漢語的說法壓縮成三個詞：<b>「是我、異我、相在」</b>。</p></div>
+<div class="box deepb" style="left:128px;top:620px;width:812px;height:265px"><p class="q">「若諸沙門、婆羅門見有我者，<br>一切皆於此五受陰見我。」</p><p class="sm">《雜阿含》第 45 經</p></div>
+<div class="box teal" style="left:980px;top:620px;width:812px;height:265px"><h3>強項與弱項</h3><p><b>強</b>：它不是反駁某一種自我，而是列出<b>所有的可能</b>，再一格一格刪掉。</p><p><b>弱</b>：如果有人說，我在五陰<b>以外</b>，而且不能描述呢？經文回答：那只是<b>空話</b>，見第 31 頁。</p></div>
+<p class="src">「二十種身見」是後來的名稱，《雜阿含》此經只列出四種關係與五陰。</p>
+<aside>光有論證還不夠，經文還做了窮舉。有人說有我，那麼我和五陰是什麼關係？有四種可能。陰就是我，我不同於陰，我在陰裡面，陰在我裡面。四種關係，乘上五陰，一共二十格。雜阿含四十五經說，凡是見有我的，一切都是在這五受陰上見我。漢譯把它壓縮成，是我、異我、相在。它的強項，是列出所有可能，再一格一格刪掉。弱項是，如果有人說，我在五陰以外，而且不能描述呢？經文的回答是，那只是空話，第三十一頁會談到。</aside>
+</section>
+<section data-n="19" id="chariot" lang="zh-Hant">
+<svg aria-label="車的示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="515" width="812" height="370" rx="16" fill="#EAF3EE"/><circle cx="300" cy="770" r="72" fill="none" stroke="#1F6357" stroke-width="12"/><circle cx="300" cy="770" r="14" fill="#1F6357" opacity="1"/><path d="M300 770 L366 770" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 770 L347 817" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 770 L300 836" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 770 L253 817" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 770 L234 770" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 770 L253 723" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 770 L300 704" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 770 L347 723" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="600" cy="770" r="72" fill="none" stroke="#1F6357" stroke-width="12"/><circle cx="600" cy="770" r="14" fill="#1F6357" opacity="1"/><path d="M600 770 L666 770" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 770 L647 817" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 770 L600 836" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 770 L553 817" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 770 L534 770" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 770 L553 723" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 770 L600 704" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 770 L647 723" stroke="#1F6357" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="230" y="620" width="440" height="80" rx="10" fill="#E2B04A"/><path d="M670 670 L850 640" stroke="#1F2B28" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="450" y="672" text-anchor="middle" font-size="42" font-weight="700" fill="#12302A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">車？</text><text x="760" y="590" text-anchor="middle" font-size="28" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">輪、軸、廂、轅</text></svg>
+<p class="eye">二　五陰：找不到主人</p>
+<h2>車的比喻：眾生是一個名稱</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:270px"><p class="q">「如和合眾材，世名之為車，<br>諸陰因緣合，假名為眾生。」</p><p class="sm">《雜阿含》第 1202 經，尸羅比丘尼</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:270px"><h3>誰說的？對誰說？</h3><p>惡魔問：<b>「眾生云何生？誰為其作者？」</b>一位比丘尼當場回答：你以為有眾生，這就是<b>惡魔見</b>。</p><p>早期最有名的無我比喻，出自<b>女性</b>之口。</p></div>
+<div class="box teal" style="left:980px;top:515px;width:812px;height:370px"><h3>三個可以分開的主張</h3><p><b>一、組成</b>：車由零件組成。（大家都同意）</p><p><b>二、沒有額外的東西</b>：零件以外，沒有「車本身」。</p><p><b>三、名稱仍然有效</b>：照樣可以說「車來了」。</p><p>第二點是哲學，第三點讓日常生活<b>不會崩潰</b>。</p></div>
+<p class="src">巴利的對應經中，說話的人是金剛（Vajirā）比丘尼。三個主張為本簡報的分析。</p>
+<aside>最有名的比喻，是車。惡魔來擾亂尸羅比丘尼，問，眾生云何生，誰為其作者？她回答，你以為有眾生，這就是惡魔見，如和合眾材，世名之為車，諸陰因緣合，假名為眾生。請記得，早期最有名的無我比喻，出自女性之口。這裡有三個可以分開的主張。第一，車由零件組成，大家都同意。第二，零件以外，沒有車本身，這是哲學。第三，名稱仍然有效，照樣可以說車來了，這讓日常生活不會崩潰。後來的二諦說，就從這裡長出來。</aside>
+</section>
+<section data-n="20" id="silence" lang="zh-Hant">
+<p class="eye">二　五陰：找不到主人</p>
+<h2>佛陀為什麼不回答「有我嗎」？</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:200px"><p class="q">「云何？瞿曇！為有我耶？」<br>爾時，世尊默然不答。</p><p class="sm">《雜阿含》第 961 經，問了三次</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:200px"><h3>佛陀事後對阿難說明</h3><p>答「有我」：助長他原來的<b>邪見</b>。<br>答「無我」：他會更<b>困惑</b>，以為先前有我，現在斷滅了。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:440px;width:1664px">
+<tr><th style="width:28%">怎麼解釋這次沉默？</th><th style="width:36%">主張</th><th style="width:36%">問題</th></tr>
+<tr><td>甲、只是因材施教</td><td>真相是無我，但不適合對他說</td><td>經文為什麼不事後直說「其實無我」？</td></tr>
+<tr><td>乙、問題本身有錯</td><td>「有」或「無」，都預設了那個「我」</td><td>別處明明說「一切法無我」</td></tr>
+<tr><td>丙、「非我」是策略</td><td>佛陀不談有沒有我，只教人放下</td><td>哲學的論證好像變成了工具</td></tr>
+</table>
+<div class="box white" style="left:128px;top:710px;width:812px;height:175px"><h3>各自的支持者</h3><p>甲：多數的傳統註疏與學者。<br>丙：Thanissaro 比丘的「非我策略」。</p></div>
+<div class="box teal" style="left:980px;top:710px;width:812px;height:175px"><h3>本簡報的看法：甲加乙</h3><p>他問的「我」已經帶著<b>常</b>或<b>斷</b>的框架。在這個框架裡，兩個答案都會被聽錯。</p></div>
+<p class="src">引文合併問句與敘述。「一切法無我」見第 262 經。三種解釋為本簡報整理，Thanissaro 的主張只取大意。</p>
+<aside>可是有一次，佛陀不回答。婆蹉問，有我嗎？連問三次，世尊默然。事後佛陀對阿難說明，如果答有我，會助長他原來的邪見，如果答無我，他會更困惑，以為先前有我，現在斷滅了。怎麼解釋這次沉默？甲說，只是因材施教。乙說，問題本身有錯，有和無都預設了那個我。丙說，非我只是策略，佛陀不談有沒有我，這是 Thanissaro 比丘的說法。我的看法是甲加乙，他問的我，已經帶著常或斷的框架，在這個框架裡，兩個答案都會被聽錯。</aside>
+</section>
+<section data-n="21" id="bearer" lang="zh-Hant">
+<svg aria-label="重擔經的四項" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="bearer-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><path d="M518 300 L542 300" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#bearer-1F2B28)"/><path d="M944 300 L968 300" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#bearer-1F2B28)"/><path d="M1370 300 L1394 300" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#bearer-1F2B28)"/></svg>
+<p class="eye">二　五陰：找不到主人</p>
+<h2>〈重擔經〉：那麼，誰在挑擔？</h2>
+<div class="box mist c" style="left:128px;top:215px;width:386px;height:170px"><h3>重擔</h3><p>五受陰</p></div>
+<div class="box rust c" style="left:554px;top:215px;width:386px;height:170px"><h3>取擔</h3><p>愛，喜歡抓</p></div>
+<div class="box teal c" style="left:980px;top:215px;width:386px;height:170px"><h3>捨擔</h3><p>愛永遠斷盡</p></div>
+<div class="box ochre c" style="left:1406px;top:215px;width:386px;height:170px"><h3>擔者</h3><p>某人：這樣的名字、<br>這樣的姓族</p></div>
+<div class="box white" style="left:128px;top:415px;width:812px;height:230px"><h3>犢子部：看，有一個擔者！</h3><p class="arg"><b>P1</b>經說有重擔，也有擔者。</p><p class="arg"><b>P2</b>擔者不可能就是重擔自己。</p><p class="arg"><b>C</b>所以有「補特伽羅」（人）。</p></div>
+<div class="box white" style="left:980px;top:415px;width:812px;height:230px"><h3>世親的回答（《俱舍論》）</h3><p>經文自己接著說「如是名、如是生、如是姓族」：這是<b>隨世俗</b>的說法。</p><p>前一刻的五蘊<b>壓迫</b>後一刻，前者叫重擔，後者叫荷者。</p></div>
+<div class="box rust" style="left:128px;top:675px;width:812px;height:210px"><h3>誰比較有道理？</h3><p>犢子部抓住一個真的問題：經文<b>四項並列</b>，為什麼只有第四項是假名？</p><p>世親的解釋很巧，但是不像經文的<b>自然讀法</b>。</p></div>
+<div class="box teal" style="left:980px;top:675px;width:812px;height:210px"><h3>教訓</h3><p>早期的經典裡，<b>兩種語言並存</b>：分析的語言，和日常的語言。</p><p>部派的爭論，就從「哪一種才算數」開始。</p></div>
+<p class="src">《雜阿含》第 73 經；《俱舍論》卷三十〈破執我品〉，此為大意。評語為本簡報的看法。</p>
+<aside>阿含裡也有一部經，讓無我論者很頭痛，雜阿含第七十三經。它說有重擔，就是五受陰，有取擔，就是愛，有捨擔，還有擔者，就是某某人，這樣的名字，這樣的姓族。犢子部說，看，有一個擔者，擔者不可能是重擔自己，所以有人，補特伽羅。世親在俱舍論回答，經文自己接著說如是名、如是姓族，這是隨世俗的說法。誰比較有道理？我認為世親的解釋很巧，但是犢子部抓住了一個真的問題。早期經典裡，兩種語言並存，部派的爭論就從這裡開始。</aside>
+</section>
+<section data-n="22" id="khemaka" lang="zh-Hant">
+<svg aria-label="花與香氣的比喻" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="812" height="300" rx="16" fill="#EAF3EE"/><ellipse cx="388" cy="365" rx="48" ry="26" transform="rotate(0 388 365)" fill="#D98BA5"/><ellipse cx="371" cy="406" rx="48" ry="26" transform="rotate(45 371 406)" fill="#D98BA5"/><ellipse cx="330" cy="423" rx="48" ry="26" transform="rotate(90 330 423)" fill="#D98BA5"/><ellipse cx="289" cy="406" rx="48" ry="26" transform="rotate(135 289 406)" fill="#D98BA5"/><ellipse cx="272" cy="365" rx="48" ry="26" transform="rotate(180 272 365)" fill="#D98BA5"/><ellipse cx="289" cy="324" rx="48" ry="26" transform="rotate(225 289 324)" fill="#D98BA5"/><ellipse cx="330" cy="307" rx="48" ry="26" transform="rotate(270 330 307)" fill="#D98BA5"/><ellipse cx="371" cy="324" rx="48" ry="26" transform="rotate(315 371 324)" fill="#D98BA5"/><circle cx="330" cy="365" r="30" fill="#E2B04A" opacity="1"/><path d="M470 300 C520 330 500 390 560 420" stroke="#8A6A14" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M492 310 C542 340 522 380 582 410" stroke="#8A6A14" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M514 320 C564 350 544 370 604 400" stroke="#8A6A14" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="760" y="350" text-anchor="middle" font-size="32" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">香氣在哪裡？</text><text x="760" y="400" text-anchor="middle" font-size="28" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">根？莖？葉？</text></svg>
+<p class="eye">二　五陰：找不到主人</p>
+<h2>差摩比丘：知道無我，仍然有「我」的味道</h2>
+<div class="box white" style="left:980px;top:215px;width:812px;height:300px"><h3>一位坦白的病人</h3><p>差摩比丘重病。長老問他：你看得出五陰非我，那你是<b>阿羅漢</b>了吧？</p><p>他說：<b>「非漏盡阿羅漢也。」</b>我知道沒有我，可是<b>「我」的味道還在</b>。</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:540px;width:1664px">
+<tr><th style="width:16%"></th><th style="width:36%">我見</th><th style="width:48%">我慢</th></tr>
+<tr><td>是什麼</td><td>相信「這個就是我」的看法</td><td>說不出是哪一個，卻一直覺得「我在」</td></tr>
+<tr><td>比喻</td><td>以為花的某一部分就是香</td><td>香不在哪一部分，卻聞得到</td></tr>
+<tr><td>怎麼去掉</td><td>論證與觀察</td><td>長久的練習，像衣服洗過，還要<b>薰香</b>去餘味</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:800px;width:1664px;height:90px"><p>哲學能去掉<b>我見</b>，去不掉<b>我慢</b>。這也說明了，為什麼只讀論證是不夠的。</p></div>
+<p class="src">《雜阿含》第 103 經；巴利對應經為《相應部》22.89。</p>
+<aside>這一段最後，看一位坦白的病人。差摩比丘重病，長老問他，你看得出五陰非我，那你是阿羅漢了吧？他說不是。我知道沒有我，可是我的味道還在。像花的香氣，不在根，不在莖，不在葉，可是聞得到。這裡分出兩種東西，我見，是相信這個就是我的看法，我慢，是說不出是哪一個，卻一直覺得我在。我見可以用論證去掉，我慢要靠長久的練習，像衣服洗過，還要薰香去掉餘味。哲學能去掉我見，去不掉我慢，這也說明了，為什麼只讀論證是不夠的。</aside>
+</section>
+<section data-n="23" id="formula" lang="zh-Hant">
+<p class="eye">三　緣起：不用主人來說明</p>
+<h2>緣起的公式：條件，而不是製造者</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1000px;height:200px"><p class="q">「此有故彼有，此起故彼起……<br>此無故彼無，此滅故彼滅。」</p><p class="sm">《雜阿含》第 335 經等</p></div>
+<div class="box white" style="left:1168px;top:215px;width:624px;height:200px"><h3>四句，兩組</h3><p>前兩句說明苦怎麼<b>來</b>，後兩句說明苦怎麼<b>停</b>。</p></div>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:445px;width:1664px">
+<tr><th style="width:28%">常見的理解</th><th style="width:30%">像什麼</th><th style="width:42%">適合嗎？</th></tr>
+<tr><td>原因<b>製造</b>結果</td><td>工匠做桌子</td><td>不適合：會需要一個製造者</td></tr>
+<tr><td><b>條件</b>具足，就出現</td><td>有油、有炷，就有燈焰</td><td>適合：沒有人在命令火燃燒</td></tr>
+<tr><td>一切互相關聯</td><td>網子</td><td>太寬：經文要找的是<b>特定</b>的條件</td></tr>
+</table>
+<div class="box white" style="left:128px;top:725px;width:812px;height:160px"><h3>為什麼要說「此無故彼無」？</h3><p>這讓公式可以<b>使用</b>：找到能拿掉的條件，後面就不會出現。</p></div>
+<div class="box teal" style="left:980px;top:725px;width:812px;height:160px"><h3>和無我的關係</h3><p>五陰說「<b>沒有主人</b>」；緣起說「<b>不必有主人</b>」。一拆一補。</p></div>
+<p class="src">公式的四句分見經文前後。因果三種理解為本簡報的分析。</p>
+<aside>第三段，緣起。上一段拆掉了主人，這一段要重新說明。公式只有四句，此有故彼有，此起故彼起，此無故彼無，此滅故彼滅。它說的是哪一種因果？不是工匠做桌子，那會需要一個製造者。比較像燈焰，有油，有炷，就有火，沒有人在命令火燃燒。也不要把它說成，一切互相關聯，那太寬了，經文要找的是特定的條件。後兩句特別重要，它讓公式可以使用，找到能拿掉的條件，後面就不會出現。五陰說沒有主人，緣起說不需要主人。</aside>
+</section>
+<section data-n="24" id="twelve" lang="zh-Hant">
+<svg aria-label="十二支緣起" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="twelve-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><rect x="128" y="215" width="249" height="100" rx="10" fill="#8A6A14"/><text x="252.5" y="278.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無明</text><path d="M379 265 H403" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="411" y="215" width="249" height="100" rx="10" fill="#8A6A14"/><text x="535.5" y="278.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">行</text><path d="M662 265 H686" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="694" y="215" width="249" height="100" rx="10" fill="#1F6357"/><text x="818.5" y="278.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><path d="M945 265 H969" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="977" y="215" width="249" height="100" rx="10" fill="#1F6357"/><text x="1101.5" y="278.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">名色</text><path d="M1228 265 H1252" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="1260" y="215" width="249" height="100" rx="10" fill="#1F6357"/><text x="1384.5" y="278.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">六入處</text><path d="M1511 265 H1535" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="1543" y="215" width="249" height="100" rx="10" fill="#1F6357"/><text x="1667.5" y="278.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">觸</text><rect x="128" y="365" width="249" height="100" rx="10" fill="#1F6357"/><text x="252.5" y="428.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">受</text><path d="M379 415 H403" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="411" y="365" width="249" height="100" rx="10" fill="#1F6357"/><text x="535.5" y="428.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">愛</text><path d="M662 415 H686" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="694" y="365" width="249" height="100" rx="10" fill="#1F6357"/><text x="818.5" y="428.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">取</text><path d="M945 415 H969" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="977" y="365" width="249" height="100" rx="10" fill="#1F6357"/><text x="1101.5" y="428.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有</text><path d="M1228 415 H1252" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="1260" y="365" width="249" height="100" rx="10" fill="#B04A2A"/><text x="1384.5" y="428.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">生</text><path d="M1511 415 H1535" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/><rect x="1543" y="365" width="249" height="100" rx="10" fill="#B04A2A"/><text x="1667.5" y="428.68" text-anchor="middle" font-size="38" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">老死</text><path d="M1667 317 V340 H252 V358" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#twelve-1F2B28)"/></svg>
+<p class="eye">三　緣起：不用主人來說明</p>
+<h2>十二支：三世，還是當下？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:480px;width:1664px">
+<tr><th style="width:14%">顏色</th><th style="width:34%">後來的「三世」讀法</th><th style="width:52%">換成現在的經驗</th></tr>
+<tr><td>褐色</td><td>過去世的因</td><td>習慣性的無知與造作</td></tr>
+<tr><td>綠色</td><td>現在世</td><td>接觸、感受、喜歡、抓住，每天都在發生</td></tr>
+<tr><td>紅色</td><td>未來世的果</td><td>一個新的「我」生起，又失去</td></tr>
+</table>
+<div class="box white" style="left:128px;top:745px;width:812px;height:140px"><h3>經文說得很具體</h3><p>〈法說義說經〉逐項定義：<b>生</b>是出生，<b>死</b>是壽命盡。</p></div>
+<div class="box teal" style="left:980px;top:745px;width:812px;height:140px"><h3>關鍵的一環：受 → 愛</h3><p>感受不能選擇，<b>要不要抓</b>可以練習。這是可以切斷的地方。</p></div>
+<p class="src">《雜阿含》第 298 經。三世分配見後來的論書；「當下」的讀法為現代常見解釋，表中說明經本簡報改寫。</p>
+<aside>把公式用在苦上面，就是十二支。無明，行，識，名色，六入處，觸，受，愛，取，有，生，老死。怎麼理解這一串？後來部派的標準讀法是三世，前兩支是過去的因，中間是現在，最後兩支是未來的果。另一種讀法，把它換成當下的經驗，每天都有接觸，感受，喜歡，抓住。經文自己怎麼說？雜阿含二九八經逐項定義，生就是出生，死就是壽命盡，所以完全心理化的讀法，不太合乎文字。不過實踐的關鍵在受和愛之間，感受不能選擇，要不要抓，可以練習。</aside>
+</section>
+<section data-n="25" id="kaccana" lang="zh-Hant">
+<p class="eye">三　緣起：不用主人來說明</p>
+<h2>〈迦旃延經〉：離開有和無</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:200px"><p class="q">「世間集如實正知見，若世間無者不有；<br>世間滅如實正知見，若世間有者無有。是名離於二邊，說於中道。」</p><p class="sm">《雜阿含》第 301 經，佛陀對迦旃延說</p></div>
+<div class="box rust" style="left:128px;top:445px;width:528px;height:250px"><h3>有見</h3><p>事物有不變的本質，<b>一直存在</b>。</p><p>但是，看見它<b>滅</b>，就說不下去了。</p></div>
+<div class="box ochre" style="left:696px;top:445px;width:528px;height:250px"><h3>中道：緣起</h3><p>有條件就生起，沒有條件就停止。</p><p>不需要說它「真的有」或「根本沒有」。</p></div>
+<div class="box rust" style="left:1264px;top:445px;width:528px;height:250px"><h3>無見</h3><p>事物根本不存在，<b>什麼都沒有</b>。</p><p>但是，看見它<b>生</b>，也說不下去了。</p></div>
+<div class="box white" style="left:128px;top:725px;width:812px;height:160px"><h3>五百年後，龍樹引用它</h3><p>《中論》：「佛能滅有無，如化<b>迦旃延</b>，經中之所說，離有亦離無。」這是它唯一點名的經。</p></div>
+<div class="box teal" style="left:980px;top:725px;width:812px;height:160px"><h3>但是，兩者一樣嗎？</h3><p>阿含談的是<b>世間（苦）</b>的集和滅；龍樹擴大到<b>一切法</b>。</p></div>
+<p class="src">《中論・觀有無品》；青目釋稱〈刪陀迦旃延經〉。「五百年」是概數。經文分成兩句，標點依文意。</p>
+<aside>這是阿含裡哲學分量最重的一部經。佛陀對迦旃延說，世人總是依靠有，或者依靠無。如果真的看見世間怎麼生起，就不會說世間是無，如果真的看見世間怎麼停止，就不會說世間是有，這叫做離於二邊，說於中道。這裡說的有和無，不是日常的有沒有，而是本質上的永遠存在，和根本不存在。五百年後，龍樹在中論裡引用了它，這是中論唯一點名的經。但是兩者不完全一樣，阿含談的是世間，也就是苦的集和滅，龍樹把它擴大，成為一切法都沒有自性。</aside>
+</section>
+<section data-n="26" id="loop" lang="zh-Hant">
+<svg aria-label="三蘆與識名色互依" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="loop-E2B04A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E2B04A" stroke="none"/></marker></defs><rect x="128" y="215" width="1000" height="380" rx="16" fill="#EAF3EE"/><path d="M300 545 L470 270" stroke="#5E7F35" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M560 545 L450 270" stroke="#5E7F35" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 575 L465 262" stroke="#5E7F35" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="390" y="250" text-anchor="middle" font-size="28" font-weight="700" fill="#5E7F35" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三蘆相依</text><circle cx="760" cy="400" r="82" fill="#B04A2A" opacity="1"/><text x="760" y="414" text-anchor="middle" font-size="46" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><circle cx="1010" cy="400" r="82" fill="#1F6357" opacity="1"/><text x="1010" y="414" text-anchor="middle" font-size="42" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">名色</text><path d="M820 332 C860 290 910 290 948 330" fill="none" stroke="#E2B04A" stroke-width="7" marker-end="url(#loop-E2B04A)"/><path d="M948 470 C910 512 860 512 820 472" fill="none" stroke="#E2B04A" stroke-width="7" marker-end="url(#loop-E2B04A)"/><text x="885" y="560" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">互相為條件</text></svg>
+<p class="eye">三　緣起：不用主人來說明</p>
+<h2>識與名色：互相靠著的蘆葦</h2>
+<div class="box white" style="left:1168px;top:215px;width:624px;height:380px"><h3>追到這裡，就停下來</h3><p>〈城經〉往回追問：老死從哪裡來？生從哪裡來？……一直到<b>識</b>。</p><p><b>「齊識而還，不能過彼。」</b></p><p>識靠名色，名色又靠識。前面沒有<b>第一因</b>。</p></div>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>拿掉一根，會怎樣？</h3><p><b>「若去其一，二亦不立；若去其二，一亦不立。」</b></p><p>識不是住在身體裡的靈魂；沒有身心的內容，就沒有識；沒有識，身心也長不起來。</p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>十支，還是十二支？</h3><p>同一部〈城經〉，前面只追到識，後面談止息時，又說到<b>行</b>與<b>無明</b>。</p><p>許多學者據此認為：緣起的<b>支數本來不固定</b>，十二支是後來的標準版。</p></div>
+<p class="src">《雜阿含》第 287、288 經。支數演變見 Bucknell（1999）等人的研究，此為大意。</p>
+<aside>緣起一定是一條直線嗎？雜阿含二八七經，佛陀往回追問，老死從哪裡來，一直追到識，然後說，齊識而還，不能過彼。因為識靠名色，名色又靠識，是一個圈，沒有更前面的第一因。二八八經用三根蘆葦來比喻，展轉相依，才能站立，拿掉一根，其他也倒了。所以識不是住在身體裡的靈魂，沒有身心的內容，就沒有識。同一部經，前面只追到識，後面談止息，又說到行和無明。許多學者認為，緣起的支數本來不固定，十二支是後來的標準版。</aside>
+</section>
+<section data-n="27" id="law" lang="zh-Hant">
+<p class="eye">三　緣起：不用主人來說明</p>
+<h2>「法住法界」：規律是永恆的東西嗎？</h2>
+<div class="box deepb" style="left:128px;top:215px;width:1664px;height:190px"><p class="q">「若佛出世，若未出世，此法常住，法住法界，<br>彼如來自所覺知，成等正覺，為人演說。」</p><p class="sm">《雜阿含》第 296 經</p></div>
+<div class="box white" style="left:128px;top:435px;width:812px;height:230px"><h3>佛陀是發現者，不是制定者</h3><p>同一個想法，〈城經〉用<b>古城</b>來比喻：有人在荒野裡，走上古人的舊路，找到一座老城，回去告訴國王。</p></div>
+<div class="box white" style="left:980px;top:435px;width:812px;height:230px"><h3>經文分出兩個詞</h3><p><b>因緣法</b>：「此有故彼有」的關係。<br><b>緣生法</b>：由條件產生的東西，例如無明、行。</p><p><b>關係</b>和<b>東西</b>，分開來說。</p></div>
+<div class="box rust" style="left:128px;top:695px;width:812px;height:190px"><h3>哲學的麻煩</h3><p>一切行無常，可是緣起的法則「常住」？那麼，法則是不是一種<b>永恆的東西</b>？有的部派真的說它是<b>無為法</b>。</p></div>
+<div class="box teal" style="left:980px;top:695px;width:812px;height:190px"><h3>比較節省的回答</h3><p>說「水在一百度沸騰」一直成立，不必多設一個<b>叫做定律的東西</b>。常住的是<b>規律性</b>，不是一個物。</p></div>
+<p class="src">《雜阿含》第 296、287 經。大眾部、化地部等把緣起列為無為，見後代論書所記；沸點的例子指一大氣壓下。</p>
+<aside>緣起是佛陀發明的嗎？雜阿含二九六經說，若佛出世，若未出世，此法常住。佛陀是發現者，不是制定者。城經用古城來比喻，有人在荒野裡，走上古人的舊路，找到一座老城。這部經還分出兩個詞，因緣法，是此有故彼有的關係，緣生法，是由條件產生的東西。哲學的麻煩來了，一切行無常，法則卻常住，那法則是不是一種永恆的東西？有的部派，真的把它列為無為法。比較節省的回答是，規律一直成立，不必多設一個叫做定律的東西。</aside>
+</section>
+<section data-n="28" id="firstempty" lang="zh-Hant">
+<p class="eye">三　緣起：不用主人來說明</p>
+<h2>第一義空經：把主人換成相續</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:24%">版本</th><th style="width:52%">最關鍵的句子</th><th style="width:24%">有沒有「無作者」？</th></tr>
+<tr><td>《雜阿含》335 經</td><td>「有業報而無作者，此陰滅已，異陰相續」</td><td>有</td></tr>
+<tr><td>《增壹阿含》的對應經</td><td>「亦不見來處……亦不見滅處；除假號法、因緣法」</td><td>那一句不見了</td></tr>
+<tr><td>《俱舍論》所引</td><td>「有業有異熟，作者不可得」</td><td>有</td></tr>
+<tr><td>巴利聖典</td><td>沒有找到完全對應的經</td><td>—</td></tr>
+</table>
+<div class="box white" style="left:128px;top:565px;width:528px;height:320px"><h3>一、連續不需要同一</h3><p>火從這支燭傳到那支燭：不能說是同一團火，也不能說<b>毫無關係</b>。</p><p>要緊的是<b>因果的連接</b>。</p></div>
+<div class="box white" style="left:696px;top:565px;width:528px;height:320px"><h3>二、「俗數法」</h3><p>「某人造業，某人受報」，在日常的說法裡<b>仍然成立</b>。</p><p>這裡已經看得見<b>二諦</b>的影子。</p></div>
+<div class="box teal" style="left:1264px;top:565px;width:528px;height:320px"><h3>三、文獻上的提醒</h3><p>這部經沒有巴利本，也許屬於<b>北傳</b>一系的發展。</p><p>思想和其他經相合，但不能說「所有早期佛教都這樣講」。</p></div>
+<p class="src">《增壹阿含》的經名作「第一最空法」；《俱舍論》卷三十稱〈勝義空契經〉。燭火的例子為後來常用的比喻。</p>
+<aside>現在回到開場的那句話。有業報而無作者，此陰滅已，異陰相續。這部經有好幾個版本，很有意思。增壹阿含也有一部對應的經，意思相近，可是有業報而無作者這一句不見了。俱舍論引用的，有業有異熟，作者不可得。巴利聖典沒有找到完全對應的經。它的哲學有兩點。第一，連續不需要同一，火從這支傳到那支，要緊的是因果的連接。第二，日常的說法仍然成立，這裡已經看得見二諦的影子。但是要提醒，它也許屬於北傳一系的發展。</aside>
+</section>
+<section data-n="29" id="whoq" lang="zh-Hant">
+<p class="eye">三　緣起：不用主人來說明</p>
+<h2>頗求那的「誰」：把問題改掉</h2>
+<table style="position:absolute;margin:0;font-size:29px;left:128px;top:215px;width:1664px">
+<tr><th style="width:28%">頗求那問</th><th style="width:34%">佛陀怎麼改</th><th style="width:38%">改成的問題</th></tr>
+<tr><td>「誰食此識？」</td><td>「我不言有食識者」</td><td>「何因緣故有識食？」</td></tr>
+<tr><td>「為誰觸？」</td><td>「我不言有觸者」</td><td>「何因緣故生觸？」</td></tr>
+<tr><td>「為誰受？」</td><td>「我不說有受者」</td><td>「何因緣故有受？」</td></tr>
+<tr><td>「為誰愛？」</td><td>「我不說有愛者」</td><td>「何緣故有愛？」</td></tr>
+</table>
+<div class="box white" style="left:128px;top:575px;width:812px;height:310px"><h3>這是一種治療問題的方法</h3><p>「<b>誰</b>」這個字，已經預設了一個主人。回答「是張三」或「沒有人」，都接受了它的預設。</p><p>所以佛陀不回答，也不沉默，而是<b>把問句改掉</b>。</p></div>
+<div class="box teal" style="left:980px;top:575px;width:812px;height:310px"><h3>從「誰」到「怎麼」</h3><p>現代科學也走過這一步：不問「<b>誰</b>讓天下雨」，改問「在什麼<b>條件</b>下會下雨」。</p><p>困難在於：法庭、承諾、愛情，好像<b>非問「誰」不可</b>。第五段會回來談。</p></div>
+<p class="src">《雜阿含》第 372 經，問句略有刪節。與現代科學的類比為本簡報所加。</p>
+<aside>這一部經，最能看出佛陀的方法。頗求那問，誰吃這個識食？佛陀說，我不說有吃的人，你應該問，因為什麼條件，有識食？他又問，那麼誰觸？誰受？誰愛？每一次佛陀都改掉他的問句。誰這個字，已經預設了一個主人，回答張三，或者回答沒有人，都接受了它的預設。所以佛陀不回答，也不沉默，而是把問句改掉。現代科學也走過這一步，不問誰讓天下雨，改問在什麼條件下會下雨。困難在於，法庭、承諾、愛情，好像非問誰不可。</aside>
+</section>
+<section data-n="30" id="sati" lang="zh-Hant">
+<svg aria-label="火隨燃料得名，識隨所緣得名" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="sati-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><rect x="128" y="440" width="150" height="90" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="203.0" y="495.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">木</text><path d="M282 485 H328" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#sati-1F2B28)"/><rect x="334" y="440" width="180" height="90" rx="10" fill="#8A6A14"/><text x="424.0" y="497.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">木火</text><rect x="554" y="440" width="150" height="90" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="629.0" y="495.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">草糞聚</text><path d="M708 485 H754" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#sati-1F2B28)"/><rect x="760" y="440" width="180" height="90" rx="10" fill="#8A6A14"/><text x="850.0" y="497.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">草糞火</text><rect x="980" y="440" width="150" height="90" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1055.0" y="495.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">眼與色</text><path d="M1134 485 H1180" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#sati-1F2B28)"/><rect x="1186" y="440" width="180" height="90" rx="10" fill="#1F6357"/><text x="1276.0" y="497.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">眼識</text><rect x="1406" y="440" width="150" height="90" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="1481.0" y="495.8" text-anchor="middle" font-size="30" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">意與法</text><path d="M1560 485 H1606" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#sati-1F2B28)"/><rect x="1612" y="440" width="180" height="90" rx="10" fill="#1F6357"/><text x="1702.0" y="497.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">意識</text></svg>
+<p class="eye">三　緣起：不用主人來說明</p>
+<h2>嗏帝比丘：識不是搬家的靈魂</h2>
+<div class="box white" style="left:128px;top:215px;width:812px;height:190px"><h3>嗏帝比丘的主張</h3><p><b>「今此識，往生不更異。」</b>輪迴的時候，識從這一生跑到下一生，還是<b>同一個</b>。</p></div>
+<div class="box rust" style="left:980px;top:215px;width:812px;height:190px"><h3>佛陀的反應很強烈</h3><p><b>「汝從何口聞我如是說法？」</b>佛陀把其他比丘找來，一一確認：沒有人這樣聽過。</p></div>
+<div class="box white" style="left:128px;top:565px;width:812px;height:320px"><h3>火的比喻</h3><p>燒木頭的，叫木火；燒草的，叫草火。沒有一團「<b>火本身</b>」，從木頭搬到草上。</p><p>識也一樣：<b>「識隨所緣生，即彼緣說。」</b>靠什麼生起，就叫什麼識。</p></div>
+<div class="box teal" style="left:980px;top:565px;width:812px;height:320px"><h3>那麼，誰去投生？</h3><p>經文反對的是「<b>同一個、不變的</b>」識，不是反對相續。</p><p>別的經又說識「<b>住</b>」在四個地方，像種子。這個張力，後來推動了<b>細心、種子、阿賴耶識</b>的理論。</p></div>
+<p class="src">《中阿含》第 201 經；比丘名的第一字原文為罕用字，此處改寫。種子與「四識住」見《雜阿含》第 39 經。</p>
+<aside>最容易發生的誤解，是把識當成靈魂。嗏帝比丘就這樣主張，今此識，往生不更異，識從這一生跑到下一生，還是同一個。佛陀的反應很強烈，你從哪一張嘴，聽見我這樣說法？然後用火來比喻，燒木頭的叫木火，燒草的叫草火，沒有一團火本身，從木頭搬到草上。識也一樣，靠什麼生起，就叫什麼識。那麼誰去投生？經文反對的，是同一個不變的識，不是反對相續。別的經又說，識像種子，住在四個地方，這個張力，後來推動了阿賴耶識的理論。</aside>
+</section>
+<section data-n="31" id="all" lang="zh-Hant">
+<svg aria-label="十二入處" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="122" height="95" rx="10" fill="#1F6357"/><text x="189.0" y="277.62" text-anchor="middle" font-size="42" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">眼</text><rect x="128" y="330" width="122" height="95" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="189.0" y="391.9" text-anchor="middle" font-size="40" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">色</text><path d="M189 311 V329" stroke="#1F2B28" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="269" y="215" width="122" height="95" rx="10" fill="#1F6357"/><text x="330.0" y="277.62" text-anchor="middle" font-size="42" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">耳</text><rect x="269" y="330" width="122" height="95" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="330.0" y="391.9" text-anchor="middle" font-size="40" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">聲</text><path d="M330 311 V329" stroke="#1F2B28" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="410" y="215" width="122" height="95" rx="10" fill="#1F6357"/><text x="471.0" y="277.62" text-anchor="middle" font-size="42" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">鼻</text><rect x="410" y="330" width="122" height="95" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="471.0" y="391.9" text-anchor="middle" font-size="40" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">香</text><path d="M471 311 V329" stroke="#1F2B28" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="551" y="215" width="122" height="95" rx="10" fill="#1F6357"/><text x="612.0" y="277.62" text-anchor="middle" font-size="42" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">舌</text><rect x="551" y="330" width="122" height="95" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="612.0" y="391.9" text-anchor="middle" font-size="40" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">味</text><path d="M612 311 V329" stroke="#1F2B28" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="692" y="215" width="122" height="95" rx="10" fill="#1F6357"/><text x="753.0" y="277.62" text-anchor="middle" font-size="42" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">身</text><rect x="692" y="330" width="122" height="95" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="753.0" y="391.9" text-anchor="middle" font-size="40" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">觸</text><path d="M753 311 V329" stroke="#1F2B28" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="833" y="215" width="122" height="95" rx="10" fill="#B04A2A"/><text x="894.0" y="277.62" text-anchor="middle" font-size="42" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">意</text><rect x="833" y="330" width="122" height="95" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="894.0" y="391.9" text-anchor="middle" font-size="40" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">法</text><path d="M894 311 V329" stroke="#1F2B28" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">四　世界、語言與沉默</p>
+<h2>什麼是「一切」？十二入處</h2>
+<div class="box white" style="left:1010px;top:215px;width:782px;height:210px"><h3>「一切」只有十二項</h3><p>六個內在的入處，六個外在的入處。能談的<b>都在這裡</b>。</p></div>
+<div class="box deepb" style="left:128px;top:455px;width:1000px;height:215px"><p class="q">「別立餘一切者，彼但有言說，<br>問已不知，增其疑惑……非其境界故。」</p><p class="sm">《雜阿含》第 319 經</p></div>
+<div class="box white" style="left:1168px;top:455px;width:624px;height:215px"><h3>世界在哪裡？</h3><p>赤馬想走到世界盡頭。佛陀說：<b>就在「一尋之身」裡</b>，說明世界和它的止息。</p></div>
+<div class="box rust" style="left:128px;top:700px;width:812px;height:185px"><h3>是早期的「經驗主義」嗎？</h3><p>像，但是有差別：這裡有<b>意</b>和<b>法</b>，禪定和業報也算在可以知道的範圍。</p></div>
+<div class="box teal" style="left:980px;top:700px;width:812px;height:185px"><h3>它沒有說的話</h3><p>沒有說「外面<b>什麼都沒有</b>」。只說：談到經驗以外，就<b>沒有辦法檢驗</b>。這不是唯心論。</p></div>
+<p class="src">《雜阿含》第 319、1307 經。「一尋」約為兩臂張開的長度。</p>
+<aside>第四段，世界，語言，和沉默。有位婆羅門問，什麼叫做一切？佛陀說，一切就是十二入處，眼和色，耳和聲，鼻和香，舌和味，身和觸，意和法。如果有人要另外設立一個一切，那只有言說，一問就不知道，因為非其境界。另一部經，赤馬想走到世界的盡頭，佛陀說，就在這一尋之身裡，說明世界和它的止息。這是早期的經驗主義嗎？像，但是有差別，這裡包括意和法，禪定也算經驗。它也不是唯心論，它只說，談到經驗以外，就沒有辦法檢驗。</aside>
+</section>
+<section data-n="32" id="sixfold" lang="zh-Hant">
+<svg aria-label="知覺的五個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="sixfold-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><path d="M432 297 L456 297" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#sixfold-1F2B28)"/><path d="M772 297 L796 297" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#sixfold-1F2B28)"/><path d="M1113 297 L1137 297" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#sixfold-1F2B28)"/><path d="M1454 297 L1478 297" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#sixfold-1F2B28)"/></svg>
+<p class="eye">四　世界、語言與沉默</p>
+<h2>兩手作聲：知覺怎麼發生？</h2>
+<div class="box mist c" style="left:128px;top:215px;width:300px;height:165px"><h3>眼＋色</h3><p>兩個條件</p></div>
+<div class="box mist c" style="left:468px;top:215px;width:300px;height:165px"><h3>眼識</h3><p>看見</p></div>
+<div class="box ochre c" style="left:809px;top:215px;width:300px;height:165px"><h3>觸</h3><p>三事和合</p></div>
+<div class="box rust c" style="left:1150px;top:215px;width:300px;height:165px"><h3>受</h3><p>舒服、不舒服</p></div>
+<div class="box teal c" style="left:1491px;top:215px;width:300px;height:165px"><h3>想、思</h3><p>辨認、打算</p></div>
+<div class="box deepb" style="left:128px;top:410px;width:812px;height:220px"><p class="q">「譬如兩手和合相對作聲。」</p><p class="sm">《雜阿含》第 273 經</p></div>
+<div class="box white" style="left:980px;top:410px;width:812px;height:220px"><h3>聲音原來在哪裡？</h3><p>不在左手，也不在右手，也不是藏在空氣裡。兩手相碰，才有聲音。<b>感受和「我」也是這樣發生的。</b></p></div>
+<div class="box white" style="left:128px;top:660px;width:812px;height:225px"><h3>知覺裡沒有觀眾</h3><p>一般的模型：<b>我</b>，用眼睛，看東西。</p><p>經文的模型：眼、色、識<b>相遇</b>，看見就發生了。「我在看」是<b>後來加上</b>的說明。</p></div>
+<div class="box teal" style="left:980px;top:660px;width:812px;height:225px"><h3>和現象學、認知科學對話</h3><p>相近：重視經驗的<b>結構</b>，不先設一個主體。</p><p>不同：經文的目的是找到可以<b>停下來</b>的地方，不只是描述。</p></div>
+<p class="src">《雜阿含》第 273、214 經。與現象學等的比較為本簡報所加。</p>
+<aside>看見是怎麼發生的？經文說，眼和色兩個條件，生起眼識，三事和合叫做觸，然後有感受，有辨認，有打算。雜阿含二七三經有個漂亮的比喻，譬如兩手和合，相對作聲。聲音原來在哪裡？不在左手，也不在右手。感受和我，也是這樣發生的。一般的模型是，我，用眼睛，看東西。經文的模型是，眼、色、識相遇，看見就發生了，我在看，是後來加上的說明。這和現象學、認知科學可以對話，但是經文的目的，是找到可以停下來的地方。</aside>
+</section>
+<section data-n="33" id="minor" lang="zh-Hant">
+<svg aria-label="小空經的減法階梯" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="440" height="54" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="348.0" y="252.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">村落、人群</text><text x="586" y="252" text-anchor="start" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">大講堂裡沒有牛馬</text><rect x="295" y="277" width="440" height="54" rx="10" fill="#EAF3EE" stroke="#A9CDBF" stroke-width="3"/><text x="515.0" y="314.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無事（樹林）</text><text x="753" y="314" text-anchor="start" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不再想人群</text><rect x="462" y="339" width="440" height="54" rx="10" fill="#A9CDBF" stroke="#A9CDBF" stroke-width="3"/><text x="682.0" y="376.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">地</text><text x="920" y="376" text-anchor="start" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一片平坦</text><rect x="629" y="401" width="440" height="54" rx="10" fill="#A9CDBF" stroke="#A9CDBF" stroke-width="3"/><text x="849.0" y="438.08" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">空、識等無色定</text><text x="1087" y="438" text-anchor="start" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有邊界</text><rect x="796" y="463" width="440" height="54" rx="10" fill="#1F6357" stroke="#A9CDBF" stroke-width="3"/><text x="1016.0" y="500.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">無想心定</text><text x="1254" y="500" text-anchor="start" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">仍是「造作出來的」</text><rect x="963" y="525" width="440" height="54" rx="10" fill="#B04A2A" stroke="#A9CDBF" stroke-width="3"/><text x="1183.0" y="562.08" text-anchor="middle" font-size="28" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">漏盡</text><text x="1421" y="562" text-anchor="start" font-size="25" font-weight="500" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">只剩身體、六處、壽命</text></svg>
+<p class="eye">四　世界、語言與沉默</p>
+<h2>〈小空經〉：空是一種減法</h2>
+<div class="box deepb" style="left:128px;top:615px;width:812px;height:270px"><p class="q">「若此中無者，以此故我見是空；<br>若此有餘者，我見真實有。」</p><p class="sm">《中阿含》第 190 經，〈小空經〉</p></div>
+<div class="box teal" style="left:980px;top:615px;width:812px;height:270px"><h3>空＝「少了什麼」</h3><p>每一步都問兩個問題：<b>現在沒有什麼？還剩下什麼？</b></p><p>這裡的「空」是減法，不是宣布「一切皆空」。後來的<b>瑜伽行派</b>用它說明三性；和中觀的空，路線不同。</p></div>
+<p class="src">步驟為簡化，無色定包括空無邊、識無邊、無所有處。瑜伽行派引用相近的句子，見《瑜伽師地論》等「善取空」。</p>
+<aside>阿含裡的空，是什麼意思？中阿含的小空經，用減法說明。佛陀說，這座講堂裡，沒有象馬牛羊，所以說空，可是還有比丘在，那就是不空。修行也一樣，先不想人群，只想樹林，再不想樹林，只想大地，一步一步，到無色的定，到無想心定，連它也是造作出來的，最後煩惱沒有了，只剩身體，六處，和壽命。每一步都問兩個問題，現在沒有什麼，還剩下什麼。後來瑜伽行派，用這段話說明三性，和中觀的空，路線不同。</aside>
+</section>
+<section data-n="34" id="unanswered" lang="zh-Hant">
+<p class="eye">四　世界、語言與沉默</p>
+<h2>十四個不回答的問題：三種理由</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:18%">主題</th><th style="width:68%">不回答的問題</th><th style="width:14%">數目</th></tr>
+<tr><td>世間的時間</td><td>常？無常？常無常？非常非無常？</td><td>四</td></tr>
+<tr><td>世間的空間</td><td>有邊？無邊？有邊無邊？非有邊非無邊？</td><td>四</td></tr>
+<tr><td>身與命</td><td>命即是身？命異身異？</td><td>二</td></tr>
+<tr><td>如來死後</td><td>有？無？有無？非有非無？</td><td>四</td></tr>
+</table>
+<div class="box white" style="left:128px;top:555px;width:528px;height:330px"><h3>一、沒有用</h3><p>像中了毒箭，還要先問射箭的人姓什麼、弓是什麼做的。</p><p><b>「非梵行本，不趣智、不趣覺。」</b></p></div>
+<div class="box white" style="left:696px;top:555px;width:528px;height:330px"><h3>二、問錯了</h3><p>問題預設了一個<b>不變的</b>世間或如來。</p><p>預設不成立，四個答案就<b>都不成立</b>。下一頁的火，就是這個意思。</p></div>
+<div class="box white" style="left:1264px;top:555px;width:528px;height:330px"><h3>三、不能知道</h3><p>超過了經驗的界線：「非其境界」。</p><p>這種讀法接近康德的<b>二律背反</b>，但經文沒有說理性必然陷入矛盾。</p></div>
+<p class="src">《雜阿含》第 408 經、《中阿含》第 221 經。巴利一般列十項。三種理由為本簡報的分類。</p>
+<aside>雜阿含和中阿含，都列出佛陀不回答的問題。世間是常還是無常，有邊還是無邊，命和身是一是異，如來死後有還是無。北傳一共十四個。為什麼不回答？可以分出三種理由。第一，沒有用，像中了毒箭，還要先問射箭的人姓什麼。第二，問錯了，問題預設了一個不變的世間，或者不變的如來。第三，不能知道，超過經驗的界線。三種理由，經文裡都找得到根據。讀的時候要一部一部看，不要用同一個理由，解釋所有的沉默。</aside>
+</section>
+<section data-n="35" id="fire" lang="zh-Hant">
+<svg aria-label="火焰燃燒與熄滅" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="fire-B04A2A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B04A2A" stroke="none"/></marker></defs><rect x="128" y="215" width="812" height="300" rx="16" fill="#EAF3EE"/><path d="M280 240 C342 310 326 385 280 392 C234 385 218 310 280 240Z" fill="#E2B04A" opacity="1"/><path d="M200 440 L360 408" stroke="#8A6A14" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 408 L360 440" stroke="#8A6A14" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M780 240 C842 310 826 385 780 392 C734 385 718 310 780 240Z" fill="#E2B04A" opacity="0.25"/><path d="M700 440 L860 408" stroke="#8A6A14" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M700 408 L860 440" stroke="#8A6A14" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 340 H650" fill="none" stroke="#B04A2A" stroke-width="6" marker-end="url(#fire-B04A2A)"/><text x="525" y="315" text-anchor="middle" font-size="28" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不再加柴</text><text x="780" y="335" text-anchor="middle" font-size="30" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">去哪裡了？</text><text x="280" y="485" text-anchor="middle" font-size="27" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">燃燒</text><text x="780" y="485" text-anchor="middle" font-size="27" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">熄滅</text></svg>
+<p class="eye">四　世界、語言與沉默</p>
+<h2>火熄滅了，去了哪裡？</h2>
+<div class="box deepb" style="left:980px;top:215px;width:812px;height:300px"><p class="q">「若不增薪，火則永滅……<br>東方、南方、西方、北方去者，<br>是則不然。」</p><p class="sm">《雜阿含》第 962 經，婆蹉自己的回答</p></div>
+<div class="box white" style="left:128px;top:545px;width:528px;height:340px"><h3>涅槃的定義</h3><p><b>「貪欲永盡，瞋恚永盡，愚癡永盡，一切諸煩惱永盡，是名涅槃。」</b></p><p>先說<b>什麼停了</b>，沒有說它是一個地方。</p></div>
+<div class="box white" style="left:696px;top:545px;width:528px;height:340px"><h3>是斷滅嗎？</h3><p>說「火<b>去了</b>北方」是錯的；說「有一團火<b>被消滅</b>」，也預設了一個東西。</p><p>經文又說它<b>「甚深廣大，無量無數」</b>。</p></div>
+<div class="box teal" style="left:1264px;top:545px;width:528px;height:340px"><h3>兩種讀法</h3><p><b>節省的</b>：煩惱與再生停止，沒有別的。</p><p><b>積極的</b>：有一種不能描述的境界。</p><p>部派和現代學者，都還在這兩邊爭論。</p></div>
+<p class="src">《雜阿含》第 962、490 經，引文有刪節。古印度人對火熄滅的想法和現代不同，學界也有討論。</p>
+<aside>如來死後去了哪裡？佛陀反問婆蹉，你面前有一堆火，熄滅了，它往東方去，還是往西方去？婆蹉自己回答，不加柴，火就滅了，說它往哪一方去，都不對。佛陀說，我也是這樣。什麼是涅槃？舍利弗的定義很清楚，貪欲永盡，瞋恚永盡，愚癡永盡。先說它是什麼停了，沒有說它是一個地方。那是斷滅嗎？說有一團火被消滅，也還是預設了一個東西。可是經文又說甚深廣大，無量無數，所以積極的讀法，也有根據。這個爭論，到今天還沒有結束。</aside>
+</section>
+<section data-n="36" id="kalama" lang="zh-Hant">
+<p class="eye">四　世界、語言與沉默</p>
+<h2>伽藍經：真的是「自由探究憲章」嗎？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:18%"></th><th style="width:39%">巴利《增支部》3.65</th><th style="width:43%">漢譯《中阿含》第 16 經</th></tr>
+<tr><td>村人的疑惑</td><td>各派都說自己對，該信誰？</td><td>相同</td></tr>
+<tr><td>佛陀的第一句</td><td>你們疑惑，是<b>應該</b>的</td><td><b>「汝等莫生疑惑」</b></td></tr>
+<tr><td>怎麼判斷</td><td>不要只靠傳說、經典、推理、老師</td><td>「汝等自無淨智」，於是直接說明業的根源</td></tr>
+<tr><td>接著的內容</td><td>看貪、瞋、癡帶來什麼後果</td><td>相同：貪、恚、癡是諸業的根源</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:560px;width:812px;height:325px"><h3>一個受歡迎的說法，要打折扣</h3><p>這部經常被稱為「<b>佛教的自由探究憲章</b>」。</p><p>漢譯本裡，那一段著名的「不要只因為……就相信」<b>並沒有出現</b>。只引用一種傳本，就會看不到這件事。</p></div>
+<div class="box teal" style="left:980px;top:560px;width:812px;height:325px"><h3>兩種傳本共有的核心</h3><p>判斷一種教法，要看它讓<b>貪、瞋、癡</b>增加還是減少。</p><p>這不是「隨便你信什麼」，而是用<b>實際的後果</b>檢驗。巴利本也說，要參考<b>智者的評價</b>。</p></div>
+<p class="src">巴利內容為大意。兩本孰先孰後，本簡報不下判斷。</p>
+<aside>這是比較研究最好的教材。巴利的卡拉瑪經，常被稱為佛教的自由探究憲章，不要只靠傳說、經典、推理、老師，要自己判斷。可是漢譯的中阿含第十六經，佛陀的第一句是，汝等莫生疑惑，又說，汝等自無淨智，然後直接說明貪恚癡是諸業的根源。那段最有名的話，並沒有出現。哪一個比較早，不容易判斷。不過兩本共有的核心很清楚，判斷一種教法，要看它讓貪瞋癡增加，還是減少。這不是隨便你信什麼，而是用實際的後果來檢驗。</aside>
+</section>
+<section data-n="37" id="truths" lang="zh-Hant">
+<p class="eye">五　修行與社會</p>
+<h2>四諦：不是信條，是診療程序</h2>
+<table style="position:absolute;margin:0;font-size:29px;left:128px;top:215px;width:1664px">
+<tr><th style="width:22%"></th><th style="width:26%">示：說明它</th><th style="width:26%">勸：該做什麼</th><th style="width:26%">證：做到了</th></tr>
+<tr><td>苦（病）</td><td>這是苦</td><td>應當了解</td><td>已經了解</td></tr>
+<tr><td>集（病源）</td><td>這是苦的原因</td><td>應當斷除</td><td>已經斷除</td></tr>
+<tr><td>滅（痊癒）</td><td>這是苦的停止</td><td>應當證得</td><td>已經證得</td></tr>
+<tr><td>道（治療）</td><td>這是停止的方法</td><td>應當練習</td><td>已經練習</td></tr>
+</table>
+<div class="box white" style="left:128px;top:575px;width:812px;height:310px"><h3>大醫王的四種本事</h3><p><b>「善知病」「善知病源」「善知病對治」「善知治病已，當來更不動發」。</b></p><p>四諦不是四個信條，而是一套<b>診斷與治療</b>的程序。</p></div>
+<div class="box teal" style="left:980px;top:575px;width:812px;height:310px"><h3>事實與行動，綁在一起</h3><p>三乘四，等於<b>十二行</b>。每一諦都有描述，也有<b>任務</b>。</p><p>休謨說「是」推不出「應該」。這裡的「應該」從哪裡來？來自病人<b>本來就想痊癒</b>。</p></div>
+<p class="src">《雜阿含》第 379、389 經。「示、勸、證」是後代的歸納。與休謨的比較為本簡報所加。</p>
+<aside>第五段，修行與社會。先看四諦。雜阿含三八九經，把佛陀比做大醫王，善知病，善知病源，善知對治，善知治好以後不再復發。所以四諦不是四個信條，而是一套診斷與治療的程序。三七九經說三轉十二行，每一諦都有三個層次，說明它，該做什麼，已經做到，三乘四，一共十二。這裡有個哲學問題，休謨說，從是推不出應該，那麼這裡的應該，從哪裡來？我的回答是，來自病人本來就想痊癒。如果有人說，我不覺得有病，這套程序就啟動不了。</aside>
+</section>
+<section data-n="38" id="path" lang="zh-Hant">
+<svg aria-label="八正道" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="215" width="194" height="90" rx="10" fill="#B04A2A"/><text x="225.0" y="272.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正見</text><rect x="338" y="215" width="194" height="90" rx="10" fill="#B04A2A"/><text x="435.0" y="272.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正志</text><rect x="548" y="215" width="194" height="90" rx="10" fill="#8A6A14"/><text x="645.0" y="272.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正語</text><rect x="758" y="215" width="194" height="90" rx="10" fill="#8A6A14"/><text x="855.0" y="272.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正業</text><rect x="968" y="215" width="194" height="90" rx="10" fill="#8A6A14"/><text x="1065.0" y="272.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正命</text><rect x="1178" y="215" width="194" height="90" rx="10" fill="#1F6357"/><text x="1275.0" y="272.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正方便</text><rect x="1388" y="215" width="194" height="90" rx="10" fill="#1F6357"/><text x="1485.0" y="272.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正念</text><rect x="1598" y="215" width="194" height="90" rx="10" fill="#1F6357"/><text x="1695.0" y="272.96" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">正定</text><text x="330" y="345" text-anchor="middle" font-size="32" font-weight="700" fill="#B04A2A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">慧</text><text x="855" y="345" text-anchor="middle" font-size="32" font-weight="700" fill="#8A6A14" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">戒</text><text x="1485" y="345" text-anchor="middle" font-size="32" font-weight="700" fill="#1F6357" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">定</text></svg>
+<p class="eye">五　修行與社會</p>
+<h2>八正道：兩種正見，兩層目標</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:375px;width:1664px">
+<tr><th style="width:20%">兩種正見</th><th style="width:40%">世間的</th><th style="width:40%">出世間的</th></tr>
+<tr><td>內容</td><td>有布施，有善惡業報，有今世後世</td><td>看見四諦，不再執取</td></tr>
+<tr><td>經文的說法</td><td>「有漏、有取，轉向善趣」</td><td>「無漏、無取，正盡苦，轉向苦邊」</td></tr>
+<tr><td>目標</td><td>好的生活、好的下一生</td><td>結束苦</td></tr>
+</table>
+<div class="box white" style="left:128px;top:655px;width:812px;height:230px"><h3>從正見開始</h3><p>種下苦的種子，澆再好的水，長出來還是苦的。見解錯了，<b>後面七項都會跟著歪</b>。</p><p>可是智慧又靠定培養：起點和終點，都是「見」。</p></div>
+<div class="box teal" style="left:980px;top:655px;width:812px;height:230px"><h3>兩層目標的張力</h3><p>想要好的來生，仍然有<b>「取」</b>。那麼善業是幫助，還是障礙？</p><p>經文的做法：不否定第一層，但說清楚它<b>不是終點</b>。</p></div>
+<p class="src">《雜阿含》第 785、788 經，引文有刪節。戒、定、慧的配置為後來通行的歸納。</p>
+<aside>八正道，後來歸納成戒定慧三學。雜阿含七八五經，有一個重要的區分，正見有兩種。一種是世間的，相信布施有意義，善惡有報，有今世後世，它有漏，有取，帶來好的下一生。另一種是出世間的，看見四諦，不再執取，結束苦。這就有張力，想要好的來生，仍然是一種抓取，那麼善業是幫助，還是障礙？經文的做法是，不否定第一層，但說清楚它不是終點。七八八經還說，種下苦的種子，澆再好的水，長出來還是苦的，所以要從正見開始。</aside>
+</section>
+<section data-n="39" id="mindful" lang="zh-Hant">
+<svg aria-label="四念處" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="mindful-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><path d="M518 297 L542 297" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#mindful-1F2B28)"/><path d="M944 297 L968 297" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#mindful-1F2B28)"/><path d="M1370 297 L1394 297" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#mindful-1F2B28)"/></svg>
+<p class="eye">五　修行與社會</p>
+<h2>四念處：方法也可能出錯</h2>
+<div class="box mist c" style="left:128px;top:215px;width:386px;height:165px"><h3>身</h3><p>呼吸、姿勢、身體</p></div>
+<div class="box mist c" style="left:554px;top:215px;width:386px;height:165px"><h3>受</h3><p>苦、樂、不苦不樂</p></div>
+<div class="box ochre c" style="left:980px;top:215px;width:386px;height:165px"><h3>心</h3><p>貪、瞋、散亂、安定</p></div>
+<div class="box teal c" style="left:1406px;top:215px;width:386px;height:165px"><h3>法</h3><p>用教法檢查經驗</p></div>
+<div class="box white" style="left:128px;top:410px;width:812px;height:235px"><h3>一乘道</h3><p><b>「有一乘道，淨諸眾生，令越憂悲，滅惱苦……所謂四念處。」</b></p><p>觀的是<b>身是身、受是受</b>，不是「我的」身、「我的」受。</p></div>
+<div class="box white" style="left:980px;top:410px;width:812px;height:235px"><h3>琴弦的比喻</h3><p>二十億耳用功過度，想還俗。佛陀問：太緊、太鬆，好聽嗎？</p><p><b>「精進太急，增其掉悔；精進太緩，令人懈怠。」</b></p></div>
+<div class="box rust" style="left:128px;top:675px;width:812px;height:210px"><h3>經文記下了一次嚴重的意外</h3><p>有一群比丘修不淨觀，<b>過度厭惡身體</b>，造成了死亡。佛陀知道以後，改教他們<b>觀呼吸</b>。</p></div>
+<div class="box teal" style="left:980px;top:675px;width:812px;height:210px"><h3>這段記載很重要</h3><p>方法<b>不是對每個人都安全</b>，需要老師、需要調整。早期經典沒有把它藏起來。現代的正念教學，也應該記得。</p></div>
+<p class="src">《雜阿含》第 607、254、809 經。</p>
+<aside>修行的核心方法，是四念處，觀身，觀受，觀心，觀法。經文說這是一乘道。觀的是，身就是身，受就是受，不是我的身，我的受。用功也要調整，二十億耳用功過度，想還俗，佛陀用琴弦來比喻，太緊太鬆，都彈不好。雜阿含八○九經，還記下一次嚴重的意外，有一群比丘修不淨觀，過度厭惡身體，造成了死亡，佛陀知道以後，改教他們觀呼吸。早期經典沒有把它藏起來。方法不是對每個人都安全，需要老師，需要調整，現代的正念教學，也應該記得。</aside>
+</section>
+<section data-n="40" id="karma" lang="zh-Hant">
+<svg aria-label="一兩鹽放進杯水與恆河" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="430" width="812" height="270" rx="16" fill="#EAF3EE"/><path d="M230 500 L250 640 H370 L390 500Z" fill="#9CC4D6" stroke="#2F6E8E" stroke-width="5"/><text x="310" y="585" text-anchor="middle" font-size="32" font-weight="700" fill="#12302A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">很鹹</text><path d="M520 520 C620 480 700 560 800 520 C840 505 880 520 920 510 V650 C860 665 800 640 720 655 C650 665 580 640 520 655Z" fill="#9CC4D6"/><text x="720" y="600" text-anchor="middle" font-size="32" font-weight="700" fill="#12302A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">嘗不出鹹味</text><text x="310" y="480" text-anchor="middle" font-size="27" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一杯水</text><text x="720" y="480" text-anchor="middle" font-size="27" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">恆河</text></svg>
+<p class="eye">五　修行與社會</p>
+<h2>業：意圖與一兩鹽</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:185px"><p class="q">「若有故作業，我說彼必受其報……<br>若不故作業，我說此不必受報。」</p><p class="sm">《中阿含》第 15 經，〈思經〉</p></div>
+<div class="box white" style="left:980px;top:215px;width:812px;height:185px"><h3>關鍵是「故意」</h3><p>業不是動作，而是<b>帶著意圖</b>的動作。道德從儀式，轉到了<b>心</b>。</p></div>
+<div class="box white" style="left:980px;top:430px;width:812px;height:270px"><h3>同樣一兩鹽</h3><p>同樣的壞事，由平常<b>修身、修戒、修心、修慧</b>的人做了，結果比較輕。</p><p>所以業報不是<b>記帳</b>：結果不只看做了什麼，還要看它落在<b>怎樣的生命</b>裡。</p></div>
+<div class="box rust" style="left:128px;top:730px;width:812px;height:155px"><h3>公平嗎？</h3><p>同樣的行為，不同的結果。如果用<b>法律</b>來想，會覺得不公平。</p></div>
+<div class="box teal" style="left:980px;top:730px;width:812px;height:155px"><h3>但它是因果，不是審判</h3><p>沒有法官。身體好的人感冒，也比較快好：這是<b>條件</b>不同。</p></div>
+<p class="src">《中阿含》第 15、11 經，引文有刪節。「一杯水」原文為「少水」。感冒的類比為本簡報所加。</p>
+<aside>再談業。中阿含十五經說，若有故作業，必受其報，若不故作業，不必受報。關鍵是故意，業不是動作，而是帶著意圖的動作，這把道德從儀式，轉到了心。可是結果怎麼算？第十一經用鹽來比喻，一兩鹽放進一杯水，很鹹，放進恆河，嘗不出來。同樣的壞事，由平常修身修戒的人做了，結果比較輕。所以業報不是記帳，要看它落在怎樣的生命裡。公平嗎？如果用法律來想，不公平，但它是因果，不是審判，沒有法官。身體好的人感冒，也比較快好。</aside>
+</section>
+<section data-n="41" id="fate" lang="zh-Hant">
+<p class="eye">五　修行與社會</p>
+<h2>不是宿命：佛陀反對三種主張</h2>
+<table style="position:absolute;margin:0;font-size:29px;left:128px;top:215px;width:1664px">
+<tr><th style="width:30%">三種主張</th><th style="width:30%">意思</th><th style="width:40%">佛陀的反駁</th></tr>
+<tr><td>「一切皆因宿命造」</td><td>現在的一切，都由過去決定</td><td>那麼殺人也是命定，沒有人能改過</td></tr>
+<tr><td>「一切皆因尊祐造」</td><td>都是神造的</td><td>那麼殺人也是神的安排</td></tr>
+<tr><td>「一切皆無因無緣」</td><td>都是偶然</td><td>那麼努力也沒有意義</td></tr>
+</table>
+<div class="box white" style="left:128px;top:510px;width:812px;height:175px"><h3>論證的形式：歸謬</h3><p>如果主張成立，「該做、不該做」就<b>沒有意義</b>。但是我們都承認它有意義，所以主張不成立。</p></div>
+<div class="box white" style="left:980px;top:510px;width:812px;height:175px"><h3>生病不一定是業報</h3><p>外道說，感受都由前世決定。佛陀舉出風、痰、氣候、外傷等原因，說他們<b>「捨世間真實事」</b>。</p></div>
+<div class="box rust" style="left:128px;top:715px;width:812px;height:170px"><h3>沒有解決的問題</h3><p>如果<b>意圖</b>也是由條件產生的，那麼我們真的能選擇嗎？經文沒有討論這個現代的問題。</p></div>
+<div class="box teal" style="left:980px;top:715px;width:812px;height:170px"><h3>接近「相容論」</h3><p>努力<b>本身</b>就是一個條件。有條件，不等於已經決定；需要的只是：練習<b>會造成差別</b>。</p></div>
+<p class="src">《中阿含》第 13 經、《雜阿含》第 977 經。反駁為大意；「相容論」是現代的分類。</p>
+<aside>相信業，是不是相信宿命？中阿含第十三經說，不是。佛陀反對三種主張，一切由過去決定，一切由神造，一切沒有原因。反駁的方式都一樣，如果真的這樣，殺人也是命定，也是神的安排，努力就沒有意義。雜阿含九七七經更直接，外道說感受都由前世決定，佛陀舉出風、痰、氣候、外傷，說他們捨棄了世間的真實。所以看到人生病，就說是業報，並不合乎這部經。還有沒解決的問題，如果意圖也是條件產生的，我們真的能選擇嗎？我認為經文接近相容論。</aside>
+</section>
+<section data-n="42" id="arrow" lang="zh-Hant">
+<svg aria-label="兩支箭" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="arrow-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><rect x="128" y="215" width="812" height="300" rx="16" fill="#EAF3EE"/><text x="250" y="310" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一般人</text><circle cx="820" cy="300" r="48" fill="#EEF3EF" opacity="1"/><circle cx="820" cy="300" r="30" fill="#B04A2A" opacity="1"/><circle cx="820" cy="300" r="12" fill="#FFFFFF" opacity="1"/><path d="M400 286 H770" fill="none" stroke="#1F2B28" stroke-width="6" marker-end="url(#arrow-1F2B28)"/><text x="560" y="274" text-anchor="middle" font-size="25" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第一支：身體的痛</text><path d="M400 314 H770" fill="none" stroke="#1F2B28" stroke-width="6" marker-end="url(#arrow-1F2B28)"/><text x="560" y="350" text-anchor="middle" font-size="25" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第二支：心的苦</text><text x="250" y="440" text-anchor="middle" font-size="29" font-weight="700" fill="#1F2B28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有智慧的人</text><circle cx="820" cy="430" r="48" fill="#EEF3EF" opacity="1"/><circle cx="820" cy="430" r="30" fill="#1F6357" opacity="1"/><circle cx="820" cy="430" r="12" fill="#FFFFFF" opacity="1"/><path d="M400 416 H770" fill="none" stroke="#1F2B28" stroke-width="6" marker-end="url(#arrow-1F2B28)"/><text x="560" y="404" text-anchor="middle" font-size="25" font-weight="700" fill="#52625C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">第一支：身體的痛</text></svg>
+<p class="eye">五　修行與社會</p>
+<h2>兩支箭：痛苦可以分成兩層</h2>
+<div class="box white" style="left:980px;top:215px;width:812px;height:300px"><h3>同樣的痛，不同的苦</h3><p>一般人受傷，又<b>生氣、擔心、怨嘆</b>：等於再中一箭。</p><p>聖弟子<b>「唯生一受，所謂身受，不生心受」</b>。身體還是會痛。</p></div>
+<div class="box white" style="left:128px;top:545px;width:812px;height:340px"><h3>心的苦怎麼來？</h3><p><b>苦受</b>：討厭它，生起瞋。<br><b>樂受</b>：想留住它，生起貪。<br><b>不苦不樂受</b>：沒注意到它，留在癡。</p><p>所以第二支箭，不只在受傷時射來，<b>快樂時也會</b>。</p></div>
+<div class="box rust" style="left:980px;top:545px;width:406px;height:340px"><h3>和斯多噶</h3><p>都說：困擾我們的，是對事情的<b>判斷</b>。</p><p>差別：經文不留下一個「理性的我」當主人。</p></div>
+<div class="box teal" style="left:1406px;top:545px;width:386px;height:340px"><h3>使用界線</h3><p>它說明<b>自己</b>怎麼面對痛苦。</p><p>不能用來叫別人<b>不要喊痛</b>。</p></div>
+<p class="src">《雜阿含》第 470 經。與斯多噶的比較、使用界線為本簡報所加。</p>
+<aside>雜阿含四七○經，兩支箭的比喻。一般人受了傷，身體痛，接著生氣、擔心、怨嘆，等於又中了一箭。有智慧的人，只有身體的感受，沒有心的感受，請注意，身體還是會痛。第二支箭怎麼來？對苦受，討厭它，對樂受，想留住它，對不苦不樂，沒有注意到它。所以快樂的時候，第二支箭也會來。這和斯多噶學派很接近，差別是，經文不留下一個理性的我當主人。最後提醒使用的界線，它說明自己怎麼面對痛苦，不能用來叫別人不要喊痛。</aside>
+</section>
+<section data-n="43" id="equal" lang="zh-Hant">
+<p class="eye">五　修行與社會</p>
+<h2>平等：論證與它的界線</h2>
+<div class="box deepb" style="left:128px;top:215px;width:812px;height:190px"><p class="q">「四種姓者，皆悉平等，<br>無有勝如差別之異。」</p><p class="sm">《雜阿含》第 548 經，迦旃延對國王說</p></div>
+<div class="box deepb" style="left:980px;top:215px;width:812px;height:190px"><p class="q">「心入於正受，<br>女形復何為？」</p><p class="sm">《雜阿含》第 1199 經，蘇摩比丘尼</p></div>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:435px;width:1664px">
+<tr><th style="width:24%">對種姓的論證</th><th style="width:76%">內容</th></tr>
+<tr><td>經濟的</td><td>不論哪一姓有財有力，都能使喚其他三姓</td></tr>
+<tr><td>法律的</td><td>婆羅門偷竊，一樣是賊，一樣受罰</td></tr>
+<tr><td>道德的</td><td>行善作惡的結果，四姓都一樣</td></tr>
+<tr><td>語言的</td><td>「世間言說為差別耳」：種姓只是<b>名稱</b></td></tr>
+</table>
+<div class="box rust" style="left:128px;top:765px;width:812px;height:120px"><p>界線：同在阿含，《中阿含》第 116 經又說，女人<b>不能</b>成佛、不能為轉輪王。</p></div>
+<div class="box teal" style="left:980px;top:765px;width:812px;height:120px"><p>解脫上平等，制度上不平等。<b>論證走得比制度遠</b>，這正是可以繼續使用它的理由。</p></div>
+<p class="src">第 548 經的四姓作婆羅門、剎利、居士、長者；論證為大意。《中阿含》第 116 經的規定，有學者認為是後來加入的。</p>
+<aside>無我的思想，怎麼看社會的不平等？雜阿含五四八經，迦旃延對國王說，四種姓者，皆悉平等。論證很具體。經濟上，不論哪一姓，有財有力，都能使喚其他三姓。法律上，婆羅門偷竊，一樣是賊。道德上，行善作惡的結果，四姓都一樣。語言上，種姓只是世間的言說。性別也一樣，惡魔說女人智慧不夠，蘇摩比丘尼回答，心已經安定，是女人又有什麼關係？可是也要看見界線，中阿含一一六經又說，女人不能成佛，不能當轉輪王。論證走得比制度遠，這正是可以繼續使用它的理由。</aside>
+</section>
+<section data-n="44" id="king" lang="zh-Hant">
+<svg aria-label="貧窮到刀兵的因果鏈" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="king-1F2B28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F2B28" stroke="none"/></marker></defs><path d="M432 317 L456 317" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#king-1F2B28)"/><path d="M772 317 L796 317" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#king-1F2B28)"/><path d="M1113 317 L1137 317" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#king-1F2B28)"/><path d="M1454 317 L1478 317" fill="none" stroke="#1F2B28" stroke-width="5" marker-end="url(#king-1F2B28)"/></svg>
+<p class="eye">五　修行與社會</p>
+<h2>轉輪王經：貧窮是犯罪的條件</h2>
+<div class="box mist c" style="left:128px;top:215px;width:300px;height:205px"><h3>不救濟</h3><p>不照顧孤老、<br>不幫助窮人</p></div>
+<div class="box mist c" style="left:468px;top:215px;width:300px;height:205px"><h3>貧窮</h3><p>人民轉至貧困</p></div>
+<div class="box ochre c" style="left:809px;top:215px;width:300px;height:205px"><h3>偷盜</h3><p>「不能自存，<br>故為賊耳」</p></div>
+<div class="box rust c" style="left:1150px;top:215px;width:300px;height:205px"><h3>刀兵</h3><p>製造武器，<br>互相殘害</p></div>
+<div class="box deepb c" style="left:1491px;top:215px;width:300px;height:205px"><h3>壽命減少</h3><p>從四萬歲，<br>一路往下</p></div>
+<div class="box white" style="left:128px;top:450px;width:812px;height:205px"><h3>國王試了兩種辦法</h3><p><b>先給錢</b>：大家聽說偷東西有錢拿，偷得更多。<br><b>再處死</b>：人民開始準備武器，暴力更多。</p></div>
+<div class="box white" style="left:980px;top:450px;width:812px;height:205px"><h3>緣起用在社會上</h3><p>經文沒有說「窮人前世不好」，而是<b>往前找條件</b>：問題出在一開始就不照顧窮人。</p></div>
+<div class="box rust" style="left:128px;top:685px;width:812px;height:200px"><h3>不要讀過頭</h3><p>這是<b>寓言</b>，不是經濟學。理想的轉輪王仍然是<b>君主</b>，也沒有人民監督的制度。</p></div>
+<div class="box teal" style="left:980px;top:685px;width:812px;height:200px"><h3>仍然很有力的一點</h3><p>道德的敗壞，有<b>結構上的條件</b>。只勸人守戒，或只加重刑罰，都碰不到條件。</p></div>
+<p class="src">《長阿含・轉輪聖王修行經》（第 6 經），情節為摘要。</p>
+<aside>長阿含有一部很特別的經，把緣起用在社會上。國王治國，獨獨不照顧孤老窮人，於是人民貧困，開始偷盜。小偷被抓，說，我貧窮飢餓，不能自存，故為賊耳。國王給他錢，大家聽說偷東西有錢拿，偷得更多。國王改成處死，人民就開始準備武器，互相殘害，壽命越來越短。請注意，經文沒有說窮人前世不好，而是往前找條件，問題出在一開始就不照顧窮人。它是寓言，不是經濟學，但是有力的一點是，道德的敗壞，有結構上的條件。</aside>
+</section>
+<section data-n="45" id="heirs" lang="zh-Hant">
+<p class="eye">六　帶回哲學</p>
+<h2>後來的哲學，怎麼使用阿含？</h2>
+<table style="position:absolute;margin:0;font-size:27px;left:128px;top:215px;width:1664px">
+<tr><th style="width:32%">阿含的句子</th><th style="width:30%">後來的發展</th><th style="width:38%">改變了什麼？</th></tr>
+<tr><td>離有離無的中道（301）</td><td>龍樹《中論》</td><td>從苦的生滅，擴大到一切法無自性</td></tr>
+<tr><td>有業報，無作者（335）</td><td>世親〈破執我品〉</td><td>變成反駁「補特伽羅」的正式論證</td></tr>
+<tr><td>擔者（73）</td><td>犢子部的「不可說我」</td><td>把日常語言，提升為理論</td></tr>
+<tr><td>識住、識如種子（39）</td><td>瑜伽行派的阿賴耶識</td><td>把相續，安放在一個深層的識裡</td></tr>
+<tr><td>空有餘、不餘（中 190）</td><td>瑜伽行派的「善取空」</td><td>用來批評「一切都空」</td></tr>
+<tr><td>一乘道（607）</td><td>《法華經》等的「一乘」</td><td>同一個詞，換了意思</td></tr>
+</table>
+<div class="box white" style="left:128px;top:690px;width:812px;height:195px"><h3>判教放錯了位置嗎？</h3><p>天台把阿含放在<b>初級班</b>。可是中觀和唯識的關鍵論證，都從阿含裡面<b>找材料</b>。</p></div>
+<div class="box teal" style="left:980px;top:690px;width:812px;height:195px"><h3>但也不要倒過來</h3><p>說「阿含<b>早就</b>有中觀了」，也不準確。種子和樹有關係，但種子<b>不是</b>一棵小樹。</p></div>
+<p class="src">括號內為《雜阿含》經號，「中」指《中阿含》。影響關係為簡化的整理。</p>
+<aside>最後一段，帶回哲學。先看後來的人怎麼使用阿含。離有離無的中道，被龍樹擴大到一切法。有業報無作者，在世親手上，變成反駁補特伽羅的正式論證。擔者，被犢子部提升為理論。識像種子，後來安放在阿賴耶識裡。小空經的空，瑜伽行派用來批評一切都空的說法。連一乘道這個詞，也換了意思。天台把阿含放在初級班，可是後來的關鍵論證，都從這裡找材料。但也不要倒過來，說阿含早就有中觀了，種子和樹有關係，但種子不是一棵小樹。</aside>
+</section>
+<section data-n="46" id="compare" lang="zh-Hant">
+<p class="eye">六　帶回哲學</p>
+<h2>和五種西方哲學比一比</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:32%">比較的對象</th><th style="width:30%">相近的地方</th><th style="width:38%">關鍵的差別</th></tr>
+<tr><td>休謨：自我是一束知覺</td><td>向內找，找不到我</td><td>休謨覺得困擾；經文把它當成<b>解脫</b></td></tr>
+<tr><td>帕菲特：人格同一不重要</td><td>要緊的是連續，不是同一</td><td>帕菲特靠思想實驗；經文靠<b>禪修觀察</b></td></tr>
+<tr><td>康德：理性的界線</td><td>有些問題超出經驗</td><td>康德仍要<b>統一的「我思」</b></td></tr>
+<tr><td>斯多噶：第二支箭</td><td>苦來自我們的判斷</td><td>斯多噶相信世界有<b>理性的安排</b></td></tr>
+<tr><td>維根斯坦：治療問題</td><td>把問錯的問題改掉</td><td>經文改掉問題，是為了<b>修行</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:635px;width:812px;height:250px"><h3>最近的鄰居：帕菲特</h3><p>他在《理由與人格》裡，自己提到佛陀的看法。</p><p>他說，想通以後，自己和別人的<b>距離變近了</b>，也不那麼擔心死亡。這和〈第一義空經〉的方向很像。</p></div>
+<div class="box teal" style="left:980px;top:635px;width:812px;height:250px"><h3>差別在「用功」</h3><p>帕菲特承認，論證說服了他，日常的感覺卻很難改變。</p><p>差摩比丘會說：這就是<b>我慢</b>。去掉它的方法，不在論證裡面。</p></div>
+<p class="src">各家立場高度簡化。Parfit, Reasons and Persons（1984），此為大意。</p>
+<aside>和西方哲學比一比。休謨向內找，也找不到我，只有一束知覺，但是他覺得困擾，經文卻把它當成解脫。康德說理性有界線，但他仍然需要統一的我思。斯多噶說苦來自判斷，但他們相信世界有理性的安排。最近的鄰居是帕菲特，他說人格同一不重要，要緊的是連續，還說想通以後，自己和別人的距離變近了。可是帕菲特也承認，日常的感覺很難改變。差摩比丘會說，這就是我慢，去掉它的方法，不在論證裡面。</aside>
+</section>
+<section data-n="47" id="objection" lang="zh-Hant">
+<p class="eye">六　帶回哲學</p>
+<h2>四個反對意見，和一個最強的</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:32%">反對意見</th><th style="width:38%">可能的回答</th><th style="width:30%">還剩下的問題</th></tr>
+<tr><td>一、沒有作者，就沒有責任</td><td>責任跟著<b>因果相續</b>走，不跟著靈魂</td><td>相續的界線在哪裡？</td></tr>
+<tr><td>二、五陰的窮舉不完整</td><td>請指出第六種，並說明怎麼知道</td><td>舉證責任該由誰負？</td></tr>
+<tr><td>三、沒有證據支持輪迴</td><td>許多論證不需要輪迴</td><td>那麼「不受後有」還剩什麼意思？</td></tr>
+<tr><td>四、人生沒有那麼苦</td><td>「苦」是說靠不住，不是一直痛</td><td>把快樂也叫做苦，合理嗎？</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:565px;width:812px;height:320px"><h3>最強的一個：「誰」趕不走</h3><p>有業報，無作者，很好。但是我現在的努力，<b>為什麼是為了那個「異陰」？</b></p><p>如果下一刻的五陰不是我，我為什麼要替它<b>擔心</b>？</p></div>
+<div class="box teal" style="left:980px;top:565px;width:812px;height:320px"><h3>一個可能的回答</h3><p>你現在就在替它擔心了，不需要先證明「它是我」。母親照顧孩子，也不是因為孩子<b>就是</b>她。</p><p>如果關心不必靠「同一個我」，就沒有理由<b>停在自己身上</b>：這一步，通向慈悲。</p></div>
+<p class="src">論證為本簡報重構。以無我推出慈悲的著名論證，見寂天《入菩薩行論》第八品，學界對其有效性仍有爭論。</p>
+<aside>替對手說話。第一，沒有作者就沒有責任。第二，五陰的窮舉不完整。第三，沒有證據支持輪迴。第四，人生沒有那麼苦。這些都有回答，也都剩下問題。最強的反對是，誰趕不走。如果下一刻的五陰不是我，我為什麼要替它擔心？我的回答是，你現在就在替它擔心了，並不需要先證明它是我。母親照顧孩子，也不是因為孩子就是她。如果關心不必靠同一個我，就沒有理由停在自己身上，這一步，通向慈悲。後來寂天的入菩薩行論，正是這樣論證的。</aside>
+</section>
+<section data-n="48" id="guide" lang="zh-Hant">
+<p class="eye">六　帶回哲學</p>
+<h2>五週讀完二十多部關鍵經文</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:16%">順序</th><th style="width:42%">讀什麼</th><th style="width:42%">為什麼</th></tr>
+<tr><td>第一週</td><td>《雜阿含》1、33、265、45</td><td>五陰與無我，每部都很短</td></tr>
+<tr><td>第二週</td><td>《雜阿含》296–301、335、372</td><td>緣起的核心，一口氣讀完</td></tr>
+<tr><td>第三週</td><td>《中阿含》201、221、190、11</td><td>比較長，有完整的論證</td></tr>
+<tr><td>第四週</td><td>《雜阿含》73、103、961、962</td><td>困難的經：擔者、我慢、沉默、火</td></tr>
+<tr><td>第五週</td><td>《長阿含》2、6</td><td>佛陀最後的旅程；社會與國家</td></tr>
+</table>
+<div class="box white" style="left:128px;top:640px;width:812px;height:245px"><h3>三個好用的工具</h3><p><b>一、CBETA</b>：原文與搜尋。<br><b>二、《雜阿含經論會編》</b>：恢復次序，附上論的解釋。<br><b>三、SuttaCentral</b>：查南北傳的對應經。</p></div>
+<div class="box teal" style="left:980px;top:640px;width:812px;height:245px"><h3>讀每一部經，問四個問題</h3><p>一、哪些句子是<b>套語</b>？哪些是<b>這部經獨有</b>的？<br>二、它在回答<b>誰的</b>問題？<br>三、巴利本有什麼不同？<br>四、後來的部派怎麼<b>使用</b>它？</p></div>
+<p class="src">經號依大正藏。書單為本簡報的建議，「週」只是參考的份量。</p>
+<aside>給想自己讀的同學，一份五週的書單。第一週，雜阿含的一、三十三、二六五、四十五，談五陰與無我，每部都很短。第二週，緣起的核心，二九六到三○一，加上三三五和三七二。第三週，中阿含，比較長，有完整的論證。第四週，讀困難的經，擔者、我慢、沉默和火。第五週，長阿含的遊行經和轉輪聖王修行經。讀每一部經，請問四個問題，哪些是套語，它在回答誰的問題，巴利本有什麼不同，後來的部派怎麼使用它。</aside>
+</section>
+<section data-n="49" id="research" lang="zh-Hant">
+<p class="eye">六　帶回哲學</p>
+<h2>接著可以研究什麼？</h2>
+<table style="position:absolute;margin:0;font-size:28px;left:128px;top:215px;width:1664px">
+<tr><th style="width:32%">可以做的題目</th><th style="width:34%">哲學上的重點</th><th style="width:34%">起步的材料</th></tr>
+<tr><td>「非我」與「無我」的譯語</td><td>否定的是同一，還是存在？</td><td>《雜阿含》33、34 經；巴利 22.59</td></tr>
+<tr><td>〈第一義空經〉的各種版本</td><td>「作者」怎麼進入論爭？</td><td>335 經、增壹、俱舍論</td></tr>
+<tr><td>婆蹉的沉默</td><td>語用學能不能解釋它？</td><td>961、957、962 經</td></tr>
+<tr><td>〈伽藍經〉的南北差異</td><td>傳誦者的立場怎麼影響內容？</td><td>《中阿含》16；巴利 3.65</td></tr>
+<tr><td>緣起的支數</td><td>解釋怎麼變成標準答案？</td><td>287、288 經；Bucknell（1999）</td></tr>
+</table>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>引用時的三個提醒</h3><p>一、註明<b>哪一部</b>阿含、第幾經。<br>二、不要把《增壹阿含》的大乘成分，當成早期證據。<br>三、說「佛陀認為」之前，先想想能不能改成<b>「這部經認為」</b>。</p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>還很少人做的事</h3><p>巴利經典的哲學研究很多，<b>漢譯阿含</b>的哲學研究相對少。</p><p>能直接讀古漢語，是中文讀者的優勢：這是<b>自己家裡</b>的礦。</p></div>
+<p class="src">題目為本簡報的建議，動筆前請先查近年是否已有專論。</p>
+<aside>給想做研究的同學五個題目。非我和無我的譯語，否定的是同一，還是存在？第一義空經的各種版本，作者這個詞怎麼進入論爭？婆蹉的沉默，語用學能不能解釋？伽藍經的南北差異，傳誦者的立場怎麼影響內容？緣起的支數，解釋怎麼變成標準答案？引用時請記得，註明哪一部阿含，第幾經，說佛陀認為之前，先想想能不能改成，這部經認為。巴利經典的哲學研究很多，漢譯阿含相對少，能直接讀古漢語，是我們的優勢。</aside>
+</section>
+<section data-n="50" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="緣起的圓圈，中間沒有主人" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="recap-B9CBC4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9CBC4" stroke="none"/></marker></defs><circle cx="1500" cy="260" r="62" fill="#1F6357" opacity="1"/><text x="1500" y="273" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><path d="M1570 272 L1633 308" fill="none" stroke="#B9CBC4" stroke-width="5" marker-end="url(#recap-B9CBC4)"/><circle cx="1682" cy="365" r="62" fill="#B04A2A" opacity="1"/><text x="1682" y="378" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">觸</text><path d="M1706 432 L1707 504" fill="none" stroke="#B9CBC4" stroke-width="5" marker-end="url(#recap-B9CBC4)"/><circle cx="1682" cy="575" r="62" fill="#8A6A14" opacity="1"/><text x="1682" y="588" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">受</text><path d="M1636 630 L1574 667" fill="none" stroke="#B9CBC4" stroke-width="5" marker-end="url(#recap-B9CBC4)"/><circle cx="1500" cy="680" r="62" fill="#2F6E8E" opacity="1"/><text x="1500" y="693" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">愛</text><path d="M1430 668 L1367 632" fill="none" stroke="#B9CBC4" stroke-width="5" marker-end="url(#recap-B9CBC4)"/><circle cx="1318" cy="575" r="62" fill="#5E7F35" opacity="1"/><text x="1318" y="588" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">取</text><path d="M1294 508 L1293 436" fill="none" stroke="#B9CBC4" stroke-width="5" marker-end="url(#recap-B9CBC4)"/><circle cx="1318" cy="365" r="62" fill="#E2B04A" opacity="1"/><text x="1318" y="378" text-anchor="middle" font-size="40" font-weight="700" fill="#12302A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">有</text><path d="M1364 310 L1426 273" fill="none" stroke="#B9CBC4" stroke-width="5" marker-end="url(#recap-B9CBC4)"/><text x="1500" y="460" text-anchor="middle" font-size="34" font-weight="700" fill="#D3E4DC" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中間</text><text x="1500" y="508" text-anchor="middle" font-size="34" font-weight="700" fill="#D3E4DC" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">沒有主人</text><text x="1500" y="790" text-anchor="middle" font-size="29" font-weight="500" fill="#D3E4DC" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">但是圓圈照樣轉動，也可以停下來</text></svg>
+<p class="eye">六　帶回哲學</p>
+<h2>帶走三個動作：拆、換、停</h2>
+<div class="box ghostd" style="left:128px;top:225px;width:1000px;height:155px"><h3>1　拆：五陰裡找不到主人</h3><p>二十種可能，一格一格檢查過了。</p></div>
+<div class="box ghostd" style="left:128px;top:400px;width:1000px;height:155px"><h3>2　換：不問「誰」，改問「什麼條件」</h3><p>連續、感覺、道德，都可以重新說明。</p></div>
+<div class="box ghostd" style="left:128px;top:575px;width:1000px;height:155px"><h3>3　停：條件拿掉，苦就停止</h3><p>火不必去哪裡，只是不再加柴。</p></div>
+<p class="pin lg" style="left:128px;top:775px;width:1080px;color:#E2B04A">有結果，卻沒有做的人，那是誰的結果？<br><b>先別問是誰的，先看哪一根柴，可以不再加上去。</b></p>
+<p class="src">延伸閱讀：本站〈《阿含經》學習藍圖〉〈《尼柯耶》〉，以及〈佛陀與原始佛教（簡報）〉〈《心經》解說（簡報）〉。</p>
+<aside>最後帶走三個動作。拆，五陰裡找不到主人，二十種可能，一格一格檢查過了。換，不問誰，改問什麼條件，連續、感覺、道德，都可以重新說明。停，條件拿掉，苦就停止，火不必去哪裡，只是不再加柴。開場的難題，有結果，卻沒有做的人，那是誰的結果？我的回答是，先別問是誰的，先看哪一根柴，可以不再加上去。這不算完整的理論，但也許就是阿含經最想教我們的事。謝謝各位。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
