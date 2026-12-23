@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>藏傳佛教：一幅會被掃掉的沙畫</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#23283A;--paper:#FAFBFE;--mist:#E7ECF4;--deep:#151D38;--teal:#23457A;--ochre:#EBB540;--rust:#9B2C3B;--soft:#565F73}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FAFBFE;color:#23283A}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#565F73}
+section.dark{background:#151D38;color:#F4F7FC}
+section.dark::after{color:#C9D3E6}
+section.gold{background:#EBB540;color:#23283A}
+section.gold::after{color:#23283A}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#9B2C3B}
+.dark .eye{color:#EBB540}
+.gold .eye{color:#23283A}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#565F73}
+.dark .src{color:#C9D3E6}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FFFFFF;color:#23283A;border:2px solid #D5DCE8}
+.mist{background:#E7ECF4;color:#23283A}
+.teal{background:#23457A;color:#F4F7FC}
+.deepb{background:#151D38;color:#F4F7FC}
+.ochre{background:#EBB540;color:#23283A}
+.rust{background:#9B2C3B;color:#FFF5F5}
+.ghost{border:2px dashed #AEB6C4;color:#23283A}
+.ghostd{border:2px solid #8FA8CF;color:#F4F7FC}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#9B2C3B}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#23457A}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#0E1428;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #D5DCE8}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #AEB6C4;border-radius:6px;background:#151D38;color:#F4F7FC;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#0E1428;color:#F4F7FC;font-size:20px;line-height:1.7;border-top:2px solid #EBB540;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #EBB540}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="彩色的沙壇城" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1400" cy="540" r="360" fill="#B83240" opacity="1"/><circle cx="1741" cy="540" r="16" fill="#EBB540" opacity="1"/><circle cx="1736" cy="599" r="16" fill="#EBB540" opacity="1"/><circle cx="1720" cy="657" r="16" fill="#EBB540" opacity="1"/><circle cx="1695" cy="710" r="16" fill="#EBB540" opacity="1"/><circle cx="1661" cy="759" r="16" fill="#EBB540" opacity="1"/><circle cx="1619" cy="801" r="16" fill="#EBB540" opacity="1"/><circle cx="1570" cy="835" r="16" fill="#EBB540" opacity="1"/><circle cx="1517" cy="860" r="16" fill="#EBB540" opacity="1"/><circle cx="1459" cy="876" r="16" fill="#EBB540" opacity="1"/><circle cx="1400" cy="881" r="16" fill="#EBB540" opacity="1"/><circle cx="1341" cy="876" r="16" fill="#EBB540" opacity="1"/><circle cx="1283" cy="860" r="16" fill="#EBB540" opacity="1"/><circle cx="1230" cy="835" r="16" fill="#EBB540" opacity="1"/><circle cx="1181" cy="801" r="16" fill="#EBB540" opacity="1"/><circle cx="1139" cy="759" r="16" fill="#EBB540" opacity="1"/><circle cx="1105" cy="711" r="16" fill="#EBB540" opacity="1"/><circle cx="1080" cy="657" r="16" fill="#EBB540" opacity="1"/><circle cx="1064" cy="599" r="16" fill="#EBB540" opacity="1"/><circle cx="1059" cy="540" r="16" fill="#EBB540" opacity="1"/><circle cx="1064" cy="481" r="16" fill="#EBB540" opacity="1"/><circle cx="1080" cy="423" r="16" fill="#EBB540" opacity="1"/><circle cx="1105" cy="370" r="16" fill="#EBB540" opacity="1"/><circle cx="1139" cy="321" r="16" fill="#EBB540" opacity="1"/><circle cx="1181" cy="279" r="16" fill="#EBB540" opacity="1"/><circle cx="1229" cy="245" r="16" fill="#EBB540" opacity="1"/><circle cx="1283" cy="220" r="16" fill="#EBB540" opacity="1"/><circle cx="1341" cy="204" r="16" fill="#EBB540" opacity="1"/><circle cx="1400" cy="199" r="16" fill="#EBB540" opacity="1"/><circle cx="1459" cy="204" r="16" fill="#EBB540" opacity="1"/><circle cx="1517" cy="220" r="16" fill="#EBB540" opacity="1"/><circle cx="1570" cy="245" r="16" fill="#EBB540" opacity="1"/><circle cx="1619" cy="279" r="16" fill="#EBB540" opacity="1"/><circle cx="1661" cy="321" r="16" fill="#EBB540" opacity="1"/><circle cx="1695" cy="370" r="16" fill="#EBB540" opacity="1"/><circle cx="1720" cy="423" r="16" fill="#EBB540" opacity="1"/><circle cx="1736" cy="481" r="16" fill="#EBB540" opacity="1"/><circle cx="1400" cy="540" r="317" fill="#23457A" opacity="1"/><circle cx="1700" cy="540" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1693" cy="602" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1674" cy="662" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1643" cy="716" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1601" cy="763" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1550" cy="800" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1493" cy="825" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1431" cy="838" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1369" cy="838" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1307" cy="825" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1250" cy="800" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1199" cy="763" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1157" cy="716" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1126" cy="662" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1107" cy="602" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1100" cy="540" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1107" cy="478" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1126" cy="418" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1157" cy="364" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1199" cy="317" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1250" cy="280" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1307" cy="255" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1369" cy="242" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1431" cy="242" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1493" cy="255" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1550" cy="280" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1601" cy="317" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1643" cy="364" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1674" cy="418" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1693" cy="478" r="7" fill="#FFFFFF" opacity="1"/><circle cx="1400" cy="540" r="283" fill="#F4F7FC" opacity="1"/><path transform="translate(1400 540) rotate(0.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(15.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(30.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(45.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(60.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(75.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(90.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(105.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(120.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(135.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(150.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(165.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(180.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(195.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(210.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(225.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(240.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(255.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(270.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(285.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(300.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(315.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(330.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1400 540) rotate(345.0) translate(0 -257)" d="M0 -31 C20 -14 20 12 0 17 C-20 12 -20 -14 0 -31 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><circle cx="1400" cy="540" r="254" fill="#2F6DB5" opacity="0"/><circle cx="1400" cy="540" r="246" fill="#151D38" opacity="1"/><g transform="translate(1400 540) rotate(0)"><path d="M-53 -180 V-226 H53 V-180 Z" fill="#EBB540"/><path d="M-39 -180 V-206 H39 V-180 Z" fill="#B83240"/><path d="M0 0 L-180 -180 H180 Z" fill="#FFFFFF"/><path d="M-180 -180 H180" stroke="#EBB540" stroke-width="11"/></g><g transform="translate(1400 540) rotate(90)"><path d="M-53 -180 V-226 H53 V-180 Z" fill="#EBB540"/><path d="M-39 -180 V-206 H39 V-180 Z" fill="#B83240"/><path d="M0 0 L-180 -180 H180 Z" fill="#EBB540"/><path d="M-180 -180 H180" stroke="#EBB540" stroke-width="11"/></g><g transform="translate(1400 540) rotate(180)"><path d="M-53 -180 V-226 H53 V-180 Z" fill="#EBB540"/><path d="M-39 -180 V-206 H39 V-180 Z" fill="#B83240"/><path d="M0 0 L-180 -180 H180 Z" fill="#B83240"/><path d="M-180 -180 H180" stroke="#EBB540" stroke-width="11"/></g><g transform="translate(1400 540) rotate(270)"><path d="M-53 -180 V-226 H53 V-180 Z" fill="#EBB540"/><path d="M-39 -180 V-206 H39 V-180 Z" fill="#B83240"/><path d="M0 0 L-180 -180 H180 Z" fill="#2F7D5B"/><path d="M-180 -180 H180" stroke="#EBB540" stroke-width="11"/></g><circle cx="1400" cy="540" r="115" fill="#23457A" opacity="1"/><path transform="translate(1400 540) rotate(0.0) translate(0 -70)" d="M0 -41 C24 -18 24 16 0 23 C-24 16 -24 -18 0 -41 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1400 540) rotate(45.0) translate(0 -70)" d="M0 -41 C24 -18 24 16 0 23 C-24 16 -24 -18 0 -41 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1400 540) rotate(90.0) translate(0 -70)" d="M0 -41 C24 -18 24 16 0 23 C-24 16 -24 -18 0 -41 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1400 540) rotate(135.0) translate(0 -70)" d="M0 -41 C24 -18 24 16 0 23 C-24 16 -24 -18 0 -41 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1400 540) rotate(180.0) translate(0 -70)" d="M0 -41 C24 -18 24 16 0 23 C-24 16 -24 -18 0 -41 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1400 540) rotate(225.0) translate(0 -70)" d="M0 -41 C24 -18 24 16 0 23 C-24 16 -24 -18 0 -41 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1400 540) rotate(270.0) translate(0 -70)" d="M0 -41 C24 -18 24 16 0 23 C-24 16 -24 -18 0 -41 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1400 540) rotate(315.0) translate(0 -70)" d="M0 -41 C24 -18 24 16 0 23 C-24 16 -24 -18 0 -41 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><circle cx="1400" cy="540" r="36" fill="#EBB540" opacity="1"/><circle cx="1400" cy="540" r="17" fill="#9B2C3B" opacity="1"/></svg>
+<p class="pin" style="left:128px;top:270px;width:760px;font-size:34px;font-weight:700;color:#EBB540">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:330px;width:960px;font-size:128px">藏傳佛教</h1>
+<p class="pin big" style="left:128px;top:510px;width:860px;font-size:52px;color:#E7ECF4">一幅會被掃掉的沙畫</p>
+<p class="pin" style="left:128px;top:610px;width:760px;font-size:34px;color:#C9D3E6">從雪山，走到您的呼吸</p>
+<aside>歡迎大家。今天介紹藏傳佛教。說到西藏，很多人會想到雪山、紅色的袈裟，還有一些看起來很兇的佛像。也有人覺得它很神祕，甚至有點怕。今天我們慢慢看，把神祕的地方，一個一個打開。畫面上這個圓圓的圖，叫壇城，是用彩色的沙，一點一點畫出來的。它要畫好幾天，畫完，就掃掉。為什麼？這就是今天的第一個謎題。</aside>
+</section>
+<section data-n="2" id="riddle" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>先帶著兩個問題出發</h2>
+<div class="box white t" style="left:128px;top:250px;width:812px;height:360px"><h3>謎題一</h3><p>幾位出家人，彎著腰，<br>用彩色的沙，畫一幅很大的圖。<br>畫了好幾天。<br><br><b>畫完，就掃掉。為什麼？</b></p></div>
+<div class="box teal t" style="left:980px;top:250px;width:812px;height:360px"><h3>謎題二</h3><p>一個兩歲的小孩。<br>大人對他行禮，說：<br>「老師，您回來了。」<br><br><b>為什麼要找一個小孩？</b></p></div>
+<div class="box ochre c" style="left:128px;top:660px;width:1664px;height:110px"><p class="lg">第一題，第 23 頁回答；第二題，第 16 頁回答。</p></div>
+<p class="src">沙畫正式的名稱是「沙壇城」。小孩的年紀，每次尋找都不同。</p>
+<aside>先請您帶著兩個問題。第一個，幾位出家人彎著腰，用彩色的沙畫一幅很大的圖，畫了好幾天，非常漂亮。畫完，就掃掉。為什麼不留下來？第二個，一個兩歲的小孩，大人對他行禮，說，老師，您回來了。為什麼要找一個小孩當老師？這兩件事，看起來都很奇怪，可是背後都有道理。走到中間，我們就會回答。</aside>
+</section>
+<section data-n="3" id="map" lang="zh-Hant">
+<svg aria-label="藏傳佛教主要分布地區的示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M169 645 L194 686 L240 706 L253 754 L276 808 L317 860 L354 822 L363 761 L399 740 L464 696 L497 672 L546 666 L554 618 L489 610 L374 577 L333 555 L292 523 L259 509 L202 523 L185 564 L161 604 Z" fill="#E7ECF4" stroke="#AEB6C4" stroke-width="3" stroke-linejoin="round"/><path d="M489 305 L554 282 L653 264 L718 285 L800 298 L882 298 L948 294 L1005 332 L932 353 L866 373 L768 404 L686 394 L604 373 L538 353 L489 319 Z" fill="#E7ECF4" stroke="#AEB6C4" stroke-width="3" stroke-linejoin="round"/><path d="M259 482 L325 489 L374 478 L472 471 L571 445 L669 441 L727 468 L743 509 L718 564 L669 591 L604 580 L554 591 L489 594 L423 580 L374 561 L333 539 L284 506 Z" fill="#C6D4EA" stroke="#AEB6C4" stroke-width="3" stroke-linejoin="round"/><circle cx="538" cy="516" r="21" fill="#9B2C3B" opacity="1"/><text x="538" y="525" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><circle cx="751" cy="339" r="21" fill="#9B2C3B" opacity="1"/><text x="751" y="348" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><circle cx="445" cy="596" r="21" fill="#23457A" opacity="1"/><text x="445" y="605" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><circle cx="302" cy="542" r="21" fill="#23457A" opacity="1"/><text x="302" y="551" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><circle cx="833" cy="256" r="21" fill="#23457A" opacity="1"/><text x="833" y="265" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><text x="341" y="700" text-anchor="middle" font-size="30" font-weight="700" fill="#565F73" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度</text></svg>
+<p class="eye">開場</p>
+<h2>不只在西藏</h2>
+<table style="position:absolute;left:1100px;top:210px;width:692px">
+<tr><th style="width:12%"></th><th style="width:88%">在哪裡</th></tr>
+<tr><td>1</td><td><b>青藏高原</b>：平均四千公尺高</td></tr>
+<tr><td>2</td><td><b>蒙古</b>：草原上的國家</td></tr>
+<tr><td>3</td><td><b>尼泊爾、不丹</b>：喜馬拉雅山邊</td></tr>
+<tr><td>4</td><td><b>印度北部</b>：流亡的藏人社區</td></tr>
+<tr><td>5</td><td><b>俄羅斯</b>的布里亞特等地</td></tr>
+</table>
+<div class="box teal" style="left:1100px;top:715px;width:692px;height:175px"><h3>比西藏大得多</h3><p>藏傳佛教不只在西藏，<br>也是蒙古和不丹的主要信仰。</p></div>
+<p class="src">輪廓為示意簡圖，不代表任何國界主張。玉山高 3,952 公尺。</p>
+<aside>先看地圖。中間深藍色這一片，是青藏高原，平均四千公尺高，比玉山還高。這是藏傳佛教的老家。可是它傳得很遠。往北，蒙古人信的是藏傳佛教。往南，喜馬拉雅山邊的不丹、尼泊爾也有。再往北，連俄羅斯都有好幾個地方信。一九五九年以後，很多藏人到了印度，也在那裡蓋了寺院。今天，台灣也有不少藏傳佛教的中心。</aside>
+</section>
+<section data-n="4" id="route" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>今天的五段路</h2>
+<div class="box white" style="left:128px;top:240px;width:1064px;height:112px"><p><b class="lg">一　把印度搬上雪山</b>　一本一本翻，一盞一盞點</p></div>
+<div class="box ochre" style="left:278px;top:372px;width:1064px;height:112px"><p><b class="lg">二　四所學校，一群老師</b>　還有一個兩歲的小孩</p></div>
+<div class="box teal" style="left:428px;top:504px;width:1064px;height:112px"><p><b class="lg">三　他們怎麼修行</b>　沙畫、辯論、生氣的佛像</p></div>
+<div class="box teal" style="left:578px;top:636px;width:1064px;height:112px"><p><b class="lg">四　高原上的日子</b>　經幡、優格、老鄰居</p></div>
+<div class="box rust" style="left:728px;top:768px;width:1064px;height:112px"><p><b class="lg">五　下山</b>　走進實驗室，也走進新聞</p></div>
+<p class="src">五段是為了方便理解，不是嚴格的歷史分期。</p>
+<aside>今天走五段路。第一段，看藏人怎麼把整個印度佛教，搬到雪山上。第二段，認識四個教派，把它們想成四所學校就好，也會解開小孩的謎題。第三段最長，看他們怎麼修行，沙畫、辯論，還有那些生氣的佛像。第四段，過一過高原上的日子。最後一段，看它怎麼下山，走進美國的實驗室，也走進新聞，有好消息，也有壞消息。</aside>
+</section>
+<section data-n="5" id="names" lang="zh-Hant">
+<p class="eye">一　把印度搬上雪山</p>
+<h2>同一個佛教，三個名字</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:22%">名字</th><th style="width:24%">誰在用</th><th style="width:54%">是什麼意思</th></tr>
+<tr><td><b>藏傳佛教</b></td><td>看地圖的人</td><td>從印度翻過雪山，用藏文傳下來的佛教</td></tr>
+<tr><td><b>金剛乘</b></td><td>他們自己</td><td>像鑽石一樣堅固的方法，指的是密法</td></tr>
+<tr><td><b>喇嘛教</b></td><td>從前的外國人</td><td>只看見喇嘛，<b>沒看見佛</b>，現在不用了</td></tr>
+</table>
+<div class="box white" style="left:128px;top:600px;width:812px;height:290px"><h3>「喇嘛」是什麼意思？</h3><p>就是<b>「老師」</b>，像印度話的「上師」。</p><p>所以不是每個出家人都叫喇嘛。<br>剛出家的小孩，還不是。</p></div>
+<div class="box rust" style="left:980px;top:600px;width:812px;height:290px"><h3>藏傳佛教，不等於「密宗」</h3><p>他們也守戒律、讀《心經》、<br>學怎麼講道理。</p><p>密法很重要，<b>不過只是其中一層</b>。<br>第 18 頁會看到。</p></div>
+<p class="src">傳統上，有學問或有資格教人的出家人，才稱為「喇嘛」；一般口語用法較寬。</p>
+<aside>第一段，先把名字弄清楚。藏傳佛教，是從印度翻過雪山，用藏文傳下來的佛教。金剛乘，金剛就是鑽石，意思是很堅固的方法，指的是密法。第三個名字，喇嘛教，是從前外國人取的，好像他們拜的是喇嘛，不是佛，所以現在不用了。喇嘛，其實就是老師的意思。還有一點要先說，藏傳佛教不等於密宗，他們也守戒律，也讀心經，密法只是其中一層。</aside>
+</section>
+<section data-n="6" id="marry" lang="zh-Hant">
+<p class="eye">一　把印度搬上雪山</p>
+<h2>兩位公主，和一群山羊</h2>
+<div class="box ochre t" style="left:128px;top:240px;width:528px;height:295px"><h3>松贊干布</h3><p><b>七世紀的國王</b><br><br>把高原上的部落，<br>合成一個大國。</p></div>
+<div class="box rust t" style="left:696px;top:240px;width:528px;height:295px"><h3>文成公主</h3><p><b>從唐朝的長安來</b><br><br>641 年，走了很遠的路，<br>傳說帶來一尊佛像。</p></div>
+<div class="box teal t" style="left:1264px;top:240px;width:528px;height:295px"><h3>尺尊公主</h3><p><b>從尼泊爾來</b><br><br>傳說也帶來<br>一尊佛像。</p></div>
+<div class="box white" style="left:128px;top:565px;width:812px;height:325px"><h3>傳說：一群山羊，填平一個湖</h3><p>要蓋寺院的地方，是一個湖。<br>大家用<b>山羊</b>背土，把湖填平。</p><p>這座寺，就是拉薩的<b>大昭寺</b>。<br>到今天，每天都有人來磕頭。</p></div>
+<div class="box mist" style="left:980px;top:565px;width:812px;height:325px"><h3>歷史學者怎麼看？</h3><p>文成公主，唐朝的史書有寫。</p><p>尺尊公主，早期的文獻裡找不到，<br>是不是真有這個人，<b>還在討論</b>。</p><p>不過，佛教從兩邊傳來，是真的。</p></div>
+<p class="src">641 年為文成公主入藏的通行年代。山羊的故事出自後來的藏文史書，屬傳說。</p>
+<aside>故事從七世紀開始。有一位國王，叫松贊干布，他把高原上的部落合成一個大國。國家大了，鄰居就來結親。文成公主從唐朝的長安來，傳說尼泊爾也來了一位公主。兩個人各帶了一尊佛像。佛像要有地方住，傳說選中的地方是一個湖，大家就用山羊背土，把湖填平，蓋了大昭寺。學者說，尼泊爾公主是不是真有其人，還在討論，可是佛教從兩邊傳來，是真的。</aside>
+</section>
+<section data-n="7" id="letters" lang="zh-Hant">
+<p class="eye">一　把印度搬上雪山</p>
+<h2>為了一種信仰，造一套文字</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:30%">藏文</th><th style="width:20%">念起來</th><th style="width:50%">意思</th></tr>
+<tr><td><span lang="bo" style="font-family:'Noto Serif Tibetan','Microsoft Himalaya',serif;font-size:36px;line-height:1;position:relative;top:.22em">སངས་རྒྱས</span></td><td>桑傑</td><td>佛。兩個字，是「<b>清乾淨</b>」和「<b>打開</b>」</td></tr>
+<tr><td><span lang="bo" style="font-family:'Noto Serif Tibetan','Microsoft Himalaya',serif;font-size:36px;line-height:1;position:relative;top:.22em">ཆོས</span></td><td>確</td><td>法，佛陀教的道理</td></tr>
+<tr><td><span lang="bo" style="font-family:'Noto Serif Tibetan','Microsoft Himalaya',serif;font-size:36px;line-height:1;position:relative;top:.22em">བླ་མ</span></td><td>喇嘛</td><td>老師</td></tr>
+<tr><td><span lang="bo" style="font-family:'Noto Serif Tibetan','Microsoft Himalaya',serif;font-size:36px;line-height:1;position:relative;top:.22em">བཀྲ་ཤིས་བདེ་ལེགས</span></td><td>扎西德勒</td><td>吉祥如意</td></tr>
+</table>
+<div class="box ochre" style="left:128px;top:670px;width:812px;height:220px"><h3>先有字，才能搬書</h3><p>傳說國王派一位大臣去印度學習，<br>回來以後，照印度的字母造了藏文。</p></div>
+<div class="box teal" style="left:980px;top:670px;width:812px;height:220px"><h3>翻譯，還編了字典</h3><p>九世紀，國王請學者訂下規則：<br>同一個字，<b>大家都要翻成一樣</b>。</p></div>
+<p class="src">念法為約略的中文注音。造字的大臣，傳統說是吞彌．桑布扎；學者對細節有不同看法。</p>
+<aside>要把佛經搬上雪山，先要有字。傳說國王派一位大臣去印度學習，回來照著印度的字母，造了藏文。您看第一個字，佛，藏文念桑傑，是兩個意思合起來，一個是清乾淨，一個是打開。佛，就是把煩惱清乾淨，把智慧打開的人。這個翻譯很漂亮。後來書越翻越多，國王就請學者訂規則，編字典，同一個字，大家都要翻成一樣。</aside>
+</section>
+<section data-n="8" id="samye" lang="zh-Hant">
+<p class="eye">一　把印度搬上雪山</p>
+<h2>三個人，蓋一座寺院</h2>
+<div class="box ochre t" style="left:128px;top:240px;width:528px;height:295px"><h3>國王　赤松德贊</h3><p><b>出錢，做決定</b><br><br>他想蓋第一座<br>有出家人的寺院。</p></div>
+<div class="box white t" style="left:696px;top:240px;width:528px;height:295px"><h3>學者　寂護</h3><p><b>教書，傳戒律</b><br><br>印度大學的老師，<br>脾氣溫和。</p></div>
+<div class="box rust t" style="left:1264px;top:240px;width:528px;height:295px"><h3>修行人　蓮花生</h3><p><b>對付山神</b><br><br>傳說白天蓋的牆，<br>晚上被山神拆掉。</p></div>
+<div class="box white" style="left:128px;top:565px;width:812px;height:325px"><h3>桑耶寺：先讓七個人試試看</h3><p>大約 779 年，寺院蓋好了。</p><p>藏人守得住出家的規矩嗎？<br>先選<b>七個人</b>試試看。</p><p>成功了。從此，高原上有了出家人。</p></div>
+<div class="box teal" style="left:980px;top:565px;width:812px;height:325px"><h3>山神沒有被趕走</h3><p>傳說蓮花生打贏以後，沒有殺他們，<br>而是請他們<b>留下來當守衛</b>。</p><p>所以藏傳寺院的門口，<br>常常站著很兇的護法神。</p></div>
+<p class="src">桑耶寺的年代有不同說法，多在 770 年代。蓮花生的事蹟多出自後來的傳記。</p>
+<aside>第一座真正的寺院，叫桑耶寺，是三個人一起完成的。國王出錢，做決定。寂護是印度來的學者，教書，傳戒律。可是傳說白天蓋的牆，晚上就被山神拆掉，學者沒有辦法，就請來第三個人，蓮花生。他打贏了山神，可是沒有趕走他們，而是請他們留下來當守衛。寺院蓋好以後，先選七個人出家，試試看守不守得住規矩。成功了，才讓更多人出家。</aside>
+</section>
+<section data-n="9" id="debate" lang="zh-Hant">
+<p class="eye">一　把印度搬上雪山</p>
+<h2>一場決定方向的辯論</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:330px"><h3>漢地來的禪師：摩訶衍</h3><p>「白雲、黑雲，一樣遮住太陽。<br>好念頭、壞念頭，都放下，<br>太陽就出來了。」</p><p>這叫<b>頓悟</b>：一下子明白。</p></div>
+<div class="box teal" style="left:980px;top:240px;width:812px;height:330px"><h3>印度來的老師：蓮花戒</h3><p>「爬山，要一步一步走。<br>先做好事，再練習安靜，<br>再看清楚。」</p><p>這叫<b>漸修</b>：慢慢往上。</p></div>
+<div class="box ochre" style="left:128px;top:600px;width:812px;height:290px"><h3>誰贏了？</h3><p>藏文史書說：<b>印度老師贏了</b>。<br>國王決定，以後照印度的方法。</p><p>敦煌找到的漢文紀錄，<br>說法卻不一樣。</p></div>
+<div class="box mist" style="left:980px;top:600px;width:812px;height:290px"><h3>為什麼這件事很重要？</h3><p>從此，西藏主要向<b>印度</b>學，<br>漢地主要發展<b>禪宗、淨土</b>。</p><p>兩邊是同一個大乘佛教，<br>走成了兩種樣子。</p></div>
+<p class="src">辯論約在 792–794 年。兩段話為大意，出自後來的記載；是否為一場面對面的辯論，學者仍有討論。</p>
+<aside>寺院有了，可是要教什麼？當時有兩位老師，說法不一樣。漢地來的禪師說，白雲黑雲一樣遮住太陽，好念頭壞念頭都放下，就會明白。印度來的老師說，爬山要一步一步走，先做好事，再練習安靜，再看清楚。國王就請他們辯論。藏文史書說印度老師贏了，敦煌的漢文紀錄說法卻不同。不管誰贏，從此西藏主要向印度學，這個方向，影響了一千多年。</aside>
+</section>
+<section data-n="10" id="canon" lang="zh-Hant">
+<svg aria-label="甘珠爾與丹珠爾的頁數比例" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="250" width="496" height="150" rx="6" fill="#EBB540"/><rect x="640" y="250" width="1152" height="150" rx="6" fill="#23457A"/><text x="376" y="315" text-anchor="middle" font-size="40" font-weight="700" fill="#23283A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">甘珠爾</text><text x="376" y="365" text-anchor="middle" font-size="30" font-weight="500" fill="#23283A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約 7 萬頁</text><text x="1216" y="315" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">丹珠爾</text><text x="1216" y="365" text-anchor="middle" font-size="30" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約 16 萬頁</text></svg>
+<p class="eye">一　把印度搬上雪山</p>
+<h2>二十三萬頁的搬家</h2>
+<p class="pin " style="left:128px;top:415px;width:496px;text-align:center;color:#565F73">佛陀說的話</p>
+<p class="pin " style="left:640px;top:415px;width:1152px;text-align:center;color:#565F73">後來的印度老師，寫的解釋</p>
+<div class="box rust" style="left:128px;top:500px;width:812px;height:390px"><h3>印度的書，後來不見了</h3><p>大約 1200 年前後，印度的大寺院<br>毀在戰火裡，書也燒了。</p><p>很多書，印度的原本已經沒有，<br>只剩下<b>藏文</b>，或是漢文。</p><p>想找印度佛教，<b>要到雪山上找</b>。</p></div>
+<div class="box white" style="left:980px;top:500px;width:812px;height:390px"><h3>一個一百年的計畫</h3><p>現在有一群人，<br>要把這些藏文書翻成英文。</p><p>他們自己估計：<br>佛陀說的話，要 25 年；<br>全部翻完，<b>要 100 年</b>。</p><p>當年的藏人，翻了好幾百年。</p></div>
+<p class="src">頁數與年數依「84000」佛典翻譯計畫；各版本的頁數略有不同。色塊長度依頁數比例。</p>
+<aside>藏人到底搬了多少書？大約二十三萬頁。分成兩部分，黃色這一塊叫甘珠爾，是佛陀說的話，大約七萬頁。藍色這一塊叫丹珠爾，是後來印度老師寫的解釋，大約十六萬頁。大約八百年前，印度的大寺院毀在戰火裡，書也燒了。很多書，印度的原本沒有了，只剩下藏文或漢文。所以今天的學者想研究印度佛教，常常要學藏文。這是藏人留給全世界的禮物。</aside>
+</section>
+<section data-n="11" id="relight" lang="zh-Hant">
+<svg aria-label="佛教中斷又復興的四個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="relight-23283A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#23283A" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#relight-23283A)"/><path d="M944 367 L968 367" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#relight-23283A)"/><path d="M1370 367 L1394 367" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#relight-23283A)"/></svg>
+<p class="eye">一　把印度搬上雪山</p>
+<h2>燈熄了，再點一次</h2>
+<div class="box deepb c" style="left:128px;top:250px;width:386px;height:235px"><h3>燈熄了</h3><p class="sm b">九世紀中</p><p>國王不再支持，<br>寺院關門</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:235px"><h3>三個人</h3><p>帶著戒律的書，<br>往東逃走</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:235px"><h3>火種</h3><p>在遠方<br>教出新的學生</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:235px"><h3>再點燃</h3><p class="sm b">十世紀末起</p><p>學生回到<br>高原的中心</p></div>
+<div class="box white" style="left:128px;top:530px;width:1000px;height:360px"><h3>一個國王的黃金</h3><p>西邊有一位老國王，想請印度最好的老師。<br>傳說他被敵人抓走了，要用黃金來換。</p><p>姪孫帶著黃金來救他。他說：<br><b>「不要救我。拿黃金去請老師。」</b></p><p>1042 年，那位老師真的來了。他叫<b>阿底峽</b>。</p></div>
+<div class="box teal" style="left:1168px;top:530px;width:624px;height:360px"><h3>阿底峽寫了什麼？</h3><p>一本很薄的書，<br>只有六十幾首詩。</p><p>他把這麼多佛法，<br>排成<b>一條路</b>：<br>先走哪裡，再走哪裡。</p></div>
+<p class="src">老國王是智慧光（益西沃），黃金的故事各版本不同，屬傳說。阿底峽的書是《菩提道燈論》。</p>
+<aside>九世紀中，國王不再支持佛教，寺院關門，燈就熄了。傳說有三位出家人，帶著戒律的書往東逃，在遠方教出新的學生。一百多年後，學生的學生再回到高原。西邊還有一位老國王，想請印度最好的老師，傳說他被抓走了，家人帶黃金來救，他說，不要救我，拿黃金去請老師。一零四二年，阿底峽真的來了。他寫了一本很薄的書，把佛法排成一條路，先走哪裡，再走哪裡。</aside>
+</section>
+<section data-n="12" id="schools" lang="zh-Hant">
+<p class="eye">二　四所學校，一群老師</p>
+<h2>四個教派，像四所學校</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:18%">名字</th><th style="width:20%">意思</th><th style="width:28%">有名的人</th><th style="width:34%">像什麼學校</th></tr>
+<tr><td><b>寧瑪派</b></td><td>古老的</td><td>蓮花生</td><td>最老的老學校</td></tr>
+<tr><td><b>噶舉派</b></td><td>用嘴巴傳</td><td>密勒日巴、噶瑪巴</td><td>師父帶徒弟，在山裡練習</td></tr>
+<tr><td><b>薩迦派</b></td><td>灰白色的土</td><td>八思巴</td><td>一個家族，代代辦學</td></tr>
+<tr><td><b>格魯派</b></td><td>好的規矩</td><td>宗喀巴、達賴喇嘛</td><td>很大的大學</td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:812px;height:240px"><h3>紅教、白教、花教、黃教？</h3><p>這是漢人看帽子、衣服、牆壁取的外號。<br>現在比較常用<b>他們自己的名字</b>。</p></div>
+<div class="box teal" style="left:980px;top:650px;width:812px;height:240px"><h3>其實，教的東西很像</h3><p>都守戒律，都讀龍樹，都學密法。<br>差別像<b>校風</b>：重讀書，還是重打坐。</p></div>
+<p class="src">「像什麼學校」為本簡報的比喻。四派以外，還有覺囊派等傳承。</p>
+<aside>第二段，認識四個教派。聽起來很複雜，把它們想成四所學校就好。寧瑪派，意思是古老的，是最老的學校。噶舉派，意思是用嘴巴傳，師父帶徒弟，在山裡練習。薩迦派，是一個家族代代辦學。格魯派，像很大的大學，達賴喇嘛就是這一派。以前漢人叫它們紅教、白教、花教、黃教，那是看顏色取的外號。其實四所學校教的東西很像，差別是校風。</aside>
+</section>
+<section data-n="13" id="mila" lang="zh-Hant">
+<svg aria-label="密勒日巴一生的五個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="mila-23283A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#23283A" stroke="none"/></marker></defs><path d="M436 350 L456 350" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#mila-23283A)"/><path d="M776 350 L796 350" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#mila-23283A)"/><path d="M1116 350 L1136 350" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#mila-23283A)"/><path d="M1456 350 L1476 350" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#mila-23283A)"/></svg>
+<p class="eye">二　四所學校，一群老師</p>
+<h2>殺過人的詩人：密勒日巴</h2>
+<div class="box deepb c" style="left:128px;top:250px;width:304px;height:200px"><h3>報仇</h3><p class="sm">叔叔搶走家產，<br>他學咒術害人</p></div>
+<div class="box white c" style="left:468px;top:250px;width:304px;height:200px"><h3>後悔</h3><p class="sm">殺了很多人，<br>他睡不著覺</p></div>
+<div class="box ochre c" style="left:808px;top:250px;width:304px;height:200px"><h3>蓋塔</h3><p class="sm">老師叫他<br>一個人搬石頭</p></div>
+<div class="box rust c" style="left:1148px;top:250px;width:304px;height:200px"><h3>拆掉</h3><p class="sm">蓋好了，老師說：<br>拆掉，重來</p></div>
+<div class="box teal c" style="left:1488px;top:250px;width:304px;height:200px"><h3>山洞</h3><p class="sm">老師終於教他，<br>他去山裡打坐</p></div>
+<div class="box white" style="left:128px;top:490px;width:812px;height:400px"><h3>老師為什麼這樣對他？</h3><p>背上磨出了傷口，<br>塔蓋了又拆，拆了又蓋。</p><p>老師後來說：<br>你做過很重的錯事，<br><b>要用很重的力氣，才搬得走。</b></p><p>老師自己，也躲起來哭過。</p></div>
+<div class="box teal" style="left:980px;top:490px;width:812px;height:400px"><h3>吃野草的詩人</h3><p>他在山洞裡只吃蕁麻，<br>傳說皮膚都變綠了。</p><p>他不寫書，也不蓋寺院。<br>有人來問，<b>他就唱歌回答</b>。</p><p>一個殺過人的人，也能走到這裡。<br>所以藏人最愛他的故事。</p></div>
+<p class="src">依十五世紀的《密勒日巴傳》，對話為大意。更早的傳記裡，沒有殺人和蓋塔的情節。</p>
+<aside>這是藏人最愛的故事。密勒日巴小時候，叔叔搶走家產，媽媽要他報仇，他就學咒術，害死了很多人。後來他非常後悔，去找老師。老師不教他，叫他一個人搬石頭蓋塔，蓋好了，又叫他拆掉，重來。背都磨破了。最後老師才說，你做過很重的錯事，要用很重的力氣才搬得走。後來他一個人在山洞打坐，只吃野草，有人來問，他就唱歌回答。一個殺過人的人，也能重新開始。</aside>
+</section>
+<section data-n="14" id="mongol" lang="zh-Hant">
+<svg aria-label="薩迦班智達到八思巴的經過" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="mongol-23283A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#23283A" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#mongol-23283A)"/><path d="M944 367 L968 367" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#mongol-23283A)"/><path d="M1370 367 L1394 367" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#mongol-23283A)"/></svg>
+<p class="eye">二　四所學校，一群老師</p>
+<h2>一位老人，帶著兩個孩子上路</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:235px"><h3>一個命令</h3><p class="sm b">1244 年</p><p>蒙古王子要西藏<br>派人來見面</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:235px"><h3>一位老人</h3><p class="sm b">六十多歲</p><p>薩迦班智達，<br>帶著兩個姪子</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:235px"><h3>涼州見面</h3><p class="sm b">1247 年</p><p>在今天的甘肅，<br>避開了一場戰爭</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:235px"><h3>姪子長大</h3><p class="sm b">1260 年</p><p>八思巴，當了<br>忽必烈的國師</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>一種交換</h3><p>皇帝說：我保護您的寺院。<br>老師說：我教您佛法。</p><p>以後六百多年，西藏和蒙古、<br>滿洲的皇帝，<b>常常用這種關係來往</b>。</p><p>怎麼看這種關係，到今天還有爭論。</p></div>
+<div class="box mist" style="left:980px;top:530px;width:812px;height:360px"><h3>您可能看過的痕跡</h3><p>北京的<b>白塔寺</b>，<br>是忽必烈那時候蓋的。</p><p>北京的<b>雍和宮</b>，承德的大寺院，<br>是清朝皇帝蓋的。</p><p>它們都是藏傳佛教的寺院。</p></div>
+<p class="src">兩句對話為本簡報的說明，不是史料原文。「避開戰爭」為傳統說法。</p>
+<aside>十三世紀，蒙古軍隊打遍天下。蒙古王子要西藏派人來見面。去的人叫薩迦班智達，六十多歲了，帶著兩個小姪子，走了很遠的路，到今天的甘肅。這次見面，避開了一場戰爭。後來姪子八思巴長大，當了忽必烈的國師。這就像一種交換，皇帝保護寺院，老師教佛法。後來的清朝皇帝也是這樣。您去北京玩，看到白塔寺、雍和宮，都是藏傳佛教的寺院。</aside>
+</section>
+<section data-n="15" id="tsong" lang="zh-Hant">
+<p class="eye">二　四所學校，一群老師</p>
+<h2>先讀書，再修密法：宗喀巴</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:330px"><h3>一個愛讀書的青海人</h3><p>宗喀巴，1357 年生在青海。<br>十幾歲去西藏，<b>到處找老師</b>，<br>不管是哪一派。</p><p>他發現：很多人急著學密法，<br>規矩卻不守了。</p></div>
+<div class="box ochre" style="left:980px;top:240px;width:812px;height:330px"><h3>他說：順序很重要</h3><p><b>先</b>　守好規矩</p><p><b>再</b>　把道理讀通</p><p><b>然後</b>　練習安靜，練習看清楚</p><p><b>最後</b>　才學密法</p></div>
+<div class="box teal" style="left:128px;top:600px;width:812px;height:290px"><h3>1409 年，甘丹寺</h3><p>他蓋了自己的寺院，<br>學生越來越多，就是<b>格魯派</b>。</p><p>後來拉薩附近有三座大寺，<br>最多的時候，住了上萬人。</p></div>
+<div class="box rust" style="left:980px;top:600px;width:812px;height:290px"><h3>要讀多久？</h3><p>從背書、辯論，到最高的考試，<br>大約<b>十五到二十年</b>。</p><p>考過的人叫「格西」，<br>有點像佛學博士。</p></div>
+<p class="src">三大寺是甘丹、哲蚌、色拉。人數與年數為概略說法，各寺不同。</p>
+<aside>再認識一個人，宗喀巴。他是青海人，十幾歲去西藏，到處找老師，不管是哪一派。他發現很多人急著學密法，規矩卻不守了。所以他說，順序很重要。先守好規矩，再把道理讀通，然後練習安靜，最後才學密法。他的學生越來越多，就成了格魯派。在他們的大寺院，從背書、辯論，到最高的考試，要十五到二十年，考過的人叫格西，有點像佛學博士。</aside>
+</section>
+<section data-n="16" id="child" lang="zh-Hant">
+<svg aria-label="尋找轉世老師的四個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="child-23283A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#23283A" stroke="none"/></marker></defs><path d="M518 357 L542 357" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#child-23283A)"/><path d="M944 357 L968 357" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#child-23283A)"/><path d="M1370 357 L1394 357" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#child-23283A)"/></svg>
+<p class="eye">二　四所學校，一群老師</p>
+<h2>謎題二解開：為什麼找一個小孩？</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:215px"><h3>留下線索</h3><p>老師過世前，<br>寫信或交代</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:215px"><h3>出去找</h3><p>看徵兆，<br>走遍各地</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:215px"><h3>試一試</h3><p>把舊東西混在一起，<br>看他挑哪個</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:215px"><h3>從頭教</h3><p>住進寺院，<br>讀書二十年</p></div>
+<div class="box white" style="left:128px;top:510px;width:812px;height:380px"><h3>謎題二解開：信仰的理由</h3><p>菩薩發過願：<br><b>還有人在受苦，我就再回來。</b></p><p>所以好老師過世了，大家相信他會再來。</p><p>這樣的人叫「祖古」，意思是化身。<br>漢人叫「活佛」，藏文沒有這個意思。</p></div>
+<div class="box mist" style="left:980px;top:510px;width:812px;height:380px"><h3>還有一個很實際的理由</h3><p>出家人沒有兒子。<br>老師過世了，<b>寺院交給誰？</b></p><p>交給親戚，容易變成一家人的；<br>找一個小孩，從頭教起，大家都服氣。</p><p>十三世紀，從<b>噶瑪巴</b>開始，後來各派都學。</p></div>
+<p class="src">噶瑪巴通常被視為最早的例子，制度定型則更晚。「實際的理由」是學者常見的解釋。</p>
+<aside>現在可以回答第二個謎題，為什麼要找一個小孩？第一個理由是信仰。菩薩發過願，還有人在受苦，我就再回來。所以好老師過世了，大家相信他會再來。現在這位達賴喇嘛，兩歲的時候，就從一堆東西裡，挑出前一世用過的念珠。第二個理由很實際，出家人沒有兒子，老師過世了，寺院交給誰？找一個小孩，從頭教起。這個制度，從十三世紀的噶瑪巴開始。</aside>
+</section>
+<section data-n="17" id="dalai" lang="zh-Hant">
+<p class="eye">二　四所學校，一群老師</p>
+<h2>達賴喇嘛，是一片大海</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:20%">年代</th><th style="width:80%">發生什麼事</th></tr>
+<tr><td><b>1578 年</b></td><td>蒙古的俺答汗，送他一個名號。「達賴」是<b>蒙古話的大海</b></td></tr>
+<tr><td><b>1642 年</b></td><td>第五世達賴喇嘛，成為西藏的領袖，開始蓋布達拉宮</td></tr>
+<tr><td><b>1959 年</b></td><td>第十四世達賴喇嘛離開西藏，到了印度</td></tr>
+<tr><td><b>2025 年</b></td><td>他九十歲，宣布以後還會有下一世</td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:812px;height:240px"><h3>班禪喇嘛是誰？</h3><p>格魯派的另一位大老師。<br>傳統上，兩位<b>常常互相認定、互相教</b>。</p></div>
+<div class="box rust" style="left:980px;top:650px;width:812px;height:240px"><h3>下一世，誰來決定？</h3><p>達賴喇嘛說：由他的基金會負責。<br>中國政府說：要抽籤，並由中央批准。</p></div>
+<p class="src">1578 年得到名號的是第三世，前兩世是後來追認的。最後一格並列雙方公開的說法。</p>
+<aside>達賴喇嘛這個名字，一半是蒙古話。達賴是大海，喇嘛是老師，意思是智慧像大海的老師。這是一五七八年，蒙古的大汗送的名號。到了第五世，他成為西藏的領袖，開始蓋布達拉宮。現在是第十四世，一九五九年離開西藏，到了印度。二零二五年他九十歲，宣布以後還會有下一世。可是下一世由誰決定，他和中國政府說法不同，這件事還沒有結論。</aside>
+</section>
+<section data-n="18" id="floors" lang="zh-Hant">
+<svg aria-label="三層樓的房子：自己、別人、密法" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="690" width="1000" height="180" rx="6" fill="#23457A"/><rect x="208" y="490" width="840" height="180" rx="6" fill="#9B2C3B"/><rect x="288" y="290" width="680" height="180" rx="6" fill="#EBB540"/><path d="M248 280 L628 224 L1008 280 Z" fill="#151D38"/><text x="628" y="770" text-anchor="middle" font-size="42" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">一樓　管好自己</text><text x="628" y="825" text-anchor="middle" font-size="30" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">守規矩，看清楚苦從哪裡來</text><text x="628" y="570" text-anchor="middle" font-size="42" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">二樓　心裡有別人</text><text x="628" y="625" text-anchor="middle" font-size="30" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">慈悲，和「空」的智慧</text><text x="628" y="372" text-anchor="middle" font-size="42" font-weight="700" fill="#23283A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">三樓　密法</text><text x="628" y="427" text-anchor="middle" font-size="30" font-weight="500" fill="#23283A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">念咒、想像、壇城</text></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>一棟三層樓的房子</h2>
+<div class="box white" style="left:1168px;top:240px;width:624px;height:310px"><h3>不能直接上三樓</h3><p>沒有一樓，三樓會垮。</p><p>他們自己也常常說：<br>沒有慈悲，密法<b>只是一場表演</b>。</p></div>
+<div class="box teal" style="left:1168px;top:580px;width:624px;height:310px"><h3>為什麼叫「密」？</h3><p>不是見不得人。</p><p>像醫生開的藥：<br>要先看過病人，<b>不能自己亂吃</b>。</p></div>
+<p class="src">三層樓是常見的教學方式，正式說法是「三乘」；寧瑪派分得更細，有九乘。</p>
+<aside>第三段，他們怎麼修行。藏傳佛教像一棟三層樓的房子。一樓，管好自己，守規矩，看清楚苦從哪裡來，這和南傳佛教很像。二樓，心裡有別人，學慈悲，學空的智慧，這和漢傳佛教很像。三樓，才是密法，念咒、想像、壇城。很多人只看到三樓。為什麼叫密？不是見不得人，像醫生開的藥，要先看過病人，不能自己亂吃。</aside>
+</section>
+<section data-n="19" id="guru" lang="zh-Hant">
+<svg aria-label="嚮導帶人爬雪山" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M130 560 L430 260 L730 560 Z" fill="#8FA8CF"/><path d="M430 260 L340 350 L400 332 L448 362 L520 350 Z" fill="#FFFFFF"/><path d="M460 560 L700 340 L940 560 Z" fill="#A9BCDB"/><path d="M700 340 L628 406 L676 393 L714 415 L772 406 Z" fill="#FFFFFF"/><path d="M128 562 H940" stroke="#AEB6C4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(330 500) scale(0.45)"><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#9B2C3B"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-44 -46 Q0 -96 44 -46 L38 -8 Z" fill="#EBB540"/></g><circle cx="520" cy="470" r="18" fill="#565F73" opacity="1"/><path d="M486 550 Q520 434 554 550 Z" fill="#565F73"/><path d="M352 440 Q430 400 488 440" fill="none" stroke="#9B2C3B" stroke-width="5" stroke-dasharray="10 10"/></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>為什麼那麼重視老師？</h2>
+<div class="box white" style="left:980px;top:240px;width:812px;height:330px"><h3>爬雪山，要有嚮導</h3><p>書上寫得很清楚，<br>可是<b>走到哪裡會掉下去</b>，書不知道。</p><p>密法用的是想像和情緒，力量很大，<br>所以他們特別重視老師。</p></div>
+<div class="box deepb" style="left:128px;top:600px;width:812px;height:290px"><p class="lg" style="line-height:1.6">「依法不依人，<br>依義不依語。」</p><p>跟著道理走，不是跟著人走；<br>看意思，不是看漂亮的話。</p></div>
+<div class="box ochre" style="left:980px;top:600px;width:812px;height:290px"><h3>那麼，怎麼挑老師？</h3><p>古書說：先觀察，<b>可以看十二年</b>。</p><p>他做的，和他說的一樣嗎？<br>他對沒有錢的人，也一樣好嗎？</p></div>
+<p class="src">引自《大般涅槃經》的「四依」前兩句，標點為本簡報所加。兩個檢查問題為本簡報整理。</p>
+<aside>藏傳佛教特別重視老師，為什麼？想像您要爬雪山。書上寫得很清楚，可是走到哪裡會掉下去，書不知道，嚮導知道。密法用的是想像和情緒，力量很大，所以需要老師。可是老師也要挑。佛經說，依法不依人，跟著道理走，不是跟著人走。古書還說，可以先觀察十二年。看他做的和說的一不一樣，看他對沒有錢的人，是不是也一樣好。</aside>
+</section>
+<section data-n="20" id="mani" lang="zh-Hant">
+<svg aria-label="手轉經輪示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="mani-9B2C3B" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9B2C3B" stroke="none"/></marker></defs><rect x="1488" y="222" width="16" height="332" rx="8" fill="#7A5A3E"/><rect x="1380" y="262" width="232" height="230" rx="14" fill="#EBB540"/><rect x="1364" y="244" width="264" height="30" rx="10" fill="#9B2C3B"/><rect x="1364" y="480" width="264" height="30" rx="10" fill="#9B2C3B"/><path d="M1404 310 H1588" stroke="#9B2C3B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1404 344 H1588" stroke="#9B2C3B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1404 378 H1588" stroke="#9B2C3B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1404 412 H1588" stroke="#9B2C3B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1404 446 H1588" stroke="#9B2C3B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1650 420 Q1730 380 1660 320" fill="none" stroke="#9B2C3B" stroke-width="6" marker-end="url(#mani-9B2C3B)"/></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>六個字，和一個會轉的圓筒</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1064px;height:300px"><p><span lang="bo" style="font-family:'Noto Serif Tibetan','Microsoft Himalaya',serif;font-size:88px;line-height:1;position:relative;top:.22em">ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ</span></p><p class="lg" style="margin-top:44px"><b>嗡　嘛呢　唄美　吽</b></p></div>
+<div class="box white" style="left:128px;top:570px;width:520px;height:320px"><h3>字面的意思</h3><p>嘛呢：<b>寶石</b></p><p>唄美：<b>蓮花</b></p><p>嗡、吽：聲音，<br>沒有字面的意思</p></div>
+<div class="box teal" style="left:688px;top:570px;width:520px;height:320px"><h3>這是誰的話？</h3><p>觀世音菩薩的。</p><p>念的時候，心裡想：<br><b>願大家都離開苦。</b></p></div>
+<div class="box ochre" style="left:1248px;top:570px;width:544px;height:320px"><h3>為什麼要轉圓筒？</h3><p>裡面塞滿了經文。<br>轉一圈，就像念一遍。</p><p>從前很多人不識字，<br><b>手也可以念經</b>。</p></div>
+<p class="src">六字的文法，學者有不同解釋；各派也另有象徵的說法。中文注音只是約略。</p>
+<aside>您可能聽過這六個字，嗡嘛呢唄美吽。這是西藏最常聽到的聲音。嘛呢是寶石，唄美是蓮花，前後兩個字是聲音，沒有字面的意思。這是觀世音菩薩的話，念的時候，心裡想，願大家都離開苦。還有那個會轉的圓筒，裡面塞滿了經文，轉一圈，就像念一遍。從前很多人不識字，怎麼念經？用手轉。所以不識字的老奶奶，也可以一整天都在念經。</aside>
+</section>
+<section data-n="21" id="wrath" lang="zh-Hant">
+<svg aria-label="忿怒相的示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><g transform="translate(420 458) scale(0.78)"><path d="M0 -270 C70 -190 90 -220 120 -160 C170 -170 160 -100 200 -80 C190 -20 230 20 190 70 C190 140 130 150 110 200 H-110 C-130 150 -190 140 -190 70 C-230 20 -190 -20 -200 -80 C-160 -100 -170 -170 -120 -160 C-90 -220 -70 -190 0 -270 Z" fill="#EBB540"/><path d="M0 -200 C50 -140 120 -130 150 -60 C170 20 150 110 90 170 H-90 C-150 110 -170 20 -150 -60 C-120 -130 -50 -140 0 -200 Z" fill="#9B2C3B"/><circle cx="0" cy="30" r="128" fill="#23457A"/><circle cx="-50" cy="10" r="26" fill="#fff"/><circle cx="-50" cy="10" r="11" fill="#151D38"/><circle cx="50" cy="10" r="26" fill="#fff"/><circle cx="50" cy="10" r="11" fill="#151D38"/><circle cx="0" cy="-46" r="26" fill="#fff"/><circle cx="0" cy="-46" r="11" fill="#151D38"/><path d="M-92 -34 L-26 -10 M92 -34 L26 -10" stroke="#EBB540" stroke-width="13" stroke-linecap="round"/><path d="M-66 78 Q0 52 66 78 Q50 128 0 128 Q-50 128 -66 78 Z" fill="#7A1626"/><path d="M-48 72 L-38 104 L-26 67 Z M48 72 L38 104 L26 67 Z" fill="#fff"/></g></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>那些生氣的佛像，在氣什麼？</h2>
+<div class="box white" style="left:740px;top:240px;width:1052px;height:330px"><h3>一個孩子，衝到馬路中間</h3><p>媽媽看見了，會輕輕地說「請小心」嗎？</p><p>不會。她會<b>大吼</b>，會用力把他拉回來。</p><p>那個樣子很可怕。可是，那是<b>愛</b>。<br>這些佛像，就是那個時候的媽媽。</p></div>
+<div class="box ochre" style="left:128px;top:640px;width:536px;height:250px"><h3>身邊的火</h3><p>是智慧。<br>燒掉的是煩惱，不是人。</p></div>
+<div class="box mist" style="left:692px;top:640px;width:536px;height:250px"><h3>頭上的骷髏</h3><p>是提醒：<br><b>人都會死，不要浪費時間</b>。</p></div>
+<div class="box rust" style="left:1256px;top:640px;width:536px;height:250px"><h3>腳下踩的人</h3><p>不是壞人，<br>是我們自己的自私。</p></div>
+<p class="src">媽媽的比喻是常見的講解方式。圖為示意，不是某一尊特定的佛像。</p>
+<aside>很多人第一次走進藏傳寺院，會嚇一跳，佛像怎麼這麼兇？瞪大眼睛，露出牙齒，身上都是火。請想一想，一個孩子衝到馬路中間，媽媽會輕輕說請小心嗎？不會，她會大吼。那個樣子很可怕，可是那是愛。這些佛像，就是那個時候的媽媽。火是智慧，燒掉煩惱。骷髏是提醒，人都會死。腳下踩的，是我們自己的自私。所以他們氣的不是您，是讓您受苦的東西。</aside>
+</section>
+<section data-n="22" id="deity" lang="zh-Hant">
+<svg aria-label="觀想的三個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="deity-23283A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#23283A" stroke="none"/></marker></defs><path d="M660 357 L684 357" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#deity-23283A)"/><path d="M1228 357 L1252 357" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#deity-23283A)"/></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>先把自己想成一位佛</h2>
+<div class="box white c" style="left:128px;top:250px;width:528px;height:215px"><h3>想出來</h3><p>在心裡，看見<br>一位慈悲的佛</p></div>
+<div class="box ochre c" style="left:696px;top:250px;width:528px;height:215px"><h3>變成他</h3><p>用他的眼睛，<br>看每一個人</p></div>
+<div class="box teal c" style="left:1264px;top:250px;width:528px;height:215px"><h3>化掉</h3><p>像彩虹一樣，<br>慢慢消失</p></div>
+<div class="box white" style="left:128px;top:510px;width:812px;height:380px"><h3>小孩穿上醫生的衣服</h3><p>小孩玩醫生遊戲，穿上白袍，<br>聲音就變溫柔了：「哪裡痛？」</p><p>他沒有變成真的醫生。<br>可是，<b>那份溫柔是真的</b>。</p><p>多穿幾次，就越來越像。</p></div>
+<div class="box rust" style="left:980px;top:510px;width:812px;height:380px"><h3>最重要的是第三步</h3><p>只做前兩步，會以為自己很了不起。</p><p>所以每一次，最後都要化掉：<br><b>佛是想出來的，「我」也是。</b></p><p>這就是「空」的練習。<br>沒有這一步，就走錯路了。</p></div>
+<p class="src">正式的練習叫「本尊瑜伽」，要先有老師帶領。醫生遊戲的比喻為本簡報所作。</p>
+<aside>密法裡最特別的練習，是把自己想成一位佛。第一步，在心裡看見一位慈悲的佛。第二步，變成他，用他的眼睛看每一個人。第三步，化掉，像彩虹一樣慢慢消失。您看過小孩玩醫生遊戲嗎？穿上白袍，聲音就變溫柔了。他不是真的醫生，可是那份溫柔是真的。不過最重要的是第三步，每一次都要化掉，提醒自己，佛是想出來的，我也是想出來的。</aside>
+</section>
+<section data-n="23" id="sand" lang="zh-Hant">
+<svg aria-label="沙壇城示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="448" cy="535" r="295" fill="#B83240" opacity="1"/><circle cx="727" cy="535" r="13" fill="#EBB540" opacity="1"/><circle cx="723" cy="583" r="13" fill="#EBB540" opacity="1"/><circle cx="710" cy="630" r="13" fill="#EBB540" opacity="1"/><circle cx="690" cy="674" r="13" fill="#EBB540" opacity="1"/><circle cx="662" cy="714" r="13" fill="#EBB540" opacity="1"/><circle cx="627" cy="749" r="13" fill="#EBB540" opacity="1"/><circle cx="588" cy="777" r="13" fill="#EBB540" opacity="1"/><circle cx="543" cy="797" r="13" fill="#EBB540" opacity="1"/><circle cx="496" cy="810" r="13" fill="#EBB540" opacity="1"/><circle cx="448" cy="814" r="13" fill="#EBB540" opacity="1"/><circle cx="400" cy="810" r="13" fill="#EBB540" opacity="1"/><circle cx="353" cy="797" r="13" fill="#EBB540" opacity="1"/><circle cx="309" cy="777" r="13" fill="#EBB540" opacity="1"/><circle cx="269" cy="749" r="13" fill="#EBB540" opacity="1"/><circle cx="234" cy="714" r="13" fill="#EBB540" opacity="1"/><circle cx="206" cy="675" r="13" fill="#EBB540" opacity="1"/><circle cx="186" cy="630" r="13" fill="#EBB540" opacity="1"/><circle cx="173" cy="583" r="13" fill="#EBB540" opacity="1"/><circle cx="169" cy="535" r="13" fill="#EBB540" opacity="1"/><circle cx="173" cy="487" r="13" fill="#EBB540" opacity="1"/><circle cx="186" cy="440" r="13" fill="#EBB540" opacity="1"/><circle cx="206" cy="396" r="13" fill="#EBB540" opacity="1"/><circle cx="234" cy="356" r="13" fill="#EBB540" opacity="1"/><circle cx="269" cy="321" r="13" fill="#EBB540" opacity="1"/><circle cx="308" cy="293" r="13" fill="#EBB540" opacity="1"/><circle cx="353" cy="273" r="13" fill="#EBB540" opacity="1"/><circle cx="400" cy="260" r="13" fill="#EBB540" opacity="1"/><circle cx="448" cy="256" r="13" fill="#EBB540" opacity="1"/><circle cx="496" cy="260" r="13" fill="#EBB540" opacity="1"/><circle cx="543" cy="273" r="13" fill="#EBB540" opacity="1"/><circle cx="587" cy="293" r="13" fill="#EBB540" opacity="1"/><circle cx="627" cy="321" r="13" fill="#EBB540" opacity="1"/><circle cx="662" cy="356" r="13" fill="#EBB540" opacity="1"/><circle cx="690" cy="396" r="13" fill="#EBB540" opacity="1"/><circle cx="710" cy="440" r="13" fill="#EBB540" opacity="1"/><circle cx="723" cy="487" r="13" fill="#EBB540" opacity="1"/><circle cx="448" cy="535" r="260" fill="#23457A" opacity="1"/><circle cx="694" cy="535" r="6" fill="#FFFFFF" opacity="1"/><circle cx="689" cy="586" r="6" fill="#FFFFFF" opacity="1"/><circle cx="673" cy="635" r="6" fill="#FFFFFF" opacity="1"/><circle cx="647" cy="680" r="6" fill="#FFFFFF" opacity="1"/><circle cx="613" cy="718" r="6" fill="#FFFFFF" opacity="1"/><circle cx="571" cy="748" r="6" fill="#FFFFFF" opacity="1"/><circle cx="524" cy="769" r="6" fill="#FFFFFF" opacity="1"/><circle cx="474" cy="780" r="6" fill="#FFFFFF" opacity="1"/><circle cx="422" cy="780" r="6" fill="#FFFFFF" opacity="1"/><circle cx="372" cy="769" r="6" fill="#FFFFFF" opacity="1"/><circle cx="325" cy="748" r="6" fill="#FFFFFF" opacity="1"/><circle cx="283" cy="718" r="6" fill="#FFFFFF" opacity="1"/><circle cx="249" cy="680" r="6" fill="#FFFFFF" opacity="1"/><circle cx="223" cy="635" r="6" fill="#FFFFFF" opacity="1"/><circle cx="207" cy="586" r="6" fill="#FFFFFF" opacity="1"/><circle cx="202" cy="535" r="6" fill="#FFFFFF" opacity="1"/><circle cx="207" cy="484" r="6" fill="#FFFFFF" opacity="1"/><circle cx="223" cy="435" r="6" fill="#FFFFFF" opacity="1"/><circle cx="249" cy="390" r="6" fill="#FFFFFF" opacity="1"/><circle cx="283" cy="352" r="6" fill="#FFFFFF" opacity="1"/><circle cx="325" cy="322" r="6" fill="#FFFFFF" opacity="1"/><circle cx="372" cy="301" r="6" fill="#FFFFFF" opacity="1"/><circle cx="422" cy="290" r="6" fill="#FFFFFF" opacity="1"/><circle cx="474" cy="290" r="6" fill="#FFFFFF" opacity="1"/><circle cx="524" cy="301" r="6" fill="#FFFFFF" opacity="1"/><circle cx="571" cy="322" r="6" fill="#FFFFFF" opacity="1"/><circle cx="613" cy="352" r="6" fill="#FFFFFF" opacity="1"/><circle cx="647" cy="390" r="6" fill="#FFFFFF" opacity="1"/><circle cx="673" cy="435" r="6" fill="#FFFFFF" opacity="1"/><circle cx="689" cy="484" r="6" fill="#FFFFFF" opacity="1"/><circle cx="448" cy="535" r="232" fill="#F4F7FC" opacity="1"/><path transform="translate(448 535) rotate(0.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(15.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(30.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(45.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(60.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(75.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(90.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(105.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(120.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(135.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(150.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(165.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(180.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(195.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(210.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(225.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(240.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(255.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(270.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(285.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(300.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(315.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(330.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(448 535) rotate(345.0) translate(0 -210)" d="M0 -26 C17 -12 17 10 0 14 C-17 10 -17 -12 0 -26 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><circle cx="448" cy="535" r="208" fill="#2F6DB5" opacity="0"/><circle cx="448" cy="535" r="202" fill="#151D38" opacity="1"/><g transform="translate(448 535) rotate(0)"><path d="M-43 -148 V-185 H43 V-148 Z" fill="#EBB540"/><path d="M-31 -148 V-170 H31 V-148 Z" fill="#B83240"/><path d="M0 0 L-148 -148 H148 Z" fill="#FFFFFF"/><path d="M-148 -148 H148" stroke="#EBB540" stroke-width="9"/></g><g transform="translate(448 535) rotate(90)"><path d="M-43 -148 V-185 H43 V-148 Z" fill="#EBB540"/><path d="M-31 -148 V-170 H31 V-148 Z" fill="#B83240"/><path d="M0 0 L-148 -148 H148 Z" fill="#EBB540"/><path d="M-148 -148 H148" stroke="#EBB540" stroke-width="9"/></g><g transform="translate(448 535) rotate(180)"><path d="M-43 -148 V-185 H43 V-148 Z" fill="#EBB540"/><path d="M-31 -148 V-170 H31 V-148 Z" fill="#B83240"/><path d="M0 0 L-148 -148 H148 Z" fill="#B83240"/><path d="M-148 -148 H148" stroke="#EBB540" stroke-width="9"/></g><g transform="translate(448 535) rotate(270)"><path d="M-43 -148 V-185 H43 V-148 Z" fill="#EBB540"/><path d="M-31 -148 V-170 H31 V-148 Z" fill="#B83240"/><path d="M0 0 L-148 -148 H148 Z" fill="#2F7D5B"/><path d="M-148 -148 H148" stroke="#EBB540" stroke-width="9"/></g><circle cx="448" cy="535" r="94" fill="#23457A" opacity="1"/><path transform="translate(448 535) rotate(0.0) translate(0 -57)" d="M0 -33 C20 -15 20 13 0 18 C-20 13 -20 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(448 535) rotate(45.0) translate(0 -57)" d="M0 -33 C20 -15 20 13 0 18 C-20 13 -20 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(448 535) rotate(90.0) translate(0 -57)" d="M0 -33 C20 -15 20 13 0 18 C-20 13 -20 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(448 535) rotate(135.0) translate(0 -57)" d="M0 -33 C20 -15 20 13 0 18 C-20 13 -20 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(448 535) rotate(180.0) translate(0 -57)" d="M0 -33 C20 -15 20 13 0 18 C-20 13 -20 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(448 535) rotate(225.0) translate(0 -57)" d="M0 -33 C20 -15 20 13 0 18 C-20 13 -20 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(448 535) rotate(270.0) translate(0 -57)" d="M0 -33 C20 -15 20 13 0 18 C-20 13 -20 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(448 535) rotate(315.0) translate(0 -57)" d="M0 -33 C20 -15 20 13 0 18 C-20 13 -20 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><circle cx="448" cy="535" r="30" fill="#EBB540" opacity="1"/><circle cx="448" cy="535" r="14" fill="#9B2C3B" opacity="1"/></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>謎題一解開：為什麼要掃掉？</h2>
+<p class="pin " style="left:128px;top:850px;width:640px;text-align:center;color:#565F73">四方四個門，中間住著佛</p>
+<div class="box white" style="left:860px;top:240px;width:932px;height:200px"><h3>怎麼做？</h3><p>用細細的金屬管，把沙一點一點敲出來。<br>從<b>中間</b>往外畫，要好幾天，甚至幾個星期。</p></div>
+<div class="box rust" style="left:860px;top:460px;width:932px;height:200px"><h3>然後呢？</h3><p>念完經，從<b>外面</b>往中間掃。<br>五顏六色，變成一堆灰色的沙，倒進河裡。</p></div>
+<div class="box deepb" style="left:860px;top:680px;width:932px;height:210px"><p class="lg" style="line-height:1.5">「一切有為法，如夢幻泡影，<br>如露亦如電，應作如是觀。」</p><p>會做出來的，都會散掉。<b>美，不必抓住。</b></p></div>
+<p class="src">引自《金剛經》，標點為本簡報所加。天數依大小與儀式而不同。圖為簡化示意。</p>
+<aside>現在回答第一個謎題。沙畫是一座宮殿的平面圖，四方有四個門，中間住著佛。出家人用細細的金屬管，把沙一點一點敲出來，要好幾天，甚至幾個星期。念完經，就從外面往中間掃，五顏六色變成一堆灰色的沙，倒進河裡，把祝福送給大家。金剛經說，一切有為法，如夢幻泡影。會做出來的，都會散掉。做的時候非常認真，結束的時候，放手。這幅畫真正畫在哪裡？畫在他們的心裡。</aside>
+</section>
+<section data-n="24" id="court" lang="zh-Hant">
+<svg aria-label="站著發問與坐著回答的兩位出家人" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><g transform="translate(300 400) scale(1.05)"><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#9B2C3B"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-44 -46 Q0 -96 44 -46 L38 -8 Z" fill="#EBB540"/></g><g transform="translate(610 440) scale(0.95)"><path d="M-96 140 Q-90 96 -46 90 L-44 -40 Q0 -100 44 -40 L46 90 Q90 96 96 140 Z" fill="#9B2C3B"/><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-44 -46 Q0 -96 44 -46 L38 -8 Z" fill="#EBB540"/></g><path d="M128 575 H820" stroke="#AEB6C4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M352 340 L420 296" stroke="#A9744F" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M352 366 L424 330" stroke="#A9744F" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>一邊拍手，一邊吵架</h2>
+<div class="box white" style="left:860px;top:240px;width:932px;height:330px"><h3>一段有名的對話</h3><p>「白馬，是白色的嗎？」「是。」</p><p>「那麼，白馬是一種顏色嗎？」「……是？」</p><p><b>啪！</b>（拍手）</p><p>「馬可以騎。<b>顏色可以騎嗎？</b>」</p></div>
+<div class="box ochre" style="left:128px;top:610px;width:812px;height:280px"><h3>規則：只能回答四種話</h3><p>「我同意。」「為什麼？」<br>「理由不對。」「不一定。」</p><p>不能生氣，也不能換題目。</p></div>
+<div class="box teal" style="left:980px;top:610px;width:812px;height:280px"><h3>為什麼要這樣吵？</h3><p>朋友幫您找出<b>想錯的地方</b>。<br>今天站著問，明天坐著答。</p><p>輸贏不重要，想清楚才重要。</p></div>
+<p class="src">「白馬」是辯經初學的有名例子；「可以騎」是本簡報為了好懂而加。拍手的象徵，各寺說法不同。</p>
+<aside>去拉薩玩的人，很喜歡看辯經。院子裡一群出家人，站著的人問，坐著的人答，問的人大聲拍手，好像在吵架。有一段很有名的對話。白馬是白色的嗎？是。那麼，白馬是一種顏色嗎？是？啪，拍手。馬可以騎，顏色可以騎嗎？您看，我們平常講話，有很多這樣的小錯誤。坐著的人只能回答四種話，不能生氣，也不能換題目。這不是吵架，是朋友幫您找出想錯的地方。</aside>
+</section>
+<section data-n="25" id="lamrim" lang="zh-Hant">
+<svg aria-label="三級樓梯：自己過得好、自己離苦、大家離苦" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M128 640 V520 H460 V400 H792 V280 H1124 V640 Z" fill="#E7ECF4" stroke="#AEB6C4" stroke-width="3"/><text x="294" y="582" text-anchor="middle" font-size="32" font-weight="700" fill="#2F7D5B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">希望自己過得好</text><text x="626" y="462" text-anchor="middle" font-size="32" font-weight="700" fill="#8A5A00" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">希望自己離開苦</text><text x="958" y="342" text-anchor="middle" font-size="32" font-weight="700" fill="#9B2C3B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">希望大家都離開苦</text><text x="294" y="624" text-anchor="middle" font-size="26" font-weight="500" fill="#565F73" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">做好事，不害人</text><text x="626" y="504" text-anchor="middle" font-size="26" font-weight="500" fill="#565F73" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看清楚，不再抓著</text><text x="958" y="384" text-anchor="middle" font-size="26" font-weight="500" fill="#565F73" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">為了別人，去成佛</text></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>三級樓梯：三種希望</h2>
+<div class="box white" style="left:1180px;top:240px;width:612px;height:400px"><h3>沒有人站在錯的地方</h3><p>有人只求平安、賺錢，<br>可以嗎？可以，<b>從這裡開始</b>。</p><p>走上去以後，<br>自然會看得更遠。</p><p>每一步都要靠前一步。</p></div>
+<div class="box teal" style="left:128px;top:680px;width:812px;height:210px"><h3>台灣很多人在讀</h3><p>宗喀巴的《菩提道次第廣論》，<br>講的就是這三級樓梯。</p></div>
+<div class="box ochre" style="left:980px;top:680px;width:812px;height:210px"><h3>從哪裡來？</h3><p>就是第 11 頁，阿底峽那本<b>很薄的書</b>。<br>宗喀巴把它寫成很厚的一本。</p></div>
+<p class="src">正式名稱是下士道、中士道、上士道。各級說明為白話簡化。</p>
+<aside>還記得阿底峽那本很薄的書嗎？它把所有的佛法，排成三級樓梯。第一級，希望自己過得好，所以做好事，不害人。第二級，希望自己離開苦，所以看清楚，不再抓著不放。第三級，希望大家都離開苦，為了別人去成佛。有人只求平安、賺錢，可以嗎？可以，從這裡開始。沒有人站在錯的地方。後來宗喀巴把它寫成很厚的一本，叫菩提道次第廣論，台灣有很多人在讀。</aside>
+</section>
+<section data-n="26" id="tonglen" lang="zh-Hant">
+<svg aria-label="吸氣接過苦，呼氣送出平安" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="tonglen-AEB6C4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#AEB6C4" stroke="none"/></marker><marker id="tonglen-EBB540" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#EBB540" stroke="none"/></marker></defs><circle cx="340" cy="400" r="78" fill="#AEB6C4" opacity="1"/><circle cx="960" cy="400" r="96" fill="#9B2C3B" opacity="1"/><circle cx="1580" cy="400" r="78" fill="#EBB540" opacity="1"/><path d="M430 400 L840 400" fill="none" stroke="#AEB6C4" stroke-width="8" marker-end="url(#tonglen-AEB6C4)"/><path d="M1066 400 L1484 400" fill="none" stroke="#EBB540" stroke-width="8" marker-end="url(#tonglen-EBB540)"/><text x="340" y="412" text-anchor="middle" font-size="28" font-weight="700" fill="#23283A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">別人的苦</text><text x="960" y="414" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">您的心</text><text x="1580" y="412" text-anchor="middle" font-size="32" font-weight="700" fill="#23283A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">平安</text><text x="638" y="372" text-anchor="middle" font-size="30" font-weight="700" fill="#565F73" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">吸氣，接過來</text><text x="1276" y="372" text-anchor="middle" font-size="30" font-weight="700" fill="#8A5A00" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">呼氣，送出去</text></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>倒過來呼吸：接過苦，送出平安</h2>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>這樣不是很虧嗎？</h3><p>平常，好的留給自己，不好的推給別人。</p><p>一直這樣，心就越來越小。<br>這個練習，<b>把方向倒過來</b>。</p><p>不會真的接到別人的病。<br>會少掉的，是自己的害怕。</p></div>
+<div class="box teal" style="left:980px;top:530px;width:812px;height:360px"><h3>現在，試一次</h3><p>想一個您關心的人，他正在難過。</p><p>吸氣：<b>「讓我陪你一起。」</b><br>呼氣：<b>「願你平安。」</b></p><p>三次就好。如果覺得太重，<br>就停下來，先祝福自己。</p></div>
+<p class="src">自他交換見十二世紀的《修心七要》等。兩句話為本簡報改寫。有嚴重情緒困擾的人，請先問醫生。</p>
+<aside>這個練習很有名，叫自他交換。吸氣的時候，想像把別人的苦接過來。呼氣的時候，把平安送出去。這樣不是很虧嗎？我們平常都是好的留給自己，不好的推給別人，一直這樣，心就越來越小。這個練習，把方向倒過來。不會真的接到別人的病。我們現在試一次，想一個您關心的人。吸氣，讓我陪你一起。呼氣，願你平安。如果覺得太重，就停下來。</aside>
+</section>
+<section data-n="27" id="bardo" lang="zh-Hant">
+<svg aria-label="死亡到再生的四個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="bardo-23283A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#23283A" stroke="none"/></marker></defs><path d="M518 357 L542 357" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#bardo-23283A)"/><path d="M944 357 L968 357" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#bardo-23283A)"/><path d="M1370 357 L1394 357" fill="none" stroke="#23283A" stroke-width="5" marker-end="url(#bardo-23283A)"/></svg>
+<p class="eye">三　他們怎麼修行</p>
+<h2>死了以後，誰來帶路？</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:215px"><h3>最後一口氣</h3><p>身體停下來，<br>心還在</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:215px"><h3>一道光</h3><p>很亮，很乾淨，<br>那是自己的心</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:215px"><h3>很多佛</h3><p>有溫和的，<br>也有生氣的</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:215px"><h3>找下一個家</h3><p>最長四十九天，<br>再次出生</p></div>
+<div class="box white" style="left:128px;top:510px;width:812px;height:380px"><h3>一本被取錯名字的書</h3><p>英文版 1927 年出版，<br>叫《西藏度亡經》，很有名。</p><p>藏文原來的意思是：<br><b>「在中間的時候，聽見，就自由了。」</b></p><p>所以要在死去的人旁邊，大聲念給他聽。</p></div>
+<div class="box deepb" style="left:980px;top:510px;width:812px;height:380px"><h3>書裡一直重複一句話</h3><p><b>不要怕。<br>您看見的，都是自己的心。</b></p><p>平常看過生氣的佛像，<br>到那時候就認得，不會嚇跑。</p><p>所以這本書，也是寫給<b>活著的人</b>。</p></div>
+<p class="src">書中的話為大意。傳統說此書是十四世紀噶瑪林巴找到的「伏藏」。書名是英文編者取的。</p>
+<aside>藏傳佛教很認真地談死亡。他們說，人死了以後，不會馬上出生，中間有一段時間，最長四十九天。會看見一道很亮的光，那是自己的心，接著看見很多佛，有溫和的，也有生氣的。有一本書很有名，英文叫西藏度亡經，藏文原來的意思是，在中間的時候，聽見，就自由了。所以要在旁邊大聲念。書裡一直說，不要怕，您看見的，都是自己的心。這句話，活著的時候也有用。</aside>
+</section>
+<section data-n="28" id="union" lang="zh-Hant">
+<p class="eye">三　他們怎麼修行</p>
+<h2>雙修：不躲開的問題</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:34%">同樣叫「雙修」，其實是四件事</th><th style="width:36%">是什麼</th><th style="width:30%">要注意</th></tr>
+<tr><td><b>一、佛像</b></td><td>男生代表慈悲，女生代表智慧</td><td>一種畫出來的道理</td></tr>
+<tr><td><b>二、想像的練習</b></td><td>在心裡想，沒有真的人</td><td>多數人說的是這一種</td></tr>
+<tr><td><b>三、真人的修法</b></td><td>古書確實有，不能說沒有</td><td>極少數；爭論了一千年</td></tr>
+<tr><td><b>四、騙人</b></td><td>用佛法的名義，占別人的身體</td><td><b>是犯罪，不是修行</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:812px;height:240px"><h3>一千年前，就有人反對</h3><p>第 11 頁的阿底峽就說過：<br>出家人<b>不可以</b>接受這種儀式，會犯戒。</p></div>
+<div class="box rust" style="left:980px;top:650px;width:812px;height:240px"><h3>一句話就夠了</h3><p>有人說「和我在一起，才能成佛」，<br><b>請馬上離開，告訴家人，也可以報警。</b></p></div>
+<p class="src">網站「藏傳佛教」分類另有專頁詳談。四類為本簡報整理。台灣可撥打 113 保護專線。</p>
+<aside>這個問題，很多人想問，又不好意思問。雙修到底是什麼？同一個名字，其實是四件事。第一，佛像，男生代表慈悲，女生代表智慧。第二，在心裡想像，沒有真的人。第三，真人的修法，古書裡確實有，我們不能說沒有，可是極少數，也爭論了一千年，阿底峽就說出家人不可以。第四，騙人，用佛法的名義占別人的身體，這是犯罪。記得一句話就夠了，有人說和我在一起才能成佛，請馬上離開。</aside>
+</section>
+<section data-n="29" id="day" lang="zh-Hant">
+<svg aria-label="五色經幡" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M128 628 Q960 656 1792 628" stroke="#AEB6C4" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(170 629) rotate(1.8)"><rect x="-29" y="0" width="58" height="64" fill="#2F6DB5" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(253 632) rotate(1.6)"><rect x="-29" y="0" width="58" height="64" fill="#FFFFFF" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/></g><g transform="translate(336 634) rotate(1.4)"><rect x="-29" y="0" width="58" height="64" fill="#B83240" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(419 636) rotate(1.3)"><rect x="-29" y="0" width="58" height="64" fill="#2F7D5B" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(502 638) rotate(1.1)"><rect x="-29" y="0" width="58" height="64" fill="#EBB540" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(586 639) rotate(0.9)"><rect x="-29" y="0" width="58" height="64" fill="#2F6DB5" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(669 640) rotate(0.7)"><rect x="-29" y="0" width="58" height="64" fill="#FFFFFF" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/></g><g transform="translate(752 641) rotate(0.5)"><rect x="-29" y="0" width="58" height="64" fill="#B83240" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(835 642) rotate(0.3)"><rect x="-29" y="0" width="58" height="64" fill="#2F7D5B" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(918 642) rotate(0.1)"><rect x="-29" y="0" width="58" height="64" fill="#EBB540" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(1002 642) rotate(-0.1)"><rect x="-29" y="0" width="58" height="64" fill="#2F6DB5" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(1085 642) rotate(-0.3)"><rect x="-29" y="0" width="58" height="64" fill="#FFFFFF" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/></g><g transform="translate(1168 641) rotate(-0.5)"><rect x="-29" y="0" width="58" height="64" fill="#B83240" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(1251 640) rotate(-0.7)"><rect x="-29" y="0" width="58" height="64" fill="#2F7D5B" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(1334 639) rotate(-0.9)"><rect x="-29" y="0" width="58" height="64" fill="#EBB540" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(1418 638) rotate(-1.1)"><rect x="-29" y="0" width="58" height="64" fill="#2F6DB5" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(1501 636) rotate(-1.3)"><rect x="-29" y="0" width="58" height="64" fill="#FFFFFF" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#AEB6C4" stroke-width="3" opacity=".45"/></g><g transform="translate(1584 634) rotate(-1.4)"><rect x="-29" y="0" width="58" height="64" fill="#B83240" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(1667 632) rotate(-1.6)"><rect x="-29" y="0" width="58" height="64" fill="#2F7D5B" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g><g transform="translate(1750 629) rotate(-1.8)"><rect x="-29" y="0" width="58" height="64" fill="#EBB540" stroke="#AEB6C4" stroke-width="1.5"/><path d="M-19 18 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 30 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 42 H19" stroke="#23283A" stroke-width="3" opacity=".45"/><path d="M-19 54 H19" stroke="#23283A" stroke-width="3" opacity=".45"/></g></svg>
+<p class="eye">四　高原上的日子</p>
+<h2>風也在念經</h2>
+<table style="position:absolute;left:128px;top:196px;width:1664px">
+<tr><th style="width:30%">看到什麼</th><th style="width:70%">在做什麼</th></tr>
+<tr><td><b>五色的旗子</b></td><td>上面印著經文。風吹一次，就像念了一次</td></tr>
+<tr><td><b>一盞一盞的油燈</b></td><td>用犛牛的奶油點的，希望心也亮起來</td></tr>
+<tr><td><b>整個人趴在地上</b></td><td>磕長頭。有人這樣一步一趴，走到拉薩</td></tr>
+<tr><td><b>路邊一堆石頭</b></td><td>上面刻著六個字。路過的人，再放一顆</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:730px;width:1664px;height:160px"><p class="lg">他們把念經，交給<b>風、火、石頭和自己的腳</b></p><p>不用等到有空，也不用走進寺院。</p></div>
+<p class="src">旗子五色依序為藍、白、紅、綠、黃，象徵各地說法略有不同。</p>
+<aside>第四段，看看高原上的日子。您去西藏旅行，會看到五種顏色的旗子，藍白紅綠黃，代表天空、風、火、水、大地，上面印著經文，風吹一次，就像念了一次。會看到一盞一盞的油燈，用犛牛的奶油點的。會看到有人整個趴在地上，一步一趴，走到拉薩。路邊有一堆石頭，上面刻著六個字。您發現了嗎？他們把念經，交給風、火、石頭和自己的腳。</aside>
+</section>
+<section data-n="30" id="year" lang="zh-Hant">
+<p class="eye">四　高原上的日子</p>
+<h2>用優格慶祝的節日</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:20%">藏曆</th><th style="width:22%">節日</th><th style="width:58%">做什麼</th></tr>
+<tr><td><b>正月初一</b></td><td>藏曆新年</td><td>擺青稞苗，穿新衣，說「扎西德勒」</td></tr>
+<tr><td><b>四月十五</b></td><td>薩嘎達瓦節</td><td>紀念佛陀出生、開悟、去世；這個月不殺生</td></tr>
+<tr><td><b>六月底</b></td><td>雪頓節</td><td>喝優格，掛出比樓房還大的佛像</td></tr>
+<tr><td><b>十月二十五</b></td><td>燃燈節</td><td>紀念宗喀巴，屋頂點滿油燈</td></tr>
+</table>
+<div class="box ochre" style="left:128px;top:650px;width:812px;height:240px"><h3>雪頓節，就是「優格節」</h3><p>夏天蟲多，出家人怕踩到，不出門。<br>出關那天，牧民<b>送優格給他們吃</b>。</p></div>
+<div class="box white" style="left:980px;top:650px;width:812px;height:240px"><h3>曬大佛</h3><p>天剛亮，一幅很大很大的佛像，<br>從山坡上<b>慢慢打開</b>，迎接太陽。</p></div>
+<p class="src">日期為藏曆，每年換算不同。各地節日與做法略有差異。</p>
+<aside>高原上的節日，和我們很不一樣。藏曆新年，大家擺青稞苗，互相說扎西德勒。四月是最神聖的月份，紀念佛陀，很多人不吃肉，不殺生。最可愛的是雪頓節，意思就是優格的宴會。夏天蟲子多，出家人怕踩到，就不出門。等到可以出門的那天，牧民送優格給他們吃。這一天，還會把一幅比樓房還大的佛像，從山坡上打開，迎接太陽。</aside>
+</section>
+<section data-n="31" id="neigh" lang="zh-Hant">
+<p class="eye">四　高原上的日子</p>
+<h2>住在隔壁的老鄰居：苯教</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:24%"></th><th style="width:38%">佛教</th><th style="width:38%">苯教</th></tr>
+<tr><td><b>先來後到</b></td><td>從印度來的客人</td><td>高原上的老鄰居</td></tr>
+<tr><td><b>老師是誰</b></td><td>釋迦牟尼佛</td><td>敦巴辛饒</td></tr>
+<tr><td><b>繞寺院走</b></td><td>順時針</td><td><b>逆時針</b></td></tr>
+<tr><td><b>常念的話</b></td><td>六個字</td><td>八個字</td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:812px;height:240px"><h3>吵了很久，也學了很久</h3><p>苯教學佛教，有了寺院和大部頭的經。<br>佛教學苯教，有了山神和煙供。</p></div>
+<div class="box teal" style="left:980px;top:650px;width:812px;height:240px"><h3>所以在西藏旅行</h3><p>看見人往哪邊繞，<b>就跟著往哪邊繞</b>。<br>這是最簡單的禮貌。</p></div>
+<p class="src">今天的苯教多在十世紀以後成形，和佛教傳入以前的信仰不完全一樣，學者仍在研究。</p>
+<aside>佛教來以前，高原上就有自己的信仰，後來發展成苯教。苯教今天還在，也有寺院，也有出家人，看起來和佛教很像。怎麼分？看走路的方向。佛教徒繞寺院，順時針走，苯教徒逆時針走。兩邊吵了很久，也互相學了很久。苯教向佛教學了寺院和經典，佛教向苯教學了山神和煙供。所以您去西藏旅行，看見人家往哪邊繞，就跟著往哪邊繞。</aside>
+</section>
+<section data-n="32" id="women" lang="zh-Hant">
+<svg aria-label="綠度母示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1480" cy="410" r="176" fill="#CFE3D6" opacity="1"/><path transform="translate(1480 410) rotate(0.0) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(22.5) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(45.0) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(67.5) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(90.0) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(112.5) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(135.0) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(157.5) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(180.0) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(202.5) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(225.0) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(247.5) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(270.0) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(292.5) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(315.0) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1480 410) rotate(337.5) translate(0 -150)" d="M0 -30 C18 -14 18 12 0 16 C-18 12 -18 -14 0 -30 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><circle cx="1480" cy="330" r="46" fill="#2F7D5B" opacity="1"/><path d="M1370 520 Q1390 370 1480 372 Q1570 370 1590 520 Z" fill="#2F7D5B"/><path d="M1446 296 L1458 262 L1480 288 L1502 262 L1514 296 Z" fill="#EBB540"/><path transform="translate(1480 560) rotate(0.0) translate(0 0)" d="M0 -1 C1 -0 1 0 0 1 C-1 0 -1 -0 0 -1 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/></svg>
+<p class="eye">四　高原上的日子</p>
+<h2>一位公主說：我偏要當女生</h2>
+<div class="box white" style="left:128px;top:240px;width:1000px;height:340px"><h3>一位公主，生氣了</h3><p>傳說很久以前，有一位公主，修行很好。<br>有人勸她：「祈求下輩子當男生，才能成佛。」</p><p>她說：想成佛的男生很多。<br><b>「那麼，我就一直用女生的身體，直到幫完大家。」</b></p><p>她就是<b>度母</b>，藏人最喜歡的菩薩之一。</p></div>
+<div class="box rust" style="left:128px;top:620px;width:812px;height:270px"><h3>可是，現實沒有那麼好</h3><p>以前，女生出家很難讀到高深的書，<br>也不能考「格西」。</p><p>寺院裡的大老師，多半是男生。</p></div>
+<div class="box teal" style="left:980px;top:620px;width:812px;height:270px"><h3>2016 年，二十位女生</h3><p>二十位出家女生，<b>第一次</b>考過了，<br>拿到和男生一樣的學位：格西瑪。</p><p>公主等了很久，她們沒有再等。</p></div>
+<p class="src">度母的故事見十七世紀初多羅那他的著作等，對話為大意。2016 年 12 月在印度頒授。</p>
+<aside>這是藏人很喜歡的一個故事。很久以前有一位公主，修行很好。有人勸她，祈求下輩子當男生吧，才能成佛。她說，想成佛的男生很多，那麼，我就一直用女生的身體，直到幫完大家。她就是度母，藏人最喜歡的菩薩之一。可是現實沒有這麼好，以前女生出家，很難讀到高深的書，也不能考格西。一直到二零一六年，才有二十位女生，第一次拿到這個學位。</aside>
+</section>
+<section data-n="33" id="exile" lang="zh-Hant">
+<p class="eye">五　下山</p>
+<h2>翻過雪山的那一年</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:22%">年代</th><th style="width:78%">發生什麼事</th></tr>
+<tr><td><b>1950 年起</b></td><td>解放軍進入西藏</td></tr>
+<tr><td><b>1959 年</b></td><td>拉薩發生衝突，達賴喇嘛和很多藏人，走過雪山到印度</td></tr>
+<tr><td><b>1966–1976 年</b></td><td>文化大革命。絕大多數寺院關閉或被拆</td></tr>
+<tr><td><b>1980 年代起</b></td><td>寺院慢慢重建；在印度，三大寺也蓋起來了</td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:812px;height:240px"><h3>在高原上</h3><p>寺院重新開門，香客很多。<br>宗教事務<b>由政府管理</b>，限制也不少。</p></div>
+<div class="box ochre" style="left:980px;top:650px;width:812px;height:240px"><h3>在雪山外面</h3><p>老師們到了印度、歐洲、美國、台灣。<br>一個很遠的佛教，<b>變成世界的佛教</b>。</p></div>
+<p class="src">這段歷史的稱呼與評價，各方說法不同；此處只列大事。</p>
+<aside>最後一段，它怎麼下山。二十世紀中，西藏的情況改變了。一九五九年，拉薩發生衝突，達賴喇嘛和很多藏人，走過雪山到印度。接著是文化大革命，絕大多數寺院關閉或被拆。一九八零年代以後，寺院才慢慢重建。這段歷史很痛，到今天，不同的人有不同的說法。可是也因為這樣，很多老師走到了印度、歐洲、美國，也來到台灣，藏傳佛教變成了世界的佛教。</aside>
+</section>
+<section data-n="34" id="science" lang="zh-Hant">
+<svg aria-label="兩組人練習時間的比較" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="560" y="265" width="1100" height="64" rx="6" fill="#9B2C3B"/><rect x="560" y="365" width="8" height="64" rx="6" fill="#23457A"/><text x="540" y="308" text-anchor="end" font-size="30" font-weight="700" fill="#23283A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">八位長年打坐的人</text><text x="540" y="408" text-anchor="end" font-size="30" font-weight="700" fill="#23283A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">十位學生</text><text x="1640" y="308" text-anchor="end" font-size="30" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1 萬到 5 萬小時</text><text x="588" y="408" text-anchor="start" font-size="30" font-weight="500" fill="#23283A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">學了一個星期</text></svg>
+<p class="eye">五　下山</p>
+<h2>出家人走進實驗室</h2>
+<p class="pin " style="left:128px;top:455px;width:1664px;text-align:center;color:#565F73">練習的時間，差了非常多</p>
+<div class="box white" style="left:128px;top:520px;width:812px;height:370px"><h3>2004 年，美國的實驗室</h3><p>請他們一起練習：<b>慈悲</b>。<br>用儀器，看腦裡的電波。</p><p>長年打坐的人，有一種快速的腦波，<br>比學生<b>強很多</b>。</p><p>不打坐的時候，也不太一樣。</p></div>
+<div class="box mist" style="left:980px;top:520px;width:812px;height:370px"><h3>先別太快高興</h3><p>只有八個人，很少。<br>也可能他們本來就不一樣。</p><p>腦波改變，<b>不等於變成好人</b>。</p><p>達賴喇嘛說過：科學如果證明<br>佛教說錯了，<b>佛教就要改</b>。</p></div>
+<p class="src">研究為 Lutz 等人，2004 年，《美國國家科學院院刊》。達賴喇嘛的話為大意，見《相對世界的美麗》。</p>
+<aside>一九八零年代起，達賴喇嘛就常常和科學家見面。二零零四年，美國的科學家請來八位長年打坐的人，他們一生練習了一萬到五萬個小時，另外找了十位學生，只學了一個星期。請他們一起練習慈悲。結果，長年打坐的人，有一種快速的腦波強很多。不過先別太快高興，只有八個人，很少。而且腦波改變，不等於變成好人。達賴喇嘛也說過，科學如果證明佛教說錯了，佛教就要改。</aside>
+</section>
+<section data-n="35" id="fault" lang="zh-Hant">
+<p class="eye">五　下山</p>
+<h2>老師也會犯錯</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:310px"><h3>一位很有名的老師</h3><p>他寫的書，在全世界都很暢銷。</p><p>2017 年，八位老學生寫信公開：<br>他打人，也侵犯女學生。</p><p>2018 年，獨立調查<b>認定大部分屬實</b>。</p></div>
+<div class="box deepb" style="left:980px;top:240px;width:812px;height:310px"><h3>達賴喇嘛怎麼說？</h3><p>老師如果不守道德，</p><p>就<b>公開說出來</b>，<br>告訴報紙，告訴電台。</p><p>尊敬老師，不等於幫他隱瞞。</p></div>
+<div class="box rust" style="left:128px;top:590px;width:1664px;height:300px"><h3>看見這四件事，請離開</h3><div style="display:grid;grid-template-columns:640px 1fr;gap:8px 40px"><p><b>一</b>　叫您不要告訴別人</p><p><b>二</b>　要您的身體</p><p><b>三</b>　要錢，又不說用在哪裡</p><p><b>四</b>　不准您懷疑，說懷疑會下地獄</p></div><p>這四條，<b>對任何宗教、任何老師都適用</b>。</p></div>
+<p class="src">指索甲仁波切與本覺會（Rigpa）；調查報告於 2018 年公布，當事人 2019 年過世。四條為本簡報整理。</p>
+<aside>也要說壞消息。有一位很有名的老師，寫的書在全世界都很暢銷。二零一七年，八位跟了他很久的學生寫信公開，說他打人，也侵犯女學生。第二年，獨立調查認定大部分屬實。達賴喇嘛怎麼說？公開說出來，告訴報紙，告訴電台。尊敬老師，不等於幫他隱瞞。所以請記得四件事，叫您不要告訴別人，要您的身體，要錢又不說用在哪裡，不准您懷疑。看見了，就離開。這對任何宗教都適用。</aside>
+</section>
+<section data-n="36" id="compare" lang="zh-Hant">
+<p class="eye">五　下山</p>
+<h2>南傳、漢傳、藏傳，哪裡不同？</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:22%"></th><th style="width:24%">南傳</th><th style="width:24%">漢傳</th><th style="width:30%">藏傳</th></tr>
+<tr><td><b>經典用什麼字</b></td><td>巴利語</td><td>漢文</td><td>藏文</td></tr>
+<tr><td><b>最像印度的</b></td><td>早期</td><td>中期</td><td>晚期</td></tr>
+<tr><td><b>常見的練習</b></td><td>看呼吸，看身體</td><td>念佛、參禪</td><td>念咒、想像、辯論</td></tr>
+<tr><td><b>吃什麼</b></td><td>給什麼，吃什麼</td><td>吃素</td><td>很多人吃肉，高原種菜難</td></tr>
+<tr><td><b>衣服</b></td><td>橘色、褐色</td><td>灰色、黃色</td><td>紅色</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:730px;width:1664px;height:160px"><p class="lg">像同一個媽媽的三個孩子，<b>離家的時間不一樣</b></p><p>大哥最早走，二哥在中間，小弟最晚走，帶的行李也最多。</p></div>
+<p class="src">各項為大致對照，都有例外。現在也有藏傳老師提倡吃素。「三兄弟」為本簡報的比喻。</p>
+<aside>整理一下，三種佛教有什麼不同？經典，一個用巴利語，一個用漢文，一個用藏文。它們像同一個媽媽的三個孩子，離家的時間不一樣。南傳是大哥，最早離開印度，保存早期的樣子。漢傳是二哥，在中間。藏傳是小弟，最晚離開，所以行李最多，連印度最後期的密法也帶走了。三個孩子長得不一樣，可是問起媽媽教了什麼，都會說，不要害人，要看清楚自己的心。</aside>
+</section>
+<section data-n="37" id="early" lang="zh-Hant">
+<svg aria-label="佛陀、大乘、密法與傳入西藏的時間線" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M150 330 H1770" stroke="#AEB6C4" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="230" cy="330" r="24" fill="#9B2C3B" opacity="1"/><circle cx="700" cy="330" r="24" fill="#23457A" opacity="1"/><circle cx="1190" cy="330" r="24" fill="#8A5A00" opacity="1"/><circle cx="1680" cy="330" r="24" fill="#2F7D5B" opacity="1"/><text x="230" y="285" text-anchor="middle" font-size="36" font-weight="700" fill="#9B2C3B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛陀</text><text x="700" y="285" text-anchor="middle" font-size="36" font-weight="700" fill="#23457A" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">大乘經典</text><text x="1190" y="285" text-anchor="middle" font-size="36" font-weight="700" fill="#8A5A00" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">密法的書</text><text x="1680" y="285" text-anchor="middle" font-size="36" font-weight="700" fill="#2F7D5B" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">傳到西藏</text><text x="230" y="395" text-anchor="middle" font-size="28" font-weight="500" fill="#565F73" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約前五世紀</text><text x="700" y="395" text-anchor="middle" font-size="28" font-weight="500" fill="#565F73" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約前一世紀起</text><text x="1190" y="395" text-anchor="middle" font-size="28" font-weight="500" fill="#565F73" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">約七世紀起</text><text x="1680" y="395" text-anchor="middle" font-size="28" font-weight="500" fill="#565F73" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">七、八世紀起</text></svg>
+<p class="eye">五　下山</p>
+<h2>密法，是佛陀說的嗎？</h2>
+<div class="box white" style="left:128px;top:450px;width:812px;height:230px"><h3>傳統的說法</h3><p>是佛陀說的。他用別的樣子，<br>只教給<b>準備好的人</b>，所以晚一點才公開。</p></div>
+<div class="box teal" style="left:980px;top:450px;width:812px;height:230px"><h3>歷史學者的說法</h3><p>是<b>後來慢慢發展</b>出來的，<br>也吸收了印度當時其他宗教的做法。</p></div>
+<div class="box ochre c" style="left:128px;top:710px;width:1664px;height:180px"><p class="lg"><b>兩邊都同意的檢查方法：練習以後，貪心、生氣、糊塗，有沒有少一點？</b></p><p>有，就像佛法。沒有，再神祕也不像。</p></div>
+<p class="src">年代為概略，學者說法不一。大乘經典也有類似的討論。</p>
+<aside>很多人會問，密法，是佛陀說的嗎？傳統的說法是，對，佛陀用別的樣子，只教給準備好的人，所以晚一點才公開。歷史學者看文獻，說密法的書大約七世紀才大量出現，離佛陀一千多年，是後來慢慢發展出來的，也吸收了其他宗教的做法。這兩種說法，不容易合在一起。不過有一個檢查方法，兩邊都會同意，練習以後，貪心、生氣、糊塗，有沒有少一點？有，就像佛法。</aside>
+</section>
+<section data-n="38" id="try" lang="zh-Hant">
+<p class="eye">五　下山</p>
+<h2>帶回家的三個小練習</h2>
+<div class="box ochre t" style="left:128px;top:250px;width:528px;height:440px"><h3>做完一件事</h3><p>把桌子擦乾淨，<br>停三秒。<br><br>「這件事，<br>到這裡就好。」<br><br><b>這是掃沙的心。</b></p></div>
+<div class="box teal t" style="left:696px;top:250px;width:528px;height:440px"><h3>看見有人難過</h3><p>吸氣：<br>「讓我陪你一起。」<br>呼氣：<br>「願你平安。」<br><br><b>這是倒過來呼吸。</b></p></div>
+<div class="box rust t" style="left:1264px;top:250px;width:528px;height:440px"><h3>快要罵人的時候</h3><p>先問自己：<br><br>「我是媽媽的大吼，<br>還是只想贏？」<br><br><b>這是生氣的佛像。</b></p></div>
+<div class="box mist c" style="left:128px;top:740px;width:1664px;height:130px"><p class="lg">不用念咒，也不用拜老師，<b>今天晚上就可以開始</b></p></div>
+<p class="src">三個練習由本簡報依前面的內容改寫，不是固定的儀式。</p>
+<aside>聽了這麼多，可以帶什麼回家？三個小練習。做完一件事，把桌子擦乾淨，停三秒，跟自己說，這件事到這裡就好，這是掃沙的心。看見有人難過，吸氣，讓我陪你一起，呼氣，願你平安，這是倒過來呼吸。快要罵人的時候，先問自己，我是媽媽的大吼，還是只想贏？這是生氣的佛像教我們的。不用念咒，也不用拜老師，今天晚上就可以開始。</aside>
+</section>
+<section data-n="39" id="myths" lang="zh-Hant">
+<p class="eye">五　下山</p>
+<h2>六個常見的誤會</h2>
+<table style="position:absolute;left:128px;top:196px;width:1664px">
+<tr><th style="width:42%">常聽到的說法</th><th style="width:58%">比較準確的說法</th></tr>
+<tr><td>藏傳佛教就是密宗</td><td>密法只是第三層樓，下面還有兩層</td></tr>
+<tr><td>活佛就是佛</td><td>藏文叫祖古，意思是「化身」，不是說他已經成佛</td></tr>
+<tr><td>那些兇的像是鬼</td><td>是佛和菩薩，生氣的是愛，不是恨</td></tr>
+<tr><td>他們都在雙修</td><td>多數只是佛像和想像；真人的修法極少</td></tr>
+<tr><td>達賴喇嘛管所有的教派</td><td>他屬於格魯派，各派有自己的領袖</td></tr>
+<tr><td>轉經輪是偷懶</td><td>手在轉，嘴在念，心也要在</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:785px;width:1664px;height:110px"><p>想往下讀：網站「藏傳佛教」分類裡，有<b>深入介紹、現代發展、與蒙古和滿洲的關係</b>。</p></div>
+<p class="src">部分問題學界與教界仍有不同看法，此處採較常見的說法。</p>
+<aside>最後整理六個常見的誤會。藏傳佛教不等於密宗，密法只是第三層樓。活佛不等於佛，藏文的意思是化身。那些兇的像不是鬼，是佛和菩薩。他們也不是都在雙修。達賴喇嘛很有名，可是他屬於格魯派，各派有自己的領袖。還有，轉經輪不是偷懶，手在轉，嘴在念，心也要在。想往下讀，網站的藏傳佛教分類裡，都有更詳細的介紹。</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="掃掉一半的沙壇城" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1470" cy="540" r="290" fill="#B83240" opacity="1"/><circle cx="1745" cy="540" r="13" fill="#EBB540" opacity="1"/><circle cx="1741" cy="588" r="13" fill="#EBB540" opacity="1"/><circle cx="1728" cy="634" r="13" fill="#EBB540" opacity="1"/><circle cx="1708" cy="678" r="13" fill="#EBB540" opacity="1"/><circle cx="1681" cy="717" r="13" fill="#EBB540" opacity="1"/><circle cx="1647" cy="751" r="13" fill="#EBB540" opacity="1"/><circle cx="1608" cy="778" r="13" fill="#EBB540" opacity="1"/><circle cx="1564" cy="798" r="13" fill="#EBB540" opacity="1"/><circle cx="1518" cy="811" r="13" fill="#EBB540" opacity="1"/><circle cx="1470" cy="815" r="13" fill="#EBB540" opacity="1"/><circle cx="1422" cy="811" r="13" fill="#EBB540" opacity="1"/><circle cx="1376" cy="798" r="13" fill="#EBB540" opacity="1"/><circle cx="1332" cy="778" r="13" fill="#EBB540" opacity="1"/><circle cx="1293" cy="751" r="13" fill="#EBB540" opacity="1"/><circle cx="1259" cy="717" r="13" fill="#EBB540" opacity="1"/><circle cx="1232" cy="678" r="13" fill="#EBB540" opacity="1"/><circle cx="1212" cy="634" r="13" fill="#EBB540" opacity="1"/><circle cx="1199" cy="588" r="13" fill="#EBB540" opacity="1"/><circle cx="1195" cy="540" r="13" fill="#EBB540" opacity="1"/><circle cx="1199" cy="492" r="13" fill="#EBB540" opacity="1"/><circle cx="1212" cy="446" r="13" fill="#EBB540" opacity="1"/><circle cx="1232" cy="402" r="13" fill="#EBB540" opacity="1"/><circle cx="1259" cy="363" r="13" fill="#EBB540" opacity="1"/><circle cx="1293" cy="329" r="13" fill="#EBB540" opacity="1"/><circle cx="1332" cy="302" r="13" fill="#EBB540" opacity="1"/><circle cx="1376" cy="282" r="13" fill="#EBB540" opacity="1"/><circle cx="1422" cy="269" r="13" fill="#EBB540" opacity="1"/><circle cx="1470" cy="265" r="13" fill="#EBB540" opacity="1"/><circle cx="1518" cy="269" r="13" fill="#EBB540" opacity="1"/><circle cx="1564" cy="282" r="13" fill="#EBB540" opacity="1"/><circle cx="1607" cy="302" r="13" fill="#EBB540" opacity="1"/><circle cx="1647" cy="329" r="13" fill="#EBB540" opacity="1"/><circle cx="1681" cy="363" r="13" fill="#EBB540" opacity="1"/><circle cx="1708" cy="403" r="13" fill="#EBB540" opacity="1"/><circle cx="1728" cy="446" r="13" fill="#EBB540" opacity="1"/><circle cx="1741" cy="492" r="13" fill="#EBB540" opacity="1"/><circle cx="1470" cy="540" r="255" fill="#23457A" opacity="1"/><circle cx="1712" cy="540" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1707" cy="590" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1691" cy="638" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1666" cy="682" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1632" cy="720" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1591" cy="750" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1545" cy="770" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1495" cy="781" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1445" cy="781" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1395" cy="770" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1349" cy="750" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1308" cy="720" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1274" cy="682" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1249" cy="638" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1233" cy="590" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1228" cy="540" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1233" cy="490" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1249" cy="442" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1274" cy="398" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1308" cy="360" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1349" cy="330" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1395" cy="310" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1445" cy="299" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1495" cy="299" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1545" cy="310" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1591" cy="330" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1632" cy="360" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1666" cy="398" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1691" cy="442" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1707" cy="490" r="6" fill="#FFFFFF" opacity="1"/><circle cx="1470" cy="540" r="228" fill="#F4F7FC" opacity="1"/><path transform="translate(1470 540) rotate(0.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(15.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(30.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(45.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(60.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(75.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(90.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(105.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(120.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(135.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(150.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(165.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(180.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(195.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(210.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(225.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(240.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(255.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(270.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(285.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(300.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(315.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(330.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><path transform="translate(1470 540) rotate(345.0) translate(0 -207)" d="M0 -25 C16 -11 16 10 0 14 C-16 10 -16 -11 0 -25 Z" fill="#2F7D5B" stroke="none" stroke-width="2"/><circle cx="1470" cy="540" r="205" fill="#2F6DB5" opacity="0"/><circle cx="1470" cy="540" r="198" fill="#151D38" opacity="1"/><g transform="translate(1470 540) rotate(0)"><path d="M-43 -145 V-182 H43 V-145 Z" fill="#EBB540"/><path d="M-31 -145 V-166 H31 V-145 Z" fill="#B83240"/><path d="M0 0 L-145 -145 H145 Z" fill="#FFFFFF"/><path d="M-145 -145 H145" stroke="#EBB540" stroke-width="9"/></g><g transform="translate(1470 540) rotate(90)"><path d="M-43 -145 V-182 H43 V-145 Z" fill="#EBB540"/><path d="M-31 -145 V-166 H31 V-145 Z" fill="#B83240"/><path d="M0 0 L-145 -145 H145 Z" fill="#EBB540"/><path d="M-145 -145 H145" stroke="#EBB540" stroke-width="9"/></g><g transform="translate(1470 540) rotate(180)"><path d="M-43 -145 V-182 H43 V-145 Z" fill="#EBB540"/><path d="M-31 -145 V-166 H31 V-145 Z" fill="#B83240"/><path d="M0 0 L-145 -145 H145 Z" fill="#B83240"/><path d="M-145 -145 H145" stroke="#EBB540" stroke-width="9"/></g><g transform="translate(1470 540) rotate(270)"><path d="M-43 -145 V-182 H43 V-145 Z" fill="#EBB540"/><path d="M-31 -145 V-166 H31 V-145 Z" fill="#B83240"/><path d="M0 0 L-145 -145 H145 Z" fill="#2F7D5B"/><path d="M-145 -145 H145" stroke="#EBB540" stroke-width="9"/></g><circle cx="1470" cy="540" r="93" fill="#23457A" opacity="1"/><path transform="translate(1470 540) rotate(0.0) translate(0 -56)" d="M0 -33 C19 -15 19 13 0 18 C-19 13 -19 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1470 540) rotate(45.0) translate(0 -56)" d="M0 -33 C19 -15 19 13 0 18 C-19 13 -19 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1470 540) rotate(90.0) translate(0 -56)" d="M0 -33 C19 -15 19 13 0 18 C-19 13 -19 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1470 540) rotate(135.0) translate(0 -56)" d="M0 -33 C19 -15 19 13 0 18 C-19 13 -19 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1470 540) rotate(180.0) translate(0 -56)" d="M0 -33 C19 -15 19 13 0 18 C-19 13 -19 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1470 540) rotate(225.0) translate(0 -56)" d="M0 -33 C19 -15 19 13 0 18 C-19 13 -19 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1470 540) rotate(270.0) translate(0 -56)" d="M0 -33 C19 -15 19 13 0 18 C-19 13 -19 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><path transform="translate(1470 540) rotate(315.0) translate(0 -56)" d="M0 -33 C19 -15 19 13 0 18 C-19 13 -19 -15 0 -33 Z" fill="#F3B7BE" stroke="#9B2C3B" stroke-width="2"/><circle cx="1470" cy="540" r="29" fill="#EBB540" opacity="1"/><circle cx="1470" cy="540" r="14" fill="#9B2C3B" opacity="1"/><path d="M1470 540 L1560 210 A345 345 0 0 1 1640 840 Z" fill="#151D38"/><ellipse cx="1590" cy="600" rx="96" ry="30" fill="#8E93A3"/><path d="M1500 600 Q1570 520 1592 512 Q1620 522 1682 600 Z" fill="#A7ABB8"/></svg>
+<p class="eye">五　下山</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　沙畫會掃掉，用心不會白費</h3><p>認真做，然後放手。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　燈熄了，可以再點起來</h3><p>他們把印度的書，搬上雪山，留給全世界。</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　方法很多，檢查的方法只有一個</h3><p>心，有沒有變得更柔軟？</p></div>
+<p class="pin " style="left:128px;top:790px;width:1000px;color:#C9D3E6">今天晚上，擦桌子的時候，</p>
+<p class="pin lg" style="left:128px;top:842px;width:1000px;color:#EBB540"><b>您也在掃一幅沙畫。</b></p>
+<aside>最後帶走三件事。第一，沙畫會掃掉，用心不會白費，認真做，然後放手。第二，燈熄了，可以再點起來，藏人把印度的書搬上雪山，留給了全世界。第三，方法很多，念咒、想像、辯論、打坐，可是檢查的方法只有一個，心，有沒有變得更柔軟？今天晚上，您擦桌子的時候，請想起那幅沙畫。那幾位出家人做的，和您做的，是同一件事。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
