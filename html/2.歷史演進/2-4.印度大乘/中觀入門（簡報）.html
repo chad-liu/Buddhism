@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中觀入門：空的那一格</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#232A32;--paper:#F9FAFB;--mist:#E6EBF0;--deep:#1B2631;--teal:#33475B;--ochre:#E3B04B;--rust:#B0412A;--soft:#55606C}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#F9FAFB;color:#232A32}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#55606C}
+section.dark{background:#1B2631;color:#F0F3F6}
+section.dark::after{color:#B9C4CF}
+section.gold{background:#E3B04B;color:#232A32}
+section.gold::after{color:#232A32}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#B0412A}
+.dark .eye{color:#E3B04B}
+.gold .eye{color:#232A32}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#55606C}
+.dark .src{color:#B9C4CF}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FBFCFA;color:#232A32;border:2px solid #D3DAE1}
+.mist{background:#E6EBF0;color:#232A32}
+.teal{background:#33475B;color:#F5FAF8}
+.deepb{background:#1B2631;color:#F0F3F6}
+.ochre{background:#E3B04B;color:#232A32}
+.rust{background:#B0412A;color:#FFF6EF}
+.ghost{border:2px dashed #A3AEB9;color:#232A32}
+.ghostd{border:2px solid #7A90A6;color:#F0F3F6}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#B0412A}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#33475B}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#10171F;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #D3DAE1}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #A3AEB9;border-radius:6px;background:#1B2631;color:#F0F3F6;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#10171F;color:#F0F3F6;font-size:20px;line-height:1.7;border-top:2px solid #E3B04B;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E3B04B}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="缺一格的滑塊拼圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1074" y="204" width="662" height="662" rx="18" fill="#10171F"/><rect x="1090" y="220" width="150" height="150" rx="12" fill="#7A90A6"/><text x="1165.0" y="316.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><rect x="1250" y="220" width="150" height="150" rx="12" fill="#55606C"/><text x="1325.0" y="316.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><rect x="1410" y="220" width="150" height="150" rx="12" fill="#B0412A"/><text x="1485.0" y="316.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><rect x="1570" y="220" width="150" height="150" rx="12" fill="#33475B"/><text x="1645.0" y="316.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><rect x="1090" y="380" width="150" height="150" rx="12" fill="#7A90A6"/><text x="1165.0" y="476.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><rect x="1250" y="380" width="150" height="150" rx="12" fill="#55606C"/><text x="1325.0" y="476.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">6</text><rect x="1410" y="380" width="150" height="150" rx="12" fill="#B0412A"/><text x="1485.0" y="476.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7</text><rect x="1570" y="380" width="150" height="150" rx="12" fill="#33475B"/><text x="1645.0" y="476.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8</text><rect x="1090" y="540" width="150" height="150" rx="12" fill="#7A90A6"/><text x="1165.0" y="636.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">9</text><rect x="1250" y="540" width="150" height="150" rx="12" fill="#55606C"/><text x="1325.0" y="636.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">10</text><rect x="1410" y="540" width="150" height="150" rx="12" fill="none" stroke="#E3B04B" stroke-width="5" stroke-dasharray="14 10"/><rect x="1570" y="540" width="150" height="150" rx="12" fill="#B0412A"/><text x="1645.0" y="636.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">11</text><rect x="1090" y="700" width="150" height="150" rx="12" fill="#33475B"/><text x="1165.0" y="796.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">12</text><rect x="1250" y="700" width="150" height="150" rx="12" fill="#7A90A6"/><text x="1325.0" y="796.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">13</text><rect x="1410" y="700" width="150" height="150" rx="12" fill="#55606C"/><text x="1485.0" y="796.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">14</text><rect x="1570" y="700" width="150" height="150" rx="12" fill="#B0412A"/><text x="1645.0" y="796.0" text-anchor="middle" font-size="63" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">15</text></svg>
+<p class="pin" style="left:128px;top:270px;width:760px;font-size:34px;font-weight:700;color:#E3B04B">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:330px;width:860px;font-size:112px">中觀入門</h1>
+<p class="pin big" style="left:128px;top:500px;width:800px;font-size:52px;color:#E6EBF0">空的那一格</p>
+<p class="pin" style="left:128px;top:600px;width:760px;font-size:34px;color:#B9C4CF">少了它，什麼都動不了</p>
+<aside>歡迎大家。右邊這個玩具，很多人小時候玩過，叫滑塊拼圖。十六個位置，只有十五塊，有一格是空的。如果有人好心，幫您把那一格補滿，會怎麼樣？就再也動不了了。今天要介紹的中觀，是佛教裡專門談空的一套思想，出自兩千年前的印度人龍樹。他說的空，就很像那一格。它不是缺了什麼，它是讓一切能夠動起來的原因。</aside>
+</section>
+<section data-n="2" id="puzzle" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>先帶著兩個問題出發</h2>
+<div class="box white t" style="left:128px;top:250px;width:812px;height:400px"><h3>謎題一</h3><p>佛教說：「一切都是空的。」<br><br>可是昨天晚上，<br>我的小腳趾踢到了桌腳。<br><br><b>既然都是空的，為什麼會痛？</b></p></div>
+<div class="box teal t" style="left:980px;top:250px;width:812px;height:400px"><h3>謎題二</h3><p>龍樹說，連「空」也是空的。<br><br>他還說：我沒有任何主張。<br><br><b>那他寫了一整本書，<br>到底在說什麼？</b></p></div>
+<div class="box ochre c" style="left:128px;top:700px;width:1664px;height:110px"><p class="lg">第一題，第 17 頁回答；第二題，第 26、27 頁回答。</p></div>
+<p class="src">謎題的情境為本簡報自擬。龍樹說自己沒有主張，見《迴諍論》，此處為大意。</p>
+<aside>先請您帶著兩個問題。第一個，佛教說一切都是空的，可是半夜起床，小腳趾踢到桌腳，痛得跳起來。既然都是空的，為什麼會痛？第二個，龍樹說，連空也是空的，他還說自己沒有任何主張。那他寫了一整本書，到底在說什麼？這兩題，兩千年來一直有人問，龍樹當年就被問過了。我們一路走，一路回答。</aside>
+</section>
+<section data-n="3" id="wrong" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>先把三個誤會放在門口</h2>
+<table style="position:absolute;left:128px;top:240px;width:1664px">
+<tr><th style="width:58%">聽到「空」，很多人會想到……</th><th style="width:42%">其實</th></tr>
+<tr><td><b>什麼都沒有</b>：世界是假的，人生沒意義</td><td>桌子還在，您也還在</td></tr>
+<tr><td><b>一種神祕的東西</b>：萬物從「空」裡生出來</td><td>空不是材料，也不是地方</td></tr>
+<tr><td><b>腦袋放空</b>：什麼都不要想</td><td>空要用想的，而且要想得很仔細</td></tr>
+</table>
+<div class="box rust c" style="left:128px;top:590px;width:1664px;height:260px"><p class="lg">空，是一個<b>「沒有」</b>。沒有什麼？</p><p class="big" style="font-size:44px;margin-top:10px">沒有「自己單獨、永遠不變」的本質</p></div>
+<p class="src">「自己單獨、永遠不變的本質」，佛學用語為「自性」，第 11 頁說明。</p>
+<aside>開始以前，先把三個誤會放在門口。第一個，空就是什麼都沒有，世界是假的。不對，桌子還在，您也還在。第二個，空是一種很神祕的東西，萬物從裡面生出來。也不對，空不是材料，也不是一個地方。第三個，空就是腦袋放空，什麼都不想。剛好相反，空需要很仔細地想。空的意思是沒有，沒有什麼呢？沒有一個自己單獨存在、永遠不變的本質。今天所有的內容，都在解釋這一句。</aside>
+</section>
+<section data-n="4" id="map" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>今天的五段路</h2>
+<div class="box white" style="left:128px;top:240px;width:1064px;height:112px"><p><b class="lg">一　龍樹與他的時代</b>　誰在吵架？吵什麼？</p></div>
+<div class="box teal" style="left:278px;top:372px;width:1064px;height:112px"><p><b class="lg">二　「空」是什麼意思</b>　從一道彩虹開始</p></div>
+<div class="box teal" style="left:428px;top:504px;width:1064px;height:112px"><p><b class="lg">三　龍樹怎麼論證</b>　八個「不」、四扇門、一把火</p></div>
+<div class="box rust" style="left:578px;top:636px;width:1064px;height:112px"><p><b class="lg">四　空了以後，怎麼過日子</b>　因果還在嗎？責任還在嗎？</p></div>
+<div class="box white" style="left:728px;top:768px;width:1064px;height:112px"><p><b class="lg">五　後來的人，和今天的我們</b>　印度、中國、西藏，以及明天早上</p></div>
+<p class="src">「中觀」的意思是「從中間看」：不偏向「一定有」，也不偏向「都沒有」。</p>
+<aside>今天走五段路。第一段認識龍樹這個人，還有他那個時代在吵什麼。第二段是核心，空是什麼意思，我們從一道彩虹開始。第三段最燒腦，看龍樹怎麼論證，不過我會用種子、走路和柴火來說明。第四段最實用，知道空了以後，日子怎麼過。最後看後來的人怎麼繼承他。中間如果有哪一頁聽不懂，沒有關係，想想那個拼圖的空格就好。</aside>
+</section>
+<section data-n="5" id="before" lang="zh-Hant">
+<svg aria-label="從佛陀到中觀學派的時間線" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="before-232A32" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#232A32" stroke="none"/></marker></defs><path d="M436 365 L456 365" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#before-232A32)"/><path d="M776 365 L796 365" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#before-232A32)"/><path d="M1116 365 L1136 365" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#before-232A32)"/><path d="M1456 365 L1476 365" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#before-232A32)"/></svg>
+<p class="eye">一　龍樹與他的時代</p>
+<h2>龍樹之前：有人說了「空」，沒人說明為什麼</h2>
+<div class="box white c" style="left:128px;top:250px;width:304px;height:230px"><h3>佛陀</h3><p class="sm">約前五世紀<br>說緣起、無我</p></div>
+<div class="box white c" style="left:468px;top:250px;width:304px;height:230px"><h3>部派佛教</h3><p class="sm">前三世紀起<br>把世界拆成零件</p></div>
+<div class="box ochre c" style="left:808px;top:250px;width:304px;height:230px"><h3>般若經</h3><p class="sm">約前一世紀起<br>說「一切都是空的」</p></div>
+<div class="box rust c" style="left:1148px;top:250px;width:304px;height:230px"><h3>龍樹</h3><p class="sm">約二、三世紀<br>用道理說明「空」</p></div>
+<div class="box teal c" style="left:1488px;top:250px;width:304px;height:230px"><h3>中觀學派</h3><p class="sm">三世紀以後<br>繼承龍樹的人</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:300px"><h3>般若經說了，但沒有解釋</h3><p>經典一遍一遍地說：<br>「一切都是空的。」</p><p>聽的人會問：<b>為什麼？您怎麼知道？</b></p></div>
+<div class="box teal" style="left:980px;top:530px;width:812px;height:300px"><h3>龍樹把它變成可以討論的事</h3><p>他不說「因為佛陀這樣講」。<br>他說：<b>來，我們一步一步想。</b></p><p>所以，他常被看成佛教最重要的哲學家。</p></div>
+<p class="src">年代均為學界概略估計。龍樹約 150–250 年，見《史丹佛哲學百科》。</p>
+<aside>先看時間。佛陀說緣起和無我。後來的部派佛教，很認真地把世界拆成一個一個零件來研究。大約西元前一世紀，出現了般若經，它不停地說，一切都是空的。可是一般人會問，為什麼？您怎麼知道？龍樹就在這個時候出現了。他不說因為佛陀這樣講，所以要相信，他說，來，我們一步一步想。所以他常被看成是佛陀之後，佛教最重要的哲學家。</aside>
+</section>
+<section data-n="6" id="lego" lang="zh-Hant">
+<svg aria-label="積木房子" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="190" y="560" width="140" height="80" rx="8" fill="#33475B"/><rect x="215" y="548" width="34" height="14" rx="4" fill="#33475B"/><rect x="270" y="548" width="34" height="14" rx="4" fill="#33475B"/><rect x="340" y="560" width="140" height="80" rx="8" fill="#7A90A6"/><rect x="365" y="548" width="34" height="14" rx="4" fill="#7A90A6"/><rect x="420" y="548" width="34" height="14" rx="4" fill="#7A90A6"/><rect x="490" y="560" width="140" height="80" rx="8" fill="#B0412A"/><rect x="515" y="548" width="34" height="14" rx="4" fill="#B0412A"/><rect x="570" y="548" width="34" height="14" rx="4" fill="#B0412A"/><rect x="640" y="560" width="140" height="80" rx="8" fill="#E3B04B"/><rect x="665" y="548" width="34" height="14" rx="4" fill="#E3B04B"/><rect x="720" y="548" width="34" height="14" rx="4" fill="#E3B04B"/><rect x="265" y="470" width="140" height="80" rx="8" fill="#7A90A6"/><rect x="290" y="458" width="34" height="14" rx="4" fill="#7A90A6"/><rect x="345" y="458" width="34" height="14" rx="4" fill="#7A90A6"/><rect x="415" y="470" width="140" height="80" rx="8" fill="#B0412A"/><rect x="440" y="458" width="34" height="14" rx="4" fill="#B0412A"/><rect x="495" y="458" width="34" height="14" rx="4" fill="#B0412A"/><rect x="565" y="470" width="140" height="80" rx="8" fill="#E3B04B"/><rect x="590" y="458" width="34" height="14" rx="4" fill="#E3B04B"/><rect x="645" y="458" width="34" height="14" rx="4" fill="#E3B04B"/><rect x="190" y="380" width="140" height="80" rx="8" fill="#B0412A"/><rect x="215" y="368" width="34" height="14" rx="4" fill="#B0412A"/><rect x="270" y="368" width="34" height="14" rx="4" fill="#B0412A"/><rect x="340" y="380" width="140" height="80" rx="8" fill="#E3B04B"/><rect x="365" y="368" width="34" height="14" rx="4" fill="#E3B04B"/><rect x="420" y="368" width="34" height="14" rx="4" fill="#E3B04B"/><rect x="490" y="380" width="140" height="80" rx="8" fill="#33475B"/><rect x="515" y="368" width="34" height="14" rx="4" fill="#33475B"/><rect x="570" y="368" width="34" height="14" rx="4" fill="#33475B"/><rect x="640" y="380" width="140" height="80" rx="8" fill="#7A90A6"/><rect x="665" y="368" width="34" height="14" rx="4" fill="#7A90A6"/><rect x="720" y="368" width="34" height="14" rx="4" fill="#7A90A6"/><rect x="265" y="290" width="140" height="80" rx="8" fill="#E3B04B"/><rect x="290" y="278" width="34" height="14" rx="4" fill="#E3B04B"/><rect x="345" y="278" width="34" height="14" rx="4" fill="#E3B04B"/><rect x="415" y="290" width="140" height="80" rx="8" fill="#33475B"/><rect x="440" y="278" width="34" height="14" rx="4" fill="#33475B"/><rect x="495" y="278" width="34" height="14" rx="4" fill="#33475B"/><rect x="565" y="290" width="140" height="80" rx="8" fill="#7A90A6"/><rect x="590" y="278" width="34" height="14" rx="4" fill="#7A90A6"/><rect x="645" y="278" width="34" height="14" rx="4" fill="#7A90A6"/></svg>
+<p class="eye">一　龍樹與他的時代</p>
+<h2>當時在吵什麼？積木是不是真的</h2>
+<p class="pin b lg" style="left:150px;top:660px;width:700px;text-align:center;color:#33475B">房子是假的，積木是真的？</p>
+<div class="box white" style="left:980px;top:240px;width:812px;height:230px"><h3>部派佛教的一種看法</h3><p>房子可以拆，所以房子不是真的。<br>但是拆到最後，那些<b>最小的積木</b>，<br>各有各的本質，是真的。</p></div>
+<div class="box rust" style="left:980px;top:500px;width:812px;height:230px"><h3>龍樹問：積木又靠什麼？</h3><p>它也有上下左右，也要靠別的條件。<br><b>積木和房子一樣，都是空的。</b></p></div>
+<div class="box teal c" style="left:128px;top:770px;width:1664px;height:110px"><p class="lg">佛陀說「人」沒有不變的本質；龍樹說，<b>每一樣東西</b>都沒有。</p></div>
+<p class="src">指說一切有部等部派的「法體恆有」；積木為方便的比喻，該部派也承認事物會生滅。</p>
+<aside>龍樹的時代，佛教內部有一個大辯論。用積木來說明。積木蓋的房子可以拆掉，所以房子不是真的，這一點大家都同意。但是有些部派認為，拆到最後，那些最小的積木，各有各的本質，是真實的。龍樹就問，那積木又靠什麼呢？它也需要條件，沒有例外。佛陀說，人沒有不變的本質。龍樹把這句話說到底，每一樣東西都沒有。</aside>
+</section>
+<section data-n="7" id="legend" lang="zh-Hant">
+<p class="eye">一　龍樹與他的時代</p>
+<h2>龍樹是誰？傳說很多，事實很少</h2>
+<table>
+<tr><th style="width:14%"></th><th style="width:40%">傳說</th><th style="width:46%">目前知道的</th></tr>
+<tr><td>出身</td><td>南印度的婆羅門，從小過目不忘</td><td>多認為在南印度活動，細節不清楚</td></tr>
+<tr><td>名字</td><td>在樹下出生，因為龍王得道</td><td>梵文 Nāgārjuna，也譯作「龍猛」</td></tr>
+<tr><td>得到經典</td><td>潛入龍宮，讀到大乘經典</td><td>學者印順推測，可能得自海邊的龍王祠廟</td></tr>
+<tr><td>地位</td><td>「第二位佛陀」</td><td>中國尊為「八宗共祖」</td></tr>
+</table>
+<div class="box mist" style="left:128px;top:650px;width:1664px;height:210px"><h3>為什麼傳說那麼多？</h3><p>因為他太重要了。每一派都想說，自己的祖師是龍樹。</p><p>所以，<b>不必靠故事認識他，看他怎麼想就好。</b>他留下的書，比傳說更精采。</p></div>
+<p class="src">傳說見鳩摩羅什譯《龍樹菩薩傳》；龍宮的推測見印順《印度佛教思想史》。</p>
+<aside>龍樹是誰？傳說非常多。說他從小過目不忘，說他潛入龍宮，在海底讀到大乘經典。這些故事很好聽，可是能確定的事實很少，大概只知道他是二、三世紀的人，可能在南印度活動。有意思的是，印順法師推測，龍宮也許是海邊祭拜龍王的廟，經典是從那裡得到的。為什麼傳說那麼多？因為他太重要了，每一派都想說自己的祖師是龍樹。不過，不必靠故事認識他，看他怎麼想就好。</aside>
+</section>
+<section data-n="8" id="needle" lang="zh-Hant">
+<svg aria-label="一缽水裡沉著一根針" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M300 400 H760 Q750 620 530 625 Q310 620 300 400 Z" fill="#33475B"/><ellipse cx="530" cy="400" rx="230" ry="42" fill="#C9DBE8"/><path d="M530 405 L560 560" stroke="#E3B04B" stroke-width="7" stroke-linecap="round"/><ellipse cx="528" cy="398" rx="9" ry="14" fill="none" stroke="#E3B04B" stroke-width="5"/></svg>
+<p class="eye">一　龍樹與他的時代</p>
+<h2>一缽水、一根針：師父和徒弟的第一次見面</h2>
+<p class="pin " style="left:230px;top:660px;width:600px;text-align:center;color:#55606C">滿滿的一缽水，沉到底的一根針</p>
+<div class="box white" style="left:980px;top:240px;width:812px;height:190px"><h3>年輕人提婆，從南方的島來拜訪</h3><p>龍樹沒有請他進門，只叫人端出<b>一缽水</b>。</p></div>
+<div class="box white" style="left:980px;top:460px;width:812px;height:190px"><h3>提婆一句話也沒說</h3><p>他拿出一根針，<b>丟進水裡</b>，請人端回去。</p></div>
+<div class="box rust" style="left:980px;top:680px;width:812px;height:200px"><h3>龍樹說：快請他進來！</h3><p>水，是滿滿的學問；針，是<b>一沉到底</b>。<br>這個年輕人，看得透。</p></div>
+<p class="src">故事傳為玄奘所記（《大唐西域記》），屬傳說。提婆約三世紀人，著有《百論》《四百論》。</p>
+<aside>龍樹最有名的學生叫提婆，傳說是今天斯里蘭卡那一帶的人。他第一次來拜訪，龍樹沒有請他進門，叫人端出滿滿一缽水。提婆一句話也沒說，拿出一根針，丟進水裡，請人端回去。龍樹很高興，說快請他進來。滿滿的水代表學問，一根針一沉到底，表示這個年輕人能看到最深的地方。這個故事是玄奘記下來的。中觀的精神就像這根針，不加東西進去，只往底下看。</aside>
+</section>
+<section data-n="9" id="shelf" lang="zh-Hant">
+<p class="eye">一　龍樹與他的時代</p>
+<h2>龍樹的書架</h2>
+<table>
+<tr><th style="width:23%">書名</th><th style="width:49%">寫什麼</th><th style="width:28%">是他寫的嗎？</th></tr>
+<tr><td><b>《中論》</b></td><td>用四百多首詩，檢查二十七個題目</td><td>公認是他的代表作</td></tr>
+<tr><td>《迴諍論》</td><td>別人質疑「空」，他一條一條回答</td><td>多數學者接受</td></tr>
+<tr><td>《寶行王正論》</td><td>寫給國王的信：怎麼治國，怎麼修行</td><td>多數學者接受</td></tr>
+<tr><td>《十二門論》</td><td>《中論》的精華版，只有漢譯本</td><td>有爭議</td></tr>
+<tr><td>《大智度論》</td><td>一百卷，解釋《般若經》的百科全書</td><td>有爭議</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:730px;width:1664px;height:150px"><p>今天的內容，主要來自<b>《中論》</b>，由鳩摩羅什翻成中文。</p><p>《中論》《十二門論》加上提婆的《百論》，就是中國「三論宗」的<b>三論</b>。</p></div>
+<p class="src">《中論》漢譯本含青目的註解。各書作者問題，各家意見不同，表中為一般情形。</p>
+<aside>龍樹名下的書很多，但是有些可能是後人寫的，掛上他的名字。公認最重要的是中論，用四百多首詩，檢查二十七個題目。迴諍論是回答別人的質疑，後面會看到。寶行王正論是寫給國王的信，談怎麼治國，可見他不是只坐著想道理。大智度論影響中國最深，可是作者是誰，學者還在討論。今天的內容，主要來自中論。</aside>
+</section>
+<section data-n="10" id="verses" lang="zh-Hant">
+<p class="eye">一　龍樹與他的時代</p>
+<h2>《中論》：把二十七件「當然」的事，重新問一遍</h2>
+<div class="box rust c tight" style="left:128px;top:250px;width:166px;height:105px"><p class="b " style="font-size:29px">因果</p></div>
+<div class="box rust c tight" style="left:314px;top:250px;width:166px;height:105px"><p class="b " style="font-size:29px">來去</p></div>
+<div class="box white c tight" style="left:500px;top:250px;width:166px;height:105px"><p class="" style="font-size:29px">感官</p></div>
+<div class="box white c tight" style="left:686px;top:250px;width:166px;height:105px"><p class="" style="font-size:29px">身心</p></div>
+<div class="box white c tight" style="left:872px;top:250px;width:166px;height:105px"><p class="" style="font-size:29px">元素</p></div>
+<div class="box white c tight" style="left:1058px;top:250px;width:166px;height:105px"><p class="" style="font-size:29px">煩惱</p></div>
+<div class="box white c tight" style="left:1244px;top:250px;width:166px;height:105px"><p class="" style="font-size:29px">生滅</p></div>
+<div class="box white c tight" style="left:1430px;top:250px;width:166px;height:105px"><p class="" style="font-size:29px">做事的人</p></div>
+<div class="box white c tight" style="left:1616px;top:250px;width:166px;height:105px"><p class="" style="font-size:29px">本來的我</p></div>
+<div class="box rust c tight" style="left:128px;top:375px;width:166px;height:105px"><p class="b " style="font-size:29px">火與柴</p></div>
+<div class="box white c tight" style="left:314px;top:375px;width:166px;height:105px"><p class="" style="font-size:29px">開始</p></div>
+<div class="box white c tight" style="left:500px;top:375px;width:166px;height:105px"><p class="" style="font-size:29px">苦</p></div>
+<div class="box white c tight" style="left:686px;top:375px;width:166px;height:105px"><p class="" style="font-size:29px">變化</p></div>
+<div class="box white c tight" style="left:872px;top:375px;width:166px;height:105px"><p class="" style="font-size:29px">相遇</p></div>
+<div class="box white c tight" style="left:1058px;top:375px;width:166px;height:105px"><p class="" style="font-size:29px">有和無</p></div>
+<div class="box white c tight" style="left:1244px;top:375px;width:166px;height:105px"><p class="" style="font-size:29px">束縛</p></div>
+<div class="box rust c tight" style="left:1430px;top:375px;width:166px;height:105px"><p class="b " style="font-size:29px">行為</p></div>
+<div class="box rust c tight" style="left:1616px;top:375px;width:166px;height:105px"><p class="b " style="font-size:29px">我</p></div>
+<div class="box rust c tight" style="left:128px;top:500px;width:166px;height:105px"><p class="b " style="font-size:29px">時間</p></div>
+<div class="box white c tight" style="left:314px;top:500px;width:166px;height:105px"><p class="" style="font-size:29px">結果</p></div>
+<div class="box white c tight" style="left:500px;top:500px;width:166px;height:105px"><p class="" style="font-size:29px">成壞</p></div>
+<div class="box white c tight" style="left:686px;top:500px;width:166px;height:105px"><p class="" style="font-size:29px">佛陀</p></div>
+<div class="box white c tight" style="left:872px;top:500px;width:166px;height:105px"><p class="" style="font-size:29px">顛倒</p></div>
+<div class="box rust c tight" style="left:1058px;top:500px;width:166px;height:105px"><p class="b " style="font-size:29px">四聖諦</p></div>
+<div class="box rust c tight" style="left:1244px;top:500px;width:166px;height:105px"><p class="b " style="font-size:29px">涅槃</p></div>
+<div class="box white c tight" style="left:1430px;top:500px;width:166px;height:105px"><p class="" style="font-size:29px">十二因緣</p></div>
+<div class="box white c tight" style="left:1616px;top:500px;width:166px;height:105px"><p class="" style="font-size:29px">各種見解</p></div>
+<div class="box teal" style="left:128px;top:660px;width:812px;height:220px"><h3>每一品，都從一件「當然」的事開始</h3><p>當然有時間啊。當然有人在走路啊。<br>當然有一個我啊。</p></div>
+<div class="box white" style="left:980px;top:660px;width:812px;height:220px"><h3>然後問：您說的那個，到底是什麼？</h3><p>一直問到對方發現，自己<b>抓不到那個東西</b>。<br>紅色的八格，今天會看到。</p></div>
+<p class="src">品名為白話簡稱，依鳩摩羅什譯本的順序；原名如〈觀去來品〉〈觀燃可燃品〉。</p>
+<aside>中論有二十七章，古人叫做二十七品。每一格就是一品的題目，有因果、感官、時間、火與柴，連佛陀和涅槃都在裡面。每一品都從一件大家覺得理所當然的事開始。當然有時間啊，當然有人在走路啊，當然有一個我啊。然後龍樹問，您說的那個，到底是什麼？一直問，問到對方發現，自己抓不到那個東西。紅色的八格，今天會打開來看。</aside>
+</section>
+<section data-n="11" id="self" lang="zh-Hant">
+<p class="eye">二　「空」是什麼意思</p>
+<h2>龍樹要找的東西，叫「自性」</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:200px"><h3>自己就夠了</h3><p>不靠父母，不靠材料，<br>不靠任何條件。</p></div>
+<div class="box white t" style="left:696px;top:250px;width:528px;height:200px"><h3>永遠不變</h3><p>以前這樣，現在這樣，<br>以後也這樣。</p></div>
+<div class="box white t" style="left:1264px;top:250px;width:528px;height:200px"><h3>不必跟別的比</h3><p>不管旁邊有什麼，<br>它就是它。</p></div>
+<p class="pin lg" style="left:128px;top:462px;width:1664px;text-align:center;color:#33475B">三個條件都符合，才叫做有<b>「自性」</b>：東西裡面，那個固定的核心</p>
+<table style="position:absolute;left:128px;top:528px;width:1664px">
+<tr><th style="width:22%">考考看</th><th style="width:28%">自己就夠了？</th><th style="width:30%">永遠不變？</th><th style="width:20%">有自性嗎？</th></tr>
+<tr><td>一朵花</td><td>要陽光、水、泥土</td><td>會開，會謝</td><td>沒有</td></tr>
+<tr><td>一座山</td><td>要地殼擠壓</td><td>幾百萬年後就不同</td><td>沒有</td></tr>
+<tr><td>「我很害羞」</td><td>在家裡就不會</td><td>上台十次以後，好多了</td><td>沒有</td></tr>
+</table>
+<p class="pin " style="left:128px;top:884px;width:1664px;text-align:center;">龍樹：您可以慢慢找。<b>找到一個，就算我輸。</b></p>
+<p class="src">龍樹：「性名為無作，不待異法成。」見《中論》〈觀有無品〉。末句為本簡報的意譯，非原文。</p>
+<aside>要懂空，先要懂自性，自己的自，性質的性。它是東西裡面那個固定的核心，要符合三個條件。第一，自己就夠了，不靠任何條件。第二，永遠不變。第三，不必跟別的比，它就是它。您可以考考看，花要陽光和水，不合格。山會慢慢改變，不合格。那我這個人很害羞呢？在家裡就不害羞，也不合格。龍樹找了一輩子，一個都沒有找到。這個找不到，就叫做空。</aside>
+</section>
+<section data-n="12" id="rainbow" lang="zh-Hant">
+<svg aria-label="彩虹需要太陽、水滴和觀看的人" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="300" cy="330" r="70" fill="#E3B04B" opacity="1"/><path d="M385 360 L560 430" stroke="#E3B04B" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M560 640 A330 330 0 0 1 1220 640" fill="none" stroke="#C0392B" stroke-width="22"/><path d="M582 640 A308 308 0 0 1 1198 640" fill="none" stroke="#E08E33" stroke-width="22"/><path d="M604 640 A286 286 0 0 1 1176 640" fill="none" stroke="#E3C34B" stroke-width="22"/><path d="M626 640 A264 264 0 0 1 1154 640" fill="none" stroke="#5F9E5A" stroke-width="22"/><path d="M648 640 A242 242 0 0 1 1132 640" fill="none" stroke="#4A7FB5" stroke-width="22"/><path d="M670 640 A220 220 0 0 1 1110 640" fill="none" stroke="#5B5AA0" stroke-width="22"/><path d="M610 300 q-14 26 0 34 q14 -8 0 -34 Z" fill="#7A90A6"/><path d="M680 260 q-14 26 0 34 q14 -8 0 -34 Z" fill="#7A90A6"/><path d="M760 290 q-14 26 0 34 q14 -8 0 -34 Z" fill="#7A90A6"/><path d="M840 250 q-14 26 0 34 q14 -8 0 -34 Z" fill="#7A90A6"/><path d="M920 280 q-14 26 0 34 q14 -8 0 -34 Z" fill="#7A90A6"/><path d="M1000 255 q-14 26 0 34 q14 -8 0 -34 Z" fill="#7A90A6"/><path d="M1080 300 q-14 26 0 34 q14 -8 0 -34 Z" fill="#7A90A6"/><circle cx="890" cy="520" r="27" fill="#33475B" opacity="1"/><path d="M840 638 Q890 467 940 638 Z" fill="#33475B"/></svg>
+<p class="eye">二　「空」是什麼意思</p>
+<h2>一道彩虹：看得見，卻找不到</h2>
+<p class="pin b" style="left:200px;top:415px;width:200px;text-align:center">太陽</p>
+<p class="pin b" style="left:790px;top:205px;width:200px;text-align:center">小水滴</p>
+<p class="pin b" style="left:740px;top:650px;width:300px;text-align:center">剛好站在這裡的您</p>
+<div class="box white" style="left:1290px;top:250px;width:502px;height:390px"><h3>彩虹在哪裡？</h3><p>走過去，摸不到。</p><p>換個位置，它就跟著換。</p><p>少了太陽、水滴、眼睛，<br>任何一個，就沒有了。</p></div>
+<div class="box rust" style="left:128px;top:725px;width:812px;height:170px"><h3>所以彩虹是空的</h3><p>找不到一個<b>「彩虹本身」</b>。</p></div>
+<div class="box teal" style="left:980px;top:725px;width:812px;height:170px"><h3>但是，彩虹很美</h3><p>大家都看得見，也拍得到照片。</p></div>
+<p class="src">彩虹為現代的比喻；《中論》自己用的是夢、幻術、水中月影一類的比喻。</p>
+<aside>下過雨，天上出現彩虹。請問，彩虹在哪裡？您走過去，摸不到。換個位置看，它也跟著換位置。它需要太陽、小水滴，還有剛好站在這裡的您，少了任何一個，就沒有了。所以說彩虹是空的，意思是找不到一個彩虹本身。可是，彩虹很美，大家都看得見，還可以拍照。空，和看得見，完全不衝突。龍樹說，每一樣東西，都像彩虹，只是有些消失得比較慢。</aside>
+</section>
+<section data-n="13" id="three" lang="zh-Hant">
+<p class="eye">二　「空」是什麼意思</p>
+<h2>東西靠什麼存在？三種「靠」</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:310px"><h3>靠原因</h3><p>有米、有水、有火，<br>才有這碗飯。<br><br><b>沒有原因，就不會出現</b></p></div>
+<div class="box white t" style="left:696px;top:250px;width:528px;height:310px"><h3>靠零件</h3><p>把一班三十個學生<br>都請出去，「這一班」<br>就不見了。<br><b>找不到零件以外的它</b></p></div>
+<div class="box white t" style="left:1264px;top:250px;width:528px;height:310px"><h3>靠名字</h3><p>同一根草，叫它「雜草」<br>就拔掉，叫它「藥草」<br>就收好。<br><b>是我們的說法分開它</b></p></div>
+<div class="box teal c" style="left:128px;top:600px;width:1664px;height:120px"><p class="lg">靠別的東西，才能成為現在的樣子，叫做<b>「緣起」</b></p></div>
+<div class="box rust c" style="left:128px;top:750px;width:1664px;height:130px"><p class="lg">既然要靠別的，就沒有自己單獨的核心，這就是<b>「空」</b></p></div>
+<p class="src">三種依靠為後代中觀常用的整理方式；例子為本簡報自擬。</p>
+<aside>為什麼找不到自性？因為每樣東西都要靠別的。靠有三種。第一種，靠原因，有米、有水、有火，才有飯。第二種，靠零件，一班三十個學生都請出去，這一班就不見了，沒有另外一個叫做這一班的東西留在教室裡。第三種最細，靠名字，同一根草，叫雜草就拔掉，叫藥草就收起來。靠別的才成為現在的樣子，佛教叫緣起。而既然要靠別的，就沒有自己單獨的核心，這就是空。緣起和空，說的是同一件事。</aside>
+</section>
+<section data-n="14" id="finger" lang="zh-Hant">
+<svg aria-label="無名指分別和小指、中指比較" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="200" y="470" width="80" height="150" rx="40" fill="#D9A877"/><rect x="330" y="380" width="80" height="240" rx="40" fill="#C08A58"/><rect x="560" y="380" width="80" height="240" rx="40" fill="#C08A58"/><rect x="690" y="320" width="80" height="300" rx="40" fill="#D9A877"/><path d="M150 620 L460 620" stroke="#A3AEB9" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 620 L820 620" stroke="#A3AEB9" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">二　「空」是什麼意思</p>
+<h2>伸出您的手：無名指是長的，還是短的？</h2>
+<p class="pin b" style="left:130px;top:250px;width:360px;text-align:center">旁邊是小指</p>
+<p class="pin b" style="left:485px;top:250px;width:360px;text-align:center">旁邊是中指</p>
+<p class="pin lg" style="left:130px;top:640px;width:360px;text-align:center;color:#B0412A">無名指：<b>長</b></p>
+<p class="pin lg" style="left:485px;top:640px;width:360px;text-align:center;color:#B0412A">無名指：<b>短</b></p>
+<div class="box white" style="left:940px;top:250px;width:852px;height:215px"><h3>無名指有變嗎？</h3><p>沒有，它一直那麼長。<br>變的是<b>旁邊的那一根</b>。</p></div>
+<div class="box teal" style="left:940px;top:490px;width:852px;height:215px"><h3>那麼，它本來是長的，還是短的？</h3><p>這個問題沒有答案。<br>「長」和「短」，<b>不在手指裡面</b>。</p></div>
+<div class="box rust" style="left:128px;top:740px;width:1664px;height:150px"><p>成功和失敗、聰明和笨、貧窮和富有，也是這樣來的。</p><p>換一根手指站在旁邊，答案就換了。<b>所以，不必把它刻在自己身上。</b></p></div>
+<p class="src">手指的例子為現代常見的說法，道理同於《中論》所說「相待」，即互相依靠才成立。</p>
+<aside>請大家伸出一隻手。無名指和小指比，它是長的。無名指和中指比，它是短的。無名指有變嗎？沒有，變的是旁邊那一根。那它本來是長的，還是短的？這個問題沒有答案，因為長和短不在手指裡面，是比出來的。想想看，成功和失敗，聰明和笨，是不是也這樣？換一根手指站在旁邊，答案就換了。所以不用把那個字，刻在自己身上。</aside>
+</section>
+<section data-n="15" id="verse" lang="zh-Hant">
+<p class="eye">二　「空」是什麼意思</p>
+<h2>二十個字，說完整套中觀</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:130px"><p class="big" style="font-size:44px">「眾因緣生法，我說即是無，亦為是假名，亦是中道義。」</p></div>
+<div class="box white t" style="left:128px;top:390px;width:386px;height:200px"><h3>眾因緣生</h3><p>靠許多條件<br>才出現的東西</p></div>
+<div class="box rust t" style="left:554px;top:390px;width:386px;height:200px"><h3>即是無（空）</h3><p>沒有自己<br>單獨的核心</p></div>
+<div class="box ochre t" style="left:980px;top:390px;width:386px;height:200px"><h3>亦為是假名</h3><p>還是可以取名字，<br>拿來用</p></div>
+<div class="box teal t" style="left:1406px;top:390px;width:386px;height:200px"><h3>亦是中道</h3><p>不說一定有，<br>也不說都沒有</p></div>
+<table style="position:absolute;left:128px;top:590px;width:1664px">
+<tr><th style="width:24%">拿<b>一家人</b>來看</th><th style="width:76%">說成白話</th></tr>
+<tr><td>靠條件</td><td>因為相遇、生活在一起，才成為一家人</td></tr>
+<tr><td>空</td><td>沒有一個固定的「家」；人會長大，會離開</td></tr>
+<tr><td>名字</td><td>但是「回家」兩個字，真的有用</td></tr>
+</table>
+<p class="src">引自《中論》〈觀四諦品〉，鳩摩羅什譯；「無」對應的梵文就是「空」，後人引用多作「即是空」。</p>
+<aside>中論最有名的就是這四句，一共二十個字。第一句，靠許多條件才出現的東西。第二句，龍樹說它就是空的。這裡翻譯成無，意思就是空。第三句，還是可以取個名字，拿來用，叫做假名，假不是騙人，是借用的意思。第四句，這樣看，就是中道。拿一家人來看，沒有一個固定的家，人會長大，會離開。但是回家這兩個字，真的有用，一說出口，心就暖了。</aside>
+</section>
+<section data-n="16" id="slot" lang="zh-Hant">
+<svg aria-label="有空格的拼圖與塞滿的拼圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="134" y="254" width="412" height="412" rx="18" fill="#10171F"/><rect x="150" y="270" width="120" height="120" rx="12" fill="#7A90A6"/><text x="210.0" y="346.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><rect x="280" y="270" width="120" height="120" rx="12" fill="#55606C"/><text x="340.0" y="346.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><rect x="410" y="270" width="120" height="120" rx="12" fill="#33475B"/><text x="470.0" y="346.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><rect x="150" y="400" width="120" height="120" rx="12" fill="#7A90A6"/><text x="210.0" y="476.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><rect x="280" y="400" width="120" height="120" rx="12" fill="none" stroke="#E3B04B" stroke-width="5" stroke-dasharray="14 10"/><rect x="410" y="400" width="120" height="120" rx="12" fill="#55606C"/><text x="470.0" y="476.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><rect x="150" y="530" width="120" height="120" rx="12" fill="#33475B"/><text x="210.0" y="606.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">6</text><rect x="280" y="530" width="120" height="120" rx="12" fill="#7A90A6"/><text x="340.0" y="606.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7</text><rect x="410" y="530" width="120" height="120" rx="12" fill="#55606C"/><text x="470.0" y="606.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8</text><rect x="604" y="254" width="412" height="412" rx="18" fill="#10171F"/><rect x="620" y="270" width="120" height="120" rx="12" fill="#8E3522"/><text x="680.0" y="346.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><rect x="750" y="270" width="120" height="120" rx="12" fill="#B0412A"/><text x="810.0" y="346.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><rect x="880" y="270" width="120" height="120" rx="12" fill="#8E3522"/><text x="940.0" y="346.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><rect x="620" y="400" width="120" height="120" rx="12" fill="#B0412A"/><text x="680.0" y="476.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><rect x="750" y="400" width="120" height="120" rx="12" fill="#8E3522"/><text x="810.0" y="476.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><rect x="880" y="400" width="120" height="120" rx="12" fill="#B0412A"/><text x="940.0" y="476.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">6</text><rect x="620" y="530" width="120" height="120" rx="12" fill="#8E3522"/><text x="680.0" y="606.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7</text><rect x="750" y="530" width="120" height="120" rx="12" fill="#B0412A"/><text x="810.0" y="606.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8</text><rect x="880" y="530" width="120" height="120" rx="12" fill="#8E3522"/><text x="940.0" y="606.8" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">9</text></svg>
+<p class="eye">二　「空」是什麼意思</p>
+<h2>那一格空位，才是主角</h2>
+<p class="pin " style="left:134px;top:670px;width:400px;text-align:center">有一格是空的：<b>會動</b></p>
+<p class="pin " style="left:604px;top:670px;width:400px;text-align:center">全部塞滿：<b>卡死</b></p>
+<div class="box deepb" style="left:1080px;top:240px;width:712px;height:190px"><p class="big" style="font-size:40px">「以有空義故，一切法得成；</p><p class="big" style="font-size:40px">若無空義者，一切則不成。」</p></div>
+<div class="box rust" style="left:1080px;top:455px;width:712px;height:255px"><h3>一般人以為：空，所以什麼都沒有</h3><p>龍樹剛好相反：<br><b>因為空，所以什麼都可能。</b></p></div>
+<div class="box white" style="left:128px;top:745px;width:812px;height:150px"><p><b>如果塞滿：</b>種子永遠是種子，<br>生病的人永遠生病，小孩長不大。</p></div>
+<div class="box teal" style="left:980px;top:745px;width:812px;height:150px"><p><b>因為空：</b>種子會變成樹，<br>病會好，小孩會長大。</p></div>
+<p class="src">引自《中論》〈觀四諦品〉。拼圖只是比喻：真正的「空」不是一個位置，也不是一樣東西。</p>
+<aside>回到封面那個拼圖。左邊有一格是空的，所以每一塊都能動。右邊全部塞滿了，看起來很完整，可是卡死了。龍樹說，以有空義故，一切法得成。意思是，因為空，一切才能成立。如果東西的本質是固定的，種子就永遠是種子，生病的人永遠生病，小孩永遠長不大。一般人以為，空，所以什麼都沒有。龍樹剛好相反，他說，因為空，所以什麼都可能。這是整套中觀最重要的一句話。</aside>
+</section>
+<section data-n="17" id="hurt" lang="zh-Hant">
+<p class="eye">二　「空」是什麼意思</p>
+<h2>謎題一解開：為什麼踢到桌腳會痛？</h2>
+<table>
+<tr><th style="width:18%"></th><th style="width:38%">如果本質固定不變</th><th style="width:44%">因為是空的</th></tr>
+<tr><td><b>撞到</b></td><td>腳趾不受任何影響</td><td>腳趾受影響，<b>所以會痛</b></td></tr>
+<tr><td><b>揉一揉</b></td><td>怎麼揉都沒有用</td><td>有用，<b>所以會好一點</b></td></tr>
+<tr><td><b>三天以後</b></td><td>還是一樣痛</td><td>慢慢就忘記了</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:570px;width:812px;height:310px"><h3>謎題一解開：正因為空，才會痛</h3><p>會痛，表示身體<b>會受影響、會改變</b>。</p><p>會受影響、會改變，就是「空」。</p><p style="margin-top:12px"><b>也因為空，才會好。</b></p></div>
+<div class="box white" style="left:980px;top:570px;width:812px;height:310px"><h3>空，不是麻醉藥</h3><p>它不會說：「你的痛是假的。」</p><p style="margin-top:12px">它說：「痛是真的，但它不是固定的。<br>它靠條件來，<b>也會隨條件走</b>。」</p></div>
+<p class="src">本頁是把〈觀四諦品〉的道理用在日常例子；身體持續疼痛時，請就醫。</p>
+<aside>現在回答第一個謎題，都是空的，為什麼會痛？我們反過來想，如果腳趾的本質固定不變，它就不會受任何影響，撞了也沒事。會痛，正好表示它會受影響，會改變，而這就是空。也因為空，揉一揉會好一點，過幾天就好了。所以，空不是麻醉藥，它不會對正在痛的人說，你的痛是假的。它說的是，痛是真的，但它不是固定的，它靠條件來，也會隨條件走。心裡的痛，也是一樣。</aside>
+</section>
+<section data-n="18" id="method" lang="zh-Hant">
+<svg aria-label="歸謬的四個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="method-232A32" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#232A32" stroke="none"/></marker></defs><path d="M515 375 L543 375" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#method-232A32)"/><path d="M942 375 L970 375" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#method-232A32)"/><path d="M1369 375 L1397 375" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#method-232A32)"/></svg>
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>龍樹的方法：先說「好，照您說的」</h2>
+<div class="box white c" style="left:128px;top:250px;width:383px;height:250px"><h3>第一步</h3><p>「好，先照您說的，<br>東西有固定的本質。」</p></div>
+<div class="box white c" style="left:555px;top:250px;width:383px;height:250px"><h3>第二步</h3><p>「那麼，推下去<br>會怎麼樣？」</p></div>
+<div class="box ochre c" style="left:982px;top:250px;width:383px;height:250px"><h3>第三步</h3><p>「咦，結果連您自己<br>都不能接受。」</p></div>
+<div class="box rust c" style="left:1409px;top:250px;width:383px;height:250px"><h3>第四步</h3><p>「所以，是不是<br>一開始就想錯了？」</p></div>
+<div class="box white" style="left:128px;top:540px;width:812px;height:330px"><h3>舉個例子</h3><p>甲：「他天生就是壞人。」</p><p>乙：「天生的，那就不能改囉？」</p><p>甲：「對，不能改。」</p><p>乙：「<b>那您為什麼還罵他，叫他改？</b>」</p></div>
+<div class="box teal" style="left:980px;top:540px;width:812px;height:330px"><h3>這叫做「歸謬」</h3><p>不是另外提出一套理論，和對方比大小。</p><p>而是<b>順著對方的話</b>，走到底，<br>讓他自己看見走不通。</p><p style="margin-top:12px">像那一根針：不加東西，只往底下看。</p></div>
+<p class="src">例子為本簡報自擬。「歸謬」的梵文 prasaṅga，後來成為中觀一派的名稱，見第 34 頁。</p>
+<aside>第三段，看龍樹怎麼論證。他很少說你錯了，他說，好，先照您說的，我們推下去看看。推到最後，結果連對方自己都不能接受。舉個例子，有人說，他天生就是壞人。天生的，那就不能改囉？對，不能改。那您為什麼還罵他，叫他改呢？您看，不用提出另一套理論，順著對方的話走到底，他自己就看見走不通。這叫做歸謬，就像提婆那根針，不加東西，只往底下看。</aside>
+</section>
+<section data-n="19" id="eight" lang="zh-Hant">
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>八個「不」：一粒稻穀的故事</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:100px"><p class="big" style="font-size:42px">「不生亦不滅，不常亦不斷，不一亦不異，不來亦不出。」</p></div>
+<table style="position:absolute;left:128px;top:318px;width:1664px">
+<tr><th style="width:30%">一粒稻穀，長成稻子</th><th style="width:70%">為什麼這樣說</th></tr>
+<tr><td><b>不生</b>，也<b>不滅</b></td><td>不是憑空冒出來的；也沒有消失，今天還有稻穀</td></tr>
+<tr><td><b>不常</b>，也<b>不斷</b></td><td>發芽時，種子就壞了；但芽接著長，沒有中斷</td></tr>
+<tr><td><b>不一</b>，也<b>不異</b></td><td>芽不是穀；可是我們也不說它是「樹的芽」</td></tr>
+<tr><td><b>不來</b>，也<b>不出</b></td><td>芽不是從別處飛來；也不是躲在裡面，像蛇出洞</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:785px;width:1664px;height:110px"><p>八個「不」，不是說沒有稻子。是說：<b>稻子真的長出來了，但「生」「滅」這些字，都套不牢它。</b></p></div>
+<p class="src">偈頌引自《中論》開頭；稻穀的說明，依青目的註解改寫。</p>
+<aside>中論一打開，就是八個不。看起來很嚇人，古代的註解用一粒稻穀來說明，非常好懂。不生，稻穀不是憑空冒出來的。不滅，它也沒有消失，今天還有稻穀。不常，發芽的時候，種子就壞了。不斷，可是芽接著長，沒有中斷。不一，芽不是穀子。不異，可是也不能說毫無關係。不來，芽不是像鳥一樣從別處飛來。不出，也不是像蛇從洞裡爬出來。稻子真的長出來了，只是我們用的字，都套不牢它。</aside>
+</section>
+<section data-n="20" id="doors" lang="zh-Hant">
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>四扇門：東西是從哪裡生出來的？</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:330px"><h3>從自己生？</h3><p>芽從芽生出來？<br>已經有芽了，<br>何必再生一次？</p><p class="b" style="color:#B0412A;margin-top:10px">走不通</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:330px"><h3>從別的生？</h3><p>從完全無關的東西來。<br>那麼石頭，<br>也該長得出稻子。</p><p class="b" style="color:#B0412A;margin-top:10px">走不通</p></div>
+<div class="box white c" style="left:980px;top:250px;width:386px;height:330px"><h3>兩個一起生？</h3><p>把兩條走不通的路<br>合在一起，<br>還是走不通。</p><p class="b" style="color:#B0412A;margin-top:10px">走不通</p></div>
+<div class="box white c" style="left:1406px;top:250px;width:386px;height:330px"><h3>沒有原因生？</h3><p>那就隨時隨地，<br>什麼都會冒出來。<br>種田就不必了。</p><p class="b" style="color:#B0412A;margin-top:10px">走不通</p></div>
+<div class="box teal" style="left:128px;top:615px;width:1000px;height:265px"><h3>那稻子到底怎麼來的？</h3><p>種子、水、泥土、陽光、農夫，條件到了，就有稻子。</p><p style="margin-top:12px">龍樹不是說稻子長不出來。他說：<br><b>別去找一個「真正的、唯一的來源」。</b></p></div>
+<div class="box rust" style="left:1168px;top:615px;width:624px;height:265px"><h3>「都是他害的！」</h3><p>家裡吵架，我們也愛找<br>一個唯一的原因。</p><p>其實，<b>條件有很多個</b>。</p></div>
+<p class="src">「諸法不自生，亦不從他生，不共不無因，是故知無生。」見《中論》〈觀因緣品〉。</p>
+<aside>東西從哪裡來？龍樹說，只有四扇門。第一扇，從自己生，可是如果已經在了，何必再生？第二扇，從完全不同的別的東西生，那石頭也該長出稻子。第三扇，兩個一起，兩條走不通的路，合起來還是走不通。第四扇，沒有原因，那就不必種田了。四扇門都走不通，不是說稻子長不出來，是說不要去找一個唯一的、真正的來源。這和我們家裡吵架很像，都是他害的。其實條件有很多個。</aside>
+</section>
+<section data-n="21" id="walk" lang="zh-Hant">
+<svg aria-label="已走的路、正在走、還沒走的路" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M150 520 L1770 520" stroke="#A3AEB9" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="960" cy="330" r="44" fill="#B0412A" opacity="1"/><path d="M880 520 Q960 245 1040 520 Z" fill="#B0412A"/><path d="M160 520 L820 520" stroke="#7A90A6" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1100 520 L1770 520" stroke="#A3AEB9" stroke-width="10" stroke-dasharray="22 18"/></svg>
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>走路的人：「走」到底在哪裡？</h2>
+<p class="pin b lg" style="left:200px;top:400px;width:500px;text-align:center;color:#33475B">已經走過的路</p>
+<p class="pin " style="left:200px;top:450px;width:500px;text-align:center">走完了，沒有「走」</p>
+<p class="pin b lg" style="left:1230px;top:400px;width:500px;text-align:center;color:#33475B">還沒走的路</p>
+<p class="pin " style="left:1230px;top:450px;width:500px;text-align:center">還沒開始，也沒有「走」</p>
+<p class="pin b lg" style="left:760px;top:545px;width:400px;text-align:center;color:#B0412A">正在走的這一步</p>
+<div class="box white" style="left:128px;top:625px;width:812px;height:260px"><h3>那「正在走」呢？</h3><p>把這一步放大看：前半已經走過，<br>後半還沒有走。</p><p>中間那個「走」，<b>要放在哪裡？</b></p></div>
+<div class="box teal" style="left:980px;top:625px;width:812px;height:260px"><h3>人當然會走路</h3><p>龍樹不是說您走不動。</p><p>他說：沒有一個叫<b>「走」</b>的東西，<br>離開人、離開路，單獨在那裡。</p></div>
+<p class="src">「已去無有去，未去亦無去，離已去未去，去時亦無去。」見《中論》〈觀去來品〉。</p>
+<aside>這是中論第二品，很有名，也很好玩。有人在走路。已經走過的路，走完了，那裡沒有走。還沒走的路，還沒開始，也沒有走。那正在走的這一步呢？放大來看，前半已經走過，後半還沒有走。那個走，要放在哪裡？龍樹當然不是說您走不動。他要說的是，沒有一個叫做走的東西，可以離開人、離開路，單獨在那裡。人、路、走，三個互相靠著，才有這件事。</aside>
+</section>
+<section data-n="22" id="fire" lang="zh-Hant">
+<svg aria-label="燃燒的木柴" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><g transform="translate(480 460) scale(1.25)"><path d="M0 -150 C70 -70 85 -10 55 40 C35 80 -35 80 -55 40 C-85 -10 -40 -40 0 -150 Z" fill="#B0412A"/><path d="M0 -60 C35 -20 40 15 22 42 C10 60 -14 60 -24 42 C-40 10 -20 -10 0 -60 Z" fill="#E3B04B"/></g><path d="M320 590 L640 530" stroke="#6B4A2F" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M320 530 L640 590" stroke="#6B4A2F" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>火和柴：誰先有？</h2>
+<p class="pin b lg" style="left:230px;top:625px;width:500px;text-align:center;color:#33475B">火和柴，誰先有？</p>
+<div class="box white" style="left:860px;top:240px;width:932px;height:200px"><h3>如果火和柴是同一個</h3><p>那麼「燒的」和「被燒的」就分不清楚了，<br>好像說：切菜的人，就是那盤菜。</p></div>
+<div class="box white" style="left:860px;top:465px;width:932px;height:200px"><h3>如果火和柴完全無關</h3><p>那麼沒有柴，火也能自己燒，<br>而且永遠不會熄。</p></div>
+<div class="box rust" style="left:128px;top:715px;width:812px;height:175px"><h3>沒有柴，不叫火；沒有火，不叫柴</h3><p>還沒點火，它只是一根木頭。</p></div>
+<div class="box teal" style="left:980px;top:715px;width:812px;height:175px"><h3>我和身體，也是這樣</h3><p>父母和孩子、老師和學生，<b>也是同時出生的</b>。</p></div>
+<p class="src">見《中論》〈觀燃可燃品〉，此處為白話大意；龍樹用這個比喻說明「我」和身心的關係。</p>
+<aside>火和柴，是同一個，還是不同的兩個？如果是同一個，那燒的和被燒的就分不清楚，好像說切菜的人就是那盤菜。如果完全無關，那沒有柴，火也能自己燒，永遠不會熄。兩邊都不通。其實沒有柴，不叫火，還沒點火，它也只是一根木頭，不叫柴。兩個名字是同時出現的。父母和孩子也一樣，孩子出生的那一天，您才成為父母，所以父母和孩子，是同一天生日。</aside>
+</section>
+<section data-n="23" id="time" lang="zh-Hant">
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>時間：昨天放在哪裡？</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:240px"><h3>過去</h3><p>已經不在了。<br>「昨天」這兩個字，<br>是<b>今天</b>說的。</p></div>
+<div class="box ochre t" style="left:696px;top:250px;width:528px;height:240px"><h3>現在</h3><p>說「現在」的時候，<br>它已經過去了。<br>現在有多長？</p></div>
+<div class="box white t" style="left:1264px;top:250px;width:528px;height:240px"><h3>未來</h3><p>還沒有來。<br>「明天」這兩個字，<br>也是<b>今天</b>說的。</p></div>
+<div class="box teal" style="left:128px;top:530px;width:812px;height:340px"><h3>三個互相靠著，才有意思</h3><p>沒有「昨天」，「今天」就沒有意思。<br>它們像三根互相撐著的竹竿。</p><p style="margin-top:14px">龍樹：「因物故有時，離物何有時？」<br>因為有事情發生，才說有時間。</p></div>
+<div class="box rust" style="left:980px;top:530px;width:812px;height:340px"><h3>那我們在趕什麼？</h3><p>後悔的時候，人活在「昨天」；<br>擔心的時候，人活在「明天」。</p><p style="margin-top:14px">那兩個地方，<b>現在都找不到</b>。<br>找得到的，只有眼前這一件事。</p></div>
+<p class="src">引文見《中論》〈觀時品〉。右欄為本簡報的延伸，不是龍樹的原話。</p>
+<aside>時間總是真的吧？龍樹也問了。過去已經不在了，未來還沒有來，那現在呢？說現在的時候，它已經過去了。過去、現在、未來，是互相靠著的，像三根互相撐著的竹竿，抽掉一根，全部倒下。龍樹說，因為有事情發生，才說有時間。這不是要您不看時鐘，等一下還是要準時吃飯。是提醒我們，後悔的時候活在昨天，擔心的時候活在明天，可是那兩個地方，現在都找不到。</aside>
+</section>
+<section data-n="24" id="me" lang="zh-Hant">
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>我：兩條路都找不到</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:110px"><p class="big" style="font-size:42px">「若我是五陰，我即為生滅；若我異五陰，則非五陰相。」</p></div>
+<div class="box white" style="left:128px;top:385px;width:812px;height:235px"><h3>我，就是這個身體和心嗎？</h3><p>那麼剪了頭髮，我就少了一點。<br>心情一分鐘換三次，我也換了三個。</p></div>
+<div class="box white" style="left:980px;top:385px;width:812px;height:235px"><h3>我，是身體和心以外的東西嗎？</h3><p>那麼把身體、感覺、記憶都拿走，<br>剩下的那個，您認得出是自己嗎？</p></div>
+<div class="box teal" style="left:128px;top:650px;width:1000px;height:235px"><h3>兩邊都找不到，那我是誰？</h3><p>像一條河：水一直換，還是叫它<b>淡水河</b>。</p><p>名字可以用，身分證也要帶；只是裡面<b>沒有一個不變的核心</b>。</p></div>
+<div class="box rust" style="left:1168px;top:650px;width:624px;height:235px"><h3>所以，有一個好消息</h3><p>「我就是這種人」，<br><b>這句話，其實可以改。</b></p></div>
+<p class="src">引自《中論》〈觀法品〉；五陰即五蘊，指身體、感受、想法、意志與意識。河流為本簡報的比喻。</p>
+<aside>最難放下的，是我。龍樹用兩條路來找。第一條，我就是這個身體和心嗎？那心情一分鐘換三次，我也換了三個。第二條，我是身體和心以外的東西嗎？那把身體、感覺、記憶都拿走，剩下的那個，您認得出是自己嗎？兩邊都找不到。那我是誰？像淡水河，水一直在換，名字還是可以用。身分證還是要帶。只是裡面沒有一個不變的核心。這是好消息，表示我就是這種人這句話，其實可以改。</aside>
+</section>
+<section data-n="25" id="turtle" lang="zh-Hant">
+<svg aria-label="烏龜" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M190 560 Q210 330 470 320 Q730 330 750 560 Z" fill="#33475B"/><path d="M190 560 H750 V590 H190 Z" fill="#7A90A6"/><ellipse cx="800" cy="520" rx="62" ry="46" fill="#7A90A6"/><circle cx="822" cy="508" r="7" fill="#232A32"/><rect x="240" y="585" width="80" height="60" rx="20" fill="#7A90A6"/><rect x="620" y="585" width="80" height="60" rx="20" fill="#7A90A6"/><path d="M190 565 L140 590 L195 590 Z" fill="#7A90A6"/><path d="M330 340 L300 560" stroke="#7A90A6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 320 L470 560" stroke="#7A90A6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M610 340 L640 560" stroke="#7A90A6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>四個答案都不對的時候</h2>
+<p class="pin b lg" style="left:150px;top:240px;width:640px;text-align:center;color:#33475B">烏龜的毛，是長的還是短的？</p>
+<table style="position:absolute;left:980px;top:225px;width:812px">
+<tr><th style="width:60%">您會怎麼回答？</th><th style="width:40%">龍樹</th></tr>
+<tr><td>長的</td><td>不對</td></tr>
+<tr><td>短的</td><td>不對</td></tr>
+<tr><td>又長又短</td><td>不對</td></tr>
+<tr><td>不長也不短</td><td>也不對</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:690px;width:812px;height:200px"><h3>因為，烏龜根本沒有毛</h3><p>錯的不是答案，是<b>問題</b>。<br>這時候最好的回答，是把問題放下。</p></div>
+<div class="box teal" style="left:980px;top:690px;width:812px;height:200px"><h3>生活裡也有這種問題</h3><p>「我是成功的人，還是失敗的人？」<br>四個答案都別選，<b>先看問題對不對</b>。</p></div>
+<p class="src">「龜毛兔角」是佛典常用的比喻，指根本不存在的東西。四個選項古人稱為「四句」。</p>
+<aside>請問各位，烏龜的毛，是長的還是短的？您可能已經笑了。說長不對，說短不對，又長又短不對，連不長也不短，也不對，因為烏龜根本沒有毛。錯的不是答案，是問題本身。龍樹常常用這種方法，把四個可能的答案一個一個檢查，全部走不通，讓我們看見，問題一開始就問錯了。我是成功的人，還是失敗的人？也許，這也是一個龜毛的問題。</aside>
+</section>
+<section data-n="26" id="play" lang="zh-Hant">
+<svg aria-label="戲中警察抓小偷" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="play-232A32" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#232A32" stroke="none"/></marker></defs><path d="M436 547 L456 547" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#play-232A32)"/><path d="M776 547 L796 547" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#play-232A32)"/><path d="M1116 547 L1136 547" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#play-232A32)"/><path d="M1456 547 L1476 547" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#play-232A32)"/></svg>
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>有人問：「您的話，不也是空的嗎？」</h2>
+<div class="box white" style="left:128px;top:240px;width:1664px;height:170px"><h3>有人抓到龍樹的把柄</h3><p>「您說一切都是空的，那<b>您這句話也是空的</b>。空的話，怎麼可能駁倒別人？」</p></div>
+<div class="box white c" style="left:128px;top:440px;width:304px;height:215px"><h3>一齣戲</h3><p class="sm">台上的人，<br>都是演員扮的</p></div>
+<div class="box white c" style="left:468px;top:440px;width:304px;height:215px"><h3>戲裡有小偷</h3><p class="sm">他不是真的小偷</p></div>
+<div class="box white c" style="left:808px;top:440px;width:304px;height:215px"><h3>戲裡有警察</h3><p class="sm">他也不是<br>真的警察</p></div>
+<div class="box ochre c" style="left:1148px;top:440px;width:304px;height:215px"><h3>警察抓小偷</h3><p class="sm">戲裡，真的<br>抓得到</p></div>
+<div class="box rust c" style="left:1488px;top:440px;width:304px;height:215px"><h3>觀眾看懂了</h3><p class="sm">戲是假的，<br>一樣有用</p></div>
+<div class="box teal" style="left:128px;top:685px;width:812px;height:205px"><h3>我的話是空的，所以才有用</h3><p>藥也是空的，照樣治病；<br>車子也是空的，照樣載人。</p></div>
+<div class="box rust" style="left:980px;top:685px;width:812px;height:205px"><h3>「我沒有主張」的意思</h3><p>我不是要推銷一個叫「空」的東西，<br>我只是<b>幫您把抓著的手鬆開</b>。</p></div>
+<p class="src">見《迴諍論》，毘目智仙、瞿曇流支譯；原文用神通變化出來的人作比喻，演戲是現代的改寫。</p>
+<aside>有人抓到龍樹的把柄，說，您說一切都是空的，那您這句話也是空的，空的話怎麼駁倒別人？龍樹寫了一本迴諍論來回答。他用的比喻是變魔術的人，變出來的假人，可以擋住另一個假人。我們換成演戲，戲裡的警察不是真的警察，戲裡的小偷也不是真的小偷，可是在戲裡，真的抓得到。空的話，照樣有用。他說我沒有主張，意思是，我不是要推銷一個叫做空的東西，只是幫您把抓著的手鬆開。</aside>
+</section>
+<section data-n="27" id="empty" lang="zh-Hant">
+<svg aria-label="柴火與水的比喻" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="empty-232A32" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#232A32" stroke="none"/></marker></defs><path d="M518 525 L542 525" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#empty-232A32)"/><path d="M944 525 L968 525" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#empty-232A32)"/><path d="M1370 525 L1394 525" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#empty-232A32)"/></svg>
+<p class="eye">三　龍樹怎麼論證</p>
+<h2>謎題二解開：連「空」也要放下</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:150px"><p class="big" style="font-size:42px">「大聖說空法，為離諸見故；若復見有空，諸佛所不化。」</p><p>佛說空，是要我們放下種種成見；如果又抓住「空」，連佛也幫不了。</p></div>
+<div class="box white c" style="left:128px;top:420px;width:386px;height:210px"><h3>柴著火了</h3><p>煩惱像火</p></div>
+<div class="box white c" style="left:554px;top:420px;width:386px;height:210px"><h3>用水滅火</h3><p>空像水</p></div>
+<div class="box ochre c" style="left:980px;top:420px;width:386px;height:210px"><h3>可是……</h3><p>如果水自己<br>也燒起來呢？</p></div>
+<div class="box rust c" style="left:1406px;top:420px;width:386px;height:210px"><h3>沒救了</h3><p>抓著「空」不放，<br>比原來更難救</p></div>
+<div class="box teal" style="left:128px;top:660px;width:1000px;height:230px"><h3>謎題二解開：連「空」也是空的</h3><p>空不是最後的寶物，它是一個<b>動作</b>：鬆手。</p><p>手鬆開了，就不必再抓著「鬆手」這件事。</p></div>
+<div class="box white" style="left:1168px;top:660px;width:624px;height:230px"><h3>怎麼知道自己抓住了空？</h3><p>看到別人難過，卻說：<br>「都是空的，有什麼好哭？」</p></div>
+<p class="src">引自《中論》〈觀行品〉；水與火的比喻，見青目的註解。</p>
+<aside>第二個謎題，連空也是空的，是什麼意思？龍樹說，佛說空，是要我們放下種種成見，如果又抓住空，那連佛也幫不了。古代的註解說得很好，柴著火了，可以用水滅。如果水自己也燒起來，要用什麼去滅呢？所以空不是最後的寶物，它是一個動作，鬆手。手鬆開了，就不必再抓著鬆手這件事。怎麼知道自己抓住了空？當您看到別人難過，卻說都是空的，有什麼好哭，那就是了。</aside>
+</section>
+<section data-n="28" id="turn" lang="zh-Hant">
+<p class="eye">四　空了以後，怎麼過日子</p>
+<h2>反過來了：不空，才麻煩</h2>
+<div class="box white c" style="left:128px;top:240px;width:1664px;height:130px"><p class="lg">反對的人說：「如果一切都是空的，<b>就沒有苦，也不用修行，連佛陀都沒有了！</b>」</p></div>
+<table style="position:absolute;left:128px;top:345px;width:1664px">
+<tr><th style="width:30%">佛陀教的四件事</th><th style="width:32%">如果本質固定</th><th style="width:38%">因為是空的</th></tr>
+<tr><td><b>苦</b>：人生有苦</td><td>苦永遠是苦</td><td>苦有條件，會變</td></tr>
+<tr><td><b>集</b>：苦有原因</td><td>不需要原因</td><td>原因找得到</td></tr>
+<tr><td><b>滅</b>：苦可以停</td><td>停不下來</td><td>條件散了，就停了</td></tr>
+<tr><td><b>道</b>：有方法可以走</td><td>走了也沒用</td><td>走一步，就有一步的改變</td></tr>
+</table>
+<div class="box rust c" style="left:128px;top:800px;width:1664px;height:95px"><p class="lg">龍樹：剛好相反。<b>如果不空，佛陀的教導才真的不能成立。</b></p></div>
+<p class="src">見《中論》〈觀四諦品〉，全書最關鍵的一品。表格為白話整理。</p>
+<aside>第四段，空了以後，日子怎麼過？當年就有人很生氣，說如果一切都是空的，那就沒有苦，也不用修行，連佛陀都沒有了，您這是在毀掉佛教。龍樹說，剛好相反。如果苦的本質是固定的，它就永遠是苦，停不下來，那修行才真的沒有用。正因為是空的，苦有原因，原因找得到，條件散了，苦就停了，走一步，就有一步的改變。所以空不是毀掉佛教，空是讓佛教能夠成立的理由。</aside>
+</section>
+<section data-n="29" id="border" lang="zh-Hant">
+<svg aria-label="有國界線的地圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="240" width="800" height="400" rx="16" fill="#C9DBE8"/><path d="M190 300 Q420 250 620 300 T870 330 L860 580 Q640 620 420 585 T190 560 Z" fill="#C7B98F"/><path d="M520 285 L500 370 L550 440 L515 520 L535 598" stroke="#B0412A" stroke-width="8" stroke-dasharray="20 14" fill="none"/><text x="340" y="450" text-anchor="middle" font-size="44" font-weight="700" fill="#232A32" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">甲國</text><text x="710" y="450" text-anchor="middle" font-size="44" font-weight="700" fill="#232A32" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">乙國</text></svg>
+<p class="eye">四　空了以後，怎麼過日子</p>
+<h2>兩種真實：國界線在哪裡？</h2>
+<p class="pin " style="left:128px;top:655px;width:800px;text-align:center;color:#55606C">紅色的國界線：地圖上有，地上找不到</p>
+<div class="box white" style="left:980px;top:240px;width:812px;height:195px"><h3>從太空往下看</h3><p>只有山、河、森林，沒有那條線。<br>這是<b>最後的真實</b>，古人叫「第一義諦」。</p></div>
+<div class="box white" style="left:980px;top:460px;width:812px;height:195px"><h3>站在海關前面</h3><p>沒有護照，您就是過不去。<br>這是<b>日常的真實</b>，古人叫「世俗諦」。</p></div>
+<div class="box teal" style="left:128px;top:715px;width:1000px;height:175px"><h3>「若不依俗諦，不得第一義」</h3><p>要靠日常的語言和規矩，才說得清楚最後的真實。</p></div>
+<div class="box rust" style="left:1168px;top:715px;width:624px;height:175px"><h3>兩隻眼睛都要張開</h3><p>認真排隊，也知道線是人畫的。</p></div>
+<p class="src">引自《中論》〈觀四諦品〉。地圖為虛構的示意，國界線是本簡報自擬的例子。</p>
+<aside>空了以後，還要不要守規矩？龍樹說有兩種真實。請看地圖上這條國界線，從太空往下看，只有山和河，沒有那條線，這是最後的真實。可是站在海關前面，沒有護照，您就是過不去，這是日常的真實。兩個都是真的，而且要靠日常的，才說得清楚最後的。只看第一種，會變成闖關的人。只看第二種，會以為線是天生的，為了它打仗。兩隻眼睛都要張開，認真排隊，也知道線是人畫的。</aside>
+</section>
+<section data-n="30" id="karma" lang="zh-Hant">
+<svg aria-label="一句重話的影響" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="karma-232A32" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#232A32" stroke="none"/></marker></defs><path d="M436 482 L456 482" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#karma-232A32)"/><path d="M776 482 L796 482" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#karma-232A32)"/><path d="M1116 482 L1136 482" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#karma-232A32)"/><path d="M1456 482 L1476 482" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#karma-232A32)"/></svg>
+<p class="eye">四　空了以後，怎麼過日子</p>
+<h2>因果：話說完就消失了，影響還在</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:110px"><p class="big" style="font-size:42px">「雖空亦不斷，雖有亦不常，業果報不失，是名佛所說。」</p></div>
+<div class="box white c" style="left:128px;top:385px;width:304px;height:195px"><h3>說了一句重話</h3><p class="sm">當時只有三秒鐘</p></div>
+<div class="box white c" style="left:468px;top:385px;width:304px;height:195px"><h3>話消失了</h3><p class="sm">聲音沒有留下來</p></div>
+<div class="box rust c" style="left:808px;top:385px;width:304px;height:195px"><h3>影響還在</h3><p class="sm">孩子記了三十年</p></div>
+<div class="box ochre c" style="left:1148px;top:385px;width:304px;height:195px"><h3>道歉</h3><p class="sm">新的條件加進來</p></div>
+<div class="box teal c" style="left:1488px;top:385px;width:304px;height:195px"><h3>慢慢和好</h3><p class="sm">結果跟著改變</p></div>
+<div class="box white" style="left:128px;top:615px;width:812px;height:275px"><h3>空，會不會讓因果失效？</h3><p>不會。因果能夠運作，就是因為東西<b>互相影響</b>。</p><p>本質固定的東西，才不受影響。</p></div>
+<div class="box rust" style="left:980px;top:615px;width:812px;height:275px"><h3>所以，空讓責任更重</h3><p>沒有「反正他天生這樣」可以推。</p><p>今天說的每一句話，<b>都是別人明天的條件</b>。</p></div>
+<p class="src">引自《中論》〈觀業品〉。龍樹在同一品討論了幾種說明業果的理論；親子為本簡報自擬的例子。</p>
+<aside>既然是空的，做壞事是不是就沒關係？完全不是。想想看，對孩子說了一句重話，三秒鐘，聲音就消失了，可是影響還在，孩子可能記三十年。後來道歉了，新的條件加進來，結果就慢慢改變。沒有一個固定的東西留在那裡，可是影響沒有斷。這就是龍樹說的，雖空亦不斷。因果能夠運作，正是因為東西互相影響。所以空不會讓責任變輕，反而更重。今天說的每一句話，都是別人明天的條件。</aside>
+</section>
+<section data-n="31" id="nirvana" lang="zh-Hant">
+<svg aria-label="同一個房間關燈與開燈" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="250" width="380" height="330" rx="12" fill="#1B2631"/><rect x="188" y="470" width="170" height="16" fill="#8A6B4F"/><rect x="203" y="486" width="12" height="70" fill="#8A6B4F"/><rect x="331" y="486" width="12" height="70" fill="#8A6B4F"/><path d="M318 250 L318 300" stroke="#A3AEB9" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M278 340 L358 340 L338 300 L298 300 Z" fill="#55606C"/><rect x="408" y="440" width="60" height="116" rx="8" fill="#7A90A6"/><rect x="560" y="250" width="380" height="330" rx="12" fill="#FBF0D2"/><rect x="620" y="470" width="170" height="16" fill="#8A6B4F"/><rect x="635" y="486" width="12" height="70" fill="#8A6B4F"/><rect x="763" y="486" width="12" height="70" fill="#8A6B4F"/><path d="M750 250 L750 300" stroke="#A3AEB9" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M710 340 L790 340 L770 300 L730 300 Z" fill="#E3B04B"/><rect x="840" y="440" width="60" height="116" rx="8" fill="#7A90A6"/></svg>
+<p class="eye">四　空了以後，怎麼過日子</p>
+<h2>涅槃在哪裡？同一個房間，燈亮了</h2>
+<p class="pin " style="left:128px;top:590px;width:380px;text-align:center">關燈：撞來撞去</p>
+<p class="pin " style="left:560px;top:590px;width:380px;text-align:center">開燈：走得過去</p>
+<div class="box deepb" style="left:980px;top:240px;width:812px;height:140px"><p class="big" style="font-size:38px">「涅槃與世間，無有少分別；<br>世間與涅槃，亦無少分別。」</p></div>
+<div class="box teal" style="left:980px;top:405px;width:812px;height:235px"><h3>同一個房間</h3><p>家具沒有搬走，也沒有換一間房子。<br>不一樣的，是<b>看不看得清楚</b>。</p></div>
+<div class="box white" style="left:128px;top:670px;width:812px;height:220px"><h3>涅槃不是另一個地方</h3><p>它不在天上，也不在死後。<br>把世界看成固定的，就是苦；<br>看清楚了，手一鬆，就是涅槃。</p></div>
+<div class="box rust" style="left:980px;top:670px;width:812px;height:220px"><h3>那還要修行嗎？</h3><p>要。房間一樣，燈還是要去開。<br><b>「沒有差別」，是開燈的人說的。</b></p></div>
+<p class="src">引自《中論》〈觀涅槃品〉。開燈為本簡報的比喻；意思是兩者都沒有自性，不是說煩惱等於解脫。</p>
+<aside>龍樹說過一句很大膽的話，涅槃和世間，沒有一點點差別。涅槃是佛教的最高目標，怎麼會和現在這個世界一樣？想像一個房間，關著燈，您在裡面撞來撞去。燈亮了，家具沒有搬走，也沒有換房間，可是走得過去了。涅槃不在天上，也不在死後，就在這裡，差別是看不看得清楚。那還要修行嗎？要，燈還是要有人去開。沒有差別這句話，是開燈的人說的，不是在黑暗裡安慰自己用的。</aside>
+</section>
+<section data-n="32" id="misuse" lang="zh-Hant">
+<p class="eye">四　空了以後，怎麼過日子</p>
+<h2>抓蛇的方法：空，用錯了會咬人</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1664px;height:130px"><p class="big" style="font-size:42px">「不能正觀空，鈍根則自害；如不善咒術，不善捉毒蛇。」</p></div>
+<table style="position:absolute;left:128px;top:395px;width:1664px">
+<tr><th style="width:20%">把空用錯了</th><th style="width:46%">聽起來像</th><th style="width:34%">其實應該</th></tr>
+<tr><td><b>推責任</b></td><td>「反正都是空的，欠你的錢也是空的。」</td><td>因果不空過，該還就還</td></tr>
+<tr><td><b>關掉感情</b></td><td>「我已經看空了，沒什麼好難過。」</td><td>難過就難過，不必假裝</td></tr>
+<tr><td><b>教訓別人</b></td><td>「你就是太執著，看開一點。」</td><td>先聽他說完，再遞一杯水</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:740px;width:1664px;height:150px"><p>抓蛇要抓對地方，抓錯了會被咬。<b>空是用來看自己的，不是用來說別人的。</b></p><p>簡單的檢查：用了以後，心變<b>軟</b>了，還是變<b>冷</b>了？變冷，就是抓錯了。</p></div>
+<p class="src">引自《中論》〈觀四諦品〉，「咒」原文作「呪」。三種用錯與檢查方法為本簡報整理。</p>
+<aside>龍樹自己也警告過，空用錯了，會傷到自己，像不會抓蛇的人去抓毒蛇。常見的用錯有三種。第一種，推責任，反正都是空的，欠你的錢也是空的。第二種，關掉感情，我已經看空了，沒什麼好難過。第三種最常見，教訓別人，你就是太執著，看開一點。請記得，空是用來看自己的，不是用來說別人的。有一個簡單的檢查方法，用了以後，心是變軟了，還是變冷了？變冷，就是抓錯了。</aside>
+</section>
+<section data-n="33" id="foot" lang="zh-Hant">
+<svg aria-label="手幫腳拔刺" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M250 640 L250 420 Q250 380 300 380 L340 380 Q380 380 380 420 L380 560 L560 590 Q610 600 600 640 Z" fill="#D9A877"/><path d="M470 500 L500 585" stroke="#5A4632" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M480 530 L455 520" stroke="#5A4632" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M860 330 L640 440 Q600 465 540 480 L500 492 L510 520 L560 512 L600 520 L570 545 L590 560 L680 510 L880 430 Z" fill="#C08A58"/></svg>
+<p class="eye">四　空了以後，怎麼過日子</p>
+<h2>手為什麼要幫腳拔刺？</h2>
+<p class="pin b lg" style="left:150px;top:240px;width:760px;text-align:center;color:#33475B">腳上有一根刺</p>
+<div class="box white" style="left:980px;top:240px;width:812px;height:240px"><h3>手會問這種問題嗎？</h3><p>「痛的是腳，又不是我，<br>我為什麼要幫忙？」</p><p>不會。它<b>馬上</b>就伸過去了。</p></div>
+<div class="box ochre" style="left:980px;top:505px;width:812px;height:175px"><h3>印度的寂天菩薩這樣問</h3><p>手和腳不一樣，還是會幫。<br>那麼，您和我呢？</p></div>
+<div class="box rust" style="left:128px;top:710px;width:1664px;height:180px"><h3>空和慈悲，是同一件事的兩面</h3><p>「我」和「別人」之間那道牆，不是天生的，是比出來的。<b>牆薄了，手就伸得過去。</b></p></div>
+<p class="src">見寂天《入菩薩行論》第八品，此處為白話大意；寂天約八世紀印度人。</p>
+<aside>很多人擔心，懂了空，會不會變得冷冰冰？八世紀的寂天菩薩用身體來回答。腳上有一根刺，手會不會說，痛的是腳，又不是我，我為什麼要幫忙？不會，它馬上就伸過去了。手和腳明明不一樣，可是我們把它們看成一個整體。那麼，您和我呢？我和別人之間那道牆，不是天生的，是比出來的。牆薄了，手就伸得過去。所以真正懂空的人，不是比較冷，是比較容易伸手。</aside>
+</section>
+<section data-n="34" id="debate" lang="zh-Hant">
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>師兄弟吵架：要怎麼說服別人？</h2>
+<div class="box white c" style="left:128px;top:240px;width:1664px;height:110px"><p class="lg">有一個人很固執，說：「東西的本質永遠不變。」您要怎麼跟他說？</p></div>
+<div class="box ochre" style="left:128px;top:380px;width:812px;height:300px"><h3>清辨（六世紀）：把道理列給他看</h3><p>一、靠條件出現的，都沒有固定本質。<br>二、這張桌子，靠條件出現。<br>三、所以，它沒有固定本質。</p><p style="margin-top:10px">後人稱為<b>自續派</b>：自己提出論證。</p></div>
+<div class="box rust" style="left:980px;top:380px;width:812px;height:300px"><h3>佛護、月稱：順著他的話問下去</h3><p>「永遠不變？那這張桌子，<br>三十年前是什麼樣子？」</p><p style="margin-top:10px">後人稱為<b>應成派</b>：讓他自己<br>看見走不通。</p></div>
+<div class="box teal" style="left:128px;top:710px;width:1000px;height:180px"><h3>他們同意的事，比吵架的多</h3><p>都說一切是空的。爭的是：<b>用什麼方法，才幫得了別人？</b></p></div>
+<div class="box mist" style="left:1168px;top:710px;width:624px;height:180px"><p>兩派的名稱，是<b>後來西藏學者</b><br>取的；印度當時，沒有人這樣<br>自我介紹。</p></div>
+<p class="src">佛護約五、六世紀，月稱約七世紀。兩派差別是否只在方法，藏傳各宗與現代學者看法不同。</p>
+<aside>最後一段，看後來的人。龍樹過世幾百年後，學生的學生們吵了起來。不是吵空不空，是吵要怎麼說服別人。清辨說，要把道理一條一條列出來，證明給他看。佛護和月稱說，不用，順著他的話問下去，他自己會發現走不通。這很像我們家裡，有人喜歡講道理，有人喜歡反問。後來的西藏學者，把他們叫做自續派和應成派。其實他們同意的事，比吵架的事多。</aside>
+</section>
+<section data-n="35" id="china" lang="zh-Hant">
+<svg aria-label="中觀傳入中國的三位人物" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="china-232A32" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#232A32" stroke="none"/></marker></defs><path d="M660 387 L684 387" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#china-232A32)"/><path d="M1228 387 L1252 387" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#china-232A32)"/></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>到了中國：從長安到三論宗</h2>
+<div class="box white c" style="left:128px;top:250px;width:528px;height:275px"><h3>鳩摩羅什</h3><p class="sm b">344–413</p><p>從龜茲來到長安，<br>翻譯《中論》《百論》<br>《十二門論》</p></div>
+<div class="box ochre c" style="left:696px;top:250px;width:528px;height:275px"><h3>僧肇</h3><p class="sm b">384–414</p><p>羅什的學生。<br>用漂亮的中文，<br>寫出「不真空」</p></div>
+<div class="box rust c" style="left:1264px;top:250px;width:528px;height:275px"><h3>吉藏</h3><p class="sm b">549–623</p><p>祖先來自安息，<br>把三部論講成<br>一個宗派：三論宗</p></div>
+<div class="box white" style="left:128px;top:560px;width:812px;height:325px"><h3>「不真空」怎麼讀？</h3><p>不是「不是真的空」。</p><p>是「<b>不真，所以空</b>」：</p><p>東西像彩虹，看得見，<br>可是沒有固定的本質，所以叫做空。</p></div>
+<div class="box teal" style="left:980px;top:560px;width:812px;height:325px"><h3>吉藏的方法：放下，再放下</h3><p>一、放下「有」。</p><p>二、放下「空」。</p><p>三、放下「有和空的分別」。</p><p>四、連<b>「我都放下了」</b>也放下。</p></div>
+<p class="src">吉藏的方法為「四重二諦」的簡化說明。三論宗在唐代以後衰落，影響留在天台、華嚴與禪宗。</p>
+<aside>中觀傳到中國，靠三個人。第一位是鳩摩羅什，在長安翻譯了中論這三部書。第二位是他的學生僧肇，年紀輕輕就過世了，卻寫出一篇有名的文章，叫不真空論。這三個字很容易讀錯，不是不是真的空，是不真，所以空。第三位是吉藏，祖先從今天的伊朗一帶來，他把三部論講成一個宗派，叫三論宗。他的方法是放下，再放下，最後連我都放下了這個念頭，也放下。</aside>
+</section>
+<section data-n="36" id="tibet" lang="zh-Hant">
+<svg aria-label="中觀傳入西藏的發展" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="tibet-232A32" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#232A32" stroke="none"/></marker></defs><path d="M518 387 L542 387" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#tibet-232A32)"/><path d="M944 387 L968 387" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#tibet-232A32)"/><path d="M1370 387 L1394 387" fill="none" stroke="#232A32" stroke-width="5" marker-end="url(#tibet-232A32)"/></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>到了西藏：一直辯論到今天</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:275px"><h3>寂護</h3><p class="sm b">約 725–788</p><p>受邀從印度入藏，<br>參與建立桑耶寺</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:275px"><h3>蓮華戒</h3><p class="sm b">八世紀</p><p>寂護的學生。寫下<br>《修習次第》，<br>說明怎麼修</p></div>
+<div class="box ochre c" style="left:980px;top:250px;width:386px;height:275px"><h3>宗喀巴</h3><p class="sm b">1357–1419</p><p>主張月稱的看法<br>最徹底，創立<br>格魯派</p></div>
+<div class="box rust c" style="left:1406px;top:250px;width:386px;height:275px"><h3>今天</h3><p>寺院裡還在<br>拍手辯論</p></div>
+<div class="box white" style="left:128px;top:560px;width:1000px;height:325px"><h3>拍手辯論，在辯什麼？</h3><p>一個人坐著回答，一個人站著問。</p><p>問的人把手一拍：「照您這樣說，那麼……」</p><p>這就是龍樹的方法：<b>順著對方的話，走到底。</b></p><p style="margin-top:10px">中觀在印度消失以後，在西藏一直活到今天。</p></div>
+<div class="box teal" style="left:1168px;top:560px;width:624px;height:325px"><h3>寂護的主意</h3><p>他把中觀和唯識合在一起：</p><p>先看懂<b>世界離不開心</b>，</p><p>再看懂<b>心也是空的</b>。</p></div>
+<p class="src">桑耶寺約 779 年建成。藏傳各派對中觀的解釋並不相同，格魯派只是其中之一。</p>
+<aside>中觀在印度，後來隨著佛教一起消失了，可是在西藏，一直活到今天。八世紀，印度的寂護受邀進入西藏，參與建立第一座完整的寺院。他的學生蓮華戒寫書說明怎麼修行。到了十四世紀，宗喀巴認為月稱的看法最徹底，創立了格魯派，達賴喇嘛就屬於這一派。今天到西藏的寺院，還看得到僧人拍手辯論，問的人把手一拍，照您這樣說，那麼。這就是龍樹的方法，順著對方的話，走到底。</aside>
+</section>
+<section data-n="37" id="cousins" lang="zh-Hant">
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>三個親戚：中觀、唯識、如來藏</h2>
+<table>
+<tr><th style="width:17%"></th><th style="width:27%">中觀</th><th style="width:28%">唯識</th><th style="width:28%">如來藏</th></tr>
+<tr><td>它說</td><td>一切都沒有固定的本質</td><td>看到的世界，離不開心</td><td>每個人都有成佛的可能</td></tr>
+<tr><td>擔心什麼</td><td>人抓得太緊</td><td>人以為看到的就是事實</td><td>人對自己沒有信心</td></tr>
+<tr><td>像哪一種幫助</td><td>幫您把手鬆開</td><td>幫您擦亮眼鏡</td><td>告訴您口袋裡有錢</td></tr>
+<tr><td>別人的質疑</td><td>會不會什麼都沒了？</td><td>心是不是又變成固定的？</td><td>是不是又放回一個「我」？</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:640px;width:812px;height:240px"><h3>中觀提醒另外兩位</h3><p>心也是空的，佛性也是空的。<br><b>別把它們又做成新的積木。</b></p></div>
+<div class="box rust" style="left:980px;top:640px;width:812px;height:240px"><h3>另外兩位提醒中觀</h3><p>只說「沒有」，有人會害怕。<br>也要告訴他，<b>接下來可以怎麼走</b>。</p></div>
+<p class="src">三系的分法近代因印順法師而通行；各系內部說法很多，表中為簡化。</p>
+<aside>大乘佛教有三大思想，像三個親戚。中觀擔心人抓得太緊，幫您把手鬆開。唯識擔心人以為看到的就是事實，幫您擦亮眼鏡。如來藏擔心人對自己沒有信心，告訴您口袋裡有錢。他們常常吵架，中觀會提醒另外兩位，心也是空的，佛性也是空的，不要又做成新的積木。另外兩位也會提醒中觀，只說沒有，有人會害怕。其實三個都需要，看您今天是哪一種狀況。</aside>
+</section>
+<section data-n="38" id="today" lang="zh-Hant">
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>明天早上，就可以用</h2>
+<table>
+<tr><th style="width:20%">生活裡的事</th><th style="width:34%">心裡抓住的</th><th style="width:46%">用空看一看</th></tr>
+<tr><td>孩子考不好</td><td>「他就是不會念書。」</td><td>靠什麼條件？哪一個可以改？</td></tr>
+<tr><td>跟人吵架</td><td>「都是他的錯。」</td><td>四扇門：原因不會只有一個</td></tr>
+<tr><td>跟別人比</td><td>「我很失敗。」</td><td>無名指旁邊，站的是哪一根手指？</td></tr>
+<tr><td>怕失去</td><td>「不能變，不能老。」</td><td>能夠出現，就是因為會變</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:640px;width:1664px;height:120px"><p class="lg">一個練習：把<b>「就是」</b>，換成<b>「現在看起來」</b></p></div>
+<div class="box mist c" style="left:128px;top:785px;width:812px;height:105px"><p>「他<b>就是</b>很自私。」</p></div>
+<div class="box rust c" style="left:980px;top:785px;width:812px;height:105px"><p>「他<b>現在看起來</b>很自私。」</p></div>
+<p class="src">練習為本簡報的建議，不是中觀的傳統修法；傳統的修習會配合戒律、禪定與老師的指導。</p>
+<aside>這麼深的道理，明天早上可以怎麼用？孩子考不好，不要說他就是不會念書，看看靠什麼條件，哪一個可以改。跟人吵架，想想那四扇門，原因不會只有一個。覺得自己很失敗，看看無名指旁邊站的是誰。最後送大家一個最簡單的練習，把就是這兩個字，換成現在看起來。他就是很自私，換成他現在看起來很自私。您會發現，那一格空位出現了，事情又可以動了。</aside>
+</section>
+<section data-n="39" id="myths" lang="zh-Hant">
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>六個常見的誤會</h2>
+<table>
+<tr><th style="width:38%">常聽到的說法</th><th style="width:62%">比較準確的說法</th></tr>
+<tr><td>空就是什麼都沒有</td><td>是沒有固定不變的本質；東西還在，也還有用</td></tr>
+<tr><td>空是宇宙的源頭</td><td>空不是東西；連「空」也是空的</td></tr>
+<tr><td>懂了空，就不會難過</td><td>還是會難過，只是比較不會被困住</td></tr>
+<tr><td>一切皆空，所以不必負責</td><td>因為互相影響，所以更要小心</td></tr>
+<tr><td>龍樹只會說「不」</td><td>他說「不」，是為了讓一切能夠成立</td></tr>
+<tr><td>中道就是折衷，各讓一步</td><td>是看出兩邊的問題，不是站在正中間</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:790px;width:1664px;height:105px"><p>想往下讀：<b>《心經》→《金剛經》→《中論》〈觀四諦品〉</b>。網站的「佛經原典」都找得到。</p></div>
+<p class="src">閱讀順序為入門建議。《中論》文字精簡，建議搭配註解，或由老師帶領。</p>
+<aside>最後整理六個常見的誤會。空不是什麼都沒有，是沒有固定的本質。空也不是宇宙的源頭，它不是一個東西。懂了空，還是會難過，只是比較不會被困住。空不是不必負責，因為互相影響，反而更要小心。龍樹說那麼多不，是為了讓一切能夠成立。中道也不是各讓一步的折衷。想往下讀，建議先讀心經，再讀金剛經，最後讀中論的觀四諦品，那一品是全書最重要的。網站上都有原文。</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="缺一格的滑塊拼圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1254" y="284" width="442" height="442" rx="18" fill="#10171F"/><rect x="1270" y="300" width="130" height="130" rx="12" fill="#7A90A6"/><text x="1335.0" y="383.2" text-anchor="middle" font-size="55" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><rect x="1410" y="300" width="130" height="130" rx="12" fill="#55606C"/><text x="1475.0" y="383.2" text-anchor="middle" font-size="55" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><rect x="1550" y="300" width="130" height="130" rx="12" fill="#B0412A"/><text x="1615.0" y="383.2" text-anchor="middle" font-size="55" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><rect x="1270" y="440" width="130" height="130" rx="12" fill="#33475B"/><text x="1335.0" y="523.2" text-anchor="middle" font-size="55" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><rect x="1410" y="440" width="130" height="130" rx="12" fill="none" stroke="#E3B04B" stroke-width="5" stroke-dasharray="14 10"/><rect x="1550" y="440" width="130" height="130" rx="12" fill="#7A90A6"/><text x="1615.0" y="523.2" text-anchor="middle" font-size="55" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><rect x="1270" y="580" width="130" height="130" rx="12" fill="#55606C"/><text x="1335.0" y="663.2" text-anchor="middle" font-size="55" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">6</text><rect x="1410" y="580" width="130" height="130" rx="12" fill="#B0412A"/><text x="1475.0" y="663.2" text-anchor="middle" font-size="55" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7</text><rect x="1550" y="580" width="130" height="130" rx="12" fill="#33475B"/><text x="1615.0" y="663.2" text-anchor="middle" font-size="55" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">8</text></svg>
+<p class="eye">五　後來的人，和今天的我們</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　空，是沒有固定的本質</h3><p>東西都在，只是像彩虹一樣，靠條件出現。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　因為空，才會動</h3><p>會痛，也會好；會吵架，也會和好。</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　連「空」也不用抓著</h3><p>它是一個動作：鬆手。鬆了，就去做事。</p></div>
+<p class="pin " style="left:128px;top:790px;width:1000px;color:#B9C4CF">人生卡住的時候，也許不是少了什麼，</p>
+<p class="pin lg" style="left:128px;top:842px;width:1000px;color:#E3B04B"><b>是少了一格空位。</b></p>
+<aside>最後帶走三件事。第一，空，是沒有固定的本質，東西都在，像彩虹一樣，靠條件出現。第二，因為空，才會動，會痛，也會好，會吵架，也會和好。第三，連空也不用抓著，手鬆開了，就去做事。回到這個拼圖，人生卡住的時候，我們總是覺得少了什麼，拼命想再塞一塊進去。也許不是少了什麼，是少了一格空位。今天晚上，試試看，留一格空給自己，也留一格，給您身邊的人。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
