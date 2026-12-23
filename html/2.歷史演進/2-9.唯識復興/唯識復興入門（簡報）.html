@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>唯識復興：一封遲到一千年的信</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#2A2430;--paper:#FDFBF8;--mist:#F0E8F1;--deep:#241A2E;--teal:#5A3565;--ochre:#E6B565;--rust:#B83A28;--soft:#645B6C}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FDFBF8;color:#2A2430}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#645B6C}
+section.dark{background:#241A2E;color:#FBF6FB}
+section.dark::after{color:#DACFE0}
+section.gold{background:#E6B565;color:#2A2430}
+section.gold::after{color:#2A2430}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#B83A28}
+.dark .eye{color:#E6B565}
+.gold .eye{color:#2A2430}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#645B6C}
+.dark .src{color:#DACFE0}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FFFFFF;color:#2A2430;border:2px solid #E2D9E4}
+.mist{background:#F0E8F1;color:#2A2430}
+.teal{background:#5A3565;color:#FBF6FB}
+.deepb{background:#241A2E;color:#FBF6FB}
+.ochre{background:#E6B565;color:#2A2430}
+.rust{background:#B83A28;color:#FFF7F3}
+.ghost{border:2px dashed #B9B0BE;color:#2A2430}
+.ghostd{border:2px solid #B79AC4;color:#FBF6FB}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#B83A28}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#5A3565}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#17101E;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #E2D9E4}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #B9B0BE;border-radius:6px;background:#241A2E;color:#FBF6FB;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#17101E;color:#FBF6FB;font-size:20px;line-height:1.7;border-top:2px solid #E6B565;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #E6B565}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="一封從唐朝長安寄往南京、蓋著奈良和倫敦郵戳的信" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1010" y="250" width="790" height="520" rx="10" fill="#F2DDB6" stroke="#D3B27A" stroke-width="3"/><rect x="1610" y="290" width="150" height="180" fill="#FFFDF8"/><circle cx="1618" cy="290" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1618" cy="470" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1635" cy="290" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1635" cy="470" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1652" cy="290" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1652" cy="470" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1668" cy="290" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1668" cy="470" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1685" cy="290" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1685" cy="470" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1702" cy="290" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1702" cy="470" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1718" cy="290" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1718" cy="470" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1735" cy="290" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1735" cy="470" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1752" cy="290" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1752" cy="470" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="298" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="298" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="315" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="315" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="331" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="331" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="347" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="347" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="364" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="364" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="380" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="380" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="396" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="396" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="413" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="413" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="429" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="429" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="445" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="445" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1610" cy="462" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1760" cy="462" r="5" fill="#F2DDB6" opacity="1"/><rect x="1624" y="304" width="122" height="152" fill="#5A3565"/><text x="1685.0" y="401.6" text-anchor="middle" font-size="60" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">唯</text><g transform="translate(1520 400) rotate(-14)" opacity=".85"><circle r="92" fill="none" stroke="#B83A28" stroke-width="5"/><circle r="80" fill="none" stroke="#B83A28" stroke-width="2.5"/><text x="0" y="-6" text-anchor="middle" font-size="33" font-weight="700" fill="#B83A28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">奈良</text><text x="0" y="39" text-anchor="middle" font-size="28" font-weight="500" fill="#B83A28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">收存中</text></g><g transform="translate(1580 670) rotate(10)" opacity=".85"><circle r="66" fill="none" stroke="#5A3565" stroke-width="5"/><circle r="54" fill="none" stroke="#5A3565" stroke-width="2.5"/><text x="0" y="-6" text-anchor="middle" font-size="24" font-weight="700" fill="#5A3565" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">倫敦</text><text x="0" y="28" text-anchor="middle" font-size="20" font-weight="500" fill="#5A3565" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">轉寄</text></g><text x="1070" y="340" text-anchor="start" font-size="32" font-weight="500" fill="#645B6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">寄件人　唐朝　長安</text><text x="1070" y="560" text-anchor="start" font-size="32" font-weight="500" fill="#645B6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">收件人</text><text x="1070" y="625" text-anchor="start" font-size="52" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">中國　南京</text><path d="M1070 650 H1400" stroke="#C79F5F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="pin" style="left:128px;top:270px;width:760px;font-size:34px;font-weight:700;color:#E6B565">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:330px;width:860px;font-size:128px">唯識復興</h1>
+<p class="pin big" style="left:128px;top:510px;width:860px;font-size:52px;color:#F0E8F1">一封遲到一千年的信</p>
+<p class="pin" style="left:128px;top:610px;width:760px;font-size:34px;color:#DACFE0">從長安寄出，繞過奈良和倫敦，回到南京</p>
+<aside>歡迎大家。今天的主題叫唯識復興，聽起來有點硬，不過您可以把它當成一個尋寶故事。唐朝的時候，有一群人寫了一批書，研究我們的心怎麼運作。後來這些書在中國不見了。一千多年以後，它們從日本繞了一大圈，經過倫敦，才回到南京。就像一封寄丟的信。今天我們就來看，這封信怎麼寄丟，怎麼找回來，拆開以後，又發生了什麼事。</aside>
+</section>
+<section data-n="2" id="riddle" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>先帶著兩個問題出發</h2>
+<div class="box white t" style="left:128px;top:240px;width:812px;height:480px"><h3>謎題一</h3><p>有一本書，<br>是中國人在長安寫的。<br><br>一千多年以後，<br>一個中國人跑到倫敦，<br>才問到它的下落。<br><br><b>為什麼是倫敦？</b></p></div>
+<div class="box teal t" style="left:980px;top:240px;width:812px;height:480px"><h3>謎題二</h3><p>一個革命家被關進牢裡，<br>一關三年。<br><br>同伴死在牢中，他也吃不飽。<br>他每天讀一套書，<br>有一百卷那麼長。<br><br><b>為什麼讀這一套？</b></p></div>
+<div class="box ochre c" style="left:128px;top:765px;width:1664px;height:110px"><p class="lg">第一題，第 13 頁回答；第二題，第 17 頁回答。</p></div>
+<p class="src">兩件事都有史料記載，細節在回答的那一頁說明。</p>
+<aside>先請您帶著兩個問題。第一個，有一本書，是中國人在長安寫的，可是一千多年以後，一個中國人跑到倫敦，才問到它的下落。為什麼不是在中國，也不是在日本，而是在倫敦？第二個，清朝末年，有一個革命家被關進上海的牢裡，一關三年。同伴死在牢中，他自己也吃不飽，可是他每天讀一套書，有一百卷那麼長。為什麼要讀這一套？聽到中間，我們就會回答。</aside>
+</section>
+<section data-n="3" id="need" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>「唯識復興」四個字，是什麼意思？</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:310px"><h3>唯識</h3><p>唯，是「只有」。識，是「心在認識」。</p><p>合起來，是在提醒我們：<br>您看見的世界，<b>已經被心加工過了</b>。</p></div>
+<div class="box teal" style="left:980px;top:240px;width:812px;height:310px"><h3>復興</h3><p>曾經很熱鬧，後來冷掉了，<br>現在又熱起來。</p><p>冷了<b>一千年左右</b>，<br>熱起來，是最近一百五十年的事。</p></div>
+<div class="box ochre c" style="left:128px;top:585px;width:1664px;height:215px"><p class="lg"><b>一門研究「心」的老學問，在清朝末年，被重新找回來</b></p><p>找回來的人，很多不是出家人，而是官員、報人、革命家和教授</p></div>
+<p class="src">「一千年」是約數；宋、元、明都還有人研究，只是人很少。</p>
+<aside>先把題目拆開。唯，是只有。識，是心在認識。合起來，是在提醒我們，您看見的世界，已經被心加工過了。同一場雨，有人覺得浪漫，有人覺得麻煩，雨一樣，心不一樣。復興呢，就是曾經很熱鬧，後來冷掉了，現在又熱起來。這門學問在唐朝很紅，之後冷了一千年左右，到清朝末年才重新熱起來。有趣的是，把它找回來的人，很多不是出家人。</aside>
+</section>
+<section data-n="4" id="route" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>今天的五段路</h2>
+<div class="box white" style="left:128px;top:240px;width:1064px;height:112px"><p><b class="lg">一　寄出去，寄丟了</b>　唐朝寫的書，為什麼不見了</p></div>
+<div class="box ochre" style="left:278px;top:372px;width:1064px;height:112px"><p><b class="lg">二　信找到了</b>　從倫敦的一次見面開始</p></div>
+<div class="box teal" style="left:428px;top:504px;width:1064px;height:112px"><p><b class="lg">三　拆信的人</b>　囚犯、失去女兒的父親、革命家</p></div>
+<div class="box rust" style="left:578px;top:636px;width:1064px;height:112px"><p><b class="lg">四　讀信的人吵起來了</b>　老師和學生，也吵</p></div>
+<div class="box teal" style="left:728px;top:768px;width:1064px;height:112px"><p><b class="lg">五　信還在寄</b>　戰爭、一塊頭骨，和今天的我們</p></div>
+<p class="src">五段是為了方便理解，不是嚴格的歷史分期。</p>
+<aside>今天走五段路。第一段，看這封信怎麼寄出去，又怎麼寄丟。第二段，看它怎麼被找到，會解開第一個謎題。第三段最長，認識幾位拆信的人，有囚犯，有失去女兒的父親，也有想改革佛教的和尚，會解開第二個謎題。第四段，讀信的人吵起來了，連老師和學生都吵。最後一段，看戰爭來的時候，這封信怎麼活下來，還有，它跟今天的我們有什麼關係。</aside>
+</section>
+<section data-n="5" id="quick" lang="zh-Hant">
+<svg aria-label="一朵想法的雲，裡面有三個不同的故事" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M420 300 C300 300 270 390 330 440 C260 500 330 590 440 560 C490 620 620 610 650 550 C760 560 800 460 730 410 C760 320 640 270 580 310 C540 260 450 260 420 300 Z" fill="#B79AC4" opacity=".55"/><text x="530" y="400" text-anchor="middle" font-size="40" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「他討厭我」</text><text x="530" y="455" text-anchor="middle" font-size="40" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「他在開會」</text><text x="530" y="510" text-anchor="middle" font-size="40" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">「他手機沒電」</text></svg>
+<p class="eye">一　寄出去，寄丟了</p>
+<h2>一分鐘，先懂唯識</h2>
+<p class="pin " style="left:128px;top:625px;width:812px;text-align:center;color:#645B6C">同一則訊息，心可以寫出三個故事</p>
+<div class="box white" style="left:980px;top:240px;width:812px;height:400px"><h3>已讀不回</h3><p>您傳了一則訊息。<br>螢幕上只有兩個字：<b>已讀</b>。</p><p>可是您心裡，已經演完一齣戲。</p><p>訊息是一樣的。<br><b>故事，是心加上去的。</b></p></div>
+<div class="box teal c" style="left:128px;top:690px;width:1664px;height:190px"><p class="lg"><b>唯識學問的是：心加上去的，到底有多少？</b></p><p>它不是說「外面什麼都沒有」，而是說「您看見的，從來不是原樣」</p></div>
+<p class="src">本頁為生活化的說明。完整教理請見網站〈唯識學入門（簡報）〉。</p>
+<aside>在講故事以前，先用一分鐘弄懂唯識。您傳訊息給朋友，他已讀不回。螢幕上只有兩個字，可是您心裡已經演完一齣戲。他討厭我。他在開會。他手機沒電。訊息是一樣的，故事是心加上去的。唯識學就是在問，我們看見的世界，有多少是心加上去的？它不是說外面什麼都沒有，而是說，您看見的，從來不是原樣。記住這一句，今天的故事就聽得懂了。</aside>
+</section>
+<section data-n="6" id="eight" lang="zh-Hant">
+<p class="eye">一　寄出去，寄丟了</p>
+<h2>把心拆成八個部門</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:18%">第幾個</th><th style="width:30%">名字</th><th style="width:52%">像什麼</th></tr>
+<tr><td><b>一到五</b></td><td>眼、耳、鼻、舌、身</td><td>五個<b>窗口</b>：看、聽、聞、嚐、碰</td></tr>
+<tr><td><b>第六</b></td><td>意識</td><td>坐在櫃台的<b>店員</b>：會想、會判斷</td></tr>
+<tr><td><b>第七</b></td><td>末那識</td><td>一直說「<b>這是我的</b>」的老闆</td></tr>
+<tr><td><b>第八</b></td><td>阿賴耶識</td><td>後面的<b>倉庫</b>：做過的事，都留下種子</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:650px;width:812px;height:240px"><p class="lg" style="line-height:1.6">「阿陀那識甚深細，<br>一切種子如瀑流。」</p><p>倉庫不是死的，像瀑布，一直在流。</p></div>
+<div class="box ochre" style="left:980px;top:650px;width:812px;height:240px"><h3>為什麼一百年前的人著迷？</h3><p>他們第一次讀到西方心理學，<br>回頭一看：<b>我們家裡早就有一本。</b></p></div>
+<p class="src">引自《解深密經》（玄奘譯），標點為本簡報所加；「阿陀那識」是第八識的另一個名字。店的比喻為本簡報所作。</p>
+<aside>唯識學最有名的，是把心拆成八個部門，叫八識。像一家店，前面五個是窗口，看、聽、聞、嚐、碰。第六個是店員，會想，會判斷。第七個是老闆，一天到晚說，這是我的。第八個是後面的倉庫，做過的事，都在那裡留下種子。佛經說，這個倉庫像瀑布一樣，一直在流。一百年前，中國人第一次讀到西方心理學，回頭一看，發現我們家裡，早就有一本。</aside>
+</section>
+<section data-n="7" id="journey" lang="zh-Hant">
+<svg aria-label="玄奘取經的四個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="journey-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#journey-2A2430)"/><path d="M944 367 L968 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#journey-2A2430)"/><path d="M1370 367 L1394 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#journey-2A2430)"/></svg>
+<p class="eye">一　寄出去，寄丟了</p>
+<h2>為了一本書，走到印度</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:235px"><h3>出發</h3><p class="sm b">627 年前後</p><p>一個人，<br>偷偷出了關</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:235px"><h3>那爛陀</h3><p class="sm b">印度的大學</p><p>跟一位很老的老師，<br>學《瑜伽師地論》</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:235px"><h3>回家</h3><p class="sm b">645 年</p><p>用馬馱回<br>657 部經書</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:235px"><h3>翻譯</h3><p class="sm b">十九年</p><p>翻到身體<br>撐不住為止</p></div>
+<div class="box white" style="left:128px;top:530px;width:1000px;height:360px"><h3>他為什麼要去？</h3><p>玄奘年輕的時候，到處聽課。</p><p>他發現，老師們對「心」的說法，<b>互相打架</b>。<br>問誰才對？沒有人說得清楚。</p><p>那就去印度，找原來那一本書。</p></div>
+<div class="box teal" style="left:1168px;top:530px;width:624px;height:360px"><h3>那一套書</h3><p>《瑜伽師地論》，<b>一百卷</b>。</p><p>從怎麼靜下來，<br>一直講到怎麼成佛。</p><p>請記住它，<br>牢裡那個人讀的就是它。</p></div>
+<p class="src">出發年代有 627、629 年等說法。</p>
+<aside>這封信的寄件人，是玄奘，就是西遊記裡唐三藏的原型。他年輕的時候到處聽課，發現老師們對心的說法互相打架，沒有人說得清楚。那怎麼辦？他決定去印度，找原來那一本書。他一個人偷偷出了關，走到印度最大的學校那爛陀，跟一位很老的老師學一套書，叫瑜伽師地論，一百卷。然後帶著六百五十七部經書回長安，翻譯了十九年。請記住這套書，後面還會出現。</aside>
+</section>
+<section data-n="8" id="write" lang="zh-Hant">
+<svg aria-label="成唯識論與述記兩本線裝書" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="write-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><rect x="180" y="260" width="200" height="280" rx="5" fill="#C9A0D0"/><path d="M358 260 V540" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M358 302 H380" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M358 366 H380" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M358 434 H380" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M358 498 H380" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="212.0" y="282.4" width="80.0" height="218.4" fill="#FFFDF8"/><text x="252.0" y="327.2" text-anchor="middle" font-size="30" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">成</text><text x="252.0" y="363.2" text-anchor="middle" font-size="30" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">唯</text><text x="252.0" y="399.2" text-anchor="middle" font-size="30" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">識</text><text x="252.0" y="435.2" text-anchor="middle" font-size="30" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">論</text><rect x="420" y="260" width="200" height="280" rx="5" fill="#E6B565"/><path d="M598 260 V540" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M598 302 H620" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M598 366 H620" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M598 434 H620" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M598 498 H620" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="452.0" y="282.4" width="80.0" height="218.4" fill="#FFFDF8"/><text x="492.0" y="327.2" text-anchor="middle" font-size="30" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">述</text><text x="492.0" y="363.2" text-anchor="middle" font-size="30" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">記</text><path d="M640 400 L720 400" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#write-2A2430)"/></svg>
+<p class="eye">一　寄出去，寄丟了</p>
+<h2>課本和詳解</h2>
+<div class="box white" style="left:740px;top:250px;width:1052px;height:300px"><h3>一本太難的書，和一本解答</h3><p>659 年，玄奘譯出《<b>成唯識論</b>》，十卷，非常難。</p><p>學生窺基一邊聽課，一邊寫筆記，寫成《<b>述記</b>》。</p><p>沒有述記，成唯識論幾乎讀不懂。</p></div>
+<div class="box ochre" style="left:128px;top:585px;width:812px;height:305px"><h3>窺基是誰？</h3><p>名將的家族出身，十七歲出家，<br>是玄奘最重要的學生。</p><p>他寫了很多書，<br>外號「百部疏主」。</p></div>
+<div class="box teal" style="left:980px;top:585px;width:812px;height:305px"><h3>把它想成數學課本</h3><p>《成唯識論》是<b>課本</b>。<br>《述記》是<b>老師寫的詳解</b>。</p><p>後來寄丟的，<br>就是這一本<b>詳解</b>。</p></div>
+<p class="src">《述記》全名《成唯識論述記》。窺基是唐朝將領尉遲敬德的姪子。</p>
+<aside>玄奘回來以後，翻譯了一本最重要的書，叫成唯識論。這本書非常難，每一句都像數學公式。幸好他有一個好學生，叫窺基，出身名將的家族，十七歲出家。他一邊聽老師上課，一邊寫筆記，寫成一本詳解，叫述記。您可以這樣想，成唯識論是課本，述記是老師寫的詳解。沒有詳解，課本幾乎讀不懂。偏偏後來寄丟的，就是這一本詳解。</aside>
+</section>
+<section data-n="9" id="lost" lang="zh-Hant">
+<p class="eye">一　寄出去，寄丟了</p>
+<h2>信，是怎麼寄丟的？</h2>
+<div class="box white t" style="left:128px;top:240px;width:528px;height:420px"><h3>太難了</h3><p>名詞很多，<br>分類很細。<br><br>別人念佛、打坐，<br>一聽就會；<br>這個要讀好幾年。</p></div>
+<div class="box ochre t" style="left:696px;top:240px;width:528px;height:420px"><h3>太貴了</h3><p>抄書、養學者，<br>要靠<b>皇帝和大寺院</b>。<br><br>戰亂一來，<br>錢斷了，<br>人也散了。</p></div>
+<div class="box rust t" style="left:1264px;top:240px;width:528px;height:420px"><h3>845 年，拆寺</h3><p>唐武宗下令，<br>全國大拆寺院。<br><br>靠書本活的宗派，<br><b>傷得最重</b>。</p></div>
+<div class="box teal c" style="left:128px;top:700px;width:1664px;height:190px"><p class="lg"><b>課本還在，詳解不見了</b></p><p>大約元朝以後，在中國就很難再找到窺基的《述記》</p></div>
+<p class="src">三個原因是學者常見的解釋。《述記》在中國失傳的確切時間，說法不一。</p>
+<aside>這麼重要的書，怎麼會不見？有三個原因。第一，太難了。別人念佛打坐，一聽就會，這個要讀好幾年。第二，太貴了。抄書、養學者，要靠皇帝和大寺院，戰亂一來，錢斷了，人也散了。第三，西元八四五年，唐武宗下令大拆寺院，靠書本活的宗派，傷得最重。結果，課本還留著，詳解不見了。大約元朝以後，在中國就很難再找到述記。</aside>
+</section>
+<section data-n="10" id="blind" lang="zh-Hant">
+<svg aria-label="課本還在，旁邊的詳解只剩一個虛線空格" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1290" y="250" width="190" height="270" rx="5" fill="#C9A0D0"/><path d="M1458 250 V520" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1458 290 H1480" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1458 353 H1480" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1458 417 H1480" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1458 480 H1480" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="1320.4" y="271.6" width="76.0" height="210.6" fill="#FFFDF8"/><text x="1358.4" y="314.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">課</text><text x="1358.4" y="350.8" text-anchor="middle" font-size="30" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">本</text><rect x="1540" y="250" width="190" height="270" rx="5" fill="none" stroke="#B9B0BE" stroke-width="5" stroke-dasharray="14 10"/><text x="1635" y="405" text-anchor="middle" font-size="80" font-weight="700" fill="#645B6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">？</text></svg>
+<p class="eye">一　寄出去，寄丟了</p>
+<h2>沒有詳解，也要硬讀</h2>
+<div class="box white" style="left:128px;top:240px;width:1064px;height:330px"><h3>一群沒有詳解的學生</h3><p>明朝末年，還是有人想讀懂《成唯識論》。</p><p>有和尚，也有一位<b>名醫</b>，叫王肯堂。<br>他們到處找資料，互相借書，自己寫註解。</p><p>書名很謙虛，叫「證義」「俗詮」「觀心法要」。</p></div>
+<div class="box mist" style="left:128px;top:600px;width:812px;height:290px"><h3>後來的學者怎麼看？</h3><p>有人批評他們猜錯不少地方。</p><p>也有人說，在那麼黑的地方，<br><b>他們沒有讓燈熄掉</b>。</p></div>
+<div class="box ochre" style="left:980px;top:600px;width:812px;height:290px"><h3>所以，不是完全斷掉</h3><p>說「失傳一千年」，太誇張了。</p><p>比較準確的說法是：<br><b>有人讀，可是少了最重要的工具</b>。</p></div>
+<p class="src">王肯堂著《成唯識論證義》，明昱著《成唯識論俗詮》，智旭著《成唯識論觀心法要》。</p>
+<aside>不過，請不要以為這一千年完全沒有人讀。明朝末年，就有一群人，想讀懂成唯識論。裡面有和尚，還有一位名醫，叫王肯堂。他們沒有詳解，只好到處找資料，互相借書，自己寫註解。後來的學者，有人批評他們猜錯不少地方，也有人說，在那麼黑的地方，他們沒有讓燈熄掉。所以說失傳一千年，太誇張了，比較準確的是，有人讀，可是少了最重要的工具。</aside>
+</section>
+<section data-n="11" id="nara" lang="zh-Hant">
+<svg aria-label="法相宗傳到日本並保存至今" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="nara-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#nara-2A2430)"/><path d="M944 367 L968 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#nara-2A2430)"/><path d="M1370 367 L1394 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#nara-2A2430)"/></svg>
+<p class="eye">一　寄出去，寄丟了</p>
+<h2>奈良，有人一直收著</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:235px"><h3>653 年</h3><p>日本僧人道昭到長安，<br>跟玄奘學</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:235px"><h3>奈良</h3><p>學派在這裡扎根，<br>叫<b>法相宗</b></p></div>
+<div class="box teal c" style="left:980px;top:250px;width:386px;height:235px"><h3>一千多年</h3><p>寺院一代一代，<br>抄寫、講課、考試</p></div>
+<div class="box rust c" style="left:1406px;top:250px;width:386px;height:235px"><h3>到今天</h3><p>興福寺、藥師寺，<br>還是這個宗派</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>為什麼日本沒有丟？</h3><p>奈良的大寺院，沒有被全部拆掉。</p><p>他們的考試，就考這些書。<br>要考試，<b>就一定要留課本和詳解</b>。</p><p>還養成一個習慣：<br>同一本書，好幾個地方都抄一份。</p></div>
+<div class="box teal" style="left:980px;top:530px;width:812px;height:360px"><h3>寄給一個人的信，被鄰居收著</h3><p>中國把書寄出去，自己弄丟了。</p><p>鄰居一直好好收著，<br>還加上<b>自己的筆記</b>。</p><p>只是，沒有人知道<br>該去敲誰的門。</p></div>
+<p class="src">道昭是傳統記載的第一位傳入者，之後還有多次傳入，新羅的學者也有很大影響。</p>
+<aside>那麼，詳解到底在哪裡？在日本奈良。西元六五三年，一位日本僧人道昭到長安，跟玄奘學習，回去以後，這個學派就在奈良扎根，叫法相宗。奈良的大寺院，一代一代抄寫、講課、考試。要考試，就一定要留課本和詳解，所以書就留下來了。就像寄給您的信，被鄰居收走，一直好好保管著。只是，沒有人知道，該去敲誰的門。</aside>
+</section>
+<section data-n="12" id="fire" lang="zh-Hant">
+<svg aria-label="楊仁山創辦刻經處的經過" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="fire-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#fire-2A2430)"/><path d="M944 367 L968 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#fire-2A2430)"/><path d="M1370 367 L1394 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#fire-2A2430)"/></svg>
+<p class="eye">二　信找到了</p>
+<h2>書燒光了，那就自己刻</h2>
+<div class="box deepb c" style="left:128px;top:250px;width:386px;height:235px"><h3>戰爭</h3><p class="sm b">1851–1864</p><p>太平天國，<br>江南的寺院和經書燒了</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:235px"><h3>一個工程官</h3><p>楊仁山，懂測量，<br>管蓋房子</p></div>
+<div class="box ochre c" style="left:980px;top:250px;width:386px;height:235px"><h3>買不到書</h3><p>讀了一本佛書，<br>想再讀，找不到</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:235px"><h3>自己刻</h3><p class="sm b">1866 年</p><p>南京，<br><b>金陵刻經處</b></p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>一本救了他的書</h3><p>傳統說，他生病的時候，<br>隨手翻開《<b>大乘起信論</b>》，放不下來。</p><p>從此愛上佛學。</p><p>請記住這本書。第 28 頁，<br>他的學生會說：<b>這本書有問題</b>。</p></div>
+<div class="box ochre" style="left:980px;top:530px;width:812px;height:360px"><h3>他不是出家人</h3><p>他有太太，有孩子，有工作。</p><p>白天上班，晚上校對經書。</p><p>唯識復興的主角，<br><b>很多都是在家人</b>。這是一件新鮮事。</p></div>
+<p class="src">楊仁山（1837–1911），名文會。讀《起信論》的經過，各傳記細節不同。</p>
+<aside>第二段，信找到了。先看是誰去找的。十九世紀中，太平天國打了十幾年仗，江南的寺院和經書，燒掉很多。有一個人叫楊仁山，是做工程的官員，懂測量，管蓋房子。傳統說，他生病的時候讀到大乘起信論，放不下來，可是想再讀，卻買不到書。他的辦法很實際，買不到，就自己刻。一八六六年，他在南京創辦金陵刻經處。注意，他不是出家人。</aside>
+</section>
+<section data-n="13" id="london" lang="zh-Hant">
+<svg aria-label="書從長安到奈良，再因倫敦的見面回到南京" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="london-B83A28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B83A28" stroke="none"/></marker></defs><rect x="150" y="270" width="250" height="160" rx="10" fill="#F2DDB6" stroke="#D3B27A" stroke-width="3"/><path d="M150 276 L275.0 362.8 L400 276" fill="none" stroke="#C79F5F" stroke-width="4"/><circle cx="275" cy="360" r="21" fill="#B83A28" opacity="1"/><rect x="620" y="270" width="250" height="160" rx="10" fill="#F2DDB6" stroke="#D3B27A" stroke-width="3"/><path d="M620 276 L745.0 362.8 L870 276" fill="none" stroke="#C79F5F" stroke-width="4"/><circle cx="745" cy="360" r="21" fill="#B83A28" opacity="1"/><rect x="1090" y="270" width="250" height="160" rx="10" fill="#F2DDB6" stroke="#D3B27A" stroke-width="3"/><path d="M1090 276 L1215.0 362.8 L1340 276" fill="none" stroke="#C79F5F" stroke-width="4"/><circle cx="1215" cy="360" r="21" fill="#B83A28" opacity="1"/><rect x="1540" y="270" width="250" height="160" rx="10" fill="#F2DDB6" stroke="#D3B27A" stroke-width="3"/><path d="M1540 276 L1665.0 362.8 L1790 276" fill="none" stroke="#C79F5F" stroke-width="4"/><circle cx="1665" cy="360" r="21" fill="#B83A28" opacity="1"/><path d="M410 350 L600 350" fill="none" stroke="#B83A28" stroke-width="7" marker-end="url(#london-B83A28)"/><path d="M880 350 L1070 350" fill="none" stroke="#B83A28" stroke-width="7" marker-end="url(#london-B83A28)"/><path d="M1350 350 L1512 350" fill="none" stroke="#B83A28" stroke-width="7" marker-end="url(#london-B83A28)"/><text x="275" y="480" text-anchor="middle" font-size="38" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">長安</text><text x="745" y="480" text-anchor="middle" font-size="38" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">奈良</text><text x="1215" y="480" text-anchor="middle" font-size="38" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">倫敦</text><text x="1665" y="480" text-anchor="middle" font-size="38" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">南京</text></svg>
+<p class="eye">二　信找到了</p>
+<h2>謎題一解開：倫敦的一次見面</h2>
+<p class="pin sm" style="left:105px;top:496px;width:340px;text-align:center;color:#645B6C">七世紀，書寫好了</p>
+<p class="pin sm" style="left:575px;top:496px;width:340px;text-align:center;color:#645B6C">抄本一直保存</p>
+<p class="pin sm" style="left:1045px;top:496px;width:340px;text-align:center;color:#645B6C">約 1880 年，兩人見面</p>
+<p class="pin sm" style="left:1495px;top:496px;width:340px;text-align:center;color:#645B6C">書回家了</p>
+<div class="box white" style="left:128px;top:575px;width:812px;height:315px"><h3>為什麼是倫敦？</h3><p>楊仁山跟著<b>大使</b>，到英國工作。<br>日本僧人南條文雄，在英國學<b>梵文</b>。</p><p>兩個人都離家很遠，才碰得到面。<br>一聊才知道：<b>你們丟的書，我們都有。</b></p></div>
+<div class="box teal" style="left:980px;top:575px;width:812px;height:315px"><h3>謎題一解開</h3><p>那個年代，亞洲的老朋友，<br>要到歐洲才見得到面。</p><p>因為那時候，<b>船、錢、大學</b>，<br>全都通往倫敦。</p></div>
+<p class="src">兩人見面的年份，各書有 1878 至 1881 年等說法。「你們丟的書」一句為大意。</p>
+<aside>現在解開第一個謎題，為什麼是倫敦？大約一八八零年，楊仁山跟著大使到英國工作。同一個時候，日本僧人南條文雄，正在英國學梵文。兩個東方人，都離家很遠，才碰得到面。一聊才知道，中國丟掉的書，日本都還有。這件事有點感慨。中國和日本隔著一片海，本來可以自己問。可是那個年代，船、錢、大學，全都通往倫敦，亞洲的老朋友，要到歐洲才見得到面。</aside>
+</section>
+<section data-n="14" id="parcels" lang="zh-Hant">
+<p class="eye">二　信找到了</p>
+<h2>一張書單，三百種書</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:46%">楊仁山怎麼做</th><th style="width:54%">結果</th></tr>
+<tr><td>開一張<b>想要的書單</b>，寄到日本</td><td>南條幫他到處找、到處買</td></tr>
+<tr><td>書一批一批，坐船過來</td><td>前後大約<b>三百種</b>，好多都是中國沒有的</td></tr>
+<tr><td>窺基的《述記》，也在裡面</td><td><b>1901 年</b>，在南京重新刻印</td></tr>
+<tr><td>日本要編新的大藏經，缺書</td><td>換<b>楊仁山寄書過去</b></td></tr>
+</table>
+<div class="box ochre" style="left:128px;top:650px;width:812px;height:240px"><h3>不是單方面的禮物</h3><p>中國缺的，日本寄來；<br>日本缺的，中國寄去。</p></div>
+<div class="box teal" style="left:980px;top:650px;width:812px;height:240px"><h3>從第一封信算起</h3><p>書寫好，大約 660 年代；重新印出，1901 年。<br><b>中間隔了一千兩百多年。</b></p></div>
+<p class="src">書的數量，各家記載在二百八十餘種到三百餘種之間。1901 年刻本見京都大學藏書目錄。</p>
+<aside>見面以後，兩個人一直通信。楊仁山開出一張想要的書單，南條就在日本到處找，到處買，一批一批用船寄過來。前後大約三百種，很多都是中國已經沒有的。窺基那本詳解，述記，也在裡面。一九零一年，它在南京重新刻印出來。從寫好到重印，隔了一千兩百多年。這也不是單方面的禮物，後來日本要編新的大藏經，缺了一些書，就換楊仁山寄過去。</aside>
+</section>
+<section data-n="15" id="block" lang="zh-Hant">
+<svg aria-label="雕版印書的五個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="block-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M436 350 L456 350" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#block-2A2430)"/><path d="M776 350 L796 350" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#block-2A2430)"/><path d="M1116 350 L1136 350" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#block-2A2430)"/><path d="M1456 350 L1476 350" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#block-2A2430)"/></svg>
+<p class="eye">二　信找到了</p>
+<h2>一本書，要刻多久？</h2>
+<div class="box white c" style="left:128px;top:250px;width:304px;height:200px"><h3>寫</h3><p class="sm">一個字一個字<br>寫在薄紙上</p></div>
+<div class="box ochre c" style="left:468px;top:250px;width:304px;height:200px"><h3>貼</h3><p class="sm">反過來，<br>貼在木板上</p></div>
+<div class="box rust c" style="left:808px;top:250px;width:304px;height:200px"><h3>刻</h3><p class="sm">一刀一刀，<br>把空白挖掉</p></div>
+<div class="box teal c" style="left:1148px;top:250px;width:304px;height:200px"><h3>印</h3><p class="sm">刷墨，鋪紙，<br>再刷一次</p></div>
+<div class="box white c" style="left:1488px;top:250px;width:304px;height:200px"><h3>縫</h3><p class="sm">摺好，<br>用線縫起來</p></div>
+<div class="box white" style="left:128px;top:490px;width:812px;height:400px"><h3>一個字都不能錯</h3><p>刻錯一個字，要挖掉那一小塊，<br>補一塊新的木頭進去。</p><p>一部書，要刻好幾年。<br>楊仁山<b>一校再校</b>，還自己加上標點。</p><p>他過世以前最掛念的，<br>是<b>《瑜伽師地論》還沒刻完</b>。</p></div>
+<div class="box teal" style="left:980px;top:490px;width:812px;height:400px"><h3>今天還在刻</h3><p>金陵刻經處，還在南京原來的地方。</p><p>師傅們還是用手刻、用手印。</p><p>2009 年，中國的雕版印刷，<br>列入聯合國的<b>無形文化遺產</b>，<br>這裡是傳承的地方之一。</p></div>
+<p class="src">步驟經過簡化，實際工序更多。</p>
+<aside>那時候印書，不是按一個鍵。先一個字一個字寫在薄紙上，反過來貼在木板上，再一刀一刀把空白挖掉，然後刷墨、鋪紙、縫起來。刻錯一個字，就要挖掉，補一塊新木頭。一部書要刻好幾年。楊仁山過世以前，最掛念的，就是瑜伽師地論還沒有刻完。這件事後來由學生接手。更難得的是，這個地方今天還在，師傅們還是用手刻、用手印。</aside>
+</section>
+<section data-n="16" id="timing" lang="zh-Hant">
+<p class="eye">二　信找到了</p>
+<h2>為什麼剛好在這個時候紅起來？</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:24%">西方來的新東西</th><th style="width:36%">當時的人心裡想</th><th style="width:40%">唯識裡剛好有</th></tr>
+<tr><td><b>邏輯學</b></td><td>我們會不會講道理？</td><td>因明：怎麼證明一句話</td></tr>
+<tr><td><b>心理學</b></td><td>我們懂不懂心？</td><td>八識：把心拆開來看</td></tr>
+<tr><td><b>哲學</b></td><td>怎麼知道世界是真的？</td><td>三性：看錯、看見、看清楚</td></tr>
+<tr><td><b>科學</b></td><td>我們的東西，是不是迷信？</td><td>分類、定義、一步一步推</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:650px;width:812px;height:240px"><h3>一個受傷的時代</h3><p>打輸了仗，割了地，賠了錢。<br>大家在問：<b>我們還有什麼拿得出來？</b></p></div>
+<div class="box ochre" style="left:980px;top:650px;width:812px;height:240px"><h3>書回來的時間，剛剛好</h3><p>早一百年回來，可能沒有人看。<br><b>這時候打開，每一頁都像在回答問題。</b></p></div>
+<p class="src">「剛好有」是當時人的看法；兩邊並不真的一樣，第 32 頁會再談。</p>
+<aside>書回來了，可是為什麼會紅？因為時間剛剛好。清朝末年，打輸了仗，割了地，賠了錢，大家在問，我們還有什麼拿得出來？西方來的新東西，邏輯學、心理學、哲學、科學，一樣一樣壓過來。這時候有人打開唯識的書，嚇了一跳。講邏輯，有因明。講心理，有八識。每一頁，都像在回答這個時代的問題。如果早一百年回來，可能沒有人看。</aside>
+</section>
+<section data-n="17" id="prison" lang="zh-Hant">
+<svg aria-label="章太炎入獄讀書的經過" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="prison-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#prison-2A2430)"/><path d="M944 367 L968 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#prison-2A2430)"/><path d="M1370 367 L1394 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#prison-2A2430)"/></svg>
+<p class="eye">三　拆信的人</p>
+<h2>謎題二解開：牢裡的一百卷書</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:235px"><h3>罵皇帝</h3><p class="sm b">1903 年</p><p>章太炎在報紙上<br>寫文章，被抓</p></div>
+<div class="box deepb c" style="left:554px;top:250px;width:386px;height:235px"><h3>上海的牢</h3><p class="sm b">三年</p><p>吃不飽，要做工，<br>常常被打</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:235px"><h3>鄒容死了</h3><p class="sm b">1905 年</p><p>一起坐牢的朋友，<br>才二十歲</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:235px"><h3>一百卷</h3><p class="sm b">每天早晚</p><p>朋友送書進來，<br>他一直讀</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>謎題二解開：為什麼讀這一套？</h3><p>他本來是研究古書的學者，<br>習慣<b>一個字一個字查清楚</b>。</p><p>唯識也是這樣，先把每個詞講明白。</p><p>他後來回憶：這條路，<br><b>和我一輩子做學問的方法很像</b>。</p></div>
+<div class="box ochre" style="left:980px;top:530px;width:812px;height:360px"><h3>還有一個原因</h3><p>在牢裡，外面什麼都不能改變。</p><p>能研究的，<b>只剩下自己的心</b>。</p><p>他說，是這段日子，<br>讓他真正懂了大乘佛法。</p></div>
+<p class="src">即「蘇報案」。章太炎的回憶見《菿漢微言》等，為大意。同案的鄒容寫了《革命軍》。</p>
+<aside>第三段，拆信的人。先解開第二個謎題。一九零三年，學者章太炎在報紙上寫文章罵皇帝，被抓進上海的牢，一關三年。吃不飽，要做工，一起坐牢的朋友鄒容，才二十歲，就死在裡面。朋友送書進來，他早晚都讀，讀的就是瑜伽師地論。為什麼？他本來是研究古書的學者，習慣一個字一個字查清楚，唯識也是這樣。而且在牢裡，外面什麼都不能改變，能研究的，只剩下自己的心。</aside>
+</section>
+<section data-n="18" id="zhang" lang="zh-Hant">
+<p class="eye">三　拆信的人</p>
+<h2>章太炎：帶著唯識去革命</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:340px"><h3>他把唯識，帶出了寺院</h3><p>1906 年出獄，他到日本辦報紙，<br>一邊鼓吹革命，一邊講佛學。</p><p>他用唯識解釋<b>《莊子》</b>，寫成一本書，<br>他自己非常得意。</p></div>
+<div class="box teal" style="left:980px;top:240px;width:812px;height:340px"><h3>革命，為什麼需要佛學？</h3><p>他擔心：革命的人，<br>會不會只是為了自己的好處？</p><p>如果看清楚「我」是心造出來的，<br>就<b>比較不怕死，也比較不貪心</b>。</p></div>
+<div class="box ochre c" style="left:128px;top:615px;width:1664px;height:275px"><p class="lg"><b>「依自不依他」</b></p><p>這是章太炎有名的主張：靠自己的心，不靠神，也不靠別人來救</p><p>一門一千多年前的學問，忽然變成<b>一個革命家的力氣</b></p></div>
+<p class="src">解釋《莊子》的書是《齊物論釋》。「依自不依他」見章太炎 1907 年前後的文章。</p>
+<aside>出獄以後，章太炎到日本辦報紙，一邊鼓吹革命，一邊講佛學。很多人覺得奇怪，革命為什麼需要佛學？他擔心的是，革命的人，會不會只是為了自己的好處？如果看清楚，這個我，是心造出來的，就比較不怕死，也比較不貪心。他有一句有名的話，依自不依他，靠自己的心，不靠神，也不靠別人來救。一千多年前的學問，就這樣變成一個革命家的力氣。</aside>
+</section>
+<section data-n="19" id="liang" lang="zh-Hant">
+<p class="eye">三　拆信的人</p>
+<h2>譚嗣同和梁啟超</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:400px"><h3>譚嗣同：把命交出去的人</h3><p>他在南京跟楊仁山學佛，<br>寫了一本《<b>仁學</b>》，裡面有唯識。</p><p>1898 年變法失敗，朋友勸他逃。<br>他不走，三十三歲被殺。</p><p>他相信：<b>我和別人，本來是通的。</b></p></div>
+<div class="box teal" style="left:980px;top:240px;width:812px;height:400px"><h3>梁啟超：五十歲還去當學生</h3><p>1922 年，他已經是大名人，<br>到南京教書。</p><p>聽說歐陽竟無在講唯識，<br>他<b>一大早趕去聽課</b>，像小學生一樣。</p><p>他說，佛家講的，就是<b>心理學</b>。</p></div>
+<div class="box ochre c" style="left:128px;top:675px;width:1664px;height:215px"><p class="lg"><b>報人、學者、革命家，都在讀同一批書</b></p><p>唯識，從寺院裡的功課，變成讀書人之間的話題</p></div>
+<p class="src">三十三歲為足歲。梁啟超生於 1873 年，1922 年為虛歲五十；同年寫有〈佛教心理學淺測〉。</p>
+<aside>著迷的不只章太炎。譚嗣同在南京跟楊仁山學佛，寫了一本仁學，裡面有唯識的想法。一八九八年變法失敗，朋友勸他逃，他不走，三十三歲被殺。他相信，我和別人，本來是通的。另一位是梁啟超。一九二二年他已經五十歲，是大名人了，聽說歐陽竟無在南京講唯識，還是一大早趕去聽課，像小學生一樣。他說，佛家講的，就是心理學。那幾年，報人、學者、革命家，都在讀同一批書。</aside>
+</section>
+<section data-n="20" id="ouyang" lang="zh-Hant">
+<svg aria-label="歐陽竟無一生的四次轉折" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="ouyang-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#ouyang-2A2430)"/><path d="M944 367 L968 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#ouyang-2A2430)"/><path d="M1370 367 L1394 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#ouyang-2A2430)"/></svg>
+<p class="eye">三　拆信的人</p>
+<h2>歐陽竟無：哭完，點燈讀書</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:235px"><h3>母親過世</h3><p class="sm b">1906 年</p><p>他發願吃素，<br>不再求做官</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:235px"><h3>拜老師</h3><p class="sm b">南京</p><p>跟楊仁山學，<br>接下刻書的工作</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:235px"><h3>守木板</h3><p class="sm b">1911 年</p><p>打仗圍城四十天，<br>他守著不走</p></div>
+<div class="box deepb c" style="left:1406px;top:250px;width:386px;height:235px"><h3>女兒過世</h3><p class="sm b">才十七歲</p><p>他正好出遠門，<br>來不及見面</p></div>
+<div class="box white" style="left:128px;top:530px;width:1000px;height:360px"><h3>半夜，一個父親在哭</h3><p>歐陽竟無後來自己寫下這一段。</p><p>女兒走了，他心痛得沒有辦法，半夜大哭。<br>哭完，就<b>點燈讀《瑜伽師地論》，讀到天亮</b>。</p><p>讀著讀著，以前不懂的地方，<b>忽然通了</b>。</p></div>
+<div class="box teal" style="left:1168px;top:530px;width:624px;height:360px"><h3>學問的來處</h3><p>我們以為唯識很冷，<br>都是名詞。</p><p>可是把它救回來的人，<br>是因為<b>太痛了</b>，<br>才去讀它。</p></div>
+<p class="src">歐陽竟無（1871–1943），名漸。女兒的事見他晚年〈再答陳真如書〉的回憶，為大意；年份各書略有不同。</p>
+<aside>接下來這一位，是整個故事的中心，歐陽竟無。他的一生，一直在失去。母親過世，他發願吃素，不再求做官。老師楊仁山過世，剛好碰上革命，南京被圍，他守著刻好的木板四十天，不肯走。後來他出遠門募款，十七歲的女兒在南京過世，他來不及見面。他自己寫道，半夜大哭，哭完就點燈讀瑜伽師地論，讀到天亮，讀著讀著，以前不懂的地方忽然通了。我們以為唯識很冷，可是把它救回來的人，是因為太痛了。</aside>
+</section>
+<section data-n="21" id="house" lang="zh-Hant">
+<p class="eye">三　拆信的人</p>
+<h2>一間不拜拜的佛學院</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:400px"><h3>支那內學院（1922，南京）</h3><p>「內學」就是佛學。<br>「支那」是古書裡對中國的稱呼。</p><p>它不是寺院，比較像<b>研究所</b>：<br>有課程，有刊物，有校對經書的計畫。</p><p>在家人也能當老師，<br>這在當時，<b>很多人不能接受</b>。</p></div>
+<div class="box teal" style="left:980px;top:240px;width:812px;height:400px"><h3>來過的學生</h3><p><b>呂澂</b>　一輩子做研究的人</p><p><b>熊十力</b>　後來和老師翻臉</p><p><b>湯用彤</b>　寫佛教史的大學者</p><p><b>王恩洋</b>　最會辯論</p><p>前後有三百多人在這裡學習。</p></div>
+<div class="box ochre c" style="left:128px;top:675px;width:1664px;height:215px"><p class="lg"><b>他的名言：佛法不是宗教，也不是哲學</b></p><p>不是宗教，因為不要人盲目相信；不是哲學，因為不只是想想，還要去做</p></div>
+<p class="src">名言出自講題〈佛法非宗教非哲學而為今時所必需〉，下面的解釋為白話大意。</p>
+<aside>一九二二年，歐陽竟無在南京辦了支那內學院。內學就是佛學，支那是古書裡對中國的稱呼。它不是寺院，比較像一間研究所，有課程，有刊物，還有校對經書的計畫。在家人也能當老師，這在當時很多人不能接受。他有一句名言，佛法不是宗教，也不是哲學。不是宗教，因為不要人盲目相信。不是哲學，因為不只是想想，還要去做。前後有三百多人在這裡學習，好幾位後來都成了大學者。</aside>
+</section>
+<section data-n="22" id="method" lang="zh-Hant">
+<p class="eye">三　拆信的人</p>
+<h2>三個證人，一起問話</h2>
+<div class="box ochre c" style="left:128px;top:250px;width:528px;height:215px"><h3>漢文</h3><p class="sm b">玄奘的翻譯</p><p>唐朝人<br>怎麼翻</p></div>
+<div class="box teal c" style="left:696px;top:250px;width:528px;height:215px"><h3>藏文</h3><p class="sm b">西藏的翻譯</p><p>西藏人<br>怎麼翻</p></div>
+<div class="box rust c" style="left:1264px;top:250px;width:528px;height:215px"><h3>梵文</h3><p class="sm b">印度的原文</p><p>原來的書<br>怎麼寫</p></div>
+<div class="box white" style="left:128px;top:500px;width:812px;height:390px"><h3>像在查一個案子</h3><p>同一本書，三個證人。</p><p>三個人說的一樣，<b>比較可信</b>。</p><p>說的不一樣，就要問：<br>是抄錯了？翻錯了？<br>還是<b>後來的人加進去的</b>？</p></div>
+<div class="box mist" style="left:980px;top:500px;width:812px;height:390px"><h3>呂澂：安靜的偵探</h3><p>他自己學會了<b>梵文、藏文、巴利文</b>。</p><p>別人在外面演講，<br>他在房間裡，一個字一個字對。</p><p>他們選出最重要的經論，<br>校對好，編成《<b>藏要</b>》，一共三輯。</p></div>
+<p class="src">呂澂（1896–1989）。「證人」為本簡報的比喻；並不是每部書都有三種文字。</p>
+<aside>內學院怎麼讀書？他們像在查案子。同一本書，把漢文翻譯、藏文翻譯，還有印度的原文，擺在一起。就像有三個證人，三個人說的一樣，比較可信。說的不一樣，就要問，是抄錯了？翻錯了？還是後來的人加進去的？最厲害的是呂澂，他自己學會了梵文、藏文和巴利文，在房間裡一個字一個字對。這個方法很新，也很危險，因為有時候查出來的，是大家不想聽的答案。</aside>
+</section>
+<section data-n="23" id="han" lang="zh-Hant">
+<p class="eye">三　拆信的人</p>
+<h2>北京那邊，也有一盞燈</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:40%">南京　支那內學院</th><th style="width:40%">北京　三時學會</th></tr>
+<tr><td><b>帶頭的人</b></td><td>歐陽竟無</td><td>韓清淨</td></tr>
+<tr><td><b>成立</b></td><td>1922 年</td><td>1927 年</td></tr>
+<tr><td><b>個性</b></td><td>敢批評，愛辯論</td><td>安靜，不跟人吵</td></tr>
+<tr><td><b>最拿手</b></td><td>比對版本，問「是真的嗎」</td><td>一句一句，解釋清楚</td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:812px;height:240px"><h3>南歐北韓</h3><p>南邊的歐陽，北邊的韓。<br>當時的人這樣叫他們。</p></div>
+<div class="box ochre" style="left:980px;top:650px;width:812px;height:240px"><h3>他替一百卷，畫了一張地圖</h3><p>韓清淨把《瑜伽師地論》，<br>從頭到尾<b>分段、分句、加解釋</b>。</p></div>
+<p class="src">韓清淨（1884–1949）。書名《瑜伽師地論科句披尋記》。兩邊個性為概括的說法。</p>
+<aside>不只南京，北京也有一群人在讀，帶頭的叫韓清淨，他們的團體叫三時學會。當時的人說，南歐北韓，南邊的歐陽，北邊的韓。兩邊個性很不一樣。南京敢批評，愛辯論，常常上新聞。北京安靜，不跟人吵，就是一句一句解釋清楚。韓清淨把一百卷的瑜伽師地論，從頭到尾，分段、分句、加解釋，等於替這片大森林，畫了一張地圖。今天要讀這套書的人，還在用它。</aside>
+</section>
+<section data-n="24" id="cave" lang="zh-Hant">
+<svg aria-label="山西山中寺院裡的經書示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M140 560 L460 270 L780 560 Z" fill="#B79AC4"/><path d="M460 270 L364 357 L428 340 L479 369 L556 357 Z" fill="#FFFFFF"/><path d="M520 560 L725 350 L930 560 Z" fill="#CDB8D5"/><path d="M725 350 L664 413 L704 400 L737 421 L786 413 Z" fill="#FFFFFF"/><path d="M128 562 H940" stroke="#B9B0BE" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 560 V470 Q460 400 530 470 V560 Z" fill="#241A2E"/><rect x="412" y="490" width="46" height="66" rx="5" fill="#E6B565"/><path d="M436 490 V556" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M436 500 H458" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M436 515 H458" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M436 531 H458" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M436 546 H458" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="464" y="490" width="46" height="66" rx="5" fill="#B83A28"/><path d="M488 490 V556" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 500 H510" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 515 H510" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 531 H510" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M488 546 H510" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">三　拆信的人</p>
+<h2>山裡的老寺院，還有一封信</h2>
+<div class="box white" style="left:980px;top:240px;width:812px;height:330px"><h3>1933 年，山西，一座老寺院</h3><p>一位法師聽說，山西的<b>廣勝寺</b>，<br>藏著很舊的經書。</p><p>他一路找過去。打開一看，<br>是八百年前、<b>金朝刻的大藏經</b>。</p></div>
+<div class="box ochre" style="left:128px;top:600px;width:812px;height:290px"><h3>裡面有什麼？</h3><p>好幾千卷，很多是別的地方沒有的。</p><p>連窺基的書也在，<br>包括那本<b>《述記》</b>。</p></div>
+<div class="box teal" style="left:980px;top:600px;width:812px;height:290px"><h3>原來，家裡也有一封</h3><p>楊仁山從日本把書請回來。<br>三十多年後才發現，<br><b>中國的山裡，還留著一份</b>。</p><p>北京的三時學會，幫忙借出來影印。</p></div>
+<p class="src">即《趙城金藏》；影印的選本叫《宋藏遺珍》（1935 年前後）。各部保存的卷數不一定完整。</p>
+<aside>故事還有一個轉彎。一九三三年，一位法師聽說，山西的廣勝寺藏著很舊的經書，就一路找過去。打開一看，是八百年前，金朝刻的大藏經，有好幾千卷，很多是別的地方沒有的。裡面竟然也有窺基的書，包括那本述記。楊仁山辛辛苦苦從日本請回來，三十多年後才發現，中國的山裡，還留著一份。原來信不是只有一封。後來把它借出來影印的，北京的三時學會，也出了力。</aside>
+</section>
+<section data-n="25" id="taixu" lang="zh-Hant">
+<p class="eye">三　拆信的人</p>
+<h2>兩個同學，兩條路</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:40%">歐陽竟無</th><th style="width:40%">太虛</th></tr>
+<tr><td><b>身分</b></td><td>在家人，學者</td><td>出家人，改革者</td></tr>
+<tr><td><b>學校</b></td><td>支那內學院（1922）</td><td>武昌佛學院（1922）</td></tr>
+<tr><td><b>最想做的事</b></td><td>把佛法<b>弄清楚</b></td><td>把佛教<b>救起來</b></td></tr>
+<tr><td><b>看中國佛教</b></td><td>有些不合印度原意，要改</td><td>各宗都有價值，要一起用</td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:812px;height:240px"><h3>同一個老師</h3><p>兩個人都在楊仁山的學校讀過書，<br>還當過<b>同學</b>。</p></div>
+<div class="box teal" style="left:980px;top:650px;width:812px;height:240px"><h3>太虛也愛唯識</h3><p>他用唯識和<b>科學、心理學</b>對話，<br>認為這是佛教走向現代的一扇門。</p></div>
+<p class="src">兩人同在祇洹精舍（1908 年起）的時間很短。表格為概括的對照。</p>
+<aside>還有一位重要的人，太虛法師。他和歐陽竟無，都在楊仁山的學校讀過書，還當過同學。兩個人都在一九二二年辦了學校，可是走上兩條路。歐陽是學者，最想把佛法弄清楚，覺得中國佛教有些地方不合印度原意，要改。太虛是改革者，最想把佛教救起來，覺得各宗都有價值，要一起用。太虛也很愛唯識，他用唯識和科學、心理學對話，認為這是佛教走向現代的一扇門。</aside>
+</section>
+<section data-n="26" id="logic" lang="zh-Hant">
+<svg aria-label="因明的主張、理由、例子三個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="logic-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M660 357 L684 357" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#logic-2A2430)"/><path d="M1228 357 L1252 357" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#logic-2A2430)"/></svg>
+<p class="eye">三　拆信的人</p>
+<h2>跟著唯識一起回來的：講道理的方法</h2>
+<div class="box rust c" style="left:128px;top:250px;width:528px;height:215px"><h3>主張</h3><p>這支錄音，<br>不會永遠在</p></div>
+<div class="box ochre c" style="left:696px;top:250px;width:528px;height:215px"><h3>理由</h3><p>因為它是<br>做出來的東西</p></div>
+<div class="box teal c" style="left:1264px;top:250px;width:528px;height:215px"><h3>例子</h3><p>做出來的，都會壞，<br>像<b>瓶子</b></p></div>
+<div class="box white" style="left:128px;top:500px;width:812px;height:390px"><h3>因明：說服別人的三步</h3><p>印度人辯論，要有規矩：<br>說出<b>主張</b>、<b>理由</b>、<b>例子</b>。</p><p>例子一定要<b>大家都承認</b>，<br>不能只有自己相信。</p><p>少一步，就算輸。</p></div>
+<div class="box mist" style="left:980px;top:500px;width:812px;height:390px"><h3>為什麼一百年前這麼紅？</h3><p>很多人說，中國人不會講邏輯。</p><p>他們找到因明，很高興：<br><b>一千多年前，我們就學過了。</b></p><p>回家可以試試看，下次吵架，<br>先問自己：<b>我的例子，他也承認嗎？</b></p></div>
+<p class="src">古書的標準例子是「聲是無常，所作性故，如瓶」，錄音為本簡報的改寫。</p>
+<aside>跟著唯識一起回來的，還有一門學問，叫因明，就是講道理的方法。印度人辯論有規矩，要說出主張、理由和例子。比方說，這支錄音不會永遠在，因為它是做出來的東西，做出來的都會壞，像瓶子。例子一定要大家都承認，不能只有自己相信。一百年前，很多人說中國人不會講邏輯，所以他們找到因明，非常高興。下次吵架，您也可以先問自己，我的例子，他也承認嗎？</aside>
+</section>
+<section data-n="27" id="four" lang="zh-Hant">
+<p class="eye">四　讀信的人吵起來了</p>
+<h2>四場架</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:30%">吵什麼</th><th style="width:35%">一邊說</th><th style="width:35%">另一邊說</th></tr>
+<tr><td><b>一本書</b>是真的嗎？</td><td>是中國人寫的，不是印度來的</td><td>那又怎樣？它講得很好</td></tr>
+<tr><td><b>人心</b>本來是什麼樣子？</td><td>本來安靜，要慢慢練</td><td>本來就明白，只是忘了</td></tr>
+<tr><td><b>唯識</b>可以改嗎？</td><td>要照原來的意思</td><td>可以改成新的哲學</td></tr>
+<tr><td><b>唯識</b>算不算科學？</td><td>很像科學</td><td>不能這樣比</td></tr>
+</table>
+<div class="box ochre c" style="left:128px;top:650px;width:1664px;height:240px"><p class="lg"><b>吵架，表示大家真的打開來讀了</b></p><p>放在架子上的書，不會有人為它生氣</p><p>這些人吵得很兇，可是多半是老師、學生和朋友</p></div>
+<p class="src">四場爭論為本簡報的整理，每一欄只是最簡單的說法。</p>
+<aside>第四段，讀信的人吵起來了。信拆開以後，不是大家一起感動，而是大家一起吵架。吵四件事。第一，有一本很重要的書，是真的嗎？第二，人的心，本來是什麼樣子？第三，唯識可以改嗎？第四，唯識算不算科學？聽起來很亂，可是我們可以換一個角度看，放在架子上的書，不會有人為它生氣。吵架，表示大家真的打開來讀了。接下來，我們一場一場看。</aside>
+</section>
+<section data-n="28" id="faith" lang="zh-Hant">
+<svg aria-label="大乘起信論真偽爭論的經過" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="faith-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#faith-2A2430)"/><path d="M944 367 L968 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#faith-2A2430)"/><path d="M1370 367 L1394 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#faith-2A2430)"/></svg>
+<p class="eye">四　讀信的人吵起來了</p>
+<h2>第一場：救了老師的書，是假的嗎？</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:235px"><h3>楊仁山</h3><p>因為《大乘起信論》，<br>愛上佛教</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:235px"><h3>日本學者</h3><p class="sm b">二十世紀初</p><p>這本書，可能是<br><b>中國人寫的</b></p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:235px"><h3>歐陽、王恩洋</h3><p class="sm b">1920 年代</p><p>它和唯識的道理，<br><b>對不上</b></p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:235px"><h3>太虛</h3><p class="sm b">反對</p><p>不能用一派的尺，<br>去量另一派</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>這本書為什麼重要？</h3><p>禪宗、華嚴、天台，都用過它。</p><p>它如果不是印度來的，<br>就好像有人告訴您：<br><b>家裡的地基，是後來才補的。</b></p></div>
+<div class="box mist" style="left:980px;top:530px;width:812px;height:360px"><h3>後來呢？</h3><p>今天多數學者認為，<br>它是六世紀在<b>中國</b>寫成的。</p><p>可是，許多人還是在讀它。</p><p><b>「誰寫的」和「有沒有用」，<br>是兩個問題。</b></p></div>
+<p class="src">多數學者的看法指現代佛教學界的通說，仍有人持不同意見。</p>
+<aside>還記得楊仁山是因為哪本書愛上佛教的嗎？大乘起信論。沒想到，學生那一輩開始懷疑這本書。先是日本學者說，它可能是中國人寫的。後來歐陽竟無和王恩洋又說，它和唯識的道理對不上。太虛就反對，說不能用一派的尺，去量另一派。這件事很痛，因為禪宗、華嚴、天台都用過它，好像有人告訴您，家裡的地基是後來才補的。不過，誰寫的，和有沒有用，是兩個問題。</aside>
+</section>
+<section data-n="29" id="mirror" lang="zh-Hant">
+<svg aria-label="白紙與鏡子兩種對心的比喻" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="400" cy="360" r="110" fill="#CDB8D5" opacity="1"/><circle cx="1320" cy="360" r="110" fill="#E6B565" opacity="1"/><circle cx="1320" cy="360" r="92" fill="#FDF3DC" opacity="1"/><text x="400" y="350" text-anchor="middle" font-size="46" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">白紙</text><text x="400" y="400" text-anchor="middle" font-size="26" font-weight="500" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">慢慢寫上去</text><text x="1320" y="350" text-anchor="middle" font-size="46" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">鏡子</text><text x="1320" y="400" text-anchor="middle" font-size="26" font-weight="500" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">擦乾淨就好</text><text x="860" y="375" text-anchor="middle" font-size="120" font-weight="700" fill="#B83A28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">？</text></svg>
+<p class="eye">四　讀信的人吵起來了</p>
+<h2>第二場：心是白紙，還是鏡子？</h2>
+<p class="pin " style="left:560px;top:300px;width:230px;color:#5A3565"><b>性寂</b><br>本來安靜</p>
+<p class="pin " style="left:1470px;top:300px;width:300px;color:#8A5A00"><b>性覺</b><br>本來明白</p>
+<div class="box white" style="left:128px;top:510px;width:812px;height:380px"><h3>呂澂說：印度的意思，是「安靜」</h3><p>心本來不是壞的，<br>可是也<b>還沒有明白</b>。</p><p>所以要學，要練，要改變。<br>不能只說「我本來就是佛」。</p><p>否則，<b>人就不想進步了</b>。</p></div>
+<div class="box ochre" style="left:980px;top:510px;width:812px;height:380px"><h3>許多中國祖師說：本來就明白</h3><p>心像鏡子，本來就會照，<br>只是蒙了灰塵。</p><p>擦乾淨，光就出來了。</p><p>知道自己本來有光，<br><b>人才有勇氣擦下去</b>。</p></div>
+<p class="src">「性寂」「性覺」是呂澂的用語；白紙與鏡子為幫助理解的比喻，白紙並不完全等於「性寂」。</p>
+<aside>第二場，人心本來是什麼樣子？一九四三年，呂澂和熊十力用寫信的方式辯論。呂澂說，照印度的意思，心本來是安靜的，像一張白紙，不是壞的，可是也還沒有明白，所以要學，要練，不能只說我本來就是佛，否則人就不想進步了。中國祖師多半說，心像鏡子，本來就會照，只是蒙了灰塵，擦乾淨就好，知道自己有光，才有勇氣擦下去。您覺得自己，比較像白紙，還是鏡子？</aside>
+</section>
+<section data-n="30" id="xiong" lang="zh-Hant">
+<svg aria-label="熊十力從學唯識到寫新唯識論的經過" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="xiong-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M436 350 L456 350" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#xiong-2A2430)"/><path d="M776 350 L796 350" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#xiong-2A2430)"/><path d="M1116 350 L1136 350" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#xiong-2A2430)"/><path d="M1456 350 L1476 350" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#xiong-2A2430)"/></svg>
+<p class="eye">四　讀信的人吵起來了</p>
+<h2>第三場：學生寫了一本書，推翻老師</h2>
+<div class="box white c" style="left:128px;top:250px;width:304px;height:200px"><h3>流浪</h3><p class="sm">當過兵，<br>參加過革命</p></div>
+<div class="box ochre c" style="left:468px;top:250px;width:304px;height:200px"><h3>來上課</h3><p class="sm">三十多歲，到<br>南京學唯識</p></div>
+<div class="box teal c" style="left:808px;top:250px;width:304px;height:200px"><h3>教書</h3><p class="sm">到北大教唯識，<br>越教越懷疑</p></div>
+<div class="box deepb c" style="left:1148px;top:250px;width:304px;height:200px"><h3>燒掉講義</h3><p class="sm">推翻舊稿，<br>重新寫</p></div>
+<div class="box rust c" style="left:1488px;top:250px;width:304px;height:200px"><h3>新書</h3><p class="sm">1932 年，<br>《新唯識論》</p></div>
+<div class="box white" style="left:128px;top:490px;width:812px;height:400px"><h3>一來一往</h3><p><b>1932 年 10 月</b>　熊十力出書，<br>說老師那一套，把世界切成兩半。</p><p><b>12 月</b>　同學寫《破新唯識論》，<br>老師親自寫序。</p><p><b>隔年 2 月</b>　熊十力再寫一本：<br>《<b>破破新唯識論</b>》。</p></div>
+<div class="box teal" style="left:980px;top:490px;width:812px;height:400px"><h3>他到底不滿意什麼？</h3><p>唯識說，倉庫裡有種子，<br>種子再變成世界。</p><p>熊十力說，這樣就<b>有兩個世界</b>：<br>一個在後面，一個在前面。</p><p>他認為，<b>世界只有一個</b>，<br>而且一直在動，一直在生長。</p></div>
+<p class="src">熊十力（1885–1968）。寫反駁的同學是劉定權。爭論內容為簡化說法。</p>
+<aside>第三場最精彩。熊十力當過兵，參加過革命，三十多歲才到南京，跟歐陽竟無學唯識。後來到北京大學教唯識，越教越懷疑，就把講義推翻，重新寫，寫成新唯識論。書一出，南京那邊氣壞了，同學寫了一本破新唯識論，老師親自寫序。熊十力不服，兩個月後再寫一本，書名很好笑，叫破破新唯識論。他不滿意的是，種子在後面，世界在前面，好像有兩個世界。他說，世界只有一個。</aside>
+</section>
+<section data-n="31" id="ocean" lang="zh-Hant">
+<svg aria-label="大海和波浪示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M128 400 q80 -90 160 0 q80 -90 160 0 q80 -90 160 0 q80 -90 160 0 q80 -90 160 0  V560 H128 Z" fill="#5A3565" opacity=".85"/><path d="M128 450 q80 -90 160 0 q80 -90 160 0 q80 -90 160 0 q80 -90 160 0 q80 -90 160 0  V560 H128 Z" fill="#B79AC4" opacity=".55"/><text x="528" y="525" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">大海，就是這些浪</text></svg>
+<p class="eye">四　讀信的人吵起來了</p>
+<h2>大海和波浪</h2>
+<div class="box white" style="left:980px;top:240px;width:812px;height:330px"><h3>熊十力最愛的比喻</h3><p>您站在海邊，看見一個一個的浪。</p><p>浪的後面，還有一個「海」嗎？<br>沒有。<b>浪就是海，海就是浪</b>。</p></div>
+<div class="box rust" style="left:128px;top:600px;width:812px;height:290px"><h3>這還算佛教嗎？</h3><p>南京的人說：<b>不算</b>，這是儒家。</p><p>熊十力自己後來也承認，<br>他的心，在《<b>易經</b>》那一邊。</p></div>
+<div class="box ochre" style="left:980px;top:600px;width:812px;height:290px"><h3>唯識生了一個不像它的孩子</h3><p>他的學生<b>牟宗三、唐君毅、徐復觀</b>，<br>後來到了台灣和香港。</p><p>他們的學問，叫<b>新儒家</b>。</p></div>
+<p class="src">熊十力書中稱為「大海水與眾漚」。唐君毅與熊十力的師生關係，說法寬嚴不一。</p>
+<aside>熊十力最愛講大海和波浪。您站在海邊，看見一個一個的浪，浪的後面，還有一個海嗎？沒有，浪就是海，海就是浪。他說世界也是這樣，不必在後面再找一個倉庫。這還算佛教嗎？南京的人說不算，這是儒家。熊十力自己後來也承認，他的心在易經那一邊。他的學生牟宗三、唐君毅、徐復觀，後來到了台灣和香港，他們的學問叫新儒家。唯識，生了一個不像它的孩子。</aside>
+</section>
+<section data-n="32" id="science" lang="zh-Hant">
+<p class="eye">四　讀信的人吵起來了</p>
+<h2>第四場：唯識是科學嗎？</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:40%">科學</th><th style="width:40%">唯識</th></tr>
+<tr><td><b>研究什麼</b></td><td>大家都看得到的東西</td><td>自己的心，只有自己看得到</td></tr>
+<tr><td><b>怎麼檢查</b></td><td>別人重做一次，結果要一樣</td><td>自己練習，有沒有少一點煩惱</td></tr>
+<tr><td><b>為了什麼</b></td><td>知道世界怎麼運作</td><td><b>不再受苦</b></td></tr>
+</table>
+<div class="box white" style="left:128px;top:560px;width:812px;height:330px"><h3>當時的人，太高興了</h3><p>「唯識就是心理學！」<br>「阿賴耶識就是潛意識！」</p><p>聽起來很厲害，<br>可是<b>像，不等於一樣</b>。</p></div>
+<div class="box teal" style="left:980px;top:560px;width:812px;height:330px"><h3>比較好的說法</h3><p>不用說佛教「早就發現了科學」。</p><p>它們像兩個鄰居，<br><b>可以互相敲門，借東西</b>，<br>不必搬進同一間房子。</p></div>
+<p class="src">引號內為當時常見說法的概括，不是某一個人的原話。現代心理學也研究主觀經驗，此處只比較大方向。</p>
+<aside>第四場，唯識是科學嗎？當時的人太高興了，有人說，唯識就是心理學，阿賴耶識就是潛意識。聽起來很厲害，可是，像，不等於一樣。科學研究大家都看得到的東西，別人重做一次，結果要一樣。唯識研究自己的心，檢查的方法是，練習以後，有沒有少一點煩惱。目的也不同，一個想知道世界怎麼運作，一個想不再受苦。它們像兩個鄰居，可以互相敲門借東西，不必搬進同一間房子。</aside>
+</section>
+<section data-n="33" id="war" lang="zh-Hant">
+<svg aria-label="內學院在戰爭中遷往四川的經過" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="war-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#war-2A2430)"/><path d="M944 367 L968 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#war-2A2430)"/><path d="M1370 367 L1394 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#war-2A2430)"/></svg>
+<p class="eye">五　信還在寄</p>
+<h2>炸彈下面，繼續校對</h2>
+<div class="box deepb c" style="left:128px;top:250px;width:386px;height:235px"><h3>1937 年</h3><p>打仗了，南京<br>快要守不住</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:235px"><h3>搬家</h3><p>呂澂護著書，<br>往四川走</p></div>
+<div class="box teal c" style="left:980px;top:250px;width:386px;height:235px"><h3>江津</h3><p>長江邊的小城，<br>重新開課</p></div>
+<div class="box rust c" style="left:1406px;top:250px;width:386px;height:235px"><h3>1943 年</h3><p>歐陽竟無在那裡過世，<br>七十三歲</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>搬不走的木板</h3><p>書可以帶走，<br>可是一塊一塊的木板太重了。</p><p>留在南京的，損失很大。</p><p>他們就在四川，<b>重新開始刻</b>。</p></div>
+<div class="box mist" style="left:980px;top:530px;width:812px;height:360px"><h3>為什麼打仗還要讀這個？</h3><p>外面在丟炸彈，<br>他們在對一個字的梵文。</p><p>有人覺得沒有用。<br>可是，<b>很多書，<br>就是在打仗的時候不見的</b>。</p></div>
+<p class="src">歐陽竟無享年依虛歲計。內學院由呂澂接任院長，1952 年結束。</p>
+<aside>最後一段，信還在寄。一九三七年打仗了，南京快要守不住。呂澂護著重要的書，一路往四川走，到了長江邊的小城江津，重新開課。木板太重，搬不走，留在南京的損失很大，他們就在四川重新刻。一九四三年，歐陽竟無在那裡過世。您可能會問，外面在丟炸彈，還在對一個字的梵文，有用嗎？可是，很多書，就是在打仗的時候不見的。這一次，不能再丟了。</aside>
+</section>
+<section data-n="34" id="skull" lang="zh-Hant">
+<svg aria-label="玄奘頂骨從南京輾轉到日月潭" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="skull-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#skull-2A2430)"/><path d="M944 367 L968 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#skull-2A2430)"/><path d="M1370 367 L1394 367" fill="none" stroke="#2A2430" stroke-width="5" marker-end="url(#skull-2A2430)"/></svg>
+<p class="eye">五　信還在寄</p>
+<h2>寄件人的下落</h2>
+<div class="box deepb c" style="left:128px;top:250px;width:386px;height:235px"><h3>南京</h3><p class="sm b">1942 年底</p><p>日本軍隊挖土，<br>挖到一個石盒</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:235px"><h3>石盒裡</h3><p>刻著字：<br><b>玄奘</b>的頭骨</p></div>
+<div class="box white c" style="left:980px;top:250px;width:386px;height:235px"><h3>分開</h3><p>一份一份，<br>送到不同的地方</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:235px"><h3>日月潭</h3><p class="sm b">1955 年</p><p>有一份從日本<br>來到台灣</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>寄件人，也寄丟了</h3><p>玄奘的書，流到日本，再回南京。</p><p>玄奘自己的頭骨，<br>也在南京被挖出來，<br><b>一部分到了日本，再到台灣</b>。</p><p>和他的書，走了很像的路。</p></div>
+<div class="box teal" style="left:980px;top:530px;width:812px;height:360px"><h3>您可以去看他</h3><p>南投日月潭邊，有一座<b>玄奘寺</b>，<br>1965 年蓋好。</p><p>下次去玩，可以上去站一下。</p><p>跟他說：<b>信，我們收到了。</b></p></div>
+<p class="src">發現的時間與分送的份數，各種記載不同。日月潭先供奉於玄光寺，後移玄奘寺。</p>
+<aside>再說一件奇妙的事。一九四二年底，戰爭當中，日本軍隊在南京挖土，挖到一個石盒，上面刻的字說，裡面是玄奘的頭骨。後來頭骨分成好幾份，送到不同的地方，有一份去了日本，一九五五年，又從日本來到台灣，現在供奉在日月潭的玄奘寺。他的書，流到日本，再回南京。他自己，也走了很像的路。下次去日月潭，可以上去站一下，跟他說，信，我們收到了。</aside>
+</section>
+<section data-n="35" id="places" lang="zh-Hant">
+<p class="eye">五　信還在寄</p>
+<h2>信分成好多份，寄到好多地方</h2>
+<table style="position:absolute;left:128px;top:206px;width:1664px">
+<tr><th style="width:18%">地方</th><th style="width:32%">誰</th><th style="width:50%">做了什麼</th></tr>
+<tr><td><b>台灣</b></td><td>印順、慈航、演培</td><td>寫思想史，也到處開課講唯識</td></tr>
+<tr><td><b>香港</b></td><td>羅時憲</td><td>把《述記》重新註解，一代一代教下去</td></tr>
+<tr><td><b>中國大陸</b></td><td>呂澂、韓鏡清</td><td>寫佛學史，從藏文翻譯唯識的書</td></tr>
+<tr><td><b>日本</b></td><td>各大學、奈良的寺院</td><td>一邊做研究，一邊守著老傳統</td></tr>
+</table>
+<div class="box white" style="left:128px;top:650px;width:812px;height:240px"><h3>印順的角度，不一樣</h3><p>他不替唯識當啦啦隊，<br>而是問：<b>它是怎麼一步一步長出來的？</b></p></div>
+<div class="box ochre" style="left:980px;top:650px;width:812px;height:240px"><h3>離我們很近</h3><p>今天台灣的佛學院、大學，<br>都還有<b>唯識的課</b>。</p></div>
+<p class="src">只列部分人物。印順《唯識學探源》1944 年出版，當時他還在四川。</p>
+<aside>戰爭以後，這封信分成好多份，寄到好多地方。台灣有印順法師寫思想史，慈航法師、演培法師到處開課講唯識。香港有羅時憲居士，把述記重新註解，一代一代教下去。大陸有呂澂寫佛學史，還有人從藏文翻譯唯識的書。日本的大學和奈良的寺院，也沒有停。印順法師的角度很特別，他不替唯識當啦啦隊，而是問，它是怎麼一步一步長出來的？今天在台灣，都還有唯識的課可以上。</aside>
+</section>
+<section data-n="36" id="nepal" lang="zh-Hant">
+<svg aria-label="漢文譯本與梵文原稿像兩封信" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="nepal-2A2430" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2430" stroke="none"/></marker></defs><rect x="170" y="260" width="330" height="210" rx="10" fill="#F2DDB6" stroke="#D3B27A" stroke-width="3"/><path d="M170 266 L335.0 381.8 L500 266" fill="none" stroke="#C79F5F" stroke-width="4"/><circle cx="335" cy="378" r="27" fill="#B83A28" opacity="1"/><rect x="690" y="260" width="330" height="210" rx="10" fill="#E9DDF0" stroke="#D3B27A" stroke-width="3"/><path d="M690 266 L855.0 381.8 L1020 266" fill="none" stroke="#C79F5F" stroke-width="4"/><circle cx="855" cy="378" r="27" fill="#B83A28" opacity="1"/><path d="M530 365 L660 365" fill="none" stroke="#2A2430" stroke-width="6" marker-end="url(#nepal-2A2430)"/><text x="335" y="520" text-anchor="middle" font-size="34" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">漢文的信</text><text x="855" y="520" text-anchor="middle" font-size="34" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">梵文的底稿</text></svg>
+<p class="eye">五　信還在寄</p>
+<h2>底稿，在尼泊爾</h2>
+<div class="box white" style="left:1168px;top:240px;width:624px;height:330px"><h3>1922 年，尼泊爾</h3><p>法國學者<b>列維</b>，<br>在尼泊爾找到舊的抄本。</p><p>是唯識最重要的兩本書，<br>印度的<b>原文</b>。</p></div>
+<div class="box ochre" style="left:128px;top:600px;width:812px;height:290px"><h3>等於找到寄件人的底稿</h3><p>以前只能讀翻譯，<br>現在可以<b>和原文對照</b>了。</p><p>1925 年在巴黎出版，全世界都能讀。</p></div>
+<div class="box teal" style="left:980px;top:600px;width:812px;height:290px"><h3>原來印度人也吵架</h3><p>窺基的《述記》早就記下來：<br>印度的老師們，說法不一樣。</p><p>有了原文，<b>看得更清楚了</b>。</p></div>
+<p class="src">兩本書是世親的《唯識二十論》與《唯識三十頌》；後者附有安慧的註解。發現年份依常見記載。</p>
+<aside>還有一封更早的信。一九二二年，就是歐陽竟無辦學校的同一年，法國學者列維在尼泊爾，找到舊的抄本，是唯識最重要的兩本書，二十頌和三十頌，印度的原文。以前大家只能讀翻譯，現在等於找到寄件人的底稿，可以對照了。窺基的述記早就記下來，印度的老師們，說法不一樣，也會吵架。有了原文，就看得更清楚。從這時候開始，唯識就不只是中國和日本的學問，而是全世界一起讀的學問。</aside>
+</section>
+<section data-n="37" id="today" lang="zh-Hant">
+<p class="eye">五　信還在寄</p>
+<h2>今天，我們怎麼讀這封信？</h2>
+<div class="box white t" style="left:128px;top:240px;width:528px;height:440px"><h3>歷史的讀法</h3><p><b>它從哪裡來？</b><br><br>比對梵文、藏文、漢文，<br>看它怎麼長出來。<br><br>大學裡最常見。</p></div>
+<div class="box teal t" style="left:696px;top:240px;width:528px;height:440px"><h3>哲學的讀法</h3><p><b>它說得對嗎？</b><br><br>和西方哲學、<br>研究心的科學，<br>坐下來談。<br><br>這二三十年很熱鬧。</p></div>
+<div class="box ochre t" style="left:1264px;top:240px;width:528px;height:440px"><h3>生活的讀法</h3><p><b>它幫得上我嗎？</b><br><br>生氣的時候，<br>看見故事是自己寫的。<br><br><b>這是它原來的目的。</b></p></div>
+<div class="box rust c" style="left:128px;top:720px;width:1664px;height:120px"><p class="lg">三種讀法，都很好；可是不要忘了第三種</p></div>
+<p class="src">三種讀法為本簡報的整理，實際上常常混在一起。</p>
+<aside>今天，全世界的人怎麼讀這封信？大概有三種讀法。第一種，歷史的讀法，問它從哪裡來，比對各種文字，大學裡最常見。第二種，哲學的讀法，問它說得對不對，和西方哲學、研究心的科學坐下來談，這二三十年很熱鬧。第三種，生活的讀法，問它幫得上我嗎？生氣的時候，看見故事是自己寫的。三種都很好，可是不要忘了第三種，因為玄奘和世親寫書，本來就是為了讓人少受一點苦。</aside>
+</section>
+<section data-n="38" id="try" lang="zh-Hant">
+<p class="eye">五　信還在寄</p>
+<h2>把信讀進生活裡：三個小練習</h2>
+<div class="box ochre t" style="left:128px;top:240px;width:528px;height:440px"><h3>看見故事</h3><p>已讀不回的時候，<br>先停三秒。<br><br>問自己：<br><b>「哪些是看到的？<br>哪些是我加上去的？」</b></p></div>
+<div class="box teal t" style="left:696px;top:240px;width:528px;height:440px"><h3>換一個人看</h3><p>和家人吵架以後，<br>用他的眼睛，<br>把事情講一遍。<br><br><b>「如果我是他，<br>我看到什麼？」</b></p></div>
+<div class="box rust t" style="left:1264px;top:240px;width:528px;height:440px"><h3>種一顆種子</h3><p>每天做一件<br>小小的好事。<br><br>倉庫會收下來，<br>以後會長出來。<br><br><b>「今天種了什麼？」</b></p></div>
+<div class="box mist c" style="left:128px;top:720px;width:1664px;height:130px"><p class="lg">一百卷的書，<b>可以從這三秒鐘開始讀</b></p></div>
+<p class="src">三個練習由本簡報依唯識的觀念改寫，不是固定的修行方法。</p>
+<aside>一百卷的書，回家怎麼讀？給您三個小練習。第一個，看見故事。別人已讀不回，先停三秒，問自己，哪些是看到的，哪些是我加上去的？第二個，換一個人看。和家人吵架以後，用他的眼睛，把事情講一遍。第三個，種一顆種子。每天做一件小小的好事，倉庫會收下來，以後會長出來。不用懂八識，也不用背名詞，一百卷的書，可以從這三秒鐘開始讀。</aside>
+</section>
+<section data-n="39" id="myths" lang="zh-Hant">
+<p class="eye">五　信還在寄</p>
+<h2>六個常見的誤會</h2>
+<table style="position:absolute;left:128px;top:196px;width:1664px">
+<tr><th style="width:42%">常聽到的說法</th><th style="width:58%">比較準確的說法</th></tr>
+<tr><td>唯識說「外面什麼都沒有」</td><td>它說的是：您看見的，已經被心加工過</td></tr>
+<tr><td>唯識在中國完全失傳了一千年</td><td>一直有人讀，只是少了最重要的詳解</td></tr>
+<tr><td>復興是出家人推動的</td><td>很多主角是在家人：官員、學者、報人</td></tr>
+<tr><td>日本把書「還給」中國</td><td>兩邊互相寄書，中國也寄過去</td></tr>
+<tr><td>熊十力的《新唯識論》就是唯識</td><td>它是新的哲學，更靠近儒家</td></tr>
+<tr><td>唯識就是佛教的心理學</td><td>有些地方像，可是目的不同</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:785px;width:1664px;height:110px"><p>想往下讀：網站「唯識復興」分類裡，有<b>人物、時間表、台灣和世界各地的研究，以及唯識經典</b>。</p></div>
+<p class="src">部分問題學界仍有不同看法，此處採較常見的說法。</p>
+<aside>結束以前，整理六個常見的誤會。唯識不是說外面什麼都沒有。唯識在中國也不是完全失傳，只是少了最重要的詳解。推動復興的，很多是在家人。書也不是單方面還回來的，兩邊互相寄。熊十力的新唯識論，是新的哲學，不等於唯識。最後，唯識和心理學有些地方像，可是目的不同。想往下讀，網站的唯識復興分類裡，有人物、時間表，還有台灣和世界各地的研究。</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="信封上的收件人改成了您" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="1220" y="330" width="540" height="370" rx="10" fill="#F2DDB6" stroke="#D3B27A" stroke-width="3"/><rect x="1620" y="360" width="110" height="130" fill="#FFFDF8"/><circle cx="1629" cy="360" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1629" cy="490" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1648" cy="360" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1648" cy="490" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1666" cy="360" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1666" cy="490" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1684" cy="360" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1684" cy="490" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1702" cy="360" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1702" cy="490" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1721" cy="360" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1721" cy="490" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1620" cy="368" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1730" cy="368" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1620" cy="384" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1730" cy="384" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1620" cy="401" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1730" cy="401" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1620" cy="417" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1730" cy="417" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1620" cy="433" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1730" cy="433" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1620" cy="449" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1730" cy="449" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1620" cy="466" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1730" cy="466" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1620" cy="482" r="5" fill="#F2DDB6" opacity="1"/><circle cx="1730" cy="482" r="5" fill="#F2DDB6" opacity="1"/><rect x="1634" y="374" width="82" height="102" fill="#5A3565"/><text x="1675.0" y="441.56" text-anchor="middle" font-size="46" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">唯</text><g transform="translate(1560 470) rotate(-14)" opacity=".85"><circle r="66" fill="none" stroke="#B83A28" stroke-width="5"/><circle r="54" fill="none" stroke="#B83A28" stroke-width="2.5"/><text x="0" y="-6" text-anchor="middle" font-size="24" font-weight="700" fill="#B83A28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">南京</text><text x="0" y="28" text-anchor="middle" font-size="20" font-weight="500" fill="#B83A28" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">已收到</text></g><text x="1262" y="410" text-anchor="start" font-size="26" font-weight="500" fill="#645B6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">寄件人　長安</text><text x="1262" y="560" text-anchor="start" font-size="26" font-weight="500" fill="#645B6C" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">收件人</text><text x="1262" y="620" text-anchor="start" font-size="54" font-weight="700" fill="#2A2430" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">您</text><path d="M1262 642 H1500" stroke="#C79F5F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">五　信還在寄</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:146px"><h3>1　書會不見，也會回來</h3><p>只要有一個地方，有一個人，還留著一份。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:146px"><h3>2　吵架，是因為認真</h3><p>老師和學生都在問：到底哪一個才對？</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:146px"><h3>3　信的內容，只有一句</h3><p>您看見的世界，有一部分是心寫上去的。</p></div>
+<p class="pin " style="left:128px;top:790px;width:1000px;color:#DACFE0">一千多年前，有人在長安寫了一封信。</p>
+<p class="pin lg" style="left:128px;top:840px;width:1000px;color:#E6B565"><b>現在，收件人是您。</b></p>
+<aside>最後，請您帶走三件事。第一，書會不見，也會回來，只要有一個地方，有一個人，還留著一份。第二，吵架，是因為認真，那些老師和學生，都在問，到底哪一個才對。第三，這封信寫了幾百卷，內容其實只有一句，您看見的世界，有一部分是心寫上去的。一千多年前，有人在長安寫了一封信，它寄丟過，被收藏過，被爭論過。現在，收件人是您。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
