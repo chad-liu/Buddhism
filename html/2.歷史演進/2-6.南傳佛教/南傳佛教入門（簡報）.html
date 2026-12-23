@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南傳佛教：一只空缽的旅行</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+:root{--ink:#2A2520;--paper:#FDFAF3;--mist:#F2E7D3;--deep:#2E1D15;--teal:#2C5B41;--ochre:#F0A53A;--rust:#A9431E;--soft:#635A4E}
+body{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',Arial,sans-serif;color:var(--ink)}
+section{padding:128px 128px 160px;background:#FDFAF3;color:#2A2520}
+section::after{content:attr(data-n);position:absolute;right:128px;bottom:60px;font-size:24px;color:#635A4E}
+section.dark{background:#2E1D15;color:#F9F1E2}
+section.dark::after{color:#DCCDB8}
+section.gold{background:#F0A53A;color:#2A2520}
+section.gold::after{color:#2A2520}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-weight:700;margin:0}
+h1{font-size:112px;line-height:1.25}
+h2{font-size:56px;line-height:1.25}
+h3{font-size:36px;line-height:1.35}
+p{margin:0;font-size:31px;line-height:1.5}
+.eye{position:absolute;left:128px;top:72px;width:1200px;font-size:24px;font-weight:700;color:#A9431E}
+.dark .eye{color:#F0A53A}
+.gold .eye{color:#2A2520}
+.src{position:absolute;left:128px;bottom:56px;width:1480px;font-size:24px;color:#635A4E}
+.dark .src{color:#DCCDB8}
+.box{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 24px;border-radius:10px}
+.c{text-align:center;align-items:center}
+.t{justify-content:flex-start}
+.white{background:#FBFCFA;color:#2A2520;border:2px solid #E2D6C2}
+.mist{background:#F2E7D3;color:#2A2520}
+.teal{background:#2C5B41;color:#F5FAF8}
+.deepb{background:#2E1D15;color:#F9F1E2}
+.ochre{background:#F0A53A;color:#2A2520}
+.rust{background:#A9431E;color:#FFF6EF}
+.ghost{border:2px dashed #B8AD9C;color:#2A2520}
+.ghostd{border:2px solid #8FAE93;color:#F9F1E2}
+.sm{font-size:26px}
+.lg{font-size:36px}
+.big{font-family:'Noto Serif TC','PMingLiU','Songti TC',Georgia,serif;font-size:56px;font-weight:700;line-height:1.3}
+.pin{position:absolute;margin:0}
+.acc{color:#A9431E}
+.b{font-weight:700}
+.tight{padding:8px 10px;gap:0}
+table{width:1664px;margin-top:32px;font-size:31px;line-height:1.45}
+th{font-weight:700;text-align:left;padding:15px 16px;color:#2C5B41}
+td{text-align:left;padding:15px 16px}
+
+html,body{margin:0;height:100%;background:#1D130E;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+aside{display:none}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #E2D6C2}
+#bar{position:fixed;right:16px;bottom:12px;display:flex;gap:6px;opacity:.25;transition:opacity .2s;z-index:5}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:500 15px/1 'Noto Sans TC','Microsoft JhengHei',sans-serif;padding:9px 12px;border:1px solid #B8AD9C;border-radius:6px;background:#2E1D15;color:#F9F1E2;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;box-sizing:border-box;padding:18px 28px 60px;background:#1D130E;color:#F9F1E2;font-size:20px;line-height:1.7;border-top:2px solid #F0A53A;display:none;z-index:4}
+body.notes #notes{display:block}
+body.grid{overflow:auto}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(384px,1fr));gap:18px;padding:24px 24px 80px}
+body.grid section{position:relative;visibility:visible;zoom:.2;cursor:pointer}
+body.grid section.on{outline:20px solid #F0A53A}
+body.grid #notes{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:none}#bar,#notes{display:none!important}
+#stage,body.grid #stage{position:static;transform:none!important;width:1920px;height:auto;display:block;padding:0}
+section,body.grid section{position:relative;visibility:visible;zoom:1;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;outline:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-n="1" id="cover" lang="zh-Hant" class="dark">
+<svg aria-label="日出前的一只缽" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1400" cy="470" r="250" fill="#A9431E" opacity="0.35"/><circle cx="1400" cy="470" r="195" fill="#F0A53A" opacity="0.9"/><g transform="translate(1400 560) scale(1.55 1.55)"><path d="M-150 0 C-150 95 -80 140 0 140 C80 140 150 95 150 0 Z" fill="#5A4636"/><rect x="-162" y="-16" width="324" height="28" rx="14" fill="#8A6B4F"/><path d="M-112 36 C-104 74 -78 100 -46 112" stroke="#F2E7D3" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/></g></svg>
+<p class="pin" style="left:128px;top:270px;width:760px;font-size:34px;font-weight:700;color:#F0A53A">給沒有佛學基礎的人</p>
+<h1 class="pin" style="left:128px;top:330px;width:960px;font-size:128px">南傳佛教</h1>
+<p class="pin big" style="left:128px;top:510px;width:800px;font-size:52px;color:#F2E7D3">一只空缽的旅行</p>
+<p class="pin" style="left:128px;top:610px;width:760px;font-size:34px;color:#DCCDB8">從一座島，走到您的早晨</p>
+<aside>歡迎大家。今天介紹南傳佛教，也就是斯里蘭卡、泰國、緬甸這些地方的佛教。很多人去曼谷玩，早上看過穿橘色衣服的出家人，捧著一個缽，安靜地走過街道。那個缽，出門的時候是空的。今天，我們就跟著這只空缽走一趟。它從印度出發，到了一座島，再走過整個東南亞，最後走進了醫院和學校，也可能走進您的早晨。</aside>
+</section>
+<section data-n="2" id="riddle" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>先帶著兩個問題出發</h2>
+<div class="box white t" style="left:128px;top:250px;width:812px;height:360px"><h3>謎題一</h3><p>在南傳佛教的國家，<br>出家人每天早上捧著<b>空缽</b>出門，<br>等人家把食物放進去。<br><br><b>為什麼不自己煮？</b></p></div>
+<div class="box teal t" style="left:980px;top:250px;width:812px;height:360px"><h3>謎題二</h3><p>很多人說：<br>南傳佛教，最接近佛陀。<br><br><b>那麼，它就是<br>「原裝」的佛教嗎？</b></p></div>
+<div class="box ochre c" style="left:128px;top:660px;width:1664px;height:110px"><p class="lg">第一題，第 21 頁回答；第二題，第 37 頁回答。</p></div>
+<p class="src">各地情形不同：有些寺院也有信眾到寺裡煮食、供養。</p>
+<aside>先請您帶著兩個問題。第一個，在泰國、緬甸，出家人每天早上捧著空缽出門，等人家放食物。他們有手有腳，寺院也有廚房，為什麼不自己煮？第二個，很多人說，南傳佛教最接近佛陀。那麼，它是不是就是原裝的佛教，一點都沒有變過？第一題看起來是小事，其實整個南傳佛教的社會，都藏在這個空缽裡。</aside>
+</section>
+<section data-n="3" id="five" lang="zh-Hant">
+<svg aria-label="南傳佛教五個主要國家的位置示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M160 420 L192 489 L253 524 L270 604 L300 696 L354 783 L403 719 L414 616 L461 581 L547 505 L590 466 L655 454 L672 489 L708 558 L715 604 L762 590 L788 604 L807 696 L803 776 L842 829 L870 820 L842 758 L833 684 L850 664 L889 696 L915 728 L945 770 L988 733 L1035 696 L1018 613 L966 540 L1005 480 L945 443 L870 466 L805 397 L773 328 L666 351 L580 351 L429 294 L343 282 L236 305 Z" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3" stroke-linejoin="round"/><ellipse cx="423" cy="800" rx="22" ry="34" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/><circle cx="423" cy="800" r="21" fill="#A9431E" opacity="1"/><text x="423" y="809" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><circle cx="752" cy="500" r="21" fill="#A9431E" opacity="1"/><text x="752" y="509" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><circle cx="859" cy="609" r="21" fill="#A9431E" opacity="1"/><text x="859" y="618" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><circle cx="906" cy="540" r="21" fill="#2C5B41" opacity="1"/><text x="906" y="549" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><circle cx="945" cy="687" r="21" fill="#2C5B41" opacity="1"/><text x="945" y="696" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><text x="386" y="512" text-anchor="middle" font-size="30" font-weight="700" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">印度</text></svg>
+<p class="eye">開場</p>
+<h2>五個國家，一種佛教</h2>
+<table style="position:absolute;left:1100px;top:210px;width:692px">
+<tr><th style="width:12%"></th><th style="width:44%">國家</th><th style="width:44%">佛教徒約占</th></tr>
+<tr><td>1</td><td><b>斯里蘭卡</b></td><td>七成</td></tr>
+<tr><td>2</td><td><b>緬甸</b></td><td>將近九成</td></tr>
+<tr><td>3</td><td><b>泰國</b></td><td>九成四</td></tr>
+<tr><td>4</td><td><b>寮國</b></td><td>六成多</td></tr>
+<tr><td>5</td><td><b>柬埔寨</b></td><td>九成七</td></tr>
+</table>
+<div class="box teal" style="left:1100px;top:720px;width:692px;height:170px"><h3>還有這些地方</h3><p>中國雲南的傣族、孟加拉、<br>越南南部，也有南傳佛教。</p></div>
+<p class="src">比例取自皮尤研究中心 2025 年報告（2020 年資料）。輪廓為示意簡圖，不代表任何國界主張。</p>
+<aside>先看地圖。南傳佛教主要在五個國家。左下角這座島，是斯里蘭卡，今天故事的起點。右邊這一片，是緬甸、泰國、寮國、柬埔寨。這些國家，大多數人都是佛教徒，泰國超過九成，柬埔寨更高。另外，中國雲南的傣族，也信南傳佛教。如果您去西雙版納，會覺得好像到了泰國。那裡的寺院，念的是同一套經。</aside>
+</section>
+<section data-n="4" id="map" lang="zh-Hant">
+<p class="eye">開場</p>
+<h2>今天的五段路</h2>
+<div class="box white" style="left:128px;top:240px;width:1064px;height:112px"><p><b class="lg">一　一座島，把聲音留住</b>　經典怎麼從嘴巴走到紙上</p></div>
+<div class="box ochre" style="left:278px;top:372px;width:1064px;height:112px"><p><b class="lg">二　斷了，就向鄰居借</b>　幾個國家互相救火</p></div>
+<div class="box teal" style="left:428px;top:504px;width:1064px;height:112px"><p><b class="lg">三　缽裡的一天</b>　出家人和村民怎麼過日子</p></div>
+<div class="box teal" style="left:578px;top:636px;width:1064px;height:112px"><p><b class="lg">四　他們怎麼修行</b>　四個觀察、一句祝福</p></div>
+<div class="box rust" style="left:728px;top:768px;width:1064px;height:112px"><p><b class="lg">五　走出寺院</b>　從緬甸禪堂到美國醫院</p></div>
+<p class="src">五段是為了方便理解，不是嚴格的歷史分期。</p>
+<aside>今天走五段路。第一段，一座島，看斯里蘭卡怎麼把佛陀的話留下來。第二段，看這些國家怎麼互相幫忙，誰家的佛教斷了，就向鄰居借。第三段，過一天出家人的生活，也看看村民怎麼過日子。第四段，談他們怎麼修行，會有幾個可以帶回家用的方法。最後一段，看這套方法怎麼走出寺院，走進美國的醫院。</aside>
+</section>
+<section data-n="5" id="name" lang="zh-Hant">
+<p class="eye">一　一座島，把聲音留住</p>
+<h2>同一個佛教，三個名字</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:24%">名字</th><th style="width:24%">誰取的</th><th style="width:52%">是什麼意思</th></tr>
+<tr><td><b>南傳佛教</b></td><td>看地圖的人</td><td>從印度往<b>南</b>走的那一條路</td></tr>
+<tr><td><b>上座部佛教</b></td><td>他們自己</td><td>「長老們的傳統」（Theravāda）</td></tr>
+<tr><td><b>小乘佛教</b></td><td>別人</td><td>「小車子」，是<b>不客氣</b>的說法</td></tr>
+</table>
+<div class="box rust" style="left:128px;top:600px;width:812px;height:290px"><h3>請不要再叫「小乘」</h3><p>這個詞，是大乘經典裡<br>用來批評別人的話。</p><p>1950 年，世界佛教徒聯誼會決定：<br>稱呼現在的佛教，<b>不再用這個詞</b>。</p></div>
+<div class="box white" style="left:980px;top:600px;width:812px;height:290px"><h3>一棵大樹，留下的一枝</h3><p>佛陀以後，僧團分成許多派。</p><p>在印度，這些派後來都消失了。<br>到島上的這一枝，<b>活到今天</b>。</p></div>
+<p class="src">漢傳、藏傳的出家戒律，也來自早期部派；此處說的是「整個教派」的延續。</p>
+<aside>第一段，先把名字弄清楚。同一個佛教，有三個名字。南傳佛教，是看地圖取的，從印度往南走的那一條路。上座部佛教，是他們自己的名字，意思是長老們的傳統。第三個，小乘，是別人取的，意思是小車子，坐不了幾個人，這是批評人的話。一九五零年，世界佛教徒聯誼會就決定不再這樣稱呼了。所以今天起，我們說南傳，或者上座部。</aside>
+</section>
+<section data-n="6" id="relay" lang="zh-Hant">
+<svg aria-label="佛教傳入斯里蘭卡的接力" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="relay-2A2520" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2520" stroke="none"/></marker></defs><path d="M518 367 L542 367" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#relay-2A2520)"/><path d="M944 367 L968 367" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#relay-2A2520)"/><path d="M1370 367 L1394 367" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#relay-2A2520)"/></svg>
+<p class="eye">一　一座島，把聲音留住</p>
+<h2>國王的兒子，和一根樹枝</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:235px"><h3>佛陀</h3><p class="sm b">約前五世紀</p><p>在印度<br>說法四十多年</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:235px"><h3>阿育王</h3><p class="sm b">約前三世紀</p><p>統一印度，<br>派人到各地</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:235px"><h3>摩哂陀</h3><p class="sm b">國王的兒子</p><p>帶著教法，<br>到了島上</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:235px"><h3>斯里蘭卡</h3><p class="sm b">島上的國王</p><p>蓋了寺院，<br>請他們住下</p></div>
+<div class="box white" style="left:128px;top:530px;width:1000px;height:360px"><h3>國王的考試：芒果樹</h3><p>「這棵是什麼樹？」「芒果樹。」</p><p>「還有別的芒果樹嗎？」「有很多。」</p><p>「除了那些芒果樹，和不是芒果的樹，還有樹嗎？」<br>「有，<b>就是眼前這一棵</b>。」</p><p>摩哂陀想：這個國王，聽得懂佛法。</p></div>
+<div class="box teal" style="left:1168px;top:530px;width:624px;height:360px"><h3>一根樹枝</h3><p>國王的女兒也來了，<br>帶來一根菩提樹枝。</p><p>傳說就是佛陀坐過的<br>那棵樹的分枝。</p><p>這棵樹，<b>今天還活著</b>。</p></div>
+<p class="src">故事見斯里蘭卡史書《大史》，屬傳統記載，對話為大意。菩提樹在阿努拉德普勒。</p>
+<aside>佛陀的教法怎麼到了島上？大約兩千兩百多年前，印度的阿育王派人到各地去，其中一位，傳統說是他的兒子，叫摩哂陀。他在山上遇到島上的國王，先出了一道題。這是什麼樹？芒果樹。還有別的芒果樹嗎？有很多。除了那些，和不是芒果的樹，還有樹嗎？國王說，有，就是眼前這一棵。摩哂陀就放心了。後來他的妹妹也來了，帶來一根菩提樹的樹枝，這棵樹今天還活著。</aside>
+</section>
+<section data-n="7" id="voice" lang="zh-Hant">
+<p class="eye">一　一座島，把聲音留住</p>
+<h2>一種只有聲音的語言</h2>
+<table style="position:absolute;left:128px;top:220px;width:1000px">
+<tr><th style="width:40%">用哪國的字母寫</th><th style="width:60%">同一句話</th></tr>
+<tr><td>斯里蘭卡（僧伽羅文）</td><td><span lang="si">බුද්ධං සරණං ගච්ඡාමි</span></td></tr>
+<tr><td>緬甸文</td><td><span lang="my">ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ</span></td></tr>
+<tr><td>泰文</td><td><span lang="th">พุทฺธํ สรณํ คจฺฉามิ</span></td></tr>
+<tr><td>羅馬字母</td><td>Buddhaṃ saraṇaṃ gacchāmi</td></tr>
+</table>
+<div class="box ochre c" style="left:1168px;top:250px;width:624px;height:350px"><p>念起來都差不多：</p><p class="big" style="font-size:44px">布當　薩拉南<br>嘎恰米</p><p style="margin-top:14px"><b>「我皈依佛。」</b></p></div>
+<div class="box white" style="left:128px;top:670px;width:812px;height:220px"><h3>巴利語：只有聲音，沒有字母</h3><p>這是印度的古老語言，用來記佛陀的話。<br>到了哪一國，就借哪一國的字母來寫。</p></div>
+<div class="box teal" style="left:980px;top:670px;width:812px;height:220px"><h3>所以，他們聽得懂彼此</h3><p>泰國人和斯里蘭卡人，平常說話不通。<br>可是一起念經，<b>聲音合得起來</b>。</p></div>
+<p class="src">中文注音只是約略；各國念誦的口音略有不同。佛陀平常說的話與巴利語相近，但未必相同。</p>
+<aside>南傳佛教用的語言，叫巴利語。它很特別，只有聲音，沒有自己的字母。到了斯里蘭卡，就用斯里蘭卡的字母寫，到了泰國，就用泰文字母寫。您看這張表，四種字長得完全不一樣，念起來卻差不多，布當，薩拉南，嘎恰米，意思是我皈依佛。所以一個泰國人和一個斯里蘭卡人，平常說話不通，一起念經，聲音卻合得起來。</aside>
+</section>
+<section data-n="8" id="written" lang="zh-Hant">
+<svg aria-label="經典從口傳到書寫的四個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="written-2A2520" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2520" stroke="none"/></marker></defs><path d="M518 357 L542 357" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#written-2A2520)"/><path d="M944 357 L968 357" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#written-2A2520)"/><path d="M1370 357 L1394 357" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#written-2A2520)"/></svg>
+<p class="eye">一　一座島，把聲音留住</p>
+<h2>差一點就忘光了</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:215px"><h3>會背的人</h3><p>經典全靠<br>背在心裡</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:215px"><h3>戰爭</h3><p>外敵打進來，<br>國王逃走了</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:215px"><h3>饑荒</h3><p>很多出家人<br>餓死、離開</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:215px"><h3>寫下來</h3><p>刻在棕櫚葉上，<br>約前一世紀</p></div>
+<div class="box white" style="left:128px;top:510px;width:812px;height:380px"><h3>最怕的不是死，是忘記</h3><p>一個會背經的人倒下，<br>就有一部經跟著不見。</p><p>傳說有些出家人，餓得坐不住，<br>就躺著，繼續背。</p><p>於是他們決定：<b>不能只靠記憶了</b>。</p></div>
+<div class="box teal" style="left:980px;top:510px;width:812px;height:380px"><h3>可是，到今天還有人背</h3><p>1954 年，緬甸的明昆長老，<br>背出<b>一萬六千頁</b>經文。</p><p>這件事，寫進了《金氏世界紀錄》。</p><p>緬甸現在還有國家考試，<br>專門考背三藏的人。</p></div>
+<p class="src">寫下三藏一事見《島史》《大史》；饑荒細節出自後來的註釋書。頁數依《金氏》記載。</p>
+<aside>佛陀說的話，最早沒有寫下來，全靠背。幾百年後，斯里蘭卡遇到戰爭，又遇到大饑荒，很多出家人餓死了。一個會背經的人倒下，就有一部經跟著不見。傳說有些人餓得坐不住，就躺在地上，繼續背。後來大家決定，不能只靠記憶了，把經典刻在棕櫚葉上。這是大約兩千年前的事。不過到今天，還有人背，緬甸的明昆長老，一九五四年背出一萬六千頁。</aside>
+</section>
+<section data-n="9" id="basket" lang="zh-Hant">
+<p class="eye">一　一座島，把聲音留住</p>
+<h2>三個籃子，裝下所有的話</h2>
+<div class="box white t" style="left:128px;top:250px;width:528px;height:290px"><h3>第一籃：律</h3><p><b>怎麼一起過日子</b><br><br>出家人的規矩，<br>和每條規矩的由來。</p></div>
+<div class="box ochre t" style="left:696px;top:250px;width:528px;height:290px"><h3>第二籃：經</h3><p><b>佛陀說過的話</b><br><br>長的、中等的、短的，<br>一共分成五部。</p></div>
+<div class="box teal t" style="left:1264px;top:250px;width:528px;height:290px"><h3>第三籃：論</h3><p><b>把心拆開來看</b><br><br>後來的老師，<br>細細分析、整理。</p></div>
+<div class="box white" style="left:128px;top:580px;width:812px;height:310px"><h3>為什麼叫「三藏」？</h3><p>原來的字，意思是<b>三個籃子</b>。</p><p>漢傳也有類似的經，叫《阿含經》。<br>兩邊分開傳了一千多年，<br>內容卻有<b>很多地方對得起來</b>。</p></div>
+<div class="box rust" style="left:980px;top:580px;width:812px;height:310px"><h3>世界上最大的一本書</h3><p>十九世紀，緬甸的敏東王，<br>把三藏刻在 <b>729 塊</b>大理石上。</p><p>每一塊石頭，住一座小白塔。<br>現在是聯合國的「世界記憶」。</p></div>
+<p class="src">石刻三藏在曼德勒固都陶佛塔，2013 年列入聯合國教科文組織《世界記憶名錄》。</p>
+<aside>寫下來的經典，叫三藏，原來的意思是三個籃子。第一籃是律，講出家人怎麼一起過日子。第二籃是經，佛陀說過的話。第三籃是論，後來的老師把心拆開來，細細分析。漢傳佛教也有類似的經，叫阿含經，兩邊分開傳了一千多年，內容卻有很多地方對得起來。十九世紀，緬甸的國王把三藏刻在七百二十九塊大理石上，被稱為世界上最大的一本書。</aside>
+</section>
+<section data-n="10" id="faxian" lang="zh-Hant">
+<svg aria-label="白絹扇示意圖" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M1480 440 L1310 330 A205 205 0 0 1 1650 330 Z" fill="#FBF6EA" stroke="#B8AD9C" stroke-width="4"/><path d="M1480 440 L1370 278" stroke="#B8AD9C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1480 440 L1425 250" stroke="#B8AD9C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1480 440 L1480 240" stroke="#B8AD9C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1480 440 L1535 250" stroke="#B8AD9C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1480 440 L1590 278" stroke="#B8AD9C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M1480 440 L1480 530" stroke="#8A6B4F" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">一　一座島，把聲音留住</p>
+<h2>一千六百年前，有位中國人來過</h2>
+<div class="box deepb c" style="left:128px;top:240px;width:1000px;height:300px"><p class="big" style="font-size:44px;line-height:1.5">「見商人以一白絹扇供養，<br>不覺悽然，淚下滿目。」</p><p style="margin-top:12px">法顯，在斯里蘭卡的佛像旁邊</p></div>
+<div class="box white" style="left:128px;top:570px;width:812px;height:320px"><h3>一把扇子，哭了</h3><p>他離開中國十多年，<br>同伴有的回去，有的死在路上。</p><p>忽然看見<b>一把白絹扇</b>，<br>那是家鄉的東西，眼淚就掉下來了。</p></div>
+<div class="box teal" style="left:980px;top:570px;width:812px;height:320px"><h3>他看見島上有好幾座大寺</h3><p>無畏山寺：五千人，各種經典都讀。<br>大寺：三千人，守著老傳統。</p><p>十二世紀，國王要大家合成一家。<br><b>留下來的，是大寺這一派。</b></p></div>
+<p class="src">引自《法顯傳》，標點為本簡報所加；另有版本作「晉地一白絹扇」。扇子為示意圖。</p>
+<aside>大約一千六百年前，有一位中國的出家人到過這座島，他叫法顯。他六十多歲才出發去印度找經典。走了十多年，同伴有的回去，有的死在路上。有一天在島上的佛像旁邊，他看見有人拿一把白絹扇來供養，那是家鄉的東西，忽然就哭了。他也記下來，島上有好幾座大寺。無畏山寺什麼經都讀，大寺守著老傳統。後來留下來的，是大寺。</aside>
+</section>
+<section data-n="11" id="ghosa" lang="zh-Hant">
+<p class="eye">一　一座島，把聲音留住</p>
+<h2>把一本書寫三次的人</h2>
+<div class="box white" style="left:128px;top:240px;width:812px;height:330px"><h3>考試：把同一本書寫三次</h3><p>五世紀，印度來了一位學者，叫<b>覺音</b>。<br>大寺先考他：用兩句詩，寫一本書。</p><p>傳說天神兩次把書藏起來，他就再寫。<br>寫到第三次，書回來了，<b>三本一字不差</b>。</p></div>
+<div class="box ochre" style="left:980px;top:240px;width:812px;height:330px"><h3>這本書，叫《清淨道論》</h3><p>像一本<b>修行的使用說明書</b>：</p><p>怎麼守規矩，怎麼讓心安靜，<br>怎麼看清楚。一步一步寫下來。</p><p>今天南傳的老師，還在用它。</p></div>
+<div class="box teal" style="left:128px;top:600px;width:1664px;height:290px"><h3>他為什麼重要？</h3><p>島上的老師，幾百年來留下很多解釋，用的是<b>島上的話</b>，外國人看不懂。</p><p>覺音把它們整理好，翻成<b>巴利語</b>。從此，緬甸人、泰國人都能讀。</p><p>所以我們今天認識的南傳佛教，是佛陀的話，<b>加上覺音的眼鏡</b>。</p></div>
+<p class="src">寫三次的故事見《大史》續篇，屬傳說。大寺給的兩句詩，出自《相應部》。</p>
+<aside>第一段的最後，要認識一個人，叫覺音。五世紀，他從印度來到島上，想讀大寺的書。大寺先考他，寫出來的，就是清淨道論。傳說寫好以後，天神把書藏起來，他再寫，又不見，寫到第三次，前面兩本回來了，三本一字不差。這本書像修行的使用說明書。更重要的是，他把島上的解釋翻成巴利語，外國人才讀得懂。所以今天的南傳佛教，是佛陀的話，加上覺音的眼鏡。</aside>
+</section>
+<section data-n="12" id="chain" lang="zh-Hant">
+<svg aria-label="十支蠟燭點亮一支新的蠟燭" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="chain-A9431E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A9431E" stroke="none"/></marker></defs><g transform="translate(170 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><g transform="translate(258 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><g transform="translate(346 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><g transform="translate(434 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><g transform="translate(522 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><g transform="translate(610 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><g transform="translate(698 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><g transform="translate(786 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><g transform="translate(874 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><g transform="translate(962 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g><path d="M1090 480 L1210 480" fill="none" stroke="#A9431E" stroke-width="7" marker-end="url(#chain-A9431E)"/><g transform="translate(1300 430) scale(1.15)"><path d="M0 -58 C20 -34 18 -14 0 -8 C-18 -14 -20 -34 0 -58 Z" fill="#F0A53A"/><rect x="-16" y="0" width="32" height="110" rx="5" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/></g></svg>
+<p class="eye">二　斷了，就向鄰居借</p>
+<h2>出家，像點蠟燭</h2>
+<p class="pin " style="left:128px;top:590px;width:960px;text-align:center;color:#635A4E">十位合格的出家人</p>
+<p class="pin " style="left:1180px;top:590px;width:240px;text-align:center;color:#635A4E">一位新人</p>
+<div class="box ochre c" style="left:1440px;top:270px;width:352px;height:300px"><h3>規定</h3><p>要有十位在場，<br>才能受大戒。</p><p>很偏遠的地方，<br>五位也可以。</p></div>
+<div class="box white" style="left:128px;top:670px;width:812px;height:220px"><h3>蠟燭要用蠟燭來點</h3><p>一個人不能自己宣布「我出家了」。<br>要由前面的人，把火傳給您。</p></div>
+<div class="box rust" style="left:980px;top:670px;width:812px;height:220px"><h3>那麼，如果全部熄了呢？</h3><p>戰爭、饑荒，剩不到五個人，<br><b>整個國家，就再也沒有人能出家了。</b></p></div>
+<p class="src">此處指受具足戒（正式成為比丘）；沙彌出家的條件較寬。</p>
+<aside>第二段，講一件很特別的事。在佛教裡，一個人不能自己宣布，我出家了。要有十位合格的出家人在場，很偏遠的地方，至少也要五位。所以出家像點蠟燭，一定要用前面的火，點後面的火。那問題就來了，如果遇到戰爭、饑荒，全國剩不到五個人，會怎麼樣？火就熄了。經書還在，寺院還在，可是再也沒有人能出家。</aside>
+</section>
+<section data-n="13" id="borrow" lang="zh-Hant">
+<p class="eye">二　斷了，就向鄰居借</p>
+<h2>火熄了，就向鄰居借</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:20%">年代</th><th style="width:52%">誰家需要</th><th style="width:28%">向誰借火</th></tr>
+<tr><td><b>十一世紀</b></td><td>斯里蘭卡，打仗打到快沒人了</td><td>緬甸</td></tr>
+<tr><td><b>十四世紀</b></td><td>泰國的素可泰，想要更嚴謹的傳承</td><td>斯里蘭卡這一系</td></tr>
+<tr><td><b>1476 年前後</b></td><td>緬甸的國王，派二十二位長老坐船去</td><td>斯里蘭卡</td></tr>
+<tr><td><b>1753 年</b></td><td>斯里蘭卡，又斷了</td><td>泰國</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:670px;width:812px;height:220px"><h3>借出去的，幾百年後借回來</h3><p>泰國的火，是從斯里蘭卡來的。<br>四百年後，斯里蘭卡再向泰國借。</p></div>
+<div class="box ochre" style="left:980px;top:670px;width:812px;height:220px"><h3>到今天還記得</h3><p>斯里蘭卡最大的一派出家人，<br>名字就叫<b>「暹羅派」</b>。暹羅，就是泰國。</p></div>
+<p class="src">1476 年一事見緬甸〈卡利亞尼碑銘〉；1753 年由泰國的優波離長老主持。</p>
+<aside>火熄了怎麼辦？向鄰居借。十一世紀，斯里蘭卡打仗打到快沒有出家人了，就向緬甸請。十四世紀，泰國向斯里蘭卡這一系學。十五世紀，換緬甸派二十二位長老坐船去斯里蘭卡。到了一七五三年，斯里蘭卡又斷了，這次向泰國借。您看，借出去的火，幾百年後又借回來。所以今天斯里蘭卡最大的一派出家人，名字就叫暹羅派，暹羅就是泰國。</aside>
+</section>
+<section data-n="14" id="spread" lang="zh-Hant">
+<p class="eye">二　斷了，就向鄰居借</p>
+<h2>從國王的宮殿，走進每個村子</h2>
+<div class="box ochre c" style="left:128px;top:250px;width:386px;height:240px"><h3>緬甸</h3><p class="sm b">十一世紀起</p><p>蒲甘的國王<br>蓋了幾千座塔</p></div>
+<div class="box rust c" style="left:554px;top:250px;width:386px;height:240px"><h3>泰國</h3><p class="sm b">十三世紀起</p><p>素可泰王朝<br>大力支持</p></div>
+<div class="box teal c" style="left:980px;top:250px;width:386px;height:240px"><h3>柬埔寨</h3><p class="sm b">約十三、十四世紀</p><p>從國王的神廟，<br>走進村子</p></div>
+<div class="box white c" style="left:1406px;top:250px;width:386px;height:240px"><h3>寮國</h3><p class="sm b">十四世紀</p><p>法昂王<br>帶進來</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>那裡本來不是一張白紙</h3><p>在這以前，東南亞早就有<br>印度教、大乘佛教，和自己的神。</p><p>吳哥窟，一開始是<b>印度教的神廟</b>，<br>後來才變成佛寺。</p></div>
+<div class="box teal" style="left:980px;top:530px;width:812px;height:360px"><h3>為什麼一般人喜歡它？</h3><p>不用蓋很大的神廟，<br>也不用養一大群祭司。</p><p>一個村子，一間寺，幾位出家人。<br>寺院教小孩識字，也照顧老人。</p><p><b>寺院，就是村子的學校。</b></p></div>
+<p class="src">年代為概略；各地更早就有不同佛教流傳。寺院教育主要以男孩為對象。</p>
+<aside>南傳佛教怎麼走進東南亞？十一世紀，緬甸蒲甘的國王很支持，蓋了幾千座塔。十三世紀，泰國的素可泰王朝。再來是柬埔寨和寮國。不過，那裡本來不是一張白紙，早就有印度教、大乘佛教，和自己的神。有名的吳哥窟，一開始就是印度教的神廟。南傳佛教能留下來，是因為走進了村子。一個村子，一間寺，寺院教小孩識字，就是村子的學校。</aside>
+</section>
+<section data-n="15" id="nuns" lang="zh-Hant">
+<svg aria-label="比丘尼傳承的四個階段" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="nuns-2A2520" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2520" stroke="none"/></marker></defs><path d="M518 370 L542 370" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#nuns-2A2520)"/><path d="M944 370 L968 370" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#nuns-2A2520)"/><path d="M1370 370 L1394 370" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#nuns-2A2520)"/></svg>
+<p class="eye">二　斷了，就向鄰居借</p>
+<h2>繞了一千五百年的一把火</h2>
+<div class="box ochre c" style="left:128px;top:250px;width:386px;height:240px"><h3>約 433 年</h3><p class="sm b">斯里蘭卡 → 南京</p><p>比丘尼坐船來，<br>幫三百多位受戒</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:240px"><h3>之後</h3><p class="sm b">中國 → 韓國、台灣</p><p>這把火<br>一直傳下來</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:240px"><h3>約十一世紀</h3><p class="sm b">斯里蘭卡</p><p>戰亂中，<br>比丘尼的火熄了</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:240px"><h3>1996、1998 年</h3><p class="sm b">在印度</p><p>韓國、台灣的法師，<br>幫她們點回去</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>一千五百年後，還了回去</h3><p>當年斯里蘭卡的女法師，<br>把火送到中國。</p><p>一千五百多年後，漢傳的女法師，<br>幫忙把火<b>送回斯里蘭卡</b>。</p><p>現在那裡有好幾百位比丘尼。</p></div>
+<div class="box mist" style="left:980px;top:530px;width:812px;height:360px"><h3>可是，還沒有吵完</h3><p>泰國、緬甸的僧團，多半<b>不承認</b>。<br>他們說：規定要兩邊都是南傳的。</p><p>也有很多法師說：佛陀允許過，<br>就可以重新開始。</p><p>許多女性，只能守八條或十條戒。</p></div>
+<p class="src">433 年一說 434 年。1998 年菩提迦耶的戒會由台灣佛光山主辦。各方理由為簡化說明。</p>
+<aside>最動人的一次借火，是女眾。大約四三三年，斯里蘭卡的比丘尼坐船到南京，幫三百多位中國女性受戒，這把火從此傳到韓國、台灣。可是到了十一世紀，斯里蘭卡自己的比丘尼，在戰亂中消失了。一直到一九九六年和一九九八年，韓國和台灣的法師幫忙，在印度替斯里蘭卡的女性受戒，把火還了回去。不過這件事還沒有吵完，泰國和緬甸的僧團，多半不承認。</aside>
+</section>
+<section data-n="16" id="broken" lang="zh-Hant">
+<svg aria-label="八位出家人，五位變成灰色" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><g transform="translate(230 430) scale(0.95)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#CFC4B2"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(348 430) scale(0.95)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#CFC4B2"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(466 430) scale(0.95)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#CFC4B2"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(584 430) scale(0.95)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#CFC4B2"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(702 430) scale(0.95)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#CFC4B2"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(820 430) scale(0.95)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#D9822B"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(938 430) scale(0.95)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#D9822B"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(1056 430) scale(0.95)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#D9822B"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g></svg>
+<p class="eye">二　斷了，就向鄰居借</p>
+<h2>最近的一次，差點熄滅</h2>
+<p class="pin " style="left:128px;top:600px;width:1000px;text-align:center;color:#635A4E">每八位出家人，有五位被殺（1980 年的估計）</p>
+<div class="box deepb" style="left:1168px;top:240px;width:624px;height:390px"><h3>1975–1979 年</h3><p>紅色高棉統治柬埔寨。</p><p>寺院變成倉庫、監獄。<br>出家人被迫脫下袈裟。</p><p>到了 1979 年，<br>剩下<b>不到一百位</b>，<br>多半逃在越南。</p></div>
+<div class="box white" style="left:128px;top:670px;width:812px;height:220px"><h3>七位老人</h3><p>1979 年 9 月，在首都的一座寺院，<br><b>七位</b>還俗的老法師，重新穿上袈裟。</p></div>
+<div class="box teal" style="left:980px;top:670px;width:812px;height:220px"><h3>鄰居又來幫忙了</h3><p>來幫他們受戒的，是從越南來的南傳法師。<br>兩年後，出家人回到<b>五百位</b>左右。</p></div>
+<p class="src">死亡比例是當時的估計，並非精確統計。這場受戒由政府主辦，也有人質疑它的效力。</p>
+<aside>最近的一次，離我們不遠。一九七五年到一九七九年，紅色高棉統治柬埔寨，出家人被迫脫下袈裟。一九八零年有人估計，每八位出家人，就有五位被殺。到一九七九年，剩下不到一百位，多半逃在越南。那年九月，在首都的一座寺院，七位老法師重新穿上袈裟。來幫忙的，是越南來的南傳法師。兩年後，回到五百位左右。火，又點起來了。</aside>
+</section>
+<section data-n="17" id="morning" lang="zh-Hant">
+<svg aria-label="清晨托缽的一排出家人" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1020" cy="400" r="120" fill="#F0A53A" opacity="0.35"/><circle cx="1020" cy="400" r="84" fill="#F0A53A" opacity="0.8"/><g transform="translate(240 455) scale(1.15)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#D9822B"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(405 455) scale(1.15)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#D9822B"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(570 455) scale(1.15)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#D9822B"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(735 455) scale(1.15)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#D9822B"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><path d="M128 622 H1120" stroke="#B8AD9C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">三　缽裡的一天</p>
+<h2>天剛亮，一排安靜的人</h2>
+<div class="box ochre" style="left:1168px;top:240px;width:624px;height:390px"><h3>早上六點</h3><p>一排人，赤腳走過來。</p><p>不說話，不看人，也不挑。<br>放什麼進去，就吃什麼。</p><p>村民蹲下來，或跪著，<br>把飯放進缽裡。</p></div>
+<div class="box white" style="left:128px;top:670px;width:812px;height:220px"><h3>他們不說「謝謝」</h3><p>不是沒禮貌。在那裡，說謝謝的是村民：<br><b>「謝謝您，給我布施的機會。」</b></p></div>
+<div class="box teal" style="left:980px;top:670px;width:812px;height:220px"><h3>所以，不叫「討飯」</h3><p>討飯的人會開口要。<br>他們不開口，只是<b>安靜地走過去</b>。</p></div>
+<p class="src">托缽時間與方式，各國、各寺不同。人形為示意圖。</p>
+<aside>第三段，我們來過一天。早上六點，天剛亮，一排人赤腳走過來。他們不說話，不看人，也不挑，放什麼進去，就吃什麼。有意思的是，他們不說謝謝。這不是沒禮貌。在那裡，說謝謝的是村民，謝謝您，給我布施的機會。所以這不叫討飯。討飯的人會開口要，他們不開口，只是安靜地走過去。</aside>
+</section>
+<section data-n="18" id="day" lang="zh-Hant">
+<p class="eye">三　缽裡的一天</p>
+<h2>一天只有上午吃飯</h2>
+<table style="position:absolute;left:128px;top:220px;width:1000px">
+<tr><th style="width:30%">時間</th><th style="width:70%">做什麼</th></tr>
+<tr><td><b>清晨四點</b></td><td>起床，念經，打坐</td></tr>
+<tr><td><b>天亮</b></td><td>出門托缽</td></tr>
+<tr><td><b>上午</b></td><td>吃飯。有人一天只吃這一餐</td></tr>
+<tr><td><b>中午以後</b></td><td><b>不再吃東西</b>；讀經、掃地、教學生</td></tr>
+<tr><td><b>晚上</b></td><td>念經，打坐，睡覺</td></tr>
+</table>
+<div class="box rust" style="left:1168px;top:250px;width:624px;height:460px"><h3>為什麼中午以後不吃？</h3><p>第一，<b>不麻煩人</b>。<br>村民一天只要準備一次。</p><p>第二，<b>省下時間</b>。<br>下午和晚上，可以好好修行。</p><p>第三，<b>不貪吃</b>。<br>吃，是為了活著。</p></div>
+<div class="box mist c" style="left:128px;top:755px;width:1664px;height:135px"><p class="lg">水可以喝。生病的時候，也有通融的規定。</p></div>
+<p class="src">作息為常見的例子，各寺不同。戒律說的是從正午到隔天天亮不吃正餐。</p>
+<aside>一天是怎麼過的？清晨四點起床，念經，打坐。天亮去托缽，上午吃飯，有人一天只吃這一餐。中午以後，就不再吃東西了。為什麼？第一，不麻煩人，村民一天只要準備一次。第二，省下時間，下午和晚上好好修行。第三，不貪吃，吃是為了活著。當然，水可以喝，生病的時候也有通融，不是要把人餓壞。</aside>
+</section>
+<section data-n="19" id="rules" lang="zh-Hant">
+<p class="eye">三　缽裡的一天</p>
+<h2>規矩很多，每一條都有故事</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:42%">規矩</th><th style="width:58%">背後的用意</th></tr>
+<tr><td>吃的東西，<b>不留到明天</b></td><td>每天都要回到人群裡</td></tr>
+<tr><td><b>不碰錢</b></td><td>不必擔心，也不必計較</td></tr>
+<tr><td><b>不隨便砍樹、拔草</b></td><td>村民覺得那裡住著生命</td></tr>
+<tr><td><b>不能說自己有神通</b></td><td>別人才不會被騙</td></tr>
+</table>
+<div class="box teal" style="left:128px;top:670px;width:812px;height:220px"><h3>比丘 227 條，比丘尼 311 條</h3><p>每半個月，大家聚在一起念一次。<br>做錯了，就說出來。</p></div>
+<div class="box ochre" style="left:980px;top:670px;width:812px;height:220px"><h3>漢傳用的，是另一派的版本</h3><p>250 條左右。數字不一樣，<br><b>大部分的內容是相同的</b>。</p></div>
+<p class="src">真有體驗而對外人說，也是犯戒；說謊則最嚴重。今日各寺對「不碰錢」的做法寬嚴不一。</p>
+<aside>出家人的規矩很多，南傳的比丘有兩百二十七條。聽起來很嚇人，可是每一條，背後都有用意。吃的東西不能留到明天，這樣每天都要回到人群裡。不碰錢，就不必擔心，也不必計較。不能說自己有神通，別人才不會被騙。每半個月，大家聚在一起念一次，做錯了，就說出來。漢傳用的是另一派的版本，兩百五十條左右，大部分的內容是相同的。</aside>
+</section>
+<section data-n="20" id="meat" lang="zh-Hant">
+<svg aria-label="三淨肉的三個條件" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="meat-2A2520" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2520" stroke="none"/></marker></defs><path d="M660 360 L684 360" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#meat-2A2520)"/><path d="M1228 360 L1252 360" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#meat-2A2520)"/></svg>
+<p class="eye">三　缽裡的一天</p>
+<h2>南傳的出家人，吃不吃素？</h2>
+<div class="box white c" style="left:128px;top:250px;width:528px;height:220px"><h3>沒看見</h3><p>沒看見<br>牠為我被殺</p></div>
+<div class="box ochre c" style="left:696px;top:250px;width:528px;height:220px"><h3>沒聽見</h3><p>沒有人說<br>是為我殺的</p></div>
+<div class="box teal c" style="left:1264px;top:250px;width:528px;height:220px"><h3>沒懷疑</h3><p>也沒有理由<br>這樣懷疑</p></div>
+<div class="box white" style="left:128px;top:515px;width:812px;height:375px"><h3>南傳：給什麼，吃什麼</h3><p>三個都沒有，就可以吃，<br>叫做<b>「三淨肉」</b>。</p><p>缽伸出去，就不能挑。<br>窮人家只有魚，就吃魚。</p><p>挑著吃，反而是增加別人的負擔。</p></div>
+<div class="box rust" style="left:980px;top:515px;width:812px;height:375px"><h3>漢傳：為什麼吃素？</h3><p>中國的寺院自己種田、自己煮飯，<br>可以選擇吃什麼。</p><p>六世紀，<b>梁武帝</b>大力提倡，<br>從此成為漢傳的傳統。</p><p>兩邊的理由不同，都是為了少傷害。</p></div>
+<p class="src">有些肉不論如何都不可吃，如人、象、馬、狗、蛇等。漢傳吃素也依據幾部大乘經典。</p>
+<aside>很多人第一次去泰國，都會嚇一跳，出家人怎麼吃肉？南傳的規定是三淨肉，沒看見牠為我被殺，沒聽見，也沒有理由懷疑，就可以吃。因為缽伸出去就不能挑，窮人家只有魚，就吃魚。漢傳不一樣，寺院自己種田煮飯，可以選擇，加上六世紀梁武帝大力提倡，就成了吃素的傳統。兩邊的理由不同，用心都是少傷害。南傳也有人選擇吃素。</aside>
+</section>
+<section data-n="21" id="pair" lang="zh-Hant">
+<svg aria-label="村民與出家人互相給予" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="pair-2C5B41" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2C5B41" stroke="none"/></marker><marker id="pair-F0A53A" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#F0A53A" stroke="none"/></marker></defs><path d="M700 330 Q960 240 1210 330" fill="none" stroke="#F0A53A" stroke-width="8" marker-end="url(#pair-F0A53A)"/><path d="M1220 470 Q960 560 710 470" fill="none" stroke="#2C5B41" stroke-width="8" marker-end="url(#pair-2C5B41)"/><g transform="translate(960 365) scale(0.42 0.42)"><path d="M-150 0 C-150 95 -80 140 0 140 C80 140 150 95 150 0 Z" fill="#5A4636"/><rect x="-162" y="-16" width="324" height="28" rx="14" fill="#8A6B4F"/><path d="M-112 36 C-104 74 -78 100 -46 112" stroke="#F2E7D3" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/></g></svg>
+<p class="eye">三　缽裡的一天</p>
+<h2>謎題一解開：為什麼不自己煮？</h2>
+<div class="box ochre c" style="left:128px;top:250px;width:560px;height:300px"><h3>村民</h3><p>給：飯、衣服、藥、<br>住的地方</p></div>
+<div class="box teal c" style="left:1232px;top:250px;width:560px;height:300px"><h3>出家人</h3><p>給：佛法、念經、教小孩、<br>陪人走過生老病死</p></div>
+<div class="box white" style="left:128px;top:610px;width:812px;height:280px"><h3>謎題一解開：缽，是一條繩子</h3><p>如果自己煮，就可以關起門來，<br>一輩子不見人。</p><p>因為缽<b>每天都是空的</b>，<br>兩邊每天早上，都要見一次面。</p></div>
+<div class="box deepb" style="left:980px;top:610px;width:812px;height:280px"><p class="lg" style="line-height:1.6">「如蜂集華，不嬈色香，<br>但取味去，仁入聚然。」</p><p>像蜜蜂採蜜，不傷花的顏色和香味。<br>好的人走進村子，也是這樣。</p></div>
+<p class="src">引自《法句經》，標點為本簡報所加。「聚」是村落。</p>
+<aside>現在可以回答第一個謎題，為什麼不自己煮？如果自己煮，自己種，出家人就可以關起門來，一輩子不見人。因為缽每天都是空的，所以每天早上，兩邊都要見一次面。村民給飯，出家人給佛法，教小孩，陪人走過生老病死。這只缽，是一條繩子，把兩邊綁在一起。佛經說，像蜜蜂採蜜，只取一點點，不傷花的顏色和香味。出家人走進村子，也要這樣。</aside>
+</section>
+<section data-n="22" id="son" lang="zh-Hant">
+<svg aria-label="短期出家的四個步驟" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="son-2A2520" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2520" stroke="none"/></marker></defs><path d="M518 360 L542 360" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#son-2A2520)"/><path d="M944 360 L968 360" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#son-2A2520)"/><path d="M1370 360 L1394 360" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#son-2A2520)"/></svg>
+<p class="eye">三　缽裡的一天</p>
+<h2>很多男生，一輩子出家一次</h2>
+<div class="box white c" style="left:128px;top:250px;width:386px;height:220px"><h3>二十歲左右</h3><p>剃頭，<br>換上白衣服</p></div>
+<div class="box ochre c" style="left:554px;top:250px;width:386px;height:220px"><h3>進寺院</h3><p>全村人<br>陪他走一圈</p></div>
+<div class="box rust c" style="left:980px;top:250px;width:386px;height:220px"><h3>住幾天到三個月</h3><p>托缽、掃地、<br>背經、打坐</p></div>
+<div class="box teal c" style="left:1406px;top:250px;width:386px;height:220px"><h3>回家</h3><p>工作、結婚，<br>大家說他「熟了」</p></div>
+<div class="box white" style="left:128px;top:515px;width:812px;height:375px"><h3>出家，可以有期限</h3><p>在泰國、緬甸，很多男生<br><b>一輩子會出家一次</b>。</p><p>想回家，說一聲就可以還俗，沒人會笑他。</p><p>對媽媽來說，兒子出家那天，<br>是一生最光榮的日子。</p></div>
+<div class="box mist" style="left:980px;top:515px;width:812px;height:375px"><h3>像什麼呢？</h3><p>有一點像成年禮，<br>有一點像當兵，也有一點像住校。</p><p>教他吃苦、守規矩、照顧自己。</p><p>因為這樣，幾乎每一家，<br>都有人<b>穿過袈裟</b>。</p></div>
+<p class="src">短期出家在泰國、緬甸、寮國、柬埔寨常見，斯里蘭卡較少。現代人出家的天數越來越短。</p>
+<aside>在漢人社會，聽到兒子要出家，爸媽常常會哭。在泰國和緬甸，爸媽也會哭，不過是高興得哭。那裡很多男生，一輩子會出家一次，短的幾天，長的三個月。托缽，掃地，背經，打坐，時間到了就回家工作、結婚。沒有人會笑他。泰國人說，出過家的男生，才算熟了。因為這樣，幾乎每一家，都有人穿過袈裟，佛教就不是別人的事了。</aside>
+</section>
+<section data-n="23" id="year" lang="zh-Hant">
+<svg aria-label="四種月相" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="230" cy="680" r="56" fill="#4A3327" opacity="1"/><text x="230" y="790" text-anchor="middle" font-size="26" font-weight="500" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">新月</text><circle cx="430" cy="680" r="56" fill="#4A3327" opacity="1"/><path d="M430 624 A56 56 0 0 1 430 736 Z" fill="#F0A53A"/><text x="430" y="790" text-anchor="middle" font-size="26" font-weight="500" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">上弦</text><circle cx="630" cy="680" r="56" fill="#F0A53A" opacity="1"/><text x="630" y="790" text-anchor="middle" font-size="26" font-weight="500" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">滿月</text><circle cx="830" cy="680" r="56" fill="#4A3327" opacity="1"/><path d="M830 624 A56 56 0 0 0 830 736 Z" fill="#F0A53A"/><text x="830" y="790" text-anchor="middle" font-size="26" font-weight="500" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">下弦</text></svg>
+<p class="eye">三　缽裡的一天</p>
+<h2>跟著月亮過一年</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:22%">什麼時候</th><th style="width:18%">節日</th><th style="width:60%">做什麼</th></tr>
+<tr><td><b>五月的滿月</b></td><td>衛塞節</td><td>紀念佛陀出生、開悟、去世，三件事同一天</td></tr>
+<tr><td><b>七月到十月</b></td><td>雨安居</td><td>雨季三個月，出家人住在寺裡，不遠行</td></tr>
+<tr><td><b>雨季結束後</b></td><td>供衣節</td><td>全村合力，送布、送袈裟給寺院</td></tr>
+</table>
+<p class="pin " style="left:128px;top:825px;width:820px;text-align:center;color:#635A4E">這四天，信徒會到寺院，多守幾條規矩</p>
+<div class="box teal" style="left:1000px;top:590px;width:792px;height:300px"><h3>抬頭看月亮，就知道該做什麼</h3><p>沒有日曆的時候，月亮就是日曆。</p><p>出家人的年紀，也不是算生日，<br>是算<b>過了幾個雨季</b>。</p></div>
+<p class="src">節日日期依各國曆法，會差一個月左右。聯合國 1999 年承認衛塞節。</p>
+<aside>一年怎麼過？跟著月亮走。五月的滿月是衛塞節，南傳佛教說，佛陀出生、開悟、去世，都在這一天。七月到十月是雨季，出家人在寺裡住三個月，不遠行。雨季結束，全村合力送布、送袈裟給寺院。平常每個月有四天，新月、上弦、滿月、下弦，信徒會到寺院去。出家人的年紀也很有趣，不算生日，算過了幾個雨季。</aside>
+</section>
+<section data-n="24" id="spirits" lang="zh-Hant">
+<p class="eye">三　缽裡的一天</p>
+<h2>佛陀旁邊，還住著很多神</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:38%">心裡想要什麼</th><th style="width:62%">找誰</th></tr>
+<tr><td>今天平安，生意順利</td><td>土地神、守護神，拜一拜，送點心</td></tr>
+<tr><td>下輩子過得好</td><td>布施、蓋塔、供養出家人，這叫<b>「做功德」</b></td></tr>
+<tr><td>不再受苦</td><td>修行，照佛陀說的去做</td></tr>
+</table>
+<div class="box white" style="left:128px;top:595px;width:812px;height:295px"><h3>門口那間小房子</h3><p>泰國的人家、飯店門口，<br>常有一間小屋，住的是<b>土地神</b>。</p><p>緬甸有三十七位「納」神。<br>有名的四面佛，其實是印度教的<b>梵天</b>。</p></div>
+<div class="box ochre" style="left:980px;top:595px;width:812px;height:295px"><h3>這樣，算不算佛教徒？</h3><p>他們覺得，一點都不衝突。</p><p>神管<b>今天</b>，佛陀管<b>怎麼不再受苦</b>。<br>就像看病找醫生，讀書找老師。</p></div>
+<p class="src">三層分法是為了方便理解；同一個人常常三種都做。</p>
+<aside>最後說一件大家都看得到的事。在泰國，飯店門口常有一間漂亮的小房子，裡面住的是土地神。緬甸有三十七位納神。連有名的四面佛，其實也不是佛，是印度教的梵天。這樣算不算佛教徒？他們覺得一點都不衝突。想要今天平安，就找神，想要下輩子好，就做功德，想要不再受苦，就修行。就像看病找醫生，讀書找老師。</aside>
+</section>
+<section data-n="25" id="goal" lang="zh-Hant">
+<p class="eye">四　他們怎麼修行</p>
+<h2>他們想成為什麼樣的人？</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:38%">南傳常說的</th><th style="width:42%">漢傳常說的</th></tr>
+<tr><td><b>要成為什麼</b></td><td>阿羅漢：把煩惱清乾淨的人</td><td>菩薩、佛：陪大家一起走到底的人</td></tr>
+<tr><td><b>要多久</b></td><td>有人這一生就可以</td><td>很多很多輩子，願意慢慢來</td></tr>
+<tr><td><b>像什麼</b></td><td>先學會游泳，再教人游</td><td>一邊學，一邊救人</td></tr>
+</table>
+<div class="box white" style="left:128px;top:595px;width:812px;height:295px"><h3>這是「自私」嗎？</h3><p>不是。前面看到，<br>他們教書、照顧村子一千多年。</p><p>南傳也講菩薩，那是佛陀的前生。<br>只是<b>不要求每個人都走這條路</b>。</p></div>
+<div class="box teal" style="left:980px;top:595px;width:812px;height:295px"><h3>兩邊都同意的事</h3><p>人會苦，是因為抓得太緊。<br>抓得太緊，是因為沒看清楚。</p><p>要看清楚，<b>就要自己練習</b>，<br>別人沒辦法替您做。</p></div>
+<p class="src">比喻為本簡報所作，是大略的對照；兩邊內部都有不同說法。</p>
+<aside>第四段，談修行。先問，他們想成為什麼樣的人？南傳說阿羅漢，把煩惱清乾淨的人。漢傳說菩薩，陪大家一起走到底的人。用游泳打比方，一個是先學會游泳，再教人游，一個是一邊學，一邊救人。有人說南傳自私，這不公平，他們教書、照顧村子，做了一千多年。而且兩邊都同意，人會苦，是因為抓得太緊，要放手，得自己練習。</aside>
+</section>
+<section data-n="26" id="three" lang="zh-Hant">
+<svg aria-label="戒、定、慧三級樓梯" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M150 640 V520 H420 V400 H690 V280 H960 V640 Z" fill="#F2E7D3" stroke="#B8AD9C" stroke-width="3"/><text x="285" y="590" text-anchor="middle" font-size="64" font-weight="700" fill="#2C5B41" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">戒</text><text x="555" y="470" text-anchor="middle" font-size="64" font-weight="700" fill="#A66A10" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">定</text><text x="825" y="350" text-anchor="middle" font-size="64" font-weight="700" fill="#A9431E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">慧</text></svg>
+<p class="eye">四　他們怎麼修行</p>
+<h2>三級樓梯：戒、定、慧</h2>
+<p class="pin " style="left:150px;top:660px;width:810px;text-align:center;color:#635A4E">戒：不傷害　定：靜下來　慧：看清楚</p>
+<div class="box deepb c" style="left:1020px;top:240px;width:772px;height:200px"><p class="big" style="font-size:42px;line-height:1.5">「諸惡莫作，諸善奉行，<br>自淨其意，是諸佛教。」</p></div>
+<div class="box white" style="left:1020px;top:465px;width:772px;height:240px"><h3>四句話，說完全部</h3><p>壞事不做，好事去做，<br>把自己的心，洗乾淨。<br>每一位佛，教的都是這個。</p></div>
+<div class="box ochre c" style="left:128px;top:740px;width:1664px;height:150px"><p class="lg">順序很重要：白天跟人吵架，晚上坐下來，<b>心是靜不了的</b></p><p>所以先把日子過好，再來打坐。</p></div>
+<p class="src">引自《法句經》，標點為本簡報所加。「諸佛教」是「諸佛的教導」。</p>
+<aside>修行像三級樓梯。第一級叫戒，不傷害別人，也不傷害自己。第二級叫定，讓心靜下來。第三級叫慧，把事情看清楚。順序很重要，白天跟人吵架，晚上坐下來，心是靜不了的，所以先把日子過好。佛經有四句話，把全部都說完了，諸惡莫作，諸善奉行，自淨其意，是諸佛教。壞事不做，好事去做，把自己的心洗乾淨，每一位佛教的都是這個。</aside>
+</section>
+<section data-n="27" id="carts" lang="zh-Hant">
+<svg aria-label="七輛接力的馬車" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><path d="M140 470 H1780" stroke="#B8AD9C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="150" y="330" width="196" height="92" rx="16" fill="#2C5B41"/><text x="248" y="390" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">守規矩</text><circle cx="196" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="300" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="196" cy="440" r="10" fill="#F2E7D3" opacity="1"/><circle cx="300" cy="440" r="10" fill="#F2E7D3" opacity="1"/><text x="248" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">1</text><rect x="386" y="330" width="196" height="92" rx="16" fill="#C4811C"/><text x="484" y="390" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">心安靜</text><circle cx="432" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="536" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="432" cy="440" r="10" fill="#F2E7D3" opacity="1"/><circle cx="536" cy="440" r="10" fill="#F2E7D3" opacity="1"/><text x="484" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">2</text><rect x="622" y="330" width="196" height="92" rx="16" fill="#A9431E"/><text x="720" y="390" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看法正</text><circle cx="668" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="772" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="668" cy="440" r="10" fill="#F2E7D3" opacity="1"/><circle cx="772" cy="440" r="10" fill="#F2E7D3" opacity="1"/><text x="720" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">3</text><rect x="858" y="330" width="196" height="92" rx="16" fill="#2C5B41"/><text x="956" y="390" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不懷疑</text><circle cx="904" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="1008" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="904" cy="440" r="10" fill="#F2E7D3" opacity="1"/><circle cx="1008" cy="440" r="10" fill="#F2E7D3" opacity="1"/><text x="956" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">4</text><rect x="1094" y="330" width="196" height="92" rx="16" fill="#C4811C"/><text x="1192" y="390" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">分清路</text><circle cx="1140" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="1244" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="1140" cy="440" r="10" fill="#F2E7D3" opacity="1"/><circle cx="1244" cy="440" r="10" fill="#F2E7D3" opacity="1"/><text x="1192" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">5</text><rect x="1330" y="330" width="196" height="92" rx="16" fill="#A9431E"/><text x="1428" y="390" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">往前走</text><circle cx="1376" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="1480" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="1376" cy="440" r="10" fill="#F2E7D3" opacity="1"/><circle cx="1480" cy="440" r="10" fill="#F2E7D3" opacity="1"/><text x="1428" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">6</text><rect x="1566" y="330" width="196" height="92" rx="16" fill="#2C5B41"/><text x="1664" y="390" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">看清楚</text><circle cx="1612" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="1716" cy="440" r="28" fill="#2A2520" opacity="1"/><circle cx="1612" cy="440" r="10" fill="#F2E7D3" opacity="1"/><circle cx="1716" cy="440" r="10" fill="#F2E7D3" opacity="1"/><text x="1664" y="300" text-anchor="middle" font-size="30" font-weight="700" fill="#635A4E" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">7</text></svg>
+<p class="eye">四　他們怎麼修行</p>
+<h2>七輛馬車，一天趕到</h2>
+<p class="pin " style="left:128px;top:510px;width:1664px;text-align:center;color:#635A4E">從舍衛城，一站換一輛車，一天就到</p>
+<div class="box white" style="left:128px;top:585px;width:812px;height:305px"><h3>《七車經》的故事</h3><p>國王有急事，一天要趕很遠的路。<br>他在路上，先準備好<b>七輛馬車</b>。</p><p>到了有人問：您坐第一輛來的嗎？<br>不是。坐第七輛來的嗎？也不是。</p></div>
+<div class="box rust" style="left:980px;top:585px;width:812px;height:305px"><h3>每一輛，只送您到下一站</h3><p>第一輛車再漂亮，<br>也不能坐到終點。</p><p>可是沒有它，就到不了第二輛。<br><b>到站了，就要下車。</b></p></div>
+<p class="src">見《中阿含．七車經》，南傳《中部》也有同一則。七站名稱為白話簡化。</p>
+<aside>那麼，怎麼從第一級走到最上面？有一部經，叫七車經。國王有急事，一天要趕很遠的路，就在路上先準備好七輛馬車，一站換一輛。到了有人問，您坐第一輛來的嗎？不是。坐第七輛來的嗎？也不是。每一輛，只送您到下一站。第一輛車再漂亮，也不能坐到終點，到站了，就要下車。覺音寫清淨道論，用的就是這七輛車。</aside>
+</section>
+<section data-n="28" id="four" lang="zh-Hant">
+<p class="eye">四　他們怎麼修行</p>
+<h2>四個地方，看著自己</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:16%">看哪裡</th><th style="width:42%">白天就可以練習</th><th style="width:42%">本來會這樣想</th></tr>
+<tr><td><b>身體</b></td><td>腳踩在地上，正在走</td><td>走路的時候，想著開會</td></tr>
+<tr><td><b>感覺</b></td><td>肩膀有一點痛</td><td>好倒楣，怎麼又痛了</td></tr>
+<tr><td><b>心情</b></td><td>現在，心裡有生氣</td><td>都是他害的！</td></tr>
+<tr><td><b>道理</b></td><td>剛才很氣，現在小一點了</td><td>我就是一個愛生氣的人</td></tr>
+</table>
+<div class="box deepb" style="left:128px;top:670px;width:812px;height:220px"><p class="lg" style="line-height:1.6">「有一乘道，淨眾生，<br>離憂、悲、惱、苦……所謂四念處。」</p><p>有一條路，可以離開憂愁和苦惱。</p></div>
+<div class="box ochre" style="left:980px;top:670px;width:812px;height:220px"><h3>祕訣：只多加兩個字</h3><p>不是「我很生氣」，<br>是<b>「知道」</b>：知道，現在有生氣。</p></div>
+<p class="src">引自《雜阿含經》，標點為本簡報所加，中間有省略。例子為本簡報所作。</p>
+<aside>南傳最有名的練習，叫四念處，就是看四個地方。看身體，腳踩在地上，正在走。看感覺，肩膀有一點痛。看心情，現在心裡有生氣。看道理，剛才很氣，現在小一點了。祕訣是只加兩個字，知道。不是我很生氣，是知道，現在有生氣。加了這兩個字，您就從生氣裡面，站到旁邊來了。氣還在，可是它沒有抓住您。</aside>
+</section>
+<section data-n="29" id="two" lang="zh-Hant">
+<svg aria-label="泥水放著不動，慢慢變清" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="two-A9431E" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A9431E" stroke="none"/></marker></defs><path d="M175 280 L195 530 H405 L425 280 Z" fill="#C9A77B" stroke="#B8AD9C" stroke-width="5"/><circle cx="210" cy="350" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="253" cy="387" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="296" cy="424" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="339" cy="461" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="382" cy="350" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="210" cy="387" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="253" cy="424" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="296" cy="461" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="339" cy="350" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="382" cy="387" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="210" cy="424" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="253" cy="461" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="296" cy="350" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="339" cy="387" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="382" cy="424" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="210" cy="461" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="253" cy="350" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="296" cy="387" r="8" fill="#7A4F2A" opacity="0.8"/><path d="M470 410 L590 410" fill="none" stroke="#A9431E" stroke-width="7" marker-end="url(#two-A9431E)"/><path d="M655 280 L675 530 H885 L905 280 Z" fill="#CFE3DC" stroke="#B8AD9C" stroke-width="5"/><circle cx="690" cy="508" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="733" cy="499" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="776" cy="490" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="819" cy="508" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="862" cy="499" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="690" cy="490" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="733" cy="508" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="776" cy="499" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="819" cy="490" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="862" cy="508" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="690" cy="499" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="733" cy="490" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="776" cy="508" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="819" cy="499" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="862" cy="490" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="690" cy="508" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="733" cy="499" r="8" fill="#7A4F2A" opacity="0.8"/><circle cx="776" cy="490" r="8" fill="#7A4F2A" opacity="0.8"/></svg>
+<p class="eye">四　他們怎麼修行</p>
+<h2>止和觀：讓一杯泥水變清</h2>
+<p class="pin " style="left:150px;top:560px;width:300px;text-align:center;color:#635A4E">搖來搖去的心</p>
+<p class="pin " style="left:630px;top:560px;width:300px;text-align:center;color:#635A4E">放著，不去動它</p>
+<div class="box ochre" style="left:1000px;top:240px;width:792px;height:180px"><h3>止：把杯子放下來</h3><p>只看一件事，例如呼吸。跑掉了，就回來。</p></div>
+<div class="box teal" style="left:1000px;top:445px;width:792px;height:180px"><h3>觀：水清了，看清楚</h3><p>看念頭怎麼來，怎麼走，沒有一個留得住。</p></div>
+<div class="box white" style="left:128px;top:660px;width:1000px;height:230px"><h3>來，試三次呼吸</h3><p>吸氣，知道在吸氣。吐氣，知道在吐氣。<br>想到別的事，沒關係，<b>輕輕地回來</b>。</p></div>
+<div class="box mist" style="left:1168px;top:660px;width:624px;height:230px"><h3>先做哪一個？</h3><p>老師們有不同看法。<br>有人先止，有人直接觀，<br>最後<b>兩個都需要</b>。</p></div>
+<p class="src">杯水的比喻為常見的教學方式。有嚴重情緒困擾的人，打坐前請先問醫生或老師。</p>
+<aside>打坐在做什麼？想像一杯泥水，一直搖，就一直濁。放著不去動它，泥沙慢慢沉下去，水就清了，這叫止。水清了，才看得見裡面有什麼，這叫觀。我們現在就來試三次呼吸。吸氣，知道在吸氣。吐氣，知道在吐氣。（停一下）想到別的事，沒關係，輕輕地回來。回來的那一下，就是練習。</aside>
+</section>
+<section data-n="30" id="metta" lang="zh-Hant">
+<svg aria-label="慈心由內向外的五個圓圈" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="490" cy="575" r="330" fill="#F6E9CF" opacity="1"/><circle cx="490" cy="575" r="265" fill="#F0D49A" opacity="1"/><circle cx="490" cy="575" r="200" fill="#E9B65C" opacity="1"/><circle cx="490" cy="575" r="135" fill="#D9822B" opacity="1"/><circle cx="490" cy="575" r="72" fill="#A9431E" opacity="1"/><text x="490" y="289" text-anchor="middle" font-size="26" font-weight="700" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">所有的生命</text><text x="490" y="354" text-anchor="middle" font-size="26" font-weight="700" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不喜歡的人</text><text x="490" y="419" text-anchor="middle" font-size="26" font-weight="700" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">不認識的人</text><text x="490" y="484" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">家人朋友</text><text x="490" y="585" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">自己</text></svg>
+<p class="eye">四　他們怎麼修行</p>
+<h2>一圈一圈的祝福</h2>
+<div class="box deepb" style="left:900px;top:240px;width:892px;height:220px"><h3>《慈經》的意思</h3><p>像媽媽用生命保護<b>唯一的孩子</b>，<br>用這樣的心，對待所有的生命。</p></div>
+<div class="box white" style="left:900px;top:485px;width:892px;height:190px"><h3>從自己開始，一圈一圈往外</h3><p>「願我平安。」「願你平安。」<br>「願那個我不喜歡的人，也平安。」</p></div>
+<div class="box ochre" style="left:900px;top:700px;width:892px;height:190px"><h3>為什麼先祝福自己？</h3><p>自己的杯子是空的，就倒不出水給別人。<br>對不喜歡的人，<b>不必喜歡他，只要不恨他</b>。</p></div>
+<p class="src">《慈經》在南傳《經集》裡，天天有人念；此處為大意。五圈的練法見《清淨道論》。</p>
+<aside>另一個練習，叫慈心。從最裡面一圈開始，先祝福自己，願我平安。再來是家人朋友，再來是不認識的人，然後是不喜歡的人，最後是所有的生命。慈經說，像媽媽保護唯一的孩子，用這樣的心，對待所有的生命。為什麼先祝福自己？自己的杯子是空的，就倒不出水。至於不喜歡的人，不必喜歡他，只要不恨他，就很好了。</aside>
+</section>
+<section data-n="31" id="shock" lang="zh-Hant">
+<p class="eye">五　走出寺院</p>
+<h2>國王不見了，佛教怎麼辦？</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:16%">地方</th><th style="width:40%">發生什麼事</th><th style="width:44%">怎麼回應</th></tr>
+<tr><td><b>斯里蘭卡</b></td><td>英國人統治，教會學校很多</td><td>自己辦佛教學校，印書、演講</td></tr>
+<tr><td><b>緬甸</b></td><td>1885 年，國王被英國人帶走</td><td>沒有國王保護，就教老百姓自己學</td></tr>
+<tr><td><b>泰國</b></td><td>沒有被佔領，可是很怕</td><td>國王整理規矩，重新讀古老的經典</td></tr>
+</table>
+<div class="box ochre" style="left:128px;top:595px;width:812px;height:295px"><h3>一位美國軍官來幫忙</h3><p>1880 年，<b>奧爾科特</b>到了斯里蘭卡，<br>他打過南北戰爭，後來信了佛教。</p><p>他幫忙辦學校。<br>有些學校，今天還在。</p></div>
+<div class="box rust" style="left:980px;top:595px;width:812px;height:295px"><h3>危機，逼出了新東西</h3><p>幾百年來，保護佛教是國王的事。<br>國王沒有了，怎麼辦？</p><p>答案是：<b>交給每一個人</b>。</p></div>
+<p class="src">泰國指蒙固王（拉瑪四世），即位前出家二十七年，創立法宗派。</p>
+<aside>最後一段，進入近代。十九世紀，西方人來了。斯里蘭卡被英國統治，教會學校很多，他們就自己辦佛教學校，還有一位美國軍官來幫忙。緬甸更慘，一八八五年，國王被英國人帶走了。幾百年來，保護佛教是國王的事，國王沒有了，怎麼辦？緬甸人想出來的答案是，交給每一個人。這個答案，後來改變了全世界。</aside>
+</section>
+<section data-n="32" id="lay" lang="zh-Hant">
+<svg aria-label="緬甸內觀的兩條路線" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="lay-2A2520" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2520" stroke="none"/></marker></defs><path d="M880 385 L560 448" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#lay-2A2520)"/><path d="M1040 385 L1360 448" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#lay-2A2520)"/></svg>
+<p class="eye">五　走出寺院</p>
+<h2>上班的人，也來打坐</h2>
+<div class="box rust c" style="left:690px;top:240px;width:540px;height:140px"><h3>雷迪長老</h3><p>教一般人讀經、打坐</p></div>
+<div class="box ochre c" style="left:128px;top:460px;width:790px;height:190px"><h3>馬哈希長老</h3><p>看著<b>肚子</b>，一起一伏。<br>心裡輕輕說：起、伏。</p></div>
+<div class="box teal c" style="left:1002px;top:460px;width:790px;height:190px"><h3>烏巴慶 → 葛印卡</h3><p>從頭到腳，看<b>身體的感覺</b>。<br>十天的課，不說話，全世界都有。</p></div>
+<div class="box white" style="left:128px;top:690px;width:812px;height:200px"><h3>以前，打坐是出家人的事</h3><p>一般人布施、守規矩就好。<br>現在，上班的人也可以學了。</p></div>
+<div class="box mist" style="left:980px;top:690px;width:812px;height:200px"><h3>烏巴慶是一位會計長</h3><p>他在政府上班，<b>沒有出家</b>。<br>中午就在辦公室，教同事打坐。</p></div>
+<p class="src">兩條線的關係為簡化；馬哈希的師承另有來源，不是雷迪的直接弟子。</p>
+<aside>緬甸有一位雷迪長老，開始教一般人讀經、打坐。這在以前很少見，以前打坐是出家人的事。後來發展出兩個有名的方法。馬哈希長老教人看著肚子，一起一伏。另一條線上，有一位烏巴慶，他是政府的會計長，沒有出家，在辦公室教同事打坐。他的學生葛印卡，把這個方法變成十天的課，全世界都有，台灣也有。</aside>
+</section>
+<section data-n="33" id="forest" lang="zh-Hant">
+<svg aria-label="森林裡的修行人" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><g transform="translate(249 500) scale(1.05)"><rect x="-14" y="0" width="28" height="120" fill="#7A5A3E"/><path d="M0 -210 L95 -60 H50 L115 40 H-115 L-50 -60 H-95 Z" fill="#2C5B41"/></g><g transform="translate(425 520) scale(0.8)"><rect x="-14" y="0" width="28" height="120" fill="#7A5A3E"/><path d="M0 -210 L95 -60 H50 L115 40 H-115 L-50 -60 H-95 Z" fill="#4C7F60"/></g><g transform="translate(859 500) scale(1.05)"><rect x="-14" y="0" width="28" height="120" fill="#7A5A3E"/><path d="M0 -210 L95 -60 H50 L115 40 H-115 L-50 -60 H-95 Z" fill="#2C5B41"/></g><g transform="translate(735 520) scale(0.75)"><rect x="-14" y="0" width="28" height="120" fill="#7A5A3E"/><path d="M0 -210 L95 -60 H50 L115 40 H-115 L-50 -60 H-95 Z" fill="#4C7F60"/></g><g transform="translate(575 490) scale(1.05)"><circle cx="0" cy="-118" r="34" fill="#A9744F"/><path d="M-52 120 L-46 -40 Q0 -100 46 -40 L52 120 Z" fill="#D9822B"/><path d="M-40 -56 L44 60" stroke="#A9431E" stroke-width="10" opacity=".55"/><path d="M20 -8 Q46 34 84 34 Q86 -4 84 -8 Z" fill="#5A4636"/><path d="M-26 122 V142 M22 122 V142" stroke="#A9744F" stroke-width="16" stroke-linecap="round"/></g><path d="M128 640 H980" stroke="#B8AD9C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">五　走出寺院</p>
+<h2>走進有老虎的森林</h2>
+<div class="box white" style="left:1020px;top:240px;width:772px;height:395px"><h3>阿姜曼：回到樹林去</h3><p>二十世紀初，泰國的寺院越來越像學校，<br>忙著讀書、考試。</p><p>他說，佛陀是<b>在樹下開悟的</b>。<br>於是帶著一只缽、一把傘，<br>走進有老虎的森林。</p></div>
+<div class="box teal" style="left:128px;top:680px;width:1000px;height:210px"><h3>阿姜查：這個杯子，已經破了</h3><p>「我很喜歡這個杯子。可是在我眼裡，它已經破了。<br>所以每一次用它，<b>我都很珍惜</b>。」</p></div>
+<div class="box ochre" style="left:1168px;top:680px;width:624px;height:210px"><h3>外國人也來了</h3><p>1975 年，他為外國學生<br>成立寺院，分院後來開到英國。</p></div>
+<p class="src">杯子的話為大意，出自西方學生的轉述。阿姜查短期跟過阿姜曼。</p>
+<aside>泰國走的是另一條路。二十世紀初，寺院越來越像學校，忙著讀書考試。有一位阿姜曼說，佛陀是在樹下開悟的，就帶著一只缽、一把傘，走進有老虎的森林。他有一位很有名的後輩，叫阿姜查。有人問他，怎麼不難過？他拿起一個杯子說，我很喜歡它，可是在我眼裡，它已經破了，所以每一次用它，我都很珍惜。後來，很多外國人來跟他學。</aside>
+</section>
+<section data-n="34" id="world" lang="zh-Hant">
+<svg aria-label="正念從亞洲走向世界的四站" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><marker id="world-2A2520" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2A2520" stroke="none"/></marker></defs><path d="M518 370 L542 370" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#world-2A2520)"/><path d="M944 370 L968 370" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#world-2A2520)"/><path d="M1370 370 L1394 370" fill="none" stroke="#2A2520" stroke-width="5" marker-end="url(#world-2A2520)"/></svg>
+<p class="eye">五　走出寺院</p>
+<h2>從緬甸的禪堂，到美國的醫院</h2>
+<div class="box ochre c" style="left:128px;top:250px;width:386px;height:240px"><h3>緬甸、泰國</h3><p class="sm b">1960、70 年代</p><p>美國年輕人<br>去寺院學打坐</p></div>
+<div class="box white c" style="left:554px;top:250px;width:386px;height:240px"><h3>美國麻州</h3><p class="sm b">1975 年</p><p>幾位年輕人<br>成立禪修中心</p></div>
+<div class="box teal c" style="left:980px;top:250px;width:386px;height:240px"><h3>大學的醫院</h3><p class="sm b">1979 年</p><p>教病人<br>和疼痛相處</p></div>
+<div class="box rust c" style="left:1406px;top:250px;width:386px;height:240px"><h3>到處都是</h3><p class="sm b">今天</p><p>學校、公司、<br>手機裡的 App</p></div>
+<div class="box white" style="left:128px;top:530px;width:812px;height:360px"><h3>這就是「正念」</h3><p>醫院的課，叫<b>「正念減壓」</b>。<br>創辦人是卡巴金。</p><p>他學過內觀，也學過禪宗和瑜伽，<br>把宗教的部分拿掉，<br>讓不信佛的人也能用。</p></div>
+<div class="box mist" style="left:980px;top:530px;width:812px;height:360px"><h3>帶走了什麼，留下了什麼？</h3><p>帶走的：<b>專心，知道現在</b>。</p><p>留在寺院的：<br>不傷害別人的規矩，「沒有一個固定的我」。</p><p>只拿一塊也很好用，<br>不過它<b>本來是一整套</b>。</p></div>
+<p class="src">正念減壓同時受禪宗、內觀、瑜伽等影響，不是單一來源。</p>
+<aside>一九六零、七零年代，一群美國年輕人跑到緬甸、泰國、印度學打坐，回國以後，一九七五年在麻州成立了禪修中心。一九七九年，一位叫卡巴金的人，在大學的醫院開課，教病人和疼痛相處，這就是正念減壓。今天，學校、公司、手機裡都有正念。它帶走了專心，知道現在。留在寺院的，是不傷害別人的規矩。只拿一塊也很好用，不過它本來是一整套。</aside>
+</section>
+<section data-n="35" id="upturned" lang="zh-Hant">
+<svg aria-label="倒過來的缽" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><g transform="translate(400 540) scale(1.35 -1.35)"><path d="M-150 0 C-150 95 -80 140 0 140 C80 140 150 95 150 0 Z" fill="#5A4636"/><rect x="-162" y="-16" width="324" height="28" rx="14" fill="#8A6B4F"/><path d="M-112 36 C-104 74 -78 100 -46 112" stroke="#F2E7D3" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/></g><path d="M150 575 H650" stroke="#B8AD9C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="eye">五　走出寺院</p>
+<h2>把缽倒過來的那一年</h2>
+<p class="pin " style="left:128px;top:600px;width:560px;text-align:center;color:#635A4E">缽，倒過來了</p>
+<div class="box rust" style="left:740px;top:240px;width:1052px;height:400px"><h3>2007 年，緬甸</h3><p>油價突然漲了好幾倍，百姓活不下去。<br>出家人走上街頭，一邊走，一邊念<b>《慈經》</b>。</p><p>他們宣布：<b>不接受軍人的食物</b>。<br>這叫「覆缽」，把缽倒過來。</p><p>在那裡，這是很重的話。<br>意思是：<b>我不讓您做功德了</b>。</p></div>
+<div class="box white" style="left:128px;top:680px;width:812px;height:210px"><h3>袈裟，也有陰影</h3><p>斯里蘭卡、緬甸，都有出家人<br>支持過對其他族群的敵意。</p></div>
+<div class="box mist" style="left:980px;top:680px;width:812px;height:210px"><h3>所以，要看人怎麼用</h3><p>同一套經典，有人用來保護人，<br>有人用來分敵我。<b>佛教徒也會走錯。</b></p></div>
+<p class="src">覆缽是戒律裡原有的做法。後來軍方鎮壓，許多出家人被捕、受傷，也有人死亡。</p>
+<aside>還記得那只缽嗎？二零零七年，它被倒了過來。那年緬甸的油價突然漲了好幾倍，百姓活不下去，出家人走上街頭，一邊走，一邊念慈經。他們宣布不接受軍人的食物，這叫覆缽，意思是，我不讓您做功德了。在那裡，這是很重的話。不過也要誠實地說，斯里蘭卡和緬甸，都有出家人支持過對其他族群的敵意。同一套經典，要看人怎麼用。</aside>
+</section>
+<section data-n="36" id="compare" lang="zh-Hant">
+<p class="eye">五　走出寺院</p>
+<h2>和我們熟悉的佛教，哪裡不同？</h2>
+<table style="position:absolute;left:128px;top:220px;width:1664px">
+<tr><th style="width:20%"></th><th style="width:38%">南傳</th><th style="width:42%">漢傳</th></tr>
+<tr><td><b>經典</b></td><td>巴利語，一套</td><td>翻成中文，很多套</td></tr>
+<tr><td><b>拜誰</b></td><td>主要是佛陀一位</td><td>佛陀、觀音、阿彌陀佛……</td></tr>
+<tr><td><b>吃飯</b></td><td>托缽，過了中午不吃</td><td>寺院自己煮，吃素</td></tr>
+<tr><td><b>衣服</b></td><td>橘色、褐色，露一邊肩膀</td><td>灰色、黃色，有袖子</td></tr>
+<tr><td><b>常聽到的話</b></td><td>看清楚</td><td>幫助大家</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:750px;width:1664px;height:140px"><p class="lg">像兩個兄弟，很早就分開住。一個在熱帶，一個在寒帶，<b>衣服和口味都變了</b></p><p>可是翻開相簿，小時候的照片，是同一張。</p></div>
+<p class="src">各項是大致的對照，都有例外。斯里蘭卡、東南亞的寺院也有供奉觀音等像的例子。</p>
+<aside>整理一下，南傳和我們熟悉的漢傳，有什麼不同？經典，一個是巴利語，一個翻成中文。拜的對象，南傳主要是佛陀一位，寺院裡很少看到觀音。衣服也不同，熱帶可以露一邊肩膀，北方太冷，就加了袖子。他們像兩個兄弟，很早就分開住，一個在熱帶，一個在寒帶，衣服和口味都變了。可是翻開相簿，小時候的照片，是同一張。</aside>
+</section>
+<section data-n="37" id="early" lang="zh-Hant">
+<svg aria-label="南傳佛教由早到晚的四層" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><rect x="128" y="240" width="1000" height="98" rx="8" fill="#F0D49A"/><text x="156" y="282" text-anchor="start" font-size="34" font-weight="700" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">今天的樣子</text><text x="156" y="320" text-anchor="start" font-size="26" font-weight="500" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">禪修中心、土地神、短期出家</text><text x="1100" y="300" text-anchor="end" font-size="26" font-weight="500" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">十九世紀以後變化很大</text><rect x="128" y="348" width="1000" height="98" rx="8" fill="#D9A95A"/><text x="156" y="390" text-anchor="start" font-size="34" font-weight="700" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">覺音的整理</text><text x="156" y="428" text-anchor="start" font-size="26" font-weight="500" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">《清淨道論》和各種解釋</text><text x="1100" y="408" text-anchor="end" font-size="26" font-weight="500" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">五世紀</text><rect x="128" y="456" width="1000" height="98" rx="8" fill="#8FAE93"/><text x="156" y="498" text-anchor="start" font-size="34" font-weight="700" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">論：細細分析</text><text x="156" y="536" text-anchor="start" font-size="26" font-weight="500" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">後來的老師寫的</text><text x="1100" y="516" text-anchor="end" font-size="26" font-weight="500" fill="#2A2520" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">佛陀以後幾百年</text><rect x="128" y="564" width="1000" height="98" rx="8" fill="#2C5B41"/><text x="156" y="606" text-anchor="start" font-size="34" font-weight="700" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">經和律的核心</text><text x="156" y="644" text-anchor="start" font-size="26" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">四聖諦、八正道，和《阿含經》對得起來</text><text x="1100" y="624" text-anchor="end" font-size="26" font-weight="500" fill="#fff" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">最早的一層</text></svg>
+<p class="eye">五　走出寺院</p>
+<h2>謎題二解開：它是「原裝」的嗎？</h2>
+<div class="box white" style="left:1168px;top:240px;width:624px;height:422px"><h3>怎麼知道哪一層比較早？</h3><p>把南傳的經，和漢傳的<br>《阿含經》放在一起比。</p><p>兩邊分開傳了一千多年，<br><b>還是一樣的地方</b>，<br>應該就是比較早的。</p></div>
+<div class="box rust" style="left:128px;top:700px;width:1664px;height:190px"><h3>謎題二解開：它是一棵老樹，不是一張老照片</h3><p>最裡面的年輪，真的很老，保存得很好，這一點很了不起。<br>可是樹會長大，外面的年輪，是後來一圈一圈加上去的。<b>漢傳也是這樣</b>。</p></div>
+<p class="src">經與律本身也有早晚層次；兩邊相同也可能來自後來的交流，學者仍在比對。</p>
+<aside>現在回答第二個謎題，南傳是不是原裝的佛教？像挖地一樣，一層一層看。最下面一層最老，四聖諦、八正道，和漢傳的阿含經對得起來，這真的很早。往上是論，是後來的老師寫的。再往上，是五世紀覺音的整理。最上面，禪修中心、土地神，很多是十九世紀以後的樣子。所以它是一棵老樹，不是一張老照片。最裡面的年輪很老，可是樹會長大。漢傳也是這樣。</aside>
+</section>
+<section data-n="38" id="try" lang="zh-Hant">
+<p class="eye">五　走出寺院</p>
+<h2>帶回家的三個小練習</h2>
+<div class="box ochre t" style="left:128px;top:250px;width:528px;height:440px"><h3>吃飯前</h3><p>先停三秒，看一看碗。<br><br>想一想，這碗飯<br>經過了哪些人的手。<br><br><b>這是托缽的心。</b></p></div>
+<div class="box rust t" style="left:696px;top:250px;width:528px;height:440px"><h3>生氣的時候</h3><p>心裡加兩個字：<br><br>「<b>知道</b>，<br>現在有生氣。」<br><br><b>這是四念處。</b></p></div>
+<div class="box teal t" style="left:1264px;top:250px;width:528px;height:440px"><h3>睡覺前</h3><p>想一個人的臉，說：<br><br>「願你平安。」<br>也對自己說一次。<br><br><b>這是慈心。</b></p></div>
+<div class="box mist c" style="left:128px;top:740px;width:1664px;height:130px"><p class="lg">不用改信什麼，也不用剃頭髮，<b>明天早上就可以開始</b></p></div>
+<p class="src">三個練習由本簡報依前面的內容改寫，不是固定的儀式。</p>
+<aside>聽了這麼多，可以帶什麼回家？三個小練習。吃飯前，先停三秒，看一看碗，想一想，這碗飯經過了哪些人的手，這是托缽的心。生氣的時候，心裡加兩個字，知道，現在有生氣，這是四念處。睡覺前，想一個人的臉，說，願你平安，也對自己說一次，這是慈心。不用改信什麼，也不用剃頭髮，明天早上就可以開始。</aside>
+</section>
+<section data-n="39" id="myths" lang="zh-Hant">
+<p class="eye">五　走出寺院</p>
+<h2>六個常見的誤會</h2>
+<table style="position:absolute;left:128px;top:196px;width:1664px">
+<tr><th style="width:42%">常聽到的說法</th><th style="width:58%">比較準確的說法</th></tr>
+<tr><td>南傳就是小乘</td><td>小乘是批評人的話，現在不用了</td></tr>
+<tr><td>南傳一點都沒變過</td><td>核心很早，外面加了很多層</td></tr>
+<tr><td>南傳只顧自己</td><td>寺院教書、照顧村子一千多年</td></tr>
+<tr><td>出家人吃肉，就是不守戒</td><td>他們守的規定是「不挑」和三淨肉</td></tr>
+<tr><td>四面佛是佛</td><td>是印度教的梵天</td></tr>
+<tr><td>內觀是一種很古老的課程</td><td>方法有根據，十天的課是二十世紀的</td></tr>
+</table>
+<div class="box teal c" style="left:128px;top:785px;width:1664px;height:110px"><p>想往下讀：網站「南傳佛教」分類裡，有<b>由來與發展、各國特色、民間信仰</b>的詳細介紹。</p></div>
+<p class="src">部分問題學界與教界仍有不同看法，此處採較常見的說法。</p>
+<aside>最後整理六個常見的誤會。南傳不要再叫小乘。它的核心很早，可是外面也加了很多層。它不是只顧自己，寺院教書、照顧村子，做了一千多年。出家人吃肉不算犯戒，他們守的是不挑。四面佛不是佛，是印度教的神。還有，內觀的方法有經典根據，可是十天的課程，是二十世紀才設計出來的。想往下讀，網站的南傳佛教分類裡都有。</aside>
+</section>
+<section data-n="40" id="recap" lang="zh-Hant" class="dark">
+<svg aria-label="日出與空缽" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><defs></defs><circle cx="1460" cy="470" r="190" fill="#A9431E" opacity="0.35"/><circle cx="1460" cy="470" r="148" fill="#F0A53A" opacity="0.9"/><g transform="translate(1460 560) scale(1.2 1.2)"><path d="M-150 0 C-150 95 -80 140 0 140 C80 140 150 95 150 0 Z" fill="#5A4636"/><rect x="-162" y="-16" width="324" height="28" rx="14" fill="#8A6B4F"/><path d="M-112 36 C-104 74 -78 100 -46 112" stroke="#F2E7D3" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/></g></svg>
+<p class="eye">五　走出寺院</p>
+<h2>帶走三件事</h2>
+<div class="box ghostd" style="left:128px;top:250px;width:1000px;height:150px"><h3>1　缽是空的，人才會見面</h3><p>不自己煮，是為了每天和人在一起。</p></div>
+<div class="box ghostd" style="left:128px;top:420px;width:1000px;height:150px"><h3>2　火熄了，可以向鄰居借</h3><p>佛教能傳下來，靠的是互相幫忙。</p></div>
+<div class="box ghostd" style="left:128px;top:590px;width:1000px;height:150px"><h3>3　它是一棵老樹，還在長</h3><p>裡面很老，外面很新，兩個都是真的。</p></div>
+<p class="pin " style="left:128px;top:790px;width:1000px;color:#DCCDB8">明天早上，在您拿起碗的時候，</p>
+<p class="pin lg" style="left:128px;top:842px;width:1000px;color:#F0A53A"><b>先看一看，它是空的。</b></p>
+<aside>最後帶走三件事。第一，缽是空的，人才會見面，不自己煮，是為了每天和人在一起。第二，火熄了，可以向鄰居借，佛教能傳兩千多年，靠的是互相幫忙。第三，它是一棵老樹，還在長，裡面很老，外面很新，兩個都是真的。明天早上，在您拿起碗的時候，先看一看，它是空的。空，才裝得下東西。謝謝大家。</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"><button data-a="prev">上一頁</button><button data-a="next">下一頁</button><button data-a="grid">總覽 G</button><button data-a="notes">講稿 N</button><button data-a="full">全螢幕 F</button></div>
+<script>
+const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),notes=document.getElementById('notes'),B=document.body;
+let cur=0;
+const fit=()=>{const nh=B.classList.contains('notes')?notes.offsetHeight:0,z=parseFloat(document.documentElement.style.zoom)||1,w=innerWidth/z,h=innerHeight/z-nh,k=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;};
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  notes.textContent=S[cur].querySelector('aside').textContent;history.replaceState(null,'','#'+(cur+1));fit();};
+const grid=on=>{B.classList.toggle('grid',on);if(on)S[cur].scrollIntoView({block:'center'});else{scrollTo(0,0);fit();}};
+const act={prev:()=>go(cur-1),next:()=>go(cur+1),grid:()=>grid(!B.classList.contains('grid')),
+  notes:()=>{B.classList.toggle('notes');fit();},full:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.getElementById('bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a){act[a]();e.target.blur();}});
+stage.addEventListener('click',e=>{if(B.classList.contains('grid')){const s=e.target.closest('section');if(s){grid(false);go(S.indexOf(s));}}
+  else if(!String(getSelection()))act[e.clientX<innerWidth*.25?'prev':'next']();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  const m={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',g:'grid',n:'notes',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(B.classList.contains('grid')&&k==='Escape')return grid(false);
+  if(m&&!(B.classList.contains('grid')&&k.startsWith('Page'))){e.preventDefault();act[m]();}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||B.classList.contains('grid'))return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1));});
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
