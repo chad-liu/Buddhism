@@ -1,7 +1,7 @@
 """從〈宗派人物總表〉產生「人物年表」頁：每位人物一條生卒年橫條，可依類別或時代排列、標示同時代的人。
 
 用法：python tools/lifespans.py [總表.html] [輸出.html]
-預設讀 html/1.佛學總論/3-1.宗派人物總表.html，輸出 html/1.佛學總論/3-2.宗派人物年表.html。
+預設讀 html/1.佛學總論/分類總表/3-1.宗派人物總表.html，輸出 html/1.佛學總論/分類總表/3-2.宗派人物年表.html。
 總表有增減人物時，先用 md2html 重轉總表，再執行本程式，最後 node build.js。
 
 年代欄的寫法：
@@ -19,8 +19,8 @@ import re
 import sys
 
 SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(SITE_ROOT, "html", "1.佛學總論", "3-1.宗派人物總表.html")
-OUT = os.path.join(SITE_ROOT, "html", "1.佛學總論", "3-2.宗派人物年表.html")
+SRC = os.path.join(SITE_ROOT, "html", "1.佛學總論", "分類總表", "3-1.宗派人物總表.html")
+OUT = os.path.join(SITE_ROOT, "html", "1.佛學總論", "分類總表", "3-2.宗派人物年表.html")
 
 # 總表的段落 → 年表的類別（沒列出的段落不收）
 GROUPS = {
