@@ -4,61 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>禪宗的傳承流變表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #faf8f4;
-    --ink: #2b2a27;
-    --muted: #6b675e;
-    --line: #8a8478;
-    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
-    --right-fill: #f6e8da; --right-stroke: #a4622c;
-    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
-    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-    padding: 24px 16px 40px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 1.5rem;
-    margin: 0 0 4px;
-    letter-spacing: .08em;
-  }
-  .sub {
-    text-align: center;
-    color: var(--muted);
-    font-size: .9rem;
-    margin: 0 0 20px;
-  }
-  .wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid #e5e1d8;
-    border-radius: 10px;
-    padding: 12px;
-  }
-  svg { width: 100%; height: auto; display: block; }
-  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
-  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
-  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
-  .node text.t { font-size: 16px; font-weight: 700; }
-  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
-  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
-  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
-  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
-  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
-  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
-  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
-  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
-  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
-  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
-  .note { text-align: center; color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
+  body { margin: 0; background: #D8D6CE; color: #1C1C18; padding: 32px 16px 48px; line-height: 1.7;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  h1 { text-align: center; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.75rem; line-height: 1.4;
+    margin: 0 0 8px; letter-spacing: .12em; }
+  .sub { text-align: center; color: #5A5748; font-size: .95rem; margin: 0 0 22px; }
+  .wrap { max-width: 1040px; margin: 0 auto; background: #F4F0E4; border: 1px solid #BEB594; border-radius: 10px; padding: 18px; }
+  .scroll { overflow-x: auto; }
+  svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .legend { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #D3CBB0; font-size: .88rem; color: #4A4636; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+  .lg-main::before { background: #70581B; }
+  .lg-left::before { background: #3E5C4E; }
+  .lg-right::before { background: #9C3A28; }
+  .lg-foot::before { background: #EFE8DA; border: 1.5px dashed #5A4F3A; }
+  .note { max-width: 1040px; margin: 14px auto 0; color: #5A5748; font-size: .88rem; line-height: 1.8; text-align: center; }
 </style>
 </head>
 <body>
@@ -67,117 +33,96 @@
 <p class="sub">西天初祖至東土六祖 → 南北二宗 → 五家分派 → 日本、近代</p>
 
 <div class="wrap">
-<svg viewBox="0 0 1000 1110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="禪宗的傳承流變表">
-
-  <!-- ===== 連接線 ===== -->
-  <g class="ln">
-    <!-- 主幹：釋迦 → 弘忍 -->
-    <path d="M500 64V100 M500 144V180 M500 224V260 M500 304V340 M500 384V420 M500 464V500 M500 544V580"/>
-    <!-- 分為北宗 / 南宗 -->
-    <path d="M200 580H560 M200 580V640 M560 580V640"/>
-    <!-- 北宗：神秀 → 普寂 -->
-    <path d="M200 700V740"/>
-    <!-- 南宗：慧能 → 南嶽懷讓 / 青原行思 -->
-    <path d="M560 700V720 M420 720H740 M420 720V760 M740 720V760"/>
-    <!-- 南嶽 → 馬祖；青原 → 石頭 -->
-    <path d="M420 804V840 M740 804V840"/>
-    <!-- 馬祖 → 臨濟宗 / 潙仰宗 -->
-    <path d="M420 884V920 M120 920H420 M120 920V940 M340 920V940"/>
-    <!-- 石頭 → 曹洞宗 / 雪峰義存 -->
-    <path d="M740 884V920 M580 920H840 M580 920V940 M840 920V940"/>
-    <!-- 雪峰 → 雲門宗 / 法眼宗 -->
-    <path d="M840 1000V1020 M710 1020H900 M710 1020V1030 M900 1020V1030"/>
-  </g>
-
-  <!-- ===== 主幹：印度至五祖 ===== -->
-  <g class="node main">
-    <rect x="340" y="20" width="320" height="44"/>
-    <text x="500" y="48">釋迦牟尼佛（拈花微笑）</text>
-
-    <rect x="340" y="100" width="320" height="44"/>
-    <text x="500" y="128">摩訶迦葉（西天初祖）</text>
-
-    <rect x="340" y="180" width="320" height="44"/>
-    <text x="500" y="208">菩提達磨（東土初祖）</text>
-
-    <rect x="340" y="260" width="320" height="44"/>
-    <text x="500" y="288">慧可（二祖）</text>
-
-    <rect x="340" y="340" width="320" height="44"/>
-    <text x="500" y="368">僧璨（三祖）</text>
-
-    <rect x="340" y="420" width="320" height="44"/>
-    <text x="500" y="448">道信（四祖）</text>
-
-    <rect x="340" y="500" width="320" height="44"/>
-    <text x="500" y="528">弘忍（五祖）</text>
-  </g>
-
-  <!-- ===== 北宗（漸修） ===== -->
-  <g class="node left">
-    <rect x="100" y="640" width="200" height="60"/>
-    <text x="200" y="665" class="t">神秀</text>
-    <text x="200" y="687" style="font-size:14px">北宗・漸修</text>
-
-    <rect x="100" y="740" width="200" height="44"/>
-    <text x="200" y="768">普寂</text>
-  </g>
-
-  <!-- ===== 南宗（頓悟） ===== -->
-  <g class="node right">
-    <rect x="460" y="640" width="200" height="60"/>
-    <text x="560" y="665" class="t">慧能</text>
-    <text x="560" y="687" style="font-size:14px">六祖・南宗頓悟</text>
-
-    <rect x="320" y="760" width="200" height="44"/>
-    <text x="420" y="788">南嶽懷讓</text>
-
-    <rect x="640" y="760" width="200" height="44"/>
-    <text x="740" y="788">青原行思</text>
-
-    <rect x="320" y="840" width="200" height="44"/>
-    <text x="420" y="868">馬祖道一</text>
-
-    <rect x="640" y="840" width="200" height="44"/>
-    <text x="740" y="868">石頭希遷</text>
-
-    <rect x="20" y="940" width="200" height="60"/>
-    <text x="120" y="965" class="t">臨濟宗</text>
-    <text x="120" y="987" style="font-size:14px">臨濟義玄</text>
-
-    <rect x="240" y="940" width="200" height="60"/>
-    <text x="340" y="965" class="t">潙仰宗</text>
-    <text x="340" y="987" style="font-size:14px">潙山靈祐、仰山慧寂</text>
-
-    <rect x="480" y="940" width="200" height="60"/>
-    <text x="580" y="965" class="t">曹洞宗</text>
-    <text x="580" y="987" style="font-size:14px">洞山良价、曹山本寂</text>
-
-    <rect x="740" y="940" width="200" height="60"/>
-    <text x="840" y="965" class="t">雪峰義存</text>
-    <text x="840" y="987" style="font-size:14px">（下開雲門、法眼）</text>
-
-    <rect x="610" y="1030" width="200" height="60"/>
-    <text x="710" y="1055" class="t">雲門文偃</text>
-    <text x="710" y="1077" style="font-size:14px">雲門宗</text>
-
-    <rect x="815" y="1030" width="170" height="60"/>
-    <text x="900" y="1055" class="t">法眼文益</text>
-    <text x="900" y="1077" style="font-size:14px">（經玄沙、地藏）</text>
-  </g>
-
-  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
-  <g class="node foot">
-    <rect x="20" y="1030" width="280" height="70"/>
-    <text x="160" y="1060">日本：臨濟宗、曹洞宗</text>
-    <text x="160" y="1082" style="font-size:14px">（鎌倉時期傳入）</text>
-
-    <rect x="330" y="1030" width="260" height="70"/>
-    <text x="460" y="1060">近代：虛雲</text>
-    <text x="460" y="1082" style="font-size:14px">（禪宗復興）</text>
-  </g>
-
+<div class="scroll">
+<svg viewBox="0 0 1000 1140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="禪宗的傳承流變表">
+<path d="M500,66 L500,93" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,100 L505,91 L495,91 Z" fill="#8A7A58"/>
+<path d="M500,146 L500,173" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,180 L505,171 L495,171 Z" fill="#8A7A58"/>
+<path d="M500,226 L500,253" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,260 L505,251 L495,251 Z" fill="#8A7A58"/>
+<path d="M500,306 L500,333" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,340 L505,331 L495,331 Z" fill="#8A7A58"/>
+<path d="M500,386 L500,413" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,420 L505,411 L495,411 Z" fill="#8A7A58"/>
+<path d="M500,466 L500,493" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,500 L505,491 L495,491 Z" fill="#8A7A58"/>
+<path d="M500,546 L500,564 Q500,576 488,576 L141.5,576 Q130,576 130,587.5 L130,599" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M130,606 L135,597 L125,597 Z" fill="#8A7A58"/>
+<path d="M500,546 L500,564 Q500,576 512,576 L555.5,576 Q567,576 567,587.5 L567,599" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M567,606 L572,597 L562,597 Z" fill="#8A7A58"/>
+<path d="M130,684 L130,711" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M130,718 L135,709 L125,709 Z" fill="#8A7A58"/>
+<path d="M567,684 L567,701 Q567,713 555,713 L368,713 Q357,713 357,724 L357,735" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M357,742 L362,733 L352,733 Z" fill="#8A7A58"/>
+<path d="M567,684 L567,701 Q567,713 579,713 L766,713 Q777,713 777,724 L777,735" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M777,742 L782,733 L772,733 Z" fill="#8A7A58"/>
+<path d="M357,788 L357,815" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M357,822 L362,813 L352,813 Z" fill="#8A7A58"/>
+<path d="M777,788 L777,815" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M777,822 L782,813 L772,813 Z" fill="#8A7A58"/>
+<path d="M357,868 L357,886 Q357,898 345,898 L263.5,898 Q252,898 252,909.5 L252,921" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M252,928 L257,919 L247,919 Z" fill="#8A7A58"/>
+<path d="M357,868 L357,886 Q357,898 369,898 L450.5,898 Q462,898 462,909.5 L462,921" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M462,928 L467,919 L457,919 Z" fill="#8A7A58"/>
+<path d="M777,868 L777,886 Q777,898 765,898 L683.5,898 Q672,898 672,909.5 L672,921" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M672,928 L677,919 L667,919 Z" fill="#8A7A58"/>
+<path d="M777,868 L777,886 Q777,898 789,898 L870.5,898 Q882,898 882,909.5 L882,921" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M882,928 L887,919 L877,919 Z" fill="#8A7A58"/>
+<path d="M882,994 L882,1012 Q882,1024 870,1024 L683.5,1024 Q672,1024 672,1035.5 L672,1047" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M672,1054 L677,1045 L667,1045 Z" fill="#8A7A58"/>
+<path d="M882,994 L882,1047" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M882,1054 L887,1045 L877,1045 Z" fill="#8A7A58"/>
+<rect x="340" y="20" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="49.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">釋迦牟尼佛（拈花微笑）</text>
+<rect x="340" y="100" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="129.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">摩訶迦葉（西天初祖）</text>
+<rect x="340" y="180" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="209.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">菩提達磨（東土初祖）</text>
+<rect x="340" y="260" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="289.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">慧可（二祖）</text>
+<rect x="340" y="340" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="369.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">僧璨（三祖）</text>
+<rect x="340" y="420" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="449.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">道信（四祖）</text>
+<rect x="340" y="500" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="529.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">弘忍（五祖）</text>
+<rect x="30" y="606" width="200" height="78" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M30,644 V613 a7,7 0 0 1 7,-7 H223 a7,7 0 0 1 7,7 V644 Z" fill="#3E5C4E"/>
+<text x="130" y="631" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">神秀</text>
+<text x="130" y="669" font-size="14.5" fill="#3A3020" text-anchor="middle">北宗・漸修</text>
+<rect x="467" y="606" width="200" height="78" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M467,644 V613 a7,7 0 0 1 7,-7 H660 a7,7 0 0 1 7,7 V644 Z" fill="#9C3A28"/>
+<text x="567" y="631" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">慧能</text>
+<text x="567" y="669" font-size="14.5" fill="#3A3020" text-anchor="middle">六祖・南宗頓悟</text>
+<rect x="30" y="718" width="200" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M36,718 V764 H35 a5,5 0 0 1 -5,-5 V723 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="133" y="747.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">普寂</text>
+<rect x="257" y="742" width="200" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M263,742 V788 H262 a5,5 0 0 1 -5,-5 V747 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="360" y="771.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">南嶽懷讓</text>
+<rect x="677" y="742" width="200" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M683,742 V788 H682 a5,5 0 0 1 -5,-5 V747 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="780" y="771.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">青原行思</text>
+<rect x="257" y="822" width="200" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M263,822 V868 H262 a5,5 0 0 1 -5,-5 V827 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="360" y="851.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">馬祖道一</text>
+<rect x="677" y="822" width="200" height="46" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M683,822 V868 H682 a5,5 0 0 1 -5,-5 V827 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="780" y="851.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">石頭希遷</text>
+<rect x="154" y="928" width="196" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M160,928 V994 H159 a5,5 0 0 1 -5,-5 V933 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="255" y="956.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">臨濟宗</text>
+<text x="255" y="977.9" font-size="14.5" fill="#3A3020" text-anchor="middle">臨濟義玄</text>
+<rect x="364" y="928" width="196" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M370,928 V994 H369 a5,5 0 0 1 -5,-5 V933 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="465" y="956.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">潙仰宗</text>
+<text x="465" y="977.9" font-size="14.5" fill="#3A3020" text-anchor="middle">潙山靈祐、仰山慧寂</text>
+<rect x="784" y="928" width="196" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M790,928 V994 H789 a5,5 0 0 1 -5,-5 V933 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="885" y="956.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">雪峰義存</text>
+<text x="885" y="977.9" font-size="14.5" fill="#3A3020" text-anchor="middle">（下開雲門、法眼）</text>
+<rect x="574" y="928" width="196" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M580,928 V994 H579 a5,5 0 0 1 -5,-5 V933 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="675" y="956.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">曹洞宗</text>
+<text x="675" y="977.9" font-size="14.5" fill="#3A3020" text-anchor="middle">洞山良价、曹山本寂</text>
+<rect x="574" y="1054" width="196" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M580,1054 V1120 H579 a5,5 0 0 1 -5,-5 V1059 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="675" y="1082.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">雲門文偃</text>
+<text x="675" y="1103.9" font-size="14.5" fill="#3A3020" text-anchor="middle">雲門宗</text>
+<rect x="784" y="1054" width="196" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M790,1054 V1120 H789 a5,5 0 0 1 -5,-5 V1059 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="885" y="1082.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法眼文益</text>
+<text x="885" y="1103.9" font-size="14.5" fill="#3A3020" text-anchor="middle">（經玄沙、地藏）</text>
+<rect x="30" y="1054" width="260" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="160" y="1082.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">日本：臨濟宗、曹洞宗</text>
+<text x="160" y="1103.9" font-size="14.5" fill="#3A3020" text-anchor="middle">（鎌倉時期傳入）</text>
+<rect x="310" y="1054" width="230" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="425" y="1082.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">近代：虛雲</text>
+<text x="425" y="1103.9" font-size="14.5" fill="#3A3020" text-anchor="middle">（禪宗復興）</text>
 </svg>
+</div>
 
 <div class="legend">
   <span class="lg-main">印度至五祖（主幹）</span>

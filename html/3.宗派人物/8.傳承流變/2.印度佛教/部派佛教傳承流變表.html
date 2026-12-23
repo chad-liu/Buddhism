@@ -4,60 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>部派佛教傳承流變表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #faf8f4;
-    --ink: #2b2a27;
-    --muted: #6b675e;
-    --line: #8a8478;
-    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
-    --right-fill: #f6e8da; --right-stroke: #a4622c;
-    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
-    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-    padding: 24px 16px 40px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 1.5rem;
-    margin: 0 0 4px;
-    letter-spacing: .08em;
-  }
-  .sub {
-    text-align: center;
-    color: var(--muted);
-    font-size: .9rem;
-    margin: 0 0 20px;
-  }
-  .wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid #e5e1d8;
-    border-radius: 10px;
-    padding: 12px;
-  }
-  svg { width: 100%; height: auto; display: block; }
-  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
-  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
-  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
-  .node text.t { font-size: 16px; font-weight: 700; }
-  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
-  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
-  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
-  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
-  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
-  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
-  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
-  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
-  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
-  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+  body { margin: 0; background: #D8D6CE; color: #1C1C18; padding: 32px 16px 48px; line-height: 1.7;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  h1 { text-align: center; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.75rem; line-height: 1.4;
+    margin: 0 0 8px; letter-spacing: .12em; }
+  .sub { text-align: center; color: #5A5748; font-size: .95rem; margin: 0 0 22px; }
+  .wrap { max-width: 1040px; margin: 0 auto; background: #F4F0E4; border: 1px solid #BEB594; border-radius: 10px; padding: 18px; }
+  .scroll { overflow-x: auto; }
+  svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .legend { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #D3CBB0; font-size: .88rem; color: #4A4636; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+  .lg-main::before { background: #70581B; }
+  .lg-left::before { background: #3E5C4E; }
+  .lg-right::before { background: #9C3A28; }
+  .lg-foot::before { background: #EFE8DA; border: 1.5px dashed #5A4F3A; }
 </style>
 </head>
 <body>
@@ -66,102 +32,90 @@
 <p class="sub">佛陀 → 第二次結集分裂 → 上座部諸部派 ／ 大眾部諸支派 → 後世大乘</p>
 
 <div class="wrap">
-<svg viewBox="0 0 1000 670" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="部派佛教傳承流變表">
-
-  <!-- ===== 連接線 ===== -->
-  <g class="ln">
-    <!-- 主幹：佛陀 → 第二次結集 → 分裂 -->
-    <path d="M500 64V100 M500 160V180 M180 180H820 M180 180V200 M820 180V200"/>
-
-    <!-- 上座部：頭 → 左側樹幹 → 各部 -->
-    <path d="M180 260V280 M20 280H180 M20 280V625"/>
-    <path d="M20 325H40 M20 385H40 M20 445H40 M20 505H40 M20 565H40 M20 625H40"/>
-
-    <!-- 大眾部：頭 → 右側樹幹 → 各支 -->
-    <path d="M820 260V280 M980 280H820 M980 280V625"/>
-    <path d="M960 325H980 M960 385H980 M960 445H980 M960 505H980 M960 565H980 M960 625H980"/>
-  </g>
-
-  <!-- ===== 佛陀與第二次結集 ===== -->
-  <g class="node main">
-    <rect x="340" y="20" width="320" height="44"/>
-    <text x="500" y="48">佛陀（釋迦牟尼）</text>
-
-    <rect x="340" y="100" width="320" height="60"/>
-    <text x="500" y="125" class="t">第二次結集（毘舍離）</text>
-    <text x="500" y="147" style="font-size:14px">部派分裂的起點</text>
-  </g>
-
-  <!-- ===== 上座部 ===== -->
-  <g class="node left">
-    <rect x="40" y="200" width="280" height="60"/>
-    <text x="180" y="225" class="t">上座部</text>
-    <text x="180" y="247" style="font-size:14px">長老派・重視戒律</text>
-
-    <rect x="40" y="300" width="280" height="50"/>
-    <text x="180" y="321" class="t">說一切有部</text>
-    <text x="180" y="341" style="font-size:14px">經量部由此分出</text>
-
-    <rect x="40" y="360" width="280" height="50"/>
-    <text x="180" y="381" class="t">犢子部</text>
-    <text x="180" y="401" style="font-size:14px">正量、法上、賢胄、密林山部</text>
-
-    <rect x="40" y="420" width="280" height="50"/>
-    <text x="180" y="441" class="t">化地部</text>
-    <text x="180" y="461" style="font-size:14px">上座部系</text>
-
-    <rect x="40" y="480" width="280" height="50"/>
-    <text x="180" y="501" class="t">法藏部</text>
-    <text x="180" y="521" style="font-size:14px">上座部系</text>
-
-    <rect x="40" y="540" width="280" height="50"/>
-    <text x="180" y="561" class="t">分別說部</text>
-    <text x="180" y="581" style="font-size:14px">南傳大寺派之源（見南傳表）</text>
-
-    <rect x="40" y="600" width="280" height="50"/>
-    <text x="180" y="621" class="t">飲光部</text>
-    <text x="180" y="641" style="font-size:14px">上座部系</text>
-  </g>
-
-  <!-- ===== 大眾部 ===== -->
-  <g class="node right">
-    <rect x="680" y="200" width="280" height="60"/>
-    <text x="820" y="225" class="t">大眾部</text>
-    <text x="820" y="247" style="font-size:14px">多數派（大眾）</text>
-
-    <rect x="680" y="300" width="280" height="50"/>
-    <text x="820" y="321" class="t">一說部</text>
-    <text x="820" y="341" style="font-size:14px">大眾部系</text>
-
-    <rect x="680" y="360" width="280" height="50"/>
-    <text x="820" y="381" class="t">說出世部</text>
-    <text x="820" y="401" style="font-size:14px">大眾部系</text>
-
-    <rect x="680" y="420" width="280" height="50"/>
-    <text x="820" y="441" class="t">雞胤部</text>
-    <text x="820" y="461" style="font-size:14px">大眾部系</text>
-
-    <rect x="680" y="480" width="280" height="50"/>
-    <text x="820" y="501" class="t">多聞部</text>
-    <text x="820" y="521" style="font-size:14px">大眾部系</text>
-
-    <rect x="680" y="540" width="280" height="50"/>
-    <text x="820" y="561" class="t">說假部</text>
-    <text x="820" y="581" style="font-size:14px">大眾部系</text>
-
-    <rect x="680" y="600" width="280" height="50"/>
-    <text x="820" y="621" class="t">制多山部</text>
-    <text x="820" y="641" style="font-size:14px">東山、西山住部等（見大眾部表）</text>
-  </g>
-
-  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
-  <g class="node foot">
-    <rect x="340" y="300" width="320" height="60"/>
-    <text x="500" y="325" class="t">後世大乘佛教</text>
-    <text x="500" y="347" style="font-size:14px">淵源見大眾部表（學界有爭議）</text>
-  </g>
-
+<div class="scroll">
+<svg viewBox="0 0 1000 792" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="部派佛教傳承流變表">
+<path d="M500,66 L500,93" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,100 L505,91 L495,91 Z" fill="#8A7A58"/>
+<path d="M500,178 L500,198 Q500,210 488,210 L202,210 Q190,210 190,222 L190,235" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M190,242 L195,233 L185,233 Z" fill="#8A7A58"/>
+<path d="M500,178 L500,198 Q500,210 512,210 L798,210 Q810,210 810,222 L810,235" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M810,242 L815,233 L805,233 Z" fill="#8A7A58"/>
+<path d="M62,320 L62,359.5 Q62,369 71.5,369 L81,369" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M88,369 L79,374 L79,364 Z" fill="#8A7A58"/>
+<path d="M938,320 L938,359.5 Q938,369 928.5,369 L919,369" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M912,369 L921,364 L921,374 Z" fill="#8A7A58"/>
+<path d="M62,320 L62,433.5 Q62,443 71.5,443 L81,443" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M88,443 L79,448 L79,438 Z" fill="#8A7A58"/>
+<path d="M938,320 L938,433.5 Q938,443 928.5,443 L919,443" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M912,443 L921,438 L921,448 Z" fill="#8A7A58"/>
+<path d="M62,320 L62,507.5 Q62,517 71.5,517 L81,517" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M88,517 L79,522 L79,512 Z" fill="#8A7A58"/>
+<path d="M938,320 L938,507.5 Q938,517 928.5,517 L919,517" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M912,517 L921,512 L921,522 Z" fill="#8A7A58"/>
+<path d="M62,320 L62,581.5 Q62,591 71.5,591 L81,591" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M88,591 L79,596 L79,586 Z" fill="#8A7A58"/>
+<path d="M938,320 L938,581.5 Q938,591 928.5,591 L919,591" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M912,591 L921,586 L921,596 Z" fill="#8A7A58"/>
+<path d="M62,320 L62,655.5 Q62,665 71.5,665 L81,665" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M88,665 L79,670 L79,660 Z" fill="#8A7A58"/>
+<path d="M938,320 L938,655.5 Q938,665 928.5,665 L919,665" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M912,665 L921,660 L921,670 Z" fill="#8A7A58"/>
+<path d="M62,320 L62,729.5 Q62,739 71.5,739 L81,739" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M88,739 L79,744 L79,734 Z" fill="#8A7A58"/>
+<path d="M938,320 L938,729.5 Q938,739 928.5,739 L919,739" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M912,739 L921,734 L921,744 Z" fill="#8A7A58"/>
+<rect x="340" y="20" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="49.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛陀（釋迦牟尼）</text>
+<rect x="340" y="100" width="320" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M340,138 V107 a7,7 0 0 1 7,-7 H653 a7,7 0 0 1 7,7 V138 Z" fill="#70581B"/>
+<text x="500" y="125" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第二次結集（毘舍離）</text>
+<text x="500" y="163" font-size="14.5" fill="#3A3020" text-anchor="middle">部派分裂的起點</text>
+<rect x="40" y="242" width="300" height="78" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M40,280 V249 a7,7 0 0 1 7,-7 H333 a7,7 0 0 1 7,7 V280 Z" fill="#3E5C4E"/>
+<text x="190" y="267" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">上座部</text>
+<text x="190" y="305" font-size="14.5" fill="#3A3020" text-anchor="middle">長老派・重視戒律</text>
+<rect x="660" y="242" width="300" height="78" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M660,280 V249 a7,7 0 0 1 7,-7 H953 a7,7 0 0 1 7,7 V280 Z" fill="#9C3A28"/>
+<text x="810" y="267" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大眾部</text>
+<text x="810" y="305" font-size="14.5" fill="#3A3020" text-anchor="middle">多數派（大眾）</text>
+<rect x="88" y="338" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M94,338 V400 H93 a5,5 0 0 1 -5,-5 V343 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="217" y="364.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">說一切有部</text>
+<text x="217" y="385.9" font-size="14.5" fill="#3A3020" text-anchor="middle">經量部由此分出</text>
+<rect x="660" y="338" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M666,338 V400 H665 a5,5 0 0 1 -5,-5 V343 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="789" y="364.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">一說部</text>
+<text x="789" y="385.9" font-size="14.5" fill="#3A3020" text-anchor="middle">大眾部系</text>
+<rect x="88" y="412" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M94,412 V474 H93 a5,5 0 0 1 -5,-5 V417 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="217" y="438.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">犢子部</text>
+<text x="217" y="459.9" font-size="14.5" fill="#3A3020" text-anchor="middle">正量、法上、賢胄、密林山部</text>
+<rect x="660" y="412" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M666,412 V474 H665 a5,5 0 0 1 -5,-5 V417 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="789" y="438.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">說出世部</text>
+<text x="789" y="459.9" font-size="14.5" fill="#3A3020" text-anchor="middle">大眾部系</text>
+<rect x="88" y="486" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M94,486 V548 H93 a5,5 0 0 1 -5,-5 V491 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="217" y="512.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">化地部</text>
+<text x="217" y="533.9" font-size="14.5" fill="#3A3020" text-anchor="middle">上座部系</text>
+<rect x="660" y="486" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M666,486 V548 H665 a5,5 0 0 1 -5,-5 V491 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="789" y="512.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">雞胤部</text>
+<text x="789" y="533.9" font-size="14.5" fill="#3A3020" text-anchor="middle">大眾部系</text>
+<rect x="88" y="560" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M94,560 V622 H93 a5,5 0 0 1 -5,-5 V565 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="217" y="586.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法藏部</text>
+<text x="217" y="607.9" font-size="14.5" fill="#3A3020" text-anchor="middle">上座部系</text>
+<rect x="660" y="560" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M666,560 V622 H665 a5,5 0 0 1 -5,-5 V565 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="789" y="586.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">多聞部</text>
+<text x="789" y="607.9" font-size="14.5" fill="#3A3020" text-anchor="middle">大眾部系</text>
+<rect x="88" y="634" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M94,634 V696 H93 a5,5 0 0 1 -5,-5 V639 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="217" y="660.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">分別說部</text>
+<text x="217" y="681.9" font-size="14.5" fill="#3A3020" text-anchor="middle">南傳大寺派之源（見南傳表）</text>
+<rect x="660" y="634" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M666,634 V696 H665 a5,5 0 0 1 -5,-5 V639 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="789" y="660.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">說假部</text>
+<text x="789" y="681.9" font-size="14.5" fill="#3A3020" text-anchor="middle">大眾部系</text>
+<rect x="88" y="708" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M94,708 V770 H93 a5,5 0 0 1 -5,-5 V713 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="217" y="734.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">飲光部</text>
+<text x="217" y="755.9" font-size="14.5" fill="#3A3020" text-anchor="middle">上座部系</text>
+<rect x="660" y="708" width="252" height="62" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M666,708 V770 H665 a5,5 0 0 1 -5,-5 V713 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="789" y="734.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">制多山部</text>
+<text x="789" y="755.9" font-size="14.5" fill="#3A3020" text-anchor="middle">東山、西山住部等（見大眾部表）</text>
+<rect x="370" y="412" width="260" height="70" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="500" y="442.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">後世大乘佛教</text>
+<text x="500" y="463.9" font-size="14.5" fill="#3A3020" text-anchor="middle">淵源見大眾部表（學界有爭議）</text>
 </svg>
+</div>
 
 <div class="legend">
   <span class="lg-main">佛陀與第二次結集（主幹）</span>

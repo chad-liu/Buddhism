@@ -4,61 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>台灣佛教傳承流變表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #faf8f4;
-    --ink: #2b2a27;
-    --muted: #6b675e;
-    --line: #8a8478;
-    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
-    --right-fill: #f6e8da; --right-stroke: #a4622c;
-    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
-    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-    padding: 24px 16px 40px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 1.5rem;
-    margin: 0 0 4px;
-    letter-spacing: .08em;
-  }
-  .sub {
-    text-align: center;
-    color: var(--muted);
-    font-size: .9rem;
-    margin: 0 0 20px;
-  }
-  .wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid #e5e1d8;
-    border-radius: 10px;
-    padding: 12px;
-  }
-  svg { width: 100%; height: auto; display: block; }
-  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
-  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
-  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
-  .node text.t { font-size: 16px; font-weight: 700; }
-  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
-  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
-  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
-  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
-  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
-  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
-  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
-  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
-  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
-  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
-  .note { text-align: center; color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
+  body { margin: 0; background: #D8D6CE; color: #1C1C18; padding: 32px 16px 48px; line-height: 1.7;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  h1 { text-align: center; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.75rem; line-height: 1.4;
+    margin: 0 0 8px; letter-spacing: .12em; }
+  .sub { text-align: center; color: #5A5748; font-size: .95rem; margin: 0 0 22px; }
+  .wrap { max-width: 1040px; margin: 0 auto; background: #F4F0E4; border: 1px solid #BEB594; border-radius: 10px; padding: 18px; }
+  .scroll { overflow-x: auto; }
+  svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .legend { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #D3CBB0; font-size: .88rem; color: #4A4636; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+  .lg-main::before { background: #70581B; }
+  .lg-left::before { background: #3E5C4E; }
+  .lg-right::before { background: #9C3A28; }
+  .lg-foot::before { background: #EFE8DA; border: 1.5px dashed #5A4F3A; }
+  .note { max-width: 1040px; margin: 14px auto 0; color: #5A5748; font-size: .88rem; line-height: 1.8; text-align: center; }
 </style>
 </head>
 <body>
@@ -67,168 +33,161 @@
 <p class="sub">清代閩南渡海 → 日治時期日本佛教 → 戰後大陸來台的人間佛教脈絡 → 當代多元山頭</p>
 
 <div class="wrap">
-<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="台灣佛教傳承流變表">
-
-  <!-- ===== 連接線 ===== -->
-  <g class="ln">
-    <!-- 欄 A：清代閩南 -->
-    <path d="M125 70V100 M125 156V172 M125 228V244 M125 300V316 M125 372V388"/>
-    <!-- 欄 B：日治時期 -->
-    <path d="M375 70V100 M375 156V172 M375 228V244 M375 300V316 M375 372V388"/>
-    <!-- 欄 C：太虛 → 印順 → 證嚴 → 慈濟 → 慈濟醫院 → 大愛 -->
-    <path d="M625 70V100 M625 156V172 M625 228V244 M625 300V316 M625 372V388 M625 444V460"/>
-    <!-- 欄 D：東初 → 聖嚴 → 法鼓；星雲 → 佛光大學 → 國際佛光會 → 西來寺 -->
-    <path d="M875 70V100 M875 156V172 M875 228V244 M875 300V316"/>
-    <path d="M875 444V460 M875 516V532 M875 588V604"/>
-  </g>
-
-  <!-- ===== 欄標題 ===== -->
-  <g class="node main">
-    <rect x="10" y="20" width="230" height="50"/>
-    <text x="125" y="43" class="t">清代閩南佛教</text>
-    <text x="125" y="59" style="font-size:14px">渡海來台</text>
-
-    <rect x="260" y="20" width="230" height="50"/>
-    <text x="375" y="43" class="t">日治時期日本佛教</text>
-    <text x="375" y="59" style="font-size:14px">1895–1945</text>
-
-    <rect x="510" y="20" width="230" height="50"/>
-    <text x="625" y="43" class="t">戰後大陸來台</text>
-    <text x="625" y="59" style="font-size:14px">人間佛教脈絡</text>
-
-    <rect x="760" y="20" width="230" height="50"/>
-    <text x="875" y="43" class="t">其他重要山頭</text>
-    <text x="875" y="59" style="font-size:14px">理念相近、多元發展</text>
-  </g>
-
-  <!-- ===== 欄 A：清代閩南 ===== -->
-  <g class="node left">
-    <rect x="10" y="100" width="230" height="56"/>
-    <text x="125" y="125" class="t">鼓山湧泉寺</text>
-    <text x="125" y="143" style="font-size:14px">福州，閩南僧源頭</text>
-
-    <rect x="10" y="172" width="230" height="56"/>
-    <text x="125" y="197" class="t">閩南僧渡海</text>
-    <text x="125" y="215" style="font-size:14px">清代移民佛教</text>
-
-    <rect x="10" y="244" width="230" height="56"/>
-    <text x="125" y="269" class="t">台南開元寺</text>
-    <text x="125" y="287" style="font-size:14px">台灣早期重要寺院</text>
-
-    <rect x="10" y="316" width="230" height="56"/>
-    <text x="125" y="341" class="t">鳳山竹溪寺</text>
-    <text x="125" y="359" style="font-size:14px">高雄，早期寺院</text>
-
-    <rect x="10" y="388" width="230" height="56"/>
-    <text x="125" y="413" class="t">民間佛寺</text>
-    <text x="125" y="431" style="font-size:14px">與民間信仰交融</text>
-  </g>
-
-  <!-- ===== 欄 B：日治時期 ===== -->
-  <g class="node right">
-    <rect x="260" y="100" width="230" height="56"/>
-    <text x="375" y="125" class="t">曹洞宗</text>
-    <text x="375" y="143" style="font-size:14px">日本曹洞宗布教</text>
-
-    <rect x="260" y="172" width="230" height="56"/>
-    <text x="375" y="197" class="t">臨濟宗</text>
-    <text x="375" y="215" style="font-size:14px">日本臨濟宗布教</text>
-
-    <rect x="260" y="244" width="230" height="56"/>
-    <text x="375" y="269" class="t">淨土真宗</text>
-    <text x="375" y="287" style="font-size:14px">日本真宗布教</text>
-
-    <rect x="260" y="316" width="230" height="56"/>
-    <text x="375" y="341" class="t">寺院與信眾</text>
-    <text x="375" y="359" style="font-size:14px">日本僧侶與台人並存</text>
-
-    <rect x="260" y="388" width="230" height="56"/>
-    <text x="375" y="413" class="t">戰後轉型</text>
-    <text x="375" y="431" style="font-size:14px">日本僧團撤離，寺院改制</text>
-  </g>
-
-  <!-- ===== 欄 C：太虛 → 印順 → 證嚴 → 慈濟 ===== -->
-  <g class="node main">
-    <rect x="510" y="100" width="230" height="56"/>
-    <text x="625" y="125" class="t">太虛大師</text>
-    <text x="625" y="143" style="font-size:14px">人間佛教提倡者</text>
-
-    <rect x="510" y="172" width="230" height="56"/>
-    <text x="625" y="197" class="t">印順法師</text>
-    <text x="625" y="215" style="font-size:14px">1952年來台</text>
-
-    <rect x="510" y="244" width="230" height="56"/>
-    <text x="625" y="269" class="t">證嚴法師</text>
-    <text x="625" y="287" style="font-size:14px">師承印順</text>
-
-    <rect x="510" y="316" width="230" height="56"/>
-    <text x="625" y="341" class="t">慈濟功德會</text>
-    <text x="625" y="359" style="font-size:14px">慈善、醫療、教育（1966）</text>
-
-    <rect x="510" y="388" width="230" height="56"/>
-    <text x="625" y="413" class="t">慈濟醫院</text>
-    <text x="625" y="431" style="font-size:14px">花蓮</text>
-
-    <rect x="510" y="460" width="230" height="56"/>
-    <text x="625" y="485" class="t">大愛電視</text>
-    <text x="625" y="503" style="font-size:14px">慈濟媒體</text>
-  </g>
-
-  <!-- ===== 欄 D：東初 → 聖嚴 → 法鼓；星雲 → 佛光 ===== -->
-  <g class="node left">
-    <rect x="760" y="100" width="230" height="56"/>
-    <text x="875" y="125" class="t">東初法師</text>
-    <text x="875" y="143" style="font-size:14px">中華佛教文化館</text>
-
-    <rect x="760" y="172" width="230" height="56"/>
-    <text x="875" y="197" class="t">聖嚴法師</text>
-    <text x="875" y="215" style="font-size:14px">法鼓山（1989）</text>
-
-    <rect x="760" y="244" width="230" height="56"/>
-    <text x="875" y="269" class="t">法鼓文理學院</text>
-    <text x="875" y="287" style="font-size:14px">法鼓山教育</text>
-
-    <rect x="760" y="316" width="230" height="56"/>
-    <text x="875" y="341" class="t">法鼓山園區</text>
-    <text x="875" y="359" style="font-size:14px">金山</text>
-
-    <rect x="760" y="388" width="230" height="56"/>
-    <text x="875" y="413" class="t">星雲大師</text>
-    <text x="875" y="431" style="font-size:14px">佛光山（1967）</text>
-
-    <rect x="760" y="460" width="230" height="56"/>
-    <text x="875" y="485" class="t">佛光大學</text>
-    <text x="875" y="503" style="font-size:14px">佛光山教育</text>
-
-    <rect x="760" y="532" width="230" height="56"/>
-    <text x="875" y="557" class="t">國際佛光會</text>
-    <text x="875" y="575" style="font-size:14px">海外弘法</text>
-
-    <rect x="760" y="604" width="230" height="56"/>
-    <text x="875" y="629" class="t">西來寺</text>
-    <text x="875" y="647" style="font-size:14px">美國洛杉磯</text>
-  </g>
-
-  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
-  <g class="node foot">
-    <rect x="10" y="700" width="230" height="56"/>
-    <text x="125" y="725" class="t">藏傳佛教來台</text>
-    <text x="125" y="743" style="font-size:14px">寧瑪、格魯等道場</text>
-
-    <rect x="260" y="700" width="230" height="56"/>
-    <text x="375" y="725" class="t">南傳佛教來台</text>
-    <text x="375" y="743" style="font-size:14px">東南亞僧團與道場</text>
-
-    <rect x="510" y="700" width="230" height="56"/>
-    <text x="625" y="725" class="t">跨宗派的人間佛教</text>
-    <text x="625" y="743" style="font-size:14px">弘化與慈善事業</text>
-
-    <rect x="760" y="700" width="230" height="56"/>
-    <text x="875" y="725" class="t">當代多元發展</text>
-    <text x="875" y="743" style="font-size:14px">學術、教育與海外弘法</text>
-  </g>
-
+<div class="scroll">
+<svg viewBox="0 0 1000 864" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="台灣佛教傳承流變表">
+<rect x="752" y="20" width="234" height="824" rx="12" fill="#E9E1CB"/>
+<rect x="506" y="20" width="234" height="824" rx="12" fill="#E9E1CB"/>
+<rect x="260" y="20" width="234" height="824" rx="12" fill="#E9E1CB"/>
+<rect x="14" y="20" width="234" height="824" rx="12" fill="#E9E1CB"/>
+<path d="M131,102 L131,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M131,182 L131,202" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M131,260 L131,280" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M131,338 L131,358" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M131,416 L131,436" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M377,102 L377,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M377,182 L377,202" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M377,260 L377,280" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M377,338 L377,358" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M377,416 L377,436" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M623,102 L623,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M623,182 L623,195" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M623,202 L628,193 L618,193 Z" fill="#8A7A58"/>
+<path d="M623,260 L623,273" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M623,280 L628,271 L618,271 Z" fill="#8A7A58"/>
+<path d="M623,338 L623,351" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M623,358 L628,349 L618,349 Z" fill="#8A7A58"/>
+<path d="M623,416 L623,429" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M623,436 L628,427 L618,427 Z" fill="#8A7A58"/>
+<path d="M623,494 L623,507" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M623,514 L628,505 L618,505 Z" fill="#8A7A58"/>
+<path d="M869,102 L869,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M869,182 L869,195" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M869,202 L874,193 L864,193 Z" fill="#8A7A58"/>
+<path d="M869,260 L869,273" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M869,280 L874,271 L864,271 Z" fill="#8A7A58"/>
+<path d="M869,338 L869,351" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M869,358 L874,349 L864,349 Z" fill="#8A7A58"/>
+<path d="M869,516 L869,529" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M869,536 L874,527 L864,527 Z" fill="#8A7A58"/>
+<path d="M869,594 L869,607" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M869,614 L874,605 L864,605 Z" fill="#8A7A58"/>
+<path d="M869,672 L869,685" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M869,692 L874,683 L864,683 Z" fill="#8A7A58"/>
+<rect x="25" y="32" width="212" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M25,70 V39 a7,7 0 0 1 7,-7 H230 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="131" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">清代閩南佛教</text>
+<text x="131" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">渡海來台</text>
+<rect x="25" y="124" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M31,124 V182 H30 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="134" y="148.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">鼓山湧泉寺</text>
+<text x="134" y="169.9" font-size="14.5" fill="#3A3020" text-anchor="middle">福州，閩南僧源頭</text>
+<rect x="25" y="202" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M31,202 V260 H30 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="134" y="226.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">閩南僧渡海</text>
+<text x="134" y="247.9" font-size="14.5" fill="#3A3020" text-anchor="middle">清代移民佛教</text>
+<rect x="25" y="280" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M31,280 V338 H30 a5,5 0 0 1 -5,-5 V285 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="134" y="304.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">台南開元寺</text>
+<text x="134" y="325.9" font-size="14.5" fill="#3A3020" text-anchor="middle">台灣早期重要寺院</text>
+<rect x="25" y="358" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M31,358 V416 H30 a5,5 0 0 1 -5,-5 V363 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="134" y="382.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">鳳山竹溪寺</text>
+<text x="134" y="403.9" font-size="14.5" fill="#3A3020" text-anchor="middle">高雄，早期寺院</text>
+<rect x="25" y="436" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M31,436 V494 H30 a5,5 0 0 1 -5,-5 V441 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="134" y="460.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">民間佛寺</text>
+<text x="134" y="481.9" font-size="14.5" fill="#3A3020" text-anchor="middle">與民間信仰交融</text>
+<rect x="271" y="32" width="212" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M271,70 V39 a7,7 0 0 1 7,-7 H476 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="377" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">日治時期日本佛教</text>
+<text x="377" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">1895–1945</text>
+<rect x="271" y="124" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M277,124 V182 H276 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="380" y="148.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">曹洞宗</text>
+<text x="380" y="169.9" font-size="14.5" fill="#3A3020" text-anchor="middle">日本曹洞宗布教</text>
+<rect x="271" y="202" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M277,202 V260 H276 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="380" y="226.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">臨濟宗</text>
+<text x="380" y="247.9" font-size="14.5" fill="#3A3020" text-anchor="middle">日本臨濟宗布教</text>
+<rect x="271" y="280" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M277,280 V338 H276 a5,5 0 0 1 -5,-5 V285 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="380" y="304.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">淨土真宗</text>
+<text x="380" y="325.9" font-size="14.5" fill="#3A3020" text-anchor="middle">日本真宗布教</text>
+<rect x="271" y="358" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M277,358 V416 H276 a5,5 0 0 1 -5,-5 V363 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="380" y="382.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">寺院與信眾</text>
+<text x="380" y="403.9" font-size="14.5" fill="#3A3020" text-anchor="middle">日本僧侶與台人並存</text>
+<rect x="271" y="436" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M277,436 V494 H276 a5,5 0 0 1 -5,-5 V441 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="380" y="460.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">戰後轉型</text>
+<text x="380" y="481.9" font-size="14.5" fill="#3A3020" text-anchor="middle">日本僧團撤離，寺院改制</text>
+<rect x="517" y="32" width="212" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M517,70 V39 a7,7 0 0 1 7,-7 H722 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="623" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">戰後大陸來台</text>
+<text x="623" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">人間佛教脈絡</text>
+<rect x="517" y="124" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M523,124 V182 H522 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="626" y="148.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">太虛大師</text>
+<text x="626" y="169.9" font-size="14.5" fill="#3A3020" text-anchor="middle">人間佛教提倡者</text>
+<rect x="517" y="202" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M523,202 V260 H522 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="626" y="226.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">印順法師</text>
+<text x="626" y="247.9" font-size="14.5" fill="#3A3020" text-anchor="middle">1952年來台</text>
+<rect x="517" y="280" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M523,280 V338 H522 a5,5 0 0 1 -5,-5 V285 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="626" y="304.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">證嚴法師</text>
+<text x="626" y="325.9" font-size="14.5" fill="#3A3020" text-anchor="middle">師承印順</text>
+<rect x="517" y="358" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M523,358 V416 H522 a5,5 0 0 1 -5,-5 V363 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="626" y="382.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">慈濟功德會</text>
+<text x="626" y="403.9" font-size="14.5" fill="#3A3020" text-anchor="middle">慈善、醫療、教育（1966）</text>
+<rect x="517" y="436" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M523,436 V494 H522 a5,5 0 0 1 -5,-5 V441 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="626" y="460.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">慈濟醫院</text>
+<text x="626" y="481.9" font-size="14.5" fill="#3A3020" text-anchor="middle">花蓮</text>
+<rect x="517" y="514" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M523,514 V572 H522 a5,5 0 0 1 -5,-5 V519 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="626" y="538.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大愛電視</text>
+<text x="626" y="559.9" font-size="14.5" fill="#3A3020" text-anchor="middle">慈濟媒體</text>
+<rect x="763" y="32" width="212" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M763,70 V39 a7,7 0 0 1 7,-7 H968 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="869" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">其他重要山頭</text>
+<text x="869" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">理念相近、多元發展</text>
+<rect x="763" y="124" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M769,124 V182 H768 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="872" y="148.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">東初法師</text>
+<text x="872" y="169.9" font-size="14.5" fill="#3A3020" text-anchor="middle">中華佛教文化館</text>
+<rect x="763" y="202" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M769,202 V260 H768 a5,5 0 0 1 -5,-5 V207 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="872" y="226.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">聖嚴法師</text>
+<text x="872" y="247.9" font-size="14.5" fill="#3A3020" text-anchor="middle">法鼓山（1989）</text>
+<rect x="763" y="280" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M769,280 V338 H768 a5,5 0 0 1 -5,-5 V285 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="872" y="304.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法鼓文理學院</text>
+<text x="872" y="325.9" font-size="14.5" fill="#3A3020" text-anchor="middle">法鼓山教育</text>
+<rect x="763" y="358" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M769,358 V416 H768 a5,5 0 0 1 -5,-5 V363 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="872" y="382.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法鼓山園區</text>
+<text x="872" y="403.9" font-size="14.5" fill="#3A3020" text-anchor="middle">金山</text>
+<rect x="763" y="458" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M769,458 V516 H768 a5,5 0 0 1 -5,-5 V463 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="872" y="482.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">星雲大師</text>
+<text x="872" y="503.9" font-size="14.5" fill="#3A3020" text-anchor="middle">佛光山（1967）</text>
+<rect x="763" y="536" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M769,536 V594 H768 a5,5 0 0 1 -5,-5 V541 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="872" y="560.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛光大學</text>
+<text x="872" y="581.9" font-size="14.5" fill="#3A3020" text-anchor="middle">佛光山教育</text>
+<rect x="763" y="614" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M769,614 V672 H768 a5,5 0 0 1 -5,-5 V619 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="872" y="638.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">國際佛光會</text>
+<text x="872" y="659.9" font-size="14.5" fill="#3A3020" text-anchor="middle">海外弘法</text>
+<rect x="763" y="692" width="212" height="58" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M769,692 V750 H768 a5,5 0 0 1 -5,-5 V697 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="872" y="716.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">西來寺</text>
+<text x="872" y="737.9" font-size="14.5" fill="#3A3020" text-anchor="middle">美國洛杉磯</text>
+<rect x="25" y="774" width="212" height="58" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="131" y="798.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">藏傳佛教來台</text>
+<text x="131" y="819.9" font-size="14.5" fill="#3A3020" text-anchor="middle">寧瑪、格魯等道場</text>
+<rect x="271" y="774" width="212" height="58" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="377" y="798.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">南傳佛教來台</text>
+<text x="377" y="819.9" font-size="14.5" fill="#3A3020" text-anchor="middle">東南亞僧團與道場</text>
+<rect x="517" y="774" width="212" height="58" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="623" y="798.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">跨宗派的人間佛教</text>
+<text x="623" y="819.9" font-size="14.5" fill="#3A3020" text-anchor="middle">弘化與慈善事業</text>
+<rect x="763" y="774" width="212" height="58" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="869" y="798.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">當代多元發展</text>
+<text x="869" y="819.9" font-size="14.5" fill="#3A3020" text-anchor="middle">學術、教育與海外弘法</text>
 </svg>
+</div>
 
 <div class="legend">
   <span class="lg-main">戰後人間佛教主線</span>

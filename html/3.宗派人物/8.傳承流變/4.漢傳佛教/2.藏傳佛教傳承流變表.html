@@ -4,61 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>藏傳佛教傳承流變表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #faf8f4;
-    --ink: #2b2a27;
-    --muted: #6b675e;
-    --line: #8a8478;
-    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
-    --right-fill: #f6e8da; --right-stroke: #a4622c;
-    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
-    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-    padding: 24px 16px 40px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 1.5rem;
-    margin: 0 0 4px;
-    letter-spacing: .08em;
-  }
-  .sub {
-    text-align: center;
-    color: var(--muted);
-    font-size: .9rem;
-    margin: 0 0 20px;
-  }
-  .wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid #e5e1d8;
-    border-radius: 10px;
-    padding: 12px;
-  }
-  svg { width: 100%; height: auto; display: block; }
-  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
-  .ln.dash { stroke-dasharray: 5 4; }
-  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
-  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
-  .node text.t { font-size: 16px; font-weight: 700; }
-  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
-  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
-  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
-  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
-  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
-  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
-  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
-  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
-  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
-  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+  body { margin: 0; background: #D8D6CE; color: #1C1C18; padding: 32px 16px 48px; line-height: 1.7;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  h1 { text-align: center; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.75rem; line-height: 1.4;
+    margin: 0 0 8px; letter-spacing: .12em; }
+  .sub { text-align: center; color: #5A5748; font-size: .95rem; margin: 0 0 22px; }
+  .wrap { max-width: 1040px; margin: 0 auto; background: #F4F0E4; border: 1px solid #BEB594; border-radius: 10px; padding: 18px; }
+  .scroll { overflow-x: auto; }
+  svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .legend { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #D3CBB0; font-size: .88rem; color: #4A4636; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+  .lg-main::before { background: #70581B; }
+  .lg-left::before { background: #3E5C4E; }
+  .lg-right::before { background: #9C3A28; }
+  .lg-foot::before { background: #EFE8DA; border: 1.5px dashed #5A4F3A; }
 </style>
 </head>
 <body>
@@ -67,90 +32,75 @@
 <p class="sub">寂護、蓮華生入藏 → 寧瑪、噶當、薩迦、噶舉 → 格魯派與達賴、班禪 → 近代</p>
 
 <div class="wrap">
-<svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="藏傳佛教傳承流變表">
-
-  <!-- ===== 連接線 ===== -->
-  <g class="ln">
-    <!-- 起點 → 四大分支 -->
-    <path d="M500 80V120 M120 120H880 M120 120V160 M380 120V160 M620 120V160 M880 120V160"/>
-    <!-- 寧瑪 → 大圓滿；噶當 → 格魯 → 達賴 → 十四世 -->
-    <path d="M120 220V260"/>
-    <path d="M380 220V260 M380 320V340 M380 400V420"/>
-    <!-- 薩迦 → 八思巴；噶舉 → 噶瑪噶舉 -->
-    <path d="M620 220V260 M880 220V260"/>
-    <!-- 達賴 ↔ 班禪 -->
-    <path d="M490 370H510"/>
-  </g>
-
-  <!-- ===== 起點 ===== -->
-  <g class="node main">
-    <rect x="310" y="20" width="380" height="60"/>
-    <text x="500" y="45" class="t">寂護、蓮華生（8世紀）</text>
-    <text x="500" y="67" style="font-size:14px">入藏弘法，建立桑耶寺</text>
-  </g>
-
-  <!-- ===== 寧瑪、噶當、格魯、達賴、班禪、十四世 ===== -->
-  <g class="node left">
-    <rect x="10" y="160" width="220" height="60"/>
-    <text x="120" y="185" class="t">寧瑪派（舊派）</text>
-    <text x="120" y="207" style="font-size:14px">蓮華生傳承・伏藏</text>
-
-    <rect x="10" y="260" width="220" height="60"/>
-    <text x="120" y="285" class="t">大圓滿</text>
-    <text x="120" y="307" style="font-size:14px">寧瑪派重要法門</text>
-
-    <rect x="270" y="160" width="220" height="60"/>
-    <text x="380" y="185" class="t">噶當派</text>
-    <text x="380" y="207" style="font-size:14px">阿底峽（1042年入藏）</text>
-
-    <rect x="270" y="260" width="220" height="60"/>
-    <text x="380" y="285" class="t">格魯派</text>
-    <text x="380" y="307" style="font-size:14px">宗喀巴（1409年）</text>
-
-    <rect x="270" y="340" width="220" height="60"/>
-    <text x="380" y="365" class="t">達賴喇嘛</text>
-    <text x="380" y="387" style="font-size:14px">索南嘉措（1578年獲封）</text>
-
-    <rect x="270" y="420" width="220" height="60"/>
-    <text x="380" y="445" class="t">十四世達賴</text>
-    <text x="380" y="467" style="font-size:14px">第十四世（近代）</text>
-
-    <rect x="510" y="340" width="220" height="60"/>
-    <text x="620" y="365" class="t">班禪喇嘛</text>
-    <text x="620" y="387" style="font-size:14px">格魯派重要活佛系統</text>
-  </g>
-
-  <!-- ===== 薩迦、噶舉 ===== -->
-  <g class="node right">
-    <rect x="510" y="160" width="220" height="60"/>
-    <text x="620" y="185" class="t">薩迦派</text>
-    <text x="620" y="207" style="font-size:14px">1073年創寺</text>
-
-    <rect x="510" y="260" width="220" height="60"/>
-    <text x="620" y="285" class="t">八思巴</text>
-    <text x="620" y="307" style="font-size:14px">元朝帝師・薩迦派</text>
-
-    <rect x="770" y="160" width="220" height="60"/>
-    <text x="880" y="185" class="t">噶舉派</text>
-    <text x="880" y="207" style="font-size:14px">瑪爾巴、米拉日巴</text>
-
-    <rect x="770" y="260" width="220" height="60"/>
-    <text x="880" y="285" class="t">噶瑪噶舉</text>
-    <text x="880" y="307" style="font-size:14px">黑帽系・噶瑪巴</text>
-  </g>
-
-  <!-- ===== 獨立事件（原表未標示與主線的直接連線） ===== -->
-  <g class="node foot">
-    <rect x="510" y="420" width="220" height="60"/>
-    <text x="620" y="445" class="t">金瓶掣籤（1793）</text>
-    <text x="620" y="467" style="font-size:14px">清朝制度化</text>
-
-    <rect x="770" y="340" width="220" height="60"/>
-    <text x="880" y="365" class="t">流亡印度（1959）</text>
-    <text x="880" y="387" style="font-size:14px">藏傳佛教西方傳播</text>
-  </g>
-
+<div class="scroll">
+<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="藏傳佛教傳承流變表">
+<path d="M500,98 L500,116 Q500,128 488,128 L144,128 Q132.5,128 132.5,139.5 L132.5,151" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M132.5,158 L137.5,149 L127.5,149 Z" fill="#8A7A58"/>
+<path d="M500,98 L500,116 Q500,128 488,128 L389,128 Q377.5,128 377.5,139.5 L377.5,151" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M377.5,158 L382.5,149 L372.5,149 Z" fill="#8A7A58"/>
+<path d="M500,98 L500,116 Q500,128 512,128 L611,128 Q622.5,128 622.5,139.5 L622.5,151" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M622.5,158 L627.5,149 L617.5,149 Z" fill="#8A7A58"/>
+<path d="M500,98 L500,116 Q500,128 512,128 L856,128 Q867.5,128 867.5,139.5 L867.5,151" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M867.5,158 L872.5,149 L862.5,149 Z" fill="#8A7A58"/>
+<path d="M132.5,236 L132.5,263" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M132.5,270 L137.5,261 L127.5,261 Z" fill="#8A7A58"/>
+<path d="M377.5,236 L377.5,263" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M377.5,270 L382.5,261 L372.5,261 Z" fill="#8A7A58"/>
+<path d="M622.5,236 L622.5,263" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M622.5,270 L627.5,261 L617.5,261 Z" fill="#8A7A58"/>
+<path d="M867.5,236 L867.5,263" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M867.5,270 L872.5,261 L862.5,261 Z" fill="#8A7A58"/>
+<path d="M377.5,336 L377.5,363" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M377.5,370 L382.5,361 L372.5,361 Z" fill="#8A7A58"/>
+<path d="M377.5,436 L377.5,463" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M377.5,470 L382.5,461 L372.5,461 Z" fill="#8A7A58"/>
+<path d="M490,403 L510,403" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<rect x="310" y="20" width="380" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M310,58 V27 a7,7 0 0 1 7,-7 H683 a7,7 0 0 1 7,7 V58 Z" fill="#70581B"/>
+<text x="500" y="45" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">寂護、蓮華生（8世紀）</text>
+<text x="500" y="83" font-size="14.5" fill="#3A3020" text-anchor="middle">入藏弘法，建立桑耶寺</text>
+<rect x="20" y="158" width="225" height="78" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M20,196 V165 a7,7 0 0 1 7,-7 H238 a7,7 0 0 1 7,7 V196 Z" fill="#3E5C4E"/>
+<text x="132.5" y="183" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">寧瑪派（舊派）</text>
+<text x="132.5" y="221" font-size="14.5" fill="#3A3020" text-anchor="middle">蓮華生傳承・伏藏</text>
+<rect x="265" y="158" width="225" height="78" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M265,196 V165 a7,7 0 0 1 7,-7 H483 a7,7 0 0 1 7,7 V196 Z" fill="#3E5C4E"/>
+<text x="377.5" y="183" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">噶當派</text>
+<text x="377.5" y="221" font-size="14.5" fill="#3A3020" text-anchor="middle">阿底峽（1042年入藏）</text>
+<rect x="510" y="158" width="225" height="78" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M510,196 V165 a7,7 0 0 1 7,-7 H728 a7,7 0 0 1 7,7 V196 Z" fill="#9C3A28"/>
+<text x="622.5" y="183" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">薩迦派</text>
+<text x="622.5" y="221" font-size="14.5" fill="#3A3020" text-anchor="middle">1073年創寺</text>
+<rect x="755" y="158" width="225" height="78" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M755,196 V165 a7,7 0 0 1 7,-7 H973 a7,7 0 0 1 7,7 V196 Z" fill="#9C3A28"/>
+<text x="867.5" y="183" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">噶舉派</text>
+<text x="867.5" y="221" font-size="14.5" fill="#3A3020" text-anchor="middle">瑪爾巴、米拉日巴</text>
+<rect x="20" y="270" width="225" height="66" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M26,270 V336 H25 a5,5 0 0 1 -5,-5 V275 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="135.5" y="298.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大圓滿</text>
+<text x="135.5" y="319.9" font-size="14.5" fill="#3A3020" text-anchor="middle">寧瑪派重要法門</text>
+<rect x="265" y="270" width="225" height="66" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M271,270 V336 H270 a5,5 0 0 1 -5,-5 V275 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="380.5" y="298.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">格魯派</text>
+<text x="380.5" y="319.9" font-size="14.5" fill="#3A3020" text-anchor="middle">宗喀巴（1409年）</text>
+<rect x="510" y="270" width="225" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M516,270 V336 H515 a5,5 0 0 1 -5,-5 V275 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="625.5" y="298.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">八思巴</text>
+<text x="625.5" y="319.9" font-size="14.5" fill="#3A3020" text-anchor="middle">元朝帝師・薩迦派</text>
+<rect x="755" y="270" width="225" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M761,270 V336 H760 a5,5 0 0 1 -5,-5 V275 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="870.5" y="298.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">噶瑪噶舉</text>
+<text x="870.5" y="319.9" font-size="14.5" fill="#3A3020" text-anchor="middle">黑帽系・噶瑪巴</text>
+<rect x="265" y="370" width="225" height="66" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M271,370 V436 H270 a5,5 0 0 1 -5,-5 V375 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="380.5" y="398.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">達賴喇嘛</text>
+<text x="380.5" y="419.9" font-size="14.5" fill="#3A3020" text-anchor="middle">索南嘉措（1578年獲封）</text>
+<rect x="265" y="470" width="225" height="66" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M271,470 V536 H270 a5,5 0 0 1 -5,-5 V475 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="380.5" y="498.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">十四世達賴</text>
+<text x="380.5" y="519.9" font-size="14.5" fill="#3A3020" text-anchor="middle">第十四世（近代）</text>
+<rect x="510" y="370" width="225" height="66" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M516,370 V436 H515 a5,5 0 0 1 -5,-5 V375 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="625.5" y="398.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">班禪喇嘛</text>
+<text x="625.5" y="419.9" font-size="14.5" fill="#3A3020" text-anchor="middle">格魯派重要活佛系統</text>
+<rect x="510" y="470" width="225" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="622.5" y="498.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">金瓶掣籤（1793）</text>
+<text x="622.5" y="519.9" font-size="14.5" fill="#3A3020" text-anchor="middle">清朝制度化</text>
+<rect x="755" y="470" width="225" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="867.5" y="498.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">流亡印度（1959）</text>
+<text x="867.5" y="519.9" font-size="14.5" fill="#3A3020" text-anchor="middle">藏傳佛教西方傳播</text>
 </svg>
+</div>
 
 <div class="legend">
   <span class="lg-main">寂護、蓮華生（起點）</span>

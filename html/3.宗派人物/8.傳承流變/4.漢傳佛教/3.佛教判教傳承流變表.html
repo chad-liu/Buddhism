@@ -4,62 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>佛教判教傳承流變表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #faf8f4;
-    --ink: #2b2a27;
-    --muted: #6b675e;
-    --line: #8a8478;
-    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
-    --right-fill: #f6e8da; --right-stroke: #a4622c;
-    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
-    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-    padding: 24px 16px 40px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 1.5rem;
-    margin: 0 0 4px;
-    letter-spacing: .08em;
-  }
-  .sub {
-    text-align: center;
-    color: var(--muted);
-    font-size: .9rem;
-    margin: 0 0 20px;
-  }
-  .wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid #e5e1d8;
-    border-radius: 10px;
-    padding: 12px;
-  }
-  svg { width: 100%; height: auto; display: block; }
-  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
-  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
-  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
-  .node text.t { font-size: 16px; font-weight: 700; }
-  .node text.s { font-size: 14px; }
-  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
-  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
-  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
-  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
-  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
-  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
-  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
-  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
-  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
-  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
-  .note { text-align: center; color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
+  body { margin: 0; background: #D8D6CE; color: #1C1C18; padding: 32px 16px 48px; line-height: 1.7;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  h1 { text-align: center; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.75rem; line-height: 1.4;
+    margin: 0 0 8px; letter-spacing: .12em; }
+  .sub { text-align: center; color: #5A5748; font-size: .95rem; margin: 0 0 22px; }
+  .wrap { max-width: 1040px; margin: 0 auto; background: #F4F0E4; border: 1px solid #BEB594; border-radius: 10px; padding: 18px; }
+  .scroll { overflow-x: auto; }
+  svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .legend { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #D3CBB0; font-size: .88rem; color: #4A4636; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+  .lg-main::before { background: #70581B; }
+  .lg-left::before { background: #3E5C4E; }
+  .lg-right::before { background: #9C3A28; }
+  .lg-foot::before { background: #EFE8DA; border: 1.5px dashed #5A4F3A; }
+  .note { max-width: 1040px; margin: 14px auto 0; color: #5A5748; font-size: .88rem; line-height: 1.8; text-align: center; }
 </style>
 </head>
 <body>
@@ -68,235 +33,229 @@
 <p class="sub">一代時教的判釋：慧觀五時 → 天台五時八教、華嚴五教、法相三時、三論三種法輪、密宗十住心、淨土易行道與禪的教外別傳</p>
 
 <div class="wrap">
-<svg viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="佛教判教傳承流變表">
-
-  <!-- ===== 連接線（同欄由上至下相承） ===== -->
-  <g class="ln">
-    <!-- 欄 0：天台 -->
-    <path d="M85 70V90 M85 162V174 M85 246V258 M85 330V342 M85 414V426"/>
-    <!-- 欄 1：華嚴 -->
-    <path d="M251 70V90 M251 162V174 M251 246V258 M251 330V342 M251 414V426"/>
-    <!-- 欄 2：法相 -->
-    <path d="M417 70V90 M417 162V174 M417 246V258 M417 330V342 M417 414V426"/>
-    <!-- 欄 3：三論 -->
-    <path d="M583 70V90 M583 162V174 M583 246V258 M583 330V342 M583 414V426"/>
-    <!-- 欄 4：密宗 -->
-    <path d="M749 70V90 M749 162V174 M749 246V258 M749 330V342 M749 414V426"/>
-    <!-- 欄 5：淨土與禪 -->
-    <path d="M915 70V90 M915 162V174 M915 246V258 M915 330V342 M915 414V426"/>
-  </g>
-
-  <!-- ===== 欄標題 ===== -->
-  <g class="node main">
-    <rect x="10" y="20" width="150" height="50"/>
-    <text x="85" y="43" class="t">南朝・天台判教</text>
-    <text x="85" y="59" class="s">五時八教</text>
-
-    <rect x="176" y="20" width="150" height="50"/>
-    <text x="251" y="43" class="t">華嚴判教</text>
-    <text x="251" y="59" class="s">法藏五教</text>
-
-    <rect x="342" y="20" width="150" height="50"/>
-    <text x="417" y="43" class="t">法相判教</text>
-    <text x="417" y="59" class="s">三時教</text>
-
-    <rect x="508" y="20" width="150" height="50"/>
-    <text x="583" y="43" class="t">三論判教</text>
-    <text x="583" y="59" class="s">三種法輪</text>
-
-    <rect x="674" y="20" width="150" height="50"/>
-    <text x="749" y="43" class="t">密宗判教</text>
-    <text x="749" y="59" class="s">顯密二教</text>
-
-    <rect x="840" y="20" width="150" height="50"/>
-    <text x="915" y="43" class="t">淨土與禪</text>
-    <text x="915" y="59" class="s">易行道與教外別傳</text>
-  </g>
-
-  <!-- ===== 欄 0：天台 五時八教 ===== -->
-  <g class="node left">
-    <rect x="10" y="90" width="150" height="72"/>
-    <text x="85" y="114" class="t">慧觀</text>
-    <text x="85" y="134" class="s">南朝</text>
-    <text x="85" y="152" class="s">頓漸判教</text>
-
-    <rect x="10" y="174" width="150" height="72"/>
-    <text x="85" y="198" class="t">智顗</text>
-    <text x="85" y="218" class="s">天台智者</text>
-    <text x="85" y="236" class="s">五時八教</text>
-
-    <rect x="10" y="258" width="150" height="72"/>
-    <text x="85" y="282" class="t">五時</text>
-    <text x="85" y="302" class="s">華嚴、阿含、方等</text>
-    <text x="85" y="320" class="s">般若、法華涅槃</text>
-
-    <rect x="10" y="342" width="150" height="72"/>
-    <text x="85" y="366" class="t">化法四教</text>
-    <text x="85" y="386" class="s">藏、通、別、圓</text>
-    <text x="85" y="404" class="s">義理分判</text>
-
-    <rect x="10" y="426" width="150" height="72"/>
-    <text x="85" y="450" class="t">化儀四教</text>
-    <text x="85" y="470" class="s">頓、漸、秘密、不定</text>
-    <text x="85" y="488" class="s">施教方式</text>
-  </g>
-
-  <!-- ===== 欄 1：華嚴 五教 ===== -->
-  <g class="node left">
-    <rect x="176" y="90" width="150" height="72"/>
-    <text x="251" y="114" class="t">法藏</text>
-    <text x="251" y="134" class="s">賢首大師</text>
-    <text x="251" y="152" class="s">華嚴五教判</text>
-
-    <rect x="176" y="174" width="150" height="72"/>
-    <text x="251" y="198" class="t">五教</text>
-    <text x="251" y="218" class="s">小、始、終、頓、圓</text>
-    <text x="251" y="236" class="s">華嚴判</text>
-
-    <rect x="176" y="258" width="150" height="72"/>
-    <text x="251" y="282" class="t">小教</text>
-    <text x="251" y="302" class="s">說一切有部</text>
-    <text x="251" y="320" class="s">聲聞乘</text>
-
-    <rect x="176" y="342" width="150" height="72"/>
-    <text x="251" y="366" class="t">始教</text>
-    <text x="251" y="386" class="s">法相唯識</text>
-    <text x="251" y="404" class="s">初入大乘</text>
-
-    <rect x="176" y="426" width="150" height="72"/>
-    <text x="251" y="450" class="t">終教</text>
-    <text x="251" y="470" class="s">如來藏・起信</text>
-    <text x="251" y="488" class="s">究竟大乘</text>
-  </g>
-
-  <!-- ===== 欄 2：法相 三時教 ===== -->
-  <g class="node left">
-    <rect x="342" y="90" width="150" height="72"/>
-    <text x="417" y="114" class="t">玄奘</text>
-    <text x="417" y="134" class="s">三時教</text>
-    <text x="417" y="152" class="s">依解深密經</text>
-
-    <rect x="342" y="174" width="150" height="72"/>
-    <text x="417" y="198" class="t">第一時</text>
-    <text x="417" y="218" class="s">阿含・說有</text>
-    <text x="417" y="236" class="s">說一切有</text>
-
-    <rect x="342" y="258" width="150" height="72"/>
-    <text x="417" y="282" class="t">第二時</text>
-    <text x="417" y="302" class="s">般若・說空</text>
-    <text x="417" y="320" class="s">一切法空</text>
-
-    <rect x="342" y="342" width="150" height="72"/>
-    <text x="417" y="366" class="t">第三時</text>
-    <text x="417" y="386" class="s">解深密經</text>
-    <text x="417" y="404" class="s">唯識中道</text>
-
-    <rect x="342" y="426" width="150" height="72"/>
-    <text x="417" y="450" class="t">窺基</text>
-    <text x="417" y="470" class="s">慈恩大師</text>
-    <text x="417" y="488" class="s">三時判教</text>
-  </g>
-
-  <!-- ===== 欄 3：三論 三種法輪 ===== -->
-  <g class="node left">
-    <rect x="508" y="90" width="150" height="72"/>
-    <text x="583" y="114" class="t">鳩摩羅什</text>
-    <text x="583" y="134" class="s">三論</text>
-    <text x="583" y="152" class="s">譯《中論》</text>
-
-    <rect x="508" y="174" width="150" height="72"/>
-    <text x="583" y="198" class="t">吉藏</text>
-    <text x="583" y="218" class="s">嘉祥大師</text>
-    <text x="583" y="236" class="s">三種法輪</text>
-
-    <rect x="508" y="258" width="150" height="72"/>
-    <text x="583" y="282" class="t">根本法輪</text>
-    <text x="583" y="302" class="s">華嚴</text>
-    <text x="583" y="320" class="s">佛陀初說</text>
-
-    <rect x="508" y="342" width="150" height="72"/>
-    <text x="583" y="366" class="t">枝末法輪</text>
-    <text x="583" y="386" class="s">阿含、般若、方等</text>
-    <text x="583" y="404" class="s">隨機施說</text>
-
-    <rect x="508" y="426" width="150" height="72"/>
-    <text x="583" y="450" class="t">攝末歸本</text>
-    <text x="583" y="470" class="s">法華、涅槃</text>
-    <text x="583" y="488" class="s">歸於根本</text>
-  </g>
-
-  <!-- ===== 欄 4：密宗 十住心（日本） ===== -->
-  <g class="node right">
-    <rect x="674" y="90" width="150" height="72"/>
-    <text x="749" y="114" class="t">空海</text>
-    <text x="749" y="134" class="s">日本真言宗</text>
-    <text x="749" y="152" class="s">十住心論</text>
-
-    <rect x="674" y="174" width="150" height="72"/>
-    <text x="749" y="198" class="t">異生羝羊心</text>
-    <text x="749" y="218" class="s">十住心起點</text>
-    <text x="749" y="236" class="s">凡夫迷妄</text>
-
-    <rect x="674" y="258" width="150" height="72"/>
-    <text x="749" y="282" class="t">前九住心</text>
-    <text x="749" y="302" class="s">屬顯教</text>
-    <text x="749" y="320" class="s">十住心之前九</text>
-
-    <rect x="674" y="342" width="150" height="72"/>
-    <text x="749" y="366" class="t">第十住心</text>
-    <text x="749" y="386" class="s">秘密莊嚴心</text>
-    <text x="749" y="404" class="s">真言密教</text>
-
-    <rect x="674" y="426" width="150" height="72"/>
-    <text x="749" y="450" class="t">最澄</text>
-    <text x="749" y="470" class="s">日本天台</text>
-    <text x="749" y="488" class="s">與空海顯密之爭</text>
-  </g>
-
-  <!-- ===== 欄 5：淨土與禪 ===== -->
-  <g class="node left">
-    <rect x="840" y="90" width="150" height="72"/>
-    <text x="915" y="114" class="t">龍樹</text>
-    <text x="915" y="134" class="s">十住毘婆沙論</text>
-    <text x="915" y="152" class="s">易行道</text>
-
-    <rect x="840" y="174" width="150" height="72"/>
-    <text x="915" y="198" class="t">曇鸞</text>
-    <text x="915" y="218" class="s">往生論註</text>
-    <text x="915" y="236" class="s">難易二道</text>
-
-    <rect x="840" y="258" width="150" height="72"/>
-    <text x="915" y="282" class="t">道綽</text>
-    <text x="915" y="302" class="s">安樂集</text>
-    <text x="915" y="320" class="s">聖道・淨土二門</text>
-
-    <rect x="840" y="342" width="150" height="72"/>
-    <text x="915" y="366" class="t">善導</text>
-    <text x="915" y="386" class="s">觀經疏</text>
-    <text x="915" y="404" class="s">專修淨土</text>
-
-    <rect x="840" y="426" width="150" height="72"/>
-    <text x="915" y="450" class="t">禪宗</text>
-    <text x="915" y="470" class="s">菩提達磨</text>
-    <text x="915" y="488" class="s">教外別傳</text>
-  </g>
-
-  <!-- ===== 獨立分支（原表未標示與主線的直接連線） ===== -->
-  <g class="node foot">
-    <rect x="10" y="560" width="310" height="62"/>
-    <text x="165" y="588" class="t">近代反思判教</text>
-    <text x="165" y="606" class="s">人間佛教與學派評估</text>
-
-    <rect x="340" y="560" width="310" height="62"/>
-    <text x="495" y="588" class="t">日本判教傳入</text>
-    <text x="495" y="606" class="s">天台與真言的判教對立</text>
-
-    <rect x="670" y="560" width="320" height="62"/>
-    <text x="830" y="588" class="t">判教的功能</text>
-    <text x="830" y="606" class="s">統合經典、定位宗派</text>
-  </g>
-
+<div class="scroll">
+<svg viewBox="0 0 1000 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="佛教判教傳承流變表">
+<rect x="828" y="20" width="158" height="592" rx="12" fill="#E9E1CB"/>
+<rect x="665.2" y="20" width="158" height="592" rx="12" fill="#E9E1CB"/>
+<rect x="502.4" y="20" width="158" height="592" rx="12" fill="#E9E1CB"/>
+<rect x="339.6" y="20" width="158" height="592" rx="12" fill="#E9E1CB"/>
+<rect x="176.8" y="20" width="158" height="592" rx="12" fill="#E9E1CB"/>
+<rect x="14" y="20" width="158" height="592" rx="12" fill="#E9E1CB"/>
+<path d="M93,102 L93,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M93,208 L93,222" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M93,306 L93,320" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M93,404 L93,418" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M93,502 L93,516" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M255.8,102 L255.8,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M255.8,208 L255.8,222" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M255.8,306 L255.8,320" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M255.8,404 L255.8,418" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M255.8,502 L255.8,516" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M418.6,102 L418.6,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M418.6,208 L418.6,222" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M418.6,306 L418.6,320" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M418.6,404 L418.6,418" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M418.6,502 L418.6,516" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M581.4,102 L581.4,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M581.4,208 L581.4,222" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M581.4,306 L581.4,320" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M581.4,404 L581.4,418" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M581.4,502 L581.4,516" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M744.2,102 L744.2,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M744.2,208 L744.2,222" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M744.2,306 L744.2,320" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M744.2,404 L744.2,418" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M744.2,502 L744.2,516" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M907,102 L907,124" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M907,208 L907,222" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M907,306 L907,320" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M907,404 L907,418" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M907,502 L907,516" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<rect x="20" y="32" width="146" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M20,70 V39 a7,7 0 0 1 7,-7 H159 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="93" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">南朝・天台判教</text>
+<text x="93" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">五時八教</text>
+<rect x="20" y="124" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M26,124 V208 H25 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="96" y="150.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">慧觀</text>
+<text x="96" y="171.9" font-size="14.5" fill="#3A3020" text-anchor="middle">南朝</text>
+<text x="96" y="193.9" font-size="14.5" fill="#3A3020" text-anchor="middle">頓漸判教</text>
+<rect x="20" y="222" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M26,222 V306 H25 a5,5 0 0 1 -5,-5 V227 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="96" y="248.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">智顗</text>
+<text x="96" y="269.9" font-size="14.5" fill="#3A3020" text-anchor="middle">天台智者</text>
+<text x="96" y="291.9" font-size="14.5" fill="#3A3020" text-anchor="middle">五時八教</text>
+<rect x="20" y="320" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M26,320 V404 H25 a5,5 0 0 1 -5,-5 V325 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="96" y="346.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五時</text>
+<text x="96" y="367.9" font-size="14.5" fill="#3A3020" text-anchor="middle">華嚴、阿含、方等</text>
+<text x="96" y="389.9" font-size="14.5" fill="#3A3020" text-anchor="middle">般若、法華涅槃</text>
+<rect x="20" y="418" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M26,418 V502 H25 a5,5 0 0 1 -5,-5 V423 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="96" y="444.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">化法四教</text>
+<text x="96" y="465.9" font-size="14.5" fill="#3A3020" text-anchor="middle">藏、通、別、圓</text>
+<text x="96" y="487.9" font-size="14.5" fill="#3A3020" text-anchor="middle">義理分判</text>
+<rect x="20" y="516" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M26,516 V600 H25 a5,5 0 0 1 -5,-5 V521 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="96" y="542.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">化儀四教</text>
+<text x="96" y="563.9" font-size="13" fill="#3A3020" text-anchor="middle">頓、漸、秘密、不定</text>
+<text x="96" y="585.9" font-size="14.5" fill="#3A3020" text-anchor="middle">施教方式</text>
+<rect x="182.8" y="32" width="146" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M182.8,70 V39 a7,7 0 0 1 7,-7 H321.8 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="255.8" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">華嚴判教</text>
+<text x="255.8" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">法藏五教</text>
+<rect x="182.8" y="124" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M188.8,124 V208 H187.8 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="258.8" y="150.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法藏</text>
+<text x="258.8" y="171.9" font-size="14.5" fill="#3A3020" text-anchor="middle">賢首大師</text>
+<text x="258.8" y="193.9" font-size="14.5" fill="#3A3020" text-anchor="middle">華嚴五教判</text>
+<rect x="182.8" y="222" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M188.8,222 V306 H187.8 a5,5 0 0 1 -5,-5 V227 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="258.8" y="248.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">五教</text>
+<text x="258.8" y="269.9" font-size="13" fill="#3A3020" text-anchor="middle">小、始、終、頓、圓</text>
+<text x="258.8" y="291.9" font-size="14.5" fill="#3A3020" text-anchor="middle">華嚴判</text>
+<rect x="182.8" y="320" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M188.8,320 V404 H187.8 a5,5 0 0 1 -5,-5 V325 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="258.8" y="346.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">小教</text>
+<text x="258.8" y="367.9" font-size="14.5" fill="#3A3020" text-anchor="middle">說一切有部</text>
+<text x="258.8" y="389.9" font-size="14.5" fill="#3A3020" text-anchor="middle">聲聞乘</text>
+<rect x="182.8" y="418" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M188.8,418 V502 H187.8 a5,5 0 0 1 -5,-5 V423 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="258.8" y="444.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">始教</text>
+<text x="258.8" y="465.9" font-size="14.5" fill="#3A3020" text-anchor="middle">法相唯識</text>
+<text x="258.8" y="487.9" font-size="14.5" fill="#3A3020" text-anchor="middle">初入大乘</text>
+<rect x="182.8" y="516" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M188.8,516 V600 H187.8 a5,5 0 0 1 -5,-5 V521 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="258.8" y="542.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">終教</text>
+<text x="258.8" y="563.9" font-size="14.5" fill="#3A3020" text-anchor="middle">如來藏・起信</text>
+<text x="258.8" y="585.9" font-size="14.5" fill="#3A3020" text-anchor="middle">究竟大乘</text>
+<rect x="345.6" y="32" width="146" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M345.6,70 V39 a7,7 0 0 1 7,-7 H484.6 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="418.6" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法相判教</text>
+<text x="418.6" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">三時教</text>
+<rect x="345.6" y="124" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M351.6,124 V208 H350.6 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="421.6" y="150.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">玄奘</text>
+<text x="421.6" y="171.9" font-size="14.5" fill="#3A3020" text-anchor="middle">三時教</text>
+<text x="421.6" y="193.9" font-size="14.5" fill="#3A3020" text-anchor="middle">依解深密經</text>
+<rect x="345.6" y="222" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M351.6,222 V306 H350.6 a5,5 0 0 1 -5,-5 V227 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="421.6" y="248.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第一時</text>
+<text x="421.6" y="269.9" font-size="14.5" fill="#3A3020" text-anchor="middle">阿含・說有</text>
+<text x="421.6" y="291.9" font-size="14.5" fill="#3A3020" text-anchor="middle">說一切有</text>
+<rect x="345.6" y="320" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M351.6,320 V404 H350.6 a5,5 0 0 1 -5,-5 V325 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="421.6" y="346.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第二時</text>
+<text x="421.6" y="367.9" font-size="14.5" fill="#3A3020" text-anchor="middle">般若・說空</text>
+<text x="421.6" y="389.9" font-size="14.5" fill="#3A3020" text-anchor="middle">一切法空</text>
+<rect x="345.6" y="418" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M351.6,418 V502 H350.6 a5,5 0 0 1 -5,-5 V423 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="421.6" y="444.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第三時</text>
+<text x="421.6" y="465.9" font-size="14.5" fill="#3A3020" text-anchor="middle">解深密經</text>
+<text x="421.6" y="487.9" font-size="14.5" fill="#3A3020" text-anchor="middle">唯識中道</text>
+<rect x="345.6" y="516" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M351.6,516 V600 H350.6 a5,5 0 0 1 -5,-5 V521 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="421.6" y="542.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">窺基</text>
+<text x="421.6" y="563.9" font-size="14.5" fill="#3A3020" text-anchor="middle">慈恩大師</text>
+<text x="421.6" y="585.9" font-size="14.5" fill="#3A3020" text-anchor="middle">三時判教</text>
+<rect x="508.4" y="32" width="146" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M508.4,70 V39 a7,7 0 0 1 7,-7 H647.4 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="581.4" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三論判教</text>
+<text x="581.4" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">三種法輪</text>
+<rect x="508.4" y="124" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M514.4,124 V208 H513.4 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="584.4" y="150.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">鳩摩羅什</text>
+<text x="584.4" y="171.9" font-size="14.5" fill="#3A3020" text-anchor="middle">三論</text>
+<text x="584.4" y="193.9" font-size="14.5" fill="#3A3020" text-anchor="middle">譯《中論》</text>
+<rect x="508.4" y="222" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M514.4,222 V306 H513.4 a5,5 0 0 1 -5,-5 V227 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="584.4" y="248.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">吉藏</text>
+<text x="584.4" y="269.9" font-size="14.5" fill="#3A3020" text-anchor="middle">嘉祥大師</text>
+<text x="584.4" y="291.9" font-size="14.5" fill="#3A3020" text-anchor="middle">三種法輪</text>
+<rect x="508.4" y="320" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M514.4,320 V404 H513.4 a5,5 0 0 1 -5,-5 V325 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="584.4" y="346.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">根本法輪</text>
+<text x="584.4" y="367.9" font-size="14.5" fill="#3A3020" text-anchor="middle">華嚴</text>
+<text x="584.4" y="389.9" font-size="14.5" fill="#3A3020" text-anchor="middle">佛陀初說</text>
+<rect x="508.4" y="418" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M514.4,418 V502 H513.4 a5,5 0 0 1 -5,-5 V423 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="584.4" y="444.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">枝末法輪</text>
+<text x="584.4" y="465.9" font-size="14.5" fill="#3A3020" text-anchor="middle">阿含、般若、方等</text>
+<text x="584.4" y="487.9" font-size="14.5" fill="#3A3020" text-anchor="middle">隨機施說</text>
+<rect x="508.4" y="516" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M514.4,516 V600 H513.4 a5,5 0 0 1 -5,-5 V521 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="584.4" y="542.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">攝末歸本</text>
+<text x="584.4" y="563.9" font-size="14.5" fill="#3A3020" text-anchor="middle">法華、涅槃</text>
+<text x="584.4" y="585.9" font-size="14.5" fill="#3A3020" text-anchor="middle">歸於根本</text>
+<rect x="671.2" y="32" width="146" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M671.2,70 V39 a7,7 0 0 1 7,-7 H810.2 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="744.2" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">密宗判教</text>
+<text x="744.2" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">顯密二教</text>
+<rect x="671.2" y="124" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M677.2,124 V208 H676.2 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="747.2" y="150.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">空海</text>
+<text x="747.2" y="171.9" font-size="14.5" fill="#3A3020" text-anchor="middle">日本真言宗</text>
+<text x="747.2" y="193.9" font-size="14.5" fill="#3A3020" text-anchor="middle">十住心論</text>
+<rect x="671.2" y="222" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M677.2,222 V306 H676.2 a5,5 0 0 1 -5,-5 V227 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="747.2" y="248.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">異生羝羊心</text>
+<text x="747.2" y="269.9" font-size="14.5" fill="#3A3020" text-anchor="middle">十住心起點</text>
+<text x="747.2" y="291.9" font-size="14.5" fill="#3A3020" text-anchor="middle">凡夫迷妄</text>
+<rect x="671.2" y="320" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M677.2,320 V404 H676.2 a5,5 0 0 1 -5,-5 V325 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="747.2" y="346.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">前九住心</text>
+<text x="747.2" y="367.9" font-size="14.5" fill="#3A3020" text-anchor="middle">屬顯教</text>
+<text x="747.2" y="389.9" font-size="14.5" fill="#3A3020" text-anchor="middle">十住心之前九</text>
+<rect x="671.2" y="418" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M677.2,418 V502 H676.2 a5,5 0 0 1 -5,-5 V423 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="747.2" y="444.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第十住心</text>
+<text x="747.2" y="465.9" font-size="14.5" fill="#3A3020" text-anchor="middle">秘密莊嚴心</text>
+<text x="747.2" y="487.9" font-size="14.5" fill="#3A3020" text-anchor="middle">真言密教</text>
+<rect x="671.2" y="516" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M677.2,516 V600 H676.2 a5,5 0 0 1 -5,-5 V521 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="747.2" y="542.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">最澄</text>
+<text x="747.2" y="563.9" font-size="14.5" fill="#3A3020" text-anchor="middle">日本天台</text>
+<text x="747.2" y="585.9" font-size="14.5" fill="#3A3020" text-anchor="middle">與空海顯密之爭</text>
+<rect x="834" y="32" width="146" height="70" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M834,70 V39 a7,7 0 0 1 7,-7 H973 a7,7 0 0 1 7,7 V70 Z" fill="#70581B"/>
+<text x="907" y="57" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">淨土與禪</text>
+<text x="907" y="91" font-size="14.5" fill="#3A3020" text-anchor="middle">易行道與教外別傳</text>
+<rect x="834" y="124" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M840,124 V208 H839 a5,5 0 0 1 -5,-5 V129 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="910" y="150.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">龍樹</text>
+<text x="910" y="171.9" font-size="14.5" fill="#3A3020" text-anchor="middle">十住毘婆沙論</text>
+<text x="910" y="193.9" font-size="14.5" fill="#3A3020" text-anchor="middle">易行道</text>
+<rect x="834" y="222" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M840,222 V306 H839 a5,5 0 0 1 -5,-5 V227 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="910" y="248.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">曇鸞</text>
+<text x="910" y="269.9" font-size="14.5" fill="#3A3020" text-anchor="middle">往生論註</text>
+<text x="910" y="291.9" font-size="14.5" fill="#3A3020" text-anchor="middle">難易二道</text>
+<rect x="834" y="320" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M840,320 V404 H839 a5,5 0 0 1 -5,-5 V325 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="910" y="346.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">道綽</text>
+<text x="910" y="367.9" font-size="14.5" fill="#3A3020" text-anchor="middle">安樂集</text>
+<text x="910" y="389.9" font-size="14.5" fill="#3A3020" text-anchor="middle">聖道・淨土二門</text>
+<rect x="834" y="418" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M840,418 V502 H839 a5,5 0 0 1 -5,-5 V423 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="910" y="444.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">善導</text>
+<text x="910" y="465.9" font-size="14.5" fill="#3A3020" text-anchor="middle">觀經疏</text>
+<text x="910" y="487.9" font-size="14.5" fill="#3A3020" text-anchor="middle">專修淨土</text>
+<rect x="834" y="516" width="146" height="84" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M840,516 V600 H839 a5,5 0 0 1 -5,-5 V521 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="910" y="542.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">禪宗</text>
+<text x="910" y="563.9" font-size="14.5" fill="#3A3020" text-anchor="middle">菩提達磨</text>
+<text x="910" y="585.9" font-size="14.5" fill="#3A3020" text-anchor="middle">教外別傳</text>
+<rect x="14" y="638" width="306" height="62" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="167" y="664.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">近代反思判教</text>
+<text x="167" y="685.9" font-size="14.5" fill="#3A3020" text-anchor="middle">人間佛教與學派評估</text>
+<rect x="347" y="638" width="306" height="62" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="500" y="664.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">日本判教傳入</text>
+<text x="500" y="685.9" font-size="14.5" fill="#3A3020" text-anchor="middle">天台與真言的判教對立</text>
+<rect x="680" y="638" width="306" height="62" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="833" y="664.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">判教的功能</text>
+<text x="833" y="685.9" font-size="14.5" fill="#3A3020" text-anchor="middle">統合經典、定位宗派</text>
 </svg>
+</div>
 
 <div class="legend">
   <span class="lg-main">各判教系統標題</span>

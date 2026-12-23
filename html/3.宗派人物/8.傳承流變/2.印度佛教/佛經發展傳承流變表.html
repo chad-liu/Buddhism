@@ -4,60 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>佛經發展傳承流變表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #faf8f4;
-    --ink: #2b2a27;
-    --muted: #6b675e;
-    --line: #8a8478;
-    --left-fill: #e3f0ec; --left-stroke: #3f7d6e;
-    --right-fill: #f6e8da; --right-stroke: #a4622c;
-    --main-fill: #ece8f6; --main-stroke: #5d4d8c;
-    --foot-fill: #f1f1ee; --foot-stroke: #8a8478;
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-    padding: 24px 16px 40px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 1.5rem;
-    margin: 0 0 4px;
-    letter-spacing: .08em;
-  }
-  .sub {
-    text-align: center;
-    color: var(--muted);
-    font-size: .9rem;
-    margin: 0 0 20px;
-  }
-  .wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid #e5e1d8;
-    border-radius: 10px;
-    padding: 12px;
-  }
-  svg { width: 100%; height: auto; display: block; }
-  .ln { stroke: var(--line); stroke-width: 1.6; fill: none; }
-  .node rect { stroke-width: 1.6; rx: 8; ry: 8; }
-  .node text { text-anchor: middle; font-size: 15px; fill: var(--ink); }
-  .node text.t { font-size: 16px; font-weight: 700; }
-  .main rect { fill: var(--main-fill); stroke: var(--main-stroke); }
-  .left rect { fill: var(--left-fill); stroke: var(--left-stroke); }
-  .right rect { fill: var(--right-fill); stroke: var(--right-stroke); }
-  .foot rect { fill: var(--foot-fill); stroke: var(--foot-stroke); stroke-dasharray: 5 4; }
-  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 12px; font-size: .85rem; color: var(--muted); }
-  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
-  .lg-main::before { background: var(--main-fill); border-color: var(--main-stroke); }
-  .lg-left::before { background: var(--left-fill); border-color: var(--left-stroke); }
-  .lg-right::before { background: var(--right-fill); border-color: var(--right-stroke); }
-  .lg-foot::before { background: var(--foot-fill); border-color: var(--foot-stroke); border-style: dashed; }
+  body { margin: 0; background: #D8D6CE; color: #1C1C18; padding: 32px 16px 48px; line-height: 1.7;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  h1 { text-align: center; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.75rem; line-height: 1.4;
+    margin: 0 0 8px; letter-spacing: .12em; }
+  .sub { text-align: center; color: #5A5748; font-size: .95rem; margin: 0 0 22px; }
+  .wrap { max-width: 1040px; margin: 0 auto; background: #F4F0E4; border: 1px solid #BEB594; border-radius: 10px; padding: 18px; }
+  .scroll { overflow-x: auto; }
+  svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .legend { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #D3CBB0; font-size: .88rem; color: #4A4636; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+  .lg-main::before { background: #70581B; }
+  .lg-left::before { background: #3E5C4E; }
+  .lg-right::before { background: #9C3A28; }
+  .lg-foot::before { background: #EFE8DA; border: 1.5px dashed #5A4F3A; }
 </style>
 </head>
 <body>
@@ -66,105 +32,84 @@
 <p class="sub">佛陀說法 → 三藏結集 → 經、律、論三藏 → 大乘經典 → 漢譯、大藏經與巴利三藏</p>
 
 <div class="wrap">
-<svg viewBox="0 0 1000 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="佛經發展傳承流變表">
-
-  <!-- ===== 連接線 ===== -->
-  <g class="ln">
-    <!-- 佛陀 → 結集 → 三藏 -->
-    <path d="M500 64V100 M500 160V180 M170 180H830 M170 180V200 M500 180V200 M830 180V200"/>
-    <!-- 三藏 → 各類典籍 -->
-    <path d="M170 260V300 M500 260V300 M830 260V300"/>
-    <!-- 大乘經典 → 各經 -->
-    <path d="M500 460V480 M110 480H870 M110 480V500 M300 480V500 M490 480V500 M680 480V500 M870 480V500"/>
-  </g>
-
-  <!-- ===== 佛陀與結集 ===== -->
-  <g class="node main">
-    <rect x="340" y="20" width="320" height="44"/>
-    <text x="500" y="48">佛陀說法</text>
-
-    <rect x="340" y="100" width="320" height="60"/>
-    <text x="500" y="125" class="t">三藏結集</text>
-    <text x="500" y="147" style="font-size:14px">口傳，王舍城、毘舍離</text>
-  </g>
-
-  <!-- ===== 三藏 ===== -->
-  <g class="node left">
-    <rect x="40" y="200" width="260" height="60"/>
-    <text x="170" y="225" class="t">經藏</text>
-    <text x="170" y="247" style="font-size:14px">阿含、尼柯耶</text>
-
-    <rect x="40" y="300" width="260" height="60"/>
-    <text x="170" y="325" class="t">四阿含（北傳）</text>
-    <text x="170" y="347" style="font-size:14px">中、長、雜、增一阿含</text>
-  </g>
-
-  <g class="node main">
-    <rect x="370" y="200" width="260" height="60"/>
-    <text x="500" y="225" class="t">律藏</text>
-    <text x="500" y="247" style="font-size:14px">戒律的結集</text>
-
-    <rect x="370" y="300" width="260" height="60"/>
-    <text x="500" y="325" class="t">律典（諸部）</text>
-    <text x="500" y="347" style="font-size:14px">四分、十誦、摩訶僧祇律</text>
-  </g>
-
-  <g class="node right">
-    <rect x="700" y="200" width="260" height="60"/>
-    <text x="830" y="225" class="t">論藏</text>
-    <text x="830" y="247" style="font-size:14px">阿毘達磨的整理</text>
-
-    <rect x="700" y="300" width="260" height="60"/>
-    <text x="830" y="325" class="t">論典</text>
-    <text x="830" y="347" style="font-size:14px">《阿毘達磨》、《俱舍論》</text>
-  </g>
-
-  <!-- ===== 大乘經典（獨立，約公元前後出現） ===== -->
-  <g class="node foot">
-    <rect x="340" y="400" width="320" height="60"/>
-    <text x="500" y="425" class="t">大乘經典</text>
-    <text x="500" y="447" style="font-size:14px">約公元前後出現（學界有不同說法）</text>
-  </g>
-
-  <!-- ===== 大乘各系經典 ===== -->
-  <g class="node right">
-    <rect x="20" y="500" width="180" height="60"/>
-    <text x="110" y="525" class="t">般若</text>
-    <text x="110" y="547" style="font-size:14px">《金剛經》《心經》</text>
-
-    <rect x="210" y="500" width="180" height="60"/>
-    <text x="300" y="525" class="t">法華</text>
-    <text x="300" y="547" style="font-size:14px">《妙法蓮華經》</text>
-
-    <rect x="400" y="500" width="180" height="60"/>
-    <text x="490" y="525" class="t">華嚴</text>
-    <text x="490" y="547" style="font-size:14px">《大方廣佛華嚴經》</text>
-
-    <rect x="590" y="500" width="180" height="60"/>
-    <text x="680" y="525" class="t">涅槃</text>
-    <text x="680" y="547" style="font-size:14px">《大般涅槃經》</text>
-
-    <rect x="780" y="500" width="180" height="60"/>
-    <text x="870" y="525" class="t">淨土</text>
-    <text x="870" y="547" style="font-size:14px">《無量壽經》等</text>
-  </g>
-
-  <!-- ===== 傳譯與結集的後續（獨立） ===== -->
-  <g class="node foot">
-    <rect x="40" y="600" width="300" height="60"/>
-    <text x="190" y="625" class="t">漢譯</text>
-    <text x="190" y="647" style="font-size:14px">安世高、鳩摩羅什、玄奘、不空</text>
-
-    <rect x="350" y="600" width="300" height="60"/>
-    <text x="500" y="625" class="t">大藏經</text>
-    <text x="500" y="647" style="font-size:14px">宋開寶藏至清乾隆藏</text>
-
-    <rect x="660" y="600" width="300" height="60"/>
-    <text x="810" y="625" class="t">巴利三藏</text>
-    <text x="810" y="647" style="font-size:14px">南傳經典，保存尼柯耶與律論</text>
-  </g>
-
+<div class="scroll">
+<svg viewBox="0 0 1000 770" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="佛經發展傳承流變表">
+<path d="M500,66 L500,89" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,96 L505,87 L495,87 Z" fill="#8A7A58"/>
+<path d="M500,174 L500,192 Q500,204 488,204 L184.5,204 Q173,204 173,215.5 L173,227" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M173,234 L178,225 L168,225 Z" fill="#8A7A58"/>
+<path d="M500,174 L500,227" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,234 L505,225 L495,225 Z" fill="#8A7A58"/>
+<path d="M500,174 L500,192 Q500,204 512,204 L815.5,204 Q827,204 827,215.5 L827,227" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M827,234 L832,225 L822,225 Z" fill="#8A7A58"/>
+<path d="M173,312 L173,339" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M173,346 L178,337 L168,337 Z" fill="#8A7A58"/>
+<path d="M500,312 L500,339" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,346 L505,337 L495,337 Z" fill="#8A7A58"/>
+<path d="M827,312 L827,339" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M827,346 L832,337 L822,337 Z" fill="#8A7A58"/>
+<path d="M500,522 L500,540 Q500,552 488,552 L121.5,552 Q110,552 110,563.5 L110,575" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M110,582 L115,573 L105,573 Z" fill="#8A7A58"/>
+<path d="M500,522 L500,540 Q500,552 488,552 L316.5,552 Q305,552 305,563.5 L305,575" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M305,582 L310,573 L300,573 Z" fill="#8A7A58"/>
+<path d="M500,522 L500,575" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,582 L505,573 L495,573 Z" fill="#8A7A58"/>
+<path d="M500,522 L500,540 Q500,552 512,552 L683.5,552 Q695,552 695,563.5 L695,575" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M695,582 L700,573 L690,573 Z" fill="#8A7A58"/>
+<path d="M500,522 L500,540 Q500,552 512,552 L878.5,552 Q890,552 890,563.5 L890,575" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M890,582 L895,573 L885,573 Z" fill="#8A7A58"/>
+<rect x="340" y="20" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="49.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛陀說法</text>
+<rect x="340" y="96" width="320" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M340,134 V103 a7,7 0 0 1 7,-7 H653 a7,7 0 0 1 7,7 V134 Z" fill="#70581B"/>
+<text x="500" y="121" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">三藏結集</text>
+<text x="500" y="159" font-size="14.5" fill="#3A3020" text-anchor="middle">口傳，王舍城、毘舍離</text>
+<rect x="20" y="234" width="306" height="78" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M20,272 V241 a7,7 0 0 1 7,-7 H319 a7,7 0 0 1 7,7 V272 Z" fill="#3E5C4E"/>
+<text x="173" y="259" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">經藏</text>
+<text x="173" y="297" font-size="14.5" fill="#3A3020" text-anchor="middle">阿含、尼柯耶</text>
+<rect x="347" y="234" width="306" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M347,272 V241 a7,7 0 0 1 7,-7 H646 a7,7 0 0 1 7,7 V272 Z" fill="#70581B"/>
+<text x="500" y="259" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">律藏</text>
+<text x="500" y="297" font-size="14.5" fill="#3A3020" text-anchor="middle">戒律的結集</text>
+<rect x="674" y="234" width="306" height="78" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M674,272 V241 a7,7 0 0 1 7,-7 H973 a7,7 0 0 1 7,7 V272 Z" fill="#9C3A28"/>
+<text x="827" y="259" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">論藏</text>
+<text x="827" y="297" font-size="14.5" fill="#3A3020" text-anchor="middle">阿毘達磨的整理</text>
+<rect x="20" y="346" width="306" height="66" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M26,346 V412 H25 a5,5 0 0 1 -5,-5 V351 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="176" y="374.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">四阿含（北傳）</text>
+<text x="176" y="395.9" font-size="14.5" fill="#3A3020" text-anchor="middle">中、長、雜、增一阿含</text>
+<rect x="347" y="346" width="306" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M353,346 V412 H352 a5,5 0 0 1 -5,-5 V351 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="374.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">律典（諸部）</text>
+<text x="503" y="395.9" font-size="14.5" fill="#3A3020" text-anchor="middle">四分、十誦、摩訶僧祇律</text>
+<rect x="674" y="346" width="306" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M680,346 V412 H679 a5,5 0 0 1 -5,-5 V351 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="830" y="374.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">論典</text>
+<text x="830" y="395.9" font-size="14.5" fill="#3A3020" text-anchor="middle">《阿毘達磨》、《俱舍論》</text>
+<rect x="340" y="456" width="320" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="500" y="484.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大乘經典</text>
+<text x="500" y="505.9" font-size="14.5" fill="#3A3020" text-anchor="middle">約公元前後出現（學界有不同說法）</text>
+<rect x="20" y="582" width="180" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M26,582 V648 H25 a5,5 0 0 1 -5,-5 V587 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="113" y="610.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">般若</text>
+<text x="113" y="631.9" font-size="14.5" fill="#3A3020" text-anchor="middle">《金剛經》《心經》</text>
+<rect x="215" y="582" width="180" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M221,582 V648 H220 a5,5 0 0 1 -5,-5 V587 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="308" y="610.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">法華</text>
+<text x="308" y="631.9" font-size="14.5" fill="#3A3020" text-anchor="middle">《妙法蓮華經》</text>
+<rect x="410" y="582" width="180" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M416,582 V648 H415 a5,5 0 0 1 -5,-5 V587 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="503" y="610.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">華嚴</text>
+<text x="503" y="631.9" font-size="14.5" fill="#3A3020" text-anchor="middle">《大方廣佛華嚴經》</text>
+<rect x="605" y="582" width="180" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M611,582 V648 H610 a5,5 0 0 1 -5,-5 V587 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="698" y="610.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">涅槃</text>
+<text x="698" y="631.9" font-size="14.5" fill="#3A3020" text-anchor="middle">《大般涅槃經》</text>
+<rect x="800" y="582" width="180" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M806,582 V648 H805 a5,5 0 0 1 -5,-5 V587 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="893" y="610.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">淨土</text>
+<text x="893" y="631.9" font-size="14.5" fill="#3A3020" text-anchor="middle">《無量壽經》等</text>
+<rect x="20" y="684" width="306" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="173" y="712.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">漢譯</text>
+<text x="173" y="733.9" font-size="14.5" fill="#3A3020" text-anchor="middle">安世高、鳩摩羅什、玄奘、不空</text>
+<rect x="347" y="684" width="306" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="500" y="712.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大藏經</text>
+<text x="500" y="733.9" font-size="14.5" fill="#3A3020" text-anchor="middle">宋開寶藏至清乾隆藏</text>
+<rect x="674" y="684" width="306" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="827" y="712.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">巴利三藏</text>
+<text x="827" y="733.9" font-size="14.5" fill="#3A3020" text-anchor="middle">南傳經典，保存尼柯耶與律論</text>
 </svg>
+</div>
 
 <div class="legend">
   <span class="lg-main">結集與律典（主幹）</span>
