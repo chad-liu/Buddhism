@@ -22,7 +22,7 @@ OUT = "html/1.佛學總論/分類總表/3-4.傳承流變總圖.html"
 
 
 def tree_order() -> list[tuple[str, list[str]]]:
-    """左欄目錄裡「宗派人物 › 傳承流變」的分組與檔案路徑。"""
+    """左欄目錄裡「宗派人物 › 傳承流變」的分組與檔案路徑；白板動畫版與原圖重複，不收。"""
     doc = open(os.path.join(SITE_ROOT, "index.html"), encoding="utf-8").read()
     tree = json.loads(re.search(r"var TREE = (.*);", doc).group(1))
     people = next(c for c in tree if c["name"] == "宗派人物")
@@ -33,7 +33,7 @@ def tree_order() -> list[tuple[str, list[str]]]:
         out.append(("其他", loose))
     for sub in group["children"]:
         if sub.get("group"):
-            out.append((sub["n"], [x["p"] for x in sub["children"] if "p" in x]))
+            out.append((sub["n"], [x["p"] for x in sub["children"] if "p" in x and "白板動畫" not in x["n"]]))
     return out
 
 
