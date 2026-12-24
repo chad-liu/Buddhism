@@ -59,6 +59,8 @@ Cloudflare Workers Builds 連著 GitHub：**push 到 `main` 就會自動部署**
 
 **名詞索引**（`html/1.佛學總論/分類總表/0.名詞索引.html`）：內容由 `build.js` 產生的 `search/terms.json` 提供，不要手改。詞條取自頁面名稱（與 `index.html` 的 `buildTerms()` 共用），例外、別名、沒有專頁的補充詞與防誤判規則設在 `tools/index_terms.js`。
 
+**簡報索引**（`html/1.佛學總論/簡報/0.簡報索引.html`）：`build.js` 從檔名帶「（簡報／初階）」「（簡報／進階）」的頁面抽出封面圖與每頁標題，寫成 `search/decks.json`。簡報每頁是一個 `<section>`，第一個是封面；新簡報沿用這個結構就會自動列入。
+
 **`player.html`**：從 file:// 直接開啟的頁面無法嵌入 YouTube（錯誤 153），所以頁面改嵌網站上的 `player.html?v=<影片ID>`，再由它嵌入 YouTube。
 
 ## 版權內容

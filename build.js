@@ -201,3 +201,39 @@ const terms = [...entries].map(([name, e]) => [name, e, (found[name] || []).filt
     in: hits.sort((a, b) => b[2] - a[2]).map((x) => [id(x[0]), x[1]]) }));
 fs.writeFileSync(path.join(SEARCH, 'terms.json'), JSON.stringify({ pages: paths.map((p) => [p, kinds[p]]), terms }));
 console.log('已產生名詞索引：' + terms.length + ' 個詞');
+
+/* ---------- 簡報索引 ---------- */
+// 產生 search/decks.json，給「簡報索引」頁使用。檔名有「（簡報／初階）」「（簡報／進階）」的頁面都會收進來，
+// 封面圖、標題和每頁標題直接從簡報的 <section> 抽出，新增簡報不必另外登記
+const oneLine = (h) => plainText(h.replace(/<br\s*\/?>/gi, '')).replace(/\s+/g, ' ');
+const decks = [];
+for (const t of tree) {
+  (function walk(items, group) {
+    for (const f of items) {
+      if (f.group) { walk(f.children, group ? group + ' › ' + f.n : f.n); continue; }
+      const m = f.n.match(/^(.*)（簡報／(.+)）\.html$/);
+      if (!m) continue;
+      const src = fs.readFileSync(path.join(ROOT, f.p), 'utf8');
+      const slides = (src.match(/<section[\s\S]*?<\/section>/g) || [])
+        .map((x) => x.replace(/<aside[\s\S]*?<\/aside>/g, ''));
+      const [cover] = slides;
+      const art = (cover.match(/<svg[\s\S]*?<\/svg>/) || [''])[0];
+      const text = cover.replace(art, '');
+      const [, style, h1] = text.match(/<h1([^>]*)>([\s\S]*?)<\/h1>/);
+      const px = (k, d) => +(style.match(new RegExp('[";]' + k + ':(\\d+)px')) || [0, d])[1];
+      const ps = [...text.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((x) => oneLine(x[1]));
+      decks.push({
+        p: f.p, n: m[1].replace(/^\d+[.、]\s*/, ''), lv: m[2], top: t.name, group,
+        h: h1.split(/<br\s*\/?>/).map(oneLine), x: px('left', 128), y: px('top', 320), size: px('font-size', 112),
+        bg: (src.match(/section\.dark\{[^}]*background:(#\w+)/) || [0, '#12303A'])[1],
+        art: art.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, ''),
+        sub: ps.slice(1),                              // 第一行固定是「給…的人」
+        // 每頁的標題；沒有標題的引文頁改用襯線大字那一段
+        s: slides.map((x) => oneLine((x.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/)
+          || x.match(/<p[^>]*Noto Serif[^>]*>([\s\S]*?)<\/p>/) || ['', ''])[1])),
+      });
+    }
+  })(t.files, '');
+}
+fs.writeFileSync(path.join(SEARCH, 'decks.json'), JSON.stringify(decks));
+console.log('已產生簡報索引：' + decks.length + ' 份');

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簡報索引</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:24px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);letter-spacing:.3em;margin:0 0 10px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tools{position:sticky;top:0;z-index:2;background:var(--ground);padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:28px}
+  .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .row + .row{margin-top:8px}
+  #find{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid #8f8c78;padding:5px 12px;width:240px;max-width:100%}
+  .row button{font:inherit;font-size:13.5px;line-height:1.5;color:var(--ink-black);background:var(--paper);
+    border:1px solid var(--rule);padding:4px 11px;cursor:pointer}
+  .row button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+  .row button[aria-pressed="true"]{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+  .row button:disabled{opacity:.4;cursor:default;color:var(--ink-black);border-color:var(--rule)}
+  #stat{font-size:13px;color:var(--muted);margin-left:4px}
+  section{margin-bottom:40px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  [hidden]{display:none!important}
+  .deck{display:grid;grid-template-columns:300px minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid rgba(190,188,168,.7)}
+  .cover{display:block;align-self:start}
+  .cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--rule)}
+  .cover:hover img{border-color:var(--cinnabar)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:18.5px;letter-spacing:.04em;line-height:1.5;margin:0 0 4px}
+  a{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  a:hover{border-bottom-style:solid}
+  a.cover{border:0}
+  .meta{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .meta b{font-weight:500;color:var(--gold);border:1px solid var(--gold);padding:0 7px;margin-right:8px}
+  .meta b.adv{background:var(--gold);color:var(--paper)}
+  .sub{margin:0 0 2px;font-size:15px}
+  details{font-size:14.5px}
+  summary{cursor:pointer;color:var(--cinnabar);width:max-content;max-width:100%;padding:2px 0}
+  .slides{margin:6px 0 4px;padding-left:2.4em;columns:2 240px;column-gap:28px}
+  .slides li{line-height:1.6;padding:1px 0;break-inside:avoid;overflow-wrap:anywhere}
+  .slides li::marker{color:var(--muted);font-size:12.5px}
+  .slides a{color:var(--ink);border-bottom-color:transparent}
+  .slides a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  :focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+  @media (max-width:640px){
+    .wrap{padding:36px 16px 72px}
+    .tools{position:static}
+    .deck{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">佛學總論 · 索引</p>
+  <h1>簡報索引</h1>
+  <p class="lede">全站的簡報都列在這裡，依左欄分類排列。「初階」不需要佛學基礎；「進階」寫給有佛學基礎的讀者。點封面或名稱在網站裡開啟；展開「各頁標題」可以直接開到某一頁（另開新分頁）。</p>
+</header>
+
+<div class="tools">
+  <div class="row"><input id="find" type="search" placeholder="找簡報或某一頁，例如：無我" aria-label="找簡報或某一頁"><span id="levels" class="row"></span><span id="stat" role="status"></span></div>
+</div>
+<main id="list">載入索引…</main>
+
+</div>
+<script>
+// 資料由 build.js 從各份簡報抽出（search/decks.json）
+(async () => {
+  const $ = (s) => document.querySelector(s);
+  const list = $('#list');
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const xml = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  let data;
+  try {
+    const r = await fetch('/search/decks.json');
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+  } catch (e) { list.textContent = '索引資料載入失敗，請重新整理頁面。'; return; }
+
+  // 封面縮圖：簡報封面的插圖加上主標題，組成一張 SVG 圖片
+  function cover(d) {
+    const img = el('img');
+    const title = d.h.map((t, i) => '<text x="' + d.x + '" y="' + (d.y + d.size * (1.05 + i * 1.25)) + '">' + xml(t) + '</text>').join('');
+    img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" width="1920" height="1080">' +
+      '<rect width="1920" height="1080" fill="' + d.bg + '"/>' + d.art.replace(/&nbsp;/g, '&#160;') +
+      '<g fill="#fff" font-weight="700" font-size="' + d.size + '" font-family="\'Noto Serif TC\',\'PMingLiU\',\'Songti TC\',serif">' + title + '</g></svg>');
+    img.alt = '';
+    return img;
+  }
+  function deckBox(d) {
+    const box = el('article', '', 'deck'), body = el('div'), h = el('h3'), a = el('a', d.n), c = el('a', '', 'cover');
+    a.href = c.href = '/#f=' + encodeURIComponent(d.p);
+    a.target = c.target = '_top';
+    c.tabIndex = -1;
+    c.setAttribute('aria-hidden', 'true');           // 和名稱是同一個連結，不重複朗讀
+    c.append(cover(d));
+    h.append(a);
+    const meta = el('p', '', 'meta');
+    meta.append(el('b', d.lv, d.lv === '進階' ? 'adv' : ''), d.s.length + ' 頁' + (d.group && d.group !== '簡報' ? '・' + d.group : ''));
+    body.append(h, meta);
+    for (const t of d.sub) if (t !== d.n) body.append(el('p', t, 'sub'));
+    const det = el('details'), sum = el('summary', '各頁標題'), ol = el('ol', '', 'slides');
+    const lis = d.s.map((t, i) => {
+      const li = el('li'), x = el('a', t || '（圖頁）');
+      li.value = i + 1;
+      x.href = '/' + d.p.split('/').map(encodeURIComponent).join('/') + '#' + (i + 1);
+      x.target = '_blank';
+      li.append(x);
+      return li;
+    });
+    ol.append(...lis);
+    det.append(sum, ol);
+    body.append(det);
+    box.append(c, body);
+    return { d, box, det, sum, lis, key: [d.n, d.h.join(''), ...d.sub].join(' ') };
+  }
+
+  const items = data.map(deckBox);
+  const groups = [...new Set(data.map((d) => d.top))].map((top) => {
+    const sec = el('section'), mine = items.filter((x) => x.d.top === top);
+    sec.append(el('h2', top), ...mine.map((x) => x.box));
+    return { sec, mine };
+  });
+  const none = el('p', '沒有符合的簡報。');
+
+  let level = '全部', last = '';
+  function filter() {
+    const q = $('#find').value.trim();
+    let n = 0, pages = 0;
+    for (const x of items) {
+      const hit = x.d.s.map((t) => !!q && t.includes(q)), some = hit.filter(Boolean).length;
+      x.box.hidden = !((level === '全部' || x.d.lv === level) && (!q || x.key.includes(q) || some));
+      x.lis.forEach((li, i) => { li.hidden = some > 0 && !hit[i]; });      // 有頁面符合時只列那幾頁
+      x.sum.textContent = some ? '符合的頁面（' + some + '）' : '各頁標題';
+      if (q !== last) x.det.open = some > 0;
+      if (!x.box.hidden) { n++; pages += some; }
+    }
+    last = q;
+    for (const g of groups) g.sec.hidden = g.mine.every((x) => x.box.hidden);
+    none.hidden = n > 0;
+    $('#stat').textContent = n + ' 份簡報' + (pages ? '，' + pages + ' 頁標題符合' : '');
+  }
+  for (const c of ['全部', ...new Set(data.map((d) => d.lv).sort())]) {
+    const b = el('button', c);
+    b.setAttribute('aria-pressed', c === level);
+    b.onclick = () => {
+      level = c;
+      for (const x of $('#levels').children) x.setAttribute('aria-pressed', x === b);
+      filter();
+    };
+    $('#levels').append(b);
+  }
+  $('#find').oninput = filter;
+  list.replaceChildren(none, ...groups.map((g) => g.sec));
+  filter();
+})();
+</script>
+<!-- pgTop -->
+<style>
+  #pgTop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--rule);background:var(--paper);color:var(--cinnabar);font-size:20px;line-height:1;
+    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .2s}
+  #pgTop.show{opacity:.9;visibility:visible}
+  #pgTop:hover{opacity:1;border-color:var(--cinnabar)}
+</style>
+<button id="pgTop" title="回頁首" aria-label="回頁首">↑</button>
+<script>
+(function () {
+  let framed = false;
+  try { framed = window.top !== window && !!window.parent.document.getElementById('toTop'); } catch (e) {}
+  if (framed) return;
+  const b = document.getElementById('pgTop');
+  addEventListener('scroll', () => b.classList.toggle('show', scrollY > innerHeight / 2));
+  b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+})();
+</script>
+</body>
+</html>
