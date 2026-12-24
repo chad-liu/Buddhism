@@ -61,7 +61,7 @@ Cloudflare Workers Builds 連著 GitHub：**push 到 `main` 就會自動部署**
 
 **簡報索引**（`html/1.佛學總論/簡報/0.簡報索引.html`）：`build.js` 從檔名帶「（簡報／初階）」「（簡報／進階）」的頁面抽出封面圖與每頁標題，寫成 `search/decks.json`。簡報每頁是一個 `<section>`，第一個是封面；新簡報沿用這個結構就會自動列入。
 
-**影片**（`html/1.佛學總論/影片/`）：影片檔放 `media/`，單檔不可超過 Cloudflare 的 25 MiB 上限。Workers 靜態資源不支援分段下載（Range），直接用 `<video src>` 會無法拖曳進度，所以播放頁先用 `fetch` 下載整個檔案再播放。影片的原始檔與產生頁面的 `page.py` 在本機 `md/影片製作/`，頁面不要手改。
+**影片**（`html/1.佛學總論/影片動畫/`）：影片檔放 `media/`，單檔不可超過 Cloudflare 的 25 MiB 上限。Workers 靜態資源不支援分段下載（Range），直接用 `<video src>` 會無法拖曳進度，所以播放頁先用 `fetch` 下載整個檔案再播放。影片的原始檔與產生頁面的 `page.py` 在本機 `md/影片製作/`，頁面不要手改。
 
 **`player.html`**：從 file:// 直接開啟的頁面無法嵌入 YouTube（錯誤 153），所以頁面改嵌網站上的 `player.html?v=<影片ID>`，再由它嵌入 YouTube。
 
