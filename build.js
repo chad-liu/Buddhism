@@ -139,3 +139,65 @@ fs.mkdirSync(SEARCH, { recursive: true });
 fs.writeFileSync(path.join(SEARCH, '.gitignore'), '*\n');
 chunks.forEach((c, i) => fs.writeFileSync(path.join(SEARCH, i + '.json'), JSON.stringify(c.pages)));
 console.log('已產生全文索引：' + (pages.reduce((n, p) => n + p[1].length, 0) / 10000).toFixed(0) + ' 萬字');
+
+/* ---------- 名詞索引 ---------- */
+// 產生 search/terms.json，給「名詞索引」頁使用：每個詞的筆畫、類別、專頁，以及內文談到它的頁面。詞條設定在 tools/index_terms.js
+const MIN = 3;   // 一頁至少出現幾次才算「談到」
+const T = require('./tools/index_terms.js');
+const kinds = Object.fromEntries((function flat(items) {
+  return items.flatMap((f) => (f.group ? flat(f.children) : [[f.p, f.k]]));
+})(tree.flatMap((t) => t.files)));
+
+// 詞表與防誤判規則和 index.html 的自動連結共用同一份，直接取出那段程式執行
+const shared = next.slice(next.indexOf('var ALIAS'), next.indexOf('function autoLink'));
+const { termOf, STRICT } = new Function('srcOf', shared + '; buildTerms(); return { termOf: termOf, STRICT: STRICT };')(kinds);
+
+const entries = new Map();   // 詞條 → { cat, own:專頁, v:其他寫法 }
+const mainOf = {};           // 任何寫法 → 詞條
+for (const [name, v] of Object.entries(T.VARIANTS)) {
+  for (const w of v.split(' ').filter(Boolean)) mainOf[w] = name;
+}
+const entry = (w) => {
+  const name = mainOf[w] || w;
+  if (!entries.has(name)) entries.set(name, { cat: '', own: [], v: (T.VARIANTS[name] || '').split(' ').filter(Boolean) });
+  return [name, entries.get(name)];
+};
+for (const [w, t] of Object.entries(termOf)) {
+  if (T.DROP.test(w)) continue;
+  const [name, e] = entry(w);
+  const own = t.all.filter((p) => !p.includes('（簡報'));
+  if (!own.length) { if (!e.own.length && !e.cat) entries.delete(name); continue; }
+  e.own = [...new Set(name === w ? [...own, ...e.own] : [...e.own, ...own])];
+  e.cat = T.CAT_FIX[name] || T.CATS.find((c) => c[1].test(e.own[0]))[0];
+}
+for (const [cat, list] of Object.entries(T.EXTRA)) {
+  for (const w of list) { const e = entry(w)[1]; e.cat = e.cat || cat; }
+}
+
+const forms = [...entries].flatMap(([name, e]) => [name, ...e.v].map((w) => { mainOf[w] = name; return w; }));
+const formRe = new RegExp([...new Set(forms)].sort((a, b) => b.length - a.length)
+  .map((w) => T.STRICT[w] || STRICT[w] || w).join('|'), 'g');
+const found = {};            // 詞條 → [[路徑, 次數, 密度]]；原典裡名詞次數天生很多，降低比重讓解說頁排前面
+for (const [p, text] of pages) {
+  if (p.includes('/分類總表/')) continue;            // 總表什麼詞都有，列出來沒有意義
+  const n = {};
+  for (const m of text.matchAll(formRe)) n[mainOf[m[0]]] = (n[mainOf[m[0]]] || 0) + 1;
+  for (const w in n) if (n[w] >= MIN) (found[w] = found[w] || []).push([p, n[w], n[w] / Math.sqrt(text.length + 2000) * (kinds[p] === 'sutra' ? 0.1 : 1)]);
+}
+
+// 筆畫數取自排序資料裡的分組標記（U+FDD0 加上 U+2800 + 筆畫數）
+const byStroke = new Intl.Collator('zh-Hant-u-co-stroke');
+const strokes = (ch) => {
+  let n = 0;
+  for (let i = 1; i < 49; i++) if (byStroke.compare('\uFDD0' + String.fromCharCode(0x2800 + i), ch) <= 0) n = i;
+  return n;
+};
+const paths = [];
+const id = (p) => (paths.includes(p) ? paths.indexOf(p) : paths.push(p) - 1);
+const terms = [...entries].map(([name, e]) => [name, e, (found[name] || []).filter((x) => !e.own.includes(x[0]))])
+  .filter(([, e, hits]) => e.own.length || hits.length)
+  .sort((a, b) => strokes(a[0][0]) - strokes(b[0][0]) || byStroke.compare(a[0], b[0]))
+  .map(([name, e, hits]) => ({ t: name, s: strokes(name[0]), c: e.cat, v: e.v, own: e.own.map(id),
+    in: hits.sort((a, b) => b[2] - a[2]).map((x) => [id(x[0]), x[1]]) }));
+fs.writeFileSync(path.join(SEARCH, 'terms.json'), JSON.stringify({ pages: paths.map((p) => [p, kinds[p]]), terms }));
+console.log('已產生名詞索引：' + terms.length + ' 個詞');

@@ -57,6 +57,8 @@ Cloudflare Workers Builds 連著 GitHub：**push 到 `main` 就會自動部署**
 - 分類與分組預設全部收合，只記住使用者展開過的分類（localStorage `bd.fold`；所有 key 都以 `bd.` 開頭）。
 - 第一層用 `--accent2`（赭紅），第二層以下的分組用 `--lv2`（藍灰），淺色／深色模式各有一組值。
 
+**名詞索引**（`html/1.佛學總論/分類總表/0.名詞索引.html`）：內容由 `build.js` 產生的 `search/terms.json` 提供，不要手改。詞條取自頁面名稱（與 `index.html` 的 `buildTerms()` 共用），例外、別名、沒有專頁的補充詞與防誤判規則設在 `tools/index_terms.js`。
+
 **`player.html`**：從 file:// 直接開啟的頁面無法嵌入 YouTube（錯誤 153），所以頁面改嵌網站上的 `player.html?v=<影片ID>`，再由它嵌入 YouTube。
 
 ## 版權內容

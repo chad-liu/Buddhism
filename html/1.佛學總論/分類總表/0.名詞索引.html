@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名詞索引</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:24px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);letter-spacing:.3em;margin:0 0 10px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tools{position:sticky;top:0;z-index:2;background:var(--ground);padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:28px}
+  .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .row + .row{margin-top:8px}
+  #find{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid #8f8c78;padding:5px 12px;width:240px;max-width:100%}
+  .row button{font:inherit;font-size:13.5px;line-height:1.5;color:var(--ink-black);background:var(--paper);
+    border:1px solid var(--rule);padding:4px 11px;cursor:pointer}
+  .row button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+  .row button[aria-pressed="true"]{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+  .row button:disabled{opacity:.4;cursor:default;color:var(--ink-black);border-color:var(--rule)}
+  #strokes button{min-width:34px;padding:3px 6px;text-align:center}
+  #stat{font-size:13px;color:var(--muted);margin-left:4px}
+  section{margin-bottom:40px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  [hidden]{display:none!important}
+  .term{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-bottom:1px solid rgba(190,188,168,.7)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:17px;letter-spacing:.04em;line-height:1.6;margin:0}
+  h3 small{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:12.5px;letter-spacing:0;color:var(--muted)}
+  .refs{font-size:14.5px;min-width:0}
+  .refs p{margin:0 0 4px}
+  .refs b{font-weight:500;color:var(--gold);margin-right:8px}
+  .refs ul{list-style:none;margin:0;padding:0}
+  .refs li{line-height:1.65;padding:1px 0;overflow-wrap:anywhere}
+  .refs a{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  .refs a:hover{border-bottom-style:solid}
+  .refs i{font-style:normal;font-size:12.5px;color:var(--muted);margin-left:6px}
+  .more{font:inherit;font-size:13.5px;color:var(--cinnabar);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+  :focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+  @media (max-width:640px){
+    .wrap{padding:36px 16px 72px}
+    .term{grid-template-columns:minmax(0,1fr)}
+    .tools{display:contents}                         /* 手機只固定筆畫那一列 */
+    #strokes{flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;z-index:2;background:var(--ground);
+      padding:8px 0;margin-bottom:24px;border-bottom:1px solid var(--rule)}
+    #strokes button{flex:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">佛學總論 · 索引</p>
+  <h1>名詞索引</h1>
+  <p class="lede">像書末的索引一樣，依首字筆畫列出人物、宗派、經論與名詞。「專頁」是專門介紹它的頁面；「也談到」是內文至少出現三次的其他頁面，談得越集中的排越前面，經論原典排在解說之後；後面的數字是出現次數。</p>
+</header>
+
+<div class="tools">
+  <div class="row"><input id="find" type="search" placeholder="找名詞，例如：種子" aria-label="找名詞"><span id="cats" class="row"></span><span id="stat" role="status"></span></div>
+  <div class="row" id="strokes" aria-label="依首字筆畫跳轉"></div>
+</div>
+<main id="list">載入索引…</main>
+
+</div>
+<script>
+// 資料由 build.js 產生（search/terms.json），詞條設定在 tools/index_terms.js
+(async () => {
+  const $ = (s) => document.querySelector(s);
+  const list = $('#list');
+  const KIND = { sutra: '原典', book: '原書', web: '網路', note: '心得' };
+  const FIRST = 5;                                   // 「也談到」先列幾頁
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const clean = (s) => s.replace(/\.html$/, '').replace(/^(?:\d+[-_]\d+[.、]?|(?:[\d_-]+|[A-Za-z])[.、])\s*/, '');
+
+  let data;
+  try {
+    const r = await fetch('/search/terms.json');
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+  } catch (e) { list.textContent = '索引資料載入失敗，請重新整理頁面。'; return; }
+
+  // 原書章節（第幾章…）只看標題不知道是哪本書，補上所在的資料夾名稱
+  const pages = data.pages.map(([path, kind]) => {
+    const parts = path.split('/'), name = clean(parts[parts.length - 1]), folder = clean(parts[parts.length - 2]);
+    return { path, name, folder, kind };
+  });
+  function link(i, times, showFolder) {
+    const p = pages[i], li = el('li'), a = el('a', p.name);
+    a.href = '/#f=' + encodeURIComponent(p.path);
+    a.target = '_top';
+    a.title = p.path.split('/').slice(1, -1).map(clean).concat(p.name).join(' › ');
+    li.append(a);
+    const note = [showFolder || p.kind === 'book' ? p.folder : '', KIND[p.kind] || '', times ? times + ' 次' : ''].filter(Boolean);
+    if (note.length) li.append(el('i', note.join('・')));
+    return li;
+  }
+  function links(items, ul) {
+    const same = {};
+    items.forEach(([i]) => { same[pages[i].name] = (same[pages[i].name] || 0) + 1; });
+    ul.replaceChildren(...items.map(([i, n]) => link(i, n, same[pages[i].name] > 1)));   // 標題相同時也補資料夾
+  }
+  function termBox(t) {
+    const box = el('article', '', 'term'), h = el('h3', t.t), refs = el('div', '', 'refs');
+    if (t.v.length) h.append(el('small', '又作：' + t.v.join('、')));
+    if (t.own.length) {
+      const ul = el('ul'); links(t.own.map((i) => [i]), ul);
+      const p = el('p'); p.append(el('b', '專頁')); refs.append(p, ul);
+    }
+    if (t.in.length) {
+      const ul = el('ul'), p = el('p');
+      p.append(el('b', '也談到'), el('i', '共 ' + t.in.length + ' 頁'));
+      links(t.in.slice(0, FIRST), ul);
+      refs.append(p, ul);
+      if (t.in.length > FIRST) {
+        const more = el('button', '', 'more');
+        const show = (all) => {
+          links(all ? t.in : t.in.slice(0, FIRST), ul);
+          more.textContent = all ? '收合' : '列出全部 ' + t.in.length + ' 頁';
+          more.setAttribute('aria-expanded', all);
+        };
+        more.onclick = () => show(more.getAttribute('aria-expanded') !== 'true');
+        show(false);
+        refs.append(more);
+      }
+    }
+    box.append(h, refs);
+    return box;
+  }
+
+  const items = data.terms.map((t) => ({ t, box: termBox(t), key: [t.t, ...t.v].join(' ') }));
+  const groups = [...new Set(data.terms.map((t) => t.s))].map((s) => {
+    const sec = el('section'), mine = items.filter((x) => x.t.s === s), b = el('button', String(s));
+    sec.append(el('h2', s + ' 畫'), ...mine.map((x) => x.box));
+    b.setAttribute('aria-label', s + ' 畫');
+    b.onclick = () => scrollTo({ top: sec.getBoundingClientRect().top + scrollY - ($('.tools').offsetHeight || $('#strokes').offsetHeight) - 12 });
+    $('#strokes').append(b);
+    return { sec, mine, b };
+  });
+  const none = el('p', '沒有這個詞條。可以改用左欄上方的搜尋，切換到「內文」查全站文字。');
+
+  let cat = '全部';
+  function filter() {
+    const q = $('#find').value.trim();
+    let n = 0;
+    for (const x of items) {
+      x.box.hidden = !((cat === '全部' || x.t.c === cat) && x.key.includes(q));
+      if (!x.box.hidden) n++;
+    }
+    for (const g of groups) g.b.disabled = g.sec.hidden = g.mine.every((x) => x.box.hidden);
+    none.hidden = n > 0;
+    $('#stat').textContent = n + ' 個詞條';
+  }
+  for (const c of ['全部', '名詞', '人物', '經論', '宗派', '歷史地理']) {
+    const b = el('button', c);
+    b.setAttribute('aria-pressed', c === cat);
+    b.onclick = () => {
+      cat = c;
+      for (const x of $('#cats').children) x.setAttribute('aria-pressed', x === b);
+      filter();
+    };
+    $('#cats').append(b);
+  }
+  $('#find').oninput = filter;
+  list.replaceChildren(none, ...groups.map((g) => g.sec));
+  filter();
+})();
+</script>
+<!-- pgTop -->
+<style>
+  #pgTop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--rule);background:var(--paper);color:var(--cinnabar);font-size:20px;line-height:1;
+    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .2s}
+  #pgTop.show{opacity:.9;visibility:visible}
+  #pgTop:hover{opacity:1;border-color:var(--cinnabar)}
+</style>
+<button id="pgTop" title="回頁首" aria-label="回頁首">↑</button>
+<script>
+(function () {
+  let framed = false;
+  try { framed = window.top !== window && !!window.parent.document.getElementById('toTop'); } catch (e) {}
+  if (framed) return;
+  const b = document.getElementById('pgTop');
+  addEventListener('scroll', () => b.classList.toggle('show', scrollY > innerHeight / 2));
+  b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+})();
+</script>
+</body>
+</html>
