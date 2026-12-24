@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上座部佛教傳承流變表｜白板動畫</title>
+<style>
+  :root { --ink: #2f3437; --paper: #ffffff; --desk: #e4e9ea; --accent: #2d7280; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    background: var(--desk); color: var(--ink);
+    font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  }
+  #stage {
+    display: block; width: min(100%, calc((100vh - 190px) * 16 / 9)); aspect-ratio: 16 / 9;
+    background: var(--paper); border-radius: 6px; box-shadow: 0 2px 14px rgb(47 52 55 / .16);
+  }
+  #controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+    width: min(100%, calc((100vh - 190px) * 16 / 9));
+  }
+  button, select {
+    min-height: 40px; padding: 0 14px; font: inherit; color: inherit;
+    background: var(--paper); border: 1px solid #aab6b9; border-radius: 6px; cursor: pointer;
+  }
+  #play { min-width: 76px; background: var(--accent); border-color: var(--accent); color: #fff; }
+  :focus-visible { outline: 3px solid #e08a4f; outline-offset: 2px; }
+  #seek { flex: 1 1 180px; min-width: 120px; accent-color: var(--accent); }
+  #time { min-width: 92px; font-variant-numeric: tabular-nums; }
+  label { display: inline-flex; align-items: center; gap: 6px; }
+  #player { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  #player:fullscreen { width: 100%; height: 100%; padding: 12px; background: var(--desk); }
+  #player:fullscreen #stage { flex: 1; width: 100%; min-height: 0; aspect-ratio: auto; }
+  #player:fullscreen #controls { width: 100%; }
+  @media (orientation: portrait) {
+    #player:fullscreen { justify-content: center; }
+    #player:fullscreen #stage { flex: none; aspect-ratio: 16 / 9; }
+  }
+  #note { margin: 0; font-size: 14px; }
+  #note:empty { display: none; }
+
+  /* Readable chart */
+  #chart {
+    width: min(100%, 1120px); margin-top: 20px; padding: clamp(20px, 4vw, 44px);
+    background: var(--paper); border-radius: 6px; line-height: 1.6;
+  }
+  #chart h1, #chart h2, #chart h3, #chart .node strong { font-family: 'Noto Serif TC', 'PMingLiU', serif; }
+  #chart h1 { margin: 0 0 24px; font-size: clamp(26px, 4vw, 36px); text-align: center; text-wrap: balance; }
+  #chart p { margin: 0; }
+  #chart .node {
+    max-width: 440px; margin: 0 auto; padding: 12px 18px; text-align: center;
+    background: var(--fill); border: 2px solid var(--line); border-radius: 6px;
+  }
+  #chart .node strong { display: block; font-size: 20px; color: var(--line); }
+  #chart .stem { width: 2px; height: 24px; margin: 0 auto; background: #8a7a58; }
+  #chart .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  /* Each half draws its part of the fork: across the top, then down into the branch. */
+  #chart .branch { position: relative; padding-top: 24px; }
+  #chart .branch::before {
+    content: ''; position: absolute; top: 0; height: 24px; box-sizing: border-box;
+    border-top: 2px solid #8a7a58;
+  }
+  #chart .branch:first-child::before { left: 50%; right: -20px; border-left: 2px solid #8a7a58; }
+  #chart .branch:last-child::before { right: 50%; left: -20px; border-right: 2px solid #8a7a58; }
+  #chart .branch header { padding: 12px 18px; text-align: center; color: #fff; background: var(--line); border-radius: 6px; }
+  #chart h2 { margin: 0; font-size: 24px; line-height: 1.4; }
+  #chart ul { margin: 0 0 0 20px; padding: 0; list-style: none; }
+  #chart li { position: relative; padding: 14px 0 0 24px; }
+  #chart li::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid #8a7a58;
+  }
+  #chart li:last-child::before { bottom: calc(50% - 7px); }
+  #chart li::after {
+    content: ''; position: absolute; left: 0; top: calc(50% + 7px); width: 24px; border-top: 2px solid #8a7a58;
+  }
+  #chart .school { padding: 10px 16px; background: var(--fill); border-radius: 6px; }
+  #chart h3 { margin: 0; font-size: 19px; line-height: 1.4; color: var(--line); }
+  #chart .sub { margin: -12px 0 24px; text-align: center; }
+  #chart .branch .node { max-width: none; }
+  #chart .mobile-only { display: none; }
+  #chart .dashed { border-style: dashed; }
+  /* Mahinda joins the Mahavihara from the side, so the main line runs through the left half. */
+  #chart .pair { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: stretch; }
+  #chart .pair::before { content: ''; grid-column: 2; grid-row: 1; align-self: center; border-top: 2px solid #8a7a58; }
+  #chart .pair .node { width: 100%; padding-inline: 8px; }
+  #chart .stem.left { margin-left: calc(25% - 7px); }
+  #chart .apart { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 36px; }
+  #chart .apart .node { width: 100%; border-style: dashed; }
+  #chart .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 28px; font-size: 15px; }
+  #chart .legend span::before {
+    content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 7px;
+    vertical-align: -2px; background: var(--line); border-radius: 3px;
+  }
+  @media (max-width: 640px) {
+    #chart .branches { grid-template-columns: 1fr; }
+    #chart .branch { padding-top: 0; }
+    #chart .branch + .branch { padding-top: 28px; }
+    #chart .branch::before { display: none; }
+    #chart .mobile-only { display: block; margin-bottom: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div id="player">
+<svg id="stage" role="img" aria-label="白板動畫：佛陀之後，經第一次與第二次結集，分為上座部與大眾部。上座部經第三次結集、分別說部，由摩哂陀傳入錫蘭，成為錫蘭大寺派，再傳到南傳上座部地區。近代的達摩波羅獨立列出。">
+  <defs>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#e3eef0" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect x="-3000" y="-3000" width="9000" height="8000" fill="url(#grid)"/>
+  <g id="color" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+  <g id="ink" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+  <!-- The pen tip sits exactly on (0, 0). Drawn pointing up, then turned so the arm comes from the lower right:
+       tripod grip, with the pen held between thumb and index finger and resting on the middle finger. -->
+  <g id="hand" stroke="#6b4636" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" visibility="hidden">
+    <g transform="rotate(-38)">
+      <!-- Forearm, back of the hand and the curled ring and little fingers -->
+      <path d="M-34 1300 L-30 520 C-32 470 -62 430 -70 380 C-74 310 -50 240 -14 176 L20 146 L70 150 C92 138 122 146 130 172 C156 166 176 186 174 212 C194 218 202 240 194 264 C196 330 176 400 146 450 C132 480 130 500 132 530 L146 1300 Z" fill="#efc3a4"/>
+      <path d="M130 172 C136 196 130 220 116 238 M174 212 C176 234 168 254 154 268" fill="none"/>
+      <!-- Middle finger, under the pen -->
+      <path d="M112 250 C122 206 112 160 84 128 C66 108 44 92 26 88 C10 86 4 102 14 114 C30 130 46 150 52 176 L58 250" fill="#e6b492"/>
+      <!-- Shaded hollow between thumb and index finger -->
+      <path d="M6 138 L34 156 C48 190 48 226 36 256 C20 276 -10 284 -30 286 C-24 250 -26 220 -16 196 Z" fill="#dca583" stroke="none"/>
+      <!-- Pen -->
+      <path d="M0 0 L-9 30 L9 30 Z" fill="#2f3437" stroke="#2f3437"/>
+      <path d="M-9 30 L9 30 L14 56 L14 392 Q14 402 0 402 Q-14 402 -14 392 L-14 56 Z" fill="#6f9aa3" stroke="#3f5f66"/>
+      <path d="M-14 372 H14" fill="none" stroke="#3f5f66"/>
+      <!-- Index finger, on top of the pen -->
+      <path d="M108 292 C112 240 104 186 78 142 C62 114 40 84 20 70 C6 60 -10 70 -6 88 C0 108 22 132 34 160 C46 190 46 226 34 262" fill="#efc3a4"/>
+      <path d="M-3 74 C4 72 12 78 14 88" fill="none"/>
+      <path d="M62 150 Q72 144 80 146 M66 160 Q76 154 85 156" fill="none" stroke-width="2"/>
+      <!-- Thumb, pressing from the other side -->
+      <path d="M-66 400 C-88 340 -90 270 -70 214 C-58 180 -34 146 -12 126 C2 114 18 124 14 142 C8 164 -10 184 -18 208 C-26 236 -20 262 -34 300" fill="#efc3a4"/>
+      <path d="M-6 124 C4 126 8 136 4 148" fill="none"/>
+      <path d="M-62 214 Q-52 212 -44 218" fill="none" stroke-width="2"/>
+    </g>
+  </g>
+</svg>
+
+<div id="controls">
+  <button id="play" type="button">播放</button>
+  <button id="replay" type="button">重播</button>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放進度">
+  <span id="time">0:00 / 0:00</span>
+  <label>速度
+    <select id="speed">
+      <option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2×</option>
+    </select>
+  </label>
+  <label><input id="showHand" type="checkbox" checked> 顯示手</label>
+  <button id="fullscreen" type="button">全螢幕</button>
+</div>
+</div>
+<p id="note" role="status">正在載入筆順資料…</p>
+
+<main id="chart"></main>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (id) => document.getElementById(id);
+const stage = $('stage');
+const hand = $('hand');
+
+const INK = '#2f3437';
+
+/* ---------- Timeline: every item is a pure function of time, so seeking just works ---------- */
+const strokes = [];
+const cameras = [];
+let clock = 0;
+
+const make = (tag, attrs, parent) => {
+  const el = document.createElementNS(NS, tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  parent.appendChild(el);
+  return el;
+};
+
+const wait = (seconds) => { clock += seconds; };
+
+const camera = (cx, cy, w, seconds) => {
+  cameras.push({ start: clock, end: clock + seconds, cx, cy, w });
+  clock += seconds;
+};
+
+/** Draw a path along its own length. `travel` is the pen-up time before it starts. */
+const draw = (d, { color = INK, width = 7, fill = null, speed = 1500, layer = 'ink', opacity = 1, travel = 0.07, minTime = 0.09 } = {}) => {
+  const fillEl = fill ? make('path', { d, fill, stroke: 'none', opacity: 0 }, $(layer)) : null;
+  const el = make('path', { d, stroke: color, 'stroke-width': width, 'stroke-opacity': opacity, visibility: 'hidden' }, $(layer));
+  const length = el.getTotalLength();
+  const start = clock + travel;
+  const end = start + Math.max(minTime, length / speed);
+  strokes.push({ el, fillEl, length, start, end, last: -1, at: (l) => el.getPointAtLength(l) });
+  clock = end;
+};
+
+const marker = (d, color, width = 30) => draw(d, { color, width, layer: 'color', opacity: 0.7, speed: 2200 });
+
+/* ---------- Geometry helpers ---------- */
+/** Smooth curve through points (Catmull-Rom converted to Bezier). */
+const curve = (pts) => {
+  let d = `M${pts[0]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] || p2;
+    d += `C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} `
+      + `${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+};
+
+const line = (pts, options) => draw(curve(pts), options);
+const shape = (pts, options) => draw(`${curve([...pts, pts[0]])}Z`, options);
+const circle = (x, y, r, options) => draw(`M${x} ${y - r}A${r} ${r} 0 1 0 ${x + 0.1} ${y - r}Z`, options);
+const box = (x1, y1, x2, y2, options) => {
+  const r = 16;
+  draw(`M${x1 + r} ${y1}H${x2 - r}Q${x2} ${y1} ${x2} ${y1 + r}V${y2 - r}Q${x2} ${y2} ${x2 - r} ${y2}`
+    + `H${x1 + r}Q${x1} ${y2} ${x1} ${y2 - r}V${y1 + r}Q${x1} ${y1} ${x1 + r} ${y1}Z`, { speed: 3000, ...options });
+};
+/** Each dash is its own stroke, so the outline can still be revealed progressively. */
+const dashedBox = (x1, y1, x2, y2, options) => {
+  const side = (ax, ay, bx, by) => {
+    const n = Math.round(Math.hypot(bx - ax, by - ay) / 60);
+    for (let i = 0; i < n; i++) {
+      const p = (t) => `${ax + (bx - ax) * t / n} ${ay + (by - ay) * t / n}`;
+      draw(`M${p(i + 0.15)}L${p(i + 0.8)}`, { travel: 0.01, minTime: 0.05, ...options });
+    }
+  };
+  side(x1, y1, x2, y1);
+  side(x2, y1, x2, y2);
+  side(x2, y2, x1, y2);
+  side(x1, y2, x1, y1);
+};
+const LINK = { color: '#8a7a58', width: 7, speed: 2200 };
+const arrowHead = (x, y, dx, dy) => {
+  const s = 20;
+  draw(`M${x - dx * s - dy * s * 0.7} ${y - dy * s - dx * s * 0.7}L${x} ${y}L${x - dx * s + dy * s * 0.7} ${y - dy * s + dx * s * 0.7}`, { ...LINK, travel: 0.03 });
+};
+
+/* ---------- Handwriting, using stroke-order data from hanzi-writer-data ---------- */
+const DATA_URL = 'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/';
+
+/* Content and lineage follow the reference chart exactly. */
+const TITLE = '上座部佛教傳承流變表';
+const SUBTITLE = '佛陀 → 第二次結集分裂 → 第三次結集 → 分別說部 → 錫蘭大寺派 → 南傳各地';
+const TRUNK = {
+  color: '#70581b', fill: '#f8f1e2',
+  steps: ['佛陀（釋迦牟尼）', '第一次結集（王舍城）', '第二次結集（毘舍離）'],
+  mahinda: ['摩哂陀', '阿育王之子，傳入錫蘭'],
+};
+const STHAVIRA = {
+  color: '#3e5c4e', fill: '#eaf0e8',
+  school: ['上座部', '長老派・重視戒律'],
+  council: ['第三次結集（阿育王時期）', '目犍連子帝須主持'],
+  vibhajja: '分別說部',
+  mahavihara: ['錫蘭大寺派', '覺音注疏傳統'],
+};
+const APART = {
+  color: '#5a4f3a', fill: '#efe8da',
+  mahasanghika: ['大眾部', '另一系統（見佛陀與弟子表）'],
+  dharmapala: ['達摩波羅', '近代錫蘭佛教復興'],
+  regions: ['南傳上座部地區', '緬甸、泰國、柬埔寨、寮國、雲南傣族'],
+};
+const LEGEND = [
+  [TRUNK, '佛陀與結集（主幹）'],
+  [STHAVIRA, '上座部南傳主線'],
+  [APART, '大眾部、近代與南傳地區（獨立）'],
+];
+
+/* ---------- Readable chart, built from the same data as the animation ---------- */
+const buildChart = () => {
+  const colors = (group) => `style="--line: ${group.color}; --fill: ${group.fill}"`;
+  const node = (group, [name, note = '']) => `
+    <div class="node${group === APART ? ' dashed' : ''}" ${colors(group)}><strong>${name}</strong>${note && `<p>${note}</p>`}</div>`;
+  const stem = '<div class="stem"></div>';
+  const leftStem = '<div class="stem left"></div>';
+  $('chart').innerHTML = `
+    <h1>${TITLE}</h1>
+    <p class="sub">${SUBTITLE}</p>
+    ${TRUNK.steps.map((step) => node(TRUNK, [step])).join(stem)}${stem}
+    <div class="branches">
+      <section class="branch">
+        ${node(STHAVIRA, STHAVIRA.school)}${stem}${node(STHAVIRA, STHAVIRA.council)}${stem}
+        ${node(STHAVIRA, [STHAVIRA.vibhajja])}${leftStem}
+        <div class="pair">${node(STHAVIRA, STHAVIRA.mahavihara)}${node(TRUNK, TRUNK.mahinda)}</div>${leftStem}
+        ${node(APART, APART.regions)}
+      </section>
+      <section class="branch">
+        <p class="mobile-only">第二次結集分出的另一支：</p>${node(APART, APART.mahasanghika)}
+      </section>
+    </div>
+    <div class="apart">${node(APART, APART.dharmapala)}</div>
+    <div class="legend">${LEGEND.map(([group, label]) => `<span ${colors(group)}>${label}</span>`).join('')}</div>`;
+};
+
+const glyphs = new Map();
+const loadGlyphs = async () => {
+  const all = JSON.stringify([TITLE, TRUNK, STHAVIRA, APART, LEGEND]);
+  const chars = [...new Set(all.match(/\p{Script=Han}/gu))];
+  await Promise.all(chars.map(async (char) => {
+    try {
+      const response = await fetch(`${DATA_URL}${encodeURIComponent(char)}.json`, { signal: AbortSignal.timeout(8000) });
+      if (response.ok) glyphs.set(char, await response.json());
+    } catch { /* Offline: writeText falls back to a font glyph */ }
+  }));
+  return chars.filter((char) => !glyphs.has(char));
+};
+
+/** Punctuation is not in the stroke data, so it is drawn by hand on a unit square. */
+const PUNCTUATION = {
+  '（': (p) => `M${p(0.82, 0.08)}Q${p(0.42, 0.5)} ${p(0.82, 0.94)}`,
+  '）': (p) => `M${p(0.18, 0.08)}Q${p(0.58, 0.5)} ${p(0.18, 0.94)}`,
+  '、': (p) => `M${p(0.14, 0.72)}Q${p(0.26, 0.78)} ${p(0.34, 0.92)}`,
+  '，': (p) => `M${p(0.2, 0.74)}Q${p(0.34, 0.8)} ${p(0.18, 0.98)}`,
+  '・': (p) => `M${p(0.49, 0.5)}L${p(0.52, 0.52)}`,
+};
+
+let clipId = 0;
+/** `pace` above 1 writes faster; used for the small notes. */
+const writeText = (text, x0, top, size, { color = INK, pace = 1, align = 'center' } = {}) => {
+  const advance = size * 1.06;
+  const s = size / 1024;
+  let x = align === 'center' ? x0 - (text.length * advance) / 2 : x0;
+  for (const char of text) {
+    const originX = x;
+    if (PUNCTUATION[char]) {
+      const d = PUNCTUATION[char]((u, v) => `${originX + u * size} ${top + v * size}`);
+      draw(d, { color, width: size * (char === '・' ? 0.13 : 0.065), travel: 0.03 });
+    } else if (glyphs.has(char)) {
+      const glyph = glyphs.get(char);
+      const group = make('g', { transform: `translate(${x} ${top}) scale(${s} ${-s}) translate(0 -900)` }, $('ink'));
+      glyph.strokes.forEach((outline, i) => {
+        const id = `clip${clipId++}`;
+        make('path', { d: outline }, make('clipPath', { id }, group));
+        // The wide centre line is clipped by the real outline, which gives brush-like edges.
+        const el = make('path', {
+          d: `M${glyph.medians[i].map((p) => p.join(' ')).join('L')}`,
+          stroke: color, 'stroke-width': 190, 'clip-path': `url(#${id})`, visibility: 'hidden',
+        }, group);
+        const finalEl = make('path', { d: outline, fill: color, stroke: 'none', visibility: 'hidden' }, group);
+        const length = el.getTotalLength();
+        const start = clock + 0.018 / pace;
+        const end = start + (0.026 + length * s / 2200) / pace;
+        strokes.push({
+          el, finalEl, length, start, end, last: -1,
+          at: (l) => {
+            const p = el.getPointAtLength(l);
+            return { x: originX + p.x * s, y: top + (900 - p.y) * s };
+          },
+        });
+        clock = end;
+      });
+    } else {
+      const el = make('text', { x, y: top + size * 0.88, 'font-size': size, fill: color, visibility: 'hidden', 'font-family': 'DFKai-SB, BiauKai, KaiTi, serif' }, $('ink'));
+      el.textContent = char;
+      const seconds = 0.35 / pace;
+      strokes.push({
+        el, isText: true, length: 1, start: clock + 0.03, end: clock + seconds, last: -1,
+        at: (l) => ({ x: originX + size * (0.15 + 0.7 * l), y: top + size * (0.5 + 0.25 * Math.sin(l * 14)) }),
+      });
+      clock += seconds;
+    }
+    x += advance;
+  }
+};
+
+/* ---------- Illustrations ---------- */
+const drawBuddha = (x, y) => {
+  marker(`M${x} ${y - 98}A62 62 0 1 0 ${x + 0.1} ${y - 98}Z`, '#f5e66b', 22);
+  circle(x, y - 36, 33, { fill: '#fff', width: 6 });
+  line([[x - 14, y - 66], [x, y - 84], [x + 14, y - 66]], { width: 6 });
+  line([[x - 17, y - 34], [x - 11, y - 31], [x - 5, y - 34]], { width: 4, travel: 0.03 });
+  line([[x + 5, y - 34], [x + 11, y - 31], [x + 17, y - 34]], { width: 4, travel: 0.03 });
+  line([[x - 8, y - 18], [x, y - 14], [x + 8, y - 18]], { width: 4, travel: 0.03 });
+  shape([[x - 22, y], [x + 22, y], [x + 52, y + 26], [x + 62, y + 76], [x, y + 86], [x - 62, y + 76], [x - 52, y + 26]], { fill: '#f6cf94', width: 6 });
+  shape([[x - 98, y + 92], [x - 60, y + 72], [x, y + 82], [x + 60, y + 72], [x + 98, y + 92], [x + 50, y + 108], [x, y + 104], [x - 50, y + 108]], { fill: '#f6cf94', width: 6 });
+  line([[x + 24, y + 2], [x, y + 36], [x - 44, y + 62]], { width: 5 });
+  line([[x - 20, y + 68], [x, y + 76], [x + 20, y + 68]], { width: 5 });
+};
+
+const drawWheel = (x, y) => {
+  circle(x, y, 86, { color: TRUNK.color, width: 8 });
+  circle(x, y, 66, { color: TRUNK.color, width: 5 });
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    line([[x + 18 * Math.cos(a), y + 18 * Math.sin(a)], [x + 64 * Math.cos(a), y + 64 * Math.sin(a)]], { color: TRUNK.color, width: 6, travel: 0.03 });
+  }
+  circle(x, y, 17, { color: TRUNK.color, width: 6, fill: '#f5e66b' });
+};
+
+/** Standing monk; `y` is the ground line. */
+const drawMonk = (x, y, k, robe, elder = false) => {
+  const p = (pts) => pts.map(([px, py]) => [x + px * k, y + py * k]);
+  shape(p([[-26, -150], [26, -150], [44, -80], [52, -8], [0, 0], [-52, -8], [-44, -80]]), { fill: robe, width: 6, speed: 2200 });
+  circle(x, y - 188 * k, 36 * k, { fill: '#fff', width: 6 });
+  line(p([[24, -146], [2, -100], [-42, -70]]), { width: 5, travel: 0.04 });
+  line(p([[-12, -192], [-11, -186]]), { width: 5, travel: 0.03 });
+  line(p([[12, -192], [13, -186]]), { width: 5, travel: 0.03 });
+  if (elder) {
+    line(p([[-22, -170], [-14, -138], [0, -122], [14, -138], [22, -170]]), { width: 5, travel: 0.03 });
+  } else {
+    line(p([[-9, -173], [0, -168], [9, -173]]), { width: 4, travel: 0.03 });
+  }
+};
+
+/** Open scroll standing for the monastic rules. */
+const drawScroll = (x, y) => {
+  box(x - 78, y - 62, x + 78, y + 62, { fill: '#fff', width: 6 });
+  box(x - 96, y - 78, x + 96, y - 58, { fill: '#e2c48f', width: 5 });
+  box(x - 96, y + 58, x + 96, y + 78, { fill: '#e2c48f', width: 5 });
+  for (const dy of [-32, 0, 32]) line([[x - 52, y + dy], [x, y + dy - 4], [x + 52, y + dy]], { width: 4, color: STHAVIRA.color, travel: 0.03 });
+};
+
+/** Rock cave: the First Council met in one near Rajagriha. */
+const drawCave = (x, y) => {
+  shape([[x - 135, y], [x - 118, y - 78], [x - 62, y - 150], [x + 4, y - 176], [x + 74, y - 138], [x + 122, y - 70], [x + 135, y]], { fill: '#d5cfc0', width: 6 });
+  draw(`M${x - 58} ${y}V${y - 48}Q${x} ${y - 124} ${x + 58} ${y - 48}V${y}Z`, { fill: '#7a6a58', width: 6 });
+  path([[x - 84, y - 92], [x - 58, y - 116]]);
+  path([[x + 78, y - 90], [x + 92, y - 62]]);
+};
+
+const GOLD = '#f3d27a';
+/** Scaled helpers: points are written around (0, 0), with y = 0 on the ground line. */
+const at = (x, y, k = 1) => (pts) => pts.map(([px, py]) => [x + px * k, y + py * k]);
+const poly = (pts, options) => draw(`M${pts.map((p) => p.join(' ')).join('L')}Z`, { width: 6, speed: 2600, ...options });
+const path = (pts, options) => draw(`M${pts.map((p) => p.join(' ')).join('L')}`, { width: 5, speed: 2600, travel: 0.03, ...options });
+
+/** Ashokan pillar: shaft, bell capital, lion and wheel. */
+const drawPillar = (x, y) => {
+  const p = at(x, y);
+  poly(p([[-14, 0], [-11, -128], [11, -128], [14, 0]]), { fill: '#efe3cb' });
+  shape(p([[-30, -130], [-20, -160], [20, -160], [30, -130], [0, -124]]), { fill: '#e2c48f', width: 5 });
+  poly(p([[-34, -174], [34, -174], [34, -160], [-34, -160]]), { fill: '#e2c48f', width: 5 });
+  shape(p([[-22, -176], [-26, -206], [-12, -232], [12, -232], [26, -206], [22, -176]]), { fill: GOLD, width: 5 });
+  path(p([[-9, -208], [-8, -204]]));
+  path(p([[9, -208], [8, -204]]));
+  path(p([[-6, -192], [0, -188], [6, -192]]), { width: 4 });
+  path(p([[-46, 0], [46, 0]]));
+};
+
+const drawWaves = (x1, x2, y) => {
+  const pts = [];
+  for (let x = x1, i = 0; x <= x2; x += 45, i++) pts.push([x, y + (i % 2 ? -9 : 9)]);
+  line(pts, { color: '#4f8f9d', width: 6, speed: 2600 });
+};
+
+const drawBoat = (x, y) => {
+  const p = at(x, y);
+  path(p([[60, -30], [60, -222]]), { width: 7 });
+  shape(p([[68, -216], [138, -140], [150, -62], [68, -58]]), { fill: '#fbf3df', width: 6 });
+  drawMonk(x - 60, y - 26, 0.72, '#f6cf94');
+  shape(p([[-160, -52], [-60, -30], [70, -30], [178, -58], [128, 16], [0, 28], [-112, 16]]), { fill: '#d9b27c', width: 6 });
+};
+
+/** Bubble-dome stupa of Anuradhapura, on its island. */
+const drawDagoba = (x, y) => {
+  const p = at(x, y);
+  shape(p([[-190, 14], [-120, -10], [0, -18], [120, -10], [190, 14], [0, 30]]), { fill: '#cfe0bd', width: 5, color: '#4c7350' });
+  poly(p([[-104, -14], [-104, -34], [104, -34], [104, -14]]), { fill: '#fff' });
+  draw(`M${x - 88} ${y - 34}C${x - 104} ${y - 150} ${x + 104} ${y - 150} ${x + 88} ${y - 34}Z`, { fill: '#fff', width: 6 });
+  poly(p([[-22, -120], [-22, -146], [22, -146], [22, -120]]), { fill: '#fff', width: 5 });
+  poly(p([[-15, -146], [0, -222], [15, -146]]), { fill: GOLD, width: 5 });
+  // Coconut palm
+  line(p([[142, -8], [150, -70], [138, -126]]), { width: 8, color: '#8a6a45' });
+  for (const [dx, dy] of [[-48, 4], [-34, -30], [6, -42], [42, -24], [50, 10]]) {
+    line(p([[138, -126], [138 + dx * 0.6, -132 + dy], [138 + dx, -118 + dy]]), { width: 7, color: '#4c7350', travel: 0.03 });
+  }
+};
+
+/** Bundle of palm-leaf manuscripts. */
+const drawPalmLeaf = (x, y, k = 1) => {
+  const p = at(x, y, k);
+  for (const [dx, dy] of [[14, -34], [0, 0], [-14, 34]]) {
+    poly(p([[-150 + dx, dy - 15], [150 + dx, dy - 15], [150 + dx, dy + 15], [-150 + dx, dy + 15]]), { fill: '#f0dcae', width: 5, speed: 3200 });
+    path(p([[-128 + dx, dy], [-68 + dx, dy]]), { width: 3 });
+    path(p([[-40 + dx, dy], [40 + dx, dy]]), { width: 3 });
+    path(p([[68 + dx, dy], [128 + dx, dy]]), { width: 3 });
+  }
+  path(p([[-40, -58], [-68, 58]]), { color: '#9c3a28', width: 5 });
+  path(p([[68, -58], [40, 58]]), { color: '#9c3a28', width: 5 });
+};
+
+/** Seated scholar with a manuscript on his lap. */
+const drawScholar = (x, y) => {
+  const p = at(x, y);
+  circle(x, y - 134, 32, { fill: '#fff', width: 6 });
+  path(p([[-13, -134], [-5, -132]]), { width: 4 });
+  path(p([[5, -132], [13, -134]]), { width: 4 });
+  path(p([[-7, -119], [7, -119]]), { width: 4 });
+  shape(p([[-26, -100], [26, -100], [54, -66], [104, -18], [70, 2], [-70, 2], [-104, -18], [-54, -66]]), { fill: '#f6cf94', width: 6 });
+  line(p([[22, -98], [0, -66], [-46, -48]]), { width: 5 });
+  poly(p([[-62, -44], [52, -44], [62, -22], [-72, -22]]), { fill: '#fff', width: 5 });
+  path(p([[-46, -33], [28, -33]]), { width: 3 });
+  path(p([[30, -38], [62, -92]]), { width: 6, color: '#9c3a28' });
+};
+
+/** Bell-shaped golden pagoda; also used, smaller, for Thailand. */
+const drawChedi = (x, y, k, fill = GOLD) => {
+  const p = at(x, y, k);
+  poly(p([[-116, 0], [-104, -26], [104, -26], [116, 0]]), { fill });
+  poly(p([[-90, -26], [-80, -50], [80, -50], [90, -26]]), { fill });
+  shape(p([[-68, -50], [-50, -84], [-34, -132], [-14, -156], [14, -156], [34, -132], [50, -84], [68, -50], [0, -46]]), { fill, width: 6 });
+  poly(p([[-14, -156], [0, -272], [14, -156]]), { fill });
+  for (const dy of [-176, -198]) path(p([[-11, dy], [11, dy]]), { width: 4 });
+};
+
+/** Bagan temple: terraces, porch and a tapering tower. */
+const drawBagan = (x, y) => {
+  const p = at(x, y);
+  const brick = '#e8b48e';
+  poly(p([[-150, 0], [-150, -50], [150, -50], [150, 0]]), { fill: brick });
+  poly(p([[-112, -50], [-112, -76], [112, -76], [112, -50]]), { fill: brick });
+  poly(p([[-74, -76], [-74, -98], [74, -98], [74, -76]]), { fill: brick });
+  shape(p([[-40, -98], [-34, -138], [-10, -166], [10, -166], [34, -138], [40, -98]]), { fill: brick, width: 6 });
+  poly(p([[-9, -166], [0, -194], [9, -166]]), { fill: GOLD, width: 5 });
+  draw(`M${x - 22} ${y}V${y - 24}Q${x} ${y - 52} ${x + 22} ${y - 24}V${y}`, { fill: '#7a4a35', width: 5 });
+  for (const dx of [-100, 100]) draw(`M${x + dx - 12} ${y}V${y - 18}Q${x + dx} ${y - 34} ${x + dx + 12} ${y - 18}V${y}`, { fill: '#7a4a35', width: 4 });
+};
+
+/** Angkor Wat silhouette: the lotus-bud towers. */
+const drawAngkor = (x, y) => {
+  const p = at(x, y);
+  const stone = '#d5cfc0';
+  for (const [dx, h, w] of [[-112, 118, 25], [112, 118, 25], [-58, 146, 28], [58, 146, 28], [0, 192, 34]]) {
+    shape(p([[dx - w, -44], [dx - w * 0.95, -h * 0.6], [dx - w * 0.4, -h * 0.9], [dx, -h], [dx + w * 0.4, -h * 0.9], [dx + w * 0.95, -h * 0.6], [dx + w, -44]]), { fill: stone, width: 5 });
+    path(p([[dx - w * 0.85, -h * 0.6], [dx + w * 0.85, -h * 0.6]]), { width: 4 });
+  }
+  poly(p([[-172, 0], [-172, -48], [172, -48], [172, 0]]), { fill: stone });
+  for (let dx = -140; dx <= 140; dx += 40) path(p([[dx, -8], [dx, -36]]), { width: 4 });
+};
+
+/** Pha That Luang: a square base with small spires around a curved central one. */
+const drawThatLuang = (x, y) => {
+  const p = at(x, y);
+  poly(p([[-150, 0], [-140, -38], [140, -38], [150, 0]]), { fill: GOLD });
+  for (const dx of [-116, -78, 78, 116]) poly(p([[dx - 14, -38], [dx, -94], [dx + 14, -38]]), { fill: GOLD, width: 5 });
+  poly(p([[-54, -38], [-48, -62], [48, -62], [54, -38]]), { fill: GOLD });
+  shape(p([[-42, -62], [-44, -92], [-20, -122], [-9, -166], [0, -198], [9, -166], [20, -122], [44, -92], [42, -62]]), { fill: GOLD, width: 6 });
+};
+
+/** Dai stilt house of bamboo. */
+const drawStiltHouse = (x, y) => {
+  const p = at(x, y);
+  for (const dx of [-46, 0, 46]) path(p([[dx, -44], [dx, 0]]), { width: 6 });
+  poly(p([[-58, -44], [-50, -78], [50, -78], [58, -44]]), { fill: '#f0dcae', width: 5 });
+  poly(p([[-78, -74], [-30, -128], [30, -128], [78, -74]]), { fill: '#b9926a', width: 5 });
+  path(p([[-12, -46], [-12, -70], [12, -70], [12, -46]]), { width: 4 });
+};
+
+const drawSmallWheel = (x, y) => {
+  circle(x, y, 56, { color: APART.color, width: 7, fill: '#fff' });
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    path([[x + 13 * Math.cos(a), y + 13 * Math.sin(a)], [x + 52 * Math.cos(a), y + 52 * Math.sin(a)]], { color: APART.color });
+  }
+  circle(x, y, 12, { color: APART.color, width: 5, fill: '#f5e66b' });
+};
+
+/* ---------- Storyboard ---------- */
+const CX = 1700;
+
+const LEFT = 900;
+
+/** Boxed entry; the name shrinks if needed so that it always fits its box. */
+const entry = (group, [name, note], x1, x2, y, icon = 0) => {
+  const bottom = y + (note ? 180 : 110);
+  const cx = (x1 + icon + x2) / 2;
+  const size = Math.min(84, (x2 - x1 - icon - 60) / (name.length * 1.06));
+  if (group === APART) {
+    draw(`M${x1} ${y}H${x2}V${bottom}H${x1}Z`, { color: group.fill, fill: group.fill, width: 2, layer: 'color', speed: 9000 });
+    dashedBox(x1, y, x2, bottom, { color: group.color, width: 7 });
+  } else {
+    box(x1, y, x2, bottom, { color: group.color, fill: group.fill, width: 8 });
+  }
+  writeText(name, cx, y + (note ? 56 : 55) - size / 2, size, { color: group.color });
+  if (note) writeText(note, cx, y + 112, 52, { pace: 1.8 });
+};
+const down = (x, y1, y2) => {
+  draw(`M${x} ${y1}V${y2 - 7}`, LINK);
+  arrowHead(x, y2 - 5, 0, 1);
+};
+
+const buildStory = () => {
+  // Title, the Buddha and the first two councils
+  camera(CX, 385, 1560, 0);
+  wait(0.4);
+  writeText(TITLE, CX, 36, 126);
+  marker(curve([[1030, 186], [1450, 178], [1900, 188], [2370, 178]]), '#f5e66b', 22);
+  wait(0.4);
+  drawBuddha(1120, 330);
+  entry(TRUNK, [TRUNK.steps[0]], 1250, 2150, 235);
+  drawWheel(2270, 320);
+  down(CX, 345, 405);
+  entry(TRUNK, [TRUNK.steps[1]], 1250, 2150, 405);
+  drawCave(1072, 690);
+  down(CX, 515, 575);
+  entry(TRUNK, [TRUNK.steps[2]], 1250, 2150, 575);
+  drawMonk(2222, 690, 0.8, '#c9dccb', true);
+  drawMonk(2316, 690, 0.8, '#f6cf94');
+  drawMonk(2410, 690, 0.8, '#f3d3c4');
+  wait(0.6);
+
+  // The split: the Mahasanghika is only named here, as another system
+  camera(CX, 790, 2700, 1.2);
+  for (const x of [LEFT, 2500]) {
+    const dir = Math.sign(x - CX);
+    draw(`M${CX} 685V709Q${CX} 736 ${CX + dir * 27} 736H${x - dir * 20}Q${x} 736 ${x} 756V788`, LINK);
+    arrowHead(x, 790, 0, 1);
+  }
+  camera(2500, 960, 1500, 1);
+  entry(APART, APART.mahasanghika, 2050, 2950, 795);
+  for (const dx of [-240, -120, 0, 120, 240]) drawMonk(2500 + dx, 1180, 0.75, dx % 240 ? '#f6cf94' : '#f3d3c4');
+  wait(0.5);
+
+  // The Sthavira line
+  camera(860, 1080, 1800, 1.4);
+  entry(STHAVIRA, STHAVIRA.school, 450, 1350, 795);
+  drawMonk(150, 980, 0.95, '#c9dccb', true);
+  drawMonk(300, 980, 0.95, '#f6cf94', true);
+  drawScroll(1500, 885);
+  wait(0.4);
+  down(LEFT, 975, 1035);
+  entry(STHAVIRA, STHAVIRA.council, 450, 1350, 1035);
+  drawPillar(1450, 1300);
+  drawMonk(1580, 1300, 0.95, '#f6cf94', true);
+  wait(0.4);
+  down(LEFT, 1215, 1275);
+  entry(STHAVIRA, [STHAVIRA.vibhajja], 450, 1350, 1275);
+  wait(0.5);
+
+  // Ceylon: Mahinda joins from the side
+  camera(1180, 1430, 2300, 1.3);
+  down(LEFT, 1385, 1445);
+  entry(STHAVIRA, STHAVIRA.mahavihara, 450, 1350, 1445);
+  drawPalmLeaf(225, 1370, 0.9);
+  drawScholar(225, 1622);
+  draw('M1350 1535H1490', LINK);
+  entry(TRUNK, TRUNK.mahinda, 1490, 2290, 1445);
+  drawBoat(1800, 1385);
+  drawDagoba(2150, 1380);
+  drawWaves(1620, 2340, 1415);
+  wait(0.6);
+
+  // The lands of southern Buddhism
+  camera(1250, 1690, 2500, 1.2);
+  down(LEFT, 1625, 1685);
+  entry(APART, APART.regions, 450, 2290, 1685);
+  camera(CX, 1640, 3500, 1);
+  drawBagan(2490, 1865);
+  drawChedi(2735, 1865, 0.7, '#fff');
+  drawAngkor(230, 1865);
+  drawThatLuang(2975, 1865);
+  drawStiltHouse(3215, 1865);
+  wait(0.5);
+
+  // Dharmapala stands alone: the reference chart draws no line to him.
+  camera(2830, 1535, 1400, 1.1);
+  entry(APART, APART.dharmapala, 2430, 3230, 1445, 180);
+  drawSmallWheel(2540, 1535);
+  wait(0.5);
+
+  // Legend
+  camera(520, 400, 1300, 1.5);
+  LEGEND.forEach(([group, label], i) => {
+    const y = 300 + i * 82;
+    box(60, y, 130, y + 52, { color: group.color, fill: group.color, width: 5 });
+    writeText(label, 160, y, 52, { pace: 2.2, align: 'left' });
+  });
+  wait(0.6);
+
+  camera(1690, 955, 3600, 2);
+  wait(2.5);
+};
+
+/* ---------- Rendering ---------- */
+const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const mix = (a, b, t) => a + (b - a) * t;
+const clamp = (t) => Math.min(1, Math.max(0, t));
+
+const viewAt = (time) => {
+  let view = cameras[0];
+  for (const next of cameras.slice(1)) {
+    if (time <= next.start) break;
+    const t = ease(clamp((time - next.start) / (next.end - next.start)));
+    view = { cx: mix(view.cx, next.cx, t), cy: mix(view.cy, next.cy, t), w: view.w * (next.w / view.w) ** t };
+  }
+  return view;
+};
+
+const paintStroke = (stroke, p) => {
+  if (stroke.last === p) return;
+  stroke.last = p;
+  const { el, fillEl, finalEl, length } = stroke;
+  const done = p === 1;
+  el.setAttribute('visibility', p === 0 || (done && finalEl) ? 'hidden' : 'visible');
+  if (stroke.isText) {
+    el.setAttribute('opacity', p);
+    return;
+  }
+  el.setAttribute('stroke-dasharray', done ? 'none' : `${length * p} ${length * 2}`);
+  if (finalEl) finalEl.setAttribute('visibility', done ? 'visible' : 'hidden');
+  if (fillEl) fillEl.setAttribute('opacity', clamp((p - 0.6) / 0.4));
+};
+
+const REST = 0.3;
+const handAt = (time, view) => {
+  const next = strokes.findIndex((s) => s.end > time);
+  const prev = strokes[next === -1 ? strokes.length - 1 : next - 1];
+  const current = next === -1 ? null : strokes[next];
+  if (current && time >= current.start) {
+    return current.at(current.length * (time - current.start) / (current.end - current.start));
+  }
+  const off = { x: view.cx + view.w * 0.55, y: view.cy + view.w * 0.42 };
+  const from = prev ? prev.at(prev.length) : off;
+  const to = current ? current.at(0) : off;
+  const gapStart = prev ? prev.end : 0;
+  const gapEnd = current ? current.start : Infinity;
+  const between = (p, q, t) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t) });
+  if (gapEnd - gapStart < REST * 2) return between(from, to, clamp((time - gapStart) / (gapEnd - gapStart)));
+  // Long pause or camera move: take the hand off the board, then bring it back.
+  if (time > gapEnd - REST) return between(off, to, ease(1 - (gapEnd - time) / REST));
+  return between(from, off, ease(clamp((time - gapStart) / REST)));
+};
+
+let now = 0;
+let playing = false;
+let lastFrame = 0;
+const format = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+const render = () => {
+  const view = viewAt(now);
+  const h = view.w * 9 / 16;
+  stage.setAttribute('viewBox', `${view.cx - view.w / 2} ${view.cy - h / 2} ${view.w} ${h}`);
+  for (const s of strokes) paintStroke(s, clamp((now - s.start) / (s.end - s.start)));
+  const p = handAt(now, view);
+  hand.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${view.w / 1500})`);
+  hand.setAttribute('visibility', $('showHand').checked && now > 0 && now < clock ? 'visible' : 'hidden');
+  $('seek').value = now / clock * 1000;
+  $('seek').setAttribute('aria-valuetext', `${format(now)}，共 ${format(clock)}`);
+  $('time').textContent = `${format(now)} / ${format(clock)}`;
+};
+
+const setPlaying = (value) => {
+  playing = value;
+  $('play').textContent = playing ? '暫停' : '播放';
+  if (playing) {
+    lastFrame = performance.now();
+    requestAnimationFrame(tick);
+  }
+};
+
+const tick = (frameTime) => {
+  if (!playing) return;
+  now = Math.min(clock, now + Math.max(0, frameTime - lastFrame) / 1000 * Number($('speed').value));
+  lastFrame = frameTime;
+  render();
+  if (now >= clock) setPlaying(false);
+  else requestAnimationFrame(tick);
+};
+
+const toggle = () => {
+  if (!playing && now >= clock) now = 0;
+  setPlaying(!playing);
+};
+
+const init = async () => {
+  buildChart();
+  for (const control of $('controls').querySelectorAll('button, input, select')) control.disabled = true;
+  const missing = await loadGlyphs();
+  $('note').textContent = missing.length ? `有 ${missing.length} 個字無法載入筆順，改用系統字型顯示。` : '';
+  buildStory();
+  for (const control of $('controls').querySelectorAll('button, input, select')) control.disabled = false;
+
+  $('play').addEventListener('click', toggle);
+  $('replay').addEventListener('click', () => { now = 0; if (playing) render(); else setPlaying(true); });
+  $('seek').addEventListener('input', (event) => {
+    const target = event.target.value / 1000 * clock;
+    setPlaying(false);
+    now = target;
+    render();
+  });
+  $('showHand').addEventListener('change', render);
+  // Some phones (iPhone) cannot show an element full screen.
+  $('fullscreen').hidden = !document.fullscreenEnabled;
+  $('fullscreen').addEventListener('click', async () => {
+    $('fullscreen').blur(); // so that Space plays or pauses instead of pressing this button again
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await $('player').requestFullscreen();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    $('fullscreen').textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕';
+  });
+  document.addEventListener('keydown', (event) => {
+    // While reading the chart below, Space should scroll the page as usual.
+    if (stage.getBoundingClientRect().bottom < 100) return;
+    if (event.code !== 'Space' || event.target.closest('button, input, select')) return;
+    event.preventDefault();
+    toggle();
+  });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    now = clock;
+    render();
+  } else {
+    render();
+    setPlaying(true);
+  }
+};
+
+init();
+</script>
+</body>
+</html>
