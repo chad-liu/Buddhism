@@ -21,7 +21,9 @@ try {
 const label = (name) => name.replace(/^(?:[\d-]+|[A-Za-z])[-.]\s*/, '');
 // 「EP01.」這類集數編號照數字排序，排在沒有編號的檔案之前（和「01.」一樣）
 const sortKey = (name) => name.replace(/^EP(?=\d)/, '');
-const byNumber = (a, b) => sortKey(a).localeCompare(sortKey(b), 'zh-Hant', { numeric: true });
+// 檔名帶「（影片）」的排在同一個資料夾的最前面
+const isVideo = (name) => name.includes('（影片）');
+const byNumber = (a, b) => isVideo(b) - isVideo(a) || sortKey(a).localeCompare(sortKey(b), 'zh-Hant', { numeric: true });
 
 function subDirs(dir) {
   return fs.readdirSync(dir, { withFileTypes: true })

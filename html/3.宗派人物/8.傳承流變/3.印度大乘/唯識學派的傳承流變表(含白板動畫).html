@@ -14,12 +14,12 @@
     font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
   }
   #stage {
-    display: block; width: min(100%, calc((100vh - 190px) * 16 / 9)); aspect-ratio: 16 / 9;
+    display: block; width: min(100% - 16px, 952px); aspect-ratio: 16 / 9;
     background: var(--paper); border-radius: 6px; box-shadow: 0 2px 14px rgb(47 52 55 / .16);
   }
   #controls {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
-    width: min(100%, calc((100vh - 190px) * 16 / 9));
+    width: min(100% - 16px, 952px);
   }
   button, select {
     min-height: 40px; padding: 0 14px; font: inherit; color: inherit;
@@ -40,6 +40,7 @@
   }
   #note { margin: 0; font-size: 14px; }
   #note:empty { display: none; }
+  @media (max-width: 600px) { #stage, #controls { width: 100%; } }
 
   /* Readable chart */
   #chart {
