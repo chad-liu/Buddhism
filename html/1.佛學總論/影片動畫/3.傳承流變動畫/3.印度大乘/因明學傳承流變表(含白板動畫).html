@@ -46,6 +46,7 @@
     background: var(--accent); border-color: #fff; color: #fff; box-shadow: 0 4px 18px rgb(47 52 55 / .35);
   }
   #start[hidden] { display: none; }
+  #stage { cursor: pointer; user-select: none; -webkit-user-select: none; }
   #player:fullscreen #screen { flex: 1; min-height: 0; }
   #note { margin: 0; font-size: 14px; }
   #note:empty { display: none; }
@@ -1131,6 +1132,7 @@ const init = async () => {
 
   $('play').addEventListener('click', toggle);
   $('start').addEventListener('click', toggle);
+  $('stage').addEventListener('click', toggle);
   $('replay').addEventListener('click', () => { now = 0; if (playing) voice.currentTime = 0; else setPlaying(true); });
   $('speed').addEventListener('change', () => { voice.playbackRate = Number($('speed').value); });
   $('sound').addEventListener('click', () => {
