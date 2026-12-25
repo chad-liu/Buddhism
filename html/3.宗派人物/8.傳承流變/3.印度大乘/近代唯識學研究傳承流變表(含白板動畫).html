@@ -90,7 +90,7 @@
   #chart .branch .node { max-width: none; }
   #chart .mobile-only { display: none; }
   #chart .dashed { border-style: dashed; }
-  /* Liang Qichao stands beside Yang Renshan, off the main line. */
+  /* Liang Qichao stands beside Ouyang Jingwu, off the main line. */
   #chart .beside { display: grid; grid-template-columns: 1fr minmax(0, 440px) 1fr; align-items: end; }
   #chart .beside .node { width: 100%; }
   #chart .beside > :first-child { grid-column: 2; }
@@ -111,7 +111,7 @@
     #chart .branch { padding-top: 0; }
     #chart .branch + .branch { padding-top: 28px; }
     #chart .branch::before { display: none; }
-    #chart .beside { grid-template-columns: 1fr 1fr; }
+    #chart .beside { grid-template-columns: 1fr 1fr; align-items: stretch; }
     #chart .beside > :first-child { grid-column: 1; }
     #chart .beside .node { padding-inline: 8px; }
     #chart .stem.yang { margin-left: 25%; }
@@ -133,7 +133,7 @@
 <body>
 <div id="player">
 <div id="screen">
-<svg id="stage" role="img" aria-label="白板動畫：楊仁山之後為歐陽竟無的支那內學院，再分為呂澂與熊十力兩系，熊十力之後有牟宗三、唐君毅、徐復觀。梁啟超曾向楊仁山學唯識。太虛、印順、韓清淨與日本的宇井伯壽獨立列出。">
+<svg id="stage" role="img" aria-label="白板動畫：楊仁山之後為歐陽竟無的支那內學院，再分為呂澂與熊十力兩系，熊十力之後有牟宗三、唐君毅、徐復觀。梁啟超曾聽歐陽竟無講唯識。太虛、印順、韓清淨與日本的宇井伯壽獨立列出。">
   <defs>
     <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M50 0H0V50" fill="none" stroke="#e3eef0" stroke-width="2"/>
@@ -339,7 +339,7 @@ const TITLE = '近代唯識學研究傳承流變表';
 const SUBTITLE = '金陵刻經處 → 支那內學院 → 內學院與新唯識論 → 太虛、印順與三時學會 → 日本研究';
 const TRUNK = {
   color: '#70581b', fill: '#f8f1e2',
-  yang: ['楊仁山（楊文會）'], liang: ['梁啟超', '向楊仁山學唯識'], ouyang: ['歐陽竟無', '支那內學院'],
+  yang: ['楊仁山（楊文會）'], liang: ['梁啟超', '聽歐陽竟無講唯識'], ouyang: ['歐陽竟無', '支那內學院'],
 };
 const LU = { color: '#3e5c4e', fill: '#eaf0e8', head: ['呂澂', '內學院傳承'] };
 const XIONG = {
@@ -368,8 +368,8 @@ const buildChart = () => {
   $('chart').innerHTML = `
     <h1>${TITLE}</h1>
     <p class="sub">${SUBTITLE}</p>
-    <div class="beside">${node(TRUNK, TRUNK.yang)}<div>${node(TRUNK, TRUNK.liang)}</div></div>
-    <div class="stem yang"></div>${node(TRUNK, TRUNK.ouyang)}${stem}
+    ${node(TRUNK, TRUNK.yang)}<div class="stem yang"></div>
+    <div class="beside">${node(TRUNK, TRUNK.ouyang)}<div>${node(TRUNK, TRUNK.liang)}</div></div><div class="stem yang"></div>
     <div class="branches">
       <section class="branch">${node(LU, LU.head)}</section>
       <section class="branch" ${colors(XIONG)}>
@@ -624,11 +624,11 @@ const buildStory = () => {
   cue('oum');
   drawGentleman(1100, 640, 0.95, '#a9bcc4');
   cue('liang');
-  camera(2640, 420, 1700, 1.1);
-  across(2150, 2330, 290);
-  entry(TRUNK, TRUNK.liang, 2700, 740, 199);
+  camera(2640, 500, 1700, 1.1);
+  across(2150, 2330, 531);
+  entry(TRUNK, TRUNK.liang, 2700, 740, 440);
   cue('liangm');
-  drawGentleman(3190, 390, 0.85, '#d9cdb8');
+  drawGentleman(3190, 631, 0.85, '#d9cdb8');
 
   // Two lines after Ouyang Jingwu
   cue('fk');
