@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>上座部佛教傳承流變表｜白板動畫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root { --ink: #2f3437; --paper: #ffffff; --desk: #e4e9ea; --accent: #2d7280; }
   * { box-sizing: border-box; }
@@ -102,12 +103,60 @@
     content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 7px;
     vertical-align: -2px; background: var(--line); border-radius: 3px;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 700px) {
     #chart .branches { grid-template-columns: 1fr; }
     #chart .branch { padding-top: 0; }
     #chart .branch + .branch { padding-top: 28px; }
     #chart .branch::before { display: none; }
     #chart .mobile-only { display: block; margin-bottom: 8px; text-align: center; }
+  }
+
+  /* 流程圖：比照同名的傳承流變表 */
+  #chart { width: min(100%, 1040px); padding: 0; background: none; color: #1c1c18; }
+  #chart h1 { margin-bottom: 8px; font-size: clamp(24px, 4vw, 28px); letter-spacing: .12em; }
+  #chart .sub { margin: 0 0 22px; text-align: center; color: #5a5748; font-size: 15px; }
+  #chart .card { padding: 18px; background: #f4f0e4; border: 1px solid #beb594; border-radius: 10px; }
+  #chart .card > svg { display: block; width: 100%; height: auto; }
+  #chart .stacked { display: none; }
+  #chart .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #d3cbb0; font-size: 14px; color: #4a4636; }
+  #chart .legend span::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 7px; vertical-align: -2px; border-radius: 3px; }
+  #chart .legend .lg-main::before { background: #70581b; }
+  #chart .legend .lg-left::before { background: #3e5c4e; }
+  #chart .legend .lg-right::before { background: #9c3a28; }
+  #chart .legend .lg-foot::before { background: #efe8da; border: 1.5px dashed #5a4f3a; }
+  #chart .note { margin: 14px 0 0; font-size: 14px; line-height: 1.8; color: #5a5748; }
+  @media (max-width: 700px) {
+    #chart .card > svg { display: none; }
+    #chart .stacked { display: block; }
+    #chart .node { background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); }
+    #chart .node strong { font-size: 18px; }
+    #chart .school { background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); }
+    #chart h2 { font-size: 20px; }
+    #chart h3 { font-size: 18px; }
+    /* 主幹：整塊深色；有說明的分支開頭：深色標題加淺色說明 */
+    #chart .stacked > .node { background: var(--line); border: 0; border-radius: 8px; }
+    #chart .stacked > .node :is(strong, p) { color: #fbf6ea; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type { padding: 0; overflow: hidden; background: var(--fill); border-left-width: 1px; border-radius: 8px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type strong { padding: 8px; background: var(--line); color: #fbf6ea; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type p { padding: 0 10px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type strong + p { padding-top: 8px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type p:last-child { padding-bottom: 10px; }
+    /* 如來藏：一長串主幹只有頭尾是深色，分支開頭是淺色 */
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)), #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type { padding: 12px 10px; background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); border-radius: 6px; }
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)) strong, #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type strong { padding: 0; background: none; color: var(--line); }
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)) p { color: inherit; }
+    #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type p { padding: 0; }
+    /* 因明學：三欄改成直排，每個時期一組 */
+    #chart .periods .side .node { border-left-width: 6px; }
+    #chart .periods h2 + .cell.theory { padding-top: 0; }
+    /* 獨立的一格：虛線框 */
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) { padding: 12px 10px; background: var(--fill); border: 1.5px dashed var(--line); border-radius: 8px; }
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) strong { padding: 0; background: none; color: var(--line); }
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) p { padding: 0; color: inherit; }
+    #chart .stem { position: relative; height: 28px; }
+    #chart .stem::after { content: ''; position: absolute; bottom: 0; left: -4px; border: 5px solid transparent; border-top: 9px solid #8a7a58; border-bottom: 0; }
+    #chart .dashed-stem::after { left: -6px; }
   }
 /* 旁白全文 */
 #text{width:100%;max-width:1000px;margin:8px 0 0;padding:0 12px;color:#1c1c18;line-height:1.8}
@@ -363,7 +412,54 @@ const buildChart = () => {
   const leftStem = '<div class="stem left"></div>';
   $('chart').innerHTML = `
     <h1>${TITLE}</h1>
-    <p class="sub">${SUBTITLE}</p>
+    <p class="sub">佛陀 → 第二次結集分裂 → 第三次結集 → 分別說部 → 錫蘭大寺派 → 南傳各地</p>
+    <div class="card">
+<svg viewBox="0 0 1000 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="上座部佛教傳承流變表">
+<path d="M500,66 L500,93" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,100 L505,91 L495,91 Z" fill="#8A7A58"/>
+<path d="M500,146 L500,173" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,180 L505,171 L495,171 Z" fill="#8A7A58"/>
+<path d="M500,226 L500,244 Q500,256 488,256 L242,256 Q230,256 230,268 L230,283" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M230,290 L235,281 L225,281 Z" fill="#8A7A58"/>
+<path d="M500,226 L500,244 Q500,256 512,256 L758,256 Q770,256 770,268 L770,283" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M770,290 L775,281 L765,281 Z" fill="#8A7A58"/>
+<path d="M230,368 L230,395" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M230,402 L235,393 L225,393 Z" fill="#8A7A58"/>
+<path d="M230,468 L230,495" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M230,502 L235,493 L225,493 Z" fill="#8A7A58"/>
+<path d="M230,548 L230,575" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M230,582 L235,573 L225,573 Z" fill="#8A7A58"/>
+<path d="M370,615 L410,615" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M230,648 L230,675" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M230,682 L235,673 L225,673 Z" fill="#8A7A58"/>
+<rect x="340" y="20" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="49.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">佛陀（釋迦牟尼）</text>
+<rect x="340" y="100" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="129.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第一次結集（王舍城）</text>
+<rect x="340" y="180" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="209.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第二次結集（毘舍離）</text>
+<rect x="90" y="290" width="280" height="78" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M90,328 V297 a7,7 0 0 1 7,-7 H363 a7,7 0 0 1 7,7 V328 Z" fill="#3E5C4E"/>
+<text x="230" y="315" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">上座部</text>
+<text x="230" y="353" font-size="14.5" fill="#3A3020" text-anchor="middle">長老派・重視戒律</text>
+<rect x="630" y="290" width="280" height="78" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="770" y="324.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大眾部</text>
+<text x="770" y="345.9" font-size="14.5" fill="#3A3020" text-anchor="middle">另一系統（見佛陀與弟子表）</text>
+<rect x="90" y="402" width="280" height="66" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M96,402 V468 H95 a5,5 0 0 1 -5,-5 V407 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="233" y="430.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">第三次結集（阿育王時期）</text>
+<text x="233" y="451.9" font-size="14.5" fill="#3A3020" text-anchor="middle">目犍連子帝須主持</text>
+<rect x="90" y="502" width="280" height="46" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M96,502 V548 H95 a5,5 0 0 1 -5,-5 V507 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="233" y="531.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">分別說部</text>
+<rect x="90" y="582" width="280" height="66" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M96,582 V648 H95 a5,5 0 0 1 -5,-5 V587 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="233" y="610.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">錫蘭大寺派</text>
+<text x="233" y="631.9" font-size="14.5" fill="#3A3020" text-anchor="middle">覺音注疏傳統</text>
+<rect x="410" y="582" width="210" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M416,582 V648 H415 a5,5 0 0 1 -5,-5 V587 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="518" y="610.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">摩哂陀</text>
+<text x="518" y="631.9" font-size="14.5" fill="#3A3020" text-anchor="middle">阿育王之子，傳入錫蘭</text>
+<rect x="660" y="582" width="250" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="785" y="610.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">達摩波羅</text>
+<text x="785" y="631.9" font-size="14.5" fill="#3A3020" text-anchor="middle">近代錫蘭佛教復興</text>
+<rect x="90" y="682" width="530" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="355" y="710.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">南傳上座部地區</text>
+<text x="355" y="731.9" font-size="14.5" fill="#3A3020" text-anchor="middle">緬甸、泰國、柬埔寨、寮國、雲南傣族</text>
+</svg>
+    <div class="stacked">
     ${TRUNK.steps.map((step) => node(TRUNK, [step])).join(stem)}${stem}
     <div class="branches">
       <section class="branch">
@@ -377,7 +473,13 @@ const buildChart = () => {
       </section>
     </div>
     <div class="apart">${node(APART, APART.dharmapala)}</div>
-    <div class="legend">${LEGEND.map(([group, label]) => `<span ${colors(group)}>${label}</span>`).join('')}</div>`;
+    </div>
+    <div class="legend">
+  <span class="lg-main">佛陀與結集（主幹）</span>
+  <span class="lg-left">上座部南傳主線</span>
+  <span class="lg-foot">大眾部、近代與南傳地區（獨立）</span>
+</div>
+    </div>`;
 };
 
 const glyphs = new Map();

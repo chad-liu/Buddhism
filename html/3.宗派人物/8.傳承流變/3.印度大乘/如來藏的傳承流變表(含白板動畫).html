@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>如來藏的傳承流變表｜白板動畫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root { --ink: #2f3437; --paper: #ffffff; --desk: #e4e9ea; --accent: #2d7280; }
   * { box-sizing: border-box; }
@@ -104,13 +105,61 @@
     content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 7px;
     vertical-align: -2px; background: var(--line); border-radius: 3px;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 700px) {
     #chart .branches { grid-template-columns: 1fr; }
     #chart .branch { padding-top: 0; }
     #chart .branch + .branch { padding-top: 28px; }
     #chart .branch::before { display: none; }
     #chart .three .branch::after { display: none; }
     #chart .mobile-only { display: block; margin-bottom: 8px; text-align: center; }
+  }
+
+  /* 流程圖：比照同名的傳承流變表 */
+  #chart { width: min(100%, 1040px); padding: 0; background: none; color: #1c1c18; }
+  #chart h1 { margin-bottom: 8px; font-size: clamp(24px, 4vw, 28px); letter-spacing: .12em; }
+  #chart .sub { margin: 0 0 22px; text-align: center; color: #5a5748; font-size: 15px; }
+  #chart .card { padding: 18px; background: #f4f0e4; border: 1px solid #beb594; border-radius: 10px; }
+  #chart .card > svg { display: block; width: 100%; height: auto; }
+  #chart .stacked { display: none; }
+  #chart .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #d3cbb0; font-size: 14px; color: #4a4636; }
+  #chart .legend span::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 7px; vertical-align: -2px; border-radius: 3px; }
+  #chart .legend .lg-main::before { background: #70581b; }
+  #chart .legend .lg-left::before { background: #3e5c4e; }
+  #chart .legend .lg-right::before { background: #9c3a28; }
+  #chart .legend .lg-foot::before { background: #efe8da; border: 1.5px dashed #5a4f3a; }
+  #chart .note { margin: 14px 0 0; font-size: 14px; line-height: 1.8; color: #5a5748; }
+  @media (max-width: 700px) {
+    #chart .card > svg { display: none; }
+    #chart .stacked { display: block; }
+    #chart .node { background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); }
+    #chart .node strong { font-size: 18px; }
+    #chart .school { background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); }
+    #chart h2 { font-size: 20px; }
+    #chart h3 { font-size: 18px; }
+    /* 主幹：整塊深色；有說明的分支開頭：深色標題加淺色說明 */
+    #chart .stacked > .node { background: var(--line); border: 0; border-radius: 8px; }
+    #chart .stacked > .node :is(strong, p) { color: #fbf6ea; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type { padding: 0; overflow: hidden; background: var(--fill); border-left-width: 1px; border-radius: 8px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type strong { padding: 8px; background: var(--line); color: #fbf6ea; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type p { padding: 0 10px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type strong + p { padding-top: 8px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type p:last-child { padding-bottom: 10px; }
+    /* 如來藏：一長串主幹只有頭尾是深色，分支開頭是淺色 */
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)), #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type { padding: 12px 10px; background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); border-radius: 6px; }
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)) strong, #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type strong { padding: 0; background: none; color: var(--line); }
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)) p { color: inherit; }
+    #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type p { padding: 0; }
+    /* 因明學：三欄改成直排，每個時期一組 */
+    #chart .periods .side .node { border-left-width: 6px; }
+    #chart .periods h2 + .cell.theory { padding-top: 0; }
+    /* 獨立的一格：虛線框 */
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) { padding: 12px 10px; background: var(--fill); border: 1.5px dashed var(--line); border-radius: 8px; }
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) strong { padding: 0; background: none; color: var(--line); }
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) p { padding: 0; color: inherit; }
+    #chart .stem { position: relative; height: 28px; }
+    #chart .stem::after { content: ''; position: absolute; bottom: 0; left: -4px; border: 5px solid transparent; border-top: 9px solid #8a7a58; border-bottom: 0; }
+    #chart .dashed-stem::after { left: -6px; }
   }
 /* 旁白全文 */
 #text{width:100%;max-width:1000px;margin:8px 0 0;padding:0 12px;color:#1c1c18;line-height:1.8}
@@ -385,13 +434,101 @@ const buildChart = () => {
   const heads = [[TIANTAI, TIANTAI.head], [TRUNK, TRUNK.yogacara], [CHAN, CHAN.head]];
   $('chart').innerHTML = `
     <h1>${TITLE}</h1>
-    <p class="sub">${SUBTITLE}</p>
+    <p class="sub">印度大乘經典的思想萌芽 → 如來藏經典群與論書 → 漢譯與中國佛教詮釋 → 東亞諸宗的融攝</p>
+    <div class="card">
+<svg viewBox="0 0 1000 1258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="如來藏思想的歷史發展與東亞詮釋流變表">
+<path d="M500,66 L500,91" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,98 L505,89 L495,89 Z" fill="#8A7A58"/>
+<path d="M500,164 L500,189" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,196 L505,187 L495,187 Z" fill="#8A7A58"/>
+<path d="M500,262 L500,287" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,294 L505,285 L495,285 Z" fill="#8A7A58"/>
+<path d="M500,360 L500,385" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,392 L505,383 L495,383 Z" fill="#8A7A58"/>
+<path d="M500,458 L500,483" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,490 L505,481 L495,481 Z" fill="#8A7A58"/>
+<path d="M500,556 L500,581" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,588 L505,579 L495,579 Z" fill="#8A7A58"/>
+<path d="M500,654 L500,679" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,686 L505,677 L495,677 Z" fill="#8A7A58"/>
+<path d="M500,752 L500,777" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,784 L505,775 L495,775 Z" fill="#8A7A58"/>
+<path d="M500,850 L500,875" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,882 L505,873 L495,873 Z" fill="#8A7A58"/>
+<path d="M500,960 L500,978 Q500,990 488,990 L181.5,990 Q170,990 170,1001.5 L170,1013" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M170,1020 L175,1011 L165,1011 Z" fill="#8A7A58"/>
+<path d="M500,960 L500,1013" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,1020 L505,1011 L495,1011 Z" fill="#8A7A58"/>
+<path d="M500,960 L500,978 Q500,990 512,990 L818.5,990 Q830,990 830,1001.5 L830,1013" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M830,1020 L835,1011 L825,1011 Z" fill="#8A7A58"/>
+<path d="M170,1086 L170,1118" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M500,1086 L500,1118" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<path d="M830,1086 L830,1118" fill="none" stroke="#8A7A58" stroke-width="1.8"/>
+<rect x="290" y="20" width="420" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="49.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">早期大乘佛教：佛性／成佛可能性的思想背景</text>
+<rect x="290" y="98" width="420" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M296,98 V164 H295 a5,5 0 0 1 -5,-5 V103 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="126.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《如來藏經》</text>
+<text x="503" y="147.9" font-size="14.5" fill="#3A3020" text-anchor="middle">以眾生身中含藏如來為核心譬喻</text>
+<rect x="290" y="196" width="420" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M296,196 V262 H295 a5,5 0 0 1 -5,-5 V201 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="224.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">如來藏經典群發展</text>
+<text x="503" y="245.9" font-size="14.5" fill="#3A3020" text-anchor="middle">《勝鬘經》《不增不減經》等</text>
+<rect x="290" y="294" width="420" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M296,294 V360 H295 a5,5 0 0 1 -5,-5 V299 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="322.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《大般涅槃經》佛性思想</text>
+<text x="503" y="343.9" font-size="14.5" fill="#3A3020" text-anchor="middle">一切眾生悉有佛性；常樂我淨等論述</text>
+<rect x="290" y="392" width="420" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M296,392 V458 H295 a5,5 0 0 1 -5,-5 V397 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="420.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《楞伽經》</text>
+<text x="503" y="441.9" font-size="14.5" fill="#3A3020" text-anchor="middle">如來藏與阿賴耶識、空性等議題交涉</text>
+<rect x="290" y="490" width="420" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M296,490 V556 H295 a5,5 0 0 1 -5,-5 V495 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="518.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">《究竟一乘寶性論》（《寶性論》）</text>
+<text x="503" y="539.9" font-size="14.5" fill="#3A3020" text-anchor="middle">系統整理如來藏、佛性與三寶因果</text>
+<rect x="290" y="588" width="420" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M296,588 V654 H295 a5,5 0 0 1 -5,-5 V593 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="616.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">印度如來藏思想的多種詮釋</text>
+<text x="503" y="637.9" font-size="14.5" fill="#3A3020" text-anchor="middle">與中觀、瑜伽行派思想形成複雜對話</text>
+<rect x="290" y="686" width="420" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M296,686 V752 H295 a5,5 0 0 1 -5,-5 V691 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="714.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">漢譯佛典傳入中國</text>
+<text x="503" y="735.9" font-size="14.5" fill="#3A3020" text-anchor="middle">佛性、如來藏、眾生悉有佛性等譯語流通</text>
+<rect x="290" y="784" width="420" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M296,784 V850 H295 a5,5 0 0 1 -5,-5 V789 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="812.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">中國佛教的佛性論辯與會通</text>
+<text x="503" y="833.9" font-size="14.5" fill="#3A3020" text-anchor="middle">道生、涅槃學派及後續諸家詮釋</text>
+<rect x="290" y="882" width="420" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M290,920 V889 a7,7 0 0 1 7,-7 H703 a7,7 0 0 1 7,7 V920 Z" fill="#70581B"/>
+<text x="500" y="907" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">東亞佛教諸宗融攝如來藏思想</text>
+<text x="500" y="945" font-size="14.5" fill="#3A3020" text-anchor="middle">並非單一宗派、也不是一條師徒法脈</text>
+<rect x="20" y="1020" width="300" height="66" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M26,1020 V1086 H25 a5,5 0 0 1 -5,-5 V1025 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="173" y="1048.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">天台、華嚴等教判與佛性論</text>
+<text x="173" y="1069.9" font-size="14.5" fill="#3A3020" text-anchor="middle">一心、法界、性具／性起等脈絡</text>
+<rect x="350" y="1020" width="300" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M356,1020 V1086 H355 a5,5 0 0 1 -5,-5 V1025 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="503" y="1048.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">唯識／瑜伽行派的相關論述</text>
+<text x="503" y="1069.9" font-size="14.5" fill="#3A3020" text-anchor="middle">如來藏與阿賴耶識、種姓等議題</text>
+<rect x="680" y="1020" width="300" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M686,1020 V1086 H685 a5,5 0 0 1 -5,-5 V1025 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="833" y="1048.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">禪宗與東亞佛性思想</text>
+<text x="833" y="1069.9" font-size="14.5" fill="#3A3020" text-anchor="middle">見性、心性、本覺等語彙的運用</text>
+<rect x="20" y="1118" width="300" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="170" y="1146.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">日本佛教的承接與再詮釋</text>
+<text x="170" y="1167.9" font-size="14.5" fill="#3A3020" text-anchor="middle">天台、華嚴、禪等思想傳統</text>
+<rect x="350" y="1118" width="300" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="500" y="1146.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">近現代佛教研究</text>
+<text x="500" y="1167.9" font-size="14.5" fill="#3A3020" text-anchor="middle">文獻學、思想史與跨宗派比較</text>
+<rect x="680" y="1118" width="300" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="830" y="1146.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">藏傳佛教的如來藏論述</text>
+<text x="830" y="1167.9" font-size="14.5" fill="#3A3020" text-anchor="middle">與中觀、他空等詮釋傳統交涉</text>
+<rect x="190" y="1200" width="620" height="42" rx="21" fill="#E9E1CB"/>
+<text x="500" y="1226.5" font-size="15" fill="#3A3020" text-anchor="middle">思想流變示意：經典、論書與宗派詮釋彼此交織，非單線傳承</text>
+</svg>
+    <div class="stacked">
     ${TRUNK.steps.map((step) => node(TRUNK, step).replace('class="node', 'class="node long')).join(stem)}${stem}
     <div class="branches three">${heads.map(([group, head], i) => `
       <section class="branch">${node(group, head)}${stem}${node(APART, APART.items[i])}</section>`).join('')}
     </div>
     <p class="caption">${CAPTION.text}</p>
-    <div class="legend">${LEGEND.map(([group, label]) => `<span ${colors(group)}>${label}</span>`).join('')}</div>`;
+    </div>
+    <div class="legend">
+  <span class="lg-main">經典與思想主幹</span>
+  <span class="lg-left">天台、華嚴等詮釋</span>
+  <span class="lg-right">禪宗與心性論</span>
+  <span class="lg-foot">後續地域發展／研究</span>
+</div>
+    </div>
+    <p class="note"><strong>閱讀提醒：</strong>「如來藏」是跨經典、論書與宗派的思想脈絡，不像天台宗那樣具有相對明確的宗派祖統。因此本表呈現的是思想形成、經典傳譯及不同傳統的詮釋流變；各節點之間不宜一概理解為直接師徒傳承。印度論書《寶性論》的作者與傳承歸屬，學界亦有不同看法。</p>`;
 };
 
 const glyphs = new Map();

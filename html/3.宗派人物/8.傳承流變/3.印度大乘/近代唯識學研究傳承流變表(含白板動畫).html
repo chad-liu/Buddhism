@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>近代唯識學研究傳承流變表｜白板動畫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root { --ink: #2f3437; --paper: #ffffff; --desk: #e4e9ea; --accent: #2d7280; }
   * { box-sizing: border-box; }
@@ -106,7 +107,7 @@
     content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 7px;
     vertical-align: -2px; background: var(--line); border-radius: 3px;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 700px) {
     #chart .branches { grid-template-columns: 1fr; }
     #chart .branch { padding-top: 0; }
     #chart .branch + .branch { padding-top: 28px; }
@@ -116,6 +117,54 @@
     #chart .beside .node { padding-inline: 8px; }
     #chart .stem.yang { margin-left: 25%; }
     #chart .mobile-only { display: block; margin-bottom: 8px; text-align: center; }
+  }
+
+  /* 流程圖：比照同名的傳承流變表 */
+  #chart { width: min(100%, 1040px); padding: 0; background: none; color: #1c1c18; }
+  #chart h1 { margin-bottom: 8px; font-size: clamp(24px, 4vw, 28px); letter-spacing: .12em; }
+  #chart .sub { margin: 0 0 22px; text-align: center; color: #5a5748; font-size: 15px; }
+  #chart .card { padding: 18px; background: #f4f0e4; border: 1px solid #beb594; border-radius: 10px; }
+  #chart .card > svg { display: block; width: 100%; height: auto; }
+  #chart .stacked { display: none; }
+  #chart .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #d3cbb0; font-size: 14px; color: #4a4636; }
+  #chart .legend span::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 7px; vertical-align: -2px; border-radius: 3px; }
+  #chart .legend .lg-main::before { background: #70581b; }
+  #chart .legend .lg-left::before { background: #3e5c4e; }
+  #chart .legend .lg-right::before { background: #9c3a28; }
+  #chart .legend .lg-foot::before { background: #efe8da; border: 1.5px dashed #5a4f3a; }
+  #chart .note { margin: 14px 0 0; font-size: 14px; line-height: 1.8; color: #5a5748; }
+  @media (max-width: 700px) {
+    #chart .card > svg { display: none; }
+    #chart .stacked { display: block; }
+    #chart .node { background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); }
+    #chart .node strong { font-size: 18px; }
+    #chart .school { background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); }
+    #chart h2 { font-size: 20px; }
+    #chart h3 { font-size: 18px; }
+    /* 主幹：整塊深色；有說明的分支開頭：深色標題加淺色說明 */
+    #chart .stacked > .node { background: var(--line); border: 0; border-radius: 8px; }
+    #chart .stacked > .node :is(strong, p) { color: #fbf6ea; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type { padding: 0; overflow: hidden; background: var(--fill); border-left-width: 1px; border-radius: 8px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type strong { padding: 8px; background: var(--line); color: #fbf6ea; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type p { padding: 0 10px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type strong + p { padding-top: 8px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type p:last-child { padding-bottom: 10px; }
+    /* 如來藏：一長串主幹只有頭尾是深色，分支開頭是淺色 */
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)), #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type { padding: 12px 10px; background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); border-radius: 6px; }
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)) strong, #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type strong { padding: 0; background: none; color: var(--line); }
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)) p { color: inherit; }
+    #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type p { padding: 0; }
+    /* 因明學：三欄改成直排，每個時期一組 */
+    #chart .periods .side .node { border-left-width: 6px; }
+    #chart .periods h2 + .cell.theory { padding-top: 0; }
+    /* 獨立的一格：虛線框 */
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) { padding: 12px 10px; background: var(--fill); border: 1.5px dashed var(--line); border-radius: 8px; }
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) strong { padding: 0; background: none; color: var(--line); }
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) p { padding: 0; color: inherit; }
+    #chart .stem { position: relative; height: 28px; }
+    #chart .stem::after { content: ''; position: absolute; bottom: 0; left: -4px; border: 5px solid transparent; border-top: 9px solid #8a7a58; border-bottom: 0; }
+    #chart .dashed-stem::after { left: -6px; }
   }
 /* 旁白全文 */
 #text{width:100%;max-width:1000px;margin:8px 0 0;padding:0 12px;color:#1c1c18;line-height:1.8}
@@ -367,7 +416,56 @@ const buildChart = () => {
   const [taixu, yinshun, ...others] = APART.items;
   $('chart').innerHTML = `
     <h1>${TITLE}</h1>
-    <p class="sub">${SUBTITLE}</p>
+    <p class="sub">金陵刻經處 → 支那內學院 → 內學院與新唯識論 → 太虛、印順與三時學會 → 日本研究</p>
+    <div class="card">
+<svg viewBox="0 0 1000 574" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="近代唯識學研究傳承流變表">
+<path d="M660,143 L713,143" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M720,143 L711,148 L711,138 Z" fill="#8A7A58"/>
+<path d="M500,66 L500,97" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M500,104 L505,95 L495,95 Z" fill="#8A7A58"/>
+<path d="M500,182 L500,202 Q500,214 488,214 L242,214 Q230,214 230,226 L230,239" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M230,246 L235,237 L225,237 Z" fill="#8A7A58"/>
+<path d="M500,182 L500,202 Q500,214 512,214 L758,214 Q770,214 770,226 L770,239" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M770,246 L775,237 L765,237 Z" fill="#8A7A58"/>
+<path d="M770,324 L770,341 Q770,353 758,353 L672,353 Q660,353 660,365 L660,377" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M660,384 L665,375 L655,375 Z" fill="#8A7A58"/>
+<path d="M770,324 L770,341 Q770,353 782,353 L868,353 Q880,353 880,365 L880,377" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M880,384 L885,375 L875,375 Z" fill="#8A7A58"/>
+<path d="M240,521 L273,521" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M280,521 L271,526 L271,516 Z" fill="#8A7A58"/>
+<rect x="340" y="20" width="320" height="46" rx="8" fill="#70581B"/>
+<text x="500" y="49.1" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">楊仁山（楊文會）</text>
+<rect x="720" y="110" width="240" height="66" rx="5" fill="#FFFBF2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M726,110 V176 H725 a5,5 0 0 1 -5,-5 V115 a5,5 0 0 1 5,-5 Z" fill="#70581B"/>
+<text x="843" y="138.1" font-size="17" fill="#70581B" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">梁啟超</text>
+<text x="843" y="159.9" font-size="14.5" fill="#3A3020" text-anchor="middle">聽歐陽竟無講唯識</text>
+<rect x="340" y="104" width="320" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M340,142 V111 a7,7 0 0 1 7,-7 H653 a7,7 0 0 1 7,7 V142 Z" fill="#70581B"/>
+<text x="500" y="129" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">歐陽竟無</text>
+<text x="500" y="167" font-size="14.5" fill="#3A3020" text-anchor="middle">支那內學院</text>
+<rect x="130" y="246" width="200" height="78" rx="8" fill="#EAF0E8" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M130,284 V253 a7,7 0 0 1 7,-7 H323 a7,7 0 0 1 7,7 V284 Z" fill="#3E5C4E"/>
+<text x="230" y="271" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">呂澂</text>
+<text x="230" y="309" font-size="14.5" fill="#3A3020" text-anchor="middle">內學院傳承</text>
+<rect x="670" y="246" width="200" height="78" rx="8" fill="#F7E9E1" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M670,284 V253 a7,7 0 0 1 7,-7 H863 a7,7 0 0 1 7,7 V284 Z" fill="#9C3A28"/>
+<text x="770" y="271" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">熊十力</text>
+<text x="770" y="309" font-size="14.5" fill="#3A3020" text-anchor="middle">《新唯識論》</text>
+<rect x="560" y="384" width="200" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M566,384 V450 H565 a5,5 0 0 1 -5,-5 V389 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="663" y="412.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">牟宗三</text>
+<text x="663" y="433.9" font-size="14.5" fill="#3A3020" text-anchor="middle">現代新儒家</text>
+<rect x="780" y="384" width="200" height="66" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M786,384 V450 H785 a5,5 0 0 1 -5,-5 V389 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="883" y="412.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">唐君毅、徐復觀</text>
+<text x="883" y="433.9" font-size="14.5" fill="#3A3020" text-anchor="middle">同為熊十力弟子</text>
+<rect x="20" y="488" width="220" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="130" y="516.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">太虛</text>
+<text x="130" y="537.9" font-size="14.5" fill="#3A3020" text-anchor="middle">佛教改革・同時期</text>
+<rect x="280" y="488" width="220" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="390" y="516.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">印順</text>
+<text x="390" y="537.9" font-size="14.5" fill="#3A3020" text-anchor="middle">《唯識學探源》</text>
+<rect x="520" y="488" width="220" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="630" y="516.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">韓清淨</text>
+<text x="630" y="537.9" font-size="14.5" fill="#3A3020" text-anchor="middle">三時學會</text>
+<rect x="760" y="488" width="220" height="66" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="870" y="516.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">日本：宇井伯壽</text>
+<text x="870" y="537.9" font-size="14.5" fill="#3A3020" text-anchor="middle">印度哲學、唯識研究</text>
+</svg>
+    <div class="stacked">
     ${node(TRUNK, TRUNK.yang)}<div class="stem yang"></div>
     <div class="beside">${node(TRUNK, TRUNK.ouyang)}<div>${node(TRUNK, TRUNK.liang)}</div></div><div class="stem yang"></div>
     <div class="branches">
@@ -380,7 +478,14 @@ const buildChart = () => {
       </section>
     </div>
     <div class="apart"><div class="follow">${node(APART, taixu)}${node(APART, yinshun)}</div>${others.map((item) => node(APART, item)).join('')}</div>
-    <div class="legend">${LEGEND.map(([group, label]) => `<span ${colors(group)}>${label}</span>`).join('')}</div>`;
+    </div>
+    <div class="legend">
+  <span class="lg-main">楊仁山→歐陽竟無（主幹）</span>
+  <span class="lg-left">內學院一系（呂澂）</span>
+  <span class="lg-right">熊十力一系</span>
+  <span class="lg-foot">同時期與獨立分支</span>
+</div>
+    </div>`;
 };
 
 const glyphs = new Map();

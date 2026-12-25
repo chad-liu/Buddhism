@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>唯識學佛經傳承流變表｜白板動畫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root { --ink: #2f3437; --paper: #ffffff; --desk: #e4e9ea; --accent: #2d7280; }
   * { box-sizing: border-box; }
@@ -105,13 +106,61 @@
     content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 7px;
     vertical-align: -2px; background: var(--line); border-radius: 3px;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 700px) {
     #chart .branches { grid-template-columns: 1fr; }
     #chart .branch { padding-top: 0; }
     #chart .branch + .branch { padding-top: 28px; }
     #chart .branch::before { display: none; }
     #chart .works { grid-template-columns: 1fr; }
     #chart .mobile-only { display: block; margin-bottom: 8px; text-align: center; }
+  }
+
+  /* 流程圖：比照同名的傳承流變表 */
+  #chart { width: min(100%, 1040px); padding: 0; background: none; color: #1c1c18; }
+  #chart h1 { margin-bottom: 8px; font-size: clamp(24px, 4vw, 28px); letter-spacing: .12em; }
+  #chart .sub { margin: 0 0 22px; text-align: center; color: #5a5748; font-size: 15px; }
+  #chart .card { padding: 18px; background: #f4f0e4; border: 1px solid #beb594; border-radius: 10px; }
+  #chart .card > svg { display: block; width: 100%; height: auto; }
+  #chart .stacked { display: none; }
+  #chart .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid #d3cbb0; font-size: 14px; color: #4a4636; }
+  #chart .legend span::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 7px; vertical-align: -2px; border-radius: 3px; }
+  #chart .legend .lg-main::before { background: #70581b; }
+  #chart .legend .lg-left::before { background: #3e5c4e; }
+  #chart .legend .lg-right::before { background: #9c3a28; }
+  #chart .legend .lg-foot::before { background: #efe8da; border: 1.5px dashed #5a4f3a; }
+  #chart .note { margin: 14px 0 0; font-size: 14px; line-height: 1.8; color: #5a5748; }
+  @media (max-width: 700px) {
+    #chart .card > svg { display: none; }
+    #chart .stacked { display: block; }
+    #chart .node { background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); }
+    #chart .node strong { font-size: 18px; }
+    #chart .school { background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); }
+    #chart h2 { font-size: 20px; }
+    #chart h3 { font-size: 18px; }
+    /* 主幹：整塊深色；有說明的分支開頭：深色標題加淺色說明 */
+    #chart .stacked > .node { background: var(--line); border: 0; border-radius: 8px; }
+    #chart .stacked > .node :is(strong, p) { color: #fbf6ea; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type { padding: 0; overflow: hidden; background: var(--fill); border-left-width: 1px; border-radius: 8px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type strong { padding: 8px; background: var(--line); color: #fbf6ea; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type p { padding: 0 10px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type strong + p { padding-top: 8px; }
+    #chart :is(.branch, .works section, .beside, .periods .main) > .node:not(.dashed):first-of-type p:last-child { padding-bottom: 10px; }
+    /* 如來藏：一長串主幹只有頭尾是深色，分支開頭是淺色 */
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)), #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type { padding: 12px 10px; background: #fffbf2; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-left: 6px solid var(--line); border-radius: 6px; }
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)) strong, #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type strong { padding: 0; background: none; color: var(--line); }
+    #chart .stacked > .long:not(:first-child):not(:nth-last-child(4)) p { color: inherit; }
+    #chart .stacked > .long ~ .branches .branch > .node:not(.dashed):first-of-type p { padding: 0; }
+    /* 因明學：三欄改成直排，每個時期一組 */
+    #chart .periods .side .node { border-left-width: 6px; }
+    #chart .periods h2 + .cell.theory { padding-top: 0; }
+    /* 獨立的一格：虛線框 */
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) { padding: 12px 10px; background: var(--fill); border: 1.5px dashed var(--line); border-radius: 8px; }
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) strong { padding: 0; background: none; color: var(--line); }
+    #chart .stacked .node:is(.dashed, .separate, .apart .node) p { padding: 0; color: inherit; }
+    #chart .stem { position: relative; height: 28px; }
+    #chart .stem::after { content: ''; position: absolute; bottom: 0; left: -4px; border: 5px solid transparent; border-top: 9px solid #8a7a58; border-bottom: 0; }
+    #chart .dashed-stem::after { left: -6px; }
   }
 /* 旁白全文 */
 #text{width:100%;max-width:1000px;margin:8px 0 0;padding:0 12px;color:#1c1c18;line-height:1.8}
@@ -400,8 +449,150 @@ const buildChart = () => {
   const stem = '<div class="stem"></div>';
   $('chart').innerHTML = `
     <h1>${TITLE}</h1>
-    <p class="sub">${SUBTITLE}</p>
-    <p class="works-label">${MAIN.label}</p>
+    <p class="sub">解深密經 → 瑜伽師地論 → 攝大乘論 → 唯識三十頌 → 成唯識論 → 成唯識論述記；各主線之下為相關論典與人物</p>
+    <div class="card">
+<svg viewBox="0 0 1000 616" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="唯識學佛經傳承流變表">
+<path d="M156,102 L173,102" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M180,102 L171,107 L171,97 Z" fill="#8A7A58"/>
+<path d="M20,122 L20,172 Q20,178 26,178 L32,178" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M20,177 L20,244 Q20,250 26,250 L32,250" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M322,102 L339,102" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M346,102 L337,107 L337,97 Z" fill="#8A7A58"/>
+<path d="M186,122 L186,172 Q186,178 192,178 L198,178" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M186,177 L186,244 Q186,250 192,250 L198,250" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M186,249 L186,316 Q186,322 192,322 L198,322" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M488,102 L505,102" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M512,102 L503,107 L503,97 Z" fill="#8A7A58"/>
+<path d="M352,122 L352,172 Q352,178 358,178 L364,178" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M352,177 L352,244 Q352,250 358,250 L364,250" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M352,249 L352,316 Q352,322 358,322 L364,322" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M654,102 L671,102" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M678,102 L669,107 L669,97 Z" fill="#8A7A58"/>
+<path d="M518,122 L518,172 Q518,178 524,178 L530,178" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M518,177 L518,244 Q518,250 524,250 L530,250" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M820,102 L837,102" fill="none" stroke="#8A7A58" stroke-width="1.8"/><path d="M844,102 L835,107 L835,97 Z" fill="#8A7A58"/>
+<path d="M684,122 L684,172 Q684,178 690,178 L696,178" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M684,177 L684,244 Q684,250 690,250 L696,250" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M684,249 L684,316 Q684,322 690,322 L696,322" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M684,321 L684,388 Q684,394 690,394 L696,394" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M850,122 L850,172 Q850,178 856,178 L862,178" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M850,177 L850,244 Q850,250 856,250 L862,250" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M850,249 L850,316 Q850,322 856,322 L862,322" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M850,321 L850,388 Q850,394 856,394 L862,394" fill="none" stroke="#8A7A58" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="14" y="28" font-size="14" fill="#685C45">主線（由左至右）</text>
+<rect x="14" y="44" width="142" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M14,82 V51 a7,7 0 0 1 7,-7 H149 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="85" y="69" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">解深密經</text>
+<text x="85" y="107" font-size="14.5" fill="#3A3020" text-anchor="middle">三時教根本經典</text>
+<rect x="32" y="148" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M38,148 V208 H37 a5,5 0 0 1 -5,-5 V153 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="97" y="173.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">楞伽經</text>
+<text x="97" y="194.9" font-size="14.5" fill="#3A3020" text-anchor="middle">如來藏思想</text>
+<rect x="32" y="220" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M38,220 V280 H37 a5,5 0 0 1 -5,-5 V225 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="97" y="245.1" font-size="13.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大乘阿毘達磨經</text>
+<text x="97" y="266.9" font-size="14.5" fill="#3A3020" text-anchor="middle">三時教相關</text>
+<rect x="180" y="44" width="142" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M180,82 V51 a7,7 0 0 1 7,-7 H315 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="251" y="69" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">瑜伽師地論</text>
+<text x="251" y="107" font-size="14.5" fill="#3A3020" text-anchor="middle">彌勒說・無著記</text>
+<rect x="198" y="148" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M204,148 V208 H203 a5,5 0 0 1 -5,-5 V153 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="263" y="173.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">顯揚聖教論</text>
+<text x="263" y="194.9" font-size="14.5" fill="#3A3020" text-anchor="middle">無著</text>
+<rect x="198" y="220" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M204,220 V280 H203 a5,5 0 0 1 -5,-5 V225 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="263" y="245.1" font-size="16" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大乘莊嚴經論</text>
+<text x="263" y="266.9" font-size="14.5" fill="#3A3020" text-anchor="middle">彌勒傳說</text>
+<rect x="198" y="292" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M204,292 V352 H203 a5,5 0 0 1 -5,-5 V297 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="263" y="317.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">辯中邊論</text>
+<text x="263" y="338.9" font-size="14.5" fill="#3A3020" text-anchor="middle">彌勒・世親</text>
+<rect x="346" y="44" width="142" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M346,82 V51 a7,7 0 0 1 7,-7 H481 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="417" y="69" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">攝大乘論</text>
+<text x="417" y="107" font-size="14.5" fill="#3A3020" text-anchor="middle">無著撰</text>
+<rect x="364" y="148" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M370,148 V208 H369 a5,5 0 0 1 -5,-5 V153 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="429" y="173.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">攝大乘論釋</text>
+<text x="429" y="194.9" font-size="14.5" fill="#3A3020" text-anchor="middle">世親</text>
+<rect x="364" y="220" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M370,220 V280 H369 a5,5 0 0 1 -5,-5 V225 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="429" y="245.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">真諦譯本</text>
+<text x="429" y="266.9" font-size="14.5" fill="#3A3020" text-anchor="middle">陳代譯出</text>
+<rect x="364" y="292" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M370,292 V352 H369 a5,5 0 0 1 -5,-5 V297 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="429" y="317.1" font-size="13.5" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大乘百法明門論</text>
+<text x="429" y="338.9" font-size="14.5" fill="#3A3020" text-anchor="middle">世親</text>
+<rect x="512" y="44" width="142" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M512,82 V51 a7,7 0 0 1 7,-7 H647 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="583" y="69" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">唯識三十頌</text>
+<text x="583" y="107" font-size="14.5" fill="#3A3020" text-anchor="middle">世親造</text>
+<rect x="530" y="148" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M536,148 V208 H535 a5,5 0 0 1 -5,-5 V153 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="595" y="173.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">唯識二十論</text>
+<text x="595" y="194.9" font-size="14.5" fill="#3A3020" text-anchor="middle">世親</text>
+<rect x="530" y="220" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M536,220 V280 H535 a5,5 0 0 1 -5,-5 V225 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="595" y="245.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">俱舍論</text>
+<text x="595" y="266.9" font-size="14.5" fill="#3A3020" text-anchor="middle">世親歸大乘前作</text>
+<rect x="678" y="44" width="142" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M678,82 V51 a7,7 0 0 1 7,-7 H813 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="749" y="69" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成唯識論</text>
+<text x="749" y="107" font-size="14.5" fill="#3A3020" text-anchor="middle">玄奘譯集十家釋</text>
+<rect x="696" y="148" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M702,148 V208 H701 a5,5 0 0 1 -5,-5 V153 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="761" y="173.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">十大論師</text>
+<text x="761" y="194.9" font-size="14.5" fill="#3A3020" text-anchor="middle">護法・安慧等</text>
+<rect x="696" y="220" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M702,220 V280 H701 a5,5 0 0 1 -5,-5 V225 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="761" y="245.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">集量論</text>
+<text x="761" y="266.9" font-size="14.5" fill="#3A3020" text-anchor="middle">陳那</text>
+<rect x="696" y="292" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M702,292 V352 H701 a5,5 0 0 1 -5,-5 V297 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="761" y="317.1" font-size="16" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">因明入正理論</text>
+<text x="761" y="338.9" font-size="14.5" fill="#3A3020" text-anchor="middle">因明學</text>
+<rect x="696" y="364" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#3E5C4E" stroke-opacity="0.5"/>
+<path d="M702,364 V424 H701 a5,5 0 0 1 -5,-5 V369 a5,5 0 0 1 5,-5 Z" fill="#3E5C4E"/>
+<text x="761" y="389.1" font-size="17" fill="#3E5C4E" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">七部量論</text>
+<text x="761" y="410.9" font-size="14.5" fill="#3A3020" text-anchor="middle">法稱</text>
+<rect x="844" y="44" width="142" height="78" rx="8" fill="#F8F1E2" stroke="#70581B" stroke-opacity="0.5"/>
+<path d="M844,82 V51 a7,7 0 0 1 7,-7 H979 a7,7 0 0 1 7,7 V82 Z" fill="#70581B"/>
+<text x="915" y="69" font-size="17" fill="#FBF6EA" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">成唯識論述記</text>
+<text x="915" y="107" font-size="14.5" fill="#3A3020" text-anchor="middle">窺基撰</text>
+<rect x="862" y="148" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M868,148 V208 H867 a5,5 0 0 1 -5,-5 V153 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="927" y="173.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">玄奘譯本</text>
+<text x="927" y="194.9" font-size="13.5" fill="#3A3020" text-anchor="middle">瑜伽、成唯識等</text>
+<rect x="862" y="220" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M868,220 V280 H867 a5,5 0 0 1 -5,-5 V225 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="927" y="245.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">道昭・玄昉</text>
+<text x="927" y="266.9" font-size="14.5" fill="#3A3020" text-anchor="middle">傳入日本</text>
+<rect x="862" y="292" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M868,292 V352 H867 a5,5 0 0 1 -5,-5 V297 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="927" y="317.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">慧沼・智周</text>
+<text x="927" y="338.9" font-size="14.5" fill="#3A3020" text-anchor="middle">法相二祖、三祖</text>
+<rect x="862" y="364" width="124" height="60" rx="5" fill="#FFFBF2" stroke="#9C3A28" stroke-opacity="0.5"/>
+<path d="M868,364 V424 H867 a5,5 0 0 1 -5,-5 V369 a5,5 0 0 1 5,-5 Z" fill="#9C3A28"/>
+<text x="927" y="389.1" font-size="17" fill="#9C3A28" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">大乘起信論</text>
+<text x="927" y="410.9" font-size="14.5" fill="#3A3020" text-anchor="middle">真偽爭議</text>
+<rect x="14" y="456" width="306" height="62" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="167" y="482.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">藏譯《丹珠爾》</text>
+<text x="167" y="503.9" font-size="14.5" fill="#3A3020" text-anchor="middle">收錄瑜伽行論典</text>
+<rect x="347" y="456" width="306" height="62" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="500" y="482.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">內學院刻經</text>
+<text x="500" y="503.9" font-size="14.5" fill="#3A3020" text-anchor="middle">歐陽竟無、呂澂</text>
+<rect x="680" y="456" width="306" height="62" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="833" y="482.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">印順《唯識學探源》</text>
+<text x="833" y="503.9" font-size="14.5" fill="#3A3020" text-anchor="middle">近代唯識學研究</text>
+<rect x="14" y="532" width="306" height="62" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="167" y="558.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">熊十力《新唯識論》</text>
+<text x="167" y="579.9" font-size="14.5" fill="#3A3020" text-anchor="middle">近代哲學化詮釋</text>
+<rect x="347" y="532" width="306" height="62" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="500" y="558.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">日本法相宗</text>
+<text x="500" y="579.9" font-size="14.5" fill="#3A3020" text-anchor="middle">興福寺、藥師寺</text>
+<rect x="680" y="532" width="306" height="62" rx="8" fill="#EFE8DA" stroke="#5A4F3A" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="833" y="558.1" font-size="17" fill="#5A4F3A" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700">後世注疏</text>
+<text x="833" y="579.9" font-size="14.5" fill="#3A3020" text-anchor="middle">多家注釋與傳承</text>
+</svg>
+    <div class="stacked">
+    <p class="works-label">${MAIN.label.replace('由左至右', '由上至下')}</p>
     <div class="works">${MAIN.columns.map(({ head, related }, i) => `
       <section ${colors(groupOf(i))}>${node(MAIN, head)}
         <ul>${related.map(([name, note]) => `
@@ -410,8 +601,15 @@ const buildChart = () => {
       </section>`).join('')}
     </div>
     <div class="apart">${APART.items.map((item) => node(APART, item)).join('')}</div>
-    <p class="remark">${REMARK}</p>
-    <div class="legend">${LEGEND.map(([group, label]) => `<span ${colors(group)}>${label}</span>`).join('')}</div>`;
+    </div>
+    <div class="legend">
+  <span class="lg-main">主線（經、論、釋的相承）</span>
+  <span class="lg-left">相關論典與人物</span>
+  <span class="lg-right">傳譯、日本與因明、起信之爭</span>
+  <span class="lg-foot">譯本、藏譯、近代與注疏（獨立）</span>
+</div>
+    </div>
+    <p class="note" style="text-align: center">主線由左至右為大致的撰述與譯述順序；各欄之下的虛線為相關論典與人物，不一定是直接師承。內容依一般知識整理，請對照史料核實。</p>`;
 };
 
 const glyphs = new Map();
