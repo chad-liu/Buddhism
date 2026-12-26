@@ -42,6 +42,7 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:va
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #n{color:var(--mute);margin:12px 0 0}
 h2{font-size:24px;margin:30px 0 4px}
+[hidden]{display:none!important}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 th{text-align:start;font-weight:500;font-size:14px;color:var(--mute);padding:6px 12px 6px 0;border-bottom:2px solid var(--ink)}
 td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -53,56 +54,64 @@ footer{color:var(--mute);font-size:14px;padding-block:28px 48px}
 <main class="band"><div class="in">
 <div class="tools"><label for="q">查詞語、注音或意思</label><input id="q" type="search" placeholder="例如：藏、ㄑㄧㄝˊ" autocomplete="off">
 <div id="cats" role="group" aria-label="類別"></div><p id="n" aria-live="polite"></p></div>
-<div id="list"></div>
+<div id="list">
+<section data-c="音譯詞"><h2>音譯詞</h2><table><thead><tr><th>用語</th><th>讀音</th><th>常見誤讀</th><th>意思或提醒</th></tr></thead><tbody>
+<tr><td class="term">般若</td><td class="say">ㄅㄛ ㄖㄜˇ</td><td class="bad">ㄅㄢ ㄖㄨㄛˋ</td><td>智慧</td></tr>
+<tr><td class="term">南無</td><td class="say">ㄋㄚˊ ㄇㄛˊ</td><td class="bad">ㄋㄢˊ ㄨˊ</td><td>皈敬、歸命</td></tr>
+<tr><td class="term">剎那</td><td class="say">ㄔㄚˋ ㄋㄚˋ</td><td class="bad">ㄕㄚˋ ㄋㄚˋ</td><td>極短的時間</td></tr>
+<tr><td class="term">三昧</td><td class="say">ㄙㄢ ㄇㄟˋ</td><td class="bad">ㄙㄢ ㄨㄟˋ</td><td>定、專注</td></tr>
+<tr><td class="term">三藐三菩提</td><td class="say">ㄙㄢ ㄇㄧㄠˇ ㄙㄢ ㄆㄨˊ ㄊㄧˊ</td><td class="bad">藐念成 ㄇㄠˋ</td><td>正等正覺</td></tr>
+<tr><td class="term">僧伽、伽藍</td><td class="say">伽念 ㄑㄧㄝˊ</td><td class="bad">伽念成 ㄐㄧㄚ</td><td>僧團、寺院</td></tr>
+<tr><td class="term">蘭若</td><td class="say">ㄌㄢˊ ㄖㄜˇ</td><td class="bad">ㄌㄢˊ ㄖㄨㄛˋ</td><td>僻靜的修行處</td></tr>
+<tr><td class="term">優婆塞</td><td class="say">ㄧㄡ ㄆㄛˊ ㄙㄜˋ</td><td class="bad">塞念成 ㄙㄞ</td><td>在家男居士</td></tr>
+<tr><td class="term">阿闍梨</td><td class="say">ㄚ ㄕㄜˊ ㄌㄧˊ</td><td class="bad">闍念成 ㄓㄜˇ</td><td>軌範師</td></tr>
+</tbody></table></section>
+<section data-c="易錯單字"><h2>易錯單字</h2><table><thead><tr><th>用語</th><th>讀音</th><th>常見誤讀</th><th>意思或提醒</th></tr></thead><tbody>
+<tr><td class="term">偈</td><td class="say">ㄐㄧˋ</td><td class="bad">ㄐㄧㄝˊ</td><td></td></tr>
+<tr><td class="term">梵唄</td><td class="say">ㄈㄢˋ ㄅㄞˋ</td><td class="bad">唄念成 ㄅㄟˋ</td><td></td></tr>
+<tr><td class="term">皈依</td><td class="say">ㄍㄨㄟ ㄧ</td><td class="bad">皈念成 ㄈㄢˇ</td><td></td></tr>
+<tr><td class="term">盂蘭盆</td><td class="say">ㄩˊ ㄌㄢˊ ㄆㄣˊ</td><td class="bad">盂看成「孟」</td><td>是「盂」，不是「孟」</td></tr>
+<tr><td class="term">罣礙</td><td class="say">ㄍㄨㄚˋ ㄞˋ</td><td class="bad"></td><td>罣同「掛」</td></tr>
+<tr><td class="term">結跏趺坐</td><td class="say">ㄐㄧㄝˊ ㄐㄧㄚ ㄈㄨ ㄗㄨㄛˋ</td><td class="bad">趺念成 ㄉㄧㄝˊ</td><td></td></tr>
+</tbody></table></section>
+<section data-c="破音字"><h2>破音字</h2><table><thead><tr><th>用語</th><th>讀音</th><th>常見誤讀</th><th>意思或提醒</th></tr></thead><tbody>
+<tr><td class="term">著相、無著菩薩</td><td class="say">著念 ㄓㄨㄛˊ</td><td class="bad"></td><td>執著於表相</td></tr>
+<tr><td class="term">數息</td><td class="say">ㄕㄨˇ ㄒㄧˊ</td><td class="bad"></td><td>「計數」呼吸，所以數念三聲</td></tr>
+<tr><td class="term">無間地獄</td><td class="say">間念 ㄐㄧㄢˋ</td><td class="bad"></td><td>指沒有間斷</td></tr>
+<tr><td class="term">信樂、樂法</td><td class="say">樂念 ㄧㄠˋ</td><td class="bad"></td><td>指愛好</td></tr>
+<tr><td class="term">大乘</td><td class="say">ㄉㄚˋ ㄕㄥˋ</td><td class="bad">乘念成 ㄔㄥˊ</td><td>乘指車乘，比喻載眾生到彼岸的教法；口語念 ㄔㄥˊ 的人也很多</td></tr>
+<tr><td class="term">如來藏、藏識</td><td class="say">藏念 ㄗㄤˋ</td><td class="bad"></td><td>「藏」帶有名詞意味，表示存放東西的地方、寶庫</td></tr>
+<tr><td class="term">能藏、所藏、執藏</td><td class="say">藏念 ㄘㄤˊ</td><td class="bad"></td><td>「藏」帶有動詞意味，念 ㄘㄤˊ 的人不少，各家讀法不一</td></tr>
+</tbody></table></section>
+<section data-c="人名與地名"><h2>人名與地名</h2><table><thead><tr><th>用語</th><th>讀音</th><th>常見誤讀</th><th>意思或提醒</th></tr></thead><tbody>
+<tr><td class="term">鳩摩羅什</td><td class="say">什念 ㄕˊ</td><td class="bad">什念成 ㄕㄣˊ</td><td></td></tr>
+<tr><td class="term">舍利弗</td><td class="say">弗念 ㄈㄨˊ</td><td class="bad">弗念成 ㄈㄛˊ</td><td></td></tr>
+<tr><td class="term">龜茲</td><td class="say">ㄑㄧㄡ ㄘˊ</td><td class="bad"></td><td>鳩摩羅什的故鄉</td></tr>
+</tbody></table></section>
+<section data-c="多種讀法"><h2>多種讀法</h2><table><thead><tr><th>用語</th><th>讀音</th><th>常見誤讀</th><th>意思或提醒</th></tr></thead><tbody>
+<tr><td class="term">阿彌陀佛</td><td class="say">阿念 ㄜ 或 ㄚ</td><td class="bad"></td><td>字典多標 ㄜ；許多道場念 ㄚ，也較接近梵語 Amitābha</td></tr>
+<tr><td class="term">娑婆</td><td class="say">ㄙㄨㄛ ㄆㄛˊ 或 ㄕㄚ ㄆㄛˊ</td><td class="bad"></td><td>字典多標前者，口語常聽到後者</td></tr>
+<tr><td class="term">瑜伽</td><td class="say">ㄩˊ ㄑㄧㄝˊ 或 ㄩˊ ㄐㄧㄚ</td><td class="bad"></td><td>字典傳統上標前者，《瑜伽師地論》也常這樣念；講運動時幾乎都念後者</td></tr>
+<tr><td class="term">比丘</td><td class="say">比念 ㄅㄧˇ 或 ㄅㄧˋ</td><td class="bad"></td><td>兩種都有人念</td></tr>
+</tbody></table></section>
+</div>
 <footer>這些讀音尚未逐條查證字典，用於教學前請再查教育部《重編國語辭典》或《佛光大辭典》。共修誦經時，跟著該道場的念法即可。</footer>
 </div></main>
 <script>
 {
-// [用語, 讀音, 常見誤讀, 意思或提醒]
-const data={
-"音譯詞":[
-["般若","ㄅㄛ ㄖㄜˇ","ㄅㄢ ㄖㄨㄛˋ","智慧"],
-["南無","ㄋㄚˊ ㄇㄛˊ","ㄋㄢˊ ㄨˊ","皈敬、歸命"],
-["剎那","ㄔㄚˋ ㄋㄚˋ","ㄕㄚˋ ㄋㄚˋ","極短的時間"],
-["三昧","ㄙㄢ ㄇㄟˋ","ㄙㄢ ㄨㄟˋ","定、專注"],
-["三藐三菩提","ㄙㄢ ㄇㄧㄠˇ ㄙㄢ ㄆㄨˊ ㄊㄧˊ","藐念成 ㄇㄠˋ","正等正覺"],
-["僧伽、伽藍","伽念 ㄑㄧㄝˊ","伽念成 ㄐㄧㄚ","僧團、寺院"],
-["蘭若","ㄌㄢˊ ㄖㄜˇ","ㄌㄢˊ ㄖㄨㄛˋ","僻靜的修行處"],
-["優婆塞","ㄧㄡ ㄆㄛˊ ㄙㄜˋ","塞念成 ㄙㄞ","在家男居士"],
-["阿闍梨","ㄚ ㄕㄜˊ ㄌㄧˊ","闍念成 ㄓㄜˇ","軌範師"]],
-"易錯單字":[
-["偈","ㄐㄧˋ","ㄐㄧㄝˊ",""],
-["梵唄","ㄈㄢˋ ㄅㄞˋ","唄念成 ㄅㄟˋ",""],
-["皈依","ㄍㄨㄟ ㄧ","皈念成 ㄈㄢˇ",""],
-["盂蘭盆","ㄩˊ ㄌㄢˊ ㄆㄣˊ","盂看成「孟」","是「盂」，不是「孟」"],
-["罣礙","ㄍㄨㄚˋ ㄞˋ","","罣同「掛」"],
-["結跏趺坐","ㄐㄧㄝˊ ㄐㄧㄚ ㄈㄨ ㄗㄨㄛˋ","趺念成 ㄉㄧㄝˊ",""]],
-"破音字":[
-["著相、無著菩薩","著念 ㄓㄨㄛˊ","","執著於表相"],
-["數息","ㄕㄨˇ ㄒㄧˊ","","「計數」呼吸，所以數念三聲"],
-["無間地獄","間念 ㄐㄧㄢˋ","","指沒有間斷"],
-["信樂、樂法","樂念 ㄧㄠˋ","","指愛好"],
-["大乘","ㄉㄚˋ ㄕㄥˋ","乘念成 ㄔㄥˊ","乘指車乘，比喻載眾生到彼岸的教法；口語念 ㄔㄥˊ 的人也很多"],
-["如來藏、藏識","藏念 ㄗㄤˋ","","「藏」帶有名詞意味，表示存放東西的地方、寶庫"],
-["能藏、所藏、執藏","藏念 ㄘㄤˊ","","「藏」帶有動詞意味，念 ㄘㄤˊ 的人不少，各家讀法不一"]],
-"人名與地名":[
-["鳩摩羅什","什念 ㄕˊ","什念成 ㄕㄣˊ",""],
-["舍利弗","弗念 ㄈㄨˊ","弗念成 ㄈㄛˊ",""],
-["龜茲","ㄑㄧㄡ ㄘˊ","","鳩摩羅什的故鄉"]],
-"多種讀法":[
-["阿彌陀佛","阿念 ㄜ 或 ㄚ","","字典多標 ㄜ；許多道場念 ㄚ，也較接近梵語 Amitābha"],
-["娑婆","ㄙㄨㄛ ㄆㄛˊ 或 ㄕㄚ ㄆㄛˊ","","字典多標前者，口語常聽到後者"],
-["瑜伽","ㄩˊ ㄑㄧㄝˊ 或 ㄩˊ ㄐㄧㄚ","","字典傳統上標前者，《瑜伽師地論》也常這樣念；講運動時幾乎都念後者"],
-["比丘","比念 ㄅㄧˇ 或 ㄅㄧˋ","","兩種都有人念"]]};
-const $=i=>document.getElementById(i),names=["全部",...Object.keys(data)],flat=s=>s.replace(/\s/g,"").toLowerCase();
+const $=i=>document.getElementById(i),secs=[...document.querySelectorAll("#list section")],names=["全部",...secs.map(x=>x.dataset.c)],flat=s=>s.replace(/\s/g,"").toLowerCase();
 let cat="全部";
 const draw=()=>{
   const q=flat($("q").value);let n=0;
   $("cats").innerHTML=names.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
-  $("list").innerHTML=Object.entries(data).map(([c,rows])=>{
-    if(cat!=="全部"&&c!==cat)return"";
-    const r=rows.filter(x=>x.some(v=>flat(v).includes(q)));n+=r.length;
-    return r.length?`<section><h2>${c}</h2><table><thead><tr><th>用語</th><th>讀音</th><th>常見誤讀</th><th>意思或提醒</th></tr></thead><tbody>${r.map(x=>`<tr><td class="term">${x[0]}</td><td class="say">${x[1]}</td><td class="bad">${x[2]}</td><td>${x[3]}</td></tr>`).join("")}</tbody></table></section>`:""}).join("");
+  secs.forEach(sec=>{
+    let k=0;
+    sec.querySelectorAll("tbody tr").forEach(tr=>{
+      const hit=(cat==="全部"||cat===sec.dataset.c)&&[...tr.cells].some(td=>flat(td.textContent).includes(q));
+      tr.hidden=!hit;k+=hit;
+    });
+    sec.hidden=!k;n+=k;
+  });
   $("n").textContent=n?`共 ${n} 條`:"找不到符合的用語，換個字或改選「全部」試試。";
 };
 $("q").addEventListener("input",draw);
