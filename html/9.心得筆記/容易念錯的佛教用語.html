@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>容易念錯的佛教用語</title>
+<meta name="claude:search" content="佛教用語讀音對照表，列出常見但容易念錯的佛教詞語，附注音、常見誤讀與意思。可用搜尋框查詞語或注音，並依音譯詞、破音字等類別篩選。橘黃色頁首配大字注音，下方是分類表格。A Buddhist term pronunciation glossary in Traditional Chinese with Zhuyin.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f0d);--ink:light-dark(#2b1210,#f6e9dc);--mute:light-dark(#6f5450,#c3a89f);--line:light-dark(#e6d8d2,#432924);--robe:light-dark(#f0a21c,#7a2a16);--on:light-dark(#3d0f0a,#ffe9c4);--seam:light-dark(#d98a0c,#93391f);--red:light-dark(#a3210f,#ff9a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,.term,.big{font-family:"Noto Serif TC","PMingLiU",serif;font-weight:700}
+.band{padding-inline:max(5vw,16px)}.in{max-width:1080px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--robe);color:var(--on);background-image:linear-gradient(var(--seam) 3px,transparent 3px),linear-gradient(90deg,var(--seam) 3px,transparent 3px);background-size:100% 96px,132px 100%}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-block:36px}
+header .txt{flex:1 1 300px;background:var(--robe);padding:14px 18px;margin-left:-18px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.15;margin:0 0 10px}
+header p{margin:0;max-width:32em}
+.big{display:flex;gap:18px;background:var(--robe);padding:6px 14px;font-size:clamp(84px,14vw,136px);line-height:1.1}
+.big>span{display:flex;align-items:center;gap:.06em}
+.zy{font:500 .21em/1.08 "Noto Sans TC",sans-serif;display:grid;grid-template-columns:1em .6em;align-items:center}
+.zy b{font-weight:500;grid-column:1}.zy i{font-style:normal;grid-column:2}
+</style>
+<header class="band"><div class="in">
+<div class="txt"><h1>容易念錯的佛教用語</h1><p>佛經多為漢魏至唐代的音譯，保留了一些古音，不少字不能照平常的讀法念。讀音以台灣常用念法為主。</p></div>
+<div class="big" role="img" aria-label="般若，念 ㄅㄛ ㄖㄜˇ"><span>般<span class="zy"><b>ㄅ</b><b>ㄛ</b></span></span><span>若<span class="zy"><b>ㄖ</b><i></i><b>ㄜ</b><i>ˇ</i></span></span></div>
+</div></header>
+<style>
+.tools{padding-block:22px 6px}
+input{width:100%;max-width:420px;height:46px;padding:0 14px;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--mute);border-radius:6px}
+label{display:block;font-weight:500;margin-bottom:6px}
+#cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{min-height:44px;padding:0 14px;font:inherit;color:inherit;background:none;border:1px solid var(--mute);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg);font-weight:700}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#n{color:var(--mute);margin:12px 0 0}
+h2{font-size:24px;margin:30px 0 4px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{text-align:start;font-weight:500;font-size:14px;color:var(--mute);padding:6px 12px 6px 0;border-bottom:2px solid var(--ink)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th:nth-child(1){width:23%}th:nth-child(2){width:27%}th:nth-child(3){width:18%}
+.term{font-size:21px;line-height:1.35}.say{font-size:18px;font-weight:500;color:var(--red)}.bad{color:var(--mute)}
+footer{color:var(--mute);font-size:14px;padding-block:28px 48px}
+@media(max-width:600px){thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td:empty{display:none}.bad::before{content:"常見誤讀："}}
+</style>
+<main class="band"><div class="in">
+<div class="tools"><label for="q">查詞語、注音或意思</label><input id="q" type="search" placeholder="例如：藏、ㄑㄧㄝˊ" autocomplete="off">
+<div id="cats" role="group" aria-label="類別"></div><p id="n" aria-live="polite"></p></div>
+<div id="list"></div>
+<footer>這些讀音尚未逐條查證字典，用於教學前請再查教育部《重編國語辭典》或《佛光大辭典》。共修誦經時，跟著該道場的念法即可。</footer>
+</div></main>
+<script>
+{
+// [用語, 讀音, 常見誤讀, 意思或提醒]
+const data={
+"音譯詞":[
+["般若","ㄅㄛ ㄖㄜˇ","ㄅㄢ ㄖㄨㄛˋ","智慧"],
+["南無","ㄋㄚˊ ㄇㄛˊ","ㄋㄢˊ ㄨˊ","皈敬、歸命"],
+["剎那","ㄔㄚˋ ㄋㄚˋ","ㄕㄚˋ ㄋㄚˋ","極短的時間"],
+["三昧","ㄙㄢ ㄇㄟˋ","ㄙㄢ ㄨㄟˋ","定、專注"],
+["三藐三菩提","ㄙㄢ ㄇㄧㄠˇ ㄙㄢ ㄆㄨˊ ㄊㄧˊ","藐念成 ㄇㄠˋ","正等正覺"],
+["僧伽、伽藍","伽念 ㄑㄧㄝˊ","伽念成 ㄐㄧㄚ","僧團、寺院"],
+["蘭若","ㄌㄢˊ ㄖㄜˇ","ㄌㄢˊ ㄖㄨㄛˋ","僻靜的修行處"],
+["優婆塞","ㄧㄡ ㄆㄛˊ ㄙㄜˋ","塞念成 ㄙㄞ","在家男居士"],
+["阿闍梨","ㄚ ㄕㄜˊ ㄌㄧˊ","闍念成 ㄓㄜˇ","軌範師"]],
+"易錯單字":[
+["偈","ㄐㄧˋ","ㄐㄧㄝˊ",""],
+["梵唄","ㄈㄢˋ ㄅㄞˋ","唄念成 ㄅㄟˋ",""],
+["皈依","ㄍㄨㄟ ㄧ","皈念成 ㄈㄢˇ",""],
+["盂蘭盆","ㄩˊ ㄌㄢˊ ㄆㄣˊ","盂看成「孟」","是「盂」，不是「孟」"],
+["罣礙","ㄍㄨㄚˋ ㄞˋ","","罣同「掛」"],
+["結跏趺坐","ㄐㄧㄝˊ ㄐㄧㄚ ㄈㄨ ㄗㄨㄛˋ","趺念成 ㄉㄧㄝˊ",""]],
+"破音字":[
+["著相、無著菩薩","著念 ㄓㄨㄛˊ","","執著於表相"],
+["數息","ㄕㄨˇ ㄒㄧˊ","","「計數」呼吸，所以數念三聲"],
+["無間地獄","間念 ㄐㄧㄢˋ","","指沒有間斷"],
+["信樂、樂法","樂念 ㄧㄠˋ","","指愛好"],
+["大乘","ㄉㄚˋ ㄕㄥˋ","乘念成 ㄔㄥˊ","乘指車乘，比喻載眾生到彼岸的教法；口語念 ㄔㄥˊ 的人也很多"],
+["如來藏、藏識","藏念 ㄗㄤˋ","","「藏」帶有名詞意味，表示存放東西的地方、寶庫"],
+["能藏、所藏、執藏","藏念 ㄘㄤˊ","","「藏」帶有動詞意味，念 ㄘㄤˊ 的人不少，各家讀法不一"]],
+"人名與地名":[
+["鳩摩羅什","什念 ㄕˊ","什念成 ㄕㄣˊ",""],
+["舍利弗","弗念 ㄈㄨˊ","弗念成 ㄈㄛˊ",""],
+["龜茲","ㄑㄧㄡ ㄘˊ","","鳩摩羅什的故鄉"]],
+"多種讀法":[
+["阿彌陀佛","阿念 ㄜ 或 ㄚ","","字典多標 ㄜ；許多道場念 ㄚ，也較接近梵語 Amitābha"],
+["娑婆","ㄙㄨㄛ ㄆㄛˊ 或 ㄕㄚ ㄆㄛˊ","","字典多標前者，口語常聽到後者"],
+["瑜伽","ㄩˊ ㄑㄧㄝˊ 或 ㄩˊ ㄐㄧㄚ","","字典傳統上標前者，《瑜伽師地論》也常這樣念；講運動時幾乎都念後者"],
+["比丘","比念 ㄅㄧˇ 或 ㄅㄧˋ","","兩種都有人念"]]};
+const $=i=>document.getElementById(i),names=["全部",...Object.keys(data)],flat=s=>s.replace(/\s/g,"").toLowerCase();
+let cat="全部";
+const draw=()=>{
+  const q=flat($("q").value);let n=0;
+  $("cats").innerHTML=names.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
+  $("list").innerHTML=Object.entries(data).map(([c,rows])=>{
+    if(cat!=="全部"&&c!==cat)return"";
+    const r=rows.filter(x=>x.some(v=>flat(v).includes(q)));n+=r.length;
+    return r.length?`<section><h2>${c}</h2><table><thead><tr><th>用語</th><th>讀音</th><th>常見誤讀</th><th>意思或提醒</th></tr></thead><tbody>${r.map(x=>`<tr><td class="term">${x[0]}</td><td class="say">${x[1]}</td><td class="bad">${x[2]}</td><td>${x[3]}</td></tr>`).join("")}</tbody></table></section>`:""}).join("");
+  $("n").textContent=n?`共 ${n} 條`:"找不到符合的用語，換個字或改選「全部」試試。";
+};
+$("q").addEventListener("input",draw);
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;draw();$("cats").querySelector("[aria-pressed=true]").focus()});
+const hot=window.claude?.hot,start=d=>{if(d?.q)$("q").value=d.q;if(names.includes(d?.cat))cat=d.cat;draw()};
+hot?.snapshot?.(()=>({q:$("q").value,cat}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
