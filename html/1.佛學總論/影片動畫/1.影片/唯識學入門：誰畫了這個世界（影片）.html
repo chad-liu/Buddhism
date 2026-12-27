@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯識學入門：誰畫了這個世界（影片）</title>
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  a.ext{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  a.ext:hover{border-bottom-style:solid}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:6px 0 22px;align-items:start}
+  figure{margin:0;background:var(--paper);border:1px solid var(--rule)}
+  figure img{display:block;width:100%;height:auto;background:#E3E1D6}  /* 依原圖比例完整顯示，不裁切 */
+  figure.wide{margin:6px 0 22px}
+  figure.wide img{height:auto;object-fit:contain}
+  figcaption{font-size:12px;line-height:1.55;color:var(--muted);padding:7px 10px}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+
+  .player{position:relative;margin:0 0 14px;background:#121830;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+  .player video{display:block;width:100%;height:100%}
+  .cover{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:none;font:inherit;color:#fff}
+  .cover img{display:block;width:100%;height:100%;object-fit:cover}
+  .cover span{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap;background:rgba(18,24,48,.88);border:1px solid #E3B34C;border-radius:999px;padding:2px 18px;font-size:14px;line-height:1.5;font-weight:500}
+  .cover:focus-visible,.chap button:focus-visible{outline:3px solid #E3B34C;outline-offset:-3px}
+  [hidden]{display:none!important}
+  .chap{list-style:none;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+  .chap li{margin:0}
+  .chap button{width:100%;height:100%;text-align:left;font:inherit;line-height:1.5;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;cursor:pointer;display:grid;grid-template-columns:3.4em 1fr}
+  .chap button:hover,.chap .on{border-color:var(--cinnabar)}
+  .chap .on{box-shadow:inset 4px 0 0 var(--cinnabar)}
+  .chap time{color:var(--cinnabar);font-variant-numeric:tabular-nums}
+  .chap span{grid-column:2;color:var(--muted);font-size:13px}
+  .script summary{width:max-content;margin:0 0 16px;padding:8px 22px;font-size:15px;background:var(--paper);border:1px solid var(--rule);border-radius:999px;cursor:pointer;list-style:none}
+  .script summary::-webkit-details-marker{display:none}
+  .script summary:hover{border-color:var(--cinnabar)}
+  .script summary::before{content:"▸ 顯示"}
+  .script[open] summary::before{content:"▾ 隱藏"}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">影片</p>
+  <h1>誰畫了這個世界</h1>
+  <p class="lede">唯識學入門，寫給沒有佛學基礎的成人。片長 14:19，有中文配音與字幕。</p>
+</header>
+<div class="player">
+  <video id="v" controls playsinline hidden></video>
+  <button class="cover" id="cover" type="button"><img src="../../../../media/yogacara.jpg" alt="影片封面：一隻眼睛和一枝畫筆，標題「誰畫了這個世界」，右下角是作者頭像"><span id="msg" role="status">▶ 播放影片（24 MB）</span></button>
+</div>
+<section><h2>章節</h2><ol class="chap"><li><button type="button" data-t="0.0"><time>0:00</time><b>開場</b><span>一則已讀不回的訊息</span></button></li><li><button type="button" data-t="49.0"><time>0:49</time><b>沒有主人的房子</b><span>無常、緣起、無我與一個難題</span></button></li><li><button type="button" data-t="148.5"><time>2:28</time><b>唯識，不是心想事成</b><span>一水四見、常見的誤會、夢的比喻</span></button></li><li><button type="button" data-t="253.2"><time>4:13</time><b>八個識，一片海</b><span>前五識、意識、末那識、阿賴耶識</span></button></li><li><button type="button" data-t="339.3"><time>5:39</time><b>那個一直說我的聲音</b><span>末那識與四種煩惱</span></button></li><li><button type="button" data-t="401.0"><time>6:40</time><b>會流動的倉庫</b><span>種子與現行、阿賴耶識不是靈魂</span></button></li><li><button type="button" data-t="514.8"><time>8:34</time><b>蛇、繩子和麻</b><span>遍計所執、依他起、圓成實</span></button></li><li><button type="button" data-t="623.7"><time>10:23</time><b>把識，轉成智慧</b><span>五個階段、轉識成智、日常練習</span></button></li><li><button type="button" data-t="719.9"><time>11:59</time><b>玄奘帶回來的書</b><span>玄奘、法相宗、近代復興、心理學</span></button></li><li><button type="button" data-t="807.2"><time>13:27</time><b>把畫筆拿回來</b><span>這是蛇，還是繩子？</span></button></li></ol></section>
+<section><h2>旁白全文</h2><details class="script"><summary>旁白全文</summary><h3>開場</h3><p>晚上九點，你傳了一則訊息給朋友。畫面上出現兩個字：已讀。一個小時過去了，沒有回覆。</p><p>於是你開始想：他是不是生氣了？是不是我上次說錯話？他根本不在乎我。越想越難過，整個晚上都毀了。</p><p>可是，真正發生的事情，只有螢幕上的那兩個字。其他的，是誰畫上去的？</p><p>大約一千六百年前，印度有一群佛教學者，專門研究這個問題。他們的學問，叫做唯識學。接下來十五分鐘，不需要任何佛學基礎，我們一起去找那位畫家。</p><h3>沒有主人的房子</h3><p>先準備一點背景。佛教有三個基本的觀察。第一，無常：一切都在變。第二，緣起：每件事，都要靠許多條件湊起來。</p><p>第三，無我：身體和心裡，找不到一個固定不變、能夠作主的我。這不是說你不存在，而是說，你比較像一條河，不像一顆石頭。想想看，你能命令自己，今天晚上不要作夢嗎？</p><p>但是，這裡留下一個難題。小時候練過琴，長大了還會彈；常常發脾氣，就越來越容易生氣。做過的事，會影響後來。如果沒有一個不變的我，這些影響，存在哪裡？</p><p>如果說，有一個永恆的靈魂在保管，就違反了無我。如果說，什麼都沒有，前因和後果就斷了線。</p><p>在這之前，另一位大師龍樹已經說明，一切都沒有固定不變的本質，這叫做空。可是有人聽了，以為空就是什麼都沒有。那麼，為什麼我們看見的世界，又這麼真實呢？</p><p>四、五世紀的時候，一對印度兄弟，無著和世親，提出了一套完整的回答。傳說，弟弟世親本來批評大乘佛教，後來被哥哥說服，才改變了立場。他們的回答，要從心開始。</p><h3>唯識，不是心想事成</h3><p>唯識這兩個字，識，指的是心的呈現；唯，是只有、不離開的意思。合起來說：我們經驗到的一切，都離不開心的呈現。</p><p>唯識學最有名的例子，是同一條河。人看見的是水，魚看見的是家。佛經裡的天人，看見晶瑩的寶地；飢餓的鬼，看見的卻是膿和血。</p><p>換成今天的例子。蜜蜂看得見紫外線，花瓣上，有我們看不見的圖案。蝙蝠靠著回聲，聽出一座森林。哪一個，才是世界真正的樣子？</p><p>聽到這裡，很容易誤會。唯識，不是說世界都是幻想，不是心想事成，更不是只有我的心是真的，別人都是假的。</p><p>它否定的是，有一個完全離開心識、獨立存在的世界。至於這句話要理解得多強，是外面真的沒有東西，還是我們永遠只能透過心去認識，學者到今天還在爭論。</p><p>當時就有人反問：如果沒有外面的東西，為什麼大家看見的都一樣？世親用夢來回答。夢裡也有地點，有時間。夢裡的老虎不是真的，人卻一樣會嚇出一身冷汗。至於大家看見的相同，他說，是因為過去的行為相似，心也就相似。</p><p>他還提醒我們：未覺不能知，夢所見非有。沒有醒來以前，我們不會知道，那是夢。</p><h3>八個識，一片海</h3><p>那麼，心到底有幾層？唯識學說，心有八個識。請想像一片海。</p><p>海面上，是看得見的波浪。眼睛看，耳朵聽，鼻子聞，舌頭嚐，身體觸摸，這是前五識。它們只負責接收，還不會說故事。</p><p>第六個，叫做意識。它會辨認、判斷、回憶和計畫。認出已讀這兩個字的，是它；開始猜原因的，也是它。</p><p>可是，熟睡或者昏迷的時候，意識停了。為什麼醒來以後，還是同一個人，還記得同樣的事？唯識學推論，在意識底下，一定還有不會中斷的心。</p><p>水面底下，是第七識，叫做末那識。它日日夜夜，只做一件事：把深處的心，當成是我。</p><p>最深的地方，是第八識，阿賴耶識。阿賴耶，是梵文的音譯，有倉庫的意思。一切經驗留下的痕跡，都收在這裡。</p><p>八個識，不是八個人，也不是大腦裡的八個房間。它們同時運作，就像波浪和海水，誰也離不開誰。</p><h3>那個一直說我的聲音</h3><p>先看第七識。它很安靜，你幾乎察覺不到。但是，它會讓每一件事，都變成跟我有關。</p><p>朋友沒有回訊息，本來只是一件事。經過它染色，就變成：他沒有把我當一回事。</p><p>世親說，它總是帶著四種煩惱。第一種是我癡，看不清楚，我只是一個過程。第二種是我見，認定有一個固定的我。</p><p>第三種是我慢，總要拿自己和別人比高低。第四種是我愛，緊緊抱住這個我，捨不得放。</p><p>這裡說的，不是平常的自信，也不是壞人才有的自私。唯識學認為，連睡著的時候，甚至在做好事的時候，它都還在。想一想，幫了別人，對方沒有說謝謝，為什麼會不高興？</p><h3>會流動的倉庫</h3><p>再往下潛，就到了第八識。這個倉庫裡，收藏的東西，叫做種子。</p><p>種子不是一顆一顆的東西，而是一種傾向，一種潛在的能力。就像會騎腳踏車的人，不騎的時候，看不見那個能力；一坐上去，它就出現了。</p><p>種子遇到合適的條件，就會發芽，變成此刻的念頭、情緒和行為。這叫做，種子生現行。</p><p>反過來，此刻的念頭和行為，又會在倉庫裡，留下新的痕跡。就像把芝麻和花放在一起，久了，芝麻也有了花香。這叫做，現行熏種子。</p><p>所以，過去影響著現在，現在也正在寫下未來。每一次反應，都是一次練習。</p><p>不過，有種子，不等於注定會發芽，它還要等條件湊齊。同一個容易生氣的人，在安靜的下午，和塞車的路上，反應就不一樣。所以，改變條件，也是改變自己的方法。</p><p>你可能會問：這不就是換了名字的靈魂嗎？古代就有人這樣懷疑。世親說，它恆轉如瀑流，像一條奔流的河。遠遠地看，是同一條河；走近了看，沒有一滴水停留過。它一直都在，卻也一直在變。</p><p>佛教還認為，這股心流，會從這一生，延續到下一生。這是宗教的主張，科學並沒有證實。不過，習慣和學習的部分，不必相信輪迴，也能夠理解。</p><h3>蛇、繩子和麻</h3><p>知道了心怎麼運作，接下來，是唯識學最實用的工具，叫做三性。它用一個故事來說明。</p><p>傍晚，有人走在路上，看見前面有一條蛇，嚇得心臟狂跳。走近一看，原來是一條繩子。再仔細看，繩子，也只是一根一根的麻，搓在一起。</p><p>把繩子看成蛇，叫做遍計所執性：把自己的想像加上去，還信以為真。蛇從來不存在，害怕卻是真的。</p><p>繩子，叫做依他起性：靠著許多條件，暫時湊成的現象。它不是沒有，但是也不固定。</p><p>看清楚，繩子上從來就沒有蛇，叫做圓成實性：事物如實的樣子。世界並沒有換過，換掉的，是我們看它的方式。</p><p>有人會問：既然都是心的呈現，是不是什麼都不必在乎了？正好相反。蛇是假的，驚嚇卻是真的，慌張之中，還可能真的受傷。所以，更要看清楚，是哪一步看錯了。</p><p>現在，回到那則訊息。他討厭我，這是蛇。他在開會，手機沒電，我今天也特別累，這些條件，是繩子。放下故事以後，只剩下：訊息還沒有回，而我，正在不安。</p><p>下次難過的時候，可以問自己三個問題：發生了什麼事？還有哪些條件？哪些，是我加上去的？</p><h3>把識，轉成智慧</h3><p>看懂了，就會改變嗎？唯識學很誠實：想通了，不等於習慣就改了。倉庫裡的種子，要一次一次，慢慢地換。</p><p>它把修行分成五個階段，好像爬一座山。先準備行李，再逼近山口，第一次看見山頂，然後一步一步，走完長長的稜線，最後登頂。看見真相，只是第三步，後面的路還很長。</p><p>走到最後，同樣是這顆心，作用卻完全不同，這叫做轉識成智。第八識，變得像一面大鏡子，如實地照見一切。第七識，不再以我為中心，看自己和別人，是平等的。</p><p>第六識，能看清每一件事的差別。前五識，變成幫助眾生的行動。心沒有被消滅，只是不再扭曲。</p><p>一般人，可以從一件小事開始。開會的時候，有人說：你這個想法，好像不對。舊的種子，立刻就冒出來：他在針對我。</p><p>這時候，如果能停下來，呼吸三次，對自己說：這是生氣。再問對方一句：哪裡不對，可以請你說說看嗎？這一次，種下的就是另一種種子。下一次，就會多一點空間。</p><h3>玄奘帶回來的書</h3><p>這門學問，是怎麼傳到我們手上的？七世紀，唐朝的玄奘，心裡有許多唯識學的疑問，沒有人能解答。他違反禁令，離開邊境，一路走到印度的那爛陀寺，向年老的戒賢法師學習。</p><p>前後大約十七年，他帶回六百五十七部佛經。後來，他把印度各家對世親的註解，整理成一部成唯識論，和弟子窺基，開創了法相宗。</p><p>可是，這套學問太精細，名詞太多，幾代以後，就漸漸沉寂了。許多重要的註解，甚至在中國失傳。</p><p>一直到十九世紀末，楊仁山從日本，找回了這些失散的書。當時的知識分子，正面對西方的科學和哲學，他們發現，原來佛教裡，也有這麼嚴密的，研究心的學問。唯識學，又重新熱了起來。</p><p>今天，常有人拿它和心理學比較。習慣、注意力、自我的感覺，兩邊確實有相似的觀察。但是，不能畫上等號。心理學靠實驗，想了解心怎麼運作；唯識學靠禪修和推理，想問的是，苦，要怎麼停下來。</p><h3>把畫筆拿回來</h3><p>回到開頭的那個晚上。畫面上的兩個字，已讀。那位畫家，我們找到了嗎？</p><p>其實，沒有一個人躲在裡面畫。是眼睛，是判斷，是那個一直說我的聲音，是倉庫裡無數的種子，再加上今天晚上的條件，一起畫出來的。</p><p>唯識學，並不是要你懷疑一切，也不是叫你不要難過。它只是提醒：你看見的，是一幅畫；而這幅畫，可以重新畫。</p><p>所以，下一次，當你非常確定，事情就是這樣的時候，不妨停一下，問問自己：這是蛇，還是繩子？</p></details></section>
+<section><h2>延伸閱讀</h2><ul><li><a class="wl" href="../../../2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2/2-4.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98/%E5%94%AF%E8%AD%98%E5%AD%B8%E5%85%A5%E9%96%80%EF%BC%88%E7%B0%A1%E5%A0%B1%EF%BC%8F%E5%88%9D%E9%9A%8E%EF%BC%89.html">唯識學入門（簡報／初階）</a>：本片的主要依據</li><li><a class="wl" href="../2.%E5%9C%96%E7%89%87%E5%8B%95%E7%95%AB/%E4%BD%9B%E5%AD%B8%E7%9A%84%E5%85%AB%E8%AD%98%E5%9C%96%28%E5%90%AB%E7%99%BD%E6%9D%BF%E5%8B%95%E7%95%AB%29.html">佛學的八識圖</a>：八個識的圖解動畫</li><li><a class="wl" href="../../../2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2/2-9.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88/%E5%94%AF%E8%AD%98%E7%B6%93%E5%85%B8/%E3%80%8A%E5%94%AF%E8%AD%98%E4%BA%8C%E5%8D%81%E8%AB%96%E3%80%8B.html">《唯識二十論》</a>：「未覺不能知，夢所見非有」的出處</li><li><a class="wl" href="../../../2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2/2-9.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88/%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88%E5%85%A5%E9%96%80%EF%BC%88%E7%B0%A1%E5%A0%B1%EF%BC%8F%E5%88%9D%E9%9A%8E%EF%BC%89.html">唯識復興入門（簡報／初階）</a>：近代怎麼重新熱起來</li><li><a class="wl" href="../../../2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2/2-9.%E5%94%AF%E8%AD%98%E5%BE%A9%E8%88%88/%E5%94%AF%E8%AD%98%E5%AD%B8%E8%88%87%E7%8F%BE%E4%BB%A3%E5%BF%83%E7%90%86%E5%AD%B8%EF%BC%88%E7%B0%A1%E5%A0%B1%EF%BC%8F%E9%80%B2%E9%9A%8E%EF%BC%89.html">唯識學與現代心理學（簡報／進階）</a>：兩者的相似與不同</li><li><a class="wl" href="%E4%BD%9B%E6%95%99%E5%8F%B2%E5%85%A5%E9%96%80%EF%BC%9A%E5%90%8C%E4%B8%80%E7%9B%9E%E7%87%88%EF%BC%88%E5%BD%B1%E7%89%87%EF%BC%89.html">佛教史入門：同一盞燈（影片）</a>：先認識佛教的歷史</li></ul></section>
+<footer>配音為電腦合成語音。年代與數字依通行學術說法，唯識的解釋歷來有不同意見，本片採入門的說法；蜜蜂所見的花為示意圖。地圖海岸線資料：Natural Earth。</footer>
+</div>
+<script>
+// 網站主機不支援分段下載（Range），直接播放會無法拖曳進度、iPhone 可能無法播放，
+// 所以先把整個檔案下載完，再從記憶體播放
+(function () {
+  const SRC = '../../../../media/yogacara.mp4';
+  const v = document.getElementById('v'), cover = document.getElementById('cover'), msg = document.getElementById('msg');
+  const items = Array.from(document.querySelectorAll('.chap button'));
+  let state = 'idle', start = 0;
+
+  function show(url) {
+    state = 'ready';
+    v.src = url;
+    v.hidden = false;
+    cover.hidden = true;
+    v.addEventListener('loadedmetadata', function () { v.currentTime = start; }, { once: true });
+    v.play().catch(function () {});   // 瀏覽器不准自動播放時，使用者按播放鍵即可
+  }
+
+  async function load() {
+    if (state !== 'idle') return;
+    if (location.protocol === 'file:') { show(SRC); return; }
+    state = 'loading';
+    msg.textContent = '下載中…';
+    try {
+      const res = await fetch(SRC);
+      if (!res.ok) throw new Error(res.status);
+      const total = +res.headers.get('content-length'), reader = res.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const step = await reader.read();
+        if (step.done) break;
+        parts.push(step.value);
+        got += step.value.length;
+        msg.textContent = '下載中… ' + (total ? Math.min(100, Math.round(got / total * 100)) + '%' : Math.round(got / 1e6) + ' MB');
+      }
+      show(URL.createObjectURL(new Blob(parts, { type: 'video/mp4' })));
+    } catch (e) {
+      state = 'idle';
+      msg.textContent = '下載失敗，按這裡重試';
+    }
+  }
+
+  cover.addEventListener('click', load);
+  items.forEach(function (b) {
+    b.addEventListener('click', function () {
+      start = +b.dataset.t;
+      if (state === 'ready') { v.currentTime = start; v.play().catch(function () {}); } else load();
+      document.querySelector('.player').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+  v.addEventListener('timeupdate', function () {
+    const now = items.filter(function (b) { return +b.dataset.t <= v.currentTime + .1; }).pop();
+    items.forEach(function (b) { b.classList.toggle('on', b === now); });
+  });
+})();
+</script>
+</body>
+</html>
