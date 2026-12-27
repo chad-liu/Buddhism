@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網站製作說明（影片）</title>
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  a.ext{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  a.ext:hover{border-bottom-style:solid}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:6px 0 22px;align-items:start}
+  figure{margin:0;background:var(--paper);border:1px solid var(--rule)}
+  figure img{display:block;width:100%;height:auto;background:#E3E1D6}  /* 依原圖比例完整顯示，不裁切 */
+  figure.wide{margin:6px 0 22px}
+  figure.wide img{height:auto;object-fit:contain}
+  figcaption{font-size:12px;line-height:1.55;color:var(--muted);padding:7px 10px}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+
+  .player{position:relative;margin:0 0 14px;background:#121830;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+  .player video{display:block;width:100%;height:100%}
+  .cover{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:none;font:inherit;color:#fff}
+  .cover img{display:block;width:100%;height:100%;object-fit:cover}
+  .cover span{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;background:rgba(18,24,48,.88);border:1px solid #E3B34C;border-radius:999px;padding:8px 24px;font-size:16px;font-weight:500}
+  .cover:focus-visible,.chap button:focus-visible{outline:3px solid #E3B34C;outline-offset:-3px}
+  [hidden]{display:none!important}
+  .chap{list-style:none;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+  .chap li{margin:0}
+  .chap button{width:100%;height:100%;text-align:left;font:inherit;line-height:1.5;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;cursor:pointer;display:grid;grid-template-columns:3.4em 1fr}
+  .chap button:hover,.chap .on{border-color:var(--cinnabar)}
+  .chap .on{box-shadow:inset 4px 0 0 var(--cinnabar)}
+  .chap time{color:var(--cinnabar);font-variant-numeric:tabular-nums}
+  .chap span{grid-column:2;color:var(--muted);font-size:13px}
+  .script summary{width:max-content;margin:0 0 16px;padding:8px 22px;font-size:15px;background:var(--paper);border:1px solid var(--rule);border-radius:999px;cursor:pointer;list-style:none}
+  .script summary::-webkit-details-marker{display:none}
+  .script summary:hover{border-color:var(--cinnabar)}
+  .script summary::before{content:"▸ 顯示"}
+  .script[open] summary::before{content:"▾ 隱藏"}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">影片</p>
+  <h1>網站製作說明</h1>
+  <p class="lede">AI領進門，修行在個人。說明製作這個網站的緣由與內容原則。片長 5:05，有中文配音與字幕。</p>
+</header>
+<div class="player">
+  <video id="v" controls playsinline hidden></video>
+  <button class="cover" id="cover" type="button"><img src="../../../../media/site-notes.jpg" alt="影片封面：AI機器人打開一扇門，標題「網站製作說明」，右下角是作者頭像"><span id="msg" role="status">▶ 播放影片（11 MB）</span></button>
+</div>
+<section><h2>章節</h2><ol class="chap"><li><button type="button" data-t="0.0"><time>0:00</time><b>首頁</b><span>AI領進門，修行在個人</span></button></li><li><button type="button" data-t="14.0"><time>0:14</time><b>緣由</b><span>資料龐雜，用AI整理佛學</span></button></li><li><button type="button" data-t="55.5"><time>0:55</time><b>了解，不等於信仰</b><span>廣泛蒐集、分析、考證</span></button></li><li><button type="button" data-t="71.9"><time>1:11</time><b>理性，不信怪力亂神</b><span>龍宮、拈花微笑、神通</span></button></li><li><button type="button" data-t="122.3"><time>2:02</time><b>寬容，理解分歧</b><span>組織會演變，沒有誰對誰錯</span></button></li><li><button type="button" data-t="168.3"><time>2:48</time><b>分清原典、詮釋與傳說</b><span>發展不等於偏離、渡河的筏</span></button></li><li><button type="button" data-t="203.5"><time>3:23</time><b>資料來源，多方比較</b><span>AI、學者與網路講者</span></button></li><li><button type="button" data-t="230.9"><time>3:50</time><b>反覆練習，不嫌囉嗦</b><span>簡報、影片、白板動畫</span></button></li><li><button type="button" data-t="252.7"><time>4:12</time><b>坦白說，還有不足</b><span>聞多、思少、修更少</span></button></li><li><button type="button" data-t="294.4"><time>4:54</time><b>修行在個人</b><span>AI領進門，修行在個人</span></button></li></ol></section>
+<section><h2>旁白全文</h2><details class="script"><summary>旁白全文</summary><h3>首頁</h3><p>網站製作說明。AI領進門，修行在個人。</p><p>這支影片談兩件事：為什麼要做這個網站，還有，內容的取捨有哪些原則。</p><h3>緣由</h3><p>以前想學佛學，最大的困難是資料。數量龐大，又很凌亂，很難有系統地整理。</p><p>現在有了AI工具，可以廣泛蒐集資料，再分類、比對、整合和分析。還能除錯，並且提供篩選、搜尋和索引。</p><p>佛學，正好是很合適的題材。它的發展脈絡清楚，來源資料豐富，各家評論多元，又有許多值得思考和批判的主題。</p><p>同時，這也是一場練習：實際測試Claude和其他AI的各種功能。</p><h3>了解，不等於信仰</h3><p>認識佛教，了解佛教，也相信其中一部分的理論，但是，還談不上信仰。</p><p>所以這裡做的，是廣泛蒐集、理性分析和歷史考證，多過體認和認同。</p><h3>理性，不信怪力亂神</h3><p>神通、感應、預言、靈異，一概不信。傳說故事一笑置之，取它要說的道理就好。</p><p>舉個例子。傳說，般若教法一直藏在龍宮，後來才由龍樹菩薩帶回人間。這是大乘信徒替自己找正當性的說法。</p><p>再舉一個。佛陀拈花，大迦葉微笑。禪宗用這個故事，把不立文字的宗旨追溯到佛陀，為的是建立正統的傳承。</p><p>就連阿含經，也要存疑。經裡說，佛陀重視教誡，不用神通示人。可是這等於肯定了佛陀有神通，所以其中的渲染，一樣要懷疑。</p><h3>寬容，理解分歧</h3><p>佛陀是兩千多年前的人，學識和見識，不能和現代人相提並論。值得敬佩的，是他覺悟的歷程，和弘法的宏願。</p><p>幾乎任何組織，都會有保守派和進步派。大迦葉和阿難，上座部和大眾部，南傳和大乘，這些分歧，都是組織演變的自然現象，沒有誰對誰錯。</p><p>寬容，不代表不批判。結集和判教，雖然梳理了思想，卻也容易淪為本位立場，排除異己。好處是體系完整、傳承穩定；代價是曲解原來的教義，落入門戶之見。</p><h3>分清原典、詮釋與傳說</h3><p>先了解早期經典所說的佛法，再研究後來各宗派怎麼詮釋、擴充和發展。還要分辨，哪些只是後人的故事。</p><p>思想有發展，不等於偏離。但是要知道，它從哪裡來，為什麼而來；也要想一想，它合不合理，是不是自圓其說。</p><p>佛經裡有一個比喻：法，像渡河的筏，是用來渡的，不是用來扛的。渡完河，就可以放下了。</p><h3>資料來源，多方比較</h3><p>AI的回答，感覺比較四平八穩，脈絡清楚，還能深入追問。不同的AI之間，也可以互相印證。</p><p>學者和網路上的講者，可能有本位立場，甚至偏頗，但是常常會有新穎的觀點。</p><p>整個網站，以唯識的發展和理論為重心，試著讓唯識，和現代科學、理性對話。</p><h3>反覆練習，不嫌囉嗦</h3><p>簡報、影片和白板動畫，都是用來輔助學習的。同一個概念反覆練習，可以加強記憶，不嫌囉嗦。</p><p>用語盡量採用台灣的說法。不過，很多內容是由網站和影片轉成的，難免有疏漏。</p><h3>坦白說，還有不足</h3><p>佛學講聞、思、修。這個網站，聞遠遠多於思，思又遠遠多於修。收集了很多，卻還沒有消化成自己的見解。</p><p>它比較像一座收得很齊的書庫，還不完全是能帶著人學的導覽。藏傳、南傳、禪學和戒律，也都談得不多。</p><p>沒有接觸寺院和道場，也沒有和別人交流，只和AI對話，可以說是閉門造車。</p><p>所以，最後要問自己的是：在日常生活裡，有沒有因為佛學，而有所聯想，有所啟發？</p><h3>修行在個人</h3><p>AI領進門，修行在個人。</p></details></section>
+<section><h2>延伸閱讀</h2><ul><li><a class="wl" href="../../../9.%E5%BF%83%E5%BE%97%E7%AD%86%E8%A8%98/1.%E7%B6%B2%E7%AB%99%E8%A3%BD%E4%BD%9C%E8%AA%AA%E6%98%8E.html">網站製作說明</a>：本片的原文，另有主要工具、資料來源與整理方法</li><li><a class="wl" href="%E4%BD%9B%E6%95%99%E5%8F%B2%E5%85%A5%E9%96%80%EF%BC%9A%E5%90%8C%E4%B8%80%E7%9B%9E%E7%87%88%EF%BC%88%E5%BD%B1%E7%89%87%EF%BC%89.html">佛教史入門：同一盞燈（影片）</a>：佛教史的入門影片</li></ul></section>
+<footer>配音為電腦合成語音。旁白由〈網站製作說明〉的「緣由」與「內容原則」濃縮而成。</footer>
+</div>
+<script>
+// 網站主機不支援分段下載（Range），直接播放會無法拖曳進度、iPhone 可能無法播放，
+// 所以先把整個檔案下載完，再從記憶體播放
+(function () {
+  const SRC = '../../../../media/site-notes.mp4';
+  const v = document.getElementById('v'), cover = document.getElementById('cover'), msg = document.getElementById('msg');
+  const items = Array.from(document.querySelectorAll('.chap button'));
+  let state = 'idle', start = 0;
+
+  function show(url) {
+    state = 'ready';
+    v.src = url;
+    v.hidden = false;
+    cover.hidden = true;
+    v.addEventListener('loadedmetadata', function () { v.currentTime = start; }, { once: true });
+    v.play().catch(function () {});   // 瀏覽器不准自動播放時，使用者按播放鍵即可
+  }
+
+  async function load() {
+    if (state !== 'idle') return;
+    if (location.protocol === 'file:') { show(SRC); return; }
+    state = 'loading';
+    msg.textContent = '下載中…';
+    try {
+      const res = await fetch(SRC);
+      if (!res.ok) throw new Error(res.status);
+      const total = +res.headers.get('content-length'), reader = res.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const step = await reader.read();
+        if (step.done) break;
+        parts.push(step.value);
+        got += step.value.length;
+        msg.textContent = '下載中… ' + (total ? Math.min(100, Math.round(got / total * 100)) + '%' : Math.round(got / 1e6) + ' MB');
+      }
+      show(URL.createObjectURL(new Blob(parts, { type: 'video/mp4' })));
+    } catch (e) {
+      state = 'idle';
+      msg.textContent = '下載失敗，按這裡重試';
+    }
+  }
+
+  cover.addEventListener('click', load);
+  items.forEach(function (b) {
+    b.addEventListener('click', function () {
+      start = +b.dataset.t;
+      if (state === 'ready') { v.currentTime = start; v.play().catch(function () {}); } else load();
+      document.querySelector('.player').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+  v.addEventListener('timeupdate', function () {
+    const now = items.filter(function (b) { return +b.dataset.t <= v.currentTime + .1; }).pop();
+    items.forEach(function (b) { b.classList.toggle('on', b === now); });
+  });
+})();
+</script>
+</body>
+</html>
