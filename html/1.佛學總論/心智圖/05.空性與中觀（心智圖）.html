@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空性與中觀（心智圖）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+    --gap:clamp(22px,3vw,42px);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 20px 0}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 22px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:30px;letter-spacing:.12em;line-height:1.4;margin:0}
+  .lede{margin:0;color:var(--muted);font-size:14.5px;flex:1 1 420px}
+
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;padding:9px 0;border:solid var(--rule);border-width:1px 0}
+  .bar button,.panel button{font:inherit;font-size:14px;line-height:1.5;color:var(--ink-black);background:var(--paper);
+    border:1px solid var(--rule);padding:5px 13px;cursor:pointer}
+  .bar button:hover,.panel button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+  .bar button[aria-pressed="true"]{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+  .bar .sep{width:1px;height:24px;background:var(--rule);margin:0 4px}
+  #stat{font-size:13.5px;color:var(--muted)}
+
+  /* 心智圖：根在中間，分支往兩側長；連線由程式依實際位置畫在底下的 SVG */
+  .map{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--gap);padding:18px 0 20px;min-height:420px}
+  .map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .side{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:34px}      /* 兩側等寬，展開時中心不會移動 */
+  .side.l{align-items:flex-end}
+  .b{display:flex;align-items:center;gap:var(--gap)}
+  .l .b{flex-direction:row-reverse}
+  .kids{display:flex;flex-direction:column;gap:8px}
+  .l .kids{align-items:flex-end}
+  .cell{display:flex;align-items:center;gap:4px}
+  .l .cell{flex-direction:row-reverse}
+  .node{font:inherit;font-size:15px;line-height:1.45;color:var(--ink);background:var(--paper);border:1.5px solid var(--c);
+    border-radius:8px;padding:4px 11px;max-width:150px;cursor:pointer;text-align:center;white-space:nowrap;position:relative}
+  .node:hover{box-shadow:0 0 0 2px var(--c)}
+  .node[aria-current="true"]{box-shadow:0 0 0 3px var(--c)}
+  .d1>.cell>.node{font-family:"Noto Serif TC",serif;font-weight:700;font-size:19px;color:#fff;background:var(--c);padding:8px 15px}
+  .d1>.cell>.node small{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:13px}
+  #root{--c:var(--ink-black);font-family:"Noto Serif TC",serif;font-weight:700;font-size:23px;letter-spacing:.08em;color:#fff;background:var(--ink-black);
+    border-radius:14px;padding:14px 18px;flex:none;max-width:none;line-height:1.35;white-space:pre-line}
+  .b .node.cover{color:var(--c);background:var(--ground);border-style:dashed;font-family:inherit;font-weight:400;font-size:14px;white-space:normal}
+  .node i{position:absolute;top:-10px;right:-8px;font:400 12px/1.4 "Noto Sans TC",sans-serif;color:var(--c);background:var(--paper);border:1px solid var(--c);border-radius:9px;padding:0 5px}
+  .tg{font:inherit;font-size:13px;line-height:1;min-width:28px;height:28px;color:var(--c);background:none;border:1px solid var(--c);border-radius:14px;padding:0 6px;cursor:pointer}
+  .tg:hover{background:var(--c);color:#fff}
+
+  .panel{position:sticky;bottom:0;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--c,var(--ink-black));padding:9px 18px 11px;min-height:118px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;align-content:start}
+  .panel h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:19px;letter-spacing:.06em;line-height:1.5;margin:0 0 2px}
+  .panel h2 span{font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:13.5px;letter-spacing:0;color:var(--muted);margin-left:10px}
+  .panel p{margin:0 0 2px;font-size:15px;max-width:76ch}
+  .panel .rel{color:var(--muted);font-size:14px}
+  .panel .act{display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:14.5px;max-width:260px}
+  .panel .act div{display:flex;gap:8px}
+  .panel a{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  .panel a:hover{border-bottom-style:solid}
+  .foot{color:var(--muted);font-size:13px;padding:14px 0 32px;margin:0}
+  :focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px}
+
+  /* 寬度不夠時改成由上往下的階層清單；.narrow 由程式依實際寬度加上（外框放大時 @media 不會變） */
+  .narrow .wrap{padding:18px 14px 0}
+  .narrow .map{flex-direction:column;align-items:stretch;gap:18px;padding:24px 0;min-height:0}
+  .narrow .map svg{display:none}
+  .narrow #root{order:-1;align-self:flex-start}
+  .narrow .side,.narrow .side.l{flex:none;align-items:stretch;gap:18px}
+  .narrow .b,.narrow .l .b{flex-direction:column;align-items:stretch;gap:10px}
+  .narrow .cell,.narrow .l .cell{flex-direction:row}
+  .narrow .kids,.narrow .l .kids{align-items:stretch;margin-left:16px;padding-left:14px;border-left:2px solid var(--c)}
+  .narrow .node{max-width:none;text-align:left}
+  .narrow .panel{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 14px 12px;min-height:0;max-height:46vh;overflow:auto}
+  .narrow .panel .act{flex-flow:row wrap;align-items:center;gap:8px 14px;max-width:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1></h1>
+  <p class="lede">左邊是為什麼空、空掉什麼，右邊是怎麼正確理解空。先「看圖」讀懂關係，再切到「回想」，看提示想出答案才翻開。</p>
+</header>
+
+<div class="bar">
+  <button id="mLearn" aria-pressed="true">看圖</button>
+  <button id="mTest" aria-pressed="false">回想</button>
+  <span class="sep"></span>
+  <button id="open">全部展開</button>
+  <button id="close">全部收合</button>
+  <button id="weak">只練忘記的</button>
+  <button id="again">重新開始</button>
+  <span id="stat" role="status"></span>
+</div>
+
+<main class="map" id="map"></main>
+<div class="panel" id="panel" aria-live="polite"></div>
+<p class="foot">「回想」的結果只記在這台裝置的瀏覽器裡。建議隔天、一週後各再回想一次。</p>
+
+</div>
+<script>
+/* ===== 內容：做新的心智圖時，複製這個檔案，只改這一段（頁面標題與頁首說明也要一起改） =====
+   中心名稱太長時用 label 換行；有三層的分支，節點名盡量 2～5 個字，否則會太擠
+   每個節點：t 名稱、q 回想時的提示、d 說明、o 原文（可省略）、r 和上一層的關係（可省略）、
+            to 站內頁面 [[顯示文字, 路徑], ...]（可省略）、kids 子節點（可省略）
+   第一層另有 side（l 左／r 右）與 c 顏色；links 是跨分支的箭頭 [起點, 終點, 說明] */
+const N = 'html/5.名詞術語/2.印度部派大乘/', M = 'html/1.佛學總論/心智圖/', Q = 'html/7.專題問答/';
+const MAP = {
+  id: '空性與中觀', label: '空性\n與中觀',
+  t: '空性與中觀', o: '梵 śūnyatā・Madhyamaka',
+  d: '空，是說一切事物都沒有「自性」：沒有哪個東西能獨立、不變、只靠自己存在。它說的是事物「怎麼存在」，不是「不存在」。',
+  r: '龍樹在《中論》裡，把「無我」徹底用到一切法，連空本身也不例外。',
+  to: [['空性與中觀', N + '空性與中觀.html'], ['《中論》', 'html/4.佛學經典/4.般若與中觀系/《中論》深度介紹：龍樹如何以「空性」解構一切存在？.html'], ['五蘊與無我（心智圖）', M + '02.五蘊與無我（心智圖）.html']],
+  links: [['緣起', '自性', '看破'], ['誤會', '中道', '避開']],
+  kids: [
+    { t: '自性', side: 'l', c: '#8A3226', q: '空掉什麼？', o: '梵 svabhāva', r: '自性是空所否定的對象。',
+      d: '以為事物有一個固定的本質，讓它自己成為自己。空掉的是這個想像，不是事物。印順法師分成下面三項。',
+      kids: [
+        { t: '實在性', q: '以為它很扎實', d: '認定它是結結實實的東西。例如：這份工作就是我的一切，丟了天就塌了。' },
+        { t: '不變性', q: '以為它一直如此', d: '認定它會永遠保持這樣。例如：這個人對我的心意永遠不會變。' },
+        { t: '自成性', q: '以為它靠自己成立', d: '認定它不依賴別的條件。例如：我的成就全靠自己，與別人無關。' },
+      ] },
+    { t: '緣起', side: 'l', c: '#6D5A1E', q: '為什麼空？', o: '梵 pratītyasamutpāda', r: '看見事物依條件而有，就看破自性。',
+      d: '事物依靠條件才存在，所以沒有獨立的自性。「緣起」和「性空」是同一件事的兩面。',
+      to: [['緣起性空', N + '緣起性空.html'], ['十二因緣（心智圖）', M + '03.十二因緣（心智圖）.html']],
+      kids: [
+        { t: '三是偈', q: '《中論》哪一首偈？', d: '「眾因緣生法，我說即是空，亦為是假名，亦是中道義。」一件依條件生起的事，可以從三面來看。',
+          kids: [
+            { t: '即是空', q: '它有自性嗎？', d: '依條件而生，所以沒有自性。例如桌子：離開木材、工匠、用途，找不到「桌子本身」。' },
+            { t: '亦是假名', q: '那它算什麼？', d: '依條件而安立的名稱。桌子照樣能用、照樣叫桌子，只是沒有固定的本質。' },
+            { t: '亦是中道義', q: '兩面合起來？', d: '沒有自性，所以不是「實有」；有假名和作用，所以不是「全無」。' },
+          ] },
+        { t: '空才能變', q: '有自性會怎樣？', r: '《中論》：「以有空義故，一切法得成。」', d: '如果事物有固定的自性，就永遠不能改變：壞人不能變好，修行也沒有用。正因為空，因果和改變才可能。' },
+      ] },
+    { t: '中道', side: 'r', c: '#2B5A4B', q: '怎麼看才對？', o: '梵 madhyamā pratipad', r: '避開誤會之後，才是中道。',
+      d: '不是取兩邊的平均，而是不落入「實有」和「全無」任何一邊。',
+      kids: [
+        { t: '二諦', q: '兩個層次的真實', r: '兩者說的是同一個世界，不是兩個世界。', d: '「若不依俗諦，不得第一義」：要靠日常語言，才能指出究竟的道理。',
+          to: [['二諦', N + '二諦：世俗諦與勝義諦.html']],
+          kids: [
+            { t: '世俗諦', q: '日常怎麼說？', o: '梵 saṃvṛti-satya', d: '日常的真實：有人、有桌子、有因果，倫理和修行都要遵守。' },
+            { t: '勝義諦', q: '仔細找會怎樣？', o: '梵 paramārtha-satya', d: '究竟的真實：仔細分析時，找不到任何東西有自性。它不是藏在世界背後的另一個本體。' },
+          ] },
+        { t: '八不', q: '《中論》開頭否定什麼？', d: '開頭用四對否定，破除人對事物的固定看法。下面用「種子長成芽」來理解。',
+          kids: [
+            { t: '不生不滅', q: '有沒有起點終點？', d: '否定的是「有自性的」生與滅。芽依條件出現，不是一個實體憑空誕生；日常看到的生滅照樣有。' },
+            { t: '不常不斷', q: '一直在，還是中斷？', d: '種子沒有原封不動地留著（不常），也沒有斷掉後與芽無關（不斷）。' },
+            { t: '不一不異', q: '相同，還是不同？', d: '芽不就是種子（不一），也不是和種子毫不相干的東西（不異）。' },
+            { t: '不來不出', q: '從哪裡來？', d: '芽不是從外面跑進來（不來），也不是原本就藏在種子裡走出來（不出）。' },
+          ] },
+      ] },
+    { t: '誤會', side: 'r', c: '#2C4C78', q: '空不是什麼？', r: '避開這些誤會，才不會把空理解成另一種極端。',
+      d: '把空理解錯，比不懂還危險。《中論》比喻成不會抓毒蛇的人，反而被蛇咬。',
+      kids: [
+        { t: '不是虛無', q: '是什麼都沒有嗎？', d: '不是。空說的是沒有自性，不是沒有東西。桌子還在，手拍下去一樣會痛。' },
+        { t: '不是沒因果', q: '做壞事沒關係？', d: '不對。正因為事物是空的、依條件而變，行為才會帶來結果。',
+          to: [['空性為什麼不否定因果', Q + '3.印度部派大乘/龍樹的「一切法空」與因果、業報、輪迴、涅槃：空性為什麼不否定因果？.html']] },
+        { t: '不是放空', q: '是腦袋空白嗎？', d: '不是。空是對事物的如實理解，不是什麼都不想，也不是某種特別的感受。' },
+        { t: '空也是空', q: '空是最高的本體嗎？', o: '又稱「空亦復空」', d: '不是。空像藥，用來治執著；病好了還抓著藥，藥也成了病。連空也不能當成固定的東西。' },
+      ] },
+  ],
+};
+
+/* ===== 程式 ===== */
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const map = $('#map'), panel = $('#panel'), KEY = 'bd.mind.' + MAP.id;
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  const all = [];                                    // 所有節點（不含中心）
+  let mark = {};                                     // 名稱 → 1 記得／0 忘了
+  try { mark = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mark)); } catch (e) {} };
+  let test = false, current = MAP;
+
+  $('h1').textContent = MAP.t;
+  function build(n, up, depth) {
+    Object.assign(n, { up, depth, c: n.c || up.c, open: false, shown: false });
+    all.push(n);
+    const box = el('div', '', 'b d' + depth), cell = el('div', '', 'cell');
+    box.style.setProperty('--c', n.c);
+    n.el = el('button', '', 'node');
+    n.el.onclick = () => {
+      if (test && !n.shown) { n.shown = true; n.open = true; }
+      select(n);
+    };
+    cell.append(n.el);
+    box.append(cell);
+    if (n.kids) {
+      n.tg = el('button', '', 'tg');
+      n.tg.onclick = () => { n.open = !n.open; update(); };
+      n.box = el('div', '', 'kids');
+      n.box.append(...n.kids.map((k) => build(k, n, depth + 1)));
+      cell.append(n.tg);
+      box.append(n.box);
+    }
+    return box;
+  }
+  const side = (s) => { const d = el('div', '', 'side ' + s); d.append(...MAP.kids.filter((k) => k.side === s).map((k) => build(k, MAP, 1))); return d; };
+  MAP.el = el('button', MAP.label || MAP.t, 'node');
+  MAP.el.id = 'root';
+  MAP.el.onclick = () => select(MAP);
+  const left = side('l'), right = side('r');
+  map.append(svg, left, MAP.el, right);
+
+  const covered = (n) => test && n !== MAP && !n.shown;
+  const visible = (n) => { for (let p = n.up; p !== MAP; p = p.up) if (!p.open) return false; return true; };
+
+  function select(n) { current = n; update(); }
+
+  function update() {
+    for (const n of all) {
+      const cov = covered(n);
+      n.el.replaceChildren(cov ? n.q : n.t);
+      if (!cov && test && n.t in mark) n.el.append(el('i', mark[n.t] ? '✓' : '忘了'));
+      if (!cov && n.depth === 1) n.el.append(el('small', n.q));
+      n.el.className = 'node' + (cov ? ' cover' : '');
+      n.el.setAttribute('aria-label', cov ? '回想：' + n.q : n.t);
+      n.el.setAttribute('aria-current', n === current);
+      if (n.kids) {
+        n.box.hidden = !n.open;
+        n.tg.hidden = cov;                           // 還沒翻開時不露出子項數
+        n.tg.textContent = n.open ? '−' : '+' + n.kids.length;
+        n.tg.setAttribute('aria-expanded', n.open);
+        n.tg.setAttribute('aria-label', (n.open ? '收合' : '展開') + n.t);
+      }
+    }
+    MAP.el.setAttribute('aria-current', current === MAP);
+    $('#mLearn').setAttribute('aria-pressed', !test);
+    $('#mTest').setAttribute('aria-pressed', test);
+    $('#open').hidden = $('#close').hidden = test;
+    $('#again').hidden = !test;
+    const weak = all.filter((n) => mark[n.t] === 0).length, ok = all.filter((n) => mark[n.t] === 1).length;
+    $('#weak').hidden = !weak;
+    $('#weak').textContent = '只練忘記的（' + weak + '）';
+    const shown = all.filter((n) => n.shown).length;
+    $('#stat').textContent = !test ? '' : shown === all.length && ok === all.length ? '全部 ' + ok + ' 個都記得了！'
+      : '已翻開 ' + shown + '／' + all.length + '，記得 ' + ok + '，忘了 ' + weak;
+    info();
+    draw();
+  }
+
+  function info() {
+    const n = current;
+    panel.style.setProperty('--c', n.c || 'var(--ink-black)');
+    if (covered(n)) { panel.replaceChildren(el('p', '先在心裡說出答案，再點一下翻開。')); return; }
+    const h = el('h2', n.t);
+    if (n.o) h.append(el('span', n.o));
+    const act = el('div', '', 'act');
+    if (test && n !== MAP) {
+      const btns = el('div');
+      for (const [v, text] of [[1, '記得'], [0, '忘了']]) {
+        const b = el('button', text);
+        b.onclick = () => { mark[n.t] = v; save(); update(); n.el.focus({ preventScroll: true }); };
+        btns.append(b);
+      }
+      act.append(btns);
+    }
+    for (const [name, path] of n.to || []) {
+      const a = el('a', name + ' →');
+      a.href = '/#f=' + encodeURIComponent(path);
+      a.target = '_top';
+      act.append(a);
+    }
+    const text = el('div');
+    text.append(h, el('p', n.d));
+    if (n.r) text.append(el('p', '關係：' + n.r, 'rel'));
+    if (test && n === MAP) text.append(el('p', '從四個分支開始：看著提示，先在心裡說出答案再點開。', 'rel'));
+    panel.replaceChildren(text, act);
+  }
+
+  // 連線：用版面座標（offset*）計算，外框縮放時也不會偏移
+  const at = (e) => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight });
+  function add(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text) e.textContent = text;
+    svg.append(e);
+  }
+  function draw() {
+    svg.replaceChildren();
+    for (const n of all) {
+      if (!visible(n)) continue;
+      const l = left.contains(n.el), from = n.up.tg && !n.up.tg.hidden ? n.up.tg : n.up.el, a = at(from), b = at(n.el);
+      const x1 = l ? a.x : a.x + a.w, x2 = l ? b.x + b.w : b.x, y1 = a.y + a.h / 2, y2 = b.y + b.h / 2, m = (x1 + x2) / 2;
+      add('path', { d: `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`, fill: 'none', stroke: n.c, 'stroke-width': n.depth === 1 ? 3 : 1.6 });
+    }
+    for (const [f, t, text] of MAP.links || []) {
+      const F = all.find((n) => n.t === f), a = at(F.el), b = at(all.find((n) => n.t === t).el);
+      const x = Math.max(a.x, b.x) + Math.min(a.w, b.w) / 2, y1 = a.y - 5, y2 = b.y + b.h + 7;
+      add('path', { d: `M${x} ${y1} L${x} ${y2 + 8}`, stroke: F.c, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+      add('path', { d: `M${x} ${y2} l-6 11 h12 z`, fill: F.c });
+      add('text', { x, y: (y1 + y2) / 2 + 8, 'text-anchor': 'middle', 'font-size': 14, fill: F.c, stroke: '#D8D6CE', 'stroke-width': 6, 'paint-order': 'stroke' }, text);
+    }
+  }
+
+  function setTest(on, weakOnly) {
+    test = on;
+    for (const n of all) {
+      n.shown = weakOnly ? mark[n.t] !== 0 : false;
+      n.open = weakOnly;
+    }
+    select(MAP);
+  }
+  $('#mLearn').onclick = () => { if (test) setTest(false); };
+  $('#mTest').onclick = () => { if (!test) setTest(true); };
+  $('#weak').onclick = () => setTest(true, true);
+  $('#again').onclick = () => { mark = {}; save(); setTest(true); };
+  $('#open').onclick = () => { all.forEach((n) => { n.open = true; }); update(); };
+  $('#close').onclick = () => { all.forEach((n) => { n.open = false; }); select(MAP); };
+  const fit = () => { document.body.classList.toggle('narrow', document.body.clientWidth < 980); draw(); };
+  new ResizeObserver(fit).observe(map);
+  fit();
+  document.fonts.ready.then(draw);
+  update();
+})();
+</script>
+</body>
+</html>

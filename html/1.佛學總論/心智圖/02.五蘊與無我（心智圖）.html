@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五蘊與無我（心智圖）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+    --gap:clamp(22px,3vw,42px);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 20px 0}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 22px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:30px;letter-spacing:.12em;line-height:1.4;margin:0}
+  .lede{margin:0;color:var(--muted);font-size:14.5px;flex:1 1 420px}
+
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;padding:9px 0;border:solid var(--rule);border-width:1px 0}
+  .bar button,.panel button{font:inherit;font-size:14px;line-height:1.5;color:var(--ink-black);background:var(--paper);
+    border:1px solid var(--rule);padding:5px 13px;cursor:pointer}
+  .bar button:hover,.panel button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+  .bar button[aria-pressed="true"]{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+  .bar .sep{width:1px;height:24px;background:var(--rule);margin:0 4px}
+  #stat{font-size:13.5px;color:var(--muted)}
+
+  /* 心智圖：根在中間，分支往兩側長；連線由程式依實際位置畫在底下的 SVG */
+  .map{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--gap);padding:18px 0 20px;min-height:420px}
+  .map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .side{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:34px}      /* 兩側等寬，展開時中心不會移動 */
+  .side.l{align-items:flex-end}
+  .b{display:flex;align-items:center;gap:var(--gap)}
+  .l .b{flex-direction:row-reverse}
+  .kids{display:flex;flex-direction:column;gap:8px}
+  .l .kids{align-items:flex-end}
+  .cell{display:flex;align-items:center;gap:4px}
+  .l .cell{flex-direction:row-reverse}
+  .node{font:inherit;font-size:15px;line-height:1.45;color:var(--ink);background:var(--paper);border:1.5px solid var(--c);
+    border-radius:8px;padding:4px 11px;max-width:150px;cursor:pointer;text-align:center;white-space:nowrap;position:relative}
+  .node:hover{box-shadow:0 0 0 2px var(--c)}
+  .node[aria-current="true"]{box-shadow:0 0 0 3px var(--c)}
+  .d1>.cell>.node{font-family:"Noto Serif TC",serif;font-weight:700;font-size:19px;color:#fff;background:var(--c);padding:8px 15px}
+  .d1>.cell>.node small{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:13px}
+  #root{--c:var(--ink-black);font-family:"Noto Serif TC",serif;font-weight:700;font-size:23px;letter-spacing:.08em;color:#fff;background:var(--ink-black);
+    border-radius:14px;padding:14px 18px;flex:none;max-width:none;line-height:1.35;white-space:pre-line}
+  .b .node.cover{color:var(--c);background:var(--ground);border-style:dashed;font-family:inherit;font-weight:400;font-size:14px;white-space:normal}
+  .node i{position:absolute;top:-10px;right:-8px;font:400 12px/1.4 "Noto Sans TC",sans-serif;color:var(--c);background:var(--paper);border:1px solid var(--c);border-radius:9px;padding:0 5px}
+  .tg{font:inherit;font-size:13px;line-height:1;min-width:28px;height:28px;color:var(--c);background:none;border:1px solid var(--c);border-radius:14px;padding:0 6px;cursor:pointer}
+  .tg:hover{background:var(--c);color:#fff}
+
+  .panel{position:sticky;bottom:0;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--c,var(--ink-black));padding:9px 18px 11px;min-height:118px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;align-content:start}
+  .panel h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:19px;letter-spacing:.06em;line-height:1.5;margin:0 0 2px}
+  .panel h2 span{font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:13.5px;letter-spacing:0;color:var(--muted);margin-left:10px}
+  .panel p{margin:0 0 2px;font-size:15px;max-width:76ch}
+  .panel .rel{color:var(--muted);font-size:14px}
+  .panel .act{display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:14.5px;max-width:260px}
+  .panel .act div{display:flex;gap:8px}
+  .panel a{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  .panel a:hover{border-bottom-style:solid}
+  .foot{color:var(--muted);font-size:13px;padding:14px 0 32px;margin:0}
+  :focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px}
+
+  /* 寬度不夠時改成由上往下的階層清單；.narrow 由程式依實際寬度加上（外框放大時 @media 不會變） */
+  .narrow .wrap{padding:18px 14px 0}
+  .narrow .map{flex-direction:column;align-items:stretch;gap:18px;padding:24px 0;min-height:0}
+  .narrow .map svg{display:none}
+  .narrow #root{order:-1;align-self:flex-start}
+  .narrow .side,.narrow .side.l{flex:none;align-items:stretch;gap:18px}
+  .narrow .b,.narrow .l .b{flex-direction:column;align-items:stretch;gap:10px}
+  .narrow .cell,.narrow .l .cell{flex-direction:row}
+  .narrow .kids,.narrow .l .kids{align-items:stretch;margin-left:16px;padding-left:14px;border-left:2px solid var(--c)}
+  .narrow .node{max-width:none;text-align:left}
+  .narrow .panel{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 14px 12px;min-height:0;max-height:46vh;overflow:auto}
+  .narrow .panel .act{flex-flow:row wrap;align-items:center;gap:8px 14px;max-width:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1></h1>
+  <p class="lede">左邊是「我」怎麼形成，右邊是怎麼看破它。先「看圖」讀懂關係，再切到「回想」，看提示想出答案才翻開。</p>
+</header>
+
+<div class="bar">
+  <button id="mLearn" aria-pressed="true">看圖</button>
+  <button id="mTest" aria-pressed="false">回想</button>
+  <span class="sep"></span>
+  <button id="open">全部展開</button>
+  <button id="close">全部收合</button>
+  <button id="weak">只練忘記的</button>
+  <button id="again">重新開始</button>
+  <span id="stat" role="status"></span>
+</div>
+
+<main class="map" id="map"></main>
+<div class="panel" id="panel" aria-live="polite"></div>
+<p class="foot">「回想」的結果只記在這台裝置的瀏覽器裡。建議隔天、一週後各再回想一次。</p>
+
+</div>
+<script>
+/* ===== 內容：做新的心智圖時，複製這個檔案，只改這一段（頁面標題與頁首說明也要一起改） =====
+   中心名稱太長時用 label 換行；有三層的分支，節點名盡量 2～5 個字，否則會太擠
+   每個節點：t 名稱、q 回想時的提示、d 說明、o 原文（可省略）、r 和上一層的關係（可省略）、
+            to 站內頁面 [[顯示文字, 路徑], ...]（可省略）、kids 子節點（可省略）
+   第一層另有 side（l 左／r 右）與 c 顏色；links 是跨分支的箭頭 [起點, 終點, 說明] */
+const T = 'html/5.名詞術語/1.基本教義/';
+const MAP = {
+  id: '五蘊與無我', label: '五蘊\n與無我',
+  t: '五蘊與無我', o: '巴利 pañcakkhandhā・anattā',
+  d: '把「我」拆開來看，只有五類一直在變的身心現象（五蘊）；在裡面找不到一個永恆、獨立、能作主的我（無我）。',
+  to: [['五蘊', T + '五蘊.html'], ['無我', 'html/5.名詞術語/3.觀念思想/無我.html'], ['緣起與無我', 'html/6.書籍網路/5.呂凱文_阿含經與人間佛教/03.緣起與無我：阿含思想的哲學核心.html']],
+  links: [['我執', '五蘊', '抓住'], ['觀察', '無我', '看見']],
+  kids: [
+    { t: '五蘊', side: 'l', c: '#8A3226', q: '由什麼組成？', o: '巴利 pañcakkhandhā', r: '五蘊是我執抓住的對象。',
+      d: '「蘊」是積聚、一堆。人的身心可以分成五堆：色是身體，受、想、行、識是心。舊譯「五陰」。',
+      to: [['五蘊', T + '五蘊.html'], ['五種身心現象', T + '五蘊：五種身心現象.html']],
+      kids: [
+        { t: '色', q: '身體、物質', o: '巴利 rūpa', d: '有形體、會變壞的物質，包括身體。傳統說由地、水、火、風四大組成。' },
+        { t: '受', q: '感覺舒不舒服', o: '巴利 vedanā', d: '接觸到事物時的感受。分成三種，每一種都容易引出不同的煩惱。',
+          kids: [
+            { t: '樂受', q: '想留住的感受', d: '愉快的感受，容易引出貪愛。' },
+            { t: '苦受', q: '想推開的感受', d: '痛苦的感受，容易引出瞋恨。' },
+            { t: '捨受', q: '沒什麼特別的感受', d: '不苦也不樂的感受，容易讓人不察覺它在變，與愚癡相應。' },
+          ] },
+        { t: '想', q: '認出「這是什麼」', o: '巴利 saññā', d: '抓取事物的特徵，加上名稱與概念，例如「這是紅色」「這是玫瑰」。不是一般說的「思考」。' },
+        { t: '行', q: '想要怎麼做', o: '巴利 saṅkhārā', d: '以意志為主的種種心理造作，例如決定、喜好、習慣反應。業就是由這裡造作的。' },
+        { t: '識', q: '知道有東西', o: '巴利 viññāṇa', d: '眼、耳、鼻、舌、身、意對境界的了別。它依條件生起，也一直在變，不是靈魂。' },
+      ] },
+    { t: '我執', side: 'l', c: '#6D5A1E', q: '怎麼變成「我」？', r: '我執抓住五蘊，把過程當成一個固定的東西。',
+      d: '把五蘊當成「我」和「我的」。《無我相經》用三句話描述這種抓取，也就是下面三項。',
+      kids: [
+        { t: '這是我的', q: '抓成「擁有物」', o: '巴利 etaṃ mama', r: '註釋書對應到「渴愛」。', d: '例如：這是我的身體，不可以老。' },
+        { t: '這是我', q: '抓成「身分」', o: '巴利 esohamasmi', r: '註釋書對應到「慢」：拿自己和別人比較。', d: '例如：我就是比較聰明的人、我就是失敗的人。' },
+        { t: '這是我的自我', q: '抓成「永恆的核心」', o: '巴利 eso me attā', r: '註釋書對應到「見」：錯誤的見解。', d: '例如：身體會死，但裡面有一個永遠不變的真我。' },
+        { t: '五取蘊', q: '被抓住的五蘊叫什麼？', o: '巴利 pañcupādānakkhandhā', r: '它就是四聖諦裡「苦諦」的總結。', d: '成為執取對象的五蘊。五蘊變化時，抓著不放就苦。',
+          to: [['四聖諦（心智圖）', 'html/1.佛學總論/心智圖/01.四聖諦（心智圖）.html']] },
+      ] },
+    { t: '無我', side: 'r', c: '#2B5A4B', q: '找得到嗎？', o: '巴利 anattā', r: '透過觀察五蘊而看見。',
+      d: '在五蘊裡找不到固定的我。否定的是下面三種性質，不是否定有這個人。它也是三法印之一（諸法無我）。',
+      to: [['無我', T + '無我：自我並不是一個獨立、恆常、完全自主的實體.html'], ['三法印', T + '三法印：判斷是否符合佛法的重要原則.html']],
+      kids: [
+        { t: '不恆常', q: '永遠一樣嗎？', d: '小時候的身體、想法和現在都不同，背後找不到一個不變的我。' },
+        { t: '不獨立', q: '能單獨存在嗎？', d: '個性與想法受遺傳、環境、經驗等條件影響，是因緣和合，不是自己單獨成立。',
+          to: [['緣起', T + '緣起：世間一切事物都依賴各種條件而形成.html']] },
+        { t: '不能完全作主', q: '能命令它嗎？', r: '這是《無我相經》的第一個論證。', d: '如果身體是我，就該能命令它不生病，但做不到。這不是說人毫無選擇，而是沒有一個絕對的主宰者。' },
+        { t: '誤會', q: '無我「不是」什麼？', d: '初學最常見的兩種誤解。',
+          kids: [
+            { t: '不是沒有人', q: '那我不存在嗎？', d: '日常說的「你、我、他」照樣成立。「人」是五蘊和合的方便稱呼，像零件組成的「車」。' },
+            { t: '不是不負責', q: '那誰來承擔？', d: '沒有不變的我，但因果相續不斷：行為會影響後來的身心，像一支蠟燭點燃另一支。',
+              to: [['誰在輪迴', T + '輪迴：如果沒有靈魂、沒有永恆的自我，那麼究竟是誰在輪迴？.html']] },
+          ] },
+      ] },
+    { t: '觀察', side: 'r', c: '#2C4C78', q: '怎麼看清楚？', r: '觀察是方法，看見無我是結果。',
+      d: '對色、受、想、行、識一個一個問同樣的問題。無我不是拿來相信的口號，而是要親自看見。',
+      kids: [
+        { t: '三問', q: '佛陀怎麼一步步問？', r: '前一個答案推出下一個。', d: '《無我相經》裡，佛陀對五比丘依序問了三個問題。',
+          kids: [
+            { t: '無常', q: '它會不會變？', o: '巴利 anicca', d: '答案是無常：每一蘊都在變。', to: [['無常', T + '無常：不再要求變化中的事物永遠不變.html']] },
+            { t: '苦', q: '那是苦，還是樂？', o: '巴利 dukkha', d: '答案是苦：會變的東西靠不住，不能讓人永遠滿足。' },
+            { t: '非我', q: '能當成「我」嗎？', o: '巴利 anattā', d: '答案是不能。所以應該看成：這不是我的，這不是我，這不是我的自我。' },
+          ] },
+        { t: '結果', q: '看清楚以後呢？', r: '同一部經接著說的結果。', d: '看清五蘊之後，心依序放開。',
+          kids: [
+            { t: '厭離', q: '不再著迷', o: '巴利 nibbidā', d: '看清它靠不住，不再迷戀。不是討厭人生。' },
+            { t: '離欲', q: '不再抓取', o: '巴利 virāga', d: '渴愛退去，不再抓著五蘊不放。' },
+            { t: '解脫', q: '心自由了', o: '巴利 vimutti', d: '因為離欲，心得解脫。經末記載，五比丘聽完後心得解脫。', to: [['解脫', T + '解脫：印度哲學與佛教的終極追求.html']] },
+          ] },
+      ] },
+  ],
+};
+
+/* ===== 程式 ===== */
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const map = $('#map'), panel = $('#panel'), KEY = 'bd.mind.' + MAP.id;
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  const all = [];                                    // 所有節點（不含中心）
+  let mark = {};                                     // 名稱 → 1 記得／0 忘了
+  try { mark = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mark)); } catch (e) {} };
+  let test = false, current = MAP;
+
+  $('h1').textContent = MAP.t;
+  function build(n, up, depth) {
+    Object.assign(n, { up, depth, c: n.c || up.c, open: false, shown: false });
+    all.push(n);
+    const box = el('div', '', 'b d' + depth), cell = el('div', '', 'cell');
+    box.style.setProperty('--c', n.c);
+    n.el = el('button', '', 'node');
+    n.el.onclick = () => {
+      if (test && !n.shown) { n.shown = true; n.open = true; }
+      select(n);
+    };
+    cell.append(n.el);
+    box.append(cell);
+    if (n.kids) {
+      n.tg = el('button', '', 'tg');
+      n.tg.onclick = () => { n.open = !n.open; update(); };
+      n.box = el('div', '', 'kids');
+      n.box.append(...n.kids.map((k) => build(k, n, depth + 1)));
+      cell.append(n.tg);
+      box.append(n.box);
+    }
+    return box;
+  }
+  const side = (s) => { const d = el('div', '', 'side ' + s); d.append(...MAP.kids.filter((k) => k.side === s).map((k) => build(k, MAP, 1))); return d; };
+  MAP.el = el('button', MAP.label || MAP.t, 'node');
+  MAP.el.id = 'root';
+  MAP.el.onclick = () => select(MAP);
+  const left = side('l'), right = side('r');
+  map.append(svg, left, MAP.el, right);
+
+  const covered = (n) => test && n !== MAP && !n.shown;
+  const visible = (n) => { for (let p = n.up; p !== MAP; p = p.up) if (!p.open) return false; return true; };
+
+  function select(n) { current = n; update(); }
+
+  function update() {
+    for (const n of all) {
+      const cov = covered(n);
+      n.el.replaceChildren(cov ? n.q : n.t);
+      if (!cov && test && n.t in mark) n.el.append(el('i', mark[n.t] ? '✓' : '忘了'));
+      if (!cov && n.depth === 1) n.el.append(el('small', n.q));
+      n.el.className = 'node' + (cov ? ' cover' : '');
+      n.el.setAttribute('aria-label', cov ? '回想：' + n.q : n.t);
+      n.el.setAttribute('aria-current', n === current);
+      if (n.kids) {
+        n.box.hidden = !n.open;
+        n.tg.hidden = cov;                           // 還沒翻開時不露出子項數
+        n.tg.textContent = n.open ? '−' : '+' + n.kids.length;
+        n.tg.setAttribute('aria-expanded', n.open);
+        n.tg.setAttribute('aria-label', (n.open ? '收合' : '展開') + n.t);
+      }
+    }
+    MAP.el.setAttribute('aria-current', current === MAP);
+    $('#mLearn').setAttribute('aria-pressed', !test);
+    $('#mTest').setAttribute('aria-pressed', test);
+    $('#open').hidden = $('#close').hidden = test;
+    $('#again').hidden = !test;
+    const weak = all.filter((n) => mark[n.t] === 0).length, ok = all.filter((n) => mark[n.t] === 1).length;
+    $('#weak').hidden = !weak;
+    $('#weak').textContent = '只練忘記的（' + weak + '）';
+    const shown = all.filter((n) => n.shown).length;
+    $('#stat').textContent = !test ? '' : shown === all.length && ok === all.length ? '全部 ' + ok + ' 個都記得了！'
+      : '已翻開 ' + shown + '／' + all.length + '，記得 ' + ok + '，忘了 ' + weak;
+    info();
+    draw();
+  }
+
+  function info() {
+    const n = current;
+    panel.style.setProperty('--c', n.c || 'var(--ink-black)');
+    if (covered(n)) { panel.replaceChildren(el('p', '先在心裡說出答案，再點一下翻開。')); return; }
+    const h = el('h2', n.t);
+    if (n.o) h.append(el('span', n.o));
+    const act = el('div', '', 'act');
+    if (test && n !== MAP) {
+      const btns = el('div');
+      for (const [v, text] of [[1, '記得'], [0, '忘了']]) {
+        const b = el('button', text);
+        b.onclick = () => { mark[n.t] = v; save(); update(); n.el.focus({ preventScroll: true }); };
+        btns.append(b);
+      }
+      act.append(btns);
+    }
+    for (const [name, path] of n.to || []) {
+      const a = el('a', name + ' →');
+      a.href = '/#f=' + encodeURIComponent(path);
+      a.target = '_top';
+      act.append(a);
+    }
+    const text = el('div');
+    text.append(h, el('p', n.d));
+    if (n.r) text.append(el('p', '關係：' + n.r, 'rel'));
+    if (test && n === MAP) text.append(el('p', '從四個分支開始：看著提示，先在心裡說出答案再點開。', 'rel'));
+    panel.replaceChildren(text, act);
+  }
+
+  // 連線：用版面座標（offset*）計算，外框縮放時也不會偏移
+  const at = (e) => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight });
+  function add(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text) e.textContent = text;
+    svg.append(e);
+  }
+  function draw() {
+    svg.replaceChildren();
+    for (const n of all) {
+      if (!visible(n)) continue;
+      const l = left.contains(n.el), from = n.up.tg && !n.up.tg.hidden ? n.up.tg : n.up.el, a = at(from), b = at(n.el);
+      const x1 = l ? a.x : a.x + a.w, x2 = l ? b.x + b.w : b.x, y1 = a.y + a.h / 2, y2 = b.y + b.h / 2, m = (x1 + x2) / 2;
+      add('path', { d: `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`, fill: 'none', stroke: n.c, 'stroke-width': n.depth === 1 ? 3 : 1.6 });
+    }
+    for (const [f, t, text] of MAP.links || []) {
+      const F = all.find((n) => n.t === f), a = at(F.el), b = at(all.find((n) => n.t === t).el);
+      const x = Math.max(a.x, b.x) + Math.min(a.w, b.w) / 2, y1 = a.y - 5, y2 = b.y + b.h + 7;
+      add('path', { d: `M${x} ${y1} L${x} ${y2 + 8}`, stroke: F.c, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+      add('path', { d: `M${x} ${y2} l-6 11 h12 z`, fill: F.c });
+      add('text', { x, y: (y1 + y2) / 2 + 8, 'text-anchor': 'middle', 'font-size': 14, fill: F.c, stroke: '#D8D6CE', 'stroke-width': 6, 'paint-order': 'stroke' }, text);
+    }
+  }
+
+  function setTest(on, weakOnly) {
+    test = on;
+    for (const n of all) {
+      n.shown = weakOnly ? mark[n.t] !== 0 : false;
+      n.open = weakOnly;
+    }
+    select(MAP);
+  }
+  $('#mLearn').onclick = () => { if (test) setTest(false); };
+  $('#mTest').onclick = () => { if (!test) setTest(true); };
+  $('#weak').onclick = () => setTest(true, true);
+  $('#again').onclick = () => { mark = {}; save(); setTest(true); };
+  $('#open').onclick = () => { all.forEach((n) => { n.open = true; }); update(); };
+  $('#close').onclick = () => { all.forEach((n) => { n.open = false; }); select(MAP); };
+  const fit = () => { document.body.classList.toggle('narrow', document.body.clientWidth < 980); draw(); };
+  new ResizeObserver(fit).observe(map);
+  fit();
+  document.fonts.ready.then(draw);
+  update();
+})();
+</script>
+</body>
+</html>
