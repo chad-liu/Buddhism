@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玄奘：帶著一百個問題上路（影片）</title>
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  a.ext{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  a.ext:hover{border-bottom-style:solid}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:6px 0 22px;align-items:start}
+  figure{margin:0;background:var(--paper);border:1px solid var(--rule)}
+  figure img{display:block;width:100%;height:auto;background:#E3E1D6}  /* 依原圖比例完整顯示，不裁切 */
+  figure.wide{margin:6px 0 22px}
+  figure.wide img{height:auto;object-fit:contain}
+  figcaption{font-size:12px;line-height:1.55;color:var(--muted);padding:7px 10px}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+
+  .player{position:relative;margin:0 0 14px;background:#121830;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+  .player video{display:block;width:100%;height:100%}
+  .cover{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:none;font:inherit;color:#fff}
+  .cover img{display:block;width:100%;height:100%;object-fit:cover}
+  .cover span{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap;background:rgba(18,24,48,.88);border:1px solid #E3B34C;border-radius:999px;padding:2px 18px;font-size:14px;line-height:1.5;font-weight:500}
+  .cover:focus-visible,.chap button:focus-visible{outline:3px solid #E3B34C;outline-offset:-3px}
+  [hidden]{display:none!important}
+  .chap{list-style:none;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+  .chap li{margin:0}
+  .chap button{width:100%;height:100%;text-align:left;font:inherit;line-height:1.5;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;cursor:pointer;display:grid;grid-template-columns:3.4em 1fr}
+  .chap button:hover,.chap .on{border-color:var(--cinnabar)}
+  .chap .on{box-shadow:inset 4px 0 0 var(--cinnabar)}
+  .chap time{color:var(--cinnabar);font-variant-numeric:tabular-nums}
+  .chap span{grid-column:2;color:var(--muted);font-size:13px}
+  .script summary{width:max-content;margin:0 0 16px;padding:8px 22px;font-size:15px;background:var(--paper);border:1px solid var(--rule);border-radius:999px;cursor:pointer;list-style:none}
+  .script summary::-webkit-details-marker{display:none}
+  .script summary:hover{border-color:var(--cinnabar)}
+  .script summary::before{content:"▸ 顯示"}
+  .script[open] summary::before{content:"▾ 隱藏"}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">影片</p>
+  <h1>帶著一百個問題上路</h1>
+  <p class="lede">深入介紹玄奘的史料、論辯與譯場，寫給有佛學基礎的研究生。片長 14:32，有中文配音與字幕。</p>
+</header>
+<div class="player">
+  <video id="v" controls playsinline hidden></video>
+  <button class="cover" id="cover" type="button"><img src="../../../../media/xuanzang.jpg" alt="影片封面：背著經笈的玄奘走在山路上，標題「帶著一百個問題上路」，右下角是作者頭像"><span id="msg" role="status">▶ 播放影片（23 MB）</span></button>
+</div>
+<section><h2>章節</h2><ol class="chap"><li><button type="button" data-t="0.0"><time>0:00</time><b>開場</b><span>玉華寺的最後一部經</span></button></li><li><button type="button" data-t="45.5"><time>0:45</time><b>我們憑什麼認識他</b><span>《慈恩傳》與《續高僧傳》、出生與出發年份</span></button></li><li><button type="button" data-t="116.9"><time>1:56</time><b>長安解不開的結</b><span>地論與攝論之爭、為什麼是《瑜伽師地論》</span></button></li><li><button type="button" data-t="185.3"><time>3:05</time><b>出關</b><span>私往天竺、高昌國書、迦濕彌羅</span></button></li><li><button type="button" data-t="250.9"><time>4:10</time><b>那爛陀的課表</b><span>戒賢、聽講遍數、勝軍論師</span></button></li><li><button type="button" data-t="319.2"><time>5:19</time><b>三部失傳的書</b><span>《會宗論》《制惡見論》《三身論》與曲女城</span></button></li><li><button type="button" data-t="415.7"><time>6:55</time><b>一個二十幾個字的論證</b><span>唯識比量：三個限定詞與順璟的反例</span></button></li><li><button type="button" data-t="501.7"><time>8:21</time><b>譯場</b><span>譯場職司、新譯舊譯、五種不翻、呂澂的質疑</span></button></li><li><button type="button" data-t="606.1"><time>10:06</time><b>成唯識論，是誰的書</b><span>糅譯說、安慧與護法、一分無性之爭</span></button></li><li><button type="button" data-t="703.8"><time>11:43</time><b>最後十年</b><span>高宗朝的處境與身後的沉默</span></button></li><li><button type="button" data-t="769.8"><time>12:49</time><b>留下來的</b><span>譯經數量、日本法相宗、西域記與考古、法稱</span></button></li><li><button type="button" data-t="824.2"><time>13:44</time><b>疑問，就是道路</b><span>取定於祇洹</span></button></li></ol></section>
+<section><h2>旁白全文</h2><details class="script"><summary>旁白全文</summary><h3>開場</h3><p>西元六六四年正月，玉華寺。弟子們懇請老師，再譯一部大經。玄奘拿起梵本，譯了幾行，就把它合上了。他說，自己的氣力，已經辦不到了。一個月以後，他離開了人世。</p><p>我們熟悉的玄奘，是西遊記裡的唐僧，或者是意志過人的旅行家。可是，傳記裡說，他當年上路，是因為有一百多條教義上的疑問，在中國找不到答案。</p><p>今天，我們就跟著這些疑問走一趟。看他問了什麼，帶回什麼，又留下哪些，到現在還沒有定論的問題。</p><h3>我們憑什麼認識他</h3><p>先看史料。最詳細的，是慈恩傳，十卷。題名是弟子慧立撰寫，彥悰在西元六八八年補成。它文采動人，但是寫作的目的，本來就是彰顯老師。</p><p>另一部，是道宣的續高僧傳。道宣親自參加過玄奘的譯場，寫得比較早，也比較簡短。近年有學者，例如柯提克，主張應該多用官方史料和道宣，來檢驗慈恩傳。</p><p>差別有多大？光是出生，就有六〇〇年、六〇二年等幾種說法。出發的年份，傳記和玄奘自己的表文，都寫貞觀三年，也就是六二九年。</p><p>可是，他在路上見過西突厥的統葉護可汗，而這位可汗，一般認為在六二八年前後就死了。所以，有學者主張，他是貞觀元年，六二七年出發的。可汗的死期本身也有爭議，這個問題，還沒有定案。</p><h3>長安解不開的結</h3><p>那麼，他到底在疑惑什麼？當時的北方，盛行地論和攝論兩派。同樣講唯識，對最根本的一點，說法卻不同：阿賴耶識，究竟是真淨的，還是虛妄的？眾生的佛性，是本來就有，還是修行以後才有？</p><p>傳記裡舉的例子更細：阿賴耶識，是不是異熟的果報？聽聞佛法熏成的種子，最後會不會滅？這樣的爭論，有一百多條。</p><p>玄奘遍訪名師，發現大家各有宗旨，拿經典來核對，又互有出入。他的判斷是，漢地流傳的，只是法門的枝葉，不是根源。</p><p>根源在哪裡？他認定，是一部叫做十七地論的大書，也就是瑜伽師地論。當時的漢譯，只有零散的部分。所以，他西行的目標非常明確：找到全本，找到能講解它的人。</p><h3>出關</h3><p>他向朝廷申請出國，沒有獲准。他就自己走了。後來他在表文裡承認，這是冒越憲章，私往天竺。</p><p>過了玉門關，他在沙漠裡打翻水袋，四夜五天，滴水未進。他本來已經往回走了十多里，想起自己發過的願，又掉轉馬頭。傳記留下這句話：寧可就西而死，豈歸東而生。</p><p>到了高昌，國王麴文泰想把他留下來。他絕食三天，國王才答應放行，還和他結為兄弟，寫了二十四封國書，請沿途各國照應。這趟旅程，靠的不只是意志，也靠綠洲王國和突厥的外交網絡。</p><p>一路上，他邊走邊學。在迦濕彌羅，他學俱舍論和順正理論，也學因明和聲明。到達那爛陀以前，他已經是熟悉說一切有部的學者了。</p><h3>那爛陀的課表</h3><p>那爛陀寺的住持戒賢，年事已高，人們尊稱他為正法藏。他精通的，正是瑜伽師地論。玄奘要找的書和人，都在這裡。</p><p>慈恩傳留下了一張課表：瑜伽論聽了三遍；順正理論一遍；顯揚論、對法論各一遍；因明、聲明、集量論，各兩遍；中論、百論，各三遍。</p><p>這張課表很值得細讀。瑜伽是主軸，但是中觀的中論和百論，他也聽了三遍，份量一樣重。集量論，是陳那的知識論。聲明，是梵文文法。這是一套以語言和邏輯為基礎，兼通空有的訓練。</p><p>他也沒有停在一個地方。離開那爛陀以後，他繞行東印度和南印度，又跟隨勝軍論師，學了兩年唯識的著作。後面我們會看到，這位勝軍，可能比傳統所說的更重要。</p><h3>三部失傳的書</h3><p>玄奘在印度，用梵文寫過三部論，可惜全部失傳。我們只能從傳記，推想它們的內容。</p><p>第一部，是會宗論。當時有位師子光，用中論和百論，來破斥瑜伽。玄奘認為，中觀所破的，只是遍計所執性；它沒有談到依他起性和圓成實性，不等於否定了它們。兩家各有用意，並不衝突。</p><p>請注意，這是站在瑜伽行派的立場，來安頓中觀。中觀學者，未必會同意。清辨和護法兩系的空有之爭，並沒有因此結束。</p><p>第二部，是制惡見論，反駁正量部對大乘的批評。戒日王讀了非常讚賞，於是在曲女城召開大會。第三部三身論，是為鳩摩羅王寫的，講佛的功德。</p><p>傳記說，大會十八天，沒有一個人敢出來辯論。但是，同一部傳記也記載，國王下令，傷害法師的人要斬首，毀罵他的人要割舌，只有正當申辯的不在此限。</p><p>更有意思的是，玄奘晚年，寫信給印度的慧天法師，信裡回憶，曲女城的大會上，兩人當面交鋒，往復之間，詞氣不無高下。看來，現場並不是一片沉默。讀傳記，就要這樣互相對照。</p><h3>一個二十幾個字的論證</h3><p>窺基說，老師在這場大會上，立了一個論證，叫做唯識比量。奇怪的是，慈恩傳並沒有記下它的內容。</p><p>它是這樣說的。宗：真故極成色，不離於眼識。因：自許初三攝，眼所不攝故。喻：猶如眼識。</p><p>白話來說：在勝義的層次上，雙方都承認的顏色，離不開眼識。因為，它屬於眼根、色境、眼識這一組，卻又不是眼根。就像眼識自己一樣。</p><p>真正的功夫，在三個限定詞。真故，表示談的是勝義，避開違背常識的過失。極成，表示只談雙方共許的色。自許，表示這個理由，是按照我方的說法。</p><p>但是，問題也在這裡。理由帶著自許，還能說服對手嗎？新羅的順璟，就用同樣的格式，推出相反的結論：色，一定離開眼識，就像眼根一樣。窺基為老師辯護，歷代註解不斷。現代學者也還在討論，它是嚴謹的證明，還是精巧的辯論技術。</p><h3>譯場</h3><p>六四五年正月，他帶著六百五十七部梵本，回到長安。唐太宗勸他還俗做官，他婉拒了。太宗又要他寫一部西域的見聞，這就是大唐西域記。皇帝當時，正關心著西域。</p><p>同年夏天，譯場在弘福寺成立。證義十二人，審查義理；綴文九人，整理文字；另外有字學一人，證梵語梵文一人，還有筆受和書手。從前常常是外國僧人主譯，靠別人傳話；現在，主譯自己就精通兩種語言。</p><p>他改了許多舊譯名：眾生改為有情，五陰改為五蘊，觀世音改為觀自在。常聽到的五種不翻，也歸在他名下。可是，現存的紀錄，要到他去世一百多年以後才出現，能不能直接當成他說的話，學者還在檢討。</p><p>翻譯大般若經的時候，梵本有二十萬頌，弟子們請他刪去重複的部分。他本來想答應，夜裡卻作了可怕的惡夢，於是決定，一個字也不刪。三種梵本互相校對，前後將近四年，譯成六百卷。</p><p>精確，不等於沒有立場。近代學者呂澂就主張，玄奘有些論書的譯文，是用後來的學說，改寫了原來的用語。也有人不同意，認為他手上的梵本，可能本來就和今天看到的不一樣。譯文和學說的關係，至今還在討論。</p><h3>成唯識論，是誰的書</h3><p>最能說明這個問題的，是六五九年的成唯識論。照窺基的說法，世親的唯識三十頌，在印度有十家註解。老師本來打算分別譯出，是他請求把十家合成一部，並且以護法的說法為正義。</p><p>原來的四位助手，因此只剩下窺基一個人。整個法相宗的正統，就建立在這段記載上。</p><p>可是，十家的註解，現在只有安慧的梵本保存下來。佐久間秀範比對以後認為，玄奘的一些重要學說，和安慧相當接近。也就是說，窺基標記的，這是護法，那是安慧，不能照單全收。傳記裡還有一條線索：玄奘跟隨過的勝軍，早年正是安慧的學生。</p><p>山部能宜在二〇二〇年，又提出一個假設：這部書，也許本來就有一個印度的底本，格式和它相似，不一定是在長安才揉合起來的。這還只是假設，但是它提醒我們，讀成唯識論，要把玄奘、窺基和護法，分開來看。</p><p>爭議在當時就有了。譯場的證義名單上，排在第一位的靈潤，後來寫文章，列出新譯和舊譯的十四點不同，反對有一類眾生永遠不能成佛的說法。神泰又寫文章反駁他。新的經典，並沒有結束舊的疑問，而是把它推向更深的地方。</p><h3>最後十年</h3><p>晚年的玄奘，在傳記裡備受尊榮。歷史學者劉淑芬，卻讀出另一種處境。她認為，高宗即位以後，玄奘被看成是輔政舊臣一系的人，日子並不好過。</p><p>六五六年，皇帝派六位大臣，看閱他的譯文，隨事潤色。傳記說，這是玄奘爭取來的榮譽；劉淑芬則認為，其中有監督的意味。</p><p>第二年，他請求到少林寺禪修和翻譯，沒有獲准。皇帝還指示，沒有譯過的先翻，已經有舊譯的，放在後面。六五九年，他搬到偏遠的玉華寺，專心翻譯大般若經。</p><p>他去世以後，傳記說，送葬的有一百多萬人。劉淑芬注意到的，卻是傳記沒有寫的：沒有官員參加的紀錄，沒有諡號，也沒有塔銘。同一件事，要看寫了什麼，也要看沒寫什麼。</p><h3>留下來的</h3><p>十九年，七十五部，一千三百三十五卷。不過，道宣也惋惜地說，他帶回來的經典，還有一大半沒有譯出來。</p><p>大毘婆沙論、順正理論這些論書，梵本大多已經失傳，今天研究說一切有部，離不開他的漢譯。法相宗在中國，幾代以後就衰落了，卻由道昭等人傳到日本，一直延續到現在。</p><p>大唐西域記，更有了意外的用途。十九世紀，它被譯成法文，英國人康寧漢，就拿著譯本，去尋找那爛陀等佛教遺址。</p><p>沒有解開的問題也還很多。例如，他為什麼從來沒有提到法稱？是法稱當時還不出名，還是他知道，卻沒有說？</p><h3>疑問，就是道路</h3><p>回到玉華寺。玄奘合上了那部大寶積經。二十多歲時的一百多條疑問，他解開了嗎？</p><p>有些，他找到了答案。有些，他的答案，又成為後人新的疑問。後人也用他當年的方法對待他：回到原文，比對各本，不輕易相信任何一家的說法。</p><p>當年他說，要把這些疑問，取定於祇洹，回到佛法的源頭去求證。也許，這才是玄奘留給研究者，最重要的一件東西：不是結論，而是為了一個疑問，願意走多遠。</p></details></section>
+<section><h2>延伸閱讀</h2><ul><li><a class="wl" href="../../../3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9/3.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99/%E6%B3%95%E7%9B%B8%E5%94%AF%E8%AD%98%E5%AE%97/01.%E7%8E%84%E5%A5%98%28602~664%29.html">玄奘(602~664)</a>：生平、思想與譯業</li><li><a class="wl" href="../../../3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9/3.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99/%E6%B3%95%E7%9B%B8%E5%94%AF%E8%AD%98%E5%AE%97/%E7%8E%84%E5%A5%98%E7%9A%84%E8%AA%9E%E8%A8%80%E4%B9%8B%E8%B7%AF%EF%BC%9A%E5%BE%9E%E9%95%B7%E5%AE%89%E5%88%B0%E6%9B%B2%E5%A5%B3%E5%9F%8E.html">玄奘的語言之路</a>：他怎麼學會梵文，又怎麼用它論辯</li><li><a class="wl" href="../../../3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9/3.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99/%E6%B3%95%E7%9B%B8%E5%94%AF%E8%AD%98%E5%AE%97/02.%E7%AA%BA%E5%9F%BA%28632~682%29.html">窺基(632~682)</a>：《成唯識論》糅譯說的記錄者</li><li><a class="wl" href="../../../3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9/2.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98/%E5%94%AF%E8%AD%98/07.%E6%88%92%E8%B3%A2%28%E7%B4%84529~645%29%EF%BC%9A%E9%82%A3%E7%88%9B%E9%99%80%E5%AF%BA%E9%AB%98%E5%83%A7%E3%80%81%E7%8E%84%E5%A5%98%E7%9A%84%E5%8D%B0%E5%BA%A6%E4%BD%9B%E5%AD%B8%E5%B0%8E%E5%B8%AB.html">戒賢</a>：那爛陀寺的老師</li><li><a class="wl" href="../../../3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9/2.%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98/%E5%94%AF%E8%AD%98/08.%E5%AE%89%E6%85%A7%28%E7%B4%84%E4%BA%94%E8%87%B3%E5%85%AD%E4%B8%96%E7%B4%80%29%EF%BC%9A%E5%8D%B0%E5%BA%A6%E5%94%AF%E8%AD%98%E5%AD%B8%E7%9A%84%E9%87%8D%E8%A6%81%E8%AB%96%E5%B8%AB.html">安慧</a>：註解的梵本保存至今的論師</li><li><a class="wl" href="../../../4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8/6.%E7%91%9C%E4%BC%BD%E8%A1%8C%E7%B3%BB%28%E5%94%AF%E8%AD%98%29/%E3%80%8A%E6%88%90%E5%94%AF%E8%AD%98%E8%AB%96%E3%80%8B%E8%A7%A3%E8%AA%AA%EF%BC%88%E7%B0%A1%E5%A0%B1%EF%BC%8F%E9%80%B2%E9%9A%8E%EF%BC%89.html">《成唯識論》解說（簡報／進階）</a>：這部論的結構與要義</li><li><a class="wl" href="../../../8.%E5%85%B6%E4%BB%96%E8%B3%87%E6%96%99/%E8%80%83%E5%8F%A4/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98.html">大唐西域記</a>：西域記與印度考古</li><li><a class="wl" href="%E5%94%AF%E8%AD%98%E5%AD%B8%E5%85%A5%E9%96%80%EF%BC%9A%E8%AA%B0%E7%95%AB%E4%BA%86%E9%80%99%E5%80%8B%E4%B8%96%E7%95%8C%EF%BC%88%E5%BD%B1%E7%89%87%EF%BC%89.html">唯識學入門：誰畫了這個世界（影片）</a>：對三性、八識還不熟，可以先看這一支</li></ul></section>
+<section><h2>主要依據</h2><ul><li>慧立、彥悰《大唐大慈恩寺三藏法師傳》，T50, no. 2053（出發、那爛陀課表、曲女城、致慧天書、譯場、晚年）</li><li>道宣《續高僧傳》卷四，T50, no. 2060</li><li>智昇《開元釋教錄》卷八，T55, no. 2154（譯經部卷數、「自量氣力不復辦此」）</li><li>窺基《因明入正理論疏》卷中，T44, no. 1840（唯識比量）；贊寧《宋高僧傳》卷四（順璟）</li><li>窺基《成唯識論掌中樞要》卷上，T43, no. 1831（糅譯的緣起）</li><li>Jeffrey Kotyk, “Chinese State and Buddhist Historical Sources on Xuanzang,” <i>T’oung Pao</i> 105 (2019)</li><li>劉淑芬〈玄奘的最後十年（655–664）──兼論總章二年（669）改葬事〉，《中華文史論叢》第 95 輯</li><li>Hidenori S. Sakuma（佐久間秀範）論安慧與玄奘學說之近似，<i>JIABS</i> 29.2</li><li>山部能宜（Nobuyoshi Yamabe）重探《成唯識論》「糅譯」說，<i>Hualin International Journal of Buddhist Studies</i> 3.1 (2020)</li></ul></section>
+<footer>配音為電腦合成語音。年代與學說依通行研究，有爭議處已在片中說明；引文採《大正藏》，標點為後加。人物為示意圖，路線為示意。地圖海岸線資料：Natural Earth。</footer>
+</div>
+<script>
+// 網站主機不支援分段下載（Range），直接播放會無法拖曳進度、iPhone 可能無法播放，
+// 所以先把整個檔案下載完，再從記憶體播放
+(function () {
+  const SRC = '../../../../media/xuanzang.mp4';
+  const v = document.getElementById('v'), cover = document.getElementById('cover'), msg = document.getElementById('msg');
+  const items = Array.from(document.querySelectorAll('.chap button'));
+  let state = 'idle', start = 0;
+
+  function show(url) {
+    state = 'ready';
+    v.src = url;
+    v.hidden = false;
+    cover.hidden = true;
+    v.addEventListener('loadedmetadata', function () { v.currentTime = start; }, { once: true });
+    v.play().catch(function () {});   // 瀏覽器不准自動播放時，使用者按播放鍵即可
+  }
+
+  async function load() {
+    if (state !== 'idle') return;
+    if (location.protocol === 'file:') { show(SRC); return; }
+    state = 'loading';
+    msg.textContent = '下載中…';
+    try {
+      const res = await fetch(SRC);
+      if (!res.ok) throw new Error(res.status);
+      const total = +res.headers.get('content-length'), reader = res.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const step = await reader.read();
+        if (step.done) break;
+        parts.push(step.value);
+        got += step.value.length;
+        msg.textContent = '下載中… ' + (total ? Math.min(100, Math.round(got / total * 100)) + '%' : Math.round(got / 1e6) + ' MB');
+      }
+      show(URL.createObjectURL(new Blob(parts, { type: 'video/mp4' })));
+    } catch (e) {
+      state = 'idle';
+      msg.textContent = '下載失敗，按這裡重試';
+    }
+  }
+
+  cover.addEventListener('click', load);
+  items.forEach(function (b) {
+    b.addEventListener('click', function () {
+      start = +b.dataset.t;
+      if (state === 'ready') { v.currentTime = start; v.play().catch(function () {}); } else load();
+      document.querySelector('.player').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+  v.addEventListener('timeupdate', function () {
+    const now = items.filter(function (b) { return +b.dataset.t <= v.currentTime + .1; }).pop();
+    items.forEach(function (b) { b.classList.toggle('on', b === now); });
+  });
+})();
+</script>
+</body>
+</html>
