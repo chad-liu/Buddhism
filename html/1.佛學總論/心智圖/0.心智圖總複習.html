@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心智圖總複習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--green:#2B5A4B;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:40px 24px 72px}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(28px,5vw,38px);letter-spacing:.12em;line-height:1.4;margin:0 0 6px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:60ch}
+  button{font:inherit;font-size:15px;line-height:1.5;color:var(--ink-black);background:var(--paper);border:1px solid var(--rule);padding:7px 16px;cursor:pointer}
+  button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+  button.main{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+  button.main:hover{background:var(--ink-black);border-color:var(--ink-black);color:#fff}
+  button:disabled{opacity:.45;cursor:default;color:var(--ink-black);border-color:var(--rule);background:var(--paper)}
+  a{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  a:hover{border-bottom-style:solid}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .now{margin:22px 0 30px;padding:16px 0;border:solid var(--rule);border-width:1px 0}
+  .now p{margin:0 0 10px;font-size:16px}
+
+  .maps{list-style:none;margin:0;padding:0}
+  .maps li{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:4px 32px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .maps h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:20px;letter-spacing:.05em;line-height:1.5;margin:0}
+  .maps p{margin:0;font-size:14.5px;color:var(--muted)}
+  .meter{display:flex;height:10px;background:var(--paper);border:1px solid var(--rule)}
+  .meter i{background:var(--green)}
+  .meter i + i{background:var(--cinnabar)}
+  .maps .num{font-size:13.5px;margin-top:4px}
+  .foot{color:var(--muted);font-size:13px;margin:22px 0 0}
+
+  .prog{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px;color:var(--muted);font-size:14px}
+  .card{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--c);padding:22px 26px 24px;min-height:320px;display:flex;flex-direction:column;align-items:flex-start}
+  .card .path{margin:0;color:var(--c);font-size:14.5px}
+  .card .q{font-family:"Noto Serif TC",serif;font-weight:600;font-size:26px;line-height:1.5;margin:6px 0 20px}
+  .card.done .q{font-size:17px;margin-bottom:8px}
+  .card h2{font-family:"Noto Serif TC",serif;font-weight:700;font-size:26px;letter-spacing:.06em;line-height:1.5;margin:0 0 4px;color:var(--c)}
+  .card h2 span{font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:14px;letter-spacing:0;color:var(--muted);margin-left:10px}
+  .card p.d{margin:0 0 4px;font-size:16px;max-width:42em}
+  .card .rel{margin:0 0 4px;color:var(--muted);font-size:14.5px;max-width:42em}
+  .card .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0;font-size:14.5px}
+  .card .acts{margin-top:auto;padding-top:18px}
+  .card ul{margin:4px 0 0;padding-left:1.3em}
+  :focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px}
+  @media (max-width:640px){
+    .wrap{padding:24px 16px 56px}
+    .maps li{grid-template-columns:minmax(0,1fr)}
+    .card{padding:16px 16px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>心智圖總複習</h1>
+  <p class="lede">依順序讀每一張心智圖，用圖裡的「回想」練習；忘記的節點會集中到這裡，混在一起再練。</p>
+</header>
+
+<main id="home">
+  <div class="now">
+    <p id="tip" role="status">載入中…</p>
+    <div class="acts"><button id="weak"></button><button id="mix"></button></div>
+  </div>
+  <ol class="maps" id="maps"></ol>
+  <p class="foot">紀錄只存在這台裝置的瀏覽器裡，換裝置或清除瀏覽資料就看不到。</p>
+</main>
+
+<section id="play" hidden aria-label="練習">
+  <div class="prog"><span id="count"></span><button id="quit">結束練習</button></div>
+  <div class="card" id="card" aria-live="polite"></div>
+</section>
+</div>
+<script>
+// 題目由 build.js 從各張心智圖抽出（search/mindmaps.json）；練習紀錄和心智圖共用：
+//   bd.mind.<圖的 id> = { 節點名稱: 1 記得／0 忘了 }，bd.mind.date = { 圖的 id: 最近練習日期 }
+(async () => {
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const read = (k) => { try { return JSON.parse(localStorage.getItem('bd.mind.' + k)) || {}; } catch (e) { return {}; } };
+  const write = (k, name, v) => { try { localStorage.setItem('bd.mind.' + k, JSON.stringify({ ...read(k), [name]: v })); } catch (e) {} };
+  const link = (name, path) => { const a = el('a', name); a.href = '/#f=' + encodeURIComponent(path); a.target = '_top'; return a; };
+  const day = () => new Date().toLocaleDateString('sv');     // YYYY-MM-DD
+  const MIX = 20;
+
+  let maps;
+  try {
+    const r = await fetch('/search/mindmaps.json');
+    if (!r.ok) throw new Error(r.status);
+    maps = await r.json();
+  } catch (e) { $('#tip').textContent = '題目載入失敗，請重新整理頁面。'; $('.acts').hidden = true; return; }
+  const cards = maps.flatMap((m) => m.nodes.map((n) => ({ ...n, m })));
+
+  const ago = (d) => {
+    const n = Math.round((Date.parse(day()) - Date.parse(d)) / 864e5);
+    return n <= 0 ? '今天' : n === 1 ? '昨天' : n + ' 天前';
+  };
+  const weakCards = () => cards.filter((c) => read(c.m.id)[c.t] === 0);
+  const seenCards = () => { const seen = maps.filter((m) => m.nodes.some((n) => n.t in read(m.id))); return cards.filter((c) => seen.includes(c.m)); };
+
+  function home() {
+    $('#home').hidden = false;
+    $('#play').hidden = true;
+    const date = read('date'), weak = weakCards().length, seen = seenCards().length;
+    let next;                                        // 第一張還沒練過的圖
+    $('#maps').replaceChildren(...maps.map((m) => {
+      const mark = read(m.id), ok = m.nodes.filter((n) => mark[n.t] === 1).length, no = m.nodes.filter((n) => mark[n.t] === 0).length;
+      if (!ok && !no) next = next || m;
+      const li = el('li'), info = el('div'), h = el('h2'), stat = el('div'), bar = el('div', '', 'meter');
+      h.append(link(m.t, m.p));
+      info.append(h, el('p', m.d));
+      for (const n of [ok, no]) { const i = el('i'); i.style.width = n / m.nodes.length * 100 + '%'; bar.append(i); }
+      stat.append(bar, el('p', !ok && !no ? '還沒練過，共 ' + m.nodes.length + ' 個'
+        : '記得 ' + ok + '，忘了 ' + no + '，共 ' + m.nodes.length + ' 個' + (date[m.id] ? '・' + ago(date[m.id]) : ''), 'num'));
+      li.append(info, stat);
+      return li;
+    }));
+    const tip = $('#tip');
+    if (weak) tip.textContent = '有 ' + weak + ' 個節點上次忘了，先把它們練熟。';
+    else if (next) tip.replaceChildren(seen ? '沒有忘記的節點，可以接著練：' : '還沒有練習紀錄，從這一張開始：', link(next.t, next.p));
+    else tip.textContent = '每一張都練過，也沒有忘記的節點。隔幾天再混合練一次。';
+    $('#weak').textContent = '練忘記的（' + weak + '）';
+    $('#weak').disabled = !weak;
+    $('#weak').className = weak ? 'main' : '';
+    $('#mix').textContent = '混合練 ' + Math.min(MIX, seen || MIX) + ' 題';
+    $('#mix').disabled = !seen;
+    $('#mix').title = '從練過的圖裡隨機抽題';
+  }
+
+  let queue = [], at = 0, lost = [];
+  function start(list, max) {
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    queue = list.slice(0, max); at = 0; lost = [];
+    $('#home').hidden = true;
+    $('#play').hidden = false;
+    show(false);
+    scrollTo(0, 0);
+  }
+  const btn = (text, fn, cls) => { const b = el('button', text, cls); b.onclick = fn; return b; };
+  function show(open) {
+    const c = queue[at], card = $('#card'), acts = el('div', '', 'acts');
+    $('#count').textContent = '第 ' + (at + 1) + '／' + queue.length + ' 題';
+    $('#quit').hidden = false;
+    card.className = 'card' + (open ? ' done' : '');
+    card.style.setProperty('--c', c.c);
+    card.replaceChildren(el('p', [c.m.t, ...c.up].join(' › '), 'path'), el('p', c.q, 'q'));
+    if (!open) acts.append(btn('翻開答案', () => show(true), 'main'));
+    else {
+      const h = el('h2', c.t);
+      if (c.o) h.append(el('span', c.o));
+      card.append(h, el('p', c.d, 'd'));
+      if (c.r) card.append(el('p', '關係：' + c.r, 'rel'));
+      if (c.to) { const p = el('p', '', 'links'); p.append(...c.to.map(([n, path]) => link(n + ' →', path))); card.append(p); }
+      acts.append(btn('記得', () => answer(1)), btn('忘了', () => answer(0)));
+    }
+    card.append(acts);
+    acts.firstChild.focus({ preventScroll: true });
+  }
+  function answer(v) {
+    const c = queue[at];
+    write(c.m.id, c.t, v);
+    write('date', c.m.id, day());
+    if (!v) lost.push(c);
+    if (++at < queue.length) show(false); else end();
+  }
+  function end() {
+    const card = $('#card'), acts = el('div', '', 'acts');
+    $('#count').textContent = '練完了';
+    $('#quit').hidden = true;
+    card.className = 'card';
+    card.style.setProperty('--c', 'var(--ink-black)');
+    card.replaceChildren(el('p', queue.length + ' 題中記得 ' + (queue.length - lost.length) + ' 題', 'q'));
+    if (lost.length) {
+      const ul = el('ul');
+      for (const c of lost) { const li = el('li', c.t + '：'); li.append(link(c.m.t, c.m.p)); ul.append(li); }
+      card.append(el('p', '這幾個還不熟，可以回到圖裡看它的位置：', 'd'), ul);
+      acts.append(btn('再練這 ' + lost.length + ' 題', () => start([...lost]), 'main'));
+    }
+    acts.append(btn('回總覽', home, lost.length ? '' : 'main'));
+    card.append(acts);
+    acts.firstChild.focus({ preventScroll: true });
+  }
+
+  $('#weak').onclick = () => start(weakCards());
+  $('#mix').onclick = () => start(seenCards(), MIX);
+  $('#quit').onclick = home;
+  addEventListener('storage', () => { if (!$('#home').hidden) home(); });     // 在心智圖裡練習後同步
+  home();
+})();
+</script>
+</body>
+</html>

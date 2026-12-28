@@ -241,3 +241,21 @@ for (const t of tree) {
 }
 fs.writeFileSync(path.join(SEARCH, 'decks.json'), JSON.stringify(decks));
 console.log('已產生簡報索引：' + decks.length + ' 份');
+
+/* ---------- 心智圖總複習 ---------- */
+// 產生 search/mindmaps.json，給「心智圖總複習」頁使用。檔名有「（心智圖）」的頁面都會收進來，
+// 題目直接取自頁面裡的 `const MAP = {...}`，新增或修改心智圖不必另外登記
+const maps = pages.map((p) => p[0]).filter((p) => p.endsWith('（心智圖）.html')).sort(byNumber).map((p) => {
+  const [, code] = fs.readFileSync(path.join(ROOT, p), 'utf8').match(/<script>([\s\S]*?const MAP = [\s\S]*?)\/\* ===== 程式/);
+  const M = new Function(code + '; return MAP;')();
+  const nodes = [];
+  (function walk(kids, up, c) {
+    for (const n of kids) {
+      nodes.push({ t: n.t, q: n.q, o: n.o, d: n.d, r: n.r, to: n.to, c: n.c || c, up });
+      walk(n.kids || [], [...up, n.t], n.c || c);
+    }
+  })(M.kids, [], '');
+  return { p, id: M.id, t: M.t, d: M.d, nodes };
+});
+fs.writeFileSync(path.join(SEARCH, 'mindmaps.json'), JSON.stringify(maps));
+console.log('已產生心智圖題目：' + maps.length + ' 張，' + maps.reduce((n, m) => n + m.nodes.length, 0) + ' 題');
