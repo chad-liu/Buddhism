@@ -9,37 +9,278 @@
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;background:#FFFDF7;color:#2E2420;line-height:1.8;
-    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-  main{max-width:1120px;margin:0 auto;padding:40px 20px 72px}
-  h1{font-family:"LXGW WenKai TC","Noto Sans TC",sans-serif;font-weight:700;font-size:clamp(32px,5vw,50px);
-    letter-spacing:.12em;text-align:center;line-height:1.3;margin:0 0 24px}
-  .comic{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  body{margin:0;background:#FFFDF7;color:#2E2420;line-height:1.8;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  main{max-width:1120px;margin:0 auto;padding:28px 20px 110px}
+  header{text-align:center;margin-bottom:18px}
+  h1,h2,.names,.bar{font-family:"LXGW WenKai TC","Noto Sans TC",sans-serif;font-weight:700}
+  h1{font-size:22px;letter-spacing:.1em;color:#B63A35;margin:0 0 10px;line-height:1.4}
+  .names{display:none;flex-wrap:wrap;justify-content:center;gap:6px}
+  .names button{font:inherit;font-size:15px;color:#5A4A42;background:none;border:1px solid #D9CDBB;border-radius:8px;padding:4px 11px;cursor:pointer}
+  .names button:hover{border-color:#B63A35;color:#A2322D}
+  .names button[aria-current]{background:#B63A35;border-color:#B63A35;color:#fff}
+  h2{font-size:clamp(30px,4.6vw,46px);letter-spacing:.12em;text-align:center;line-height:1.3;margin:0 0 18px}
+  .page{margin-bottom:64px}
+  .comic{display:grid;grid-template-columns:1fr 1fr;gap:16px;touch-action:pan-y pinch-zoom}
   .comic img{display:block;width:100%;height:auto}
-  .save{text-align:center;margin:24px 0 36px}
-  .save a{display:inline-block;background:#B63A35;color:#fff;text-decoration:none;font-weight:500;padding:9px 22px;border-radius:8px}
-  .save a:hover{background:#962C28}
-  .note{max-width:44em;margin:0 auto;font-size:15px;color:#5A4A42}
-  .note p{margin:0 0 10px}
-  .note a{color:#A2322D}
+  .note{max-width:44em;margin:22px auto 0;font-size:15px;color:#5A4A42}
+  .note p{margin:0 0 8px}
+  a{color:#A2322D}
+  summary{cursor:pointer;color:#A2322D}
+  .about{max-width:44em;margin:28px auto 0;padding-top:16px;border-top:1px solid #E4DACA;font-size:14px;color:#5A4A42}
+  .bar{display:none;position:fixed;left:0;right:0;bottom:0;background:#FFFDF7;border-top:1px solid #D9CDBB;padding:8px 16px;justify-content:center;align-items:center;gap:18px}
+  .bar button{font:inherit;font-size:18px;min-width:118px;min-height:46px;color:#fff;background:#B63A35;border:0;border-radius:10px;cursor:pointer}
+  .bar button:hover{background:#962C28}
+  .bar button:disabled{background:#E9E0D2;color:#7D6F64;cursor:default}
+  .bar span{min-width:4.6em;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
   :focus-visible{outline:3px solid #B9651B;outline-offset:3px}
-  @media (max-width:700px){main{padding:28px 12px 56px} .comic{grid-template-columns:1fr}}
+  .js .names,.js .bar{display:flex}
+  .js .page{display:none;margin:0}
+  .js .page.on{display:block}
+  @media (prefers-reduced-motion:no-preference){
+    .page.next{animation:next .28s ease-out} .page.prev{animation:prev .28s ease-out}
+    @keyframes next{from{opacity:0;transform:translateX(44px)}} @keyframes prev{from{opacity:0;transform:translateX(-44px)}}
+  }
+  html{overflow-x:clip}
+  @media (max-width:700px){main{padding:18px 12px 100px} .comic{grid-template-columns:1fr;gap:12px} .names button{font-size:14px;padding:3px 8px} .bar{gap:6px;padding:8px 68px 8px 10px} .bar button{min-width:96px} .bar span{min-width:4em}}
 </style>
 </head>
 <body>
 <main>
-<h1>佛陀的一生</h1>
-<div class="comic">
-  <img src="media/佛陀的一生_1.png" width="1000" height="960" alt="第一格，皇宮裡。王子悉達多問：「父王，牆外面有什麼？」國王張開雙手擋住窗戶，流著汗說：「沒、沒什麼好看的！」">
-  <img src="media/佛陀的一生_2.png" width="1000" height="960" alt="第二格，城外。王子在車上看見老人、病人、被抬走的死者，遠處還有一位捧缽的修行人。王子問：「我也會變成這樣嗎？」車夫車匿回答：「人人都會。」">
-  <img src="media/佛陀的一生_3.png" width="1000" height="960" alt="第三格，菩提樹下。佛陀在晨星下靜坐，旁邊是他苦行六年、瘦得見骨的回憶。他說：「原來苦有原因，也有辦法止息。」">
-  <img src="media/佛陀的一生_4.png" width="1000" height="960" alt="第四格，兩棵娑羅樹之間。佛陀側臥在榻上，弟子圍繞。阿難流著淚問：「您走了，我們靠誰？」佛陀說：「靠你們自己，靠我教過的法。」">
-</div>
-<p class="save"><a href="media/佛陀的一生_四格漫畫.png" download>下載整張漫畫（PNG）</a></p>
-<div class="note">
-  <p>漫畫依傳統佛傳改編，對白是為漫畫寫的。出城看見老、病、死與修行人的「四門出遊」，是傳統佛傳中著名的故事，不一定是史實；二十九歲出家、三十五歲成道、八十歲入滅，也是傳統的說法。</p>
-  <p>第四格的回答，取自佛陀臨終前要弟子依靠自己、依靠法的教誨，見<a href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F0.%E4%BD%9B%E7%B6%93%E5%8E%9F%E5%85%B8%2F1.%E6%97%A9%E6%9C%9F%E7%B6%93%E5%85%B8%2F%E3%80%8A%E9%95%B7%E9%98%BF%E5%90%AB%E7%B6%93%E3%80%8B.html" target="_top">《長阿含經》</a>的〈遊行經〉。完整生平請看<a href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F1.%E5%8E%9F%E5%A7%8B%E4%BD%9B%E6%95%99%2F1.%E4%BD%9B%E9%99%80%2F%E9%87%8B%E8%BF%A6%E7%89%9F%E5%B0%BC%E4%BD%9B%E7%94%9F%E5%B9%B3%E5%A4%A7%E4%BA%8B%E8%A8%98.html" target="_top">釋迦牟尼佛生平大事記</a>。</p>
+<header>
+  <h1>佛陀的一生</h1>
+  <nav class="names" id="names" aria-label="選頁"></nav>
+</header>
+<section class="page" id="p1" aria-label="第 1 頁，誕生">
+  <h2>誕生</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_01-1.webp" width="1000" height="960" alt="第一格：摩耶夫人夢見一頭白象，不久就懷了身孕。">
+    <img src="media/佛陀的一生_01-2.webp" width="1000" height="960" alt="第二格：回娘家待產的路上，她在藍毗尼園的無憂樹下，生下了王子悉達多。">
+    <img src="media/佛陀的一生_01-3.webp" width="1000" height="960" alt="第三格：傳說他一出生就走了七步，每一步都開出一朵蓮花。">
+    <img src="media/佛陀的一生_01-4.webp" width="1000" height="960" alt="第四格：仙人阿私陀來看相，抱著小王子，忽然流下眼淚。">
+  </div>
+  <div class="note">
+    <p>白象入夢、步步生蓮和仙人看相，都是佛傳裡的傳說，用來表達後人對佛陀的敬仰。</p>
+    <p><a href="media/佛陀的一生_第01頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>摩耶夫人夢見一頭白象，不久就懷了身孕。「好美的白象……」</li>
+      <li>回娘家待產的路上，她在藍毗尼園的無憂樹下，生下了王子悉達多。「是個小王子！」</li>
+      <li>傳說他一出生就走了七步，每一步都開出一朵蓮花。「天上天下，唯我獨尊！」</li>
+      <li>仙人阿私陀來看相，抱著小王子，忽然流下眼淚。「他命不好嗎？」「他將來會成佛，可惜我等不到了。」</li>
+    </ol></details>
+  </div>
+</section>
+<section class="page" id="p2" aria-label="第 2 頁，宮中歲月">
+  <h2>宮中歲月</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_02-1.webp" width="1000" height="960" loading=lazy alt="第一格：母親在他出生七天後過世，姨母摩訶波闍波提把他帶大。">
+    <img src="media/佛陀的一生_02-2.webp" width="1000" height="960" loading=lazy alt="第二格：春耕那天，小王子看見鳥兒啄食小蟲，獨自到樹下靜靜坐著。">
+    <img src="media/佛陀的一生_02-3.webp" width="1000" height="960" loading=lazy alt="第三格：堂弟提婆達多射下一隻雁，悉達多把牠救了起來。">
+    <img src="media/佛陀的一生_02-4.webp" width="1000" height="960" loading=lazy alt="第四格：他長大、娶妻，父王只讓他看見美好的事，煩惱全擋在牆外。">
+  </div>
+  <div class="note">
+    <p>小時候在樹下靜坐，早期經典裡佛陀自己提過；救雁的故事出自後來的佛傳。</p>
+    <p><a href="media/佛陀的一生_第02頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>母親在他出生七天後過世，姨母摩訶波闍波提把他帶大。「別怕，我會把你當自己的孩子。」</li>
+      <li>春耕那天，小王子看見鳥兒啄食小蟲，獨自到樹下靜靜坐著。「他坐著一動也不動，在想什麼呢？」</li>
+      <li>堂弟提婆達多射下一隻雁，悉達多把牠救了起來。「是我射中的！」「救牠的人，才該擁有牠。」</li>
+      <li>他長大、娶妻，父王只讓他看見美好的事，煩惱全擋在牆外。「父王，牆外面有什麼？」「沒、沒什麼好看的！」</li>
+    </ol></details>
+  </div>
+</section>
+<section class="page" id="p3" aria-label="第 3 頁，四門出遊">
+  <h2>四門出遊</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_03-1.webp" width="1000" height="960" loading=lazy alt="第一格：第一次出城，他看見一位老人。">
+    <img src="media/佛陀的一生_03-2.webp" width="1000" height="960" loading=lazy alt="第二格：第二次出城，他看見一位病人。">
+    <img src="media/佛陀的一生_03-3.webp" width="1000" height="960" loading=lazy alt="第三格：第三次出城，他看見送葬的隊伍。">
+    <img src="media/佛陀的一生_03-4.webp" width="1000" height="960" loading=lazy alt="第四格：第四次出城，他遇見一位平靜的修行人。">
+  </div>
+  <div class="note">
+    <p>「四門出遊」是佛傳裡最有名的故事，不一定是史實，講的是人怎麼開始面對老、病、死。</p>
+    <p><a href="media/佛陀的一生_第03頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>第一次出城，他看見一位老人。「他怎麼拄著拐杖？」「他老了。人人都會老。」</li>
+      <li>第二次出城，他看見一位病人。「他為什麼一直發抖？」「他生病了。誰都會生病。」</li>
+      <li>第三次出城，他看見送葬的隊伍。「他怎麼動也不動？」「他死了。沒有人躲得掉。」</li>
+      <li>第四次出城，他遇見一位平靜的修行人。「他為什麼這麼平靜？」「他在找離開苦的路。」</li>
+    </ol></details>
+  </div>
+</section>
+<section class="page" id="p4" aria-label="第 4 頁，離開皇宮">
+  <h2>離開皇宮</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_04-1.webp" width="1000" height="960" loading=lazy alt="第一格：兒子羅睺羅出生了。二十九歲的他，深夜來看熟睡的妻兒。">
+    <img src="media/佛陀的一生_04-2.webp" width="1000" height="960" loading=lazy alt="第二格：他騎上愛馬犍陟，帶著車夫車匿，悄悄出了城。">
+    <img src="media/佛陀的一生_04-3.webp" width="1000" height="960" loading=lazy alt="第三格：天亮後，他在河邊割下長髮，脫下珠寶和華服。">
+    <img src="media/佛陀的一生_04-4.webp" width="1000" height="960" loading=lazy alt="第四格：車匿牽著馬哭著回去，他一個人走進森林。">
+  </div>
+  <div class="note">
+    <p>深夜離宮是佛傳的說法。早期經典的記載比較簡單：父母流著淚，他剃除鬚髮，離家修行。</p>
+    <p><a href="media/佛陀的一生_第04頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>兒子羅睺羅出生了。二十九歲的他，深夜來看熟睡的妻兒。「等我找到答案，一定回來。」</li>
+      <li>他騎上愛馬犍陟，帶著車夫車匿，悄悄出了城。「這麼晚去哪裡？」「去找不老、不病、不死的路。」</li>
+      <li>天亮後，他在河邊割下長髮，脫下珠寶和華服。「這些都用不到了。」「殿下，跟我回去吧……」</li>
+      <li>車匿牽著馬哭著回去，他一個人走進森林。「從今天起，我只有一個缽。」</li>
+    </ol></details>
+  </div>
+</section>
+<section class="page" id="p5" aria-label="第 5 頁，尋找答案">
+  <h2>尋找答案</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_05-1.webp" width="1000" height="960" loading=lazy alt="第一格：在王舍城，頻婆娑羅王一見他就想留住他。">
+    <img src="media/佛陀的一生_05-2.webp" width="1000" height="960" loading=lazy alt="第二格：他先後跟兩位老師學禪定，很快就學完了。">
+    <img src="media/佛陀的一生_05-3.webp" width="1000" height="960" loading=lazy alt="第三格：他改修苦行，一修六年，瘦得只剩皮包骨。五個同伴都很佩服。">
+    <img src="media/佛陀的一生_05-4.webp" width="1000" height="960" loading=lazy alt="第四格：他明白折磨身體沒有用，接受了牧女的乳粥。同伴失望地走了。">
+  </div>
+  <div class="note">
+    <p>兩位老師是阿羅邏迦蘭和鬱陀羅羅摩子。送乳粥的女子，傳統上叫蘇闍多（善生）。</p>
+    <p><a href="media/佛陀的一生_第05頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>在王舍城，頻婆娑羅王一見他就想留住他。「留下來吧，國土分你一半！」「謝謝，我找的不是這個。」</li>
+      <li>他先後跟兩位老師學禪定，很快就學完了。「我會的，你全學會了。」「可是，苦還在。」</li>
+      <li>他改修苦行，一修六年，瘦得只剩皮包骨。五個同伴都很佩服。「他真了不起！」「一天一粒米……頭好昏。」</li>
+      <li>他明白折磨身體沒有用，接受了牧女的乳粥。同伴失望地走了。「吃點乳粥吧。」「餓垮了身體，找不到答案。」「他放棄了！」</li>
+    </ol></details>
+  </div>
+</section>
+<section class="page" id="p6" aria-label="第 6 頁，菩提樹下">
+  <h2>菩提樹下</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_06-1.webp" width="1000" height="960" loading=lazy alt="第一格：他來到菩提伽耶，在一棵菩提樹下鋪草坐好。">
+    <img src="media/佛陀的一生_06-2.webp" width="1000" height="960" loading=lazy alt="第二格：魔王帶著大軍來嚇他，射來的箭卻都變成了花。">
+    <img src="media/佛陀的一生_06-3.webp" width="1000" height="960" loading=lazy alt="第三格：他伸手輕輕碰觸大地，魔王就敗退了。">
+    <img src="media/佛陀的一生_06-4.webp" width="1000" height="960" loading=lazy alt="第四格：天快亮時，明星升起。三十五歲的他覺悟了，從此人稱佛陀。">
+  </div>
+  <div class="note">
+    <p>魔王也可以看成內心的欲望、恐懼和懷疑。「佛陀」的意思是覺悟的人。</p>
+    <p><a href="media/佛陀的一生_第06頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>他來到菩提伽耶，在一棵菩提樹下鋪草坐好。「這些草給您坐。」「不找到答案，我就不起來。」</li>
+      <li>魔王帶著大軍來嚇他，射來的箭卻都變成了花。「快起來！那是我的位子！」</li>
+      <li>他伸手輕輕碰觸大地，魔王就敗退了。「大地可以為我作證。」「哇——！」</li>
+      <li>天快亮時，明星升起。三十五歲的他覺悟了，從此人稱佛陀。「原來苦有原因，也有辦法止息！」</li>
+    </ol></details>
+  </div>
+</section>
+<section class="page" id="p7" aria-label="第 7 頁，第一次說法">
+  <h2>第一次說法</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_07-1.webp" width="1000" height="960" loading=lazy alt="第一格：佛陀擔心沒有人聽得懂，梵天來請他說法。">
+    <img src="media/佛陀的一生_07-2.webp" width="1000" height="960" loading=lazy alt="第二格：他走到鹿野苑，找到當年的五個同伴。">
+    <img src="media/佛陀的一生_07-3.webp" width="1000" height="960" loading=lazy alt="第三格：五人本來不想理他，卻還是坐下來聽了。">
+    <img src="media/佛陀的一生_07-4.webp" width="1000" height="960" loading=lazy alt="第四格：他講苦、苦的原因、苦的止息和方法，憍陳如第一個聽懂。">
+  </div>
+  <div class="note">
+    <p>這次說法稱為「初轉法輪」，內容是中道、八正道和四聖諦。從此有了佛、法、僧三寶。</p>
+    <p><a href="media/佛陀的一生_第07頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>佛陀擔心沒有人聽得懂，梵天來請他說法。「這道理很深，有人能懂嗎？」「有！請說給大家聽。」</li>
+      <li>他走到鹿野苑，找到當年的五個同伴。「他放棄苦行了，別理他！」</li>
+      <li>五人本來不想理他，卻還是坐下來聽了。「太享樂不行，太苦也不行，要走中間的路。」</li>
+      <li>他講苦、苦的原因、苦的止息和方法，憍陳如第一個聽懂。「我懂了！」「憍陳如懂了！」</li>
+    </ol></details>
+  </div>
+</section>
+<section class="page" id="p8" aria-label="第 8 頁，僧團成長">
+  <h2>僧團成長</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_08-1.webp" width="1000" height="960" loading=lazy alt="第一格：頻婆娑羅王送出一片竹林，僧團有了第一個家。">
+    <img src="media/佛陀的一生_08-2.webp" width="1000" height="960" loading=lazy alt="第二格：舍利弗遇見馬勝比丘，一聽就懂，拉著好友目犍連一起出家。">
+    <img src="media/佛陀的一生_08-3.webp" width="1000" height="960" loading=lazy alt="第三格：佛陀回到故鄉，兒子羅睺羅跑來找他，後來也出家了。">
+    <img src="media/佛陀的一生_08-4.webp" width="1000" height="960" loading=lazy alt="第四格：姨母帶著許多女子遠道而來，阿難替她們請求出家。">
+  </div>
+  <div class="note">
+    <p>經律記載，佛陀起初沒有答應女眾出家，經阿難再三請求才同意，比丘尼僧團由此成立。</p>
+    <p><a href="media/佛陀的一生_第08頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>頻婆娑羅王送出一片竹林，僧團有了第一個家。「這片竹林，送給大家住！」「謝謝大王。」</li>
+      <li>舍利弗遇見馬勝比丘，一聽就懂，拉著好友目犍連一起出家。「一切都從因緣生，也隨因緣滅。」「聽您一句，全明白了！」</li>
+      <li>佛陀回到故鄉，兒子羅睺羅跑來找他，後來也出家了。「爸爸，請給我遺產。」「我給你的，永遠不會丟。」</li>
+      <li>姨母帶著許多女子遠道而來，阿難替她們請求出家。「女眾也能覺悟嗎？」「當然能。」</li>
+    </ol></details>
+  </div>
+</section>
+<section class="page" id="p9" aria-label="第 9 頁，慈悲教化">
+  <h2>慈悲教化</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_09-1.webp" width="1000" height="960" loading=lazy alt="第一格：一位母親失去孩子，挨家挨戶去問，才明白家家都有人過世。">
+    <img src="media/佛陀的一生_09-2.webp" width="1000" height="960" loading=lazy alt="第二格：殺人無數的鴦掘摩羅追不上佛陀，後來放下刀出家了。">
+    <img src="media/佛陀的一生_09-3.webp" width="1000" height="960" loading=lazy alt="第三格：有位比丘病倒了沒人管，佛陀親手替他清洗。">
+    <img src="media/佛陀的一生_09-4.webp" width="1000" height="960" loading=lazy alt="第四格：提婆達多放出醉象想害佛陀，大象卻安靜地低下了頭。">
+  </div>
+  <div class="note">
+    <p>芥子的故事講的是喬達彌（翅舍憍答彌）；看護病比丘、降伏醉象，見於律藏。</p>
+    <p><a href="media/佛陀的一生_第09頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>一位母親失去孩子，挨家挨戶去問，才明白家家都有人過世。「救救我的孩子！」「去沒死過人的人家，要一粒芥子來。」</li>
+      <li>殺人無數的鴦掘摩羅追不上佛陀，後來放下刀出家了。「站住！」「我早就停下來了，是你還沒停。」</li>
+      <li>有位比丘病倒了沒人管，佛陀親手替他清洗。「照顧病人，就是照顧我。」「謝謝您……」</li>
+      <li>提婆達多放出醉象想害佛陀，大象卻安靜地低下了頭。「師父，快躲開！」「乖，沒事了。」</li>
+    </ol></details>
+  </div>
+</section>
+<section class="page" id="p10" aria-label="第 10 頁，最後的教導">
+  <h2>最後的教導</h2>
+  <div class="comic">
+    <img src="media/佛陀的一生_10-1.webp" width="1000" height="960" loading=lazy alt="第一格：四十五年過去，佛陀還在路上，走到哪裡教到哪裡。">
+    <img src="media/佛陀的一生_10-2.webp" width="1000" height="960" loading=lazy alt="第二格：吃了鐵匠純陀供養的一餐，佛陀病倒了，仍不忘安慰他。">
+    <img src="media/佛陀的一生_10-3.webp" width="1000" height="960" loading=lazy alt="第三格：在拘尸那羅的兩棵娑羅樹之間，他向弟子告別。">
+    <img src="media/佛陀的一生_10-4.webp" width="1000" height="960" loading=lazy alt="第四格：他的教法由弟子一代一代傳下來，一直傳到今天。">
+  </div>
+  <div class="note">
+    <p>舊車的比喻、純陀的供養和「依靠自己、依靠法」的教導，都見於〈遊行經〉。</p>
+    <p><a href="media/佛陀的一生_第10頁.jpg" download>下載這一頁</a></p>
+    <details><summary>這一頁的文字</summary><ol>
+      <li>四十五年過去，佛陀還在路上，走到哪裡教到哪裡。「我八十歲了，像一輛舊車。」</li>
+      <li>吃了鐵匠純陀供養的一餐，佛陀病倒了，仍不忘安慰他。「是我害了您……」「別自責，這餐功德很大。」</li>
+      <li>在拘尸那羅的兩棵娑羅樹之間，他向弟子告別。「您走了，我們靠誰？」「靠你們自己，靠我教過的法。」</li>
+      <li>他的教法由弟子一代一代傳下來，一直傳到今天。「佛陀在哪裡？」「在他教的每一步路上。」</li>
+    </ol></details>
+  </div>
+</section>
+
+<div class="about">
+  <p>漫畫依傳統佛傳和早期經典改編，對白是為漫畫寫的。二十九歲出家、三十五歲成道、八十歲入滅，是傳統的說法。延伸閱讀：<a href="/#f=html%2F3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9%2F1.%E5%8E%9F%E5%A7%8B%E4%BD%9B%E6%95%99%2F1.%E4%BD%9B%E9%99%80%2F%E9%87%8B%E8%BF%A6%E7%89%9F%E5%B0%BC%E4%BD%9B%E7%94%9F%E5%B9%B3%E5%A4%A7%E4%BA%8B%E8%A8%98.html" target="_top">釋迦牟尼佛生平大事記</a>、<a href="/#f=html%2F4.%E4%BD%9B%E5%AD%B8%E7%B6%93%E5%85%B8%2F0.%E4%BD%9B%E7%B6%93%E5%8E%9F%E5%85%B8%2F1.%E6%97%A9%E6%9C%9F%E7%B6%93%E5%85%B8%2F%E3%80%8A%E9%95%B7%E9%98%BF%E5%90%AB%E7%B6%93%E3%80%8B.html" target="_top">《長阿含經》</a>。也可以下載<a href="media/佛陀的一生_四格漫畫.png" download>四格濃縮版</a>。</p>
 </div>
 </main>
+<div class="bar"><button id="prev" type="button">‹ 上一頁</button><span id="num" aria-live="polite"></span><button id="next" type="button">下一頁 ›</button></div>
+<script>
+(function(){
+  var names=['誕生', '宮中歲月', '四門出遊', '離開皇宮', '尋找答案', '菩提樹下', '第一次說法', '僧團成長', '慈悲教化', '最後的教導'], pages=[].slice.call(document.querySelectorAll('.page')), n=-1;
+  var prev=document.getElementById('prev'), next=document.getElementById('next'), num=document.getElementById('num'), nav=document.getElementById('names');
+  document.documentElement.classList.add('js');
+  names.forEach(function(t,i){
+    var b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=function(){show(i);}; nav.appendChild(b);
+  });
+  function show(i){
+    if(i<0||i>=pages.length||i===n) return;
+    var dir=n<0?'':i>n?' next':' prev', first=n<0;
+    pages.forEach(function(p,k){p.className='page'+(k===i?' on'+dir:'');});
+    [].forEach.call(nav.children,function(b,k){k===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
+    n=i; num.textContent=(i+1)+'／'+pages.length;
+    prev.disabled=i===0; next.disabled=i===pages.length-1;
+    if(!first) window.scrollTo(0,0);
+    try{localStorage.setItem('bd.comicBuddha',i);}catch(e){}
+    if(pages[i+1]) [].forEach.call(pages[i+1].querySelectorAll('img'),function(m){m.loading='eager';});
+  }
+  prev.onclick=function(){show(n-1);}; next.onclick=function(){show(n+1);};
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey) return;
+    if(e.key==='ArrowRight') show(n+1); else if(e.key==='ArrowLeft') show(n-1);
+  });
+  var x0=null,y0;
+  document.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0; x0=null;
+    if(window.visualViewport&&visualViewport.scale>1.05) return;
+    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)) show(n+(dx<0?1:-1));
+  },{passive:true});
+  var s=0; try{s=+localStorage.getItem('bd.comicBuddha')||0;}catch(e){}
+  show(s<pages.length?s:0);
+})();
+</script>
 </body>
 </html>
