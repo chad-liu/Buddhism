@@ -40,7 +40,7 @@ const SOURCES = [
   ['sutra', /^html\/4\.佛學經典\/9\.其他\/玄奘《謝高昌王送沙彌及國書綾絹等啟》\.html$/],   // 玄奘的書信原文，取自維基文庫
   ['ai', /^html\/9\.心得筆記\/(?:\d+\.)?從網站看我的學佛方法與態度/],          // 由 AI 分析網站寫成
   ['note', /^html\/9\.心得筆記\//],
-  ['note', /^html\/1\.佛學總論\/影片動畫\/1\.影片\/1\.網站製作說明/],   // 由作者的心得改成影片
+  ['note', /^html\/1\.佛學總論\/4\.影片動畫\/1\.影片\/1\.網站製作說明/],   // 由作者的心得改成影片
   ['book', /^html\/6\.書籍網路\/1\.印順\/\d+\.印順_[^/]+\.html$/],   // 佛法概論、唯識學探源
   ['book', /^html\/6\.書籍網路\/1\.印順\/[^/]+\/\d+\./],            // 有編號的是原書章節，沒編號的是整理條目
   ['book', /^html\/6\.書籍網路\/4\.劉紀璐_中國哲學導論\//],
@@ -183,7 +183,7 @@ const formRe = new RegExp([...new Set(forms)].sort((a, b) => b.length - a.length
   .map((w) => T.STRICT[w] || STRICT[w] || w).join('|'), 'g');
 const found = {};            // 詞條 → [[路徑, 次數, 密度]]；原典裡名詞次數天生很多，降低比重讓解說頁排前面
 for (const [p, text] of pages) {
-  if (p.includes('/分類總表/')) continue;            // 總表什麼詞都有，列出來沒有意義
+  if (/\/2\.分類總表\/|宗派人物年表/.test(p)) continue;   // 總表、年表什麼詞都有，列出來沒有意義
   const n = {};
   for (const m of text.matchAll(formRe)) n[mainOf[m[0]]] = (n[mainOf[m[0]]] || 0) + 1;
   for (const w in n) if (n[w] >= MIN) (found[w] = found[w] || []).push([p, n[w], n[w] / Math.sqrt(text.length + 2000) * (kinds[p] === 'sutra' ? 0.1 : 1)]);

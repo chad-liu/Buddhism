@@ -57,11 +57,11 @@ Cloudflare Workers Builds 連著 GitHub：**push 到 `main` 就會自動部署**
 - 分類與分組預設全部收合，只記住使用者展開過的分類（localStorage `bd.fold`；所有 key 都以 `bd.` 開頭）。
 - 第一層用 `--accent2`（赭紅），第二層以下的分組用 `--lv2`（藍灰），淺色／深色模式各有一組值。
 
-**名詞索引**（`html/1.佛學總論/分類總表/0.名詞索引.html`）：內容由 `build.js` 產生的 `search/terms.json` 提供，不要手改。詞條取自頁面名稱（與 `index.html` 的 `buildTerms()` 共用），例外、別名、沒有專頁的補充詞與防誤判規則設在 `tools/index_terms.js`。
+**名詞索引**（`html/1.佛學總論/2.分類總表/0.名詞索引.html`）：內容由 `build.js` 產生的 `search/terms.json` 提供，不要手改。詞條取自頁面名稱（與 `index.html` 的 `buildTerms()` 共用），例外、別名、沒有專頁的補充詞與防誤判規則設在 `tools/index_terms.js`。
 
-**簡報索引**（`html/1.佛學總論/簡報/0.簡報索引.html`）：`build.js` 從檔名帶「（簡報／初階）」「（簡報／進階）」的頁面抽出封面圖與每頁標題，寫成 `search/decks.json`。簡報每頁是一個 `<section>`，第一個是封面；新簡報沿用這個結構就會自動列入。
+**簡報索引**（`html/1.佛學總論/3.簡報/0.簡報索引.html`）：`build.js` 從檔名帶「（簡報／初階）」「（簡報／進階）」的頁面抽出封面圖與每頁標題，寫成 `search/decks.json`。簡報每頁是一個 `<section>`，第一個是封面；新簡報沿用這個結構就會自動列入。
 
-**影片**（`html/1.佛學總論/影片動畫/`）：影片檔放 `media/`，單檔不可超過 Cloudflare 的 25 MiB 上限。Workers 靜態資源不支援分段下載（Range），直接用 `<video src>` 會無法拖曳進度，所以播放頁先用 `fetch` 下載整個檔案再播放。影片的原始檔與產生頁面的 `page.py` 在本機 `md/影片製作/`，頁面不要手改。
+**影片**（`html/1.佛學總論/4.影片動畫/`）：影片檔放 `media/`，單檔不可超過 Cloudflare 的 25 MiB 上限。Workers 靜態資源不支援分段下載（Range），直接用 `<video src>` 會無法拖曳進度，所以播放頁先用 `fetch` 下載整個檔案再播放。影片的原始檔與產生頁面的 `page.py` 在本機 `md/影片製作/`，頁面不要手改。
 
 **`player.html`**：從 file:// 直接開啟的頁面無法嵌入 YouTube（錯誤 153），所以頁面改嵌網站上的 `player.html?v=<影片ID>`，再由它嵌入 YouTube。
 
