@@ -49,6 +49,7 @@ const SOURCES = [
   ['web', /^html\/6\.書籍網路\/16\.王利杰\//],
   ['web', /^html\/2\.歷史演進\/2-2\.原始佛教\/印度佛教史地理圖略/],   // 莊春江網站的地圖與地名表
   ['web', /^html\/6\.書籍網路\/21\.耿侃唯識\/駁斥耿侃/],              // 轉載網路文章
+  ['web', /^html\/2\.歷史演進\/2-8\.現代佛學\/淨空法師：/],            // 「清涼境」影片逐字稿
 ];
 function sourceOf(rel, file) {
   const rule = SOURCES.find((r) => r[1].test(rel));
