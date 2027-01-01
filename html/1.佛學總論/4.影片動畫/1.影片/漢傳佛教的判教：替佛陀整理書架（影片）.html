@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漢傳佛教的判教：替佛陀整理書架（影片）</title>
+<style>
+  :root{
+    --ground:#D8D6CE;--paper:#EEEDE4;--ink:#1C1C18;--muted:#5E5C50;
+    --ink-black:#28261E;--cinnabar:#8A3226;--gold:#6D5A1E;--rule:#BEBCA8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+  header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:32px}
+  .eyebrow{font-family:"Noto Serif TC",serif;font-size:13px;color:var(--cinnabar);
+    letter-spacing:.3em;margin:0 0 10px;text-transform:uppercase}
+  h1{font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(30px,5vw,42px);letter-spacing:.16em;margin:0 0 14px}
+  .lede{margin:0;color:var(--muted);font-size:15px;max-width:66ch}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11.5px;color:var(--gold);border:1px solid var(--rule);
+    background:var(--paper);padding:1px 9px;border-radius:999px;letter-spacing:.06em}
+  nav.toc{background:var(--paper);border:1px solid var(--rule);padding:14px 18px;margin-bottom:44px}
+  nav.toc b{font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:var(--cinnabar)}
+  nav.toc ol{margin:8px 0 0;padding:0;list-style:none;columns:2 260px;column-gap:28px}
+  nav.toc li{font-size:13.5px;break-inside:avoid;padding:2px 0}
+  nav.toc a{color:var(--ink-black);text-decoration:none;border-bottom:1px dotted var(--rule)}
+  nav.toc a:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+  section{margin-bottom:52px;scroll-margin-top:16px}
+  h2{font-family:"Noto Serif TC",serif;font-weight:600;font-size:21px;letter-spacing:.1em;
+    margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  h3{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16.5px;letter-spacing:.06em;
+    margin:28px 0 10px;color:var(--cinnabar)}
+  p{margin:0 0 12px;font-size:15px}
+  ul,ol{margin:0 0 14px;padding-left:1.5em;font-size:15px}
+  li ul,li ol{margin:4px 0 6px}
+  li .lp{margin:4px 0 6px;font-size:15px}
+  h4{font-family:"Noto Serif TC",serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+    margin:20px 0 8px;color:var(--gold)}
+  li{margin:3px 0}
+  strong{color:var(--ink-black);font-weight:600;
+    background:linear-gradient(transparent 62%,rgba(109,90,30,.16) 62%)}
+  em{color:var(--muted)}
+  code{font-size:.9em;background:var(--paper);padding:0 4px;border:1px solid var(--rule)}
+  .wl{color:var(--cinnabar);border-bottom:1px dotted var(--cinnabar);text-decoration:none}
+  a.wl:hover{border-bottom-style:solid}
+  span.wl{border-bottom-color:transparent}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 18px;
+    background:var(--paper);border:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+  th{font-family:"Noto Serif TC",serif;font-weight:600;text-align:left;color:var(--ink-black);
+    background:#E3E1D6;padding:9px 12px;border-bottom:1px solid var(--rule);
+    letter-spacing:.06em;white-space:nowrap}
+  td{padding:8px 12px;border-bottom:1px solid rgba(190,188,168,.6);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap}
+  blockquote{margin:6px 0 18px;padding:14px 20px;background:var(--paper);
+    border-left:3px solid var(--cinnabar);font-family:"Noto Serif TC",serif;
+    font-size:15px;letter-spacing:.03em}
+  pre.flow{margin:6px 0 18px;padding:16px 20px;background:var(--paper);border:1px solid var(--rule);
+    border-left:3px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+  a.ext{color:var(--cinnabar);text-decoration:none;border-bottom:1px dotted var(--cinnabar)}
+  a.ext:hover{border-bottom-style:solid}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:6px 0 22px;align-items:start}
+  figure{margin:0;background:var(--paper);border:1px solid var(--rule)}
+  figure img{display:block;width:100%;height:auto;background:#E3E1D6}  /* 依原圖比例完整顯示，不裁切 */
+  figure.wide{margin:6px 0 22px}
+  figure.wide img{height:auto;object-fit:contain}
+  figcaption{font-size:12px;line-height:1.55;color:var(--muted);padding:7px 10px}
+  footer{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:12.5px}
+  footer ul{padding-left:1.2em;font-size:12.5px;margin:6px 0 10px}
+  @media (max-width:600px){ .wrap{padding:36px 16px 72px} td:first-child{white-space:normal} }
+
+  .player{position:relative;margin:0 0 14px;background:#121830;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+  .player video{display:block;width:100%;height:100%}
+  .cover{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:none;font:inherit;color:#fff}
+  .cover img{display:block;width:100%;height:100%;object-fit:cover}
+  .cover span{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap;background:rgba(18,24,48,.88);border:1px solid #E3B34C;border-radius:999px;padding:2px 18px;font-size:14px;line-height:1.5;font-weight:500}
+  .cover:focus-visible,.chap button:focus-visible{outline:3px solid #E3B34C;outline-offset:-3px}
+  [hidden]{display:none!important}
+  .chap{list-style:none;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+  .chap li{margin:0}
+  .chap button{width:100%;height:100%;text-align:left;font:inherit;line-height:1.5;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;cursor:pointer;display:grid;grid-template-columns:3.4em 1fr}
+  .chap button:hover,.chap .on{border-color:var(--cinnabar)}
+  .chap .on{box-shadow:inset 4px 0 0 var(--cinnabar)}
+  .chap time{color:var(--cinnabar);font-variant-numeric:tabular-nums}
+  .chap span{grid-column:2;color:var(--muted);font-size:13px}
+  .script summary{width:max-content;margin:0 0 16px;padding:8px 22px;font-size:15px;background:var(--paper);border:1px solid var(--rule);border-radius:999px;cursor:pointer;list-style:none}
+  .script summary::-webkit-details-marker{display:none}
+  .script summary:hover{border-color:var(--cinnabar)}
+  .script summary::before{content:"▸ 顯示"}
+  .script[open] summary::before{content:"▾ 隱藏"}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">影片</p>
+  <h1>替佛陀整理書架</h1>
+  <p class="lede">佛經為什麼會互相矛盾？看漢傳佛教的祖師怎麼替一千多本經書找位置，寫給一般成人，不需要佛學基礎。片長 9:36，有中文配音與字幕。</p>
+</header>
+<div class="player">
+  <video id="v" controls playsinline hidden></video>
+  <button class="cover" id="cover" type="button"><img src="../../../../media/panjiao.jpg" alt="影片封面：擺滿書的書架，標題「替佛陀整理書架」，右下角是作者頭像"><span id="msg" role="status">▶ 播放影片（19 MB）</span></button>
+</div>
+<section><h2>章節</h2><ol class="chap"><li><button type="button" data-t="0.0"><time>0:00</time><b>開場</b><span>一屋子互相打架的經書</span></button></li><li><button type="button" data-t="54.3"><time>0:54</time><b>次序全亂了</b><span>經典傳入中國的先後</span></button></li><li><button type="button" data-t="101.2"><time>1:41</time><b>醫生和牛奶</b><span>對誰說、什麼時候說、為了什麼</span></button></li><li><button type="button" data-t="149.4"><time>2:29</time><b>第一個有名的書架</b><span>慧觀與南三北七</span></button></li><li><button type="button" data-t="186.7"><time>3:06</time><b>一位父親的耐心</b><span>智顗、五時與《法華經》的窮子</span></button></li><li><button type="button" data-t="281.2"><time>4:41</time><b>別人家的書架</b><span>玄奘、法藏、吉藏</span></button></li><li><button type="button" data-t="343.4"><time>5:43</time><b>書架外面的人</b><span>宗密、道綽與禪宗</span></button></li><li><button type="button" data-t="383.0"><time>6:23</time><b>老王賣瓜嗎</b><span>判教的公平問題</span></button></li><li><button type="button" data-t="432.4"><time>7:12</time><b>拆掉書架的年輕人</b><span>富永仲基與現代學者</span></button></li><li><button type="button" data-t="481.1"><time>8:01</time><b>做一次自己的判教</b><span>媽媽說過的四句話</span></button></li><li><button type="button" data-t="523.3"><time>8:43</time><b>替每一句話找位置</b><span>目錄、招牌與地圖</span></button></li></ol></section>
+<section><h2>旁白全文</h2><details class="script"><summary>旁白全文</summary><h3>開場</h3><p>請想像，您繼承了一間老房子，裡面堆著一千多本書，沒有目錄，也沒有順序。每一本的封面，都寫著四個字：佛陀所說。</p><p>您翻開第一本，它說：沒有我。再翻開一本，它說：有我。第三本說，苦是真的。第四本說，根本沒有苦。</p><p>同一位老師，怎麼會說出互相打架的話？一千五百年前，中國的僧人，就站在這間屋子裡。</p><p>他們沒有把書丟掉，而是動手做了一個書架，替每一本書，找一個位置。這件工作，叫做判教。今天，我們就來看看，這個書架怎麼做，又公不公平。</p><h3>次序全亂了</h3><p>書為什麼會這麼亂？佛陀說法四十多年，自己沒有寫過一個字。弟子用背的，幾百年後才寫成書，新的經典，也一直出現。</p><p>傳到中國，就更亂了。商人和僧人帶到什麼，就翻譯什麼。深奧的般若經，西元一七九年就翻譯出來；最基礎的阿含經，反而要等到四世紀末，才有整部的譯本。</p><p>好像先讀到高等數學，後來才拿到加減乘除。遇到矛盾，只有三條路：說有的書是假的；說老師記性不好；或者，找出一個方法，讓兩句話都有道理。判教，走的是第三條路。</p><h3>醫生和牛奶</h3><p>方法，其實藏在佛經裡。楞伽經說，好醫生，會看病人開藥。就像對這個人說，多喝水；對那個人說，不可以喝水。他不是自相矛盾，是病不一樣。</p><p>涅槃經用牛奶來比喻。牛奶做成酪，酪做成酥，最後提煉出最精華的醍醐。教法也一樣，有先有後，一步一步成熟。成語說的醍醐灌頂，就是這個醍醐。</p><p>於是，看到一句話，先不問對不對，先問三件事：對誰說的？什麼時候說的？為了什麼？這三個問題，就是書架的木板。</p><h3>第一個有名的書架</h3><p>五世紀，南京道場寺的慧觀，排出一個很有名的書架。有的經，一次講到底；有的經，一步一步來，分成五個階段。他把矛盾，變成了先後。</p><p>就像小學老師說，三不能減五；中學老師說，可以，答案是負二。小學老師沒有騙人，只是還沒教到。</p><p>後來書架越做越多，南方三家，北方七家。其中有一位禪師說：不用分，佛陀只有一種聲音，是你們聽成很多種。</p><h3>一位父親的耐心</h3><p>六世紀，把這十家都檢查一遍的人出現了，就是天台宗的智顗。他十幾歲遇到戰亂，國家亡了，父母也過世了。後來，以他為名的書架最有名。</p><p>常見的說法，叫做五時。佛陀剛覺悟，先說最深的華嚴經，很多人聽不懂。只好從頭教起，說阿含經；再說維摩詰經這一類，刺激他們往前走；再說般若經，清掉執著；最後說法華經和涅槃經，講出真正的心願：人人都能成佛。</p><p>它的靈魂，是法華經的一個故事。有個兒子，離家五十年，忘了自己是誰。他走到父親的大房子前面，嚇得轉身就跑。</p><p>父親認出他，卻不敢直說，先請他來打掃。二十年後，才讓他管理家產。最後，父親當眾宣布：他是我的兒子，這一切，本來就是他的。</p><p>智顗還有一個重要的想法：一部經裡，常常混著深淺不同的內容。所以一本書，不必只放在一格，可以貼上好幾張標籤，就像今天的關鍵字分類。</p><p>這樣看來，五時不只是排名次，也是一位父親，在等孩子慢慢敢相信。不過要小心，它不是時刻表。智顗自己就引用古書說，般若的道理，佛陀從覺悟那一夜，說到過世那一夜。</p><h3>別人家的書架</h3><p>那麼，大家都同意嗎？當然沒有。玄奘帶回來的唯識學派，依據解深密經，分成三次：先說有，再說空，最後才把有和空，說得清楚明白。他們認為，第三次才是完整的話。</p><p>可是，華嚴宗的法藏，聽一位印度來的法師說，在那爛陀寺，有兩位大師，結論剛好相反。戒賢說，唯識最高；智光說，空才最高。兩個人，都拿得出經文。</p><p>法藏自己，做了五層的書架，最上面，是華嚴經。傳說他用宮殿裡的金獅子，講給武則天聽：獅子只有一隻，看得越深，看見的越多。</p><p>三論宗的吉藏，卻覺得何必爭高低？他說，所有的經，都是為了讓人離開顛倒，打開道路。就像爬山，路不同，山頂是一樣的。</p><h3>書架外面的人</h3><p>到了九世紀，宗密把孔子和老子，也排了進來。他說，孔子、老子、釋迦牟尼，都是最高的聖人。只是他認為，佛教可以再往上走一層。</p><p>淨土宗的道綽，問法不一樣。他活在戰亂和饑荒的年代，不問哪一本最高，他問：哪一條路，我真的走得到？他的答案，是念佛往生淨土。</p><p>禪宗更直接：真正的意思，在文字外面，要用心去體會。書架再漂亮，也只是書架。</p><h3>老王賣瓜嗎</h3><p>把各家放在一起看，您可能發現了：天台宗的最上面，是法華經；華嚴宗的最上面，是華嚴經。書架是誰做的，誰家的書就在最上面。</p><p>這不就是老王賣瓜嗎？有一部分，是的。一個宗派，總要告訴別人，為什麼要選我。判教，也是招牌。排位置的時候，也很容易變成看不起人。</p><p>但是請注意，他們沒有把對手的書燒掉，而是花一輩子去讀，再替它找一個位置。在智顗看來，前面的經，不是錯的，打開來看，裡面就藏著最後的心願。就像爬到三樓，一樓的樓梯，還是樓梯。</p><h3>拆掉書架的年輕人</h3><p>十八世紀中葉，日本大阪，一位商人的兒子，名叫富永仲基，出了一本書，把整個書架拆了。</p><p>他說，經典會互相矛盾，不是一個人分成五次說，而是許多人，一代一代，一層一層加上去的。後來的人，總想說得比前面更高。</p><p>今天的學者，大致同意這個方向：大乘經典，是佛陀過世幾百年以後，陸續出現的。所以，五時不能當成歷史來讀。</p><p>那麼，判教就沒用了嗎？二十世紀，太虛和印順這對師生，還是各自做了新的書架。兩個人都把大乘分成三類，內容差不多，看法卻不同，討論了很多年。</p><h3>做一次自己的判教</h3><p>其實，我們每個人都會判教。想想媽媽說過的話。十二歲，她說，書要讀好；十七歲，她說，別讀了，快去睡。</p><p>二十五歲，她說，錢要省一點；四十歲，她說，錢不要省，去吃點好的。四句話，兩兩相反。媽媽說謊了嗎？</p><p>沒有。只要問：對誰說的？什麼時候說的？為了什麼？矛盾就不見了。四句話背後，只有一個心願：希望你好好的。</p><h3>替每一句話找位置</h3><p>所以，判教可以是目錄，幫我們讀懂更多的書；可以是招牌，讓人開始吵架；也可以是地圖，告訴我們下一步往哪裡走。同一個書架，看您怎麼用。</p><p>書架是人做的，所以可以欣賞，可以討論，也可以重排。有個簡單的檢查方法：看完以後，您更想讀別人的書，那就是好書架。</p><p>回到那間堆滿書的老房子。一千五百年前，有一群人走進去，捲起袖子，替每一本書，找了一個位置。</p><p>下次，聽見一句刺耳的話，也先不要急著丟掉。問一問：這句話，是對誰說的？也許，它只是還沒有找到自己的位置。</p></details></section>
+<section><h2>延伸閱讀</h2><ul><li><a class="wl" href="../../../2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2/2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99/%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%E7%9A%84%E5%88%A4%E6%95%99%EF%BC%88%E7%B0%A1%E5%A0%B1%EF%BC%8F%E5%88%9D%E9%9A%8E%EF%BC%89.html">漢傳佛教的判教（簡報／初階）</a>：本片的主要依據，說得更完整</li><li><a class="wl" href="../../../2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2/2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99/%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99%E7%9A%84%E5%88%A4%E6%95%99%EF%BC%88%E7%B0%A1%E5%A0%B1%EF%BC%8F%E9%80%B2%E9%9A%8E%EF%BC%89.html">漢傳佛教的判教（簡報／進階）</a>：想看原文與論證，可以接著看</li><li><a class="wl" href="../../../2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2/2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99/%E5%8D%97%E5%8C%97%E6%9C%9D%E4%BD%9B%E6%95%99%E8%88%87%E5%88%A4%E6%95%99%E6%80%9D%E6%BD%AE.html">南北朝佛教與判教思潮</a>：慧觀到南三北七</li><li><a class="wl" href="../../../2.%E6%AD%B7%E5%8F%B2%E6%BC%94%E9%80%B2/2-5.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99/%E4%B8%AD%E5%9C%8B%E4%BD%9B%E6%95%99%E7%9A%84%E5%88%A4%E6%95%99%E8%88%87%E5%AE%97%E6%B4%BE.html">中國佛教的判教與宗派</a>：各宗怎麼用判教</li><li><a class="wl" href="../../../5.%E5%90%8D%E8%A9%9E%E8%A1%93%E8%AA%9E/4.%E5%BD%A2%E8%B1%A1%E5%9C%B0%E9%BB%9E%E6%B4%BB%E5%8B%95/%E5%88%A4%E6%95%99.html">判教</a>：名詞解釋</li><li><a class="wl" href="../../../3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9/3.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99/%E5%A4%A9%E5%8F%B0%E5%AE%97/%E5%A4%A9%E5%8F%B0%E5%AE%97.html">天台宗</a>：智顗與五時八教</li><li><a class="wl" href="../../../3.%E5%AE%97%E6%B4%BE%E4%BA%BA%E7%89%A9/3.%E6%BC%A2%E5%82%B3%E4%BD%9B%E6%95%99/%E8%8F%AF%E5%9A%B4%E5%AE%97/%E8%8F%AF%E5%9A%B4%E5%AE%97.html">華嚴宗</a>：法藏、宗密與五教</li><li><a class="wl" href="%E5%8D%B0%E5%BA%A6%E5%A4%A7%E4%B9%98%E4%BD%9B%E6%95%99%EF%BC%9A%E8%AA%B0%E9%80%A0%E4%BA%86%E9%80%99%E8%BC%9B%E5%A4%A7%E8%BB%8A%EF%BC%88%E5%BD%B1%E7%89%87%EF%BC%89.html">印度大乘佛教：誰造了這輛大車（影片）</a>：這些大乘經典從哪裡來</li><li><a class="wl" href="%E7%8E%84%E5%A5%98%EF%BC%9A%E5%B8%B6%E8%91%97%E4%B8%80%E7%99%BE%E5%80%8B%E5%95%8F%E9%A1%8C%E4%B8%8A%E8%B7%AF%EF%BC%88%E5%BD%B1%E7%89%87%EF%BC%89.html">玄奘：帶著一百個問題上路（影片）</a>：玄奘為什麼要去印度</li></ul></section>
+<section><h2>主要依據</h2><ul><li>《楞伽阿跋多羅寶經》卷一，求那跋陀羅譯，T16, no. 670（「良醫隨處方」）</li><li>《大般涅槃經》卷十四，曇無讖譯，T12, no. 374（乳、酪、酥、醍醐）</li><li>《妙法蓮華經》卷二〈信解品〉，鳩摩羅什譯，T09, no. 262（離家五十餘年的兒子）</li><li>《解深密經》卷二，玄奘譯，T16, no. 676（三時）</li><li>智顗《妙法蓮華經玄義》卷十，T33, no. 1716（南三北七；「從得道夜至泥洹夜，常說般若」）</li><li>吉藏《三論玄義》，T45, no. 1852（慧觀的二教五時；「通為息眾生顛倒」）</li><li>法藏《華嚴經探玄記》卷一，T35, no. 1733（戒賢與智光）；《華嚴一乘教義分齊章》卷一，T45, no. 1866（五教）</li><li>道綽《安樂集》卷上，T47, no. 1958；宗密《原人論》，T45, no. 1886（「孔、老、釋迦皆是至聖」）</li><li>諦觀《天台四教儀》，T46, no. 1931（五時八教）；關口真大主張這套說法不是智顗自己定的，學界有爭論</li><li>富永仲基《出定後語》（1744 年前後）</li></ul></section>
+<footer>配音為電腦合成語音。各宗的判教為簡化說明，經文與古人的話為白話轉述。喝水、減法、媽媽的話等例子，是為了說明而加的。人物與場景為示意圖。</footer>
+</div>
+<script>
+// 網站主機不支援分段下載（Range），直接播放會無法拖曳進度、iPhone 可能無法播放，
+// 所以先把整個檔案下載完，再從記憶體播放
+(function () {
+  const SRC = '../../../../media/panjiao.mp4';
+  const v = document.getElementById('v'), cover = document.getElementById('cover'), msg = document.getElementById('msg');
+  const items = Array.from(document.querySelectorAll('.chap button'));
+  let state = 'idle', start = 0;
+
+  function show(url) {
+    state = 'ready';
+    v.src = url;
+    v.hidden = false;
+    cover.hidden = true;
+    v.addEventListener('loadedmetadata', function () { v.currentTime = start; }, { once: true });
+    v.play().catch(function () {});   // 瀏覽器不准自動播放時，使用者按播放鍵即可
+  }
+
+  async function load() {
+    if (state !== 'idle') return;
+    if (location.protocol === 'file:') { show(SRC); return; }
+    state = 'loading';
+    msg.textContent = '下載中…';
+    try {
+      const res = await fetch(SRC);
+      if (!res.ok) throw new Error(res.status);
+      const total = +res.headers.get('content-length'), reader = res.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const step = await reader.read();
+        if (step.done) break;
+        parts.push(step.value);
+        got += step.value.length;
+        msg.textContent = '下載中… ' + (total ? Math.min(100, Math.round(got / total * 100)) + '%' : Math.round(got / 1e6) + ' MB');
+      }
+      show(URL.createObjectURL(new Blob(parts, { type: 'video/mp4' })));
+    } catch (e) {
+      state = 'idle';
+      msg.textContent = '下載失敗，按這裡重試';
+    }
+  }
+
+  cover.addEventListener('click', load);
+  items.forEach(function (b) {
+    b.addEventListener('click', function () {
+      start = +b.dataset.t;
+      if (state === 'ready') { v.currentTime = start; v.play().catch(function () {}); } else load();
+      document.querySelector('.player').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+  v.addEventListener('timeupdate', function () {
+    const now = items.filter(function (b) { return +b.dataset.t <= v.currentTime + .1; }).pop();
+    items.forEach(function (b) { b.classList.toggle('on', b === now); });
+  });
+})();
+</script>
+</body>
+</html>
